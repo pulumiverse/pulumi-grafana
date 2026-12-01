@@ -11,9 +11,13 @@ using Pulumi;
 namespace Pulumiverse.Grafana.Alerting.V1Beta1
 {
     /// <summary>
-    /// Manages Grafana Time Intervals.
+    /// Manages Grafana Alerting time intervals, which define when notifications are muted or active.
     /// 
-    /// Requires Grafana 13.4.0-41840432882 or later, which accepts a time interval UID set by the client. Grafana 13.3.0 rejects the create call with `HTTP 400 - object's metadata.name should be empty`.
+    /// Requires Grafana 13.4.0 or later.
+    /// 
+    /// This resource replaces `grafana.alerting.MuteTiming`, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/)
     /// 
     /// ## Example Usage
     /// 
@@ -33,7 +37,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///         },
     ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecArgs
     ///         {
-    ///             Name = "business-hours",
     ///             TimeIntervals = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecTimeIntervalArgs
@@ -52,10 +55,213 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                     },
     ///                 },
     ///             },
+    ///             Name = "business-hours",
     ///         },
     ///     });
     /// 
     /// });
+    /// ```
+    /// 
+    /// ## Migrating from `grafana.alerting.MuteTiming`
+    /// 
+    /// `grafana.alerting.MuteTiming` uses the legacy provisioning API scheduled for removal in Grafana 14. You can migrate to this resource without recreating the existing time interval.
+    /// 
+    /// Requires Grafana 13.4.0 or later. Complete the migration before upgrading to Grafana 14.
+    /// 
+    /// &gt; **Do not destroy the legacy resource.** Follow the steps below to remove its Terraform state binding without deleting the time interval. Prepare all configuration changes before applying.
+    /// 
+    /// ### 1. Find the existing UIDs
+    /// 
+    /// Identify the `grafana.alerting.MuteTiming` resources you want to migrate:
+    /// 
+    /// ```sh
+    /// terraform state list
+    /// ```
+    /// 
+    /// Each time interval has a **UID** that the legacy resource does not store. Retrieve it through the Grafana API.
+    /// 
+    /// For example, for self-hosted Grafana organization 1:
+    /// 
+    /// ```sh
+    /// curl -fsS \
+    ///   -H "Authorization: Bearer $GRAFANA_AUTH" \
+    ///   "$GRAFANA_URL/apis/notifications.alerting.grafana.app/v1beta1/namespaces/default/timeintervals" \
+    ///   | jq '.items[] | {
+    ///       uid: .metadata.name,
+    ///       name: .spec.name,
+    ///       time_intervals: .spec.time_intervals
+    ///     }'
+    /// ```
+    /// 
+    /// `GRAFANA_AUTH` is a service account token for the target organization. Organization 1 uses the namespace `Default`; other self-hosted organizations use `org-&lt;id&gt;`; Grafana Cloud stacks use `stacks-&lt;stack ID&gt;`. Adjust the namespace and authentication for your organization or Grafana Cloud stack.
+    /// 
+    /// Match each time interval's `Name` to the legacy resource's `Name`, and keep its UID for the replacement configuration.
+    /// 
+    /// ### 2. Write the replacement configuration
+    /// 
+    /// Copy the legacy resource's configuration to a new `grafana.alerting/v1beta1.NotificationsTimeInterval` resource:
+    /// 
+    /// - Set `metadata.uid` to the existing **UID**.
+    /// - Move `Name` to `spec.name`, keeping its value unchanged.
+    /// - Move `DisableProvenance` under `Spec`.
+    /// - Rename `Intervals` blocks to `TimeIntervals`.
+    /// - Convert each `Times` block, with `Start` and `End`, to an entry in the `Times` list, with `StartTime` and `EndTime`.
+    /// - Preserve the provider alias, variables and any `ForEach` or `Count` configuration.
+    /// 
+    /// For example:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // Before
+    ///     var weekend = new Grafana.Alerting.MuteTiming("weekend", new()
+    ///     {
+    ///         Intervals = new[]
+    ///         {
+    ///             new Grafana.Alerting.Inputs.MuteTimingIntervalArgs
+    ///             {
+    ///                 Times = new[]
+    ///                 {
+    ///                     new Grafana.Alerting.Inputs.MuteTimingIntervalTimeArgs
+    ///                     {
+    ///                         Start = "04:56",
+    ///                         End = "14:17",
+    ///                     },
+    ///                 },
+    ///                 Weekdays = new[]
+    ///                 {
+    ///                     "saturday",
+    ///                     "sunday",
+    ///                 },
+    ///                 Months = new[]
+    ///                 {
+    ///                     "1:3",
+    ///                     "december",
+    ///                 },
+    ///                 Location = "America/New_York",
+    ///             },
+    ///         },
+    ///         Name = "Weekend",
+    ///     });
+    /// 
+    ///     // After
+    ///     var weekendNotificationsTimeInterval = new Grafana.Alerting.V1Beta1.NotificationsTimeInterval("weekend", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalMetadataArgs
+    ///         {
+    ///             Uid = "existing-time-interval-uid",
+    ///         },
+    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecArgs
+    ///         {
+    ///             TimeIntervals = new[]
+    ///             {
+    ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecTimeIntervalArgs
+    ///                 {
+    ///                     Times = new[]
+    ///                     {
+    ///                         new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecTimeIntervalTimeArgs
+    ///                         {
+    ///                             StartTime = "04:56",
+    ///                             EndTime = "14:17",
+    ///                         },
+    ///                     },
+    ///                     Weekdays = new[]
+    ///                     {
+    ///                         "saturday",
+    ///                         "sunday",
+    ///                     },
+    ///                     Months = new[]
+    ///                     {
+    ///                         "1:3",
+    ///                         "december",
+    ///                     },
+    ///                     Location = "America/New_York",
+    ///                 },
+    ///             },
+    ///             Name = "Weekend",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Update references to the legacy resource:
+    /// 
+    /// ### 4. Review and apply
+    /// 
+    /// Run:
+    /// 
+    /// ```sh
+    /// pulumi preview
+    /// ```
+    /// 
+    /// Confirm that:
+    /// 
+    /// - Every time interval being migrated is imported into its intended new resource address.
+    /// - Legacy resources are removed from state without being destroyed.
+    /// - No time interval is created, destroyed or replaced.
+    /// - `spec.name`, `spec.time_intervals` and `spec.disable_provenance` match the existing time interval.
+    /// 
+    /// Grafana stores month names as numbers, so the plan can show a month name such as `December` as a change from `12`. This is expected, and the plan is clean after you apply.
+    /// 
+    /// Investigate any other unexpected changes before applying.
+    /// 
+    /// Apply the migration, then confirm that a subsequent plan has no changes:
+    /// 
+    /// ```sh
+    /// pulumi up
+    /// pulumi preview
+    /// ```
+    /// 
+    /// You can remove the `Import` and `Removed` blocks after successful migration, or retain them as a record of the hand-off.
+    /// 
+    /// ### Using Terraform CLI commands
+    /// 
+    /// For Terraform versions earlier than 1.7, prepare the replacement configuration and update references as described above, then delete the legacy resource block. Do not add the `Removed` or `Import` blocks.
+    /// 
+    /// On Grafana Cloud, set `StackId` (or `GRAFANA_STACK_ID`) in the provider configuration first, as described in step 3.
+    /// 
+    /// Import the time interval into the new address, then remove the legacy state binding:
+    /// 
+    /// ```sh
+    /// terraform import \
+    ///   'grafana_apps_notifications_timeinterval_v1beta1.weekend' \
+    ///   'existing-time-interval-uid'
+    /// terraform state rm 'grafana_mute_timing.weekend'
+    /// ```
+    /// 
+    /// If the new resource sets `metadata.org_id`, use `"&lt;orgID&gt;:&lt;uid&gt;"` as the import ID, with the same organization ID.
+    /// 
+    /// Do not apply between the import and removing the legacy state binding. Use full instance addresses for resources in modules or using `ForEach` or `Count`.
+    /// 
+    /// Then review and apply as described in step 4.
+    /// 
+    /// ### Field mapping
+    /// 
+    /// | `grafana.alerting.MuteTiming` | `grafana.alerting/v1beta1.NotificationsTimeInterval` |
+    /// | --- | --- |
+    /// | `Name` | `spec.name` |
+    /// | `intervals { ... }` | `TimeIntervals { ... }` inside `Spec` |
+    /// | `times { start, end }` | `times = [{ start_time, EndTime }]` |
+    /// | `Weekdays`, `DaysOfMonth`, `Months`, `Years`, `Location` | Same names |
+    /// | `DisableProvenance` | `spec.disable_provenance` |
+    /// | `OrgId` | `metadata.org_id` when using an explicit organization override; self-hosted Grafana with basic authentication only |
+    /// | Time interval identified by name | `metadata.uid`: use the existing UID |
+    /// 
+    /// `spec.disable_provenance` retains the legacy behavior: `True` allows editing from other sources, such as the Grafana UI; the default `False` locks the time interval to Terraform management.
+    /// 
+    /// ## Import
+    /// 
+    /// Import using the time interval UID (`metadata.name`), or `&lt;org id&gt;:&lt;time interval uid&gt;` for an organization other than the
+    /// provider's default:
+    /// 
+    /// ```sh
+    /// terraform import grafana_apps_notifications_timeinterval_v1beta1.name "&lt;time interval uid&gt;"
     /// ```
     /// </summary>
     [GrafanaResourceType("grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval")]

@@ -56,6 +56,10 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly icalUrlPrimary: pulumi.Output<string | undefined>;
     /**
+     * Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+     */
+    declare public readonly labels: pulumi.Output<outputs.onCall.ScheduleLabel[]>;
+    /**
      * The schedule's name.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -96,6 +100,7 @@ export class Schedule extends pulumi.CustomResource {
             resourceInputs["enableWebOverrides"] = state?.enableWebOverrides;
             resourceInputs["icalUrlOverrides"] = state?.icalUrlOverrides;
             resourceInputs["icalUrlPrimary"] = state?.icalUrlPrimary;
+            resourceInputs["labels"] = state?.labels;
             resourceInputs["name"] = state?.name;
             resourceInputs["shifts"] = state?.shifts;
             resourceInputs["slack"] = state?.slack;
@@ -110,6 +115,7 @@ export class Schedule extends pulumi.CustomResource {
             resourceInputs["enableWebOverrides"] = args?.enableWebOverrides;
             resourceInputs["icalUrlOverrides"] = args?.icalUrlOverrides;
             resourceInputs["icalUrlPrimary"] = args?.icalUrlPrimary;
+            resourceInputs["labels"] = args?.labels;
             resourceInputs["name"] = args?.name;
             resourceInputs["shifts"] = args?.shifts;
             resourceInputs["slack"] = args?.slack;
@@ -138,6 +144,10 @@ export interface ScheduleState {
      * The URL of the external calendar iCal file.
      */
     icalUrlPrimary?: pulumi.Input<string>;
+    /**
+     * Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+     */
+    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[]>;
     /**
      * The schedule's name.
      */
@@ -180,6 +190,10 @@ export interface ScheduleArgs {
      * The URL of the external calendar iCal file.
      */
     icalUrlPrimary?: pulumi.Input<string>;
+    /**
+     * Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+     */
+    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[]>;
     /**
      * The schedule's name.
      */

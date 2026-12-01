@@ -35,6 +35,16 @@ export type TermsAcceptance = import("./termsAcceptance").TermsAcceptance;
 export const TermsAcceptance: typeof import("./termsAcceptance").TermsAcceptance = null as any;
 utilities.lazyLoad(exports, ["TermsAcceptance"], () => require("./termsAcceptance"));
 
+export { WatcherArgs, WatcherState } from "./watcher";
+export type Watcher = import("./watcher").Watcher;
+export const Watcher: typeof import("./watcher").Watcher = null as any;
+utilities.lazyLoad(exports, ["Watcher"], () => require("./watcher"));
+
+export { WatcherCalibrationArgs, WatcherCalibrationState } from "./watcherCalibration";
+export type WatcherCalibration = import("./watcherCalibration").WatcherCalibration;
+export const WatcherCalibration: typeof import("./watcherCalibration").WatcherCalibration = null as any;
+utilities.lazyLoad(exports, ["WatcherCalibration"], () => require("./watcherCalibration"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -52,6 +62,10 @@ const _module = {
                 return new Skill(name, <any>undefined, { urn })
             case "grafana:assistant/termsAcceptance:TermsAcceptance":
                 return new TermsAcceptance(name, <any>undefined, { urn })
+            case "grafana:assistant/watcher:Watcher":
+                return new Watcher(name, <any>undefined, { urn })
+            case "grafana:assistant/watcherCalibration:WatcherCalibration":
+                return new WatcherCalibration(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -63,3 +77,5 @@ pulumi.runtime.registerResourceModule("grafana", "assistant/quickstart", _module
 pulumi.runtime.registerResourceModule("grafana", "assistant/rule", _module)
 pulumi.runtime.registerResourceModule("grafana", "assistant/skill", _module)
 pulumi.runtime.registerResourceModule("grafana", "assistant/termsAcceptance", _module)
+pulumi.runtime.registerResourceModule("grafana", "assistant/watcher", _module)
+pulumi.runtime.registerResourceModule("grafana", "assistant/watcherCalibration", _module)

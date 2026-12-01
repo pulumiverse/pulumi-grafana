@@ -19,6 +19,10 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSlosSloAlertingResult> Alertings;
         /// <summary>
+        /// UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+        /// </summary>
+        public readonly string CustomDashboardUid;
+        /// <summary>
         /// Description of the SLO.
         /// </summary>
         public readonly string Description;
@@ -55,6 +59,8 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         private GetSlosSloResult(
             ImmutableArray<Outputs.GetSlosSloAlertingResult> alertings,
 
+            string customDashboardUid,
+
             string description,
 
             ImmutableArray<Outputs.GetSlosSloDestinationDatasourceResult> destinationDatasources,
@@ -72,6 +78,7 @@ namespace Pulumiverse.Grafana.Slo.Outputs
             string uuid)
         {
             Alertings = alertings;
+            CustomDashboardUid = customDashboardUid;
             Description = description;
             DestinationDatasources = destinationDatasources;
             Labels = labels;
