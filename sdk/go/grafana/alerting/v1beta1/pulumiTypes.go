@@ -11863,6 +11863,8 @@ func (o NotificationsTimeIntervalOptionsPtrOutput) Overwrite() pulumi.BoolPtrOut
 }
 
 type NotificationsTimeIntervalSpec struct {
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The name of the time interval.
 	Name string `pulumi:"name"`
 	// A list of time interval definitions.
@@ -11881,6 +11883,8 @@ type NotificationsTimeIntervalSpecInput interface {
 }
 
 type NotificationsTimeIntervalSpecArgs struct {
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
 	// The name of the time interval.
 	Name pulumi.StringInput `pulumi:"name"`
 	// A list of time interval definitions.
@@ -11964,6 +11968,11 @@ func (o NotificationsTimeIntervalSpecOutput) ToNotificationsTimeIntervalSpecPtrO
 	}).(NotificationsTimeIntervalSpecPtrOutput)
 }
 
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTimeIntervalSpecOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsTimeIntervalSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
+}
+
 // The name of the time interval.
 func (o NotificationsTimeIntervalSpecOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsTimeIntervalSpec) string { return v.Name }).(pulumi.StringOutput)
@@ -11998,6 +12007,16 @@ func (o NotificationsTimeIntervalSpecPtrOutput) Elem() NotificationsTimeInterval
 		var ret NotificationsTimeIntervalSpec
 		return ret
 	}).(NotificationsTimeIntervalSpecOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTimeIntervalSpecPtrOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsTimeIntervalSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableProvenance
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The name of the time interval.

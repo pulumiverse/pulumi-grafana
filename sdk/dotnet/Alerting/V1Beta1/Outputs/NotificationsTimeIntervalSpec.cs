@@ -15,6 +15,10 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     public sealed class NotificationsTimeIntervalSpec
     {
         /// <summary>
+        /// Set to `True` to allow editing this resource from other sources (UI, API). Defaults to `False`, which locks the resource to Terraform management only.
+        /// </summary>
+        public readonly bool? DisableProvenance;
+        /// <summary>
         /// The name of the time interval.
         /// </summary>
         public readonly string Name;
@@ -25,10 +29,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
 
         [OutputConstructor]
         private NotificationsTimeIntervalSpec(
+            bool? disableProvenance,
+
             string name,
 
             ImmutableArray<Outputs.NotificationsTimeIntervalSpecTimeInterval> timeIntervals)
         {
+            DisableProvenance = disableProvenance;
             Name = name;
             TimeIntervals = timeIntervals;
         }

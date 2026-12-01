@@ -25,6 +25,7 @@ class ScheduleArgs:
                  enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
                  ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
                  ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
+                 labels: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: Optional[pulumi.Input['ScheduleSlackArgs']] = None,
@@ -37,6 +38,7 @@ class ScheduleArgs:
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
+        :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input['ScheduleSlackArgs'] slack: The Slack-specific settings for a schedule.
@@ -50,6 +52,8 @@ class ScheduleArgs:
             pulumi.set(__self__, "ical_url_overrides", ical_url_overrides)
         if ical_url_primary is not None:
             pulumi.set(__self__, "ical_url_primary", ical_url_primary)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if shifts is not None:
@@ -108,6 +112,18 @@ class ScheduleArgs:
     @ical_url_primary.setter
     def ical_url_primary(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "ical_url_primary", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
+        """
+        Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
+        pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
@@ -176,6 +192,7 @@ class _ScheduleState:
                  enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
                  ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
                  ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
+                 labels: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: Optional[pulumi.Input['ScheduleSlackArgs']] = None,
@@ -188,6 +205,7 @@ class _ScheduleState:
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
+        :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input['ScheduleSlackArgs'] slack: The Slack-specific settings for a schedule.
@@ -201,6 +219,8 @@ class _ScheduleState:
             pulumi.set(__self__, "ical_url_overrides", ical_url_overrides)
         if ical_url_primary is not None:
             pulumi.set(__self__, "ical_url_primary", ical_url_primary)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if shifts is not None:
@@ -249,6 +269,18 @@ class _ScheduleState:
     @ical_url_primary.setter
     def ical_url_primary(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "ical_url_primary", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
+        """
+        Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        """
+        return pulumi.get(self, "labels")
+
+    @labels.setter
+    def labels(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
+        pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
@@ -332,6 +364,7 @@ class Schedule(pulumi.CustomResource):
                  enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
                  ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
                  ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
+                 labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
@@ -354,6 +387,7 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']] slack: The Slack-specific settings for a schedule.
@@ -395,6 +429,7 @@ class Schedule(pulumi.CustomResource):
                  enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
                  ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
                  ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
+                 labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
                  shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
@@ -413,6 +448,7 @@ class Schedule(pulumi.CustomResource):
             __props__.__dict__["enable_web_overrides"] = enable_web_overrides
             __props__.__dict__["ical_url_overrides"] = ical_url_overrides
             __props__.__dict__["ical_url_primary"] = ical_url_primary
+            __props__.__dict__["labels"] = labels
             __props__.__dict__["name"] = name
             __props__.__dict__["shifts"] = shifts
             __props__.__dict__["slack"] = slack
@@ -434,6 +470,7 @@ class Schedule(pulumi.CustomResource):
             enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
             ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
             ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
+            labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
             name: Optional[pulumi.Input[_builtins.str]] = None,
             shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
             slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
@@ -450,6 +487,7 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']] slack: The Slack-specific settings for a schedule.
@@ -464,6 +502,7 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["enable_web_overrides"] = enable_web_overrides
         __props__.__dict__["ical_url_overrides"] = ical_url_overrides
         __props__.__dict__["ical_url_primary"] = ical_url_primary
+        __props__.__dict__["labels"] = labels
         __props__.__dict__["name"] = name
         __props__.__dict__["shifts"] = shifts
         __props__.__dict__["slack"] = slack
@@ -495,6 +534,14 @@ class Schedule(pulumi.CustomResource):
         The URL of the external calendar iCal file.
         """
         return pulumi.get(self, "ical_url_primary")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> pulumi.Output[Sequence['outputs.ScheduleLabel']]:
+        """
+        Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        """
+        return pulumi.get(self, "labels")
 
     @_builtins.property
     @pulumi.getter

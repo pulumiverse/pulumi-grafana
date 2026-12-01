@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Schedule{}
 	case "grafana:onCall/teamAccessManagement:TeamAccessManagement":
 		r = &TeamAccessManagement{}
+	case "grafana:onCall/teamHours:TeamHours":
+		r = &TeamHours{}
 	case "grafana:onCall/userNotificationRule:UserNotificationRule":
 		r = &UserNotificationRule{}
 	default:
@@ -90,6 +92,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"grafana",
 		"onCall/teamAccessManagement",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"onCall/teamHours",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

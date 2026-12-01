@@ -75,7 +75,7 @@ export class Escalation extends pulumi.CustomResource {
      */
     declare public readonly notifyOnCallFromSchedule: pulumi.Output<string | undefined>;
     /**
-     * The ID of a Team for a notify*team*members type step.
+     * The ID of a Team for a notify*team*members or pause*until*team_hours type step.
      */
     declare public readonly notifyToTeamMembers: pulumi.Output<string | undefined>;
     /**
@@ -103,7 +103,7 @@ export class Escalation extends pulumi.CustomResource {
      */
     declare public readonly severity: pulumi.Output<string | undefined>;
     /**
-     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident
+     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
      */
     declare public readonly type: pulumi.Output<string>;
 
@@ -206,7 +206,7 @@ export interface EscalationState {
      */
     notifyOnCallFromSchedule?: pulumi.Input<string>;
     /**
-     * The ID of a Team for a notify*team*members type step.
+     * The ID of a Team for a notify*team*members or pause*until*team_hours type step.
      */
     notifyToTeamMembers?: pulumi.Input<string>;
     /**
@@ -234,7 +234,7 @@ export interface EscalationState {
      */
     severity?: pulumi.Input<string>;
     /**
-     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident
+     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
      */
     type?: pulumi.Input<string>;
 }
@@ -276,7 +276,7 @@ export interface EscalationArgs {
      */
     notifyOnCallFromSchedule?: pulumi.Input<string>;
     /**
-     * The ID of a Team for a notify*team*members type step.
+     * The ID of a Team for a notify*team*members or pause*until*team_hours type step.
      */
     notifyToTeamMembers?: pulumi.Input<string>;
     /**
@@ -304,7 +304,7 @@ export interface EscalationArgs {
      */
     severity?: pulumi.Input<string>;
     /**
-     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident
+     * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
      */
     type: pulumi.Input<string>;
 }

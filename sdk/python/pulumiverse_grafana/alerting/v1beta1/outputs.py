@@ -4436,7 +4436,9 @@ class NotificationsTimeIntervalSpec(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "timeIntervals":
+        if key == "disableProvenance":
+            suggest = "disable_provenance"
+        elif key == "timeIntervals":
             suggest = "time_intervals"
 
         if suggest:
@@ -4452,12 +4454,16 @@ class NotificationsTimeIntervalSpec(dict):
 
     def __init__(__self__, *,
                  name: _builtins.str,
+                 disable_provenance: Optional[_builtins.bool] = None,
                  time_intervals: Optional[Sequence['outputs.NotificationsTimeIntervalSpecTimeInterval']] = None):
         """
         :param _builtins.str name: The name of the time interval.
+        :param _builtins.bool disable_provenance: Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
         :param Sequence['NotificationsTimeIntervalSpecTimeIntervalArgs'] time_intervals: A list of time interval definitions.
         """
         pulumi.set(__self__, "name", name)
+        if disable_provenance is not None:
+            pulumi.set(__self__, "disable_provenance", disable_provenance)
         if time_intervals is not None:
             pulumi.set(__self__, "time_intervals", time_intervals)
 
@@ -4468,6 +4474,14 @@ class NotificationsTimeIntervalSpec(dict):
         The name of the time interval.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="disableProvenance")
+    def disable_provenance(self) -> Optional[_builtins.bool]:
+        """
+        Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+        """
+        return pulumi.get(self, "disable_provenance")
 
     @_builtins.property
     @pulumi.getter(name="timeIntervals")

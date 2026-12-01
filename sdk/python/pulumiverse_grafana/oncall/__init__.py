@@ -24,6 +24,7 @@ from .outgoing_webhook import *
 from .route import *
 from .schedule import *
 from .team_access_management import *
+from .team_hours import *
 from .user_notification_rule import *
 from ._inputs import *
 from . import outputs

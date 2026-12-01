@@ -31,6 +31,14 @@ __all__ = [
     'McpServerGithubAppArgsDict',
     'SkillAllowedToolArgs',
     'SkillAllowedToolArgsDict',
+    'WatcherActionsArgs',
+    'WatcherActionsArgsDict',
+    'WatcherActionsInvestigationArgs',
+    'WatcherActionsInvestigationArgsDict',
+    'WatcherActionsSlackArgs',
+    'WatcherActionsSlackArgsDict',
+    'WatcherActionsSlackTargetArgs',
+    'WatcherActionsSlackTargetArgsDict',
 ]
 
 class AutomationNotificationsArgsDict(TypedDict):
@@ -566,5 +574,241 @@ class SkillAllowedToolArgs:
     @tool_name.setter
     def tool_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tool_name", value)
+
+
+class WatcherActionsArgsDict(TypedDict):
+    investigation: NotRequired[pulumi.Input['WatcherActionsInvestigationArgsDict']]
+    """
+    Assistant Investigation launched when the watcher escalates a critical finding.
+    """
+    slack: NotRequired[pulumi.Input['WatcherActionsSlackArgsDict']]
+    """
+    Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+    """
+
+@pulumi.input_type
+class WatcherActionsArgs:
+    def __init__(__self__, *,
+                 investigation: Optional[pulumi.Input['WatcherActionsInvestigationArgs']] = None,
+                 slack: Optional[pulumi.Input['WatcherActionsSlackArgs']] = None):
+        """
+        :param pulumi.Input['WatcherActionsInvestigationArgs'] investigation: Assistant Investigation launched when the watcher escalates a critical finding.
+        :param pulumi.Input['WatcherActionsSlackArgs'] slack: Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+        """
+        if investigation is not None:
+            pulumi.set(__self__, "investigation", investigation)
+        if slack is not None:
+            pulumi.set(__self__, "slack", slack)
+
+    @_builtins.property
+    @pulumi.getter
+    def investigation(self) -> Optional[pulumi.Input['WatcherActionsInvestigationArgs']]:
+        """
+        Assistant Investigation launched when the watcher escalates a critical finding.
+        """
+        return pulumi.get(self, "investigation")
+
+    @investigation.setter
+    def investigation(self, value: Optional[pulumi.Input['WatcherActionsInvestigationArgs']]):
+        pulumi.set(self, "investigation", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def slack(self) -> Optional[pulumi.Input['WatcherActionsSlackArgs']]:
+        """
+        Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+        """
+        return pulumi.get(self, "slack")
+
+    @slack.setter
+    def slack(self, value: Optional[pulumi.Input['WatcherActionsSlackArgs']]):
+        pulumi.set(self, "slack", value)
+
+
+class WatcherActionsInvestigationArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    """
+    Whether the watcher may launch an investigation.
+    """
+    team_names: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    """
+    Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+    """
+
+@pulumi.input_type
+class WatcherActionsInvestigationArgs:
+    def __init__(__self__, *,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 team_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether the watcher may launch an investigation.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_names: Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if team_names is not None:
+            pulumi.set(__self__, "team_names", team_names)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether the watcher may launch an investigation.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamNames")
+    def team_names(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+        """
+        return pulumi.get(self, "team_names")
+
+    @team_names.setter
+    def team_names(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "team_names", value)
+
+
+class WatcherActionsSlackArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    """
+    Whether the watcher may post to Slack.
+    """
+    target: NotRequired[pulumi.Input['WatcherActionsSlackTargetArgsDict']]
+    """
+    Where the watcher posts.
+    """
+
+@pulumi.input_type
+class WatcherActionsSlackArgs:
+    def __init__(__self__, *,
+                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
+                 target: Optional[pulumi.Input['WatcherActionsSlackTargetArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: Whether the watcher may post to Slack.
+        :param pulumi.Input['WatcherActionsSlackTargetArgs'] target: Where the watcher posts.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if target is not None:
+            pulumi.set(__self__, "target", target)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Whether the watcher may post to Slack.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> Optional[pulumi.Input['WatcherActionsSlackTargetArgs']]:
+        """
+        Where the watcher posts.
+        """
+        return pulumi.get(self, "target")
+
+    @target.setter
+    def target(self, value: Optional[pulumi.Input['WatcherActionsSlackTargetArgs']]):
+        pulumi.set(self, "target", value)
+
+
+class WatcherActionsSlackTargetArgsDict(TypedDict):
+    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    Slack channel ID. Required for a `channel` target.
+    """
+    team_id: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    Slack workspace (team) ID.
+    """
+    type: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    Target type. One of `channel` or `dm`. Required when a `target` block is present.
+    """
+    user_id: NotRequired[pulumi.Input[_builtins.str]]
+    """
+    Slack user ID. Required for a `dm` target.
+    """
+
+@pulumi.input_type
+class WatcherActionsSlackTargetArgs:
+    def __init__(__self__, *,
+                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 user_id: Optional[pulumi.Input[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] channel_id: Slack channel ID. Required for a `channel` target.
+        :param pulumi.Input[_builtins.str] team_id: Slack workspace (team) ID.
+        :param pulumi.Input[_builtins.str] type: Target type. One of `channel` or `dm`. Required when a `target` block is present.
+        :param pulumi.Input[_builtins.str] user_id: Slack user ID. Required for a `dm` target.
+        """
+        if channel_id is not None:
+            pulumi.set(__self__, "channel_id", channel_id)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="channelId")
+    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slack channel ID. Required for a `channel` target.
+        """
+        return pulumi.get(self, "channel_id")
+
+    @channel_id.setter
+    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "channel_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slack workspace (team) ID.
+        """
+        return pulumi.get(self, "team_id")
+
+    @team_id.setter
+    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "team_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Target type. One of `channel` or `dm`. Required when a `target` block is present.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+        """
+        Slack user ID. Required for a `dm` target.
+        """
+        return pulumi.get(self, "user_id")
+
+    @user_id.setter
+    def user_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+        pulumi.set(self, "user_id", value)
 
 
