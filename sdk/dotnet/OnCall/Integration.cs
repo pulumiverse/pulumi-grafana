@@ -24,6 +24,12 @@ namespace Pulumiverse.Grafana.OnCall
     public partial class Integration : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        /// </summary>
+        [Output("acknowledgeTimeout")]
+        public Output<int?> AcknowledgeTimeout { get; private set; } = null!;
+
+        /// <summary>
         /// The Default route for all alerts from the given integration
         /// </summary>
         [Output("defaultRoute")]
@@ -125,6 +131,12 @@ namespace Pulumiverse.Grafana.OnCall
     public sealed class IntegrationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        /// </summary>
+        [Input("acknowledgeTimeout")]
+        public Input<int>? AcknowledgeTimeout { get; set; }
+
+        /// <summary>
         /// The Default route for all alerts from the given integration
         /// </summary>
         [Input("defaultRoute", required: true)]
@@ -186,6 +198,12 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class IntegrationState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        /// </summary>
+        [Input("acknowledgeTimeout")]
+        public Input<int>? AcknowledgeTimeout { get; set; }
+
         /// <summary>
         /// The Default route for all alerts from the given integration
         /// </summary>

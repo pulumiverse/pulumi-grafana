@@ -28,6 +28,8 @@ type Schedule struct {
 	IcalUrlOverrides pulumi.StringPtrOutput `pulumi:"icalUrlOverrides"`
 	// The URL of the external calendar iCal file.
 	IcalUrlPrimary pulumi.StringPtrOutput `pulumi:"icalUrlPrimary"`
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels ScheduleLabelArrayOutput `pulumi:"labels"`
 	// The schedule's name.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The list of ID's of on-call shifts.
@@ -81,6 +83,8 @@ type scheduleState struct {
 	IcalUrlOverrides *string `pulumi:"icalUrlOverrides"`
 	// The URL of the external calendar iCal file.
 	IcalUrlPrimary *string `pulumi:"icalUrlPrimary"`
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels []ScheduleLabel `pulumi:"labels"`
 	// The schedule's name.
 	Name *string `pulumi:"name"`
 	// The list of ID's of on-call shifts.
@@ -102,6 +106,8 @@ type ScheduleState struct {
 	IcalUrlOverrides pulumi.StringPtrInput
 	// The URL of the external calendar iCal file.
 	IcalUrlPrimary pulumi.StringPtrInput
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels ScheduleLabelArrayInput
 	// The schedule's name.
 	Name pulumi.StringPtrInput
 	// The list of ID's of on-call shifts.
@@ -127,6 +133,8 @@ type scheduleArgs struct {
 	IcalUrlOverrides *string `pulumi:"icalUrlOverrides"`
 	// The URL of the external calendar iCal file.
 	IcalUrlPrimary *string `pulumi:"icalUrlPrimary"`
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels []ScheduleLabel `pulumi:"labels"`
 	// The schedule's name.
 	Name *string `pulumi:"name"`
 	// The list of ID's of on-call shifts.
@@ -149,6 +157,8 @@ type ScheduleArgs struct {
 	IcalUrlOverrides pulumi.StringPtrInput
 	// The URL of the external calendar iCal file.
 	IcalUrlPrimary pulumi.StringPtrInput
+	// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+	Labels ScheduleLabelArrayInput
 	// The schedule's name.
 	Name pulumi.StringPtrInput
 	// The list of ID's of on-call shifts.
@@ -263,6 +273,11 @@ func (o ScheduleOutput) IcalUrlOverrides() pulumi.StringPtrOutput {
 // The URL of the external calendar iCal file.
 func (o ScheduleOutput) IcalUrlPrimary() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringPtrOutput { return v.IcalUrlPrimary }).(pulumi.StringPtrOutput)
+}
+
+// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+func (o ScheduleOutput) Labels() ScheduleLabelArrayOutput {
+	return o.ApplyT(func(v *Schedule) ScheduleLabelArrayOutput { return v.Labels }).(ScheduleLabelArrayOutput)
 }
 
 // The schedule's name.

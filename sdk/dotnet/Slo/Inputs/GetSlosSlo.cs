@@ -26,6 +26,12 @@ namespace Pulumiverse.Grafana.Slo.Inputs
         }
 
         /// <summary>
+        /// UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+        /// </summary>
+        [Input("customDashboardUid", required: true)]
+        public string CustomDashboardUid { get; set; } = null!;
+
+        /// <summary>
         /// Description of the SLO.
         /// </summary>
         [Input("description", required: true)]

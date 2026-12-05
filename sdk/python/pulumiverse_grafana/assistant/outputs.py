@@ -24,6 +24,10 @@ __all__ = [
     'McpServerConfiguration',
     'McpServerGithubApp',
     'SkillAllowedTool',
+    'WatcherActions',
+    'WatcherActionsInvestigation',
+    'WatcherActionsSlack',
+    'WatcherActionsSlackTarget',
 ]
 
 @pulumi.output_type
@@ -474,5 +478,191 @@ class SkillAllowedTool(dict):
         MCP tool name.
         """
         return pulumi.get(self, "tool_name")
+
+
+@pulumi.output_type
+class WatcherActions(dict):
+    def __init__(__self__, *,
+                 investigation: Optional['outputs.WatcherActionsInvestigation'] = None,
+                 slack: Optional['outputs.WatcherActionsSlack'] = None):
+        """
+        :param 'WatcherActionsInvestigationArgs' investigation: Assistant Investigation launched when the watcher escalates a critical finding.
+        :param 'WatcherActionsSlackArgs' slack: Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+        """
+        if investigation is not None:
+            pulumi.set(__self__, "investigation", investigation)
+        if slack is not None:
+            pulumi.set(__self__, "slack", slack)
+
+    @_builtins.property
+    @pulumi.getter
+    def investigation(self) -> Optional['outputs.WatcherActionsInvestigation']:
+        """
+        Assistant Investigation launched when the watcher escalates a critical finding.
+        """
+        return pulumi.get(self, "investigation")
+
+    @_builtins.property
+    @pulumi.getter
+    def slack(self) -> Optional['outputs.WatcherActionsSlack']:
+        """
+        Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+        """
+        return pulumi.get(self, "slack")
+
+
+@pulumi.output_type
+class WatcherActionsInvestigation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "teamNames":
+            suggest = "team_names"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WatcherActionsInvestigation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WatcherActionsInvestigation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WatcherActionsInvestigation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 team_names: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.bool enabled: Whether the watcher may launch an investigation.
+        :param Sequence[_builtins.str] team_names: Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if team_names is not None:
+            pulumi.set(__self__, "team_names", team_names)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the watcher may launch an investigation.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="teamNames")
+    def team_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+        """
+        return pulumi.get(self, "team_names")
+
+
+@pulumi.output_type
+class WatcherActionsSlack(dict):
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 target: Optional['outputs.WatcherActionsSlackTarget'] = None):
+        """
+        :param _builtins.bool enabled: Whether the watcher may post to Slack.
+        :param 'WatcherActionsSlackTargetArgs' target: Where the watcher posts.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if target is not None:
+            pulumi.set(__self__, "target", target)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the watcher may post to Slack.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> Optional['outputs.WatcherActionsSlackTarget']:
+        """
+        Where the watcher posts.
+        """
+        return pulumi.get(self, "target")
+
+
+@pulumi.output_type
+class WatcherActionsSlackTarget(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "channelId":
+            suggest = "channel_id"
+        elif key == "teamId":
+            suggest = "team_id"
+        elif key == "userId":
+            suggest = "user_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in WatcherActionsSlackTarget. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        WatcherActionsSlackTarget.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        WatcherActionsSlackTarget.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channel_id: Optional[_builtins.str] = None,
+                 team_id: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 user_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str channel_id: Slack channel ID. Required for a `channel` target.
+        :param _builtins.str team_id: Slack workspace (team) ID.
+        :param _builtins.str type: Target type. One of `channel` or `dm`. Required when a `target` block is present.
+        :param _builtins.str user_id: Slack user ID. Required for a `dm` target.
+        """
+        if channel_id is not None:
+            pulumi.set(__self__, "channel_id", channel_id)
+        if team_id is not None:
+            pulumi.set(__self__, "team_id", team_id)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if user_id is not None:
+            pulumi.set(__self__, "user_id", user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="channelId")
+    def channel_id(self) -> Optional[_builtins.str]:
+        """
+        Slack channel ID. Required for a `channel` target.
+        """
+        return pulumi.get(self, "channel_id")
+
+    @_builtins.property
+    @pulumi.getter(name="teamId")
+    def team_id(self) -> Optional[_builtins.str]:
+        """
+        Slack workspace (team) ID.
+        """
+        return pulumi.get(self, "team_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Target type. One of `channel` or `dm`. Required when a `target` block is present.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> Optional[_builtins.str]:
+        """
+        Slack user ID. Required for a `dm` target.
+        """
+        return pulumi.get(self, "user_id")
 
 
