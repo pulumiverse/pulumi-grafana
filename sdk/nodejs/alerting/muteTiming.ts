@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * Manages Grafana Alerting mute timings.
  *
+ * > **Deprecated:** use `grafana.alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+ *
  * * Official documentation
  * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
  *
@@ -21,7 +23,6 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const myMuteTiming = new grafana.alerting.MuteTiming("my_mute_timing", {
- *     name: "My Mute Timing",
  *     intervals: [{
  *         times: [{
  *             start: "04:56",
@@ -45,6 +46,7 @@ import * as utilities from "../utilities";
  *         ],
  *         location: "America/New_York",
  *     }],
+ *     name: "My Mute Timing",
  * });
  * ```
  *

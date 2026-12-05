@@ -29,7 +29,7 @@ class AppArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: A list of allowed origins for CORS.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         :param pulumi.Input[_builtins.int] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
         """
@@ -68,7 +68,7 @@ class AppArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
-        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         """
         return pulumi.get(self, "settings")
 
@@ -117,7 +117,7 @@ class _AppState:
         :param pulumi.Input[_builtins.str] collector_endpoint: The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         :param pulumi.Input[_builtins.int] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         if allowed_origins is not None:
@@ -185,7 +185,7 @@ class _AppState:
     @pulumi.getter
     def settings(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         """
         return pulumi.get(self, "settings")
 
@@ -233,7 +233,7 @@ class App(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: A list of allowed origins for CORS.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         :param pulumi.Input[_builtins.int] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         ...
@@ -322,7 +322,7 @@ class App(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] collector_endpoint: The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         :param pulumi.Input[_builtins.int] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -373,7 +373,7 @@ class App(pulumi.CustomResource):
     @pulumi.getter
     def settings(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+        The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         """
         return pulumi.get(self, "settings")
 

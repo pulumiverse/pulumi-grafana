@@ -5,6 +5,1320 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface AppsNotificationsReceiverV1beta1Metadata {
+    /**
+     * Annotations of the resource.
+     */
+    annotations: {[key: string]: string};
+    /**
+     * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+     */
+    folderUid?: string;
+    /**
+     * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+     */
+    orgId?: number;
+    /**
+     * The unique identifier of the resource.
+     */
+    uid: string;
+    /**
+     * The full URL of the resource.
+     */
+    url: string;
+    /**
+     * The globally unique identifier of a resource, used by the API for tracking.
+     */
+    uuid: string;
+    /**
+     * The version of the resource.
+     */
+    version: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1Options {
+    /**
+     * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+     */
+    managerIdentity?: string;
+    /**
+     * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+     */
+    overwrite?: boolean;
+}
+
+export interface AppsNotificationsReceiverV1beta1Spec {
+    /**
+     * A Alertmanager integration, using version `v1` of its settings.
+     */
+    alertmanagerV1s?: outputs.AppsNotificationsReceiverV1beta1SpecAlertmanagerV1[];
+    /**
+     * A DingDing integration, using version `v1` of its settings.
+     */
+    dingdingV1s?: outputs.AppsNotificationsReceiverV1beta1SpecDingdingV1[];
+    /**
+     * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+     */
+    disableProvenance: boolean;
+    /**
+     * A Discord integration, using version `v1` of its settings.
+     */
+    discordV1s?: outputs.AppsNotificationsReceiverV1beta1SpecDiscordV1[];
+    /**
+     * A Email integration, using version `v1` of its settings.
+     */
+    emailV1s?: outputs.AppsNotificationsReceiverV1beta1SpecEmailV1[];
+    /**
+     * A Google Chat integration, using version `v1` of its settings.
+     */
+    googlechatV1s?: outputs.AppsNotificationsReceiverV1beta1SpecGooglechatV1[];
+    /**
+     * A Jira integration, using version `v1` of its settings.
+     */
+    jiraV1s?: outputs.AppsNotificationsReceiverV1beta1SpecJiraV1[];
+    /**
+     * A Kafka REST Proxy integration, using version `v1` of its settings.
+     */
+    kafkaV1s?: outputs.AppsNotificationsReceiverV1beta1SpecKafkaV1[];
+    /**
+     * A MQTT integration, using version `v1` of its settings.
+     */
+    mqttV1s?: outputs.AppsNotificationsReceiverV1beta1SpecMqttV1[];
+    /**
+     * A Grafana IRM integration, using version `v1` of its settings.
+     */
+    oncallV1s?: outputs.AppsNotificationsReceiverV1beta1SpecOncallV1[];
+    /**
+     * A OpsGenie integration, using version `v1` of its settings.
+     */
+    opsgenieV1s?: outputs.AppsNotificationsReceiverV1beta1SpecOpsgenieV1[];
+    /**
+     * A PagerDuty integration, using version `v1` of its settings.
+     */
+    pagerdutyV1s?: outputs.AppsNotificationsReceiverV1beta1SpecPagerdutyV1[];
+    /**
+     * A Pushover integration, using version `v1` of its settings.
+     */
+    pushoverV1s?: outputs.AppsNotificationsReceiverV1beta1SpecPushoverV1[];
+    /**
+     * A Sensu Go integration, using version `v1` of its settings.
+     */
+    sensugoV1s?: outputs.AppsNotificationsReceiverV1beta1SpecSensugoV1[];
+    /**
+     * A Slack integration, using version `v1` of its settings.
+     */
+    slackV1s?: outputs.AppsNotificationsReceiverV1beta1SpecSlackV1[];
+    /**
+     * A AWS SNS integration, using version `v1` of its settings.
+     */
+    snsV1s?: outputs.AppsNotificationsReceiverV1beta1SpecSnsV1[];
+    /**
+     * A Microsoft Teams integration, using version `v1` of its settings.
+     */
+    teamsV1s?: outputs.AppsNotificationsReceiverV1beta1SpecTeamsV1[];
+    /**
+     * A Telegram integration, using version `v1` of its settings.
+     */
+    telegramV1s?: outputs.AppsNotificationsReceiverV1beta1SpecTelegramV1[];
+    /**
+     * A Threema Gateway integration, using version `v1` of its settings.
+     */
+    threemaV1s?: outputs.AppsNotificationsReceiverV1beta1SpecThreemaV1[];
+    /**
+     * The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+     */
+    title: string;
+    /**
+     * A VictorOps integration, using version `v1` of its settings.
+     */
+    victoropsV1s?: outputs.AppsNotificationsReceiverV1beta1SpecVictoropsV1[];
+    /**
+     * A Cisco Webex Teams integration, using version `v1` of its settings.
+     */
+    webexV1s?: outputs.AppsNotificationsReceiverV1beta1SpecWebexV1[];
+    /**
+     * A Webhook integration, using version `v1` of its settings.
+     */
+    webhookV1s?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1[];
+    /**
+     * A WeCom integration, using version `v1` of its settings.
+     */
+    wecomV1s?: outputs.AppsNotificationsReceiverV1beta1SpecWecomV1[];
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecAlertmanagerV1 {
+    /**
+     * Basic Auth Password
+     */
+    basicAuthPassword?: string;
+    /**
+     * Basic Auth User
+     */
+    basicAuthUser?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecDingdingV1 {
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Custom DingDing message. You can use template variables.
+     */
+    message?: string;
+    /**
+     * Message Type. Usual values are `link`, `actionCard`.
+     */
+    messageType?: string;
+    /**
+     * Templated title of the message
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecDiscordV1 {
+    /**
+     * Avatar URL
+     */
+    avatarUrl?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Mention a group using @ or a user using <@ID> when notifying in a channel
+     */
+    message?: string;
+    /**
+     * Templated title of the message
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Webhook URL
+     */
+    url: string;
+    /**
+     * Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+     */
+    useDiscordUsername?: boolean;
+    /**
+     * Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.
+     */
+    useEmbedDescription?: boolean;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecEmailV1 {
+    /**
+     * You can enter multiple email addresses using a ";", "\n" or  "," separator
+     */
+    addresses: string[];
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Optional message. You can use templates to customize this field. Using a custom message will replace the default message
+     */
+    message?: string;
+    /**
+     * Send a single email to all recipients
+     */
+    singleEmail?: boolean;
+    /**
+     * Optional subject. You can use templates to customize this field
+     */
+    subject?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecGooglechatV1 {
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Hide open URL button
+     */
+    hideOpenButton?: boolean;
+    /**
+     * Hide version info
+     */
+    hideVersionInfo?: boolean;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Templated title of the message
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecJiraV1 {
+    /**
+     * Personal Access Token that is used as a bearer authorization header.
+     */
+    apiToken?: string;
+    /**
+     * Supported v2 or v3 APIs
+     */
+    apiUrl: string;
+    /**
+     * Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+     */
+    dedupKeyField?: string;
+    /**
+     * The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+     */
+    description?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Custom field data to set on the Jira issue.
+     */
+    fields?: {[key: string]: string};
+    /**
+     * The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+     */
+    issueType: string;
+    /**
+     * Labels to assign to the Jira issue. You can use templates to customize this field.
+     */
+    labels?: string[];
+    /**
+     * Password to use for Jira authentication.
+     */
+    password?: string;
+    /**
+     * The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+     */
+    priority?: string;
+    /**
+     * The project key associated with the relevant Jira project
+     */
+    project: string;
+    /**
+     * Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+     */
+    reopenDuration?: string;
+    /**
+     * Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+     */
+    reopenTransition?: string;
+    /**
+     * Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+     */
+    resolveTransition?: string;
+    /**
+     * The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+     */
+    summary?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Username to use for Jira authentication.
+     */
+    user?: string;
+    /**
+     * If reopen transition is defined, ignore issues with that resolution.
+     */
+    wontFixResolution?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecKafkaV1 {
+    /**
+     * The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+     */
+    apiVersion?: string;
+    /**
+     * v3 APIs require a clusterID to be specified.
+     */
+    clusterId?: string;
+    /**
+     * Templated description of the Kafka message
+     */
+    description?: string;
+    /**
+     * Custom details to include with the message. You can use template variables.
+     */
+    details?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * The password to use when making a call to the Kafka REST Proxy
+     */
+    password?: string;
+    /**
+     * Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka
+     */
+    restProxyUrl: string;
+    /**
+     * Topic
+     */
+    topic: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Username
+     */
+    username?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecMqttV1 {
+    /**
+     * The URL of the MQTT broker.
+     */
+    brokerUrl: string;
+    /**
+     * The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+     */
+    clientId?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * In 'json' Message format, sets the message field of the default JSON payload. In 'text' Message format, defines the entire payload.
+     */
+    message?: string;
+    /**
+     * If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+     */
+    messageFormat?: string;
+    /**
+     * The password to use when connecting to the MQTT broker.
+     */
+    password?: string;
+    /**
+     * The quality of service to use when sending the message.
+     */
+    qos?: string;
+    /**
+     * If set to true, the message will be retained by the broker.
+     */
+    retain?: boolean;
+    /**
+     * TLS configuration options
+     */
+    tlsConfig?: outputs.AppsNotificationsReceiverV1beta1SpecMqttV1TlsConfig;
+    /**
+     * The topic to which the message will be sent.
+     */
+    topic: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * The username to use when connecting to the MQTT broker.
+     */
+    username?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecMqttV1TlsConfig {
+    /**
+     * Certificate in PEM format to use when verifying the broker's certificate chain.
+     */
+    caCertificate?: string;
+    /**
+     * Client certificate in PEM format to use when connecting to the broker.
+     */
+    clientCertificate?: string;
+    /**
+     * Client key in PEM format to use when connecting to the broker.
+     */
+    clientKey?: string;
+    /**
+     * Do not verify the broker's certificate chain and host name.
+     */
+    insecureSkipVerify?: boolean;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecOncallV1 {
+    /**
+     * Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+     */
+    authorizationCredentials?: string;
+    /**
+     * Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+     */
+    authorizationScheme?: string;
+    /**
+     * HTTP Basic Authentication - Password
+     */
+    basicAuthPassword?: string;
+    /**
+     * HTTP Basic Authentication - Username
+     */
+    basicAuthUser?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * HTTP Method
+     */
+    httpMethod?: string;
+    /**
+     * Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+     */
+    maxAlerts?: number;
+    /**
+     * Custom message. You can use template variables.
+     */
+    message?: string;
+    /**
+     * Templated title of the message.
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecOpsgenieV1 {
+    /**
+     * API Key
+     */
+    apiKey: string;
+    /**
+     * Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to `true` when not set.
+     */
+    autoClose?: boolean;
+    /**
+     * A description of the incident.
+     */
+    description?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Alert text limited to 130 characters.
+     */
+    message?: string;
+    /**
+     * Allow the alert priority to be set using the ogPriority label. Defaults to `true` when not set.
+     */
+    overridePriority?: boolean;
+    /**
+     * If the API key belongs to a team, this field is ignored.
+     */
+    responders?: outputs.AppsNotificationsReceiverV1beta1SpecOpsgenieV1Responder[];
+    /**
+     * Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+     */
+    sendTagsAs?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Alert API URL
+     */
+    url?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecOpsgenieV1Responder {
+    /**
+     * ID of the responder. Must be specified if name and Username are empty.
+     */
+    id?: string;
+    /**
+     * Name of the responder. Must be specified if ID and Username are empty or if the type is 'teams'.
+     */
+    name?: string;
+    /**
+     * team, teams, user, escalation, schedule or a template
+     */
+    type: string;
+    /**
+     * User name of the responder. Must be specified if ID and Name are empty.
+     */
+    username?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecPagerdutyV1 {
+    /**
+     * The class/type of the event, for example 'ping failure' or 'cpu load'
+     */
+    class?: string;
+    /**
+     * The name of the monitoring client that is triggering this event. You can use templates
+     */
+    client?: string;
+    /**
+     * The URL of the monitoring client that is triggering this event. You can use templates
+     */
+    clientUrl?: string;
+    /**
+     * Component of the source machine that is responsible for the event, for example mysql or eth0
+     */
+    component?: string;
+    /**
+     * A set of arbitrary key/value pairs that provide further detail about the incident.
+     */
+    details?: {[key: string]: string};
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Logical grouping of components of a service, for example 'app-stack'
+     */
+    group?: string;
+    /**
+     * Integration Key
+     */
+    integrationKey: string;
+    /**
+     * Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+     */
+    severity?: string;
+    /**
+     * The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+     */
+    source?: string;
+    /**
+     * You can use templates for summary
+     */
+    summary?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * The URL to send API requests to
+     */
+    url?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecPushoverV1 {
+    /**
+     * API Token
+     */
+    apiToken: string;
+    /**
+     * Device(s) (optional)
+     */
+    device?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * How many seconds the alerting or OK notification will continue to be retried.
+     */
+    expire?: number;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * OK priority
+     */
+    okPriority?: number;
+    /**
+     * OK sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+     */
+    okSound?: string;
+    /**
+     * Alerting priority
+     */
+    priority?: number;
+    /**
+     * How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+     */
+    retry?: number;
+    /**
+     * Alerting sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+     */
+    sound?: string;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Upload an image with the notification. Defaults to `true` when not set.
+     */
+    uploadImage?: boolean;
+    /**
+     * User key(s)
+     */
+    userKey: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecSensugoV1 {
+    /**
+     * API key to auth to Sensu Go backend
+     */
+    apiKey: string;
+    /**
+     * Check name
+     */
+    check?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Proxy entity name
+     */
+    entity?: string;
+    /**
+     * Handler
+     */
+    handler?: string;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Namespace
+     */
+    namespace?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Backend URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecSlackV1 {
+    /**
+     * Templated color of the slack message
+     */
+    color?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+     */
+    endpointUrl?: string;
+    /**
+     * Templated footer of the slack message
+     */
+    footer?: string;
+    /**
+     * Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+     */
+    iconEmoji?: string;
+    /**
+     * Provide a URL to an image to use as the icon for the bot's message
+     */
+    iconUrl?: string;
+    /**
+     * Mention whole channel or just active members when notifying
+     */
+    mentionChannel?: string;
+    /**
+     * Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+     */
+    mentionGroups?: string;
+    /**
+     * Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+     */
+    mentionUsers?: string;
+    /**
+     * Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+     */
+    recipient?: string;
+    /**
+     * Body of the slack message
+     */
+    text?: string;
+    /**
+     * Templated title of the slack message
+     */
+    title?: string;
+    /**
+     * Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+     */
+    token?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Optionally provide a Slack incoming webhook URL for sending messages, in this case the token isn't necessary
+     */
+    url?: string;
+    /**
+     * Set the username for the bot's message
+     */
+    username?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecSnsV1 {
+    /**
+     * The Amazon SNS API URL
+     */
+    apiUrl?: string;
+    /**
+     * SNS message attributes
+     */
+    attributes?: {[key: string]: string};
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
+     */
+    message?: string;
+    /**
+     * Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+     */
+    phoneNumber?: string;
+    /**
+     * Configures AWS's Signature Verification 4 signing process to sign requests
+     */
+    sigv4?: outputs.AppsNotificationsReceiverV1beta1SpecSnsV1Sigv4;
+    /**
+     * Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
+     */
+    subject?: string;
+    /**
+     * The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+     */
+    targetArn?: string;
+    /**
+     * If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+     */
+    topicArn?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecSnsV1Sigv4 {
+    /**
+     * The AWS API access key.
+     */
+    accessKey?: string;
+    /**
+     * Named AWS profile used to authenticate
+     */
+    profile?: string;
+    /**
+     * The AWS region. If blank, the region from the default credentials chain is used.
+     */
+    region?: string;
+    /**
+     * AWS Role ARN, an alternative to using AWS API keys
+     */
+    roleArn?: string;
+    /**
+     * The AWS API secret key.
+     */
+    secretKey?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecTeamsV1 {
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Section title for the Teams message. Leave blank for none.
+     */
+    sectionTitle?: string;
+    /**
+     * Templated title of the Teams message.
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecTelegramV1 {
+    /**
+     * Integer Telegram Chat Identifier
+     */
+    chatId: string;
+    /**
+     * Sends the message silently. Users will receive a notification with no sound.
+     */
+    disableNotifications?: boolean;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Disables link previews for links in this message
+     */
+    disableWebPagePreview?: boolean;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Integer Telegram Message Thread Identifier
+     */
+    messageThreadId?: string;
+    /**
+     * Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+     */
+    parseMode?: string;
+    /**
+     * Protects the contents of the sent message from forwarding and saving
+     */
+    protectContent?: boolean;
+    /**
+     * BOT API Token
+     */
+    token: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecThreemaV1 {
+    /**
+     * Your Threema Gateway API secret.
+     */
+    apiSecret: string;
+    /**
+     * Templated description of the message.
+     */
+    description?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Your 8 character Threema Gateway Basic ID (starting with a *).
+     */
+    gatewayId: string;
+    /**
+     * The 8 character Threema ID that should receive the alerts.
+     */
+    recipientId: string;
+    /**
+     * Templated title of the message.
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecVictoropsV1 {
+    /**
+     * Templated description of the message
+     */
+    description?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Message Type. Usual values are `CRITICAL`, `WARNING`.
+     */
+    messageType?: string;
+    /**
+     * Templated title to display
+     */
+    title?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebexV1 {
+    /**
+     * API endpoint at which we'll send webhooks to.
+     */
+    apiUrl?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Notification template to use. Markdown is supported.
+     */
+    message?: string;
+    /**
+     * The room ID to send messages to.
+     */
+    roomId: string;
+    /**
+     * Non-expiring access token of the bot that will post messages on our behalf.
+     */
+    token: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1 {
+    /**
+     * Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+     */
+    authorizationCredentials?: string;
+    /**
+     * Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+     */
+    authorizationScheme?: string;
+    /**
+     * HTTP Basic Authentication - Password
+     */
+    basicAuthPassword?: string;
+    /**
+     * HTTP Basic Authentication - Username
+     */
+    basicAuthUser?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Optionally provide extra headers to be used in the request.
+     */
+    headers?: {[key: string]: string};
+    /**
+     * HMAC signature configuration options
+     */
+    hmacConfig?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1HmacConfig;
+    /**
+     * Common HTTP client options.
+     */
+    httpConfig?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfig;
+    /**
+     * HTTP Method
+     */
+    httpMethod?: string;
+    /**
+     * Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+     */
+    maxAlerts?: number;
+    /**
+     * Templated message to be used in the payload's "message" field.
+     */
+    message?: string;
+    /**
+     * Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+     */
+    payload?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1Payload;
+    /**
+     * Templated title of the message.
+     */
+    title?: string;
+    /**
+     * TLS configuration options
+     */
+    tlsConfig?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1TlsConfig;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * URL
+     */
+    url: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1HmacConfig {
+    /**
+     * The header in which the HMAC signature will be included.
+     */
+    header?: string;
+    /**
+     * Secret Required when the block is set.
+     */
+    secret?: string;
+    /**
+     * If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+     */
+    timestampHeader?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfig {
+    /**
+     * OAuth2 configuration options
+     */
+    oauth2?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2 {
+    /**
+     * Client ID to use when authenticating. Required when the block is set.
+     */
+    clientId?: string;
+    /**
+     * Client secret to use when authenticating. Required when the block is set.
+     */
+    clientSecret?: string;
+    /**
+     * Optional parameters to append to the access token request.
+     */
+    endpointParams?: {[key: string]: string};
+    /**
+     * Optional proxy configuration.
+     */
+    proxyConfig?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2ProxyConfig;
+    /**
+     * Optional scopes to request when obtaining an access token.
+     */
+    scopes?: string[];
+    /**
+     * Optional TLS configuration options for OAuth2 requests.
+     */
+    tlsConfig?: outputs.AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2TlsConfig;
+    /**
+     * URL for the access token endpoint. Required when the block is set.
+     */
+    tokenUrl?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2ProxyConfig {
+    /**
+     * Comma-separated list of addresses that should not use a proxy.
+     */
+    noProxy?: string;
+    /**
+     * Optional headers to send to proxies during CONNECT requests.
+     */
+    proxyConnectHeader?: {[key: string]: string};
+    /**
+     * Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+     */
+    proxyFromEnvironment?: boolean;
+    /**
+     * HTTP proxy server to use to connect to the targets.
+     */
+    proxyUrl?: string;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1HttpConfigOauth2TlsConfig {
+    /**
+     * Certificate in PEM format to use when verifying the server's certificate chain.
+     */
+    caCertificate?: string;
+    /**
+     * Client certificate in PEM format to use when connecting to the server.
+     */
+    clientCertificate?: string;
+    /**
+     * Client key in PEM format to use when connecting to the server.
+     */
+    clientKey?: string;
+    /**
+     * Do not verify the server's certificate chain and host name.
+     */
+    insecureSkipVerify?: boolean;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1Payload {
+    /**
+     * Custom payload template. Required when the block is set.
+     */
+    template?: string;
+    /**
+     * Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+     */
+    vars?: {[key: string]: string};
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWebhookV1TlsConfig {
+    /**
+     * Certificate in PEM format to use when verifying the server's certificate chain.
+     */
+    caCertificate?: string;
+    /**
+     * Client certificate in PEM format to use when connecting to the server.
+     */
+    clientCertificate?: string;
+    /**
+     * Client key in PEM format to use when connecting to the server.
+     */
+    clientKey?: string;
+    /**
+     * Do not verify the server's certificate chain and host name.
+     */
+    insecureSkipVerify?: boolean;
+}
+
+export interface AppsNotificationsReceiverV1beta1SpecWecomV1 {
+    /**
+     * Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+     */
+    agentId?: string;
+    /**
+     * Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+     */
+    corpId?: string;
+    /**
+     * Whether to disable sending resolve messages. Defaults to `false`.
+     */
+    disableResolveMessage: boolean;
+    /**
+     * Override the default WeCom API endpoint
+     */
+    endpointUrl?: string;
+    /**
+     * Custom WeCom message. You can use template variables.
+     */
+    message?: string;
+    /**
+     * Message Type
+     */
+    msgType?: string;
+    /**
+     * Required if using APIAPP
+     */
+    secret?: string;
+    /**
+     * Templated title of the message
+     */
+    title?: string;
+    /**
+     * To User
+     */
+    toUser?: string;
+    /**
+     * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+     */
+    uid: string;
+    /**
+     * Required if using GroupRobot
+     */
+    url?: string;
+}
+
+export interface AppsNotificationsTemplategroupV1beta1Metadata {
+    /**
+     * Annotations of the resource.
+     */
+    annotations: {[key: string]: string};
+    /**
+     * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+     */
+    folderUid?: string;
+    /**
+     * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+     */
+    orgId?: number;
+    /**
+     * The unique identifier of the resource.
+     */
+    uid: string;
+    /**
+     * The full URL of the resource.
+     */
+    url: string;
+    /**
+     * The globally unique identifier of a resource, used by the API for tracking.
+     */
+    uuid: string;
+    /**
+     * The version of the resource.
+     */
+    version: string;
+}
+
+export interface AppsNotificationsTemplategroupV1beta1Options {
+    /**
+     * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+     */
+    managerIdentity?: string;
+    /**
+     * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+     */
+    overwrite?: boolean;
+}
+
+export interface AppsNotificationsTemplategroupV1beta1Spec {
+    /**
+     * The notification template definitions, containing one or more Go template `define` blocks.
+     */
+    content: string;
+    /**
+     * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+     */
+    disableProvenance: boolean;
+    /**
+     * The display name of the notification template group.
+     */
+    title: string;
+}
+
 export namespace agento11y {
     export interface HookRuleRedact {
         /**
@@ -3952,6 +5266,10 @@ export namespace alerting {
 
         export interface NotificationsTimeIntervalSpec {
             /**
+             * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+             */
+            disableProvenance: boolean;
+            /**
              * The name of the time interval.
              */
             name: string;
@@ -5383,6 +6701,58 @@ export namespace assistant {
          * MCP tool name.
          */
         toolName: string;
+    }
+
+    export interface WatcherActions {
+        /**
+         * Assistant Investigation launched when the watcher escalates a critical finding.
+         */
+        investigation?: outputs.assistant.WatcherActionsInvestigation;
+        /**
+         * Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+         */
+        slack?: outputs.assistant.WatcherActionsSlack;
+    }
+
+    export interface WatcherActionsInvestigation {
+        /**
+         * Whether the watcher may launch an investigation.
+         */
+        enabled: boolean;
+        /**
+         * Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+         */
+        teamNames?: string[];
+    }
+
+    export interface WatcherActionsSlack {
+        /**
+         * Whether the watcher may post to Slack.
+         */
+        enabled: boolean;
+        /**
+         * Where the watcher posts.
+         */
+        target?: outputs.assistant.WatcherActionsSlackTarget;
+    }
+
+    export interface WatcherActionsSlackTarget {
+        /**
+         * Slack channel ID. Required for a `channel` target.
+         */
+        channelId?: string;
+        /**
+         * Slack workspace (team) ID.
+         */
+        teamId?: string;
+        /**
+         * Target type. One of `channel` or `dm`. Required when a `target` block is present.
+         */
+        type?: string;
+        /**
+         * Slack user ID. Required for a `dm` target.
+         */
+        userId?: string;
     }
 
 }
@@ -7042,6 +8412,11 @@ export namespace onCall {
         id?: string;
     }
 
+    export interface ScheduleLabel {
+        key: string;
+        value: string;
+    }
+
     export interface ScheduleSlack {
         /**
          * Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
@@ -7051,6 +8426,118 @@ export namespace onCall {
          * Slack user group id. Members of user group will be updated when on-call users change.
          */
         userGroupId?: string;
+    }
+
+    export interface TeamHoursInterval {
+        /**
+         * A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        fridays?: outputs.onCall.TeamHoursIntervalFriday[];
+        /**
+         * A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        mondays?: outputs.onCall.TeamHoursIntervalMonday[];
+        /**
+         * Name of the interval, up to 100 characters.
+         */
+        name: string;
+        /**
+         * A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        saturdays?: outputs.onCall.TeamHoursIntervalSaturday[];
+        /**
+         * A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        sundays?: outputs.onCall.TeamHoursIntervalSunday[];
+        /**
+         * A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        thursdays?: outputs.onCall.TeamHoursIntervalThursday[];
+        /**
+         * A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        tuesdays?: outputs.onCall.TeamHoursIntervalTuesday[];
+        /**
+         * A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        wednesdays?: outputs.onCall.TeamHoursIntervalWednesday[];
+    }
+
+    export interface TeamHoursIntervalFriday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalMonday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalSaturday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalSunday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalThursday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalTuesday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
+    }
+
+    export interface TeamHoursIntervalWednesday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: string;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: string;
     }
 
 }
@@ -7697,6 +9184,10 @@ export namespace slo {
          * Alerting configuration for the SLO.
          */
         alertings?: outputs.slo.GetSlosSloAlerting[];
+        /**
+         * UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+         */
+        customDashboardUid: string;
         /**
          * Description of the SLO.
          */

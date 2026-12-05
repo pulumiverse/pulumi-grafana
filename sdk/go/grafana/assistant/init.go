@@ -33,6 +33,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Skill{}
 	case "grafana:assistant/termsAcceptance:TermsAcceptance":
 		r = &TermsAcceptance{}
+	case "grafana:assistant/watcher:Watcher":
+		r = &Watcher{}
+	case "grafana:assistant/watcherCalibration:WatcherCalibration":
+		r = &WatcherCalibration{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -74,6 +78,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"grafana",
 		"assistant/termsAcceptance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"assistant/watcher",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"assistant/watcherCalibration",
 		&module{version},
 	)
 }

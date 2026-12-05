@@ -13,6 +13,8 @@ import (
 
 // Manages Grafana Alerting contact points.
 //
+// > **Deprecated:** use `AppsNotificationsReceiverV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+//
 // * Official documentation
 // * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
 //
@@ -33,7 +35,6 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewContactPoint(ctx, "my_contact_point", &alerting.ContactPointArgs{
-//				Name: pulumi.String("My Contact Point"),
 //				Emails: alerting.ContactPointEmailArray{
 //					&alerting.ContactPointEmailArgs{
 //						Addresses: pulumi.StringArray{
@@ -46,6 +47,7 @@ import (
 //						DisableResolveMessage: pulumi.Bool(false),
 //					},
 //				},
+//				Name: pulumi.String("My Contact Point"),
 //			})
 //			if err != nil {
 //				return err

@@ -2790,6 +2790,106 @@ func (o RouteTelegramPtrOutput) Id() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ScheduleLabel struct {
+	Key   string `pulumi:"key"`
+	Value string `pulumi:"value"`
+}
+
+// ScheduleLabelInput is an input type that accepts ScheduleLabelArgs and ScheduleLabelOutput values.
+// You can construct a concrete instance of `ScheduleLabelInput` via:
+//
+//	ScheduleLabelArgs{...}
+type ScheduleLabelInput interface {
+	pulumi.Input
+
+	ToScheduleLabelOutput() ScheduleLabelOutput
+	ToScheduleLabelOutputWithContext(context.Context) ScheduleLabelOutput
+}
+
+type ScheduleLabelArgs struct {
+	Key   pulumi.StringInput `pulumi:"key"`
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (ScheduleLabelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleLabel)(nil)).Elem()
+}
+
+func (i ScheduleLabelArgs) ToScheduleLabelOutput() ScheduleLabelOutput {
+	return i.ToScheduleLabelOutputWithContext(context.Background())
+}
+
+func (i ScheduleLabelArgs) ToScheduleLabelOutputWithContext(ctx context.Context) ScheduleLabelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleLabelOutput)
+}
+
+// ScheduleLabelArrayInput is an input type that accepts ScheduleLabelArray and ScheduleLabelArrayOutput values.
+// You can construct a concrete instance of `ScheduleLabelArrayInput` via:
+//
+//	ScheduleLabelArray{ ScheduleLabelArgs{...} }
+type ScheduleLabelArrayInput interface {
+	pulumi.Input
+
+	ToScheduleLabelArrayOutput() ScheduleLabelArrayOutput
+	ToScheduleLabelArrayOutputWithContext(context.Context) ScheduleLabelArrayOutput
+}
+
+type ScheduleLabelArray []ScheduleLabelInput
+
+func (ScheduleLabelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ScheduleLabel)(nil)).Elem()
+}
+
+func (i ScheduleLabelArray) ToScheduleLabelArrayOutput() ScheduleLabelArrayOutput {
+	return i.ToScheduleLabelArrayOutputWithContext(context.Background())
+}
+
+func (i ScheduleLabelArray) ToScheduleLabelArrayOutputWithContext(ctx context.Context) ScheduleLabelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleLabelArrayOutput)
+}
+
+type ScheduleLabelOutput struct{ *pulumi.OutputState }
+
+func (ScheduleLabelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleLabel)(nil)).Elem()
+}
+
+func (o ScheduleLabelOutput) ToScheduleLabelOutput() ScheduleLabelOutput {
+	return o
+}
+
+func (o ScheduleLabelOutput) ToScheduleLabelOutputWithContext(ctx context.Context) ScheduleLabelOutput {
+	return o
+}
+
+func (o ScheduleLabelOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v ScheduleLabel) string { return v.Key }).(pulumi.StringOutput)
+}
+
+func (o ScheduleLabelOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v ScheduleLabel) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type ScheduleLabelArrayOutput struct{ *pulumi.OutputState }
+
+func (ScheduleLabelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ScheduleLabel)(nil)).Elem()
+}
+
+func (o ScheduleLabelArrayOutput) ToScheduleLabelArrayOutput() ScheduleLabelArrayOutput {
+	return o
+}
+
+func (o ScheduleLabelArrayOutput) ToScheduleLabelArrayOutputWithContext(ctx context.Context) ScheduleLabelArrayOutput {
+	return o
+}
+
+func (o ScheduleLabelArrayOutput) Index(i pulumi.IntInput) ScheduleLabelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ScheduleLabel {
+		return vs[0].([]ScheduleLabel)[vs[1].(int)]
+	}).(ScheduleLabelOutput)
+}
+
 type ScheduleSlack struct {
 	// Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
 	ChannelId *string `pulumi:"channelId"`
@@ -2946,6 +3046,908 @@ func (o ScheduleSlackPtrOutput) UserGroupId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type TeamHoursInterval struct {
+	// A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Fridays []TeamHoursIntervalFriday `pulumi:"fridays"`
+	// A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Mondays []TeamHoursIntervalMonday `pulumi:"mondays"`
+	// Name of the interval, up to 100 characters.
+	Name string `pulumi:"name"`
+	// A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Saturdays []TeamHoursIntervalSaturday `pulumi:"saturdays"`
+	// A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Sundays []TeamHoursIntervalSunday `pulumi:"sundays"`
+	// A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Thursdays []TeamHoursIntervalThursday `pulumi:"thursdays"`
+	// A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Tuesdays []TeamHoursIntervalTuesday `pulumi:"tuesdays"`
+	// A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Wednesdays []TeamHoursIntervalWednesday `pulumi:"wednesdays"`
+}
+
+// TeamHoursIntervalInput is an input type that accepts TeamHoursIntervalArgs and TeamHoursIntervalOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalInput` via:
+//
+//	TeamHoursIntervalArgs{...}
+type TeamHoursIntervalInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalOutput() TeamHoursIntervalOutput
+	ToTeamHoursIntervalOutputWithContext(context.Context) TeamHoursIntervalOutput
+}
+
+type TeamHoursIntervalArgs struct {
+	// A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Fridays TeamHoursIntervalFridayArrayInput `pulumi:"fridays"`
+	// A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Mondays TeamHoursIntervalMondayArrayInput `pulumi:"mondays"`
+	// Name of the interval, up to 100 characters.
+	Name pulumi.StringInput `pulumi:"name"`
+	// A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Saturdays TeamHoursIntervalSaturdayArrayInput `pulumi:"saturdays"`
+	// A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Sundays TeamHoursIntervalSundayArrayInput `pulumi:"sundays"`
+	// A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Thursdays TeamHoursIntervalThursdayArrayInput `pulumi:"thursdays"`
+	// A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Tuesdays TeamHoursIntervalTuesdayArrayInput `pulumi:"tuesdays"`
+	// A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+	Wednesdays TeamHoursIntervalWednesdayArrayInput `pulumi:"wednesdays"`
+}
+
+func (TeamHoursIntervalArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursInterval)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalArgs) ToTeamHoursIntervalOutput() TeamHoursIntervalOutput {
+	return i.ToTeamHoursIntervalOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalArgs) ToTeamHoursIntervalOutputWithContext(ctx context.Context) TeamHoursIntervalOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalOutput)
+}
+
+// TeamHoursIntervalArrayInput is an input type that accepts TeamHoursIntervalArray and TeamHoursIntervalArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalArrayInput` via:
+//
+//	TeamHoursIntervalArray{ TeamHoursIntervalArgs{...} }
+type TeamHoursIntervalArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalArrayOutput() TeamHoursIntervalArrayOutput
+	ToTeamHoursIntervalArrayOutputWithContext(context.Context) TeamHoursIntervalArrayOutput
+}
+
+type TeamHoursIntervalArray []TeamHoursIntervalInput
+
+func (TeamHoursIntervalArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursInterval)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalArray) ToTeamHoursIntervalArrayOutput() TeamHoursIntervalArrayOutput {
+	return i.ToTeamHoursIntervalArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalArray) ToTeamHoursIntervalArrayOutputWithContext(ctx context.Context) TeamHoursIntervalArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalArrayOutput)
+}
+
+type TeamHoursIntervalOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursInterval)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalOutput) ToTeamHoursIntervalOutput() TeamHoursIntervalOutput {
+	return o
+}
+
+func (o TeamHoursIntervalOutput) ToTeamHoursIntervalOutputWithContext(ctx context.Context) TeamHoursIntervalOutput {
+	return o
+}
+
+// A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Fridays() TeamHoursIntervalFridayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalFriday { return v.Fridays }).(TeamHoursIntervalFridayArrayOutput)
+}
+
+// A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Mondays() TeamHoursIntervalMondayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalMonday { return v.Mondays }).(TeamHoursIntervalMondayArrayOutput)
+}
+
+// Name of the interval, up to 100 characters.
+func (o TeamHoursIntervalOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursInterval) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Saturdays() TeamHoursIntervalSaturdayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalSaturday { return v.Saturdays }).(TeamHoursIntervalSaturdayArrayOutput)
+}
+
+// A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Sundays() TeamHoursIntervalSundayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalSunday { return v.Sundays }).(TeamHoursIntervalSundayArrayOutput)
+}
+
+// A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Thursdays() TeamHoursIntervalThursdayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalThursday { return v.Thursdays }).(TeamHoursIntervalThursdayArrayOutput)
+}
+
+// A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Tuesdays() TeamHoursIntervalTuesdayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalTuesday { return v.Tuesdays }).(TeamHoursIntervalTuesdayArrayOutput)
+}
+
+// A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+func (o TeamHoursIntervalOutput) Wednesdays() TeamHoursIntervalWednesdayArrayOutput {
+	return o.ApplyT(func(v TeamHoursInterval) []TeamHoursIntervalWednesday { return v.Wednesdays }).(TeamHoursIntervalWednesdayArrayOutput)
+}
+
+type TeamHoursIntervalArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursInterval)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalArrayOutput) ToTeamHoursIntervalArrayOutput() TeamHoursIntervalArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalArrayOutput) ToTeamHoursIntervalArrayOutputWithContext(ctx context.Context) TeamHoursIntervalArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursInterval {
+		return vs[0].([]TeamHoursInterval)[vs[1].(int)]
+	}).(TeamHoursIntervalOutput)
+}
+
+type TeamHoursIntervalFriday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalFridayInput is an input type that accepts TeamHoursIntervalFridayArgs and TeamHoursIntervalFridayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalFridayInput` via:
+//
+//	TeamHoursIntervalFridayArgs{...}
+type TeamHoursIntervalFridayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalFridayOutput() TeamHoursIntervalFridayOutput
+	ToTeamHoursIntervalFridayOutputWithContext(context.Context) TeamHoursIntervalFridayOutput
+}
+
+type TeamHoursIntervalFridayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalFridayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalFriday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalFridayArgs) ToTeamHoursIntervalFridayOutput() TeamHoursIntervalFridayOutput {
+	return i.ToTeamHoursIntervalFridayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalFridayArgs) ToTeamHoursIntervalFridayOutputWithContext(ctx context.Context) TeamHoursIntervalFridayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalFridayOutput)
+}
+
+// TeamHoursIntervalFridayArrayInput is an input type that accepts TeamHoursIntervalFridayArray and TeamHoursIntervalFridayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalFridayArrayInput` via:
+//
+//	TeamHoursIntervalFridayArray{ TeamHoursIntervalFridayArgs{...} }
+type TeamHoursIntervalFridayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalFridayArrayOutput() TeamHoursIntervalFridayArrayOutput
+	ToTeamHoursIntervalFridayArrayOutputWithContext(context.Context) TeamHoursIntervalFridayArrayOutput
+}
+
+type TeamHoursIntervalFridayArray []TeamHoursIntervalFridayInput
+
+func (TeamHoursIntervalFridayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalFriday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalFridayArray) ToTeamHoursIntervalFridayArrayOutput() TeamHoursIntervalFridayArrayOutput {
+	return i.ToTeamHoursIntervalFridayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalFridayArray) ToTeamHoursIntervalFridayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalFridayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalFridayArrayOutput)
+}
+
+type TeamHoursIntervalFridayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalFridayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalFriday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalFridayOutput) ToTeamHoursIntervalFridayOutput() TeamHoursIntervalFridayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalFridayOutput) ToTeamHoursIntervalFridayOutputWithContext(ctx context.Context) TeamHoursIntervalFridayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalFridayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalFriday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalFridayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalFriday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalFridayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalFridayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalFriday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalFridayArrayOutput) ToTeamHoursIntervalFridayArrayOutput() TeamHoursIntervalFridayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalFridayArrayOutput) ToTeamHoursIntervalFridayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalFridayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalFridayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalFridayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalFriday {
+		return vs[0].([]TeamHoursIntervalFriday)[vs[1].(int)]
+	}).(TeamHoursIntervalFridayOutput)
+}
+
+type TeamHoursIntervalMonday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalMondayInput is an input type that accepts TeamHoursIntervalMondayArgs and TeamHoursIntervalMondayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalMondayInput` via:
+//
+//	TeamHoursIntervalMondayArgs{...}
+type TeamHoursIntervalMondayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalMondayOutput() TeamHoursIntervalMondayOutput
+	ToTeamHoursIntervalMondayOutputWithContext(context.Context) TeamHoursIntervalMondayOutput
+}
+
+type TeamHoursIntervalMondayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalMondayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalMonday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalMondayArgs) ToTeamHoursIntervalMondayOutput() TeamHoursIntervalMondayOutput {
+	return i.ToTeamHoursIntervalMondayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalMondayArgs) ToTeamHoursIntervalMondayOutputWithContext(ctx context.Context) TeamHoursIntervalMondayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalMondayOutput)
+}
+
+// TeamHoursIntervalMondayArrayInput is an input type that accepts TeamHoursIntervalMondayArray and TeamHoursIntervalMondayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalMondayArrayInput` via:
+//
+//	TeamHoursIntervalMondayArray{ TeamHoursIntervalMondayArgs{...} }
+type TeamHoursIntervalMondayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalMondayArrayOutput() TeamHoursIntervalMondayArrayOutput
+	ToTeamHoursIntervalMondayArrayOutputWithContext(context.Context) TeamHoursIntervalMondayArrayOutput
+}
+
+type TeamHoursIntervalMondayArray []TeamHoursIntervalMondayInput
+
+func (TeamHoursIntervalMondayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalMonday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalMondayArray) ToTeamHoursIntervalMondayArrayOutput() TeamHoursIntervalMondayArrayOutput {
+	return i.ToTeamHoursIntervalMondayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalMondayArray) ToTeamHoursIntervalMondayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalMondayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalMondayArrayOutput)
+}
+
+type TeamHoursIntervalMondayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalMondayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalMonday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalMondayOutput) ToTeamHoursIntervalMondayOutput() TeamHoursIntervalMondayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalMondayOutput) ToTeamHoursIntervalMondayOutputWithContext(ctx context.Context) TeamHoursIntervalMondayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalMondayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalMonday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalMondayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalMonday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalMondayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalMondayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalMonday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalMondayArrayOutput) ToTeamHoursIntervalMondayArrayOutput() TeamHoursIntervalMondayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalMondayArrayOutput) ToTeamHoursIntervalMondayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalMondayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalMondayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalMondayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalMonday {
+		return vs[0].([]TeamHoursIntervalMonday)[vs[1].(int)]
+	}).(TeamHoursIntervalMondayOutput)
+}
+
+type TeamHoursIntervalSaturday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalSaturdayInput is an input type that accepts TeamHoursIntervalSaturdayArgs and TeamHoursIntervalSaturdayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalSaturdayInput` via:
+//
+//	TeamHoursIntervalSaturdayArgs{...}
+type TeamHoursIntervalSaturdayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalSaturdayOutput() TeamHoursIntervalSaturdayOutput
+	ToTeamHoursIntervalSaturdayOutputWithContext(context.Context) TeamHoursIntervalSaturdayOutput
+}
+
+type TeamHoursIntervalSaturdayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalSaturdayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalSaturday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalSaturdayArgs) ToTeamHoursIntervalSaturdayOutput() TeamHoursIntervalSaturdayOutput {
+	return i.ToTeamHoursIntervalSaturdayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalSaturdayArgs) ToTeamHoursIntervalSaturdayOutputWithContext(ctx context.Context) TeamHoursIntervalSaturdayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalSaturdayOutput)
+}
+
+// TeamHoursIntervalSaturdayArrayInput is an input type that accepts TeamHoursIntervalSaturdayArray and TeamHoursIntervalSaturdayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalSaturdayArrayInput` via:
+//
+//	TeamHoursIntervalSaturdayArray{ TeamHoursIntervalSaturdayArgs{...} }
+type TeamHoursIntervalSaturdayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalSaturdayArrayOutput() TeamHoursIntervalSaturdayArrayOutput
+	ToTeamHoursIntervalSaturdayArrayOutputWithContext(context.Context) TeamHoursIntervalSaturdayArrayOutput
+}
+
+type TeamHoursIntervalSaturdayArray []TeamHoursIntervalSaturdayInput
+
+func (TeamHoursIntervalSaturdayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalSaturday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalSaturdayArray) ToTeamHoursIntervalSaturdayArrayOutput() TeamHoursIntervalSaturdayArrayOutput {
+	return i.ToTeamHoursIntervalSaturdayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalSaturdayArray) ToTeamHoursIntervalSaturdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalSaturdayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalSaturdayArrayOutput)
+}
+
+type TeamHoursIntervalSaturdayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalSaturdayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalSaturday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalSaturdayOutput) ToTeamHoursIntervalSaturdayOutput() TeamHoursIntervalSaturdayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSaturdayOutput) ToTeamHoursIntervalSaturdayOutputWithContext(ctx context.Context) TeamHoursIntervalSaturdayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalSaturdayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalSaturday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalSaturdayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalSaturday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalSaturdayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalSaturdayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalSaturday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalSaturdayArrayOutput) ToTeamHoursIntervalSaturdayArrayOutput() TeamHoursIntervalSaturdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSaturdayArrayOutput) ToTeamHoursIntervalSaturdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalSaturdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSaturdayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalSaturdayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalSaturday {
+		return vs[0].([]TeamHoursIntervalSaturday)[vs[1].(int)]
+	}).(TeamHoursIntervalSaturdayOutput)
+}
+
+type TeamHoursIntervalSunday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalSundayInput is an input type that accepts TeamHoursIntervalSundayArgs and TeamHoursIntervalSundayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalSundayInput` via:
+//
+//	TeamHoursIntervalSundayArgs{...}
+type TeamHoursIntervalSundayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalSundayOutput() TeamHoursIntervalSundayOutput
+	ToTeamHoursIntervalSundayOutputWithContext(context.Context) TeamHoursIntervalSundayOutput
+}
+
+type TeamHoursIntervalSundayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalSundayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalSunday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalSundayArgs) ToTeamHoursIntervalSundayOutput() TeamHoursIntervalSundayOutput {
+	return i.ToTeamHoursIntervalSundayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalSundayArgs) ToTeamHoursIntervalSundayOutputWithContext(ctx context.Context) TeamHoursIntervalSundayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalSundayOutput)
+}
+
+// TeamHoursIntervalSundayArrayInput is an input type that accepts TeamHoursIntervalSundayArray and TeamHoursIntervalSundayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalSundayArrayInput` via:
+//
+//	TeamHoursIntervalSundayArray{ TeamHoursIntervalSundayArgs{...} }
+type TeamHoursIntervalSundayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalSundayArrayOutput() TeamHoursIntervalSundayArrayOutput
+	ToTeamHoursIntervalSundayArrayOutputWithContext(context.Context) TeamHoursIntervalSundayArrayOutput
+}
+
+type TeamHoursIntervalSundayArray []TeamHoursIntervalSundayInput
+
+func (TeamHoursIntervalSundayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalSunday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalSundayArray) ToTeamHoursIntervalSundayArrayOutput() TeamHoursIntervalSundayArrayOutput {
+	return i.ToTeamHoursIntervalSundayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalSundayArray) ToTeamHoursIntervalSundayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalSundayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalSundayArrayOutput)
+}
+
+type TeamHoursIntervalSundayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalSundayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalSunday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalSundayOutput) ToTeamHoursIntervalSundayOutput() TeamHoursIntervalSundayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSundayOutput) ToTeamHoursIntervalSundayOutputWithContext(ctx context.Context) TeamHoursIntervalSundayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalSundayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalSunday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalSundayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalSunday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalSundayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalSundayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalSunday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalSundayArrayOutput) ToTeamHoursIntervalSundayArrayOutput() TeamHoursIntervalSundayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSundayArrayOutput) ToTeamHoursIntervalSundayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalSundayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalSundayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalSundayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalSunday {
+		return vs[0].([]TeamHoursIntervalSunday)[vs[1].(int)]
+	}).(TeamHoursIntervalSundayOutput)
+}
+
+type TeamHoursIntervalThursday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalThursdayInput is an input type that accepts TeamHoursIntervalThursdayArgs and TeamHoursIntervalThursdayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalThursdayInput` via:
+//
+//	TeamHoursIntervalThursdayArgs{...}
+type TeamHoursIntervalThursdayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalThursdayOutput() TeamHoursIntervalThursdayOutput
+	ToTeamHoursIntervalThursdayOutputWithContext(context.Context) TeamHoursIntervalThursdayOutput
+}
+
+type TeamHoursIntervalThursdayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalThursdayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalThursday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalThursdayArgs) ToTeamHoursIntervalThursdayOutput() TeamHoursIntervalThursdayOutput {
+	return i.ToTeamHoursIntervalThursdayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalThursdayArgs) ToTeamHoursIntervalThursdayOutputWithContext(ctx context.Context) TeamHoursIntervalThursdayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalThursdayOutput)
+}
+
+// TeamHoursIntervalThursdayArrayInput is an input type that accepts TeamHoursIntervalThursdayArray and TeamHoursIntervalThursdayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalThursdayArrayInput` via:
+//
+//	TeamHoursIntervalThursdayArray{ TeamHoursIntervalThursdayArgs{...} }
+type TeamHoursIntervalThursdayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalThursdayArrayOutput() TeamHoursIntervalThursdayArrayOutput
+	ToTeamHoursIntervalThursdayArrayOutputWithContext(context.Context) TeamHoursIntervalThursdayArrayOutput
+}
+
+type TeamHoursIntervalThursdayArray []TeamHoursIntervalThursdayInput
+
+func (TeamHoursIntervalThursdayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalThursday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalThursdayArray) ToTeamHoursIntervalThursdayArrayOutput() TeamHoursIntervalThursdayArrayOutput {
+	return i.ToTeamHoursIntervalThursdayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalThursdayArray) ToTeamHoursIntervalThursdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalThursdayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalThursdayArrayOutput)
+}
+
+type TeamHoursIntervalThursdayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalThursdayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalThursday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalThursdayOutput) ToTeamHoursIntervalThursdayOutput() TeamHoursIntervalThursdayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalThursdayOutput) ToTeamHoursIntervalThursdayOutputWithContext(ctx context.Context) TeamHoursIntervalThursdayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalThursdayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalThursday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalThursdayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalThursday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalThursdayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalThursdayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalThursday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalThursdayArrayOutput) ToTeamHoursIntervalThursdayArrayOutput() TeamHoursIntervalThursdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalThursdayArrayOutput) ToTeamHoursIntervalThursdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalThursdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalThursdayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalThursdayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalThursday {
+		return vs[0].([]TeamHoursIntervalThursday)[vs[1].(int)]
+	}).(TeamHoursIntervalThursdayOutput)
+}
+
+type TeamHoursIntervalTuesday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalTuesdayInput is an input type that accepts TeamHoursIntervalTuesdayArgs and TeamHoursIntervalTuesdayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalTuesdayInput` via:
+//
+//	TeamHoursIntervalTuesdayArgs{...}
+type TeamHoursIntervalTuesdayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalTuesdayOutput() TeamHoursIntervalTuesdayOutput
+	ToTeamHoursIntervalTuesdayOutputWithContext(context.Context) TeamHoursIntervalTuesdayOutput
+}
+
+type TeamHoursIntervalTuesdayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalTuesdayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalTuesday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalTuesdayArgs) ToTeamHoursIntervalTuesdayOutput() TeamHoursIntervalTuesdayOutput {
+	return i.ToTeamHoursIntervalTuesdayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalTuesdayArgs) ToTeamHoursIntervalTuesdayOutputWithContext(ctx context.Context) TeamHoursIntervalTuesdayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalTuesdayOutput)
+}
+
+// TeamHoursIntervalTuesdayArrayInput is an input type that accepts TeamHoursIntervalTuesdayArray and TeamHoursIntervalTuesdayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalTuesdayArrayInput` via:
+//
+//	TeamHoursIntervalTuesdayArray{ TeamHoursIntervalTuesdayArgs{...} }
+type TeamHoursIntervalTuesdayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalTuesdayArrayOutput() TeamHoursIntervalTuesdayArrayOutput
+	ToTeamHoursIntervalTuesdayArrayOutputWithContext(context.Context) TeamHoursIntervalTuesdayArrayOutput
+}
+
+type TeamHoursIntervalTuesdayArray []TeamHoursIntervalTuesdayInput
+
+func (TeamHoursIntervalTuesdayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalTuesday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalTuesdayArray) ToTeamHoursIntervalTuesdayArrayOutput() TeamHoursIntervalTuesdayArrayOutput {
+	return i.ToTeamHoursIntervalTuesdayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalTuesdayArray) ToTeamHoursIntervalTuesdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalTuesdayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalTuesdayArrayOutput)
+}
+
+type TeamHoursIntervalTuesdayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalTuesdayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalTuesday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalTuesdayOutput) ToTeamHoursIntervalTuesdayOutput() TeamHoursIntervalTuesdayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalTuesdayOutput) ToTeamHoursIntervalTuesdayOutputWithContext(ctx context.Context) TeamHoursIntervalTuesdayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalTuesdayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalTuesday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalTuesdayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalTuesday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalTuesdayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalTuesdayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalTuesday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalTuesdayArrayOutput) ToTeamHoursIntervalTuesdayArrayOutput() TeamHoursIntervalTuesdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalTuesdayArrayOutput) ToTeamHoursIntervalTuesdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalTuesdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalTuesdayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalTuesdayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalTuesday {
+		return vs[0].([]TeamHoursIntervalTuesday)[vs[1].(int)]
+	}).(TeamHoursIntervalTuesdayOutput)
+}
+
+type TeamHoursIntervalWednesday struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End string `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start string `pulumi:"start"`
+}
+
+// TeamHoursIntervalWednesdayInput is an input type that accepts TeamHoursIntervalWednesdayArgs and TeamHoursIntervalWednesdayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalWednesdayInput` via:
+//
+//	TeamHoursIntervalWednesdayArgs{...}
+type TeamHoursIntervalWednesdayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalWednesdayOutput() TeamHoursIntervalWednesdayOutput
+	ToTeamHoursIntervalWednesdayOutputWithContext(context.Context) TeamHoursIntervalWednesdayOutput
+}
+
+type TeamHoursIntervalWednesdayArgs struct {
+	// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+	End pulumi.StringInput `pulumi:"end"`
+	// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+	Start pulumi.StringInput `pulumi:"start"`
+}
+
+func (TeamHoursIntervalWednesdayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalWednesday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalWednesdayArgs) ToTeamHoursIntervalWednesdayOutput() TeamHoursIntervalWednesdayOutput {
+	return i.ToTeamHoursIntervalWednesdayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalWednesdayArgs) ToTeamHoursIntervalWednesdayOutputWithContext(ctx context.Context) TeamHoursIntervalWednesdayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalWednesdayOutput)
+}
+
+// TeamHoursIntervalWednesdayArrayInput is an input type that accepts TeamHoursIntervalWednesdayArray and TeamHoursIntervalWednesdayArrayOutput values.
+// You can construct a concrete instance of `TeamHoursIntervalWednesdayArrayInput` via:
+//
+//	TeamHoursIntervalWednesdayArray{ TeamHoursIntervalWednesdayArgs{...} }
+type TeamHoursIntervalWednesdayArrayInput interface {
+	pulumi.Input
+
+	ToTeamHoursIntervalWednesdayArrayOutput() TeamHoursIntervalWednesdayArrayOutput
+	ToTeamHoursIntervalWednesdayArrayOutputWithContext(context.Context) TeamHoursIntervalWednesdayArrayOutput
+}
+
+type TeamHoursIntervalWednesdayArray []TeamHoursIntervalWednesdayInput
+
+func (TeamHoursIntervalWednesdayArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalWednesday)(nil)).Elem()
+}
+
+func (i TeamHoursIntervalWednesdayArray) ToTeamHoursIntervalWednesdayArrayOutput() TeamHoursIntervalWednesdayArrayOutput {
+	return i.ToTeamHoursIntervalWednesdayArrayOutputWithContext(context.Background())
+}
+
+func (i TeamHoursIntervalWednesdayArray) ToTeamHoursIntervalWednesdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalWednesdayArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TeamHoursIntervalWednesdayArrayOutput)
+}
+
+type TeamHoursIntervalWednesdayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalWednesdayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TeamHoursIntervalWednesday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalWednesdayOutput) ToTeamHoursIntervalWednesdayOutput() TeamHoursIntervalWednesdayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalWednesdayOutput) ToTeamHoursIntervalWednesdayOutputWithContext(ctx context.Context) TeamHoursIntervalWednesdayOutput {
+	return o
+}
+
+// End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+func (o TeamHoursIntervalWednesdayOutput) End() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalWednesday) string { return v.End }).(pulumi.StringOutput)
+}
+
+// Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+func (o TeamHoursIntervalWednesdayOutput) Start() pulumi.StringOutput {
+	return o.ApplyT(func(v TeamHoursIntervalWednesday) string { return v.Start }).(pulumi.StringOutput)
+}
+
+type TeamHoursIntervalWednesdayArrayOutput struct{ *pulumi.OutputState }
+
+func (TeamHoursIntervalWednesdayArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TeamHoursIntervalWednesday)(nil)).Elem()
+}
+
+func (o TeamHoursIntervalWednesdayArrayOutput) ToTeamHoursIntervalWednesdayArrayOutput() TeamHoursIntervalWednesdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalWednesdayArrayOutput) ToTeamHoursIntervalWednesdayArrayOutputWithContext(ctx context.Context) TeamHoursIntervalWednesdayArrayOutput {
+	return o
+}
+
+func (o TeamHoursIntervalWednesdayArrayOutput) Index(i pulumi.IntInput) TeamHoursIntervalWednesdayOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TeamHoursIntervalWednesday {
+		return vs[0].([]TeamHoursIntervalWednesday)[vs[1].(int)]
+	}).(TeamHoursIntervalWednesdayOutput)
+}
+
 type GetUsersUser struct {
 	Email    string   `pulumi:"email"`
 	Id       string   `pulumi:"id"`
@@ -3097,8 +4099,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteSlackPtrInput)(nil)).Elem(), RouteSlackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTelegramInput)(nil)).Elem(), RouteTelegramArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTelegramPtrInput)(nil)).Elem(), RouteTelegramArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleLabelInput)(nil)).Elem(), ScheduleLabelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleLabelArrayInput)(nil)).Elem(), ScheduleLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleSlackInput)(nil)).Elem(), ScheduleSlackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleSlackPtrInput)(nil)).Elem(), ScheduleSlackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalInput)(nil)).Elem(), TeamHoursIntervalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalArrayInput)(nil)).Elem(), TeamHoursIntervalArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalFridayInput)(nil)).Elem(), TeamHoursIntervalFridayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalFridayArrayInput)(nil)).Elem(), TeamHoursIntervalFridayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalMondayInput)(nil)).Elem(), TeamHoursIntervalMondayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalMondayArrayInput)(nil)).Elem(), TeamHoursIntervalMondayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalSaturdayInput)(nil)).Elem(), TeamHoursIntervalSaturdayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalSaturdayArrayInput)(nil)).Elem(), TeamHoursIntervalSaturdayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalSundayInput)(nil)).Elem(), TeamHoursIntervalSundayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalSundayArrayInput)(nil)).Elem(), TeamHoursIntervalSundayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalThursdayInput)(nil)).Elem(), TeamHoursIntervalThursdayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalThursdayArrayInput)(nil)).Elem(), TeamHoursIntervalThursdayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalTuesdayInput)(nil)).Elem(), TeamHoursIntervalTuesdayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalTuesdayArrayInput)(nil)).Elem(), TeamHoursIntervalTuesdayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalWednesdayInput)(nil)).Elem(), TeamHoursIntervalWednesdayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TeamHoursIntervalWednesdayArrayInput)(nil)).Elem(), TeamHoursIntervalWednesdayArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
 	pulumi.RegisterOutputType(IntegrationDefaultRouteOutput{})
@@ -3133,8 +4153,26 @@ func init() {
 	pulumi.RegisterOutputType(RouteSlackPtrOutput{})
 	pulumi.RegisterOutputType(RouteTelegramOutput{})
 	pulumi.RegisterOutputType(RouteTelegramPtrOutput{})
+	pulumi.RegisterOutputType(ScheduleLabelOutput{})
+	pulumi.RegisterOutputType(ScheduleLabelArrayOutput{})
 	pulumi.RegisterOutputType(ScheduleSlackOutput{})
 	pulumi.RegisterOutputType(ScheduleSlackPtrOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalFridayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalFridayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalMondayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalMondayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalSaturdayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalSaturdayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalSundayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalSundayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalThursdayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalThursdayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalTuesdayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalTuesdayArrayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalWednesdayOutput{})
+	pulumi.RegisterOutputType(TeamHoursIntervalWednesdayArrayOutput{})
 	pulumi.RegisterOutputType(GetUsersUserOutput{})
 	pulumi.RegisterOutputType(GetUsersUserArrayOutput{})
 }

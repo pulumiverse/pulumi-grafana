@@ -35,35 +35,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := slo.NewSLO(ctx, "ratio", &slo.SLOArgs{
-//				Name:        pulumi.String("Terraform Testing - Ratio Query"),
-//				Description: pulumi.String("Terraform Description - Ratio Query"),
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Ratio: &slo.SLOQueryRatioArgs{
-//							SuccessMetric: pulumi.String("kubelet_http_requests_total{status!~\"5..\"}"),
-//							TotalMetric:   pulumi.String("kubelet_http_requests_total"),
-//							GroupByLabels: pulumi.StringArray{
-//								pulumi.String("job"),
-//								pulumi.String("instance"),
-//							},
-//						},
-//						Type: pulumi.String("ratio"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
 //				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
 //					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
 //				},
 //				Alerting: &slo.SLOAlertingArgs{
 //					Fastburn: &slo.SLOAlertingFastburnArgs{
@@ -91,6 +64,33 @@ import (
 //						},
 //					},
 //				},
+//				Labels: slo.SLOLabelArray{
+//					&slo.SLOLabelArgs{
+//						Key:   pulumi.String("slo"),
+//						Value: pulumi.String("terraform"),
+//					},
+//				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						Ratio: &slo.SLOQueryRatioArgs{
+//							SuccessMetric: pulumi.String("kubelet_http_requests_total{status!~\"5..\"}"),
+//							TotalMetric:   pulumi.String("kubelet_http_requests_total"),
+//							GroupByLabels: pulumi.StringArray{
+//								pulumi.String("job"),
+//								pulumi.String("instance"),
+//							},
+//						},
+//						Type: pulumi.String("ratio"),
+//					},
+//				},
+//				Name:        pulumi.String("Terraform Testing - Ratio Query"),
+//				Description: pulumi.String("Terraform Description - Ratio Query"),
 //			})
 //			if err != nil {
 //				return err
@@ -116,30 +116,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := slo.NewSLO(ctx, "test", &slo.SLOArgs{
-//				Name:        pulumi.String("Terraform Testing"),
-//				Description: pulumi.String("Terraform Description"),
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
 //				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
 //					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
 //				},
 //				Alerting: &slo.SLOAlertingArgs{
 //					Fastburn: &slo.SLOAlertingFastburnArgs{
@@ -177,6 +155,28 @@ import (
 //						},
 //					},
 //				},
+//				Labels: slo.SLOLabelArray{
+//					&slo.SLOLabelArgs{
+//						Key:   pulumi.String("slo"),
+//						Value: pulumi.String("terraform"),
+//					},
+//				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						Freeform: &slo.SLOQueryFreeformArgs{
+//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
+//						},
+//						Type: pulumi.String("freeform"),
+//					},
+//				},
+//				Name:        pulumi.String("Terraform Testing"),
+//				Description: pulumi.String("Terraform Description"),
 //			})
 //			if err != nil {
 //				return err
@@ -213,23 +213,6 @@ import (
 //				return err
 //			}
 //			_, err = slo.NewSLO(ctx, "source_datasource", &slo.SLOArgs{
-//				Name:        pulumi.String("Terraform Testing - Separate Source Datasource"),
-//				Description: pulumi.String("Terraform Description - Separate Source Datasource"),
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query:               pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//							SourceDatasourceUid: sourcePrometheus.Uid,
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
 //				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
 //					Uid: pulumi.String("grafanacloud-prom"),
 //				},
@@ -239,6 +222,23 @@ import (
 //						Value: pulumi.String("terraform"),
 //					},
 //				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						Freeform: &slo.SLOQueryFreeformArgs{
+//							Query:               pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
+//							SourceDatasourceUid: sourcePrometheus.Uid,
+//						},
+//						Type: pulumi.String("freeform"),
+//					},
+//				},
+//				Name:        pulumi.String("Terraform Testing - Separate Source Datasource"),
+//				Description: pulumi.String("Terraform Description - Separate Source Datasource"),
 //			})
 //			if err != nil {
 //				return err
@@ -299,30 +299,8 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = slo.NewSLO(ctx, "test", &slo.SLOArgs{
-//				Name:        pulumi.String("Terraform Testing"),
-//				Description: pulumi.String("Terraform Description"),
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						GrafanaQueries: &slo.SLOQueryGrafanaQueriesArgs{
-//							GrafanaQueries: pulumi.String(pulumi.String(json0)),
-//						},
-//						Type: pulumi.String("grafana_queries"),
-//					},
-//				},
 //				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
 //					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
 //				},
 //				Alerting: &slo.SLOAlertingArgs{
 //					Fastburn: &slo.SLOAlertingFastburnArgs{
@@ -350,6 +328,28 @@ import (
 //						},
 //					},
 //				},
+//				Labels: slo.SLOLabelArray{
+//					&slo.SLOLabelArgs{
+//						Key:   pulumi.String("slo"),
+//						Value: pulumi.String("terraform"),
+//					},
+//				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						GrafanaQueries: &slo.SLOQueryGrafanaQueriesArgs{
+//							GrafanaQueries: pulumi.String(pulumi.String(json0)),
+//						},
+//						Type: pulumi.String("grafana_queries"),
+//					},
+//				},
+//				Name:        pulumi.String("Terraform Testing"),
+//				Description: pulumi.String("Terraform Description"),
 //			})
 //			if err != nil {
 //				return err
@@ -379,22 +379,6 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := slo.NewSLO(ctx, "search_expression", &slo.SLOArgs{
-//				Name:        pulumi.String("Terraform Testing - Entity Search Expression"),
-//				Description: pulumi.String("Terraform Description - Entity Search Expression"),
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
 //				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
 //					Uid: pulumi.String("grafanacloud-prom"),
 //				},
@@ -404,6 +388,22 @@ import (
 //						Value: pulumi.String("terraform"),
 //					},
 //				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						Freeform: &slo.SLOQueryFreeformArgs{
+//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
+//						},
+//						Type: pulumi.String("freeform"),
+//					},
+//				},
+//				Name:             pulumi.String("Terraform Testing - Entity Search Expression"),
+//				Description:      pulumi.String("Terraform Description - Entity Search Expression"),
 //				SearchExpression: pulumi.String("shipping connected services"),
 //			})
 //			if err != nil {
@@ -416,6 +416,59 @@ import (
 // ```
 //
 // For the expression syntax, see [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches).
+//
+// ### Custom dashboard
+//
+// Set `customDashboardUid` to point the SLO at an existing Grafana dashboard instead of the dashboard generated for it. The SLO's dashboard links and its generated alert rule annotation URLs then use that dashboard. The dashboard is not created or managed by the SLO, and the UID is only checked for format, not existence.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := slo.NewSLO(ctx, "custom_dashboard", &slo.SLOArgs{
+//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
+//					Uid: pulumi.String("grafanacloud-prom"),
+//				},
+//				Labels: slo.SLOLabelArray{
+//					&slo.SLOLabelArgs{
+//						Key:   pulumi.String("slo"),
+//						Value: pulumi.String("terraform"),
+//					},
+//				},
+//				Objectives: slo.SLOObjectiveArray{
+//					&slo.SLOObjectiveArgs{
+//						Value:  pulumi.Float64(0.995),
+//						Window: pulumi.String("30d"),
+//					},
+//				},
+//				Queries: slo.SLOQueryArray{
+//					&slo.SLOQueryArgs{
+//						Freeform: &slo.SLOQueryFreeformArgs{
+//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
+//						},
+//						Type: pulumi.String("freeform"),
+//					},
+//				},
+//				Name:               pulumi.String("Terraform Testing - Custom Dashboard"),
+//				Description:        pulumi.String("Terraform Description - Custom Dashboard"),
+//				CustomDashboardUid: pulumi.String("my-service-overview"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 //
 // For additional help with SLOs, view our [documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/).
 //
@@ -433,7 +486,9 @@ type SLO struct {
 	// 			long-term error budget burn rate is high, or when the remaining
 	// 			error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrOutput `pulumi:"alerting"`
-	// Description is a free-text field that can provide more context to an SLO.
+	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+	CustomDashboardUid pulumi.StringPtrOutput `pulumi:"customDashboardUid"`
+	// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 	Description pulumi.StringOutput `pulumi:"description"`
 	// **Required.** Destination Datasource sets the datasource defined for an SLO.
 	DestinationDatasource SLODestinationDatasourcePtrOutput `pulumi:"destinationDatasource"`
@@ -441,7 +496,7 @@ type SLO struct {
 	FolderUid pulumi.StringPtrOutput `pulumi:"folderUid"`
 	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
 	Labels SLOLabelArrayOutput `pulumi:"labels"`
-	// Name should be a short description of your indicator. Consider names like "API Availability"
+	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// **Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
 	Objectives SLOObjectiveArrayOutput `pulumi:"objectives"`
@@ -449,7 +504,7 @@ type SLO struct {
 	Queries SLOQueryArrayOutput `pulumi:"queries"`
 	// A Knowledge Graph search expression scoping this SLO to a set of entities, for example "shipping connected services". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.
 	SearchExpression pulumi.StringPtrOutput `pulumi:"searchExpression"`
-	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
 }
 
@@ -498,7 +553,9 @@ type sloState struct {
 	// 			long-term error budget burn rate is high, or when the remaining
 	// 			error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting *SLOAlerting `pulumi:"alerting"`
-	// Description is a free-text field that can provide more context to an SLO.
+	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+	CustomDashboardUid *string `pulumi:"customDashboardUid"`
+	// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 	Description *string `pulumi:"description"`
 	// **Required.** Destination Datasource sets the datasource defined for an SLO.
 	DestinationDatasource *SLODestinationDatasource `pulumi:"destinationDatasource"`
@@ -506,7 +563,7 @@ type sloState struct {
 	FolderUid *string `pulumi:"folderUid"`
 	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
 	Labels []SLOLabel `pulumi:"labels"`
-	// Name should be a short description of your indicator. Consider names like "API Availability"
+	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name *string `pulumi:"name"`
 	// **Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
 	Objectives []SLOObjective `pulumi:"objectives"`
@@ -514,7 +571,7 @@ type sloState struct {
 	Queries []SLOQuery `pulumi:"queries"`
 	// A Knowledge Graph search expression scoping this SLO to a set of entities, for example "shipping connected services". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.
 	SearchExpression *string `pulumi:"searchExpression"`
-	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 	Uuid *string `pulumi:"uuid"`
 }
 
@@ -525,7 +582,9 @@ type SLOState struct {
 	// 			long-term error budget burn rate is high, or when the remaining
 	// 			error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrInput
-	// Description is a free-text field that can provide more context to an SLO.
+	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+	CustomDashboardUid pulumi.StringPtrInput
+	// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 	Description pulumi.StringPtrInput
 	// **Required.** Destination Datasource sets the datasource defined for an SLO.
 	DestinationDatasource SLODestinationDatasourcePtrInput
@@ -533,7 +592,7 @@ type SLOState struct {
 	FolderUid pulumi.StringPtrInput
 	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
 	Labels SLOLabelArrayInput
-	// Name should be a short description of your indicator. Consider names like "API Availability"
+	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringPtrInput
 	// **Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
 	Objectives SLOObjectiveArrayInput
@@ -541,7 +600,7 @@ type SLOState struct {
 	Queries SLOQueryArrayInput
 	// A Knowledge Graph search expression scoping this SLO to a set of entities, for example "shipping connected services". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.
 	SearchExpression pulumi.StringPtrInput
-	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 	Uuid pulumi.StringPtrInput
 }
 
@@ -556,7 +615,9 @@ type sloArgs struct {
 	// 			long-term error budget burn rate is high, or when the remaining
 	// 			error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting *SLOAlerting `pulumi:"alerting"`
-	// Description is a free-text field that can provide more context to an SLO.
+	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+	CustomDashboardUid *string `pulumi:"customDashboardUid"`
+	// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 	Description string `pulumi:"description"`
 	// **Required.** Destination Datasource sets the datasource defined for an SLO.
 	DestinationDatasource *SLODestinationDatasource `pulumi:"destinationDatasource"`
@@ -564,7 +625,7 @@ type sloArgs struct {
 	FolderUid *string `pulumi:"folderUid"`
 	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
 	Labels []SLOLabel `pulumi:"labels"`
-	// Name should be a short description of your indicator. Consider names like "API Availability"
+	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name *string `pulumi:"name"`
 	// **Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
 	Objectives []SLOObjective `pulumi:"objectives"`
@@ -572,7 +633,7 @@ type sloArgs struct {
 	Queries []SLOQuery `pulumi:"queries"`
 	// A Knowledge Graph search expression scoping this SLO to a set of entities, for example "shipping connected services". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.
 	SearchExpression *string `pulumi:"searchExpression"`
-	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 	Uuid *string `pulumi:"uuid"`
 }
 
@@ -584,7 +645,9 @@ type SLOArgs struct {
 	// 			long-term error budget burn rate is high, or when the remaining
 	// 			error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrInput
-	// Description is a free-text field that can provide more context to an SLO.
+	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+	CustomDashboardUid pulumi.StringPtrInput
+	// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 	Description pulumi.StringInput
 	// **Required.** Destination Datasource sets the datasource defined for an SLO.
 	DestinationDatasource SLODestinationDatasourcePtrInput
@@ -592,7 +655,7 @@ type SLOArgs struct {
 	FolderUid pulumi.StringPtrInput
 	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
 	Labels SLOLabelArrayInput
-	// Name should be a short description of your indicator. Consider names like "API Availability"
+	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringPtrInput
 	// **Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.
 	Objectives SLOObjectiveArrayInput
@@ -600,7 +663,7 @@ type SLOArgs struct {
 	Queries SLOQueryArrayInput
 	// A Knowledge Graph search expression scoping this SLO to a set of entities, for example "shipping connected services". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.
 	SearchExpression pulumi.StringPtrInput
-	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+	// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 	Uuid pulumi.StringPtrInput
 }
 
@@ -701,7 +764,12 @@ func (o SLOOutput) Alerting() SLOAlertingPtrOutput {
 	return o.ApplyT(func(v *SLO) SLOAlertingPtrOutput { return v.Alerting }).(SLOAlertingPtrOutput)
 }
 
-// Description is a free-text field that can provide more context to an SLO.
+// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+func (o SLOOutput) CustomDashboardUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SLO) pulumi.StringPtrOutput { return v.CustomDashboardUid }).(pulumi.StringPtrOutput)
+}
+
+// Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
 func (o SLOOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *SLO) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
@@ -721,7 +789,7 @@ func (o SLOOutput) Labels() SLOLabelArrayOutput {
 	return o.ApplyT(func(v *SLO) SLOLabelArrayOutput { return v.Labels }).(SLOLabelArrayOutput)
 }
 
-// Name should be a short description of your indicator. Consider names like "API Availability"
+// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 func (o SLOOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *SLO) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -741,7 +809,7 @@ func (o SLOOutput) SearchExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SLO) pulumi.StringPtrOutput { return v.SearchExpression }).(pulumi.StringPtrOutput)
 }
 
-// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+// UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
 func (o SLOOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v *SLO) pulumi.StringOutput { return v.Uuid }).(pulumi.StringOutput)
 }

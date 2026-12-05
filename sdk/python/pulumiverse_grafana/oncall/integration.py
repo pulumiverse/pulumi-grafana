@@ -23,6 +23,7 @@ class IntegrationArgs:
     def __init__(__self__, *,
                  default_route: pulumi.Input['IntegrationDefaultRouteArgs'],
                  type: pulumi.Input[_builtins.str],
+                 acknowledge_timeout: Optional[pulumi.Input[_builtins.int]] = None,
                  dynamic_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  name: Optional[pulumi.Input[_builtins.str]] = None,
@@ -33,6 +34,7 @@ class IntegrationArgs:
 
         :param pulumi.Input['IntegrationDefaultRouteArgs'] default_route: The Default route for all alerts from the given integration
         :param pulumi.Input[_builtins.str] type: The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
+        :param pulumi.Input[_builtins.int] acknowledge_timeout: Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] dynamic_labels: A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] labels: A list of string-to-string mappings for static labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.
         :param pulumi.Input[_builtins.str] name: The name of the service integration.
@@ -41,6 +43,8 @@ class IntegrationArgs:
         """
         pulumi.set(__self__, "default_route", default_route)
         pulumi.set(__self__, "type", type)
+        if acknowledge_timeout is not None:
+            pulumi.set(__self__, "acknowledge_timeout", acknowledge_timeout)
         if dynamic_labels is not None:
             pulumi.set(__self__, "dynamic_labels", dynamic_labels)
         if labels is not None:
@@ -75,6 +79,18 @@ class IntegrationArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeTimeout")
+    def acknowledge_timeout(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        """
+        return pulumi.get(self, "acknowledge_timeout")
+
+    @acknowledge_timeout.setter
+    def acknowledge_timeout(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "acknowledge_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="dynamicLabels")
@@ -140,6 +156,7 @@ class IntegrationArgs:
 @pulumi.input_type
 class _IntegrationState:
     def __init__(__self__, *,
+                 acknowledge_timeout: Optional[pulumi.Input[_builtins.int]] = None,
                  default_route: Optional[pulumi.Input['IntegrationDefaultRouteArgs']] = None,
                  dynamic_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  inbound_email: Optional[pulumi.Input[_builtins.str]] = None,
@@ -152,6 +169,7 @@ class _IntegrationState:
         """
         Input properties used for looking up and filtering Integration resources.
 
+        :param pulumi.Input[_builtins.int] acknowledge_timeout: Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
         :param pulumi.Input['IntegrationDefaultRouteArgs'] default_route: The Default route for all alerts from the given integration
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] dynamic_labels: A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
         :param pulumi.Input[_builtins.str] inbound_email: The inbound email address for the integration. Only available for integration type `inbound_email`.
@@ -162,6 +180,8 @@ class _IntegrationState:
         :param pulumi.Input['IntegrationTemplatesArgs'] templates: Jinja2 templates for Alert payload. An empty templates block will be ignored.
         :param pulumi.Input[_builtins.str] type: The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
         """
+        if acknowledge_timeout is not None:
+            pulumi.set(__self__, "acknowledge_timeout", acknowledge_timeout)
         if default_route is not None:
             pulumi.set(__self__, "default_route", default_route)
         if dynamic_labels is not None:
@@ -180,6 +200,18 @@ class _IntegrationState:
             pulumi.set(__self__, "templates", templates)
         if type is not None:
             pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeTimeout")
+    def acknowledge_timeout(self) -> Optional[pulumi.Input[_builtins.int]]:
+        """
+        Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        """
+        return pulumi.get(self, "acknowledge_timeout")
+
+    @acknowledge_timeout.setter
+    def acknowledge_timeout(self, value: Optional[pulumi.Input[_builtins.int]]):
+        pulumi.set(self, "acknowledge_timeout", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultRoute")
@@ -296,6 +328,7 @@ class Integration(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_timeout: Optional[pulumi.Input[_builtins.int]] = None,
                  default_route: Optional[pulumi.Input[Union['IntegrationDefaultRouteArgs', 'IntegrationDefaultRouteArgsDict']]] = None,
                  dynamic_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
@@ -317,6 +350,7 @@ class Integration(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] acknowledge_timeout: Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
         :param pulumi.Input[Union['IntegrationDefaultRouteArgs', 'IntegrationDefaultRouteArgsDict']] default_route: The Default route for all alerts from the given integration
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] dynamic_labels: A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] labels: A list of string-to-string mappings for static labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.
@@ -357,6 +391,7 @@ class Integration(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acknowledge_timeout: Optional[pulumi.Input[_builtins.int]] = None,
                  default_route: Optional[pulumi.Input[Union['IntegrationDefaultRouteArgs', 'IntegrationDefaultRouteArgsDict']]] = None,
                  dynamic_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
                  labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
@@ -373,6 +408,7 @@ class Integration(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = IntegrationArgs.__new__(IntegrationArgs)
 
+            __props__.__dict__["acknowledge_timeout"] = acknowledge_timeout
             if default_route is None and not opts.urn:
                 raise TypeError("Missing required property 'default_route'")
             __props__.__dict__["default_route"] = default_route
@@ -396,6 +432,7 @@ class Integration(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            acknowledge_timeout: Optional[pulumi.Input[_builtins.int]] = None,
             default_route: Optional[pulumi.Input[Union['IntegrationDefaultRouteArgs', 'IntegrationDefaultRouteArgsDict']]] = None,
             dynamic_labels: Optional[pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]]] = None,
             inbound_email: Optional[pulumi.Input[_builtins.str]] = None,
@@ -412,6 +449,7 @@ class Integration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] acknowledge_timeout: Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
         :param pulumi.Input[Union['IntegrationDefaultRouteArgs', 'IntegrationDefaultRouteArgsDict']] default_route: The Default route for all alerts from the given integration
         :param pulumi.Input[Sequence[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]] dynamic_labels: A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `on_call_get_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
         :param pulumi.Input[_builtins.str] inbound_email: The inbound email address for the integration. Only available for integration type `inbound_email`.
@@ -426,6 +464,7 @@ class Integration(pulumi.CustomResource):
 
         __props__ = _IntegrationState.__new__(_IntegrationState)
 
+        __props__.__dict__["acknowledge_timeout"] = acknowledge_timeout
         __props__.__dict__["default_route"] = default_route
         __props__.__dict__["dynamic_labels"] = dynamic_labels
         __props__.__dict__["inbound_email"] = inbound_email
@@ -436,6 +475,14 @@ class Integration(pulumi.CustomResource):
         __props__.__dict__["templates"] = templates
         __props__.__dict__["type"] = type
         return Integration(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="acknowledgeTimeout")
+    def acknowledge_timeout(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+        """
+        return pulumi.get(self, "acknowledge_timeout")
 
     @_builtins.property
     @pulumi.getter(name="defaultRoute")

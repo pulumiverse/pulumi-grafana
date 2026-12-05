@@ -1311,6 +1311,668 @@ func (o SkillAllowedToolArrayOutput) Index(i pulumi.IntInput) SkillAllowedToolOu
 	}).(SkillAllowedToolOutput)
 }
 
+type WatcherActions struct {
+	// Assistant Investigation launched when the watcher escalates a critical finding.
+	Investigation *WatcherActionsInvestigation `pulumi:"investigation"`
+	// Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+	Slack *WatcherActionsSlack `pulumi:"slack"`
+}
+
+// WatcherActionsInput is an input type that accepts WatcherActionsArgs and WatcherActionsOutput values.
+// You can construct a concrete instance of `WatcherActionsInput` via:
+//
+//	WatcherActionsArgs{...}
+type WatcherActionsInput interface {
+	pulumi.Input
+
+	ToWatcherActionsOutput() WatcherActionsOutput
+	ToWatcherActionsOutputWithContext(context.Context) WatcherActionsOutput
+}
+
+type WatcherActionsArgs struct {
+	// Assistant Investigation launched when the watcher escalates a critical finding.
+	Investigation WatcherActionsInvestigationPtrInput `pulumi:"investigation"`
+	// Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+	Slack WatcherActionsSlackPtrInput `pulumi:"slack"`
+}
+
+func (WatcherActionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActions)(nil)).Elem()
+}
+
+func (i WatcherActionsArgs) ToWatcherActionsOutput() WatcherActionsOutput {
+	return i.ToWatcherActionsOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsArgs) ToWatcherActionsOutputWithContext(ctx context.Context) WatcherActionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsOutput)
+}
+
+func (i WatcherActionsArgs) ToWatcherActionsPtrOutput() WatcherActionsPtrOutput {
+	return i.ToWatcherActionsPtrOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsArgs) ToWatcherActionsPtrOutputWithContext(ctx context.Context) WatcherActionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsOutput).ToWatcherActionsPtrOutputWithContext(ctx)
+}
+
+// WatcherActionsPtrInput is an input type that accepts WatcherActionsArgs, WatcherActionsPtr and WatcherActionsPtrOutput values.
+// You can construct a concrete instance of `WatcherActionsPtrInput` via:
+//
+//	        WatcherActionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type WatcherActionsPtrInput interface {
+	pulumi.Input
+
+	ToWatcherActionsPtrOutput() WatcherActionsPtrOutput
+	ToWatcherActionsPtrOutputWithContext(context.Context) WatcherActionsPtrOutput
+}
+
+type watcherActionsPtrType WatcherActionsArgs
+
+func WatcherActionsPtr(v *WatcherActionsArgs) WatcherActionsPtrInput {
+	return (*watcherActionsPtrType)(v)
+}
+
+func (*watcherActionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActions)(nil)).Elem()
+}
+
+func (i *watcherActionsPtrType) ToWatcherActionsPtrOutput() WatcherActionsPtrOutput {
+	return i.ToWatcherActionsPtrOutputWithContext(context.Background())
+}
+
+func (i *watcherActionsPtrType) ToWatcherActionsPtrOutputWithContext(ctx context.Context) WatcherActionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsPtrOutput)
+}
+
+type WatcherActionsOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActions)(nil)).Elem()
+}
+
+func (o WatcherActionsOutput) ToWatcherActionsOutput() WatcherActionsOutput {
+	return o
+}
+
+func (o WatcherActionsOutput) ToWatcherActionsOutputWithContext(ctx context.Context) WatcherActionsOutput {
+	return o
+}
+
+func (o WatcherActionsOutput) ToWatcherActionsPtrOutput() WatcherActionsPtrOutput {
+	return o.ToWatcherActionsPtrOutputWithContext(context.Background())
+}
+
+func (o WatcherActionsOutput) ToWatcherActionsPtrOutputWithContext(ctx context.Context) WatcherActionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WatcherActions) *WatcherActions {
+		return &v
+	}).(WatcherActionsPtrOutput)
+}
+
+// Assistant Investigation launched when the watcher escalates a critical finding.
+func (o WatcherActionsOutput) Investigation() WatcherActionsInvestigationPtrOutput {
+	return o.ApplyT(func(v WatcherActions) *WatcherActionsInvestigation { return v.Investigation }).(WatcherActionsInvestigationPtrOutput)
+}
+
+// Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+func (o WatcherActionsOutput) Slack() WatcherActionsSlackPtrOutput {
+	return o.ApplyT(func(v WatcherActions) *WatcherActionsSlack { return v.Slack }).(WatcherActionsSlackPtrOutput)
+}
+
+type WatcherActionsPtrOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActions)(nil)).Elem()
+}
+
+func (o WatcherActionsPtrOutput) ToWatcherActionsPtrOutput() WatcherActionsPtrOutput {
+	return o
+}
+
+func (o WatcherActionsPtrOutput) ToWatcherActionsPtrOutputWithContext(ctx context.Context) WatcherActionsPtrOutput {
+	return o
+}
+
+func (o WatcherActionsPtrOutput) Elem() WatcherActionsOutput {
+	return o.ApplyT(func(v *WatcherActions) WatcherActions {
+		if v != nil {
+			return *v
+		}
+		var ret WatcherActions
+		return ret
+	}).(WatcherActionsOutput)
+}
+
+// Assistant Investigation launched when the watcher escalates a critical finding.
+func (o WatcherActionsPtrOutput) Investigation() WatcherActionsInvestigationPtrOutput {
+	return o.ApplyT(func(v *WatcherActions) *WatcherActionsInvestigation {
+		if v == nil {
+			return nil
+		}
+		return v.Investigation
+	}).(WatcherActionsInvestigationPtrOutput)
+}
+
+// Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+func (o WatcherActionsPtrOutput) Slack() WatcherActionsSlackPtrOutput {
+	return o.ApplyT(func(v *WatcherActions) *WatcherActionsSlack {
+		if v == nil {
+			return nil
+		}
+		return v.Slack
+	}).(WatcherActionsSlackPtrOutput)
+}
+
+type WatcherActionsInvestigation struct {
+	// Whether the watcher may launch an investigation.
+	Enabled *bool `pulumi:"enabled"`
+	// Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+	TeamNames []string `pulumi:"teamNames"`
+}
+
+// WatcherActionsInvestigationInput is an input type that accepts WatcherActionsInvestigationArgs and WatcherActionsInvestigationOutput values.
+// You can construct a concrete instance of `WatcherActionsInvestigationInput` via:
+//
+//	WatcherActionsInvestigationArgs{...}
+type WatcherActionsInvestigationInput interface {
+	pulumi.Input
+
+	ToWatcherActionsInvestigationOutput() WatcherActionsInvestigationOutput
+	ToWatcherActionsInvestigationOutputWithContext(context.Context) WatcherActionsInvestigationOutput
+}
+
+type WatcherActionsInvestigationArgs struct {
+	// Whether the watcher may launch an investigation.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+	TeamNames pulumi.StringArrayInput `pulumi:"teamNames"`
+}
+
+func (WatcherActionsInvestigationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsInvestigation)(nil)).Elem()
+}
+
+func (i WatcherActionsInvestigationArgs) ToWatcherActionsInvestigationOutput() WatcherActionsInvestigationOutput {
+	return i.ToWatcherActionsInvestigationOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsInvestigationArgs) ToWatcherActionsInvestigationOutputWithContext(ctx context.Context) WatcherActionsInvestigationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsInvestigationOutput)
+}
+
+func (i WatcherActionsInvestigationArgs) ToWatcherActionsInvestigationPtrOutput() WatcherActionsInvestigationPtrOutput {
+	return i.ToWatcherActionsInvestigationPtrOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsInvestigationArgs) ToWatcherActionsInvestigationPtrOutputWithContext(ctx context.Context) WatcherActionsInvestigationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsInvestigationOutput).ToWatcherActionsInvestigationPtrOutputWithContext(ctx)
+}
+
+// WatcherActionsInvestigationPtrInput is an input type that accepts WatcherActionsInvestigationArgs, WatcherActionsInvestigationPtr and WatcherActionsInvestigationPtrOutput values.
+// You can construct a concrete instance of `WatcherActionsInvestigationPtrInput` via:
+//
+//	        WatcherActionsInvestigationArgs{...}
+//
+//	or:
+//
+//	        nil
+type WatcherActionsInvestigationPtrInput interface {
+	pulumi.Input
+
+	ToWatcherActionsInvestigationPtrOutput() WatcherActionsInvestigationPtrOutput
+	ToWatcherActionsInvestigationPtrOutputWithContext(context.Context) WatcherActionsInvestigationPtrOutput
+}
+
+type watcherActionsInvestigationPtrType WatcherActionsInvestigationArgs
+
+func WatcherActionsInvestigationPtr(v *WatcherActionsInvestigationArgs) WatcherActionsInvestigationPtrInput {
+	return (*watcherActionsInvestigationPtrType)(v)
+}
+
+func (*watcherActionsInvestigationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsInvestigation)(nil)).Elem()
+}
+
+func (i *watcherActionsInvestigationPtrType) ToWatcherActionsInvestigationPtrOutput() WatcherActionsInvestigationPtrOutput {
+	return i.ToWatcherActionsInvestigationPtrOutputWithContext(context.Background())
+}
+
+func (i *watcherActionsInvestigationPtrType) ToWatcherActionsInvestigationPtrOutputWithContext(ctx context.Context) WatcherActionsInvestigationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsInvestigationPtrOutput)
+}
+
+type WatcherActionsInvestigationOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsInvestigationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsInvestigation)(nil)).Elem()
+}
+
+func (o WatcherActionsInvestigationOutput) ToWatcherActionsInvestigationOutput() WatcherActionsInvestigationOutput {
+	return o
+}
+
+func (o WatcherActionsInvestigationOutput) ToWatcherActionsInvestigationOutputWithContext(ctx context.Context) WatcherActionsInvestigationOutput {
+	return o
+}
+
+func (o WatcherActionsInvestigationOutput) ToWatcherActionsInvestigationPtrOutput() WatcherActionsInvestigationPtrOutput {
+	return o.ToWatcherActionsInvestigationPtrOutputWithContext(context.Background())
+}
+
+func (o WatcherActionsInvestigationOutput) ToWatcherActionsInvestigationPtrOutputWithContext(ctx context.Context) WatcherActionsInvestigationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WatcherActionsInvestigation) *WatcherActionsInvestigation {
+		return &v
+	}).(WatcherActionsInvestigationPtrOutput)
+}
+
+// Whether the watcher may launch an investigation.
+func (o WatcherActionsInvestigationOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WatcherActionsInvestigation) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+func (o WatcherActionsInvestigationOutput) TeamNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WatcherActionsInvestigation) []string { return v.TeamNames }).(pulumi.StringArrayOutput)
+}
+
+type WatcherActionsInvestigationPtrOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsInvestigationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsInvestigation)(nil)).Elem()
+}
+
+func (o WatcherActionsInvestigationPtrOutput) ToWatcherActionsInvestigationPtrOutput() WatcherActionsInvestigationPtrOutput {
+	return o
+}
+
+func (o WatcherActionsInvestigationPtrOutput) ToWatcherActionsInvestigationPtrOutputWithContext(ctx context.Context) WatcherActionsInvestigationPtrOutput {
+	return o
+}
+
+func (o WatcherActionsInvestigationPtrOutput) Elem() WatcherActionsInvestigationOutput {
+	return o.ApplyT(func(v *WatcherActionsInvestigation) WatcherActionsInvestigation {
+		if v != nil {
+			return *v
+		}
+		var ret WatcherActionsInvestigation
+		return ret
+	}).(WatcherActionsInvestigationOutput)
+}
+
+// Whether the watcher may launch an investigation.
+func (o WatcherActionsInvestigationPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsInvestigation) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+func (o WatcherActionsInvestigationPtrOutput) TeamNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WatcherActionsInvestigation) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TeamNames
+	}).(pulumi.StringArrayOutput)
+}
+
+type WatcherActionsSlack struct {
+	// Whether the watcher may post to Slack.
+	Enabled *bool `pulumi:"enabled"`
+	// Where the watcher posts.
+	Target *WatcherActionsSlackTarget `pulumi:"target"`
+}
+
+// WatcherActionsSlackInput is an input type that accepts WatcherActionsSlackArgs and WatcherActionsSlackOutput values.
+// You can construct a concrete instance of `WatcherActionsSlackInput` via:
+//
+//	WatcherActionsSlackArgs{...}
+type WatcherActionsSlackInput interface {
+	pulumi.Input
+
+	ToWatcherActionsSlackOutput() WatcherActionsSlackOutput
+	ToWatcherActionsSlackOutputWithContext(context.Context) WatcherActionsSlackOutput
+}
+
+type WatcherActionsSlackArgs struct {
+	// Whether the watcher may post to Slack.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Where the watcher posts.
+	Target WatcherActionsSlackTargetPtrInput `pulumi:"target"`
+}
+
+func (WatcherActionsSlackArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsSlack)(nil)).Elem()
+}
+
+func (i WatcherActionsSlackArgs) ToWatcherActionsSlackOutput() WatcherActionsSlackOutput {
+	return i.ToWatcherActionsSlackOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsSlackArgs) ToWatcherActionsSlackOutputWithContext(ctx context.Context) WatcherActionsSlackOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackOutput)
+}
+
+func (i WatcherActionsSlackArgs) ToWatcherActionsSlackPtrOutput() WatcherActionsSlackPtrOutput {
+	return i.ToWatcherActionsSlackPtrOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsSlackArgs) ToWatcherActionsSlackPtrOutputWithContext(ctx context.Context) WatcherActionsSlackPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackOutput).ToWatcherActionsSlackPtrOutputWithContext(ctx)
+}
+
+// WatcherActionsSlackPtrInput is an input type that accepts WatcherActionsSlackArgs, WatcherActionsSlackPtr and WatcherActionsSlackPtrOutput values.
+// You can construct a concrete instance of `WatcherActionsSlackPtrInput` via:
+//
+//	        WatcherActionsSlackArgs{...}
+//
+//	or:
+//
+//	        nil
+type WatcherActionsSlackPtrInput interface {
+	pulumi.Input
+
+	ToWatcherActionsSlackPtrOutput() WatcherActionsSlackPtrOutput
+	ToWatcherActionsSlackPtrOutputWithContext(context.Context) WatcherActionsSlackPtrOutput
+}
+
+type watcherActionsSlackPtrType WatcherActionsSlackArgs
+
+func WatcherActionsSlackPtr(v *WatcherActionsSlackArgs) WatcherActionsSlackPtrInput {
+	return (*watcherActionsSlackPtrType)(v)
+}
+
+func (*watcherActionsSlackPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsSlack)(nil)).Elem()
+}
+
+func (i *watcherActionsSlackPtrType) ToWatcherActionsSlackPtrOutput() WatcherActionsSlackPtrOutput {
+	return i.ToWatcherActionsSlackPtrOutputWithContext(context.Background())
+}
+
+func (i *watcherActionsSlackPtrType) ToWatcherActionsSlackPtrOutputWithContext(ctx context.Context) WatcherActionsSlackPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackPtrOutput)
+}
+
+type WatcherActionsSlackOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsSlackOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsSlack)(nil)).Elem()
+}
+
+func (o WatcherActionsSlackOutput) ToWatcherActionsSlackOutput() WatcherActionsSlackOutput {
+	return o
+}
+
+func (o WatcherActionsSlackOutput) ToWatcherActionsSlackOutputWithContext(ctx context.Context) WatcherActionsSlackOutput {
+	return o
+}
+
+func (o WatcherActionsSlackOutput) ToWatcherActionsSlackPtrOutput() WatcherActionsSlackPtrOutput {
+	return o.ToWatcherActionsSlackPtrOutputWithContext(context.Background())
+}
+
+func (o WatcherActionsSlackOutput) ToWatcherActionsSlackPtrOutputWithContext(ctx context.Context) WatcherActionsSlackPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WatcherActionsSlack) *WatcherActionsSlack {
+		return &v
+	}).(WatcherActionsSlackPtrOutput)
+}
+
+// Whether the watcher may post to Slack.
+func (o WatcherActionsSlackOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlack) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Where the watcher posts.
+func (o WatcherActionsSlackOutput) Target() WatcherActionsSlackTargetPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlack) *WatcherActionsSlackTarget { return v.Target }).(WatcherActionsSlackTargetPtrOutput)
+}
+
+type WatcherActionsSlackPtrOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsSlackPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsSlack)(nil)).Elem()
+}
+
+func (o WatcherActionsSlackPtrOutput) ToWatcherActionsSlackPtrOutput() WatcherActionsSlackPtrOutput {
+	return o
+}
+
+func (o WatcherActionsSlackPtrOutput) ToWatcherActionsSlackPtrOutputWithContext(ctx context.Context) WatcherActionsSlackPtrOutput {
+	return o
+}
+
+func (o WatcherActionsSlackPtrOutput) Elem() WatcherActionsSlackOutput {
+	return o.ApplyT(func(v *WatcherActionsSlack) WatcherActionsSlack {
+		if v != nil {
+			return *v
+		}
+		var ret WatcherActionsSlack
+		return ret
+	}).(WatcherActionsSlackOutput)
+}
+
+// Whether the watcher may post to Slack.
+func (o WatcherActionsSlackPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlack) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Where the watcher posts.
+func (o WatcherActionsSlackPtrOutput) Target() WatcherActionsSlackTargetPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlack) *WatcherActionsSlackTarget {
+		if v == nil {
+			return nil
+		}
+		return v.Target
+	}).(WatcherActionsSlackTargetPtrOutput)
+}
+
+type WatcherActionsSlackTarget struct {
+	// Slack channel ID. Required for a `channel` target.
+	ChannelId *string `pulumi:"channelId"`
+	// Slack workspace (team) ID.
+	TeamId *string `pulumi:"teamId"`
+	// Target type. One of `channel` or `dm`. Required when a `target` block is present.
+	Type *string `pulumi:"type"`
+	// Slack user ID. Required for a `dm` target.
+	UserId *string `pulumi:"userId"`
+}
+
+// WatcherActionsSlackTargetInput is an input type that accepts WatcherActionsSlackTargetArgs and WatcherActionsSlackTargetOutput values.
+// You can construct a concrete instance of `WatcherActionsSlackTargetInput` via:
+//
+//	WatcherActionsSlackTargetArgs{...}
+type WatcherActionsSlackTargetInput interface {
+	pulumi.Input
+
+	ToWatcherActionsSlackTargetOutput() WatcherActionsSlackTargetOutput
+	ToWatcherActionsSlackTargetOutputWithContext(context.Context) WatcherActionsSlackTargetOutput
+}
+
+type WatcherActionsSlackTargetArgs struct {
+	// Slack channel ID. Required for a `channel` target.
+	ChannelId pulumi.StringPtrInput `pulumi:"channelId"`
+	// Slack workspace (team) ID.
+	TeamId pulumi.StringPtrInput `pulumi:"teamId"`
+	// Target type. One of `channel` or `dm`. Required when a `target` block is present.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Slack user ID. Required for a `dm` target.
+	UserId pulumi.StringPtrInput `pulumi:"userId"`
+}
+
+func (WatcherActionsSlackTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsSlackTarget)(nil)).Elem()
+}
+
+func (i WatcherActionsSlackTargetArgs) ToWatcherActionsSlackTargetOutput() WatcherActionsSlackTargetOutput {
+	return i.ToWatcherActionsSlackTargetOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsSlackTargetArgs) ToWatcherActionsSlackTargetOutputWithContext(ctx context.Context) WatcherActionsSlackTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackTargetOutput)
+}
+
+func (i WatcherActionsSlackTargetArgs) ToWatcherActionsSlackTargetPtrOutput() WatcherActionsSlackTargetPtrOutput {
+	return i.ToWatcherActionsSlackTargetPtrOutputWithContext(context.Background())
+}
+
+func (i WatcherActionsSlackTargetArgs) ToWatcherActionsSlackTargetPtrOutputWithContext(ctx context.Context) WatcherActionsSlackTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackTargetOutput).ToWatcherActionsSlackTargetPtrOutputWithContext(ctx)
+}
+
+// WatcherActionsSlackTargetPtrInput is an input type that accepts WatcherActionsSlackTargetArgs, WatcherActionsSlackTargetPtr and WatcherActionsSlackTargetPtrOutput values.
+// You can construct a concrete instance of `WatcherActionsSlackTargetPtrInput` via:
+//
+//	        WatcherActionsSlackTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type WatcherActionsSlackTargetPtrInput interface {
+	pulumi.Input
+
+	ToWatcherActionsSlackTargetPtrOutput() WatcherActionsSlackTargetPtrOutput
+	ToWatcherActionsSlackTargetPtrOutputWithContext(context.Context) WatcherActionsSlackTargetPtrOutput
+}
+
+type watcherActionsSlackTargetPtrType WatcherActionsSlackTargetArgs
+
+func WatcherActionsSlackTargetPtr(v *WatcherActionsSlackTargetArgs) WatcherActionsSlackTargetPtrInput {
+	return (*watcherActionsSlackTargetPtrType)(v)
+}
+
+func (*watcherActionsSlackTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsSlackTarget)(nil)).Elem()
+}
+
+func (i *watcherActionsSlackTargetPtrType) ToWatcherActionsSlackTargetPtrOutput() WatcherActionsSlackTargetPtrOutput {
+	return i.ToWatcherActionsSlackTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *watcherActionsSlackTargetPtrType) ToWatcherActionsSlackTargetPtrOutputWithContext(ctx context.Context) WatcherActionsSlackTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WatcherActionsSlackTargetPtrOutput)
+}
+
+type WatcherActionsSlackTargetOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsSlackTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WatcherActionsSlackTarget)(nil)).Elem()
+}
+
+func (o WatcherActionsSlackTargetOutput) ToWatcherActionsSlackTargetOutput() WatcherActionsSlackTargetOutput {
+	return o
+}
+
+func (o WatcherActionsSlackTargetOutput) ToWatcherActionsSlackTargetOutputWithContext(ctx context.Context) WatcherActionsSlackTargetOutput {
+	return o
+}
+
+func (o WatcherActionsSlackTargetOutput) ToWatcherActionsSlackTargetPtrOutput() WatcherActionsSlackTargetPtrOutput {
+	return o.ToWatcherActionsSlackTargetPtrOutputWithContext(context.Background())
+}
+
+func (o WatcherActionsSlackTargetOutput) ToWatcherActionsSlackTargetPtrOutputWithContext(ctx context.Context) WatcherActionsSlackTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WatcherActionsSlackTarget) *WatcherActionsSlackTarget {
+		return &v
+	}).(WatcherActionsSlackTargetPtrOutput)
+}
+
+// Slack channel ID. Required for a `channel` target.
+func (o WatcherActionsSlackTargetOutput) ChannelId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlackTarget) *string { return v.ChannelId }).(pulumi.StringPtrOutput)
+}
+
+// Slack workspace (team) ID.
+func (o WatcherActionsSlackTargetOutput) TeamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlackTarget) *string { return v.TeamId }).(pulumi.StringPtrOutput)
+}
+
+// Target type. One of `channel` or `dm`. Required when a `target` block is present.
+func (o WatcherActionsSlackTargetOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlackTarget) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Slack user ID. Required for a `dm` target.
+func (o WatcherActionsSlackTargetOutput) UserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WatcherActionsSlackTarget) *string { return v.UserId }).(pulumi.StringPtrOutput)
+}
+
+type WatcherActionsSlackTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (WatcherActionsSlackTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WatcherActionsSlackTarget)(nil)).Elem()
+}
+
+func (o WatcherActionsSlackTargetPtrOutput) ToWatcherActionsSlackTargetPtrOutput() WatcherActionsSlackTargetPtrOutput {
+	return o
+}
+
+func (o WatcherActionsSlackTargetPtrOutput) ToWatcherActionsSlackTargetPtrOutputWithContext(ctx context.Context) WatcherActionsSlackTargetPtrOutput {
+	return o
+}
+
+func (o WatcherActionsSlackTargetPtrOutput) Elem() WatcherActionsSlackTargetOutput {
+	return o.ApplyT(func(v *WatcherActionsSlackTarget) WatcherActionsSlackTarget {
+		if v != nil {
+			return *v
+		}
+		var ret WatcherActionsSlackTarget
+		return ret
+	}).(WatcherActionsSlackTargetOutput)
+}
+
+// Slack channel ID. Required for a `channel` target.
+func (o WatcherActionsSlackTargetPtrOutput) ChannelId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlackTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ChannelId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Slack workspace (team) ID.
+func (o WatcherActionsSlackTargetPtrOutput) TeamId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlackTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TeamId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type. One of `channel` or `dm`. Required when a `target` block is present.
+func (o WatcherActionsSlackTargetPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlackTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Slack user ID. Required for a `dm` target.
+func (o WatcherActionsSlackTargetPtrOutput) UserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WatcherActionsSlackTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserId
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AutomationNotificationsInput)(nil)).Elem(), AutomationNotificationsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutomationNotificationsPtrInput)(nil)).Elem(), AutomationNotificationsArgs{})
@@ -1328,6 +1990,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*McpServerGithubAppPtrInput)(nil)).Elem(), McpServerGithubAppArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SkillAllowedToolInput)(nil)).Elem(), SkillAllowedToolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SkillAllowedToolArrayInput)(nil)).Elem(), SkillAllowedToolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsInput)(nil)).Elem(), WatcherActionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsPtrInput)(nil)).Elem(), WatcherActionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsInvestigationInput)(nil)).Elem(), WatcherActionsInvestigationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsInvestigationPtrInput)(nil)).Elem(), WatcherActionsInvestigationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsSlackInput)(nil)).Elem(), WatcherActionsSlackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsSlackPtrInput)(nil)).Elem(), WatcherActionsSlackArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsSlackTargetInput)(nil)).Elem(), WatcherActionsSlackTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WatcherActionsSlackTargetPtrInput)(nil)).Elem(), WatcherActionsSlackTargetArgs{})
 	pulumi.RegisterOutputType(AutomationNotificationsOutput{})
 	pulumi.RegisterOutputType(AutomationNotificationsPtrOutput{})
 	pulumi.RegisterOutputType(AutomationNotificationsEmailOutput{})
@@ -1344,4 +2014,12 @@ func init() {
 	pulumi.RegisterOutputType(McpServerGithubAppPtrOutput{})
 	pulumi.RegisterOutputType(SkillAllowedToolOutput{})
 	pulumi.RegisterOutputType(SkillAllowedToolArrayOutput{})
+	pulumi.RegisterOutputType(WatcherActionsOutput{})
+	pulumi.RegisterOutputType(WatcherActionsPtrOutput{})
+	pulumi.RegisterOutputType(WatcherActionsInvestigationOutput{})
+	pulumi.RegisterOutputType(WatcherActionsInvestigationPtrOutput{})
+	pulumi.RegisterOutputType(WatcherActionsSlackOutput{})
+	pulumi.RegisterOutputType(WatcherActionsSlackPtrOutput{})
+	pulumi.RegisterOutputType(WatcherActionsSlackTargetOutput{})
+	pulumi.RegisterOutputType(WatcherActionsSlackTargetPtrOutput{})
 }

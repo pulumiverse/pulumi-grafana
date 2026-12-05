@@ -22,8 +22,43 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const ratio = new grafana.slo.SLO("ratio", {
- *     name: "Terraform Testing - Ratio Query",
- *     description: "Terraform Description - Ratio Query",
+ *     destinationDatasource: {
+ *         uid: "grafanacloud-prom",
+ *     },
+ *     alerting: {
+ *         fastburn: {
+ *             annotations: [
+ *                 {
+ *                     key: "name",
+ *                     value: "SLO Burn Rate Very High",
+ *                 },
+ *                 {
+ *                     key: "description",
+ *                     value: "Error budget is burning too fast",
+ *                 },
+ *             ],
+ *         },
+ *         slowburn: {
+ *             annotations: [
+ *                 {
+ *                     key: "name",
+ *                     value: "SLO Burn Rate High",
+ *                 },
+ *                 {
+ *                     key: "description",
+ *                     value: "Error budget is burning too fast",
+ *                 },
+ *             ],
+ *         },
+ *     },
+ *     labels: [{
+ *         key: "slo",
+ *         value: "terraform",
+ *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
  *     queries: [{
  *         ratio: {
  *             successMetric: "kubelet_http_requests_total{status!~\"5..\"}",
@@ -35,43 +70,8 @@ import * as utilities from "../utilities";
  *         },
  *         type: "ratio",
  *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     alerting: {
- *         fastburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate Very High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *         slowburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *     },
+ *     name: "Terraform Testing - Ratio Query",
+ *     description: "Terraform Description - Ratio Query",
  * });
  * ```
  *
@@ -82,25 +82,9 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const test = new grafana.slo.SLO("test", {
- *     name: "Terraform Testing",
- *     description: "Terraform Description",
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *         },
- *         type: "freeform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
  *     destinationDatasource: {
  *         uid: "grafanacloud-prom",
  *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
  *     alerting: {
  *         fastburn: {
  *             annotations: [
@@ -133,6 +117,22 @@ import * as utilities from "../utilities";
  *             }],
  *         },
  *     },
+ *     labels: [{
+ *         key: "slo",
+ *         value: "terraform",
+ *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
+ *     queries: [{
+ *         freeform: {
+ *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+ *         },
+ *         type: "freeform",
+ *     }],
+ *     name: "Terraform Testing",
+ *     description: "Terraform Description",
  * });
  * ```
  *
@@ -150,19 +150,6 @@ import * as utilities from "../utilities";
  *     url: "https://prometheus.example.com/",
  * });
  * const sourceDatasource = new grafana.slo.SLO("source_datasource", {
- *     name: "Terraform Testing - Separate Source Datasource",
- *     description: "Terraform Description - Separate Source Datasource",
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *             sourceDatasourceUid: sourcePrometheus.uid,
- *         },
- *         type: "freeform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
  *     destinationDatasource: {
  *         uid: "grafanacloud-prom",
  *     },
@@ -170,6 +157,19 @@ import * as utilities from "../utilities";
  *         key: "slo",
  *         value: "terraform",
  *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
+ *     queries: [{
+ *         freeform: {
+ *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+ *             sourceDatasourceUid: sourcePrometheus.uid,
+ *         },
+ *         type: "freeform",
+ *     }],
+ *     name: "Terraform Testing - Separate Source Datasource",
+ *     description: "Terraform Description - Separate Source Datasource",
  * });
  * ```
  *
@@ -182,8 +182,43 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const test = new grafana.slo.SLO("test", {
- *     name: "Terraform Testing",
- *     description: "Terraform Description",
+ *     destinationDatasource: {
+ *         uid: "grafanacloud-prom",
+ *     },
+ *     alerting: {
+ *         fastburn: {
+ *             annotations: [
+ *                 {
+ *                     key: "name",
+ *                     value: "SLO Burn Rate Very High",
+ *                 },
+ *                 {
+ *                     key: "description",
+ *                     value: "Error budget is burning too fast",
+ *                 },
+ *             ],
+ *         },
+ *         slowburn: {
+ *             annotations: [
+ *                 {
+ *                     key: "name",
+ *                     value: "SLO Burn Rate High",
+ *                 },
+ *                 {
+ *                     key: "description",
+ *                     value: "Error budget is burning too fast",
+ *                 },
+ *             ],
+ *         },
+ *     },
+ *     labels: [{
+ *         key: "slo",
+ *         value: "terraform",
+ *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
  *     queries: [{
  *         grafanaQueries: {
  *             grafanaQueries: JSON.stringify([
@@ -216,43 +251,8 @@ import * as utilities from "../utilities";
  *         },
  *         type: "grafana_queries",
  *     }],
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     alerting: {
- *         fastburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate Very High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *         slowburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *     },
+ *     name: "Terraform Testing",
+ *     description: "Terraform Description",
  * });
  * ```
  *
@@ -267,18 +267,6 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const searchExpression = new grafana.slo.SLO("search_expression", {
- *     name: "Terraform Testing - Entity Search Expression",
- *     description: "Terraform Description - Entity Search Expression",
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *         },
- *         type: "freeform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
  *     destinationDatasource: {
  *         uid: "grafanacloud-prom",
  *     },
@@ -286,11 +274,55 @@ import * as utilities from "../utilities";
  *         key: "slo",
  *         value: "terraform",
  *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
+ *     queries: [{
+ *         freeform: {
+ *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+ *         },
+ *         type: "freeform",
+ *     }],
+ *     name: "Terraform Testing - Entity Search Expression",
+ *     description: "Terraform Description - Entity Search Expression",
  *     searchExpression: "shipping connected services",
  * });
  * ```
  *
  * For the expression syntax, see [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches).
+ *
+ * ### Custom dashboard
+ *
+ * Set `customDashboardUid` to point the SLO at an existing Grafana dashboard instead of the dashboard generated for it. The SLO's dashboard links and its generated alert rule annotation URLs then use that dashboard. The dashboard is not created or managed by the SLO, and the UID is only checked for format, not existence.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const customDashboard = new grafana.slo.SLO("custom_dashboard", {
+ *     destinationDatasource: {
+ *         uid: "grafanacloud-prom",
+ *     },
+ *     labels: [{
+ *         key: "slo",
+ *         value: "terraform",
+ *     }],
+ *     objectives: [{
+ *         value: 0.995,
+ *         window: "30d",
+ *     }],
+ *     queries: [{
+ *         freeform: {
+ *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+ *         },
+ *         type: "freeform",
+ *     }],
+ *     name: "Terraform Testing - Custom Dashboard",
+ *     description: "Terraform Description - Custom Dashboard",
+ *     customDashboardUid: "my-service-overview",
+ * });
+ * ```
  *
  * For additional help with SLOs, view our [documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/).
  *
@@ -337,7 +369,11 @@ export class SLO extends pulumi.CustomResource {
      */
     declare public readonly alerting: pulumi.Output<outputs.slo.SLOAlerting | undefined>;
     /**
-     * Description is a free-text field that can provide more context to an SLO.
+     * UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+     */
+    declare public readonly customDashboardUid: pulumi.Output<string | undefined>;
+    /**
+     * Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
      */
     declare public readonly description: pulumi.Output<string>;
     /**
@@ -353,7 +389,7 @@ export class SLO extends pulumi.CustomResource {
      */
     declare public readonly labels: pulumi.Output<outputs.slo.SLOLabel[] | undefined>;
     /**
-     * Name should be a short description of your indicator. Consider names like "API Availability"
+     * Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
@@ -369,7 +405,7 @@ export class SLO extends pulumi.CustomResource {
      */
     declare public readonly searchExpression: pulumi.Output<string | undefined>;
     /**
-     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
      */
     declare public readonly uuid: pulumi.Output<string>;
 
@@ -387,6 +423,7 @@ export class SLO extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SLOState | undefined;
             resourceInputs["alerting"] = state?.alerting;
+            resourceInputs["customDashboardUid"] = state?.customDashboardUid;
             resourceInputs["description"] = state?.description;
             resourceInputs["destinationDatasource"] = state?.destinationDatasource;
             resourceInputs["folderUid"] = state?.folderUid;
@@ -402,6 +439,7 @@ export class SLO extends pulumi.CustomResource {
                 throw new Error("Missing required property 'description'");
             }
             resourceInputs["alerting"] = args?.alerting;
+            resourceInputs["customDashboardUid"] = args?.customDashboardUid;
             resourceInputs["description"] = args?.description;
             resourceInputs["destinationDatasource"] = args?.destinationDatasource;
             resourceInputs["folderUid"] = args?.folderUid;
@@ -432,7 +470,11 @@ export interface SLOState {
      */
     alerting?: pulumi.Input<inputs.slo.SLOAlerting>;
     /**
-     * Description is a free-text field that can provide more context to an SLO.
+     * UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+     */
+    customDashboardUid?: pulumi.Input<string>;
+    /**
+     * Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
      */
     description?: pulumi.Input<string>;
     /**
@@ -448,7 +490,7 @@ export interface SLOState {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.slo.SLOLabel>[]>;
     /**
-     * Name should be a short description of your indicator. Consider names like "API Availability"
+     * Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
      */
     name?: pulumi.Input<string>;
     /**
@@ -464,7 +506,7 @@ export interface SLOState {
      */
     searchExpression?: pulumi.Input<string>;
     /**
-     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
      */
     uuid?: pulumi.Input<string>;
 }
@@ -482,7 +524,11 @@ export interface SLOArgs {
      */
     alerting?: pulumi.Input<inputs.slo.SLOAlerting>;
     /**
-     * Description is a free-text field that can provide more context to an SLO.
+     * UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
+     */
+    customDashboardUid?: pulumi.Input<string>;
+    /**
+     * Description is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.
      */
     description: pulumi.Input<string>;
     /**
@@ -498,7 +544,7 @@ export interface SLOArgs {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.slo.SLOLabel>[]>;
     /**
-     * Name should be a short description of your indicator. Consider names like "API Availability"
+     * Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
      */
     name?: pulumi.Input<string>;
     /**
@@ -514,7 +560,7 @@ export interface SLOArgs {
      */
     searchExpression?: pulumi.Input<string>;
     /**
-     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.
+     * UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).
      */
     uuid?: pulumi.Input<string>;
 }

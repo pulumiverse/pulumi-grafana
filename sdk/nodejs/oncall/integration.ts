@@ -45,6 +45,10 @@ export class Integration extends pulumi.CustomResource {
     }
 
     /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    declare public readonly acknowledgeTimeout: pulumi.Output<number | undefined>;
+    /**
      * The Default route for all alerts from the given integration
      */
     declare public readonly defaultRoute: pulumi.Output<outputs.onCall.IntegrationDefaultRoute>;
@@ -94,6 +98,7 @@ export class Integration extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IntegrationState | undefined;
+            resourceInputs["acknowledgeTimeout"] = state?.acknowledgeTimeout;
             resourceInputs["defaultRoute"] = state?.defaultRoute;
             resourceInputs["dynamicLabels"] = state?.dynamicLabels;
             resourceInputs["inboundEmail"] = state?.inboundEmail;
@@ -111,6 +116,7 @@ export class Integration extends pulumi.CustomResource {
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
+            resourceInputs["acknowledgeTimeout"] = args?.acknowledgeTimeout;
             resourceInputs["defaultRoute"] = args?.defaultRoute;
             resourceInputs["dynamicLabels"] = args?.dynamicLabels;
             resourceInputs["labels"] = args?.labels;
@@ -130,6 +136,10 @@ export class Integration extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Integration resources.
  */
 export interface IntegrationState {
+    /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    acknowledgeTimeout?: pulumi.Input<number>;
     /**
      * The Default route for all alerts from the given integration
      */
@@ -172,6 +182,10 @@ export interface IntegrationState {
  * The set of arguments for constructing a Integration resource.
  */
 export interface IntegrationArgs {
+    /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    acknowledgeTimeout?: pulumi.Input<number>;
     /**
      * The Default route for all alerts from the given integration
      */

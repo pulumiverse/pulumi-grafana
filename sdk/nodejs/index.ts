@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export { AppsNotificationsReceiverV1beta1Args, AppsNotificationsReceiverV1beta1State } from "./appsNotificationsReceiverV1beta1";
+export type AppsNotificationsReceiverV1beta1 = import("./appsNotificationsReceiverV1beta1").AppsNotificationsReceiverV1beta1;
+export const AppsNotificationsReceiverV1beta1: typeof import("./appsNotificationsReceiverV1beta1").AppsNotificationsReceiverV1beta1 = null as any;
+utilities.lazyLoad(exports, ["AppsNotificationsReceiverV1beta1"], () => require("./appsNotificationsReceiverV1beta1"));
+
+export { AppsNotificationsTemplategroupV1beta1Args, AppsNotificationsTemplategroupV1beta1State } from "./appsNotificationsTemplategroupV1beta1";
+export type AppsNotificationsTemplategroupV1beta1 = import("./appsNotificationsTemplategroupV1beta1").AppsNotificationsTemplategroupV1beta1;
+export const AppsNotificationsTemplategroupV1beta1: typeof import("./appsNotificationsTemplategroupV1beta1").AppsNotificationsTemplategroupV1beta1 = null as any;
+utilities.lazyLoad(exports, ["AppsNotificationsTemplategroupV1beta1"], () => require("./appsNotificationsTemplategroupV1beta1"));
+
 export * from "./provider";
 import { Provider } from "./provider";
 
@@ -55,6 +65,22 @@ export {
     syntheticmonitoring,
     types,
 };
+
+const _module = {
+    version: utilities.getVersion(),
+    construct: (name: string, type: string, urn: string): pulumi.Resource => {
+        switch (type) {
+            case "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1":
+                return new AppsNotificationsReceiverV1beta1(name, <any>undefined, { urn })
+            case "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1":
+                return new AppsNotificationsTemplategroupV1beta1(name, <any>undefined, { urn })
+            default:
+                throw new Error(`unknown resource type ${type}`);
+        }
+    },
+};
+pulumi.runtime.registerResourceModule("grafana", "index/appsNotificationsReceiverV1beta1", _module)
+pulumi.runtime.registerResourceModule("grafana", "index/appsNotificationsTemplategroupV1beta1", _module)
 pulumi.runtime.registerResourcePackage("grafana", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {
