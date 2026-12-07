@@ -11,6 +11,28 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
 )
 
+type module struct {
+	version semver.Version
+}
+
+func (m *module) Version() semver.Version {
+	return m.version
+}
+
+func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
+	switch typ {
+	case "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1":
+		r = &AppsNotificationsReceiverV1beta1{}
+	case "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1":
+		r = &AppsNotificationsTemplategroupV1beta1{}
+	default:
+		return nil, fmt.Errorf("unknown resource type: %s", typ)
+	}
+
+	err = ctx.RegisterResource(typ, name, nil, r, pulumi.URN_(urn))
+	return
+}
+
 type pkg struct {
 	version semver.Version
 }
@@ -34,6 +56,16 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"index/appsNotificationsReceiverV1beta1",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"index/appsNotificationsTemplategroupV1beta1",
+		&module{version},
+	)
 	pulumi.RegisterResourcePackage(
 		"grafana",
 		&pkg{version},

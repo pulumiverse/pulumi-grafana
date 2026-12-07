@@ -5876,6 +5876,10 @@ class NotificationsTimeIntervalSpecArgsDict(TypedDict):
     """
     The name of the time interval.
     """
+    disable_provenance: NotRequired[pulumi.Input[_builtins.bool]]
+    """
+    Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+    """
     time_intervals: NotRequired[pulumi.Input[Sequence[pulumi.Input['NotificationsTimeIntervalSpecTimeIntervalArgsDict']]]]
     """
     A list of time interval definitions.
@@ -5885,12 +5889,16 @@ class NotificationsTimeIntervalSpecArgsDict(TypedDict):
 class NotificationsTimeIntervalSpecArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
+                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
                  time_intervals: Optional[pulumi.Input[Sequence[pulumi.Input['NotificationsTimeIntervalSpecTimeIntervalArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the time interval.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
         :param pulumi.Input[Sequence[pulumi.Input['NotificationsTimeIntervalSpecTimeIntervalArgs']]] time_intervals: A list of time interval definitions.
         """
         pulumi.set(__self__, "name", name)
+        if disable_provenance is not None:
+            pulumi.set(__self__, "disable_provenance", disable_provenance)
         if time_intervals is not None:
             pulumi.set(__self__, "time_intervals", time_intervals)
 
@@ -5905,6 +5913,18 @@ class NotificationsTimeIntervalSpecArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disableProvenance")
+    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+        """
+        Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+        """
+        return pulumi.get(self, "disable_provenance")
+
+    @disable_provenance.setter
+    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+        pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter(name="timeIntervals")

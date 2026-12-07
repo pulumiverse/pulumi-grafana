@@ -95,6 +95,11 @@ export type TeamAccessManagement = import("./teamAccessManagement").TeamAccessMa
 export const TeamAccessManagement: typeof import("./teamAccessManagement").TeamAccessManagement = null as any;
 utilities.lazyLoad(exports, ["TeamAccessManagement"], () => require("./teamAccessManagement"));
 
+export { TeamHoursArgs, TeamHoursState } from "./teamHours";
+export type TeamHours = import("./teamHours").TeamHours;
+export const TeamHours: typeof import("./teamHours").TeamHours = null as any;
+utilities.lazyLoad(exports, ["TeamHours"], () => require("./teamHours"));
+
 export { UserNotificationRuleArgs, UserNotificationRuleState } from "./userNotificationRule";
 export type UserNotificationRule = import("./userNotificationRule").UserNotificationRule;
 export const UserNotificationRule: typeof import("./userNotificationRule").UserNotificationRule = null as any;
@@ -121,6 +126,8 @@ const _module = {
                 return new Schedule(name, <any>undefined, { urn })
             case "grafana:onCall/teamAccessManagement:TeamAccessManagement":
                 return new TeamAccessManagement(name, <any>undefined, { urn })
+            case "grafana:onCall/teamHours:TeamHours":
+                return new TeamHours(name, <any>undefined, { urn })
             case "grafana:onCall/userNotificationRule:UserNotificationRule":
                 return new UserNotificationRule(name, <any>undefined, { urn })
             default:
@@ -136,4 +143,5 @@ pulumi.runtime.registerResourceModule("grafana", "onCall/outgoingWebhook", _modu
 pulumi.runtime.registerResourceModule("grafana", "onCall/route", _module)
 pulumi.runtime.registerResourceModule("grafana", "onCall/schedule", _module)
 pulumi.runtime.registerResourceModule("grafana", "onCall/teamAccessManagement", _module)
+pulumi.runtime.registerResourceModule("grafana", "onCall/teamHours", _module)
 pulumi.runtime.registerResourceModule("grafana", "onCall/userNotificationRule", _module)

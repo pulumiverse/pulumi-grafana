@@ -871,6 +871,8 @@ class ContactPoint(pulumi.CustomResource):
         """
         Manages Grafana Alerting contact points.
 
+        > **Deprecated:** use `AppsNotificationsReceiverV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
 
@@ -883,7 +885,6 @@ class ContactPoint(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         my_contact_point = grafana.alerting.ContactPoint("my_contact_point",
-            name="My Contact Point",
             emails=[{
                 "addresses": [
                     "one@company.org",
@@ -893,7 +894,8 @@ class ContactPoint(pulumi.CustomResource):
                 "subject": "{{ template \\"default.title\\" .}}",
                 "single_email": True,
                 "disable_resolve_message": False,
-            }])
+            }],
+            name="My Contact Point")
         ```
 
         ## Import
@@ -941,6 +943,8 @@ class ContactPoint(pulumi.CustomResource):
         """
         Manages Grafana Alerting contact points.
 
+        > **Deprecated:** use `AppsNotificationsReceiverV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
 
@@ -953,7 +957,6 @@ class ContactPoint(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         my_contact_point = grafana.alerting.ContactPoint("my_contact_point",
-            name="My Contact Point",
             emails=[{
                 "addresses": [
                     "one@company.org",
@@ -963,7 +966,8 @@ class ContactPoint(pulumi.CustomResource):
                 "subject": "{{ template \\"default.title\\" .}}",
                 "single_email": True,
                 "disable_resolve_message": False,
-            }])
+            }],
+            name="My Contact Point")
         ```
 
         ## Import

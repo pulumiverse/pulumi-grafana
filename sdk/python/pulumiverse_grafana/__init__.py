@@ -6,7 +6,11 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .apps_notifications_receiver_v1beta1 import *
+from .apps_notifications_templategroup_v1beta1 import *
 from .provider import *
+from ._inputs import *
+from . import outputs
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
@@ -453,6 +457,22 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
+  "mod": "assistant/watcher",
+  "fqn": "pulumiverse_grafana.assistant",
+  "classes": {
+   "grafana:assistant/watcher:Watcher": "Watcher"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "assistant/watcherCalibration",
+  "fqn": "pulumiverse_grafana.assistant",
+  "classes": {
+   "grafana:assistant/watcherCalibration:WatcherCalibration": "WatcherCalibration"
+  }
+ },
+ {
+  "pkg": "grafana",
   "mod": "cloud/accessPolicy",
   "fqn": "pulumiverse_grafana.cloud",
   "classes": {
@@ -805,6 +825,22 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
+  "mod": "index/appsNotificationsReceiverV1beta1",
+  "fqn": "pulumiverse_grafana",
+  "classes": {
+   "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1": "AppsNotificationsReceiverV1beta1"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "index/appsNotificationsTemplategroupV1beta1",
+  "fqn": "pulumiverse_grafana",
+  "classes": {
+   "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1": "AppsNotificationsTemplategroupV1beta1"
+  }
+ },
+ {
+  "pkg": "grafana",
   "mod": "k6/installation",
   "fqn": "pulumiverse_grafana.k6",
   "classes": {
@@ -945,6 +981,14 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.oncall",
   "classes": {
    "grafana:onCall/teamAccessManagement:TeamAccessManagement": "TeamAccessManagement"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "onCall/teamHours",
+  "fqn": "pulumiverse_grafana.oncall",
+  "classes": {
+   "grafana:onCall/teamHours:TeamHours": "TeamHours"
   }
  },
  {

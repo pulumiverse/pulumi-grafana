@@ -47,7 +47,7 @@ namespace Pulumiverse.Grafana.FrontendObservability
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;}`
+        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         /// </summary>
         [Output("settings")]
         public Output<ImmutableDictionary<string, string>> Settings { get; private set; } = null!;
@@ -139,7 +139,7 @@ namespace Pulumiverse.Grafana.FrontendObservability
         private InputMap<string>? _settings;
 
         /// <summary>
-        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;}`
+        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         /// </summary>
         public InputMap<string> Settings
         {
@@ -201,7 +201,7 @@ namespace Pulumiverse.Grafana.FrontendObservability
         private InputMap<string>? _settings;
 
         /// <summary>
-        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;}`
+        /// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=&lt;comma-separated-list-of-country-codes&gt;,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         /// </summary>
         public InputMap<string> Settings
         {

@@ -12,5 +12,7 @@ from .quickstart import *
 from .rule import *
 from .skill import *
 from .terms_acceptance import *
+from .watcher import *
+from .watcher_calibration import *
 from ._inputs import *
 from . import outputs
