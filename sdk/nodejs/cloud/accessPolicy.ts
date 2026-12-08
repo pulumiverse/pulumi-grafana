@@ -70,6 +70,17 @@ export class AccessPolicy extends pulumi.CustomResource {
         return new AccessPolicy(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AccessPolicy resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AccessPolicyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/accessPolicy:AccessPolicy", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/accessPolicy:AccessPolicy';
 
@@ -173,36 +184,36 @@ export interface AccessPolicyState {
     /**
      * Conditions for the access policy.
      */
-    conditions?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyCondition>[]>;
+    conditions?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyCondition>[] | undefined>;
     /**
      * Creation date of the access policy.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Display name of the access policy. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Name of the access policy.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * ID of the access policy.
      */
-    policyId?: pulumi.Input<string>;
-    realms?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyRealm>[]>;
+    policyId?: pulumi.Input<string | undefined>;
+    realms?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyRealm>[] | undefined>;
     /**
      * Region where the API is deployed. Generally where the stack is deployed. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
      */
-    region?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
     /**
      * Scopes of the access policy. See https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/#scopes for possible values.
      */
-    scopes?: pulumi.Input<pulumi.Input<string>[]>;
+    scopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Last update date of the access policy.
      */
-    updatedAt?: pulumi.Input<string>;
+    updatedAt?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -212,15 +223,15 @@ export interface AccessPolicyArgs {
     /**
      * Conditions for the access policy.
      */
-    conditions?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyCondition>[]>;
+    conditions?: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyCondition>[] | undefined>;
     /**
      * Display name of the access policy. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Name of the access policy.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     realms: pulumi.Input<pulumi.Input<inputs.cloud.AccessPolicyRealm>[]>;
     /**
      * Region where the API is deployed. Generally where the stack is deployed. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.

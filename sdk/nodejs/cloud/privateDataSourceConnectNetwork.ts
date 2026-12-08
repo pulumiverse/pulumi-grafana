@@ -57,6 +57,17 @@ export class PrivateDataSourceConnectNetwork extends pulumi.CustomResource {
         return new PrivateDataSourceConnectNetwork(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing PrivateDataSourceConnectNetwork resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PrivateDataSourceConnectNetworkState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/privateDataSourceConnectNetwork:PrivateDataSourceConnectNetwork", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/privateDataSourceConnectNetwork:PrivateDataSourceConnectNetwork';
 
@@ -148,31 +159,31 @@ export interface PrivateDataSourceConnectNetworkState {
     /**
      * Creation date of the private data source connect network.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Display name of the PDC network. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Name of the PDC network.**Note:** The name must be lowercase and can contain hyphens or underscores. See full requirements here: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#request-body
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * ID of the private data source connect network.
      */
-    pdcNetworkId?: pulumi.Input<string>;
+    pdcNetworkId?: pulumi.Input<string | undefined>;
     /**
      * The region where your stack is deployed. Use the instances list API to get the region for your instance - use the regionSlug property: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-stacks
      */
-    region?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the stack.
      */
-    stackIdentifier?: pulumi.Input<string>;
+    stackIdentifier?: pulumi.Input<string | undefined>;
     /**
      * Last update date of the private data source connect network.
      */
-    updatedAt?: pulumi.Input<string>;
+    updatedAt?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -182,11 +193,11 @@ export interface PrivateDataSourceConnectNetworkArgs {
     /**
      * Display name of the PDC network. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Name of the PDC network.**Note:** The name must be lowercase and can contain hyphens or underscores. See full requirements here: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#request-body
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The region where your stack is deployed. Use the instances list API to get the region for your instance - use the regionSlug property: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-stacks
      */

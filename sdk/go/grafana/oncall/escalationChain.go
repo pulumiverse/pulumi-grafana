@@ -42,7 +42,7 @@ import (
 //			}
 //			_, err = oncall.NewEscalationChain(ctx, "default", &oncall.EscalationChainArgs{
 //				Name:   pulumi.String("default"),
-//				TeamId: pulumi.String(pulumi.String(myTeamGetTeam.Id)),
+//				TeamId: pulumi.String(myTeamGetTeam.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -112,6 +112,12 @@ type EscalationChainState struct {
 
 func (EscalationChainState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationChainState)(nil)).Elem()
+}
+
+// EscalationChainExists checks whether an existing EscalationChain resource with the given ID exists.
+func EscalationChainExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationChainState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/escalationChain:EscalationChain", id, state, "", opts...)
 }
 
 type escalationChainArgs struct {

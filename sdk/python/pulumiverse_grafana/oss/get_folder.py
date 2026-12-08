@@ -149,9 +149,9 @@ def get_folder(org_id: Optional[_builtins.str] = None,
         title=pulumi.get(__ret__, 'title'),
         uid=pulumi.get(__ret__, 'uid'),
         url=pulumi.get(__ret__, 'url'))
-def get_folder_output(org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                      title: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                      uid: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_folder_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      title: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFolderResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)

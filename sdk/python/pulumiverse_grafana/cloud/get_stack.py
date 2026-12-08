@@ -1453,7 +1453,7 @@ def get_stack(slug: Optional[_builtins.str] = None,
         traces_url=pulumi.get(__ret__, 'traces_url'),
         traces_user_id=pulumi.get(__ret__, 'traces_user_id'),
         url=pulumi.get(__ret__, 'url'))
-def get_stack_output(slug: Optional[pulumi.Input[_builtins.str]] = None,
+def get_stack_output(slug: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStackResult]:
     """
     Data source for Grafana Stack

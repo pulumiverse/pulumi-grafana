@@ -174,6 +174,12 @@ func (ProbeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*probeState)(nil)).Elem()
 }
 
+// ProbeExists checks whether an existing Probe resource with the given ID exists.
+func ProbeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProbeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:syntheticMonitoring/probe:Probe", id, state, "", opts...)
+}
+
 type probeArgs struct {
 	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks *bool `pulumi:"disableBrowserChecks"`

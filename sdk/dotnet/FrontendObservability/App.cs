@@ -13,6 +13,44 @@ namespace Pulumiverse.Grafana.FrontendObservability
     /// <summary>
     /// ## Example Usage
     /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
+    ///     {
+    ///         Name = "gcloudstacktest",
+    ///     });
+    /// 
+    ///     var test_app = new Grafana.FrontendObservability.App("test-app", new()
+    ///     {
+    ///         StackId = Output.Create(teststack.Apply(getStackResult =&gt; getStackResult.Id)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///         Name = "test-app",
+    ///         AllowedOrigins = new[]
+    ///         {
+    ///             "https://grafana.com",
+    ///         },
+    ///         ExtraLogAttributes = 
+    ///         {
+    ///             { "terraform", "true" },
+    ///         },
+    ///         Settings = 
+    ///         {
+    ///             { "combineLabData", "1" },
+    ///             { "geolocation.enabled", "1" },
+    ///             { "geolocation.level", "3" },
+    ///             { "geolocation.country_denylist", "DE,GR" },
+    ///             { "page_id_parsing.enabled", "0" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// ```sh

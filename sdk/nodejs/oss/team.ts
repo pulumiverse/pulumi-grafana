@@ -57,6 +57,17 @@ export class Team extends pulumi.CustomResource {
         return new Team(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Team resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/team:Team", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/team:Team';
 
@@ -161,42 +172,42 @@ export interface TeamState {
     /**
      * A set of email addresses corresponding to users who should be given administrator membership to the team. Note: users specified here must already exist in Grafana. When omitted after being set, users moved into `members` are demoted; administrators only present in state (for example from the UI) are preserved until `admins` is set explicitly, including to `[]`.
      */
-    admins?: pulumi.Input<pulumi.Input<string>[]>;
+    admins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * An email address for the team.
      */
-    email?: pulumi.Input<string>;
+    email?: pulumi.Input<string | undefined>;
     /**
      * Ignores team members that have been added to team by [Team Sync](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/). Team Sync can be provisioned using [grafana.enterprise.TeamExternalGroup resource](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/team_external_group).
      */
-    ignoreExternallySyncedMembers?: pulumi.Input<boolean>;
+    ignoreExternallySyncedMembers?: pulumi.Input<boolean | undefined>;
     /**
      * A set of email addresses corresponding to users who should be given ordinary membership to the team. Use `admins` to grant team administrator rights. Note: users specified here must already exist in Grafana.
      */
-    members?: pulumi.Input<pulumi.Input<string>[]>;
+    members?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The display name for the Grafana team created.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
-    preferences?: pulumi.Input<inputs.oss.TeamPreferences>;
+    orgId?: pulumi.Input<string | undefined>;
+    preferences?: pulumi.Input<inputs.oss.TeamPreferences | undefined>;
     /**
      * The team id assigned to this team by Grafana.
      */
-    teamId?: pulumi.Input<number>;
+    teamId?: pulumi.Input<number | undefined>;
     /**
      * Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
      * * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
      * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team_sync/)
      */
-    teamSync?: pulumi.Input<inputs.oss.TeamTeamSync>;
+    teamSync?: pulumi.Input<inputs.oss.TeamTeamSync | undefined>;
     /**
      * The team uid assigned to this team by Grafana.
      */
-    teamUid?: pulumi.Input<string>;
+    teamUid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -206,32 +217,32 @@ export interface TeamArgs {
     /**
      * A set of email addresses corresponding to users who should be given administrator membership to the team. Note: users specified here must already exist in Grafana. When omitted after being set, users moved into `members` are demoted; administrators only present in state (for example from the UI) are preserved until `admins` is set explicitly, including to `[]`.
      */
-    admins?: pulumi.Input<pulumi.Input<string>[]>;
+    admins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * An email address for the team.
      */
-    email?: pulumi.Input<string>;
+    email?: pulumi.Input<string | undefined>;
     /**
      * Ignores team members that have been added to team by [Team Sync](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/). Team Sync can be provisioned using [grafana.enterprise.TeamExternalGroup resource](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/team_external_group).
      */
-    ignoreExternallySyncedMembers?: pulumi.Input<boolean>;
+    ignoreExternallySyncedMembers?: pulumi.Input<boolean | undefined>;
     /**
      * A set of email addresses corresponding to users who should be given ordinary membership to the team. Use `admins` to grant team administrator rights. Note: users specified here must already exist in Grafana.
      */
-    members?: pulumi.Input<pulumi.Input<string>[]>;
+    members?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The display name for the Grafana team created.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
-    preferences?: pulumi.Input<inputs.oss.TeamPreferences>;
+    orgId?: pulumi.Input<string | undefined>;
+    preferences?: pulumi.Input<inputs.oss.TeamPreferences | undefined>;
     /**
      * Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
      * * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
      * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team_sync/)
      */
-    teamSync?: pulumi.Input<inputs.oss.TeamTeamSync>;
+    teamSync?: pulumi.Input<inputs.oss.TeamTeamSync | undefined>;
 }

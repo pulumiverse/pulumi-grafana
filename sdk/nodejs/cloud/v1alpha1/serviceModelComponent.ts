@@ -95,6 +95,17 @@ export class ServiceModelComponent extends pulumi.CustomResource {
         return new ServiceModelComponent(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ServiceModelComponent resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ServiceModelComponentState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent';
 
@@ -156,15 +167,15 @@ export interface ServiceModelComponentState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentMetadata>;
+    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentOptions>;
+    options?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentSpec>;
+    spec?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentSpec | undefined>;
 }
 
 /**
@@ -174,13 +185,13 @@ export interface ServiceModelComponentArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentMetadata>;
+    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentOptions>;
+    options?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentSpec>;
+    spec?: pulumi.Input<inputs.cloud.v1alpha1.ServiceModelComponentSpec | undefined>;
 }

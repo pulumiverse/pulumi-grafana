@@ -74,6 +74,17 @@ export class CustomModelRules extends pulumi.CustomResource {
         return new CustomModelRules(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing CustomModelRules resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: CustomModelRulesState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/customModelRules:CustomModelRules", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/customModelRules:CustomModelRules';
 
@@ -132,11 +143,11 @@ export interface CustomModelRulesState {
     /**
      * The name of the custom model rules.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The rules configuration for the custom model rules.
      */
-    rules?: pulumi.Input<inputs.assert.CustomModelRulesRules>;
+    rules?: pulumi.Input<inputs.assert.CustomModelRulesRules | undefined>;
 }
 
 /**
@@ -146,7 +157,7 @@ export interface CustomModelRulesArgs {
     /**
      * The name of the custom model rules.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The rules configuration for the custom model rules.
      */

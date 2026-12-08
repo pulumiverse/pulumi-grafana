@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleSlackChannel = grafana.onCall.getSlackChannel({
+ * const exampleSlackChannel = grafana.oncall.getSlackChannel({
  *     name: "example_slack_channel",
  * });
  * ```
@@ -61,7 +61,7 @@ export interface GetSlackChannelResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleSlackChannel = grafana.onCall.getSlackChannel({
+ * const exampleSlackChannel = grafana.oncall.getSlackChannel({
  *     name: "example_slack_channel",
  * });
  * ```

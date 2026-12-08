@@ -27,6 +27,17 @@ export class OrgMember extends pulumi.CustomResource {
         return new OrgMember(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing OrgMember resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OrgMemberState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/orgMember:OrgMember", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/orgMember:OrgMember';
 
@@ -103,19 +114,19 @@ export interface OrgMemberState {
     /**
      * The slug or ID of the organization.
      */
-    org?: pulumi.Input<string>;
+    org?: pulumi.Input<string | undefined>;
     /**
      * Whether the user should receive billing emails.
      */
-    receiveBillingEmails?: pulumi.Input<boolean>;
+    receiveBillingEmails?: pulumi.Input<boolean | undefined>;
     /**
      * The role to assign to the user in the organization.
      */
-    role?: pulumi.Input<string>;
+    role?: pulumi.Input<string | undefined>;
     /**
      * Username or ID of the user to add to the org's members.
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -129,7 +140,7 @@ export interface OrgMemberArgs {
     /**
      * Whether the user should receive billing emails.
      */
-    receiveBillingEmails?: pulumi.Input<boolean>;
+    receiveBillingEmails?: pulumi.Input<boolean | undefined>;
     /**
      * The role to assign to the user in the organization.
      */

@@ -21,7 +21,7 @@ class InstallationArgs:
     def __init__(__self__, *,
                  metrics_publisher_key: pulumi.Input[_builtins.str],
                  stack_id: pulumi.Input[_builtins.str],
-                 stack_sm_api_url: Optional[pulumi.Input[_builtins.str]] = None):
+                 stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Installation resource.
 
@@ -60,24 +60,24 @@ class InstallationArgs:
 
     @_builtins.property
     @pulumi.getter(name="stackSmApiUrl")
-    def stack_sm_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_sm_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of the SM API to install SM on. This depends on the stack region, find the list of API URLs here: https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/#probe-api-server-url. A static mapping exists in the provider but it may not contain all the regions. If it does contain the stack's region, this field is computed automatically and readable.
         """
         return pulumi.get(self, "stack_sm_api_url")
 
     @stack_sm_api_url.setter
-    def stack_sm_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_sm_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_sm_api_url", value)
 
 
 @pulumi.input_type
 class _InstallationState:
     def __init__(__self__, *,
-                 metrics_publisher_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 sm_access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_sm_api_url: Optional[pulumi.Input[_builtins.str]] = None):
+                 metrics_publisher_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 sm_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Installation resources.
 
@@ -97,50 +97,50 @@ class _InstallationState:
 
     @_builtins.property
     @pulumi.getter(name="metricsPublisherKey")
-    def metrics_publisher_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metrics_publisher_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The [Grafana Cloud access policy](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/) with the following scopes: `stacks:read`, `metrics:write`, `logs:write`, `traces:write`. This is used to publish metrics and logs to Grafana Cloud stack.
         """
         return pulumi.get(self, "metrics_publisher_key")
 
     @metrics_publisher_key.setter
-    def metrics_publisher_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metrics_publisher_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metrics_publisher_key", value)
 
     @_builtins.property
     @pulumi.getter(name="smAccessToken")
-    def sm_access_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def sm_access_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Generated token to access the SM API.
         """
         return pulumi.get(self, "sm_access_token")
 
     @sm_access_token.setter
-    def sm_access_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def sm_access_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sm_access_token", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID or slug of the stack to install SM on.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_id", value)
 
     @_builtins.property
     @pulumi.getter(name="stackSmApiUrl")
-    def stack_sm_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_sm_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of the SM API to install SM on. This depends on the stack region, find the list of API URLs here: https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/#probe-api-server-url. A static mapping exists in the provider but it may not contain all the regions. If it does contain the stack's region, this field is computed automatically and readable.
         """
         return pulumi.get(self, "stack_sm_api_url")
 
     @stack_sm_api_url.setter
-    def stack_sm_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_sm_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_sm_api_url", value)
 
 
@@ -150,9 +150,9 @@ class Installation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metrics_publisher_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_sm_api_url: Optional[pulumi.Input[_builtins.str]] = None,
+                 metrics_publisher_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Sets up Synthetic Monitoring on a Grafana cloud stack and generates a token.
@@ -207,7 +207,7 @@ class Installation(pulumi.CustomResource):
         sm_stack_installation = grafana.syntheticmonitoring.Installation("sm_stack",
             stack_id=sm_stack.id,
             metrics_publisher_key=sm_metrics_publish_access_policy_token.token)
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ```
 
 
@@ -276,7 +276,7 @@ class Installation(pulumi.CustomResource):
         sm_stack_installation = grafana.syntheticmonitoring.Installation("sm_stack",
             stack_id=sm_stack.id,
             metrics_publisher_key=sm_metrics_publish_access_policy_token.token)
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ```
 
 
@@ -295,9 +295,9 @@ class Installation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metrics_publisher_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_sm_api_url: Optional[pulumi.Input[_builtins.str]] = None,
+                 metrics_publisher_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -327,10 +327,10 @@ class Installation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metrics_publisher_key: Optional[pulumi.Input[_builtins.str]] = None,
-            sm_access_token: Optional[pulumi.Input[_builtins.str]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-            stack_sm_api_url: Optional[pulumi.Input[_builtins.str]] = None) -> 'Installation':
+            metrics_publisher_key: pulumi.Input[Optional[_builtins.str]] = None,
+            sm_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None) -> 'Installation':
         """
         Get an existing Installation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -352,6 +352,20 @@ class Installation(pulumi.CustomResource):
         __props__.__dict__["stack_id"] = stack_id
         __props__.__dict__["stack_sm_api_url"] = stack_sm_api_url
         return Installation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metrics_publisher_key: pulumi.Input[Optional[_builtins.str]] = None,
+            sm_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metricsPublisherKey"] = metrics_publisher_key
+        __props__["smAccessToken"] = sm_access_token
+        __props__["stackId"] = stack_id
+        __props__["stackSmApiUrl"] = stack_sm_api_url
+        return pulumi.runtime.exists_resource(None, 'grafana:syntheticMonitoring/installation:Installation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="metricsPublisherKey")

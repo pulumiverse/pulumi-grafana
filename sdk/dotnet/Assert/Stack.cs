@@ -45,7 +45,7 @@ namespace Pulumiverse.Grafana.Assert
     ///     // Example: Asserts Stack with Cloud Access Policy Token
     ///     //
     ///     // This example shows how to configure the Asserts stack using existing
-    ///     // Terraform resources to create the required tokens.
+    ///     // Pulumi resources to create the required tokens.
     ///     //
     ///     // The resource performs the full onboarding flow:
     ///     // 1. Provisions API tokens
@@ -83,7 +83,7 @@ namespace Pulumiverse.Grafana.Assert
     ///     var stackSlug = config.Require("stackSlug");
     ///     // Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
     ///     // Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
-    ///     // datasources:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+    ///     // functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
     ///     // alert.notifications:write, alert.rules:read/create/delete
     ///     var assertsStackServiceAccount = new Grafana.Cloud.StackServiceAccount("asserts", new()
     ///     {

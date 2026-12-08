@@ -133,6 +133,12 @@ func (PlaylistState) ElementType() reflect.Type {
 	return reflect.TypeOf((*playlistState)(nil)).Elem()
 }
 
+// PlaylistExists checks whether an existing Playlist resource with the given ID exists.
+func PlaylistExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PlaylistState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/playlist:Playlist", id, state, "", opts...)
+}
+
 type playlistArgs struct {
 	Interval string         `pulumi:"interval"`
 	Items    []PlaylistItem `pulumi:"items"`

@@ -181,6 +181,12 @@ func (RoleAssignmentItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*roleAssignmentItemState)(nil)).Elem()
 }
 
+// RoleAssignmentItemExists checks whether an existing RoleAssignmentItem resource with the given ID exists.
+func RoleAssignmentItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RoleAssignmentItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/roleAssignmentItem:RoleAssignmentItem", id, state, "", opts...)
+}
+
 type roleAssignmentItemArgs struct {
 	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 	OrgId *string `pulumi:"orgId"`

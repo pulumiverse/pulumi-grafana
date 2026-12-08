@@ -75,7 +75,7 @@ class AwaitableGetAwsCloudwatchScrapeJobsResult(GetAwsCloudwatchScrapeJobsResult
             stack_id=self.stack_id)
 
 
-def get_aws_cloudwatch_scrape_jobs(scrape_jobs: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict']]] = None,
+def get_aws_cloudwatch_scrape_jobs(scrape_jobs: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']]] = None,
                                    stack_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsCloudwatchScrapeJobsResult:
     """
@@ -93,11 +93,11 @@ def get_aws_cloudwatch_scrape_jobs(scrape_jobs: Optional[Sequence[Union['GetAwsC
     import pulumi_grafana as grafana
 
     test = grafana.cloud.get_stack(slug="gcloudstacktest")
-    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudProvider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
+    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudprovider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
     ```
 
 
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
     :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
@@ -110,8 +110,8 @@ def get_aws_cloudwatch_scrape_jobs(scrape_jobs: Optional[Sequence[Union['GetAwsC
         id=pulumi.get(__ret__, 'id'),
         scrape_jobs=pulumi.get(__ret__, 'scrape_jobs'),
         stack_id=pulumi.get(__ret__, 'stack_id'))
-def get_aws_cloudwatch_scrape_jobs_output(scrape_jobs: Optional[pulumi.Input[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict']]]]] = None,
-                                          stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_aws_cloudwatch_scrape_jobs_output(scrape_jobs: pulumi.Input[Optional[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']]]]] = None,
+                                          stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsCloudwatchScrapeJobsResult]:
     """
     This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
@@ -128,11 +128,11 @@ def get_aws_cloudwatch_scrape_jobs_output(scrape_jobs: Optional[pulumi.Input[Opt
     import pulumi_grafana as grafana
 
     test = grafana.cloud.get_stack(slug="gcloudstacktest")
-    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudProvider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
+    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudprovider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
     ```
 
 
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
     :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()

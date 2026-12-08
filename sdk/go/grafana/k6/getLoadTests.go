@@ -95,12 +95,8 @@ type GetLoadTestsResult struct {
 }
 
 func GetLoadTestsOutput(ctx *pulumi.Context, args GetLoadTestsOutputArgs, opts ...pulumi.InvokeOption) GetLoadTestsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetLoadTestsResultOutput, error) {
-			args := v.(GetLoadTestsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:k6/getLoadTests:getLoadTests", args, GetLoadTestsResultOutput{}, options).(GetLoadTestsResultOutput), nil
-		}).(GetLoadTestsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:k6/getLoadTests:getLoadTests", args, GetLoadTestsResultOutput{}, options).(GetLoadTestsResultOutput)
 }
 
 // A collection of arguments for invoking getLoadTests.

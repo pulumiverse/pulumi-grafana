@@ -14,6 +14,51 @@ import (
 
 // ## Example Usage
 //
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/frontendobservability"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			teststack, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
+//				Name: "gcloudstacktest",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = frontendobservability.NewApp(ctx, "test-app", &frontendobservability.AppArgs{
+//				StackId: pulumi.String(teststack.Id),
+//				Name:    pulumi.String("test-app"),
+//				AllowedOrigins: pulumi.StringArray{
+//					pulumi.String("https://grafana.com"),
+//				},
+//				ExtraLogAttributes: pulumi.StringMap{
+//					"terraform": pulumi.String("true"),
+//				},
+//				Settings: pulumi.StringMap{
+//					"combineLabData":               pulumi.String("1"),
+//					"geolocation.enabled":          pulumi.String("1"),
+//					"geolocation.level":            pulumi.String("3"),
+//					"geolocation.country_denylist": pulumi.String("DE,GR"),
+//					"page_id_parsing.enabled":      pulumi.String("0"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // ```sh
@@ -109,6 +154,12 @@ type AppState struct {
 
 func (AppState) ElementType() reflect.Type {
 	return reflect.TypeOf((*appState)(nil)).Elem()
+}
+
+// AppExists checks whether an existing App resource with the given ID exists.
+func AppExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AppState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:frontendObservability/app:App", id, state, "", opts...)
 }
 
 type appArgs struct {

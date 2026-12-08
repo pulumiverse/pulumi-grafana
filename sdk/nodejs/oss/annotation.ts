@@ -40,6 +40,17 @@ export class Annotation extends pulumi.CustomResource {
         return new Annotation(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Annotation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AnnotationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/annotation:Annotation", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/annotation:Annotation';
 
@@ -130,31 +141,31 @@ export interface AnnotationState {
     /**
      * The UID of the dashboard on which to create the annotation.
      */
-    dashboardUid?: pulumi.Input<string>;
+    dashboardUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the dashboard panel on which to create the annotation.
      */
-    panelId?: pulumi.Input<number>;
+    panelId?: pulumi.Input<number | undefined>;
     /**
      * The tags to associate with the annotation.
      */
-    tags?: pulumi.Input<pulumi.Input<string>[]>;
+    tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The text to associate with the annotation.
      */
-    text?: pulumi.Input<string>;
+    text?: pulumi.Input<string | undefined>;
     /**
      * The RFC 3339-formatted time string indicating the annotation's time.
      */
-    time?: pulumi.Input<string>;
+    time?: pulumi.Input<string | undefined>;
     /**
      * The RFC 3339-formatted time string indicating the annotation's end time.
      */
-    timeEnd?: pulumi.Input<string>;
+    timeEnd?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -164,19 +175,19 @@ export interface AnnotationArgs {
     /**
      * The UID of the dashboard on which to create the annotation.
      */
-    dashboardUid?: pulumi.Input<string>;
+    dashboardUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the dashboard panel on which to create the annotation.
      */
-    panelId?: pulumi.Input<number>;
+    panelId?: pulumi.Input<number | undefined>;
     /**
      * The tags to associate with the annotation.
      */
-    tags?: pulumi.Input<pulumi.Input<string>[]>;
+    tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The text to associate with the annotation.
      */
@@ -184,9 +195,9 @@ export interface AnnotationArgs {
     /**
      * The RFC 3339-formatted time string indicating the annotation's time.
      */
-    time?: pulumi.Input<string>;
+    time?: pulumi.Input<string | undefined>;
     /**
      * The RFC 3339-formatted time string indicating the annotation's end time.
      */
-    timeEnd?: pulumi.Input<string>;
+    timeEnd?: pulumi.Input<string | undefined>;
 }

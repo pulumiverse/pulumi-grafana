@@ -88,6 +88,17 @@ export class OutlierDetector extends pulumi.CustomResource {
         return new OutlierDetector(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing OutlierDetector resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OutlierDetectorState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:machineLearning/outlierDetector:OutlierDetector", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:machineLearning/outlierDetector:OutlierDetector';
 
@@ -194,35 +205,35 @@ export interface OutlierDetectorState {
     /**
      * The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
      */
-    algorithm?: pulumi.Input<inputs.machineLearning.OutlierDetectorAlgorithm>;
+    algorithm?: pulumi.Input<inputs.machineLearning.OutlierDetectorAlgorithm | undefined>;
     /**
      * The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
      */
-    datasourceType?: pulumi.Input<string>;
+    datasourceType?: pulumi.Input<string | undefined>;
     /**
      * The uid of the datasource to query.
      */
-    datasourceUid?: pulumi.Input<string>;
+    datasourceUid?: pulumi.Input<string | undefined>;
     /**
      * A description of the outlier detector.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The data interval in seconds to monitor.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The metric used to query the outlier detector results.
      */
-    metric?: pulumi.Input<string>;
+    metric?: pulumi.Input<string | undefined>;
     /**
      * The name of the outlier detector.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * An object representing the query params to query Grafana with.
      */
-    queryParams?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    queryParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
 /**
@@ -244,11 +255,11 @@ export interface OutlierDetectorArgs {
     /**
      * A description of the outlier detector.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The data interval in seconds to monitor.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The metric used to query the outlier detector results.
      */
@@ -256,7 +267,7 @@ export interface OutlierDetectorArgs {
     /**
      * The name of the outlier detector.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * An object representing the query params to query Grafana with.
      */

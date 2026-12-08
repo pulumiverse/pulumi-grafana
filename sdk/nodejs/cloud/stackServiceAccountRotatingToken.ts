@@ -51,6 +51,17 @@ export class StackServiceAccountRotatingToken extends pulumi.CustomResource {
         return new StackServiceAccountRotatingToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing StackServiceAccountRotatingToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StackServiceAccountRotatingTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/stackServiceAccountRotatingToken:StackServiceAccountRotatingToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/stackServiceAccountRotatingToken:StackServiceAccountRotatingToken';
 
@@ -174,44 +185,44 @@ export interface StackServiceAccountRotatingTokenState {
     /**
      * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
      */
-    deleteOnDestroy?: pulumi.Input<boolean>;
+    deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Duration of the time window before expiring where the token can be rotated, in seconds.
      */
-    earlyRotationWindowSeconds?: pulumi.Input<number>;
+    earlyRotationWindowSeconds?: pulumi.Input<number | undefined>;
     /**
      * The expiration date of the service account token.
      */
-    expiration?: pulumi.Input<string>;
+    expiration?: pulumi.Input<string | undefined>;
     /**
      * The status of the service account token.
      */
-    hasExpired?: pulumi.Input<boolean>;
+    hasExpired?: pulumi.Input<boolean | undefined>;
     /**
      * The key of the service account token.
      */
-    key?: pulumi.Input<string>;
+    key?: pulumi.Input<string | undefined>;
     /**
      * The name of the service account token. It will start with `<name_prefix>-` and will have characters appended to it to make the name unique.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Prefix for the name of the service account tokens created by this resource. The actual name will be stored in the computed field `name`, which will be in the format `<name_prefix>-<additional_characters>`.
      */
-    namePrefix?: pulumi.Input<string>;
+    namePrefix?: pulumi.Input<string | undefined>;
     /**
      * Signals that the service account token is expired or within the period to be early rotated.
      */
-    readyForRotation?: pulumi.Input<boolean>;
+    readyForRotation?: pulumi.Input<boolean | undefined>;
     /**
      * The token expiration in seconds.
      */
-    secondsToLive?: pulumi.Input<number>;
+    secondsToLive?: pulumi.Input<number | undefined>;
     /**
      * The ID of the service account to which the token belongs.
      */
-    serviceAccountId?: pulumi.Input<string>;
-    stackSlug?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
+    stackSlug?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -221,7 +232,7 @@ export interface StackServiceAccountRotatingTokenArgs {
     /**
      * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
      */
-    deleteOnDestroy?: pulumi.Input<boolean>;
+    deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Duration of the time window before expiring where the token can be rotated, in seconds.
      */

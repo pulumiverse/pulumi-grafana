@@ -47,6 +47,17 @@ export class Playlist extends pulumi.CustomResource {
         return new Playlist(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Playlist resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PlaylistState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:apps/v0alpha1/playlist:Playlist", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:apps/v0alpha1/playlist:Playlist';
 
@@ -110,15 +121,15 @@ export interface PlaylistState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v0alpha1.PlaylistMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v0alpha1.PlaylistMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v0alpha1.PlaylistOptions>;
+    options?: pulumi.Input<inputs.apps.v0alpha1.PlaylistOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v0alpha1.PlaylistSpec>;
+    spec?: pulumi.Input<inputs.apps.v0alpha1.PlaylistSpec | undefined>;
 }
 
 /**
@@ -128,13 +139,13 @@ export interface PlaylistArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v0alpha1.PlaylistMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v0alpha1.PlaylistMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v0alpha1.PlaylistOptions>;
+    options?: pulumi.Input<inputs.apps.v0alpha1.PlaylistOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v0alpha1.PlaylistSpec>;
+    spec?: pulumi.Input<inputs.apps.v0alpha1.PlaylistSpec | undefined>;
 }

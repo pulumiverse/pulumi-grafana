@@ -43,6 +43,17 @@ export class ProjectAllowedLoadZones extends pulumi.CustomResource {
         return new ProjectAllowedLoadZones(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ProjectAllowedLoadZones resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProjectAllowedLoadZonesState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:k6/projectAllowedLoadZones:ProjectAllowedLoadZones", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:k6/projectAllowedLoadZones:ProjectAllowedLoadZones';
 
@@ -104,11 +115,11 @@ export interface ProjectAllowedLoadZonesState {
     /**
      * List of allowed private k6 load zone IDs for this project.
      */
-    allowedLoadZones?: pulumi.Input<pulumi.Input<string>[]>;
+    allowedLoadZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The identifier of the project to manage private allowed load zones for.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
 }
 
 /**

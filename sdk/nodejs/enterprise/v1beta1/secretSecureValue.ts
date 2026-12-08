@@ -23,6 +23,17 @@ export class SecretSecureValue extends pulumi.CustomResource {
         return new SecretSecureValue(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing SecretSecureValue resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SecretSecureValueState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue';
 
@@ -84,15 +95,15 @@ export interface SecretSecureValueState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueMetadata>;
+    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueOptions>;
+    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueSpec>;
+    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueSpec | undefined>;
 }
 
 /**
@@ -102,13 +113,13 @@ export interface SecretSecureValueArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueMetadata>;
+    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueOptions>;
+    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueSpec>;
+    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretSecureValueSpec | undefined>;
 }

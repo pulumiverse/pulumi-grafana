@@ -86,6 +86,17 @@ export class Alert extends pulumi.CustomResource {
         return new Alert(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Alert resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AlertState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:machineLearning/alert:Alert", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:machineLearning/alert:Alert';
 
@@ -192,43 +203,43 @@ export interface AlertState {
     /**
      * Annotations to add to the alert generated in Grafana.
      */
-    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The condition for when to consider a point as anomalous.
      */
-    anomalyCondition?: pulumi.Input<string>;
+    anomalyCondition?: pulumi.Input<string | undefined>;
     /**
      * How long values must be anomalous before firing an alert.
      */
-    for?: pulumi.Input<string>;
+    for?: pulumi.Input<string | undefined>;
     /**
      * The forecast this alert belongs to.
      */
-    jobId?: pulumi.Input<string>;
+    jobId?: pulumi.Input<string | undefined>;
     /**
      * Labels to add to the alert generated in Grafana.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * How the alert should be processed when no data is returned by the underlying series
      */
-    noDataState?: pulumi.Input<string>;
+    noDataState?: pulumi.Input<string | undefined>;
     /**
      * The forecast this alert belongs to.
      */
-    outlierId?: pulumi.Input<string>;
+    outlierId?: pulumi.Input<string | undefined>;
     /**
      * The threshold of points over the window that need to be anomalous to alert.
      */
-    threshold?: pulumi.Input<string>;
+    threshold?: pulumi.Input<string | undefined>;
     /**
      * The title of the alert.
      */
-    title?: pulumi.Input<string>;
+    title?: pulumi.Input<string | undefined>;
     /**
      * How much time to average values over
      */
-    window?: pulumi.Input<string>;
+    window?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -238,35 +249,35 @@ export interface AlertArgs {
     /**
      * Annotations to add to the alert generated in Grafana.
      */
-    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The condition for when to consider a point as anomalous.
      */
-    anomalyCondition?: pulumi.Input<string>;
+    anomalyCondition?: pulumi.Input<string | undefined>;
     /**
      * How long values must be anomalous before firing an alert.
      */
-    for?: pulumi.Input<string>;
+    for?: pulumi.Input<string | undefined>;
     /**
      * The forecast this alert belongs to.
      */
-    jobId?: pulumi.Input<string>;
+    jobId?: pulumi.Input<string | undefined>;
     /**
      * Labels to add to the alert generated in Grafana.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * How the alert should be processed when no data is returned by the underlying series
      */
-    noDataState?: pulumi.Input<string>;
+    noDataState?: pulumi.Input<string | undefined>;
     /**
      * The forecast this alert belongs to.
      */
-    outlierId?: pulumi.Input<string>;
+    outlierId?: pulumi.Input<string | undefined>;
     /**
      * The threshold of points over the window that need to be anomalous to alert.
      */
-    threshold?: pulumi.Input<string>;
+    threshold?: pulumi.Input<string | undefined>;
     /**
      * The title of the alert.
      */
@@ -274,5 +285,5 @@ export interface AlertArgs {
     /**
      * How much time to average values over
      */
-    window?: pulumi.Input<string>;
+    window?: pulumi.Input<string | undefined>;
 }

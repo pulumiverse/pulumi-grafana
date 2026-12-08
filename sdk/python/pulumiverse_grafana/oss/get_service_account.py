@@ -134,8 +134,8 @@ def get_service_account(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         org_id=pulumi.get(__ret__, 'org_id'),
         role=pulumi.get(__ret__, 'role'))
-def get_service_account_output(name: Optional[pulumi.Input[_builtins.str]] = None,
-                               org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_service_account_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                               org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceAccountResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)

@@ -21,7 +21,7 @@ __all__ = ['SecretKeeperActivationArgs', 'SecretKeeperActivation']
 @pulumi.input_type
 class SecretKeeperActivationArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']] = None):
         """
         The set of arguments for constructing a SecretKeeperActivation resource.
 
@@ -32,21 +32,21 @@ class SecretKeeperActivationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
 
 @pulumi.input_type
 class _SecretKeeperActivationState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']] = None):
         """
         Input properties used for looking up and filtering SecretKeeperActivation resources.
 
@@ -57,14 +57,14 @@ class _SecretKeeperActivationState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretKeeperActivationMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretKeeperActivationMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
 
@@ -74,7 +74,7 @@ class SecretKeeperActivation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']]] = None,
                  __props__=None):
         """
         Sets the active keeper for a namespace. Only one keeper can be active at a time.
@@ -82,7 +82,7 @@ class SecretKeeperActivation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']] metadata: The metadata of the resource.
         """
         ...
     @overload
@@ -109,7 +109,7 @@ class SecretKeeperActivation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -130,7 +130,7 @@ class SecretKeeperActivation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict']]] = None) -> 'SecretKeeperActivation':
+            metadata: pulumi.Input[Optional[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']]] = None) -> 'SecretKeeperActivation':
         """
         Get an existing SecretKeeperActivation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -138,7 +138,7 @@ class SecretKeeperActivation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']] metadata: The metadata of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -146,6 +146,14 @@ class SecretKeeperActivation(pulumi.CustomResource):
 
         __props__.__dict__["metadata"] = metadata
         return SecretKeeperActivation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/v1beta1/secretKeeperActivation:SecretKeeperActivation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

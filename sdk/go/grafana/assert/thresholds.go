@@ -131,6 +131,12 @@ func (ThresholdsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*thresholdsState)(nil)).Elem()
 }
 
+// ThresholdsExists checks whether an existing Thresholds resource with the given ID exists.
+func ThresholdsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ThresholdsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/thresholds:Thresholds", id, state, "", opts...)
+}
+
 type thresholdsArgs struct {
 	// List of health thresholds.
 	HealthThresholds []ThresholdsHealthThreshold `pulumi:"healthThresholds"`

@@ -50,6 +50,17 @@ export class Evaluator extends pulumi.CustomResource {
         return new Evaluator(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Evaluator resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: EvaluatorState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:agento11y/evaluator:Evaluator", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:agento11y/evaluator:Evaluator';
 
@@ -144,27 +155,27 @@ export interface EvaluatorState {
     /**
      * Kind-specific evaluator configuration, encoded as a JSON object string. The server normalizes this payload, so it is managed from configuration and not refreshed from the API.
      */
-    config?: pulumi.Input<string>;
+    config?: pulumi.Input<string | undefined>;
     /**
      * Optional human-readable description of the evaluator.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Tenant-unique identifier of the evaluator. Changing this forces a new resource.
      */
-    evaluatorId?: pulumi.Input<string>;
+    evaluatorId?: pulumi.Input<string | undefined>;
     /**
      * The evaluator kind. One of `llmJudge`, `jsonSchema`, `regex`, `heuristic`.
      */
-    kind?: pulumi.Input<string>;
+    kind?: pulumi.Input<string | undefined>;
     /**
      * JSON array of output key definitions produced by the evaluator (for example `[{"key":"score","type":"number","passThreshold":0.5}]`). Managed from configuration and not refreshed from the API.
      */
-    outputKeys?: pulumi.Input<string>;
+    outputKeys?: pulumi.Input<string | undefined>;
     /**
      * Version label of the evaluator definition.
      */
-    version?: pulumi.Input<string>;
+    version?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -178,7 +189,7 @@ export interface EvaluatorArgs {
     /**
      * Optional human-readable description of the evaluator.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Tenant-unique identifier of the evaluator. Changing this forces a new resource.
      */

@@ -55,6 +55,17 @@ export class Organization extends pulumi.CustomResource {
         return new Organization(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Organization resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OrganizationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/organization:Organization", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/organization:Organization';
 
@@ -172,13 +183,13 @@ export interface OrganizationState {
      * organizations.
      * Defaults to `admin`.
      */
-    adminUser?: pulumi.Input<string>;
+    adminUser?: pulumi.Input<string | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given admin
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    admins?: pulumi.Input<pulumi.Input<string>[]>;
+    admins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether or not to create Grafana users specified in the organization's
      * membership if they don't already exist in Grafana. If unspecified, this
@@ -188,33 +199,33 @@ export interface OrganizationState {
      * already exist in Grafana.
      * Defaults to `true`.
      */
-    createUsers?: pulumi.Input<boolean>;
+    createUsers?: pulumi.Input<boolean | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given editor
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    editors?: pulumi.Input<pulumi.Input<string>[]>;
+    editors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The display name for the Grafana organization created.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The organization id assigned to this organization by Grafana.
      */
-    orgId?: pulumi.Input<number>;
+    orgId?: pulumi.Input<number | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given none access to the organization.
      * Note: users specified here must already exist in Grafana, unless 'create_users' is
      * set to true. This feature is only available in Grafana 10.2+.
      */
-    usersWithoutAccesses?: pulumi.Input<pulumi.Input<string>[]>;
+    usersWithoutAccesses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given viewer
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    viewers?: pulumi.Input<pulumi.Input<string>[]>;
+    viewers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 /**
@@ -229,13 +240,13 @@ export interface OrganizationArgs {
      * organizations.
      * Defaults to `admin`.
      */
-    adminUser?: pulumi.Input<string>;
+    adminUser?: pulumi.Input<string | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given admin
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    admins?: pulumi.Input<pulumi.Input<string>[]>;
+    admins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether or not to create Grafana users specified in the organization's
      * membership if they don't already exist in Grafana. If unspecified, this
@@ -245,27 +256,27 @@ export interface OrganizationArgs {
      * already exist in Grafana.
      * Defaults to `true`.
      */
-    createUsers?: pulumi.Input<boolean>;
+    createUsers?: pulumi.Input<boolean | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given editor
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    editors?: pulumi.Input<pulumi.Input<string>[]>;
+    editors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The display name for the Grafana organization created.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given none access to the organization.
      * Note: users specified here must already exist in Grafana, unless 'create_users' is
      * set to true. This feature is only available in Grafana 10.2+.
      */
-    usersWithoutAccesses?: pulumi.Input<pulumi.Input<string>[]>;
+    usersWithoutAccesses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A list of email addresses corresponding to users who should be given viewer
      * access to the organization. Note: users specified here must already exist in
      * Grafana unless 'create_users' is set to true.
      */
-    viewers?: pulumi.Input<pulumi.Input<string>[]>;
+    viewers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

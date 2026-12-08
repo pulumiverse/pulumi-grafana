@@ -50,6 +50,17 @@ export class Probe extends pulumi.CustomResource {
         return new Probe(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Probe resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProbeState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:syntheticMonitoring/probe:Probe", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:syntheticMonitoring/probe:Probe';
 
@@ -164,43 +175,43 @@ export interface ProbeState {
     /**
      * The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
      */
-    authToken?: pulumi.Input<string>;
+    authToken?: pulumi.Input<string | undefined>;
     /**
      * Disables browser checks for this probe. Defaults to `false`.
      */
-    disableBrowserChecks?: pulumi.Input<boolean>;
+    disableBrowserChecks?: pulumi.Input<boolean | undefined>;
     /**
      * Disables scripted checks for this probe. Defaults to `false`.
      */
-    disableScriptedChecks?: pulumi.Input<boolean>;
+    disableScriptedChecks?: pulumi.Input<boolean | undefined>;
     /**
      * Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Latitude coordinates.
      */
-    latitude?: pulumi.Input<number>;
+    latitude?: pulumi.Input<number | undefined>;
     /**
      * Longitude coordinates.
      */
-    longitude?: pulumi.Input<number>;
+    longitude?: pulumi.Input<number | undefined>;
     /**
      * Name of the probe.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
      */
-    public?: pulumi.Input<boolean>;
+    public?: pulumi.Input<boolean | undefined>;
     /**
      * Region of the probe.
      */
-    region?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
     /**
      * The tenant ID of the probe.
      */
-    tenantId?: pulumi.Input<number>;
+    tenantId?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -210,15 +221,15 @@ export interface ProbeArgs {
     /**
      * Disables browser checks for this probe. Defaults to `false`.
      */
-    disableBrowserChecks?: pulumi.Input<boolean>;
+    disableBrowserChecks?: pulumi.Input<boolean | undefined>;
     /**
      * Disables scripted checks for this probe. Defaults to `false`.
      */
-    disableScriptedChecks?: pulumi.Input<boolean>;
+    disableScriptedChecks?: pulumi.Input<boolean | undefined>;
     /**
      * Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Latitude coordinates.
      */
@@ -230,11 +241,11 @@ export interface ProbeArgs {
     /**
      * Name of the probe.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
      */
-    public?: pulumi.Input<boolean>;
+    public?: pulumi.Input<boolean | undefined>;
     /**
      * Region of the probe.
      */

@@ -187,6 +187,12 @@ func (StackServiceAccountRotatingTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackServiceAccountRotatingTokenState)(nil)).Elem()
 }
 
+// StackServiceAccountRotatingTokenExists checks whether an existing StackServiceAccountRotatingToken resource with the given ID exists.
+func StackServiceAccountRotatingTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackServiceAccountRotatingTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/stackServiceAccountRotatingToken:StackServiceAccountRotatingToken", id, state, "", opts...)
+}
+
 type stackServiceAccountRotatingTokenArgs struct {
 	// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy *bool `pulumi:"deleteOnDestroy"`

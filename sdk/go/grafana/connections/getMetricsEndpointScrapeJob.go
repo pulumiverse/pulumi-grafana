@@ -84,12 +84,8 @@ type LookupMetricsEndpointScrapeJobResult struct {
 }
 
 func LookupMetricsEndpointScrapeJobOutput(ctx *pulumi.Context, args LookupMetricsEndpointScrapeJobOutputArgs, opts ...pulumi.InvokeOption) LookupMetricsEndpointScrapeJobResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupMetricsEndpointScrapeJobResultOutput, error) {
-			args := v.(LookupMetricsEndpointScrapeJobArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:connections/getMetricsEndpointScrapeJob:getMetricsEndpointScrapeJob", args, LookupMetricsEndpointScrapeJobResultOutput{}, options).(LookupMetricsEndpointScrapeJobResultOutput), nil
-		}).(LookupMetricsEndpointScrapeJobResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:connections/getMetricsEndpointScrapeJob:getMetricsEndpointScrapeJob", args, LookupMetricsEndpointScrapeJobResultOutput{}, options).(LookupMetricsEndpointScrapeJobResultOutput)
 }
 
 // A collection of arguments for invoking getMetricsEndpointScrapeJob.

@@ -63,12 +63,8 @@ type LookupOutgoingWebhookResult struct {
 }
 
 func LookupOutgoingWebhookOutput(ctx *pulumi.Context, args LookupOutgoingWebhookOutputArgs, opts ...pulumi.InvokeOption) LookupOutgoingWebhookResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupOutgoingWebhookResultOutput, error) {
-			args := v.(LookupOutgoingWebhookArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", args, LookupOutgoingWebhookResultOutput{}, options).(LookupOutgoingWebhookResultOutput), nil
-		}).(LookupOutgoingWebhookResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", args, LookupOutgoingWebhookResultOutput{}, options).(LookupOutgoingWebhookResultOutput)
 }
 
 // A collection of arguments for invoking getOutgoingWebhook.

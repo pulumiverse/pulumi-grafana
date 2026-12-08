@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
 )
@@ -37,7 +38,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := fleetmanagement.NewCollector(ctx, "test", &fleetmanagement.CollectorArgs{
-//				Id: "my_collector",
+//				FleetManagementCollectorId: pulumi.String("my_collector"),
 //				RemoteAttributes: pulumi.StringMap{
 //					"env":   pulumi.String("PROD"),
 //					"owner": pulumi.String("TEAM-A"),
@@ -65,6 +66,8 @@ type Collector struct {
 	CollectorType pulumi.StringOutput `pulumi:"collectorType"`
 	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
+	// ID of the collector
+	FleetManagementCollectorId pulumi.StringOutput `pulumi:"fleetManagementCollectorId"`
 	// Remote attributes for the collector
 	RemoteAttributes pulumi.StringMapOutput `pulumi:"remoteAttributes"`
 }
@@ -73,9 +76,12 @@ type Collector struct {
 func NewCollector(ctx *pulumi.Context,
 	name string, args *CollectorArgs, opts ...pulumi.ResourceOption) (*Collector, error) {
 	if args == nil {
-		args = &CollectorArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.FleetManagementCollectorId == nil {
+		return nil, errors.New("invalid value for required argument 'FleetManagementCollectorId'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Collector
 	err := ctx.RegisterResource("grafana:fleetManagement/collector:Collector", name, args, &resource, opts...)
@@ -103,6 +109,8 @@ type collectorState struct {
 	CollectorType *string `pulumi:"collectorType"`
 	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 	Enabled *bool `pulumi:"enabled"`
+	// ID of the collector
+	FleetManagementCollectorId *string `pulumi:"fleetManagementCollectorId"`
 	// Remote attributes for the collector
 	RemoteAttributes map[string]string `pulumi:"remoteAttributes"`
 }
@@ -112,6 +120,8 @@ type CollectorState struct {
 	CollectorType pulumi.StringPtrInput
 	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 	Enabled pulumi.BoolPtrInput
+	// ID of the collector
+	FleetManagementCollectorId pulumi.StringPtrInput
 	// Remote attributes for the collector
 	RemoteAttributes pulumi.StringMapInput
 }
@@ -120,11 +130,19 @@ func (CollectorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*collectorState)(nil)).Elem()
 }
 
+// CollectorExists checks whether an existing Collector resource with the given ID exists.
+func CollectorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CollectorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:fleetManagement/collector:Collector", id, state, "", opts...)
+}
+
 type collectorArgs struct {
 	// Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
 	CollectorType *string `pulumi:"collectorType"`
 	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 	Enabled *bool `pulumi:"enabled"`
+	// ID of the collector
+	FleetManagementCollectorId string `pulumi:"fleetManagementCollectorId"`
 	// Remote attributes for the collector
 	RemoteAttributes map[string]string `pulumi:"remoteAttributes"`
 }
@@ -135,6 +153,8 @@ type CollectorArgs struct {
 	CollectorType pulumi.StringPtrInput
 	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 	Enabled pulumi.BoolPtrInput
+	// ID of the collector
+	FleetManagementCollectorId pulumi.StringInput
 	// Remote attributes for the collector
 	RemoteAttributes pulumi.StringMapInput
 }
@@ -234,6 +254,11 @@ func (o CollectorOutput) CollectorType() pulumi.StringOutput {
 // Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 func (o CollectorOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Collector) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// ID of the collector
+func (o CollectorOutput) FleetManagementCollectorId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Collector) pulumi.StringOutput { return v.FleetManagementCollectorId }).(pulumi.StringOutput)
 }
 
 // Remote attributes for the collector

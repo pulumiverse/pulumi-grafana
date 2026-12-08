@@ -23,6 +23,8 @@ import (
 type Integration struct {
 	pulumi.CustomResourceState
 
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout pulumi.IntPtrOutput `pulumi:"acknowledgeTimeout"`
 	// The Default route for all alerts from the given integration
 	DefaultRoute IntegrationDefaultRouteOutput `pulumi:"defaultRoute"`
 	// A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
@@ -79,6 +81,8 @@ func GetIntegration(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Integration resources.
 type integrationState struct {
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout *int `pulumi:"acknowledgeTimeout"`
 	// The Default route for all alerts from the given integration
 	DefaultRoute *IntegrationDefaultRoute `pulumi:"defaultRoute"`
 	// A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
@@ -100,6 +104,8 @@ type integrationState struct {
 }
 
 type IntegrationState struct {
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout pulumi.IntPtrInput
 	// The Default route for all alerts from the given integration
 	DefaultRoute IntegrationDefaultRoutePtrInput
 	// A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
@@ -124,7 +130,15 @@ func (IntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*integrationState)(nil)).Elem()
 }
 
+// IntegrationExists checks whether an existing Integration resource with the given ID exists.
+func IntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *IntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/integration:Integration", id, state, "", opts...)
+}
+
 type integrationArgs struct {
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout *int `pulumi:"acknowledgeTimeout"`
 	// The Default route for all alerts from the given integration
 	DefaultRoute IntegrationDefaultRoute `pulumi:"defaultRoute"`
 	// A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
@@ -143,6 +157,8 @@ type integrationArgs struct {
 
 // The set of arguments for constructing a Integration resource.
 type IntegrationArgs struct {
+	// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+	AcknowledgeTimeout pulumi.IntPtrInput
 	// The Default route for all alerts from the given integration
 	DefaultRoute IntegrationDefaultRouteInput
 	// A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
@@ -244,6 +260,11 @@ func (o IntegrationOutput) ToIntegrationOutput() IntegrationOutput {
 
 func (o IntegrationOutput) ToIntegrationOutputWithContext(ctx context.Context) IntegrationOutput {
 	return o
+}
+
+// Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+func (o IntegrationOutput) AcknowledgeTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Integration) pulumi.IntPtrOutput { return v.AcknowledgeTimeout }).(pulumi.IntPtrOutput)
 }
 
 // The Default route for all alerts from the given integration

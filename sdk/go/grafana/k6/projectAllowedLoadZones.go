@@ -117,6 +117,12 @@ func (ProjectAllowedLoadZonesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*projectAllowedLoadZonesState)(nil)).Elem()
 }
 
+// ProjectAllowedLoadZonesExists checks whether an existing ProjectAllowedLoadZones resource with the given ID exists.
+func ProjectAllowedLoadZonesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProjectAllowedLoadZonesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:k6/projectAllowedLoadZones:ProjectAllowedLoadZones", id, state, "", opts...)
+}
+
 type projectAllowedLoadZonesArgs struct {
 	// List of allowed private k6 load zone IDs for this project.
 	AllowedLoadZones []string `pulumi:"allowedLoadZones"`

@@ -45,7 +45,7 @@ import (
 //				Target:  pulumi.String("grafana.com"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Ohio)),
+//					pulumi.Int(main.Probes.Ohio),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -86,8 +86,8 @@ import (
 //				Target:  pulumi.String("grafana.net"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Frankfurt)),
-//					pulumi.Int(pulumi.Int(main.Probes.London)),
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("baz"),
@@ -164,7 +164,7 @@ import (
 //				Target:  pulumi.String("https://grafana.com"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Ohio)),
+//					pulumi.Int(main.Probes.Ohio),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -206,8 +206,8 @@ import (
 //				Enabled:   pulumi.Bool(false),
 //				FolderUid: pulumi.String("test-folder-uid"),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Mumbai)),
-//					pulumi.Int(pulumi.Int(main.Probes.Mumbai)),
+//					pulumi.Int(main.Probes.Mumbai),
+//					pulumi.Int(main.Probes.Mumbai),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -326,7 +326,7 @@ import (
 //				Target:  pulumi.String("https://api.example.com"),
 //				Enabled: pulumi.Bool(true),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Mumbai)),
+//					pulumi.Int(main.Probes.Mumbai),
 //				},
 //				Labels: pulumi.StringMap{
 //					"environment": pulumi.String("production"),
@@ -387,7 +387,7 @@ import (
 //				Target:  pulumi.String("grafana.com"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Ohio)),
+//					pulumi.Int(main.Probes.Ohio),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -428,8 +428,8 @@ import (
 //				Target:  pulumi.String("grafana.net"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Frankfurt)),
-//					pulumi.Int(pulumi.Int(main.Probes.London)),
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("baz"),
@@ -474,7 +474,7 @@ import (
 //				Target:  pulumi.String("grafana.com:80"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Ohio)),
+//					pulumi.Int(main.Probes.Ohio),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -515,8 +515,8 @@ import (
 //				Target:  pulumi.String("grafana.com:443"),
 //				Enabled: pulumi.Bool(false),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Frankfurt)),
-//					pulumi.Int(pulumi.Int(main.Probes.London)),
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("baz"),
@@ -606,7 +606,7 @@ import (
 //				Frequency: pulumi.Int(120000),
 //				Timeout:   pulumi.Int(30000),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Ohio)),
+//					pulumi.Int(main.Probes.Ohio),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("bar"),
@@ -649,8 +649,8 @@ import (
 //				Frequency: pulumi.Int(120000),
 //				Timeout:   pulumi.Int(30000),
 //				Probes: pulumi.IntArray{
-//					pulumi.Int(pulumi.Int(main.Probes.Frankfurt)),
-//					pulumi.Int(pulumi.Int(main.Probes.London)),
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
 //				},
 //				Labels: pulumi.StringMap{
 //					"foo": pulumi.String("baz"),
@@ -809,6 +809,12 @@ type CheckState struct {
 
 func (CheckState) ElementType() reflect.Type {
 	return reflect.TypeOf((*checkState)(nil)).Elem()
+}
+
+// CheckExists checks whether an existing Check resource with the given ID exists.
+func CheckExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CheckState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:syntheticMonitoring/check:Check", id, state, "", opts...)
 }
 
 type checkArgs struct {

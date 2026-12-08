@@ -32,6 +32,17 @@ export class AwsAccount extends pulumi.CustomResource {
         return new AwsAccount(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AwsAccount resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AwsAccountState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloudProvider/awsAccount:AwsAccount", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloudProvider/awsAccount:AwsAccount';
 
@@ -114,23 +125,23 @@ export interface AwsAccountState {
     /**
      * An optional human-readable name for this AWS Account resource.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A set of regions that this AWS Account resource applies to.
      */
-    regions?: pulumi.Input<pulumi.Input<string>[]>;
+    regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The ID given by the Grafana Cloud Provider API to this AWS Account resource.
      */
-    resourceId?: pulumi.Input<string>;
+    resourceId?: pulumi.Input<string | undefined>;
     /**
      * An IAM Role ARN string to represent with this AWS Account resource.
      */
-    roleArn?: pulumi.Input<string>;
+    roleArn?: pulumi.Input<string | undefined>;
     /**
      * The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -140,7 +151,7 @@ export interface AwsAccountArgs {
     /**
      * An optional human-readable name for this AWS Account resource.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A set of regions that this AWS Account resource applies to.
      */

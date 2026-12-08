@@ -22,20 +22,20 @@ class OnCallShiftArgs:
                  duration: pulumi.Input[_builtins.int],
                  start: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 by_days: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 by_monthdays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 by_months: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_users: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
-                 start_rotation_from_user_index: Optional[pulumi.Input[_builtins.int]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 until: Optional[pulumi.Input[_builtins.str]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None):
+                 by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                 start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 until: pulumi.Input[Optional[_builtins.str]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OnCallShift resource.
 
@@ -127,193 +127,193 @@ class OnCallShiftArgs:
 
     @_builtins.property
     @pulumi.getter(name="byDays")
-    def by_days(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def by_days(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         return pulumi.get(self, "by_days")
 
     @by_days.setter
-    def by_days(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def by_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "by_days", value)
 
     @_builtins.property
     @pulumi.getter(name="byMonthdays")
-    def by_monthdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def by_monthdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         This parameter takes a list of days of the month.  Valid values are 1 to 31 or -31 to -1
         """
         return pulumi.get(self, "by_monthdays")
 
     @by_monthdays.setter
-    def by_monthdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def by_monthdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "by_monthdays", value)
 
     @_builtins.property
     @pulumi.getter(name="byMonths")
-    def by_months(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def by_months(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         This parameter takes a list of months. Valid values are 1 to 12
         """
         return pulumi.get(self, "by_months")
 
     @by_months.setter
-    def by_months(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def by_months(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "by_months", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The frequency of the event. Can be hourly, daily, weekly, monthly
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The positive integer representing at which intervals the recurrence rule repeats.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def level(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The priority level. The higher the value, the higher the priority.
         """
         return pulumi.get(self, "level")
 
     @level.setter
-    def level(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def level(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "level", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The shift's name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="rollingUsers")
-    def rolling_users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
+    def rolling_users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
         """
         The list of lists with on-call users (for rolling_users event type)
         """
         return pulumi.get(self, "rolling_users")
 
     @rolling_users.setter
-    def rolling_users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]):
+    def rolling_users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]):
         pulumi.set(self, "rolling_users", value)
 
     @_builtins.property
     @pulumi.getter(name="startRotationFromUserIndex")
-    def start_rotation_from_user_index(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def start_rotation_from_user_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The index of the list of users in rolling_users, from which on-call rotation starts.
         """
         return pulumi.get(self, "start_rotation_from_user_index")
 
     @start_rotation_from_user_index.setter
-    def start_rotation_from_user_index(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def start_rotation_from_user_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "start_rotation_from_user_index", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The shift's timezone.  Overrides schedule's timezone.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_zone", value)
 
     @_builtins.property
     @pulumi.getter
-    def until(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def until(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
         """
         return pulumi.get(self, "until")
 
     @until.setter
-    def until(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def until(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "until", value)
 
     @_builtins.property
     @pulumi.getter
-    def users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of on-call users (for single*event and recurrent*event event type).
         """
         return pulumi.get(self, "users")
 
     @users.setter
-    def users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "users", value)
 
     @_builtins.property
     @pulumi.getter(name="weekStart")
-    def week_start(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         return pulumi.get(self, "week_start")
 
     @week_start.setter
-    def week_start(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def week_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "week_start", value)
 
 
 @pulumi.input_type
 class _OnCallShiftState:
     def __init__(__self__, *,
-                 by_days: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 by_monthdays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 by_months: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_users: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
-                 start: Optional[pulumi.Input[_builtins.str]] = None,
-                 start_rotation_from_user_index: Optional[pulumi.Input[_builtins.int]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 until: Optional[pulumi.Input[_builtins.str]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None):
+                 by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                 start: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 until: pulumi.Input[Optional[_builtins.str]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OnCallShift resources.
 
@@ -372,206 +372,206 @@ class _OnCallShiftState:
 
     @_builtins.property
     @pulumi.getter(name="byDays")
-    def by_days(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def by_days(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         return pulumi.get(self, "by_days")
 
     @by_days.setter
-    def by_days(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def by_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "by_days", value)
 
     @_builtins.property
     @pulumi.getter(name="byMonthdays")
-    def by_monthdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def by_monthdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         This parameter takes a list of days of the month.  Valid values are 1 to 31 or -31 to -1
         """
         return pulumi.get(self, "by_monthdays")
 
     @by_monthdays.setter
-    def by_monthdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def by_monthdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "by_monthdays", value)
 
     @_builtins.property
     @pulumi.getter(name="byMonths")
-    def by_months(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def by_months(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         This parameter takes a list of months. Valid values are 1 to 12
         """
         return pulumi.get(self, "by_months")
 
     @by_months.setter
-    def by_months(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def by_months(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "by_months", value)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The duration of the event.
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The frequency of the event. Can be hourly, daily, weekly, monthly
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The positive integer representing at which intervals the recurrence rule repeats.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def level(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The priority level. The higher the value, the higher the priority.
         """
         return pulumi.get(self, "level")
 
     @level.setter
-    def level(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def level(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "level", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The shift's name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="rollingUsers")
-    def rolling_users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
+    def rolling_users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]:
         """
         The list of lists with on-call users (for rolling_users event type)
         """
         return pulumi.get(self, "rolling_users")
 
     @rolling_users.setter
-    def rolling_users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]):
+    def rolling_users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]]):
         pulumi.set(self, "rolling_users", value)
 
     @_builtins.property
     @pulumi.getter
-    def start(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The start time of the on-call shift. This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
         """
         return pulumi.get(self, "start")
 
     @start.setter
-    def start(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start", value)
 
     @_builtins.property
     @pulumi.getter(name="startRotationFromUserIndex")
-    def start_rotation_from_user_index(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def start_rotation_from_user_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The index of the list of users in rolling_users, from which on-call rotation starts.
         """
         return pulumi.get(self, "start_rotation_from_user_index")
 
     @start_rotation_from_user_index.setter
-    def start_rotation_from_user_index(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def start_rotation_from_user_index(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "start_rotation_from_user_index", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The shift's timezone.  Overrides schedule's timezone.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_zone", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The shift's type. Can be rolling*users, recurrent*event, single_event
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def until(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def until(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
         """
         return pulumi.get(self, "until")
 
     @until.setter
-    def until(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def until(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "until", value)
 
     @_builtins.property
     @pulumi.getter
-    def users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of on-call users (for single*event and recurrent*event event type).
         """
         return pulumi.get(self, "users")
 
     @users.setter
-    def users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "users", value)
 
     @_builtins.property
     @pulumi.getter(name="weekStart")
-    def week_start(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         return pulumi.get(self, "week_start")
 
     @week_start.setter
-    def week_start(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def week_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "week_start", value)
 
 
@@ -581,23 +581,23 @@ class OnCallShift(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 by_days: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 by_monthdays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 by_months: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_users: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
-                 start: Optional[pulumi.Input[_builtins.str]] = None,
-                 start_rotation_from_user_index: Optional[pulumi.Input[_builtins.int]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 until: Optional[pulumi.Input[_builtins.str]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None,
+                 by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                 start: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 until: pulumi.Input[Optional[_builtins.str]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
@@ -610,14 +610,14 @@ class OnCallShift(pulumi.CustomResource):
         import pulumi_std as std
         import pulumiverse_grafana as grafana
 
-        alex = grafana.onCall.get_user(username="alex")
+        alex = grafana.oncall.get_user(username="alex")
         my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
         example_shift = grafana.oncall.OnCallShift("example_shift",
             name="Example Shift",
             type="recurrent_event",
             start="2020-09-07T14:00:00",
-            duration=60 * 30,
+            duration=int(60 * 30),
             frequency="weekly",
             interval=2,
             by_days=[
@@ -631,8 +631,8 @@ class OnCallShift(pulumi.CustomResource):
         #//////
         # Advanced example: a rotation built from a list of emails
         #//////
-        # Reads every OnCall user once, instead of one data source per person
-        all = grafana.onCall.get_users()
+        # Reads every OnCall user once, instead of one function per person
+        all = grafana.oncall.get_users()
         # The people in the rotation, in order. Each person takes one turn.
         emea_rotation = [
             "alfa@example.com",
@@ -648,7 +648,7 @@ class OnCallShift(pulumi.CustomResource):
             name="EMEA Weekday Shift",
             type="rolling_users",
             start="2022-02-28T03:00:00",
-            duration=60 * 60 * 12,
+            duration=int(60 * 60 * float(12)),
             frequency="weekly",
             interval=1,
             by_days=[
@@ -709,14 +709,14 @@ class OnCallShift(pulumi.CustomResource):
         import pulumi_std as std
         import pulumiverse_grafana as grafana
 
-        alex = grafana.onCall.get_user(username="alex")
+        alex = grafana.oncall.get_user(username="alex")
         my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
         example_shift = grafana.oncall.OnCallShift("example_shift",
             name="Example Shift",
             type="recurrent_event",
             start="2020-09-07T14:00:00",
-            duration=60 * 30,
+            duration=int(60 * 30),
             frequency="weekly",
             interval=2,
             by_days=[
@@ -730,8 +730,8 @@ class OnCallShift(pulumi.CustomResource):
         #//////
         # Advanced example: a rotation built from a list of emails
         #//////
-        # Reads every OnCall user once, instead of one data source per person
-        all = grafana.onCall.get_users()
+        # Reads every OnCall user once, instead of one function per person
+        all = grafana.oncall.get_users()
         # The people in the rotation, in order. Each person takes one turn.
         emea_rotation = [
             "alfa@example.com",
@@ -747,7 +747,7 @@ class OnCallShift(pulumi.CustomResource):
             name="EMEA Weekday Shift",
             type="rolling_users",
             start="2022-02-28T03:00:00",
-            duration=60 * 60 * 12,
+            duration=int(60 * 60 * float(12)),
             frequency="weekly",
             interval=1,
             by_days=[
@@ -786,23 +786,23 @@ class OnCallShift(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 by_days: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 by_monthdays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 by_months: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rolling_users: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
-                 start: Optional[pulumi.Input[_builtins.str]] = None,
-                 start_rotation_from_user_index: Optional[pulumi.Input[_builtins.int]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 until: Optional[pulumi.Input[_builtins.str]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None,
+                 by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+                 start: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 until: pulumi.Input[Optional[_builtins.str]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -845,23 +845,23 @@ class OnCallShift(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            by_days: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            by_monthdays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-            by_months: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-            duration: Optional[pulumi.Input[_builtins.int]] = None,
-            frequency: Optional[pulumi.Input[_builtins.str]] = None,
-            interval: Optional[pulumi.Input[_builtins.int]] = None,
-            level: Optional[pulumi.Input[_builtins.int]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            rolling_users: Optional[pulumi.Input[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
-            start: Optional[pulumi.Input[_builtins.str]] = None,
-            start_rotation_from_user_index: Optional[pulumi.Input[_builtins.int]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None,
-            time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None,
-            until: Optional[pulumi.Input[_builtins.str]] = None,
-            users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            week_start: Optional[pulumi.Input[_builtins.str]] = None) -> 'OnCallShift':
+            by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            frequency: pulumi.Input[Optional[_builtins.str]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            level: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+            start: pulumi.Input[Optional[_builtins.str]] = None,
+            start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            until: pulumi.Input[Optional[_builtins.str]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            week_start: pulumi.Input[Optional[_builtins.str]] = None) -> 'OnCallShift':
         """
         Get an existing OnCallShift resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -909,6 +909,46 @@ class OnCallShift(pulumi.CustomResource):
         __props__.__dict__["users"] = users
         __props__.__dict__["week_start"] = week_start
         return OnCallShift(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            by_days: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            by_monthdays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            by_months: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            frequency: pulumi.Input[Optional[_builtins.str]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            level: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rolling_users: pulumi.Input[Optional[Sequence[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]]] = None,
+            start: pulumi.Input[Optional[_builtins.str]] = None,
+            start_rotation_from_user_index: pulumi.Input[Optional[_builtins.int]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            until: pulumi.Input[Optional[_builtins.str]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            week_start: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["byDays"] = by_days
+        __props__["byMonthdays"] = by_monthdays
+        __props__["byMonths"] = by_months
+        __props__["duration"] = duration
+        __props__["frequency"] = frequency
+        __props__["interval"] = interval
+        __props__["level"] = level
+        __props__["name"] = name
+        __props__["rollingUsers"] = rolling_users
+        __props__["start"] = start
+        __props__["startRotationFromUserIndex"] = start_rotation_from_user_index
+        __props__["teamId"] = team_id
+        __props__["timeZone"] = time_zone
+        __props__["type"] = type
+        __props__["until"] = until
+        __props__["users"] = users
+        __props__["weekStart"] = week_start
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/onCallShift:OnCallShift', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="byDays")

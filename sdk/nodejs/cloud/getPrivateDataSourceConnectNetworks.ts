@@ -83,9 +83,9 @@ export interface GetPrivateDataSourceConnectNetworksOutputArgs {
     /**
      * If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
      */
-    nameFilter?: pulumi.Input<string>;
+    nameFilter?: pulumi.Input<string | undefined>;
     /**
      * If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
      */
-    regionFilter?: pulumi.Input<string>;
+    regionFilter?: pulumi.Input<string | undefined>;
 }

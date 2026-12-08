@@ -151,6 +151,12 @@ func (LoadTestState) ElementType() reflect.Type {
 	return reflect.TypeOf((*loadTestState)(nil)).Elem()
 }
 
+// LoadTestExists checks whether an existing LoadTest resource with the given ID exists.
+func LoadTestExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LoadTestState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:k6/loadTest:LoadTest", id, state, "", opts...)
+}
+
 type loadTestArgs struct {
 	// Identifier of a baseline test run used for results comparison.
 	//

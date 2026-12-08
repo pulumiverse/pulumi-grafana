@@ -24,6 +24,8 @@ import (
 //
 // import (
 //
+//	"strconv"
+//
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/enterprise"
 //	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
@@ -71,7 +73,7 @@ import (
 //			_, err = enterprise.NewRoleAssignment(ctx, "test", &enterprise.RoleAssignmentArgs{
 //				RoleUid: testRole.Uid,
 //				Users: pulumi.IntArray{
-//					testUser.ID(),
+//					testUser.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 //				},
 //				Teams: pulumi.StringArray{
 //					testTeam.ID(),
@@ -176,6 +178,12 @@ type RoleAssignmentState struct {
 
 func (RoleAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*roleAssignmentState)(nil)).Elem()
+}
+
+// RoleAssignmentExists checks whether an existing RoleAssignment resource with the given ID exists.
+func RoleAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RoleAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/roleAssignment:RoleAssignment", id, state, "", opts...)
 }
 
 type roleAssignmentArgs struct {

@@ -76,7 +76,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"watcherId": "52fcc709-4ab5-45c8-8f79-a1c1d6abef17",
 //			})
 //			if err != nil {
@@ -94,7 +94,7 @@ import (
 //				Triggers: assistant.AutomationTriggersMap{
 //					"c971a626-703b-4472-8eb0-e92aaf705af9": &assistant.AutomationTriggersArgs{
 //						Type:   pulumi.String("watcher_finding"),
-//						Config: pulumi.String(pulumi.String(json0)),
+//						Config: pulumi.String(json0),
 //					},
 //				},
 //			})
@@ -250,6 +250,12 @@ type AutomationState struct {
 
 func (AutomationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*automationState)(nil)).Elem()
+}
+
+// AutomationExists checks whether an existing Automation resource with the given ID exists.
+func AutomationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AutomationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/automation:Automation", id, state, "", opts...)
 }
 
 type automationArgs struct {

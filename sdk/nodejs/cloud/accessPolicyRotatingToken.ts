@@ -71,6 +71,17 @@ export class AccessPolicyRotatingToken extends pulumi.CustomResource {
         return new AccessPolicyRotatingToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AccessPolicyRotatingToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AccessPolicyRotatingTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken';
 
@@ -206,52 +217,52 @@ export interface AccessPolicyRotatingTokenState {
     /**
      * ID of the access policy for which to create a token.
      */
-    accessPolicyId?: pulumi.Input<string>;
+    accessPolicyId?: pulumi.Input<string | undefined>;
     /**
      * Creation date of the access policy token.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
      */
-    deleteOnDestroy?: pulumi.Input<boolean>;
+    deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Display name of the access policy token. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
      */
-    earlyRotationWindow?: pulumi.Input<string>;
+    earlyRotationWindow?: pulumi.Input<string | undefined>;
     /**
      * Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
      */
-    expireAfter?: pulumi.Input<string>;
+    expireAfter?: pulumi.Input<string | undefined>;
     /**
      * Expiration date of the access policy token.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Name of the access policy token.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
      */
-    namePrefix?: pulumi.Input<string>;
+    namePrefix?: pulumi.Input<string | undefined>;
     /**
      * Signals that the token is either expired or within the period to be early rotated.
      */
-    readyForRotation?: pulumi.Input<boolean>;
+    readyForRotation?: pulumi.Input<boolean | undefined>;
     /**
      * Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
      */
-    region?: pulumi.Input<string>;
-    token?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * Last update date of the access policy token.
      */
-    updatedAt?: pulumi.Input<string>;
+    updatedAt?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -265,11 +276,11 @@ export interface AccessPolicyRotatingTokenArgs {
     /**
      * Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
      */
-    deleteOnDestroy?: pulumi.Input<boolean>;
+    deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
      * Display name of the access policy token. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
      */

@@ -177,6 +177,12 @@ func (MetricsEndpointScrapeJobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*metricsEndpointScrapeJobState)(nil)).Elem()
 }
 
+// MetricsEndpointScrapeJobExists checks whether an existing MetricsEndpointScrapeJob resource with the given ID exists.
+func MetricsEndpointScrapeJobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MetricsEndpointScrapeJobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:connections/metricsEndpointScrapeJob:MetricsEndpointScrapeJob", id, state, "", opts...)
+}
+
 type metricsEndpointScrapeJobArgs struct {
 	// Password for basic authentication, use if scrape job is using basic authentication method
 	AuthenticationBasicPassword *string `pulumi:"authenticationBasicPassword"`

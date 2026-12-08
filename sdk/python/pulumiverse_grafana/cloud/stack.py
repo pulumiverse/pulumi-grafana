@@ -20,14 +20,14 @@ __all__ = ['StackArgs', 'Stack']
 class StackArgs:
     def __init__(__self__, *,
                  slug: pulumi.Input[_builtins.str],
-                 delete_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 region_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 wait_for_readiness: Optional[pulumi.Input[_builtins.bool]] = None,
-                 wait_for_readiness_timeout: Optional[pulumi.Input[_builtins.str]] = None):
+                 delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+                 wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Stack resource.
 
@@ -73,215 +73,215 @@ class StackArgs:
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
-    def delete_protection(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         """
         return pulumi.get(self, "delete_protection")
 
     @delete_protection.setter
-    def delete_protection(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_protection", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of stack.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def region_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         """
         return pulumi.get(self, "region_slug")
 
     @region_slug.setter
-    def region_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def region_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter(name="waitForReadiness")
-    def wait_for_readiness(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
         """
         return pulumi.get(self, "wait_for_readiness")
 
     @wait_for_readiness.setter
-    def wait_for_readiness(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def wait_for_readiness(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wait_for_readiness", value)
 
     @_builtins.property
     @pulumi.getter(name="waitForReadinessTimeout")
-    def wait_for_readiness_timeout(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
     @wait_for_readiness_timeout.setter
-    def wait_for_readiness_timeout(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def wait_for_readiness_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_for_readiness_timeout", value)
 
 
 @pulumi.input_type
 class _StackState:
     def __init__(__self__, *,
-                 alertmanager_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 alertmanager_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 alertmanager_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 alertmanager_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 alertmanager_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 alertmanager_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 cloud_provider_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 cluster_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 cluster_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 connections_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 delete_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 fleet_management_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 fleet_management_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 fleet_management_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 fleet_management_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 grafanas_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafanas_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 graphite_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 graphite_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 graphite_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 graphite_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 influx_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 logs_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 logs_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 logs_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 logs_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 logs_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 oncall_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 org_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 otlp_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 otlp_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 otlp_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 otlp_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 otlp_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 otlp_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 pdc_api_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_api_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_api_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 pdc_api_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_api_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 pdc_gateway_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_gateway_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_gateway_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 pdc_gateway_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 pdc_gateway_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 profiles_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 profiles_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 profiles_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 profiles_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 prometheus_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 prometheus_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 prometheus_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 prometheus_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_remote_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_remote_write_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 prometheus_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 region_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 sm_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 traces_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 traces_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 traces_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_status: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 traces_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 wait_for_readiness: Optional[pulumi.Input[_builtins.bool]] = None,
-                 wait_for_readiness_timeout: Optional[pulumi.Input[_builtins.str]] = None):
+                 alertmanager_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 alertmanager_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 alertmanager_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 alertmanager_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 alertmanager_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 alertmanager_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 cloud_provider_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cluster_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 connections_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 fleet_management_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 grafanas_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafanas_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 graphite_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 influx_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 logs_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 logs_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oncall_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 org_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 profiles_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 prometheus_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 sm_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+                 wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Stack resources.
 
@@ -607,1289 +607,1289 @@ class _StackState:
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerAllowlistUrl")
-    def alertmanager_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alertmanager_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
         """
         return pulumi.get(self, "alertmanager_allowlist_url")
 
     @alertmanager_allowlist_url.setter
-    def alertmanager_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alertmanager_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alertmanager_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerIpAllowListCname")
-    def alertmanager_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alertmanager_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
         """
         return pulumi.get(self, "alertmanager_ip_allow_list_cname")
 
     @alertmanager_ip_allow_list_cname.setter
-    def alertmanager_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alertmanager_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alertmanager_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerName")
-    def alertmanager_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alertmanager_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Alertmanager instance configured for this stack.
         """
         return pulumi.get(self, "alertmanager_name")
 
     @alertmanager_name.setter
-    def alertmanager_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alertmanager_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alertmanager_name", value)
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerStatus")
-    def alertmanager_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alertmanager_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the Alertmanager instance configured for this stack.
         """
         return pulumi.get(self, "alertmanager_status")
 
     @alertmanager_status.setter
-    def alertmanager_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alertmanager_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alertmanager_status", value)
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerUrl")
-    def alertmanager_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alertmanager_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Alertmanager instance configured for this stack.
         """
         return pulumi.get(self, "alertmanager_url")
 
     @alertmanager_url.setter
-    def alertmanager_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alertmanager_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alertmanager_url", value)
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerUserId")
-    def alertmanager_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def alertmanager_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         User ID of the Alertmanager instance configured for this stack.
         """
         return pulumi.get(self, "alertmanager_user_id")
 
     @alertmanager_user_id.setter
-    def alertmanager_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def alertmanager_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "alertmanager_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="cloudProviderUrl")
-    def cloud_provider_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cloud_provider_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloud_provider_url` provider config option to manage Cloud Provider resources for this stack.
         """
         return pulumi.get(self, "cloud_provider_url")
 
     @cloud_provider_url.setter
-    def cloud_provider_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cloud_provider_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cloud_provider_url", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterName")
-    def cluster_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cluster_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the cluster where this stack resides.
         """
         return pulumi.get(self, "cluster_name")
 
     @cluster_name.setter
-    def cluster_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cluster_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_name", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterSlug")
-    def cluster_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cluster_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the cluster where this stack resides.
         """
         return pulumi.get(self, "cluster_slug")
 
     @cluster_slug.setter
-    def cluster_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cluster_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cluster_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="connectionsApiUrl")
-    def connections_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def connections_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
         """
         return pulumi.get(self, "connections_api_url")
 
     @connections_api_url.setter
-    def connections_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def connections_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "connections_api_url", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
-    def delete_protection(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         """
         return pulumi.get(self, "delete_protection")
 
     @delete_protection.setter
-    def delete_protection(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_protection(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_protection", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Description of stack.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementAllowlistUrl")
-    def fleet_management_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
         """
         return pulumi.get(self, "fleet_management_allowlist_url")
 
     @fleet_management_allowlist_url.setter
-    def fleet_management_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementName")
-    def fleet_management_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Fleet Management instance configured for this stack.
         """
         return pulumi.get(self, "fleet_management_name")
 
     @fleet_management_name.setter
-    def fleet_management_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_name", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoAvailabilityZoneIds")
-    def fleet_management_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def fleet_management_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_availability_zone_ids")
 
     @fleet_management_private_connectivity_info_availability_zone_ids.setter
-    def fleet_management_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def fleet_management_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoAvailabilityZones")
-    def fleet_management_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def fleet_management_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_availability_zones")
 
     @fleet_management_private_connectivity_info_availability_zones.setter
-    def fleet_management_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def fleet_management_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoPrivateDns")
-    def fleet_management_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_private_dns")
 
     @fleet_management_private_connectivity_info_private_dns.setter
-    def fleet_management_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoRegions")
-    def fleet_management_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def fleet_management_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_regions")
 
     @fleet_management_private_connectivity_info_regions.setter
-    def fleet_management_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def fleet_management_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceName")
-    def fleet_management_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_service_name")
 
     @fleet_management_private_connectivity_info_service_name.setter
-    def fleet_management_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementStatus")
-    def fleet_management_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the Fleet Management instance configured for this stack.
         """
         return pulumi.get(self, "fleet_management_status")
 
     @fleet_management_status.setter
-    def fleet_management_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_status", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementUrl")
-    def fleet_management_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def fleet_management_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Fleet Management instance configured for this stack.
         """
         return pulumi.get(self, "fleet_management_url")
 
     @fleet_management_url.setter
-    def fleet_management_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def fleet_management_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fleet_management_url", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementUserId")
-    def fleet_management_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def fleet_management_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         User ID of the Fleet Management instance configured for this stack.
         """
         return pulumi.get(self, "fleet_management_user_id")
 
     @fleet_management_user_id.setter
-    def fleet_management_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def fleet_management_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "fleet_management_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanasAllowlistUrl")
-    def grafanas_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafanas_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
         """
         return pulumi.get(self, "grafanas_allowlist_url")
 
     @grafanas_allowlist_url.setter
-    def grafanas_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafanas_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafanas_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanasIpAllowListCname")
-    def grafanas_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafanas_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
         """
         return pulumi.get(self, "grafanas_ip_allow_list_cname")
 
     @grafanas_ip_allow_list_cname.setter
-    def grafanas_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafanas_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafanas_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteAllowlistUrl")
-    def graphite_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
         """
         return pulumi.get(self, "graphite_allowlist_url")
 
     @graphite_allowlist_url.setter
-    def graphite_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteIpAllowListCname")
-    def graphite_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
         """
         return pulumi.get(self, "graphite_ip_allow_list_cname")
 
     @graphite_ip_allow_list_cname.setter
-    def graphite_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteName")
-    def graphite_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "graphite_name")
 
     @graphite_name.setter
-    def graphite_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_name", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoAvailabilityZoneIds")
-    def graphite_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def graphite_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_availability_zone_ids")
 
     @graphite_private_connectivity_info_availability_zone_ids.setter
-    def graphite_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def graphite_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "graphite_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoAvailabilityZones")
-    def graphite_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def graphite_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_availability_zones")
 
     @graphite_private_connectivity_info_availability_zones.setter
-    def graphite_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def graphite_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "graphite_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoPrivateDns")
-    def graphite_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_private_dns")
 
     @graphite_private_connectivity_info_private_dns.setter
-    def graphite_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoRegions")
-    def graphite_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def graphite_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_regions")
 
     @graphite_private_connectivity_info_regions.setter
-    def graphite_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def graphite_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "graphite_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoServiceName")
-    def graphite_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_service_name")
 
     @graphite_private_connectivity_info_service_name.setter
-    def graphite_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteStatus")
-    def graphite_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "graphite_status")
 
     @graphite_status.setter
-    def graphite_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_status", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteUrl")
-    def graphite_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def graphite_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "graphite_url")
 
     @graphite_url.setter
-    def graphite_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def graphite_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "graphite_url", value)
 
     @_builtins.property
     @pulumi.getter(name="graphiteUserId")
-    def graphite_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def graphite_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "graphite_user_id")
 
     @graphite_user_id.setter
-    def graphite_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def graphite_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "graphite_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="influxUrl")
-    def influx_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def influx_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
         """
         return pulumi.get(self, "influx_url")
 
     @influx_url.setter
-    def influx_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def influx_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "influx_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter(name="logsAllowlistUrl")
-    def logs_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
         """
         return pulumi.get(self, "logs_allowlist_url")
 
     @logs_allowlist_url.setter
-    def logs_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="logsIpAllowListCname")
-    def logs_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
         """
         return pulumi.get(self, "logs_ip_allow_list_cname")
 
     @logs_ip_allow_list_cname.setter
-    def logs_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="logsName")
-    def logs_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "logs_name")
 
     @logs_name.setter
-    def logs_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_name", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoAvailabilityZoneIds")
-    def logs_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def logs_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_availability_zone_ids")
 
     @logs_private_connectivity_info_availability_zone_ids.setter
-    def logs_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def logs_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "logs_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoAvailabilityZones")
-    def logs_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def logs_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_availability_zones")
 
     @logs_private_connectivity_info_availability_zones.setter
-    def logs_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def logs_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "logs_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoPrivateDns")
-    def logs_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_private_dns")
 
     @logs_private_connectivity_info_private_dns.setter
-    def logs_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoRegions")
-    def logs_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def logs_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_regions")
 
     @logs_private_connectivity_info_regions.setter
-    def logs_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def logs_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "logs_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoServiceName")
-    def logs_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_service_name")
 
     @logs_private_connectivity_info_service_name.setter
-    def logs_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="logsStatus")
-    def logs_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "logs_status")
 
     @logs_status.setter
-    def logs_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_status", value)
 
     @_builtins.property
     @pulumi.getter(name="logsUrl")
-    def logs_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def logs_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "logs_url")
 
     @logs_url.setter
-    def logs_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def logs_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "logs_url", value)
 
     @_builtins.property
     @pulumi.getter(name="logsUserId")
-    def logs_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def logs_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "logs_user_id")
 
     @logs_user_id.setter
-    def logs_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def logs_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "logs_user_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="oncallApiUrl")
-    def oncall_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def oncall_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the OnCall API instance configured for this stack.
         """
         return pulumi.get(self, "oncall_api_url")
 
     @oncall_api_url.setter
-    def oncall_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def oncall_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "oncall_api_url", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Organization id to assign to this stack.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="orgName")
-    def org_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization name to assign to this stack.
         """
         return pulumi.get(self, "org_name")
 
     @org_name.setter
-    def org_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgSlug")
-    def org_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Organization slug to assign to this stack.
         """
         return pulumi.get(self, "org_slug")
 
     @org_slug.setter
-    def org_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoAvailabilityZoneIds")
-    def otlp_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def otlp_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_availability_zone_ids")
 
     @otlp_private_connectivity_info_availability_zone_ids.setter
-    def otlp_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def otlp_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "otlp_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoAvailabilityZones")
-    def otlp_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def otlp_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_availability_zones")
 
     @otlp_private_connectivity_info_availability_zones.setter
-    def otlp_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def otlp_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "otlp_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoPrivateDns")
-    def otlp_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def otlp_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_private_dns")
 
     @otlp_private_connectivity_info_private_dns.setter
-    def otlp_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def otlp_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "otlp_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoRegions")
-    def otlp_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def otlp_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_regions")
 
     @otlp_private_connectivity_info_regions.setter
-    def otlp_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def otlp_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "otlp_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoServiceName")
-    def otlp_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def otlp_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_service_name")
 
     @otlp_private_connectivity_info_service_name.setter
-    def otlp_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def otlp_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "otlp_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpUrl")
-    def otlp_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def otlp_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
         """
         return pulumi.get(self, "otlp_url")
 
     @otlp_url.setter
-    def otlp_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def otlp_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "otlp_url", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoAvailabilityZoneIds")
-    def pdc_api_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_api_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_availability_zone_ids")
 
     @pdc_api_private_connectivity_info_availability_zone_ids.setter
-    def pdc_api_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_api_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoAvailabilityZones")
-    def pdc_api_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_api_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_availability_zones")
 
     @pdc_api_private_connectivity_info_availability_zones.setter
-    def pdc_api_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_api_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoPrivateDns")
-    def pdc_api_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pdc_api_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_private_dns")
 
     @pdc_api_private_connectivity_info_private_dns.setter
-    def pdc_api_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pdc_api_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoRegions")
-    def pdc_api_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_api_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_regions")
 
     @pdc_api_private_connectivity_info_regions.setter
-    def pdc_api_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_api_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceName")
-    def pdc_api_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pdc_api_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_service_name")
 
     @pdc_api_private_connectivity_info_service_name.setter
-    def pdc_api_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pdc_api_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds")
-    def pdc_gateway_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_gateway_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_availability_zone_ids")
 
     @pdc_gateway_private_connectivity_info_availability_zone_ids.setter
-    def pdc_gateway_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_gateway_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoAvailabilityZones")
-    def pdc_gateway_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_gateway_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_availability_zones")
 
     @pdc_gateway_private_connectivity_info_availability_zones.setter
-    def pdc_gateway_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_gateway_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoPrivateDns")
-    def pdc_gateway_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pdc_gateway_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_private_dns")
 
     @pdc_gateway_private_connectivity_info_private_dns.setter
-    def pdc_gateway_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pdc_gateway_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoRegions")
-    def pdc_gateway_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def pdc_gateway_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_regions")
 
     @pdc_gateway_private_connectivity_info_regions.setter
-    def pdc_gateway_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def pdc_gateway_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceName")
-    def pdc_gateway_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pdc_gateway_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_service_name")
 
     @pdc_gateway_private_connectivity_info_service_name.setter
-    def pdc_gateway_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pdc_gateway_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesAllowlistUrl")
-    def profiles_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
         """
         return pulumi.get(self, "profiles_allowlist_url")
 
     @profiles_allowlist_url.setter
-    def profiles_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesIpAllowListCname")
-    def profiles_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
         """
         return pulumi.get(self, "profiles_ip_allow_list_cname")
 
     @profiles_ip_allow_list_cname.setter
-    def profiles_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesName")
-    def profiles_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "profiles_name")
 
     @profiles_name.setter
-    def profiles_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_name", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoAvailabilityZoneIds")
-    def profiles_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def profiles_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_availability_zone_ids")
 
     @profiles_private_connectivity_info_availability_zone_ids.setter
-    def profiles_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def profiles_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "profiles_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoAvailabilityZones")
-    def profiles_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def profiles_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_availability_zones")
 
     @profiles_private_connectivity_info_availability_zones.setter
-    def profiles_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def profiles_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "profiles_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoPrivateDns")
-    def profiles_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_private_dns")
 
     @profiles_private_connectivity_info_private_dns.setter
-    def profiles_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoRegions")
-    def profiles_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def profiles_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_regions")
 
     @profiles_private_connectivity_info_regions.setter
-    def profiles_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def profiles_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "profiles_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoServiceName")
-    def profiles_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_service_name")
 
     @profiles_private_connectivity_info_service_name.setter
-    def profiles_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesStatus")
-    def profiles_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "profiles_status")
 
     @profiles_status.setter
-    def profiles_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_status", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesUrl")
-    def profiles_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def profiles_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "profiles_url")
 
     @profiles_url.setter
-    def profiles_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def profiles_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "profiles_url", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesUserId")
-    def profiles_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def profiles_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "profiles_user_id")
 
     @profiles_user_id.setter
-    def profiles_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def profiles_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "profiles_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusAllowlistUrl")
-    def prometheus_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
         """
         return pulumi.get(self, "prometheus_allowlist_url")
 
     @prometheus_allowlist_url.setter
-    def prometheus_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusIpAllowListCname")
-    def prometheus_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
         """
         return pulumi.get(self, "prometheus_ip_allow_list_cname")
 
     @prometheus_ip_allow_list_cname.setter
-    def prometheus_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusName")
-    def prometheus_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prometheus name for this instance.
         """
         return pulumi.get(self, "prometheus_name")
 
     @prometheus_name.setter
-    def prometheus_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_name", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoAvailabilityZoneIds")
-    def prometheus_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def prometheus_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_availability_zone_ids")
 
     @prometheus_private_connectivity_info_availability_zone_ids.setter
-    def prometheus_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def prometheus_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "prometheus_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoAvailabilityZones")
-    def prometheus_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def prometheus_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_availability_zones")
 
     @prometheus_private_connectivity_info_availability_zones.setter
-    def prometheus_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def prometheus_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "prometheus_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoPrivateDns")
-    def prometheus_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_private_dns")
 
     @prometheus_private_connectivity_info_private_dns.setter
-    def prometheus_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoRegions")
-    def prometheus_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def prometheus_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_regions")
 
     @prometheus_private_connectivity_info_regions.setter
-    def prometheus_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def prometheus_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "prometheus_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceName")
-    def prometheus_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_service_name")
 
     @prometheus_private_connectivity_info_service_name.setter
-    def prometheus_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusRemoteEndpoint")
-    def prometheus_remote_endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_remote_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
         """
         return pulumi.get(self, "prometheus_remote_endpoint")
 
     @prometheus_remote_endpoint.setter
-    def prometheus_remote_endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_remote_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_remote_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusRemoteWriteEndpoint")
-    def prometheus_remote_write_endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_remote_write_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Use this URL to send prometheus metrics to Grafana cloud
         """
         return pulumi.get(self, "prometheus_remote_write_endpoint")
 
     @prometheus_remote_write_endpoint.setter
-    def prometheus_remote_write_endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_remote_write_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_remote_write_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusStatus")
-    def prometheus_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prometheus status for this instance.
         """
         return pulumi.get(self, "prometheus_status")
 
     @prometheus_status.setter
-    def prometheus_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_status", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusUrl")
-    def prometheus_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prometheus_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prometheus url for this instance.
         """
         return pulumi.get(self, "prometheus_url")
 
     @prometheus_url.setter
-    def prometheus_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prometheus_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prometheus_url", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusUserId")
-    def prometheus_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def prometheus_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Prometheus user ID. Used for e.g. remote_write.
         """
         return pulumi.get(self, "prometheus_user_id")
 
     @prometheus_user_id.setter
-    def prometheus_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def prometheus_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "prometheus_user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
-    def region_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def region_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         """
         return pulumi.get(self, "region_slug")
 
     @region_slug.setter
-    def region_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def region_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
     @_builtins.property
     @pulumi.getter(name="smUrl")
-    def sm_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def sm_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `sm_url` provider config option. Note: Synthetic Monitoring requires activation either via the `syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
         """
         return pulumi.get(self, "sm_url")
 
     @sm_url.setter
-    def sm_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def sm_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sm_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Status of the stack.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesAllowlistUrl")
-    def traces_allowlist_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_allowlist_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
         """
         return pulumi.get(self, "traces_allowlist_url")
 
     @traces_allowlist_url.setter
-    def traces_allowlist_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_allowlist_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_allowlist_url", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesIpAllowListCname")
-    def traces_ip_allow_list_cname(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_ip_allow_list_cname(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
         """
         return pulumi.get(self, "traces_ip_allow_list_cname")
 
     @traces_ip_allow_list_cname.setter
-    def traces_ip_allow_list_cname(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_ip_allow_list_cname(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_ip_allow_list_cname", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesName")
-    def traces_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "traces_name")
 
     @traces_name.setter
-    def traces_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_name", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoAvailabilityZoneIds")
-    def traces_private_connectivity_info_availability_zone_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def traces_private_connectivity_info_availability_zone_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_availability_zone_ids")
 
     @traces_private_connectivity_info_availability_zone_ids.setter
-    def traces_private_connectivity_info_availability_zone_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def traces_private_connectivity_info_availability_zone_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "traces_private_connectivity_info_availability_zone_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoAvailabilityZones")
-    def traces_private_connectivity_info_availability_zones(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def traces_private_connectivity_info_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_availability_zones")
 
     @traces_private_connectivity_info_availability_zones.setter
-    def traces_private_connectivity_info_availability_zones(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def traces_private_connectivity_info_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "traces_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoPrivateDns")
-    def traces_private_connectivity_info_private_dns(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_private_dns")
 
     @traces_private_connectivity_info_private_dns.setter
-    def traces_private_connectivity_info_private_dns(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_private_connectivity_info_private_dns(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_private_connectivity_info_private_dns", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoRegions")
-    def traces_private_connectivity_info_regions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def traces_private_connectivity_info_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Regions for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_regions")
 
     @traces_private_connectivity_info_regions.setter
-    def traces_private_connectivity_info_regions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def traces_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "traces_private_connectivity_info_regions", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoServiceName")
-    def traces_private_connectivity_info_service_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_private_connectivity_info_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_service_name")
 
     @traces_private_connectivity_info_service_name.setter
-    def traces_private_connectivity_info_service_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_private_connectivity_info_service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_private_connectivity_info_service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesStatus")
-    def traces_status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "traces_status")
 
     @traces_status.setter
-    def traces_status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_status", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesUrl")
-    def traces_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def traces_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
         """
         return pulumi.get(self, "traces_url")
 
     @traces_url.setter
-    def traces_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def traces_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "traces_url", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesUserId")
-    def traces_user_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def traces_user_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         return pulumi.get(self, "traces_user_id")
 
     @traces_user_id.setter
-    def traces_user_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def traces_user_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "traces_user_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter(name="waitForReadiness")
-    def wait_for_readiness(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
         """
         return pulumi.get(self, "wait_for_readiness")
 
     @wait_for_readiness.setter
-    def wait_for_readiness(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def wait_for_readiness(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "wait_for_readiness", value)
 
     @_builtins.property
     @pulumi.getter(name="waitForReadinessTimeout")
-    def wait_for_readiness_timeout(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
     @wait_for_readiness_timeout.setter
-    def wait_for_readiness_timeout(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def wait_for_readiness_timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "wait_for_readiness_timeout", value)
 
 
@@ -1899,15 +1899,15 @@ class Stack(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 delete_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 region_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 wait_for_readiness: Optional[pulumi.Input[_builtins.bool]] = None,
-                 wait_for_readiness_timeout: Optional[pulumi.Input[_builtins.str]] = None,
+                 delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+                 wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
@@ -2000,15 +2000,15 @@ class Stack(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 delete_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 region_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 wait_for_readiness: Optional[pulumi.Input[_builtins.bool]] = None,
-                 wait_for_readiness_timeout: Optional[pulumi.Input[_builtins.str]] = None,
+                 delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+                 wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -2141,117 +2141,117 @@ class Stack(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alertmanager_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            alertmanager_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            alertmanager_name: Optional[pulumi.Input[_builtins.str]] = None,
-            alertmanager_status: Optional[pulumi.Input[_builtins.str]] = None,
-            alertmanager_url: Optional[pulumi.Input[_builtins.str]] = None,
-            alertmanager_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            cloud_provider_url: Optional[pulumi.Input[_builtins.str]] = None,
-            cluster_name: Optional[pulumi.Input[_builtins.str]] = None,
-            cluster_slug: Optional[pulumi.Input[_builtins.str]] = None,
-            connections_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-            delete_protection: Optional[pulumi.Input[_builtins.bool]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_name: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            fleet_management_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            fleet_management_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            fleet_management_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_status: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_url: Optional[pulumi.Input[_builtins.str]] = None,
-            fleet_management_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            grafanas_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            grafanas_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_name: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            graphite_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            graphite_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            graphite_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_status: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_url: Optional[pulumi.Input[_builtins.str]] = None,
-            graphite_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            influx_url: Optional[pulumi.Input[_builtins.str]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            logs_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_name: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            logs_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            logs_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            logs_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_status: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_url: Optional[pulumi.Input[_builtins.str]] = None,
-            logs_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            oncall_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.int]] = None,
-            org_name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_slug: Optional[pulumi.Input[_builtins.str]] = None,
-            otlp_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            otlp_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            otlp_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            otlp_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            otlp_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            otlp_url: Optional[pulumi.Input[_builtins.str]] = None,
-            pdc_api_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_api_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_api_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            pdc_api_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_api_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            pdc_gateway_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_gateway_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_gateway_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            pdc_gateway_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            pdc_gateway_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_name: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            profiles_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            profiles_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            profiles_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_status: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_url: Optional[pulumi.Input[_builtins.str]] = None,
-            profiles_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            prometheus_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_name: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            prometheus_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            prometheus_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            prometheus_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_remote_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_remote_write_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_status: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_url: Optional[pulumi.Input[_builtins.str]] = None,
-            prometheus_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            region_slug: Optional[pulumi.Input[_builtins.str]] = None,
-            slug: Optional[pulumi.Input[_builtins.str]] = None,
-            sm_url: Optional[pulumi.Input[_builtins.str]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_allowlist_url: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_ip_allow_list_cname: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_name: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_private_connectivity_info_availability_zone_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            traces_private_connectivity_info_availability_zones: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            traces_private_connectivity_info_private_dns: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_private_connectivity_info_regions: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            traces_private_connectivity_info_service_name: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_status: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_url: Optional[pulumi.Input[_builtins.str]] = None,
-            traces_user_id: Optional[pulumi.Input[_builtins.int]] = None,
-            url: Optional[pulumi.Input[_builtins.str]] = None,
-            wait_for_readiness: Optional[pulumi.Input[_builtins.bool]] = None,
-            wait_for_readiness_timeout: Optional[pulumi.Input[_builtins.str]] = None) -> 'Stack':
+            alertmanager_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_name: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_status: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_url: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            cloud_provider_url: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            connections_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            grafanas_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            grafanas_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            influx_url: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            logs_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_name: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_status: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_url: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            oncall_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.int]] = None,
+            org_name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            prometheus_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_status: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_url: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            sm_url: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_name: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_status: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_url: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+            wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None) -> 'Stack':
         """
         Get an existing Stack resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -2472,6 +2472,234 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["wait_for_readiness"] = wait_for_readiness
         __props__.__dict__["wait_for_readiness_timeout"] = wait_for_readiness_timeout
         return Stack(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alertmanager_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_name: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_status: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_url: pulumi.Input[Optional[_builtins.str]] = None,
+            alertmanager_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            cloud_provider_url: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cluster_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            connections_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
+            fleet_management_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            grafanas_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            grafanas_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
+            graphite_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            influx_url: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            logs_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_name: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_status: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_url: pulumi.Input[Optional[_builtins.str]] = None,
+            logs_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            oncall_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.int]] = None,
+            org_name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
+            profiles_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            prometheus_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_status: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_url: pulumi.Input[Optional[_builtins.str]] = None,
+            prometheus_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            region_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            sm_url: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_name: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_status: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_url: pulumi.Input[Optional[_builtins.str]] = None,
+            traces_user_id: pulumi.Input[Optional[_builtins.int]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            wait_for_readiness: pulumi.Input[Optional[_builtins.bool]] = None,
+            wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertmanagerAllowlistUrl"] = alertmanager_allowlist_url
+        __props__["alertmanagerIpAllowListCname"] = alertmanager_ip_allow_list_cname
+        __props__["alertmanagerName"] = alertmanager_name
+        __props__["alertmanagerStatus"] = alertmanager_status
+        __props__["alertmanagerUrl"] = alertmanager_url
+        __props__["alertmanagerUserId"] = alertmanager_user_id
+        __props__["cloudProviderUrl"] = cloud_provider_url
+        __props__["clusterName"] = cluster_name
+        __props__["clusterSlug"] = cluster_slug
+        __props__["connectionsApiUrl"] = connections_api_url
+        __props__["deleteProtection"] = delete_protection
+        __props__["description"] = description
+        __props__["fleetManagementAllowlistUrl"] = fleet_management_allowlist_url
+        __props__["fleetManagementName"] = fleet_management_name
+        __props__["fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"] = fleet_management_private_connectivity_info_availability_zone_ids
+        __props__["fleetManagementPrivateConnectivityInfoAvailabilityZones"] = fleet_management_private_connectivity_info_availability_zones
+        __props__["fleetManagementPrivateConnectivityInfoPrivateDns"] = fleet_management_private_connectivity_info_private_dns
+        __props__["fleetManagementPrivateConnectivityInfoRegions"] = fleet_management_private_connectivity_info_regions
+        __props__["fleetManagementPrivateConnectivityInfoServiceName"] = fleet_management_private_connectivity_info_service_name
+        __props__["fleetManagementStatus"] = fleet_management_status
+        __props__["fleetManagementUrl"] = fleet_management_url
+        __props__["fleetManagementUserId"] = fleet_management_user_id
+        __props__["grafanasAllowlistUrl"] = grafanas_allowlist_url
+        __props__["grafanasIpAllowListCname"] = grafanas_ip_allow_list_cname
+        __props__["graphiteAllowlistUrl"] = graphite_allowlist_url
+        __props__["graphiteIpAllowListCname"] = graphite_ip_allow_list_cname
+        __props__["graphiteName"] = graphite_name
+        __props__["graphitePrivateConnectivityInfoAvailabilityZoneIds"] = graphite_private_connectivity_info_availability_zone_ids
+        __props__["graphitePrivateConnectivityInfoAvailabilityZones"] = graphite_private_connectivity_info_availability_zones
+        __props__["graphitePrivateConnectivityInfoPrivateDns"] = graphite_private_connectivity_info_private_dns
+        __props__["graphitePrivateConnectivityInfoRegions"] = graphite_private_connectivity_info_regions
+        __props__["graphitePrivateConnectivityInfoServiceName"] = graphite_private_connectivity_info_service_name
+        __props__["graphiteStatus"] = graphite_status
+        __props__["graphiteUrl"] = graphite_url
+        __props__["graphiteUserId"] = graphite_user_id
+        __props__["influxUrl"] = influx_url
+        __props__["labels"] = labels
+        __props__["logsAllowlistUrl"] = logs_allowlist_url
+        __props__["logsIpAllowListCname"] = logs_ip_allow_list_cname
+        __props__["logsName"] = logs_name
+        __props__["logsPrivateConnectivityInfoAvailabilityZoneIds"] = logs_private_connectivity_info_availability_zone_ids
+        __props__["logsPrivateConnectivityInfoAvailabilityZones"] = logs_private_connectivity_info_availability_zones
+        __props__["logsPrivateConnectivityInfoPrivateDns"] = logs_private_connectivity_info_private_dns
+        __props__["logsPrivateConnectivityInfoRegions"] = logs_private_connectivity_info_regions
+        __props__["logsPrivateConnectivityInfoServiceName"] = logs_private_connectivity_info_service_name
+        __props__["logsStatus"] = logs_status
+        __props__["logsUrl"] = logs_url
+        __props__["logsUserId"] = logs_user_id
+        __props__["name"] = name
+        __props__["oncallApiUrl"] = oncall_api_url
+        __props__["orgId"] = org_id
+        __props__["orgName"] = org_name
+        __props__["orgSlug"] = org_slug
+        __props__["otlpPrivateConnectivityInfoAvailabilityZoneIds"] = otlp_private_connectivity_info_availability_zone_ids
+        __props__["otlpPrivateConnectivityInfoAvailabilityZones"] = otlp_private_connectivity_info_availability_zones
+        __props__["otlpPrivateConnectivityInfoPrivateDns"] = otlp_private_connectivity_info_private_dns
+        __props__["otlpPrivateConnectivityInfoRegions"] = otlp_private_connectivity_info_regions
+        __props__["otlpPrivateConnectivityInfoServiceName"] = otlp_private_connectivity_info_service_name
+        __props__["otlpUrl"] = otlp_url
+        __props__["pdcApiPrivateConnectivityInfoAvailabilityZoneIds"] = pdc_api_private_connectivity_info_availability_zone_ids
+        __props__["pdcApiPrivateConnectivityInfoAvailabilityZones"] = pdc_api_private_connectivity_info_availability_zones
+        __props__["pdcApiPrivateConnectivityInfoPrivateDns"] = pdc_api_private_connectivity_info_private_dns
+        __props__["pdcApiPrivateConnectivityInfoRegions"] = pdc_api_private_connectivity_info_regions
+        __props__["pdcApiPrivateConnectivityInfoServiceName"] = pdc_api_private_connectivity_info_service_name
+        __props__["pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"] = pdc_gateway_private_connectivity_info_availability_zone_ids
+        __props__["pdcGatewayPrivateConnectivityInfoAvailabilityZones"] = pdc_gateway_private_connectivity_info_availability_zones
+        __props__["pdcGatewayPrivateConnectivityInfoPrivateDns"] = pdc_gateway_private_connectivity_info_private_dns
+        __props__["pdcGatewayPrivateConnectivityInfoRegions"] = pdc_gateway_private_connectivity_info_regions
+        __props__["pdcGatewayPrivateConnectivityInfoServiceName"] = pdc_gateway_private_connectivity_info_service_name
+        __props__["profilesAllowlistUrl"] = profiles_allowlist_url
+        __props__["profilesIpAllowListCname"] = profiles_ip_allow_list_cname
+        __props__["profilesName"] = profiles_name
+        __props__["profilesPrivateConnectivityInfoAvailabilityZoneIds"] = profiles_private_connectivity_info_availability_zone_ids
+        __props__["profilesPrivateConnectivityInfoAvailabilityZones"] = profiles_private_connectivity_info_availability_zones
+        __props__["profilesPrivateConnectivityInfoPrivateDns"] = profiles_private_connectivity_info_private_dns
+        __props__["profilesPrivateConnectivityInfoRegions"] = profiles_private_connectivity_info_regions
+        __props__["profilesPrivateConnectivityInfoServiceName"] = profiles_private_connectivity_info_service_name
+        __props__["profilesStatus"] = profiles_status
+        __props__["profilesUrl"] = profiles_url
+        __props__["profilesUserId"] = profiles_user_id
+        __props__["prometheusAllowlistUrl"] = prometheus_allowlist_url
+        __props__["prometheusIpAllowListCname"] = prometheus_ip_allow_list_cname
+        __props__["prometheusName"] = prometheus_name
+        __props__["prometheusPrivateConnectivityInfoAvailabilityZoneIds"] = prometheus_private_connectivity_info_availability_zone_ids
+        __props__["prometheusPrivateConnectivityInfoAvailabilityZones"] = prometheus_private_connectivity_info_availability_zones
+        __props__["prometheusPrivateConnectivityInfoPrivateDns"] = prometheus_private_connectivity_info_private_dns
+        __props__["prometheusPrivateConnectivityInfoRegions"] = prometheus_private_connectivity_info_regions
+        __props__["prometheusPrivateConnectivityInfoServiceName"] = prometheus_private_connectivity_info_service_name
+        __props__["prometheusRemoteEndpoint"] = prometheus_remote_endpoint
+        __props__["prometheusRemoteWriteEndpoint"] = prometheus_remote_write_endpoint
+        __props__["prometheusStatus"] = prometheus_status
+        __props__["prometheusUrl"] = prometheus_url
+        __props__["prometheusUserId"] = prometheus_user_id
+        __props__["regionSlug"] = region_slug
+        __props__["slug"] = slug
+        __props__["smUrl"] = sm_url
+        __props__["status"] = status
+        __props__["tracesAllowlistUrl"] = traces_allowlist_url
+        __props__["tracesIpAllowListCname"] = traces_ip_allow_list_cname
+        __props__["tracesName"] = traces_name
+        __props__["tracesPrivateConnectivityInfoAvailabilityZoneIds"] = traces_private_connectivity_info_availability_zone_ids
+        __props__["tracesPrivateConnectivityInfoAvailabilityZones"] = traces_private_connectivity_info_availability_zones
+        __props__["tracesPrivateConnectivityInfoPrivateDns"] = traces_private_connectivity_info_private_dns
+        __props__["tracesPrivateConnectivityInfoRegions"] = traces_private_connectivity_info_regions
+        __props__["tracesPrivateConnectivityInfoServiceName"] = traces_private_connectivity_info_service_name
+        __props__["tracesStatus"] = traces_status
+        __props__["tracesUrl"] = traces_url
+        __props__["tracesUserId"] = traces_user_id
+        __props__["url"] = url
+        __props__["waitForReadiness"] = wait_for_readiness
+        __props__["waitForReadinessTimeout"] = wait_for_readiness_timeout
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/stack:Stack', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerAllowlistUrl")

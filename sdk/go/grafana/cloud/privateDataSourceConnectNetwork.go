@@ -45,7 +45,7 @@ import (
 //				Region:          pulumi.String("prod-us-east-0"),
 //				Name:            pulumi.String("my-pdc"),
 //				DisplayName:     pulumi.String("My PDC"),
-//				StackIdentifier: pulumi.String(pulumi.String(current.Id)),
+//				StackIdentifier: pulumi.String(current.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -160,6 +160,12 @@ type PrivateDataSourceConnectNetworkState struct {
 
 func (PrivateDataSourceConnectNetworkState) ElementType() reflect.Type {
 	return reflect.TypeOf((*privateDataSourceConnectNetworkState)(nil)).Elem()
+}
+
+// PrivateDataSourceConnectNetworkExists checks whether an existing PrivateDataSourceConnectNetwork resource with the given ID exists.
+func PrivateDataSourceConnectNetworkExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PrivateDataSourceConnectNetworkState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/privateDataSourceConnectNetwork:PrivateDataSourceConnectNetwork", id, state, "", opts...)
 }
 
 type privateDataSourceConnectNetworkArgs struct {

@@ -15,7 +15,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const alex = grafana.onCall.getUser({
+ * const alex = grafana.oncall.getUser({
  *     username: "alex",
  * });
  * ```
@@ -73,7 +73,7 @@ export interface GetUserResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const alex = grafana.onCall.getUser({
+ * const alex = grafana.oncall.getUser({
  *     username: "alex",
  * });
  * ```

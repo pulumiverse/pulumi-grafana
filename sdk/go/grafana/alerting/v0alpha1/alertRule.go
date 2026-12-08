@@ -43,7 +43,7 @@ import (
 //			}
 //			tmpJSON0, err := json.Marshal(map[string]interface{}{
 //				"model": map[string]interface{}{
-//					"datasource": map[string]interface{}{
+//					"datasource": map[string]string{
 //						"type": "prometheus",
 //						"uid":  "ds_uid",
 //					},
@@ -57,7 +57,7 @@ import (
 //					"refId":         "A",
 //				},
 //				"datasource_uid": "ds_uid",
-//				"relative_time_range": map[string]interface{}{
+//				"relative_time_range": map[string]string{
 //					"from": "600s",
 //					"to":   "0s",
 //				},
@@ -73,15 +73,15 @@ import (
 //					"conditions": []map[string]interface{}{
 //						map[string]interface{}{
 //							"evaluator": map[string]interface{}{
-//								"params": []float64{
+//								"params": []int{
 //									1,
 //								},
 //								"type": "gt",
 //							},
-//							"operator": map[string]interface{}{
+//							"operator": map[string]string{
 //								"type": "and",
 //							},
-//							"query": map[string]interface{}{
+//							"query": map[string][]string{
 //								"params": []string{
 //									"C",
 //								},
@@ -93,7 +93,7 @@ import (
 //							"type": "query",
 //						},
 //					},
-//					"datasource": map[string]interface{}{
+//					"datasource": map[string]string{
 //						"type": "__expr__",
 //						"uid":  "__expr__",
 //					},
@@ -123,8 +123,8 @@ import (
 //					},
 //					Paused: pulumi.Bool(true),
 //					Expressions: pulumi.StringMap{
-//						"A": pulumi.String(pulumi.String(json0)),
-//						"B": pulumi.String(pulumi.String(json1)),
+//						"A": pulumi.String(json0),
+//						"B": pulumi.String(json1),
 //					},
 //					For: pulumi.String("5m"),
 //					Labels: pulumi.StringMap{
@@ -223,6 +223,12 @@ type AlertRuleState struct {
 
 func (AlertRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertRuleState)(nil)).Elem()
+}
+
+// AlertRuleExists checks whether an existing AlertRule resource with the given ID exists.
+func AlertRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v0alpha1/alertRule:AlertRule", id, state, "", opts...)
 }
 
 type alertRuleArgs struct {

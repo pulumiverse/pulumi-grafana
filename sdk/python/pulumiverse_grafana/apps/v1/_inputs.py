@@ -40,27 +40,27 @@ class PlaylistMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -69,12 +69,12 @@ class PlaylistMetadataArgsDict(TypedDict):
 class PlaylistMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -112,83 +112,83 @@ class PlaylistMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class PlaylistOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -196,8 +196,8 @@ class PlaylistOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class PlaylistOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -209,26 +209,26 @@ class PlaylistOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -241,7 +241,7 @@ class PlaylistSpecArgsDict(TypedDict):
     """
     The title of the playlist.
     """
-    interval: NotRequired[pulumi.Input[_builtins.str]]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The interval of the playlist.
     """
@@ -251,7 +251,7 @@ class PlaylistSpecArgs:
     def __init__(__self__, *,
                  items: pulumi.Input[Sequence[pulumi.Input['PlaylistSpecItemArgs']]],
                  title: pulumi.Input[_builtins.str],
-                 interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['PlaylistSpecItemArgs']]] items: The items of the playlist.
         :param pulumi.Input[_builtins.str] title: The title of the playlist.
@@ -288,14 +288,14 @@ class PlaylistSpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The interval of the playlist.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "interval", value)
 
 
@@ -335,27 +335,27 @@ class QueryMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -364,12 +364,12 @@ class QueryMetadataArgsDict(TypedDict):
 class QueryMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -407,83 +407,83 @@ class QueryMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class QueryOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -491,8 +491,8 @@ class QueryOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class QueryOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -504,26 +504,26 @@ class QueryOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -536,23 +536,23 @@ class QuerySpecArgsDict(TypedDict):
     """
     The display name of the saved query.
     """
-    description: NotRequired[pulumi.Input[_builtins.str]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A longer description of the saved query.
     """
-    is_locked: NotRequired[pulumi.Input[_builtins.bool]]
+    is_locked: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the saved query is locked and cannot be edited in the UI. This is purely for UI display purposes and not for security.
     """
-    is_visible: NotRequired[pulumi.Input[_builtins.bool]]
+    is_visible: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the saved query is visible in the query library.
     """
-    tags: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The tags used to filter the saved query.
     """
-    vars: NotRequired[pulumi.Input[Sequence[pulumi.Input['QuerySpecVarArgsDict']]]]
+    vars: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['QuerySpecVarArgsDict']]]]]
     """
     The template variables that can be interpolated into the query targets.
     """
@@ -562,11 +562,11 @@ class QuerySpecArgs:
     def __init__(__self__, *,
                  targets: pulumi.Input[Sequence[pulumi.Input['QuerySpecTargetArgs']]],
                  title: pulumi.Input[_builtins.str],
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 is_locked: Optional[pulumi.Input[_builtins.bool]] = None,
-                 is_visible: Optional[pulumi.Input[_builtins.bool]] = None,
-                 tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 vars: Optional[pulumi.Input[Sequence[pulumi.Input['QuerySpecVarArgs']]]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_locked: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_visible: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vars: pulumi.Input[Optional[Sequence[pulumi.Input['QuerySpecVarArgs']]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['QuerySpecTargetArgs']]] targets: The query targets that make up the saved query. At least one target is required.
         :param pulumi.Input[_builtins.str] title: The display name of the saved query.
@@ -615,62 +615,62 @@ class QuerySpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A longer description of the saved query.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="isLocked")
-    def is_locked(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_locked(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the saved query is locked and cannot be edited in the UI. This is purely for UI display purposes and not for security.
         """
         return pulumi.get(self, "is_locked")
 
     @is_locked.setter
-    def is_locked(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_locked(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_locked", value)
 
     @_builtins.property
     @pulumi.getter(name="isVisible")
-    def is_visible(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_visible(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the saved query is visible in the query library.
         """
         return pulumi.get(self, "is_visible")
 
     @is_visible.setter
-    def is_visible(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_visible(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_visible", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The tags used to filter the saved query.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter
-    def vars(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['QuerySpecVarArgs']]]]:
+    def vars(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['QuerySpecVarArgs']]]]:
         """
         The template variables that can be interpolated into the query targets.
         """
         return pulumi.get(self, "vars")
 
     @vars.setter
-    def vars(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['QuerySpecVarArgs']]]]):
+    def vars(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['QuerySpecVarArgs']]]]):
         pulumi.set(self, "vars", value)
 
 
@@ -679,11 +679,11 @@ class QuerySpecTargetArgsDict(TypedDict):
     """
     The datasource query for the target, as a JSON string (use jsonencode()).
     """
-    data_type: NotRequired[pulumi.Input[_builtins.str]]
+    data_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The returned Dataplane frame type for the target.
     """
-    variables_json: NotRequired[pulumi.Input[_builtins.str]]
+    variables_json: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The variable replacements to apply to the target, as a JSON string (use jsonencode()).
     """
@@ -692,8 +692,8 @@ class QuerySpecTargetArgsDict(TypedDict):
 class QuerySpecTargetArgs:
     def __init__(__self__, *,
                  properties_json: pulumi.Input[_builtins.str],
-                 data_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 variables_json: Optional[pulumi.Input[_builtins.str]] = None):
+                 data_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 variables_json: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] properties_json: The datasource query for the target, as a JSON string (use jsonencode()).
         :param pulumi.Input[_builtins.str] data_type: The returned Dataplane frame type for the target.
@@ -719,26 +719,26 @@ class QuerySpecTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="dataType")
-    def data_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def data_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The returned Dataplane frame type for the target.
         """
         return pulumi.get(self, "data_type")
 
     @data_type.setter
-    def data_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def data_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data_type", value)
 
     @_builtins.property
     @pulumi.getter(name="variablesJson")
-    def variables_json(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def variables_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The variable replacements to apply to the target, as a JSON string (use jsonencode()).
         """
         return pulumi.get(self, "variables_json")
 
     @variables_json.setter
-    def variables_json(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def variables_json(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "variables_json", value)
 
 
@@ -747,11 +747,11 @@ class QuerySpecVarArgsDict(TypedDict):
     """
     The name of the variable.
     """
-    default_values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    default_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The values used when no value is selected during render.
     """
-    value_list_definition_json: NotRequired[pulumi.Input[_builtins.str]]
+    value_list_definition_json: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The definition (as a JSON string) used by the frontend to fetch the list of selectable values.
     """
@@ -760,8 +760,8 @@ class QuerySpecVarArgsDict(TypedDict):
 class QuerySpecVarArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[_builtins.str],
-                 default_values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 value_list_definition_json: Optional[pulumi.Input[_builtins.str]] = None):
+                 default_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 value_list_definition_json: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] key: The name of the variable.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_values: The values used when no value is selected during render.
@@ -787,26 +787,26 @@ class QuerySpecVarArgs:
 
     @_builtins.property
     @pulumi.getter(name="defaultValues")
-    def default_values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def default_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The values used when no value is selected during render.
         """
         return pulumi.get(self, "default_values")
 
     @default_values.setter
-    def default_values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def default_values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "default_values", value)
 
     @_builtins.property
     @pulumi.getter(name="valueListDefinitionJson")
-    def value_list_definition_json(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def value_list_definition_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The definition (as a JSON string) used by the frontend to fetch the list of selectable values.
         """
         return pulumi.get(self, "value_list_definition_json")
 
     @value_list_definition_json.setter
-    def value_list_definition_json(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def value_list_definition_json(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value_list_definition_json", value)
 
 

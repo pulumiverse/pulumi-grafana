@@ -40,7 +40,7 @@ import (
 //				return err
 //			}
 //			testAwsAccount, err := cloudprovider.NewAwsAccount(ctx, "test", &cloudprovider.AwsAccountArgs{
-//				StackId: pulumi.String(pulumi.String(test.Id)),
+//				StackId: pulumi.String(test.Id),
 //				RoleArn: pulumi.Any(testAwsIamRole.Arn),
 //				Regions: pulumi.StringArray{
 //					pulumi.String("us-east-2"),
@@ -50,12 +50,10 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_ = testAwsAccount.ResourceId.ApplyT(func(resourceId string) (cloudprovider.GetAwsAccountResult, error) {
-//				return cloudprovider.GetAwsAccountResult(cloudprovider.GetAwsAccount(ctx, &cloudprovider.GetAwsAccountArgs{
-//					StackId:    test.Id,
-//					ResourceId: resourceId,
-//				}, nil)), nil
-//			}).(cloudprovider.GetAwsAccountResultOutput)
+//			_ = cloudprovider.GetAwsAccountOutput(ctx, cloudprovider.GetAwsAccountOutputArgs{
+//				StackId:    pulumi.String(test.Id),
+//				ResourceId: testAwsAccount.ResourceId,
+//			}, nil)
 //			return nil
 //		})
 //	}
@@ -96,12 +94,8 @@ type LookupAwsAccountResult struct {
 }
 
 func LookupAwsAccountOutput(ctx *pulumi.Context, args LookupAwsAccountOutputArgs, opts ...pulumi.InvokeOption) LookupAwsAccountResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupAwsAccountResultOutput, error) {
-			args := v.(LookupAwsAccountArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:cloudProvider/getAwsAccount:getAwsAccount", args, LookupAwsAccountResultOutput{}, options).(LookupAwsAccountResultOutput), nil
-		}).(LookupAwsAccountResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloudProvider/getAwsAccount:getAwsAccount", args, LookupAwsAccountResultOutput{}, options).(LookupAwsAccountResultOutput)
 }
 
 // A collection of arguments for invoking getAwsAccount.

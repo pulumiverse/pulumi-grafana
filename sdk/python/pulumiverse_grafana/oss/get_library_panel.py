@@ -250,20 +250,15 @@ def get_library_panel(name: Optional[_builtins.str] = None,
     # Grafana will then connect any library panels found in dashboard JSON
     with_library_panel = grafana.oss.Dashboard("with_library_panel", config_json=pulumi.Output.json_dumps({
         "id": 12345,
-        "panels": [pulumi.Output.all(
-            invoke=std.jsondecode_output(input=dashboard.model_json),
-            name=dashboard.name,
-            uid=dashboard.uid
-    ).apply(lambda resolved_outputs: std.merge_output(input=[
-            resolved_outputs['invoke'].result,
+        "panels": [std.merge_output(input=[
+            std.jsondecode_output(input=dashboard.model_json).result,
             {
                 "libraryPanel": {
-                    "name": resolved_outputs['name'],
-                    "uid": resolved_outputs['uid'],
+                    "name": dashboard.name,
+                    "uid": dashboard.uid,
                 },
             },
-        ]))
-    .apply(lambda invoke: invoke.result)],
+        ]).result],
         "title": "Production Overview",
         "tags": ["templated"],
         "timezone": "browser",
@@ -302,9 +297,9 @@ def get_library_panel(name: Optional[_builtins.str] = None,
         uid=pulumi.get(__ret__, 'uid'),
         updated=pulumi.get(__ret__, 'updated'),
         version=pulumi.get(__ret__, 'version'))
-def get_library_panel_output(name: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                             org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                             uid: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_library_panel_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLibraryPanelResult]:
     """
     Data source for retrieving a single library panel by name or uid.
@@ -347,20 +342,15 @@ def get_library_panel_output(name: Optional[pulumi.Input[Optional[_builtins.str]
     # Grafana will then connect any library panels found in dashboard JSON
     with_library_panel = grafana.oss.Dashboard("with_library_panel", config_json=pulumi.Output.json_dumps({
         "id": 12345,
-        "panels": [pulumi.Output.all(
-            invoke=std.jsondecode_output(input=dashboard.model_json),
-            name=dashboard.name,
-            uid=dashboard.uid
-    ).apply(lambda resolved_outputs: std.merge_output(input=[
-            resolved_outputs['invoke'].result,
+        "panels": [std.merge_output(input=[
+            std.jsondecode_output(input=dashboard.model_json).result,
             {
                 "libraryPanel": {
-                    "name": resolved_outputs['name'],
-                    "uid": resolved_outputs['uid'],
+                    "name": dashboard.name,
+                    "uid": dashboard.uid,
                 },
             },
-        ]))
-    .apply(lambda invoke: invoke.result)],
+        ]).result],
         "title": "Production Overview",
         "tags": ["templated"],
         "timezone": "browser",

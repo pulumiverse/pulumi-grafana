@@ -84,7 +84,7 @@ def get_slack_channel(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    example_slack_channel = grafana.onCall.get_slack_channel(name="example_slack_channel")
+    example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
     ```
 
 
@@ -99,7 +99,7 @@ def get_slack_channel(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         slack_id=pulumi.get(__ret__, 'slack_id'))
-def get_slack_channel_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_slack_channel_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSlackChannelResult]:
     """
     * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
@@ -110,7 +110,7 @@ def get_slack_channel_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    example_slack_channel = grafana.onCall.get_slack_channel(name="example_slack_channel")
+    example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
     ```
 
 

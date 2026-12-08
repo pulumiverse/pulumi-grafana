@@ -43,6 +43,17 @@ export class Collection extends pulumi.CustomResource {
         return new Collection(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Collection resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: CollectionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:agento11y/collection:Collection", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:agento11y/collection:Collection';
 
@@ -98,11 +109,11 @@ export interface CollectionState {
     /**
      * Description of the collection. Remove this attribute to clear the stored description; an empty string is not accepted.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Display name of the collection. Names are not unique.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -112,9 +123,9 @@ export interface CollectionArgs {
     /**
      * Description of the collection. Remove this attribute to clear the stored description; an empty string is not accepted.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Display name of the collection. Names are not unique.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

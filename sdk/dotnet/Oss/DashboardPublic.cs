@@ -38,13 +38,13 @@ namespace Pulumiverse.Grafana.Oss
     ///     // Create resources (optional: within the organization)
     ///     var myFolder = new Grafana.Oss.Folder("my_folder", new()
     ///     {
-    ///         OrgId = myOrg.OrgId,
+    ///         OrgId = myOrg.OrgId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///         Title = "test Folder",
     ///     });
     /// 
     ///     var testDash = new Grafana.Oss.Dashboard("test_dash", new()
     ///     {
-    ///         OrgId = myOrg.OrgId,
+    ///         OrgId = myOrg.OrgId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///         Folder = myFolder.Id,
     ///         ConfigJson = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
     ///         {
@@ -55,7 +55,7 @@ namespace Pulumiverse.Grafana.Oss
     /// 
     ///     var myPublicDashboard = new Grafana.Oss.DashboardPublic("my_public_dashboard", new()
     ///     {
-    ///         OrgId = myOrg.OrgId,
+    ///         OrgId = myOrg.OrgId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///         DashboardUid = testDash.Uid,
     ///         Uid = "my-custom-public-uid",
     ///         AccessToken = "e99e4275da6f410d83760eefa934d8d2",
@@ -73,7 +73,7 @@ namespace Pulumiverse.Grafana.Oss
     /// 
     ///     var testDash2 = new Grafana.Oss.Dashboard("test_dash2", new()
     ///     {
-    ///         OrgId = myOrg2.OrgId,
+    ///         OrgId = myOrg2.OrgId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///         ConfigJson = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
     ///         {
     ///             ["title"] = "My Terraform Dashboard2",
@@ -83,7 +83,7 @@ namespace Pulumiverse.Grafana.Oss
     /// 
     ///     var myPublicDashboard2 = new Grafana.Oss.DashboardPublic("my_public_dashboard2", new()
     ///     {
-    ///         OrgId = myOrg2.OrgId,
+    ///         OrgId = myOrg2.OrgId.Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///         DashboardUid = testDash2.Uid,
     ///         Share = "public",
     ///     });

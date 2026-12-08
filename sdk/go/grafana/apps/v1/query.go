@@ -36,7 +36,7 @@ import (
 //			tmpJSON0, err := json.Marshal(map[string]interface{}{
 //				"refId": "A",
 //				"expr":  "rate(http_requests_total[$__rate_interval])",
-//				"datasource": map[string]interface{}{
+//				"datasource": map[string]string{
 //					"type": "prometheus",
 //					"uid":  "my-prometheus-uid",
 //				},
@@ -59,7 +59,7 @@ import (
 //					},
 //					Targets: v1.QuerySpecTargetArray{
 //						&v1.QuerySpecTargetArgs{
-//							PropertiesJson: pulumi.String(pulumi.String(json0)),
+//							PropertiesJson: pulumi.String(json0),
 //						},
 //					},
 //				},
@@ -141,6 +141,12 @@ type QueryState struct {
 
 func (QueryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*queryState)(nil)).Elem()
+}
+
+// QueryExists checks whether an existing Query resource with the given ID exists.
+func QueryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *QueryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:apps/v1/query:Query", id, state, "", opts...)
 }
 
 type queryArgs struct {

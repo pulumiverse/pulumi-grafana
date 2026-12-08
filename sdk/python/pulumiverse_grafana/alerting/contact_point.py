@@ -21,31 +21,31 @@ __all__ = ['ContactPointArgs', 'ContactPoint']
 @pulumi.input_type
 class ContactPointArgs:
     def __init__(__self__, *,
-                 alertmanagers: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]] = None,
-                 dingdings: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 discords: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]] = None,
-                 emails: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]] = None,
-                 googlechats: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]] = None,
-                 jiras: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]] = None,
-                 kafkas: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]] = None,
-                 lines: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 oncalls: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]] = None,
-                 opsgenies: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 pagerduties: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]] = None,
-                 pushovers: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]] = None,
-                 sensugos: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]] = None,
-                 slacks: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]] = None,
-                 sns: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]] = None,
-                 telegrams: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]] = None,
-                 threemas: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]] = None,
-                 victorops: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]] = None,
-                 webexes: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]] = None,
-                 webhooks: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]] = None,
-                 wecoms: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]] = None):
+                 alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]] = None,
+                 dingdings: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 discords: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]] = None,
+                 emails: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]] = None,
+                 googlechats: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]] = None,
+                 jiras: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]] = None,
+                 kafkas: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]] = None,
+                 lines: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oncalls: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]] = None,
+                 opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]] = None,
+                 pushovers: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]] = None,
+                 sensugos: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]] = None,
+                 slacks: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]] = None,
+                 sns: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]] = None,
+                 telegrams: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]] = None,
+                 threemas: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]] = None,
+                 victorops: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]] = None,
+                 webexes: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]] = None,
+                 webhooks: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]] = None,
+                 wecoms: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]] = None):
         """
         The set of arguments for constructing a ContactPoint resource.
 
@@ -128,333 +128,333 @@ class ContactPointArgs:
 
     @_builtins.property
     @pulumi.getter
-    def alertmanagers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]:
+    def alertmanagers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]:
         """
         A contact point that sends notifications to other Alertmanager instances.
         """
         return pulumi.get(self, "alertmanagers")
 
     @alertmanagers.setter
-    def alertmanagers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]):
+    def alertmanagers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]):
         pulumi.set(self, "alertmanagers", value)
 
     @_builtins.property
     @pulumi.getter
-    def dingdings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]:
+    def dingdings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]:
         """
         A contact point that sends notifications to DingDing.
         """
         return pulumi.get(self, "dingdings")
 
     @dingdings.setter
-    def dingdings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]):
+    def dingdings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]):
         pulumi.set(self, "dingdings", value)
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def discords(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]:
+    def discords(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]:
         """
         A contact point that sends notifications as Discord messages
         """
         return pulumi.get(self, "discords")
 
     @discords.setter
-    def discords(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]):
+    def discords(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]):
         pulumi.set(self, "discords", value)
 
     @_builtins.property
     @pulumi.getter
-    def emails(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]]:
+    def emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]]:
         """
         A contact point that sends notifications to an email address.
         """
         return pulumi.get(self, "emails")
 
     @emails.setter
-    def emails(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]]):
+    def emails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]]):
         pulumi.set(self, "emails", value)
 
     @_builtins.property
     @pulumi.getter
-    def googlechats(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]:
+    def googlechats(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]:
         """
         A contact point that sends notifications to Google Chat.
         """
         return pulumi.get(self, "googlechats")
 
     @googlechats.setter
-    def googlechats(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]):
+    def googlechats(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]):
         pulumi.set(self, "googlechats", value)
 
     @_builtins.property
     @pulumi.getter
-    def jiras(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]]:
+    def jiras(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]]:
         """
         A contact point that sends notifications to Jira.
         """
         return pulumi.get(self, "jiras")
 
     @jiras.setter
-    def jiras(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]]):
+    def jiras(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]]):
         pulumi.set(self, "jiras", value)
 
     @_builtins.property
     @pulumi.getter
-    def kafkas(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]:
+    def kafkas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]:
         """
         A contact point that publishes notifications to Apache Kafka topics.
         """
         return pulumi.get(self, "kafkas")
 
     @kafkas.setter
-    def kafkas(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]):
+    def kafkas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]):
         pulumi.set(self, "kafkas", value)
 
     @_builtins.property
     @pulumi.getter
-    def lines(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]]:
+    def lines(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]]:
         """
         A contact point that sends notifications to LINE.me.
         """
         return pulumi.get(self, "lines")
 
     @lines.setter
-    def lines(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]]):
+    def lines(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]]):
         pulumi.set(self, "lines", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the contact point.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def oncalls(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]]:
+    def oncalls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]]:
         """
         A contact point that sends notifications to Grafana On-Call.
         """
         return pulumi.get(self, "oncalls")
 
     @oncalls.setter
-    def oncalls(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]]):
+    def oncalls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]]):
         pulumi.set(self, "oncalls", value)
 
     @_builtins.property
     @pulumi.getter
-    def opsgenies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]:
+    def opsgenies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]:
         """
         A contact point that sends notifications to OpsGenie.
         """
         return pulumi.get(self, "opsgenies")
 
     @opsgenies.setter
-    def opsgenies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]):
+    def opsgenies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]):
         pulumi.set(self, "opsgenies", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def pagerduties(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]:
+    def pagerduties(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]:
         """
         A contact point that sends notifications to PagerDuty.
         """
         return pulumi.get(self, "pagerduties")
 
     @pagerduties.setter
-    def pagerduties(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]):
+    def pagerduties(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]):
         pulumi.set(self, "pagerduties", value)
 
     @_builtins.property
     @pulumi.getter
-    def pushovers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]:
+    def pushovers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]:
         """
         A contact point that sends notifications to Pushover.
         """
         return pulumi.get(self, "pushovers")
 
     @pushovers.setter
-    def pushovers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]):
+    def pushovers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]):
         pulumi.set(self, "pushovers", value)
 
     @_builtins.property
     @pulumi.getter
-    def sensugos(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]:
+    def sensugos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]:
         """
         A contact point that sends notifications to SensuGo.
         """
         return pulumi.get(self, "sensugos")
 
     @sensugos.setter
-    def sensugos(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]):
+    def sensugos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]):
         pulumi.set(self, "sensugos", value)
 
     @_builtins.property
     @pulumi.getter
-    def slacks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]]:
+    def slacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]]:
         """
         A contact point that sends notifications to Slack.
         """
         return pulumi.get(self, "slacks")
 
     @slacks.setter
-    def slacks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]]):
+    def slacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]]):
         pulumi.set(self, "slacks", value)
 
     @_builtins.property
     @pulumi.getter
-    def sns(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]]:
+    def sns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]]:
         """
         A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
         """
         return pulumi.get(self, "sns")
 
     @sns.setter
-    def sns(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]]):
+    def sns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]]):
         pulumi.set(self, "sns", value)
 
     @_builtins.property
     @pulumi.getter
-    def teams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]]:
+    def teams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]]:
         """
         A contact point that sends notifications to Microsoft Teams.
         """
         return pulumi.get(self, "teams")
 
     @teams.setter
-    def teams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]]):
+    def teams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]]):
         pulumi.set(self, "teams", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegrams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]:
+    def telegrams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]:
         """
         A contact point that sends notifications to Telegram.
         """
         return pulumi.get(self, "telegrams")
 
     @telegrams.setter
-    def telegrams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]):
+    def telegrams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]):
         pulumi.set(self, "telegrams", value)
 
     @_builtins.property
     @pulumi.getter
-    def threemas(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]:
+    def threemas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]:
         """
         A contact point that sends notifications to Threema.
         """
         return pulumi.get(self, "threemas")
 
     @threemas.setter
-    def threemas(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]):
+    def threemas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]):
         pulumi.set(self, "threemas", value)
 
     @_builtins.property
     @pulumi.getter
-    def victorops(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]:
+    def victorops(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]:
         """
         A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
         """
         return pulumi.get(self, "victorops")
 
     @victorops.setter
-    def victorops(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]):
+    def victorops(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]):
         pulumi.set(self, "victorops", value)
 
     @_builtins.property
     @pulumi.getter
-    def webexes(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]]:
+    def webexes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]]:
         """
         A contact point that sends notifications to Cisco Webex.
         """
         return pulumi.get(self, "webexes")
 
     @webexes.setter
-    def webexes(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]]):
+    def webexes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]]):
         pulumi.set(self, "webexes", value)
 
     @_builtins.property
     @pulumi.getter
-    def webhooks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]:
+    def webhooks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]:
         """
         A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
         """
         return pulumi.get(self, "webhooks")
 
     @webhooks.setter
-    def webhooks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]):
+    def webhooks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]):
         pulumi.set(self, "webhooks", value)
 
     @_builtins.property
     @pulumi.getter
-    def wecoms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]]:
+    def wecoms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]]:
         """
         A contact point that sends notifications to WeCom.
         """
         return pulumi.get(self, "wecoms")
 
     @wecoms.setter
-    def wecoms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]]):
+    def wecoms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]]):
         pulumi.set(self, "wecoms", value)
 
 
 @pulumi.input_type
 class _ContactPointState:
     def __init__(__self__, *,
-                 alertmanagers: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]] = None,
-                 dingdings: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 discords: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]] = None,
-                 emails: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]] = None,
-                 googlechats: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]] = None,
-                 jiras: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]] = None,
-                 kafkas: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]] = None,
-                 lines: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 oncalls: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]] = None,
-                 opsgenies: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 pagerduties: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]] = None,
-                 pushovers: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]] = None,
-                 sensugos: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]] = None,
-                 slacks: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]] = None,
-                 sns: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]] = None,
-                 telegrams: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]] = None,
-                 threemas: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]] = None,
-                 victorops: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]] = None,
-                 webexes: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]] = None,
-                 webhooks: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]] = None,
-                 wecoms: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]] = None):
+                 alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]] = None,
+                 dingdings: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 discords: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]] = None,
+                 emails: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]] = None,
+                 googlechats: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]] = None,
+                 jiras: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]] = None,
+                 kafkas: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]] = None,
+                 lines: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oncalls: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]] = None,
+                 opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]] = None,
+                 pushovers: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]] = None,
+                 sensugos: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]] = None,
+                 slacks: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]] = None,
+                 sns: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]] = None,
+                 telegrams: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]] = None,
+                 threemas: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]] = None,
+                 victorops: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]] = None,
+                 webexes: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]] = None,
+                 webhooks: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]] = None,
+                 wecoms: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]] = None):
         """
         Input properties used for looking up and filtering ContactPoint resources.
 
@@ -537,302 +537,302 @@ class _ContactPointState:
 
     @_builtins.property
     @pulumi.getter
-    def alertmanagers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]:
+    def alertmanagers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]:
         """
         A contact point that sends notifications to other Alertmanager instances.
         """
         return pulumi.get(self, "alertmanagers")
 
     @alertmanagers.setter
-    def alertmanagers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]):
+    def alertmanagers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]]]):
         pulumi.set(self, "alertmanagers", value)
 
     @_builtins.property
     @pulumi.getter
-    def dingdings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]:
+    def dingdings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]:
         """
         A contact point that sends notifications to DingDing.
         """
         return pulumi.get(self, "dingdings")
 
     @dingdings.setter
-    def dingdings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]):
+    def dingdings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDingdingArgs']]]]):
         pulumi.set(self, "dingdings", value)
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def discords(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]:
+    def discords(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]:
         """
         A contact point that sends notifications as Discord messages
         """
         return pulumi.get(self, "discords")
 
     @discords.setter
-    def discords(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]):
+    def discords(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointDiscordArgs']]]]):
         pulumi.set(self, "discords", value)
 
     @_builtins.property
     @pulumi.getter
-    def emails(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]]:
+    def emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]]:
         """
         A contact point that sends notifications to an email address.
         """
         return pulumi.get(self, "emails")
 
     @emails.setter
-    def emails(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]]]):
+    def emails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointEmailArgs']]]]):
         pulumi.set(self, "emails", value)
 
     @_builtins.property
     @pulumi.getter
-    def googlechats(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]:
+    def googlechats(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]:
         """
         A contact point that sends notifications to Google Chat.
         """
         return pulumi.get(self, "googlechats")
 
     @googlechats.setter
-    def googlechats(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]):
+    def googlechats(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointGooglechatArgs']]]]):
         pulumi.set(self, "googlechats", value)
 
     @_builtins.property
     @pulumi.getter
-    def jiras(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]]:
+    def jiras(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]]:
         """
         A contact point that sends notifications to Jira.
         """
         return pulumi.get(self, "jiras")
 
     @jiras.setter
-    def jiras(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointJiraArgs']]]]):
+    def jiras(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointJiraArgs']]]]):
         pulumi.set(self, "jiras", value)
 
     @_builtins.property
     @pulumi.getter
-    def kafkas(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]:
+    def kafkas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]:
         """
         A contact point that publishes notifications to Apache Kafka topics.
         """
         return pulumi.get(self, "kafkas")
 
     @kafkas.setter
-    def kafkas(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]):
+    def kafkas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointKafkaArgs']]]]):
         pulumi.set(self, "kafkas", value)
 
     @_builtins.property
     @pulumi.getter
-    def lines(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]]:
+    def lines(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]]:
         """
         A contact point that sends notifications to LINE.me.
         """
         return pulumi.get(self, "lines")
 
     @lines.setter
-    def lines(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointLineArgs']]]]):
+    def lines(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointLineArgs']]]]):
         pulumi.set(self, "lines", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the contact point.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def oncalls(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]]:
+    def oncalls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]]:
         """
         A contact point that sends notifications to Grafana On-Call.
         """
         return pulumi.get(self, "oncalls")
 
     @oncalls.setter
-    def oncalls(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOncallArgs']]]]):
+    def oncalls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOncallArgs']]]]):
         pulumi.set(self, "oncalls", value)
 
     @_builtins.property
     @pulumi.getter
-    def opsgenies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]:
+    def opsgenies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]:
         """
         A contact point that sends notifications to OpsGenie.
         """
         return pulumi.get(self, "opsgenies")
 
     @opsgenies.setter
-    def opsgenies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]):
+    def opsgenies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointOpsgenyArgs']]]]):
         pulumi.set(self, "opsgenies", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def pagerduties(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]:
+    def pagerduties(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]:
         """
         A contact point that sends notifications to PagerDuty.
         """
         return pulumi.get(self, "pagerduties")
 
     @pagerduties.setter
-    def pagerduties(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]):
+    def pagerduties(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPagerdutyArgs']]]]):
         pulumi.set(self, "pagerduties", value)
 
     @_builtins.property
     @pulumi.getter
-    def pushovers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]:
+    def pushovers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]:
         """
         A contact point that sends notifications to Pushover.
         """
         return pulumi.get(self, "pushovers")
 
     @pushovers.setter
-    def pushovers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]):
+    def pushovers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointPushoverArgs']]]]):
         pulumi.set(self, "pushovers", value)
 
     @_builtins.property
     @pulumi.getter
-    def sensugos(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]:
+    def sensugos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]:
         """
         A contact point that sends notifications to SensuGo.
         """
         return pulumi.get(self, "sensugos")
 
     @sensugos.setter
-    def sensugos(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]):
+    def sensugos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSensugoArgs']]]]):
         pulumi.set(self, "sensugos", value)
 
     @_builtins.property
     @pulumi.getter
-    def slacks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]]:
+    def slacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]]:
         """
         A contact point that sends notifications to Slack.
         """
         return pulumi.get(self, "slacks")
 
     @slacks.setter
-    def slacks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSlackArgs']]]]):
+    def slacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSlackArgs']]]]):
         pulumi.set(self, "slacks", value)
 
     @_builtins.property
     @pulumi.getter
-    def sns(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]]:
+    def sns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]]:
         """
         A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
         """
         return pulumi.get(self, "sns")
 
     @sns.setter
-    def sns(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointSnArgs']]]]):
+    def sns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointSnArgs']]]]):
         pulumi.set(self, "sns", value)
 
     @_builtins.property
     @pulumi.getter
-    def teams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]]:
+    def teams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]]:
         """
         A contact point that sends notifications to Microsoft Teams.
         """
         return pulumi.get(self, "teams")
 
     @teams.setter
-    def teams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTeamArgs']]]]):
+    def teams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTeamArgs']]]]):
         pulumi.set(self, "teams", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegrams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]:
+    def telegrams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]:
         """
         A contact point that sends notifications to Telegram.
         """
         return pulumi.get(self, "telegrams")
 
     @telegrams.setter
-    def telegrams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]):
+    def telegrams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointTelegramArgs']]]]):
         pulumi.set(self, "telegrams", value)
 
     @_builtins.property
     @pulumi.getter
-    def threemas(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]:
+    def threemas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]:
         """
         A contact point that sends notifications to Threema.
         """
         return pulumi.get(self, "threemas")
 
     @threemas.setter
-    def threemas(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]):
+    def threemas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointThreemaArgs']]]]):
         pulumi.set(self, "threemas", value)
 
     @_builtins.property
     @pulumi.getter
-    def victorops(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]:
+    def victorops(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]:
         """
         A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
         """
         return pulumi.get(self, "victorops")
 
     @victorops.setter
-    def victorops(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]):
+    def victorops(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointVictoropArgs']]]]):
         pulumi.set(self, "victorops", value)
 
     @_builtins.property
     @pulumi.getter
-    def webexes(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]]:
+    def webexes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]]:
         """
         A contact point that sends notifications to Cisco Webex.
         """
         return pulumi.get(self, "webexes")
 
     @webexes.setter
-    def webexes(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebexArgs']]]]):
+    def webexes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebexArgs']]]]):
         pulumi.set(self, "webexes", value)
 
     @_builtins.property
     @pulumi.getter
-    def webhooks(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]:
+    def webhooks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]:
         """
         A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
         """
         return pulumi.get(self, "webhooks")
 
     @webhooks.setter
-    def webhooks(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]):
+    def webhooks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWebhookArgs']]]]):
         pulumi.set(self, "webhooks", value)
 
     @_builtins.property
     @pulumi.getter
-    def wecoms(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]]:
+    def wecoms(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]]:
         """
         A contact point that sends notifications to WeCom.
         """
         return pulumi.get(self, "wecoms")
 
     @wecoms.setter
-    def wecoms(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ContactPointWecomArgs']]]]):
+    def wecoms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ContactPointWecomArgs']]]]):
         pulumi.set(self, "wecoms", value)
 
 
@@ -842,31 +842,31 @@ class ContactPoint(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alertmanagers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict']]]]] = None,
-                 dingdings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict']]]]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 discords: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict']]]]] = None,
-                 emails: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict']]]]] = None,
-                 googlechats: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict']]]]] = None,
-                 jiras: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict']]]]] = None,
-                 kafkas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict']]]]] = None,
-                 lines: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 oncalls: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict']]]]] = None,
-                 opsgenies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict']]]]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 pagerduties: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict']]]]] = None,
-                 pushovers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict']]]]] = None,
-                 sensugos: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict']]]]] = None,
-                 slacks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict']]]]] = None,
-                 sns: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict']]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict']]]]] = None,
-                 telegrams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict']]]]] = None,
-                 threemas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict']]]]] = None,
-                 victorops: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict']]]]] = None,
-                 webexes: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict']]]]] = None,
-                 webhooks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict']]]]] = None,
-                 wecoms: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict']]]]] = None,
+                 alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]]] = None,
+                 dingdings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 discords: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]]] = None,
+                 emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]]] = None,
+                 googlechats: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]]] = None,
+                 jiras: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]]] = None,
+                 kafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]]] = None,
+                 lines: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oncalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]]] = None,
+                 opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]]] = None,
+                 pushovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]]] = None,
+                 sensugos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]]] = None,
+                 slacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]]] = None,
+                 sns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]]] = None,
+                 telegrams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]]] = None,
+                 threemas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]]] = None,
+                 victorops: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]]] = None,
+                 webexes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]]] = None,
+                 webhooks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]]] = None,
+                 wecoms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]]] = None,
                  __props__=None):
         """
         Manages Grafana Alerting contact points.
@@ -908,31 +908,31 @@ class ContactPoint(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict']]]] dingdings: A contact point that sends notifications to DingDing.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]] dingdings: A contact point that sends notifications to DingDing.
         :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict']]]] discords: A contact point that sends notifications as Discord messages
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict']]]] emails: A contact point that sends notifications to an email address.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict']]]] googlechats: A contact point that sends notifications to Google Chat.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict']]]] jiras: A contact point that sends notifications to Jira.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict']]]] kafkas: A contact point that publishes notifications to Apache Kafka topics.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict']]]] lines: A contact point that sends notifications to LINE.me.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]] discords: A contact point that sends notifications as Discord messages
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]] emails: A contact point that sends notifications to an email address.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]] googlechats: A contact point that sends notifications to Google Chat.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]] jiras: A contact point that sends notifications to Jira.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]] kafkas: A contact point that publishes notifications to Apache Kafka topics.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]] lines: A contact point that sends notifications to LINE.me.
         :param pulumi.Input[_builtins.str] name: The name of the contact point.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict']]]] oncalls: A contact point that sends notifications to Grafana On-Call.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict']]]] opsgenies: A contact point that sends notifications to OpsGenie.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]] oncalls: A contact point that sends notifications to Grafana On-Call.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]] opsgenies: A contact point that sends notifications to OpsGenie.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict']]]] pagerduties: A contact point that sends notifications to PagerDuty.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict']]]] pushovers: A contact point that sends notifications to Pushover.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict']]]] sensugos: A contact point that sends notifications to SensuGo.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict']]]] slacks: A contact point that sends notifications to Slack.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict']]]] sns: A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict']]]] teams: A contact point that sends notifications to Microsoft Teams.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict']]]] telegrams: A contact point that sends notifications to Telegram.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict']]]] threemas: A contact point that sends notifications to Threema.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict']]]] victorops: A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict']]]] webexes: A contact point that sends notifications to Cisco Webex.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict']]]] webhooks: A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict']]]] wecoms: A contact point that sends notifications to WeCom.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]] pagerduties: A contact point that sends notifications to PagerDuty.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]] pushovers: A contact point that sends notifications to Pushover.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]] sensugos: A contact point that sends notifications to SensuGo.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]] slacks: A contact point that sends notifications to Slack.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]] sns: A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]] teams: A contact point that sends notifications to Microsoft Teams.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]] telegrams: A contact point that sends notifications to Telegram.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]] threemas: A contact point that sends notifications to Threema.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]] victorops: A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]] webexes: A contact point that sends notifications to Cisco Webex.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]] webhooks: A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]] wecoms: A contact point that sends notifications to WeCom.
         """
         ...
     @overload
@@ -993,31 +993,31 @@ class ContactPoint(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alertmanagers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict']]]]] = None,
-                 dingdings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict']]]]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 discords: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict']]]]] = None,
-                 emails: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict']]]]] = None,
-                 googlechats: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict']]]]] = None,
-                 jiras: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict']]]]] = None,
-                 kafkas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict']]]]] = None,
-                 lines: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 oncalls: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict']]]]] = None,
-                 opsgenies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict']]]]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 pagerduties: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict']]]]] = None,
-                 pushovers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict']]]]] = None,
-                 sensugos: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict']]]]] = None,
-                 slacks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict']]]]] = None,
-                 sns: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict']]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict']]]]] = None,
-                 telegrams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict']]]]] = None,
-                 threemas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict']]]]] = None,
-                 victorops: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict']]]]] = None,
-                 webexes: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict']]]]] = None,
-                 webhooks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict']]]]] = None,
-                 wecoms: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict']]]]] = None,
+                 alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]]] = None,
+                 dingdings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 discords: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]]] = None,
+                 emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]]] = None,
+                 googlechats: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]]] = None,
+                 jiras: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]]] = None,
+                 kafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]]] = None,
+                 lines: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oncalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]]] = None,
+                 opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]]] = None,
+                 pushovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]]] = None,
+                 sensugos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]]] = None,
+                 slacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]]] = None,
+                 sns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]]] = None,
+                 telegrams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]]] = None,
+                 threemas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]]] = None,
+                 victorops: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]]] = None,
+                 webexes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]]] = None,
+                 webhooks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]]] = None,
+                 wecoms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1064,31 +1064,31 @@ class ContactPoint(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alertmanagers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict']]]]] = None,
-            dingdings: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict']]]]] = None,
-            disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-            discords: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict']]]]] = None,
-            emails: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict']]]]] = None,
-            googlechats: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict']]]]] = None,
-            jiras: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict']]]]] = None,
-            kafkas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict']]]]] = None,
-            lines: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict']]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            oncalls: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict']]]]] = None,
-            opsgenies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict']]]]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            pagerduties: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict']]]]] = None,
-            pushovers: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict']]]]] = None,
-            sensugos: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict']]]]] = None,
-            slacks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict']]]]] = None,
-            sns: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict']]]]] = None,
-            teams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict']]]]] = None,
-            telegrams: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict']]]]] = None,
-            threemas: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict']]]]] = None,
-            victorops: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict']]]]] = None,
-            webexes: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict']]]]] = None,
-            webhooks: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict']]]]] = None,
-            wecoms: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict']]]]] = None) -> 'ContactPoint':
+            alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]]] = None,
+            dingdings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]]] = None,
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            discords: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]]] = None,
+            emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]]] = None,
+            googlechats: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]]] = None,
+            jiras: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]]] = None,
+            kafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]]] = None,
+            lines: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            oncalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]]] = None,
+            opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]]] = None,
+            pushovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]]] = None,
+            sensugos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]]] = None,
+            slacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]]] = None,
+            sns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]]] = None,
+            teams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]]] = None,
+            telegrams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]]] = None,
+            threemas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]]] = None,
+            victorops: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]]] = None,
+            webexes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]]] = None,
+            webhooks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]]] = None,
+            wecoms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]]] = None) -> 'ContactPoint':
         """
         Get an existing ContactPoint resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1096,31 +1096,31 @@ class ContactPoint(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict']]]] dingdings: A contact point that sends notifications to DingDing.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]] dingdings: A contact point that sends notifications to DingDing.
         :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict']]]] discords: A contact point that sends notifications as Discord messages
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict']]]] emails: A contact point that sends notifications to an email address.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict']]]] googlechats: A contact point that sends notifications to Google Chat.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict']]]] jiras: A contact point that sends notifications to Jira.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict']]]] kafkas: A contact point that publishes notifications to Apache Kafka topics.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict']]]] lines: A contact point that sends notifications to LINE.me.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]] discords: A contact point that sends notifications as Discord messages
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]] emails: A contact point that sends notifications to an email address.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]] googlechats: A contact point that sends notifications to Google Chat.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]] jiras: A contact point that sends notifications to Jira.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]] kafkas: A contact point that publishes notifications to Apache Kafka topics.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]] lines: A contact point that sends notifications to LINE.me.
         :param pulumi.Input[_builtins.str] name: The name of the contact point.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict']]]] oncalls: A contact point that sends notifications to Grafana On-Call.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict']]]] opsgenies: A contact point that sends notifications to OpsGenie.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]] oncalls: A contact point that sends notifications to Grafana On-Call.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]] opsgenies: A contact point that sends notifications to OpsGenie.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict']]]] pagerduties: A contact point that sends notifications to PagerDuty.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict']]]] pushovers: A contact point that sends notifications to Pushover.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict']]]] sensugos: A contact point that sends notifications to SensuGo.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict']]]] slacks: A contact point that sends notifications to Slack.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict']]]] sns: A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict']]]] teams: A contact point that sends notifications to Microsoft Teams.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict']]]] telegrams: A contact point that sends notifications to Telegram.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict']]]] threemas: A contact point that sends notifications to Threema.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict']]]] victorops: A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict']]]] webexes: A contact point that sends notifications to Cisco Webex.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict']]]] webhooks: A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict']]]] wecoms: A contact point that sends notifications to WeCom.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]] pagerduties: A contact point that sends notifications to PagerDuty.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]] pushovers: A contact point that sends notifications to Pushover.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]] sensugos: A contact point that sends notifications to SensuGo.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]] slacks: A contact point that sends notifications to Slack.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]] sns: A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]] teams: A contact point that sends notifications to Microsoft Teams.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]] telegrams: A contact point that sends notifications to Telegram.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]] threemas: A contact point that sends notifications to Threema.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]] victorops: A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]] webexes: A contact point that sends notifications to Cisco Webex.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]] webhooks: A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]] wecoms: A contact point that sends notifications to WeCom.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1152,6 +1152,62 @@ class ContactPoint(pulumi.CustomResource):
         __props__.__dict__["webhooks"] = webhooks
         __props__.__dict__["wecoms"] = wecoms
         return ContactPoint(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alertmanagers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]]] = None,
+            dingdings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]]] = None,
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            discords: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]]] = None,
+            emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]]] = None,
+            googlechats: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]]] = None,
+            jiras: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointJiraArgs', 'ContactPointJiraArgsDict', 'outputs.ContactPointJira']]]]] = None,
+            kafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointKafkaArgs', 'ContactPointKafkaArgsDict', 'outputs.ContactPointKafka']]]]] = None,
+            lines: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointLineArgs', 'ContactPointLineArgsDict', 'outputs.ContactPointLine']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            oncalls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOncallArgs', 'ContactPointOncallArgsDict', 'outputs.ContactPointOncall']]]]] = None,
+            opsgenies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointOpsgenyArgs', 'ContactPointOpsgenyArgsDict', 'outputs.ContactPointOpsgeny']]]]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            pagerduties: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPagerdutyArgs', 'ContactPointPagerdutyArgsDict', 'outputs.ContactPointPagerduty']]]]] = None,
+            pushovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointPushoverArgs', 'ContactPointPushoverArgsDict', 'outputs.ContactPointPushover']]]]] = None,
+            sensugos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSensugoArgs', 'ContactPointSensugoArgsDict', 'outputs.ContactPointSensugo']]]]] = None,
+            slacks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSlackArgs', 'ContactPointSlackArgsDict', 'outputs.ContactPointSlack']]]]] = None,
+            sns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointSnArgs', 'ContactPointSnArgsDict', 'outputs.ContactPointSn']]]]] = None,
+            teams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTeamArgs', 'ContactPointTeamArgsDict', 'outputs.ContactPointTeam']]]]] = None,
+            telegrams: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointTelegramArgs', 'ContactPointTelegramArgsDict', 'outputs.ContactPointTelegram']]]]] = None,
+            threemas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointThreemaArgs', 'ContactPointThreemaArgsDict', 'outputs.ContactPointThreema']]]]] = None,
+            victorops: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointVictoropArgs', 'ContactPointVictoropArgsDict', 'outputs.ContactPointVictorop']]]]] = None,
+            webexes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebexArgs', 'ContactPointWebexArgsDict', 'outputs.ContactPointWebex']]]]] = None,
+            webhooks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWebhookArgs', 'ContactPointWebhookArgsDict', 'outputs.ContactPointWebhook']]]]] = None,
+            wecoms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertmanagers"] = alertmanagers
+        __props__["dingdings"] = dingdings
+        __props__["disableProvenance"] = disable_provenance
+        __props__["discords"] = discords
+        __props__["emails"] = emails
+        __props__["googlechats"] = googlechats
+        __props__["jiras"] = jiras
+        __props__["kafkas"] = kafkas
+        __props__["lines"] = lines
+        __props__["name"] = name
+        __props__["oncalls"] = oncalls
+        __props__["opsgenies"] = opsgenies
+        __props__["orgId"] = org_id
+        __props__["pagerduties"] = pagerduties
+        __props__["pushovers"] = pushovers
+        __props__["sensugos"] = sensugos
+        __props__["slacks"] = slacks
+        __props__["sns"] = sns
+        __props__["teams"] = teams
+        __props__["telegrams"] = telegrams
+        __props__["threemas"] = threemas
+        __props__["victorops"] = victorops
+        __props__["webexes"] = webexes
+        __props__["webhooks"] = webhooks
+        __props__["wecoms"] = wecoms
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/contactPoint:ContactPoint', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

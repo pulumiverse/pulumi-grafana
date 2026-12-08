@@ -59,6 +59,17 @@ export class Thresholds extends pulumi.CustomResource {
         return new Thresholds(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Thresholds resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ThresholdsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/thresholds:Thresholds", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/thresholds:Thresholds';
 
@@ -120,15 +131,15 @@ export interface ThresholdsState {
     /**
      * List of health thresholds.
      */
-    healthThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsHealthThreshold>[]>;
+    healthThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsHealthThreshold>[] | undefined>;
     /**
      * List of request thresholds.
      */
-    requestThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsRequestThreshold>[]>;
+    requestThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsRequestThreshold>[] | undefined>;
     /**
      * List of resource thresholds.
      */
-    resourceThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsResourceThreshold>[]>;
+    resourceThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsResourceThreshold>[] | undefined>;
 }
 
 /**
@@ -138,13 +149,13 @@ export interface ThresholdsArgs {
     /**
      * List of health thresholds.
      */
-    healthThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsHealthThreshold>[]>;
+    healthThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsHealthThreshold>[] | undefined>;
     /**
      * List of request thresholds.
      */
-    requestThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsRequestThreshold>[]>;
+    requestThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsRequestThreshold>[] | undefined>;
     /**
      * List of resource thresholds.
      */
-    resourceThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsResourceThreshold>[]>;
+    resourceThresholds?: pulumi.Input<pulumi.Input<inputs.assert.ThresholdsResourceThreshold>[] | undefined>;
 }

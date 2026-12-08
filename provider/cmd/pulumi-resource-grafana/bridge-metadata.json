@@ -3136,6 +3136,103 @@
             }
         }
     },
+    "default-resource-schema-fixups": {
+        "resources": {
+            "grafana_agento11y_collection": {},
+            "grafana_agento11y_evaluation_rule": {},
+            "grafana_agento11y_evaluator": {},
+            "grafana_agento11y_hook_rule": {},
+            "grafana_agento11y_rule_action": {},
+            "grafana_annotation": {},
+            "grafana_apps_alertenrichment_alertenrichment_v1beta1": {},
+            "grafana_apps_dashboard_dashboard_v1beta1": {},
+            "grafana_apps_dashboard_dashboard_v2": {},
+            "grafana_apps_dashboard_dashboard_v2beta1": {},
+            "grafana_apps_generic_resource": {},
+            "grafana_apps_notifications_inhibitionrule_v1beta1": {},
+            "grafana_apps_notifications_receiver_v1beta1": {},
+            "grafana_apps_notifications_routingtree_v1beta1": {},
+            "grafana_apps_notifications_templategroup_v1beta1": {},
+            "grafana_apps_notifications_timeinterval_v1beta1": {},
+            "grafana_apps_playlist_playlist_v0alpha1": {},
+            "grafana_apps_playlist_playlist_v1": {},
+            "grafana_apps_productactivation_appo11yconfig_v1alpha1": {},
+            "grafana_apps_productactivation_dbo11yconfig_v1alpha1": {},
+            "grafana_apps_productactivation_k8so11yconfig_v1alpha1": {},
+            "grafana_apps_provisioning_connection_v0alpha1": {},
+            "grafana_apps_provisioning_repository_v0alpha1": {},
+            "grafana_apps_queries_query_v1": {},
+            "grafana_apps_rules_alertrule_v0alpha1": {},
+            "grafana_apps_rules_alertrule_v1beta1": {},
+            "grafana_apps_rules_recordingrule_v0alpha1": {},
+            "grafana_apps_rules_recordingrule_v1beta1": {},
+            "grafana_apps_rules_rulesequence_v0alpha1": {},
+            "grafana_apps_rules_rulesequence_v1beta1": {},
+            "grafana_apps_secret_keeper_activation_v1beta1": {},
+            "grafana_apps_secret_keeper_v1beta1": {},
+            "grafana_apps_secret_securevalue_v1beta1": {},
+            "grafana_apps_servicemodel_component_v1alpha1": {},
+            "grafana_asserts_suppressed_assertions_config": {},
+            "grafana_assistant_automation": {},
+            "grafana_assistant_mcp_server": {},
+            "grafana_assistant_quickstart": {},
+            "grafana_assistant_rule": {},
+            "grafana_assistant_skill": {},
+            "grafana_assistant_terms_acceptance": {},
+            "grafana_assistant_watcher": {},
+            "grafana_assistant_watcher_calibration": {},
+            "grafana_cloud_integration": {},
+            "grafana_cloud_org_member": {},
+            "grafana_cloud_provider_aws_account": {},
+            "grafana_cloud_provider_aws_cloudwatch_scrape_job": {},
+            "grafana_cloud_provider_aws_resource_metadata_scrape_job": {},
+            "grafana_cloud_provider_azure_credential": {},
+            "grafana_connections_metrics_endpoint_scrape_job": {},
+            "grafana_dashboard_permission": {},
+            "grafana_dashboard_permission_item": {},
+            "grafana_dashboard_public": {},
+            "grafana_data_source_config_lbac_rules": {},
+            "grafana_data_source_permission_item": {},
+            "grafana_fleet_management_collector": {
+                "fields": {
+                    "id": {
+                        "name": "fleetManagementCollectorId"
+                    }
+                }
+            },
+            "grafana_fleet_management_pipeline": {},
+            "grafana_folder_permission": {},
+            "grafana_folder_permission_item": {},
+            "grafana_frontend_o11y_app": {
+                "fields": {
+                    "id": {
+                        "type": "string"
+                    }
+                }
+            },
+            "grafana_incident_custom_field": {},
+            "grafana_incident_role": {},
+            "grafana_incident_severity": {},
+            "grafana_k6_load_test": {},
+            "grafana_k6_project": {},
+            "grafana_k6_project_allowed_load_zones": {},
+            "grafana_k6_project_limits": {},
+            "grafana_k6_schedule": {},
+            "grafana_machine_learning_alert": {},
+            "grafana_message_template": {},
+            "grafana_oncall_team_access_management": {},
+            "grafana_oncall_team_hours": {},
+            "grafana_oncall_user_notification_rule": {},
+            "grafana_playlist": {},
+            "grafana_report": {},
+            "grafana_role_assignment_item": {},
+            "grafana_scim_config": {},
+            "grafana_service_account": {},
+            "grafana_service_account_permission_item": {},
+            "grafana_slo": {},
+            "grafana_team": {}
+        }
+    },
     "mux": {
         "resources": {
             "grafana:agento11y/collection:Collection": 1,
@@ -3296,6 +3393,7 @@
             "grafana:fleetManagement/getCollector:getCollector": 1,
             "grafana:fleetManagement/getCollectors:getCollectors": 1,
             "grafana:frontendObservability/getApp:getApp": 1,
+            "grafana:index/k6bundle:k6bundle": 1,
             "grafana:k6/getLoadTest:getLoadTest": 1,
             "grafana:k6/getLoadTests:getLoadTests": 1,
             "grafana:k6/getProject:getProject": 1,

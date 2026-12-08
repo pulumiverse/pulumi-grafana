@@ -108,19 +108,11 @@ namespace Pulumiverse.Grafana.FleetManagement
         /// List of collectors
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCollectorsCollectorResult> Collectors;
-        /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
-        /// </summary>
-        public readonly string Id;
 
         [OutputConstructor]
-        private GetCollectorsResult(
-            ImmutableArray<Outputs.GetCollectorsCollectorResult> collectors,
-
-            string id)
+        private GetCollectorsResult(ImmutableArray<Outputs.GetCollectorsCollectorResult> collectors)
         {
             Collectors = collectors;
-            Id = id;
         }
     }
 }

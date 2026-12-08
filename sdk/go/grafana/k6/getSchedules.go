@@ -132,10 +132,8 @@ type GetSchedulesResult struct {
 }
 
 func GetSchedulesOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetSchedulesResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetSchedulesResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("grafana:k6/getSchedules:getSchedules", nil, GetSchedulesResultOutput{}, options).(GetSchedulesResultOutput), nil
-	}).(GetSchedulesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:k6/getSchedules:getSchedules", nil, GetSchedulesResultOutput{}, options).(GetSchedulesResultOutput)
 }
 
 // A collection of values returned by getSchedules.

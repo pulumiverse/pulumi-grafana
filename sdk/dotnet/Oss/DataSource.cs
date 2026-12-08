@@ -115,7 +115,7 @@ namespace Pulumiverse.Grafana.Oss
     ///     });
     /// 
     ///     // Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
-    ///     // Use the grafana-amazonprometheus-datasource type with assumeRoleArn.
+    ///     // Use the grafana-amazonprometheus-function type with assumeRoleArn.
     ///     // Note: the core 'prometheus' type does not support IAM role assumption
     ///     // ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
     ///     var amp = new Grafana.Oss.DataSource("amp", new()

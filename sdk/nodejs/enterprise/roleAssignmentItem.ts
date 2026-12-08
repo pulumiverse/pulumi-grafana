@@ -68,6 +68,17 @@ export class RoleAssignmentItem extends pulumi.CustomResource {
         return new RoleAssignmentItem(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing RoleAssignmentItem resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RoleAssignmentItemState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/roleAssignmentItem:RoleAssignmentItem", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/roleAssignmentItem:RoleAssignmentItem';
 
@@ -146,23 +157,23 @@ export interface RoleAssignmentItemState {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the role UID onto which to assign an actor
      */
-    roleUid?: pulumi.Input<string>;
+    roleUid?: pulumi.Input<string | undefined>;
     /**
      * the service account onto which the role is to be assigned
      */
-    serviceAccountId?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
     /**
      * the team onto which the role is to be assigned
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * the user onto which the role is to be assigned
      */
-    userId?: pulumi.Input<string>;
+    userId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -172,7 +183,7 @@ export interface RoleAssignmentItemArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the role UID onto which to assign an actor
      */
@@ -180,13 +191,13 @@ export interface RoleAssignmentItemArgs {
     /**
      * the service account onto which the role is to be assigned
      */
-    serviceAccountId?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
     /**
      * the team onto which the role is to be assigned
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * the user onto which the role is to be assigned
      */
-    userId?: pulumi.Input<string>;
+    userId?: pulumi.Input<string | undefined>;
 }

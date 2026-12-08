@@ -272,6 +272,12 @@ func (NotificationsTemplateGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationsTemplateGroupState)(nil)).Elem()
 }
 
+// NotificationsTemplateGroupExists checks whether an existing NotificationsTemplateGroup resource with the given ID exists.
+func NotificationsTemplateGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationsTemplateGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup", id, state, "", opts...)
+}
+
 type notificationsTemplateGroupArgs struct {
 	// The metadata of the resource.
 	Metadata *NotificationsTemplateGroupMetadata `pulumi:"metadata"`

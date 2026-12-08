@@ -269,7 +269,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			tmpJSON0, err := json.Marshal([]interface{}{
 //				map[string]interface{}{
-//					"datasource": map[string]interface{}{
+//					"datasource": map[string]string{
 //						"type": "graphite",
 //						"uid":  "datasource-uid",
 //					},
@@ -277,7 +277,7 @@ import (
 //					"target": "groupByNode(perSecond(web.*.http.2xx_success.*.*), 3, 'avg')",
 //				},
 //				map[string]interface{}{
-//					"datasource": map[string]interface{}{
+//					"datasource": map[string]string{
 //						"type": "graphite",
 //						"uid":  "datasource-uid",
 //					},
@@ -285,7 +285,7 @@ import (
 //					"target": "groupByNode(perSecond(web.*.http.5xx_errors.*.*), 3, 'avg')",
 //				},
 //				map[string]interface{}{
-//					"datasource": map[string]interface{}{
+//					"datasource": map[string]string{
 //						"type": "__expr__",
 //						"uid":  "__expr__",
 //					},
@@ -304,7 +304,7 @@ import (
 //				Queries: slo.SLOQueryArray{
 //					&slo.SLOQueryArgs{
 //						GrafanaQueries: &slo.SLOQueryGrafanaQueriesArgs{
-//							GrafanaQueries: pulumi.String(pulumi.String(json0)),
+//							GrafanaQueries: pulumi.String(json0),
 //						},
 //						Type: pulumi.String("grafana_queries"),
 //					},
@@ -606,6 +606,12 @@ type SLOState struct {
 
 func (SLOState) ElementType() reflect.Type {
 	return reflect.TypeOf((*sloState)(nil)).Elem()
+}
+
+// SLOExists checks whether an existing SLO resource with the given ID exists.
+func SLOExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SLOState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:slo/sLO:SLO", id, state, "", opts...)
 }
 
 type sloArgs struct {

@@ -60,9 +60,9 @@ class TeamHoursArgs:
 @pulumi.input_type
 class _TeamHoursState:
     def __init__(__self__, *,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None):
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering TeamHours resources.
 
@@ -79,38 +79,38 @@ class _TeamHoursState:
 
     @_builtins.property
     @pulumi.getter
-    def intervals(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]]:
+    def intervals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]]:
         """
         A named set of weekly hours. Up to three. Each needs at least one time range.
         """
         return pulumi.get(self, "intervals")
 
     @intervals.setter
-    def intervals(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]]):
+    def intervals(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalArgs']]]]):
         pulumi.set(self, "intervals", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team, for example from the `on_call_get_team` data source.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The team's timezone, as set in IRM. Empty when unset, in which case UTC is used.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
 
@@ -120,8 +120,8 @@ class TeamHours(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict']]]]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages the team hours of a Grafana IRM (OnCall) team.
@@ -140,7 +140,7 @@ class TeamHours(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         example_team = grafana.oss.Team("example", name="Example team")
-        example = grafana.onCall.get_team_output(name=example_team.name)
+        example = grafana.oncall.get_team_output(name=example_team.name)
         # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
         # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
         example_team_hours = grafana.oncall.TeamHours("example",
@@ -202,7 +202,7 @@ class TeamHours(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict']]]] intervals: A named set of weekly hours. Up to three. Each needs at least one time range.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]] intervals: A named set of weekly hours. Up to three. Each needs at least one time range.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team, for example from the `on_call_get_team` data source.
         """
         ...
@@ -228,7 +228,7 @@ class TeamHours(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         example_team = grafana.oss.Team("example", name="Example team")
-        example = grafana.onCall.get_team_output(name=example_team.name)
+        example = grafana.oncall.get_team_output(name=example_team.name)
         # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
         # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
         example_team_hours = grafana.oncall.TeamHours("example",
@@ -303,8 +303,8 @@ class TeamHours(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict']]]]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -331,9 +331,9 @@ class TeamHours(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict']]]]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None,
-            timezone: Optional[pulumi.Input[_builtins.str]] = None) -> 'TeamHours':
+            intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None) -> 'TeamHours':
         """
         Get an existing TeamHours resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -341,7 +341,7 @@ class TeamHours(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict']]]] intervals: A named set of weekly hours. Up to three. Each needs at least one time range.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]] intervals: A named set of weekly hours. Up to three. Each needs at least one time range.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team, for example from the `on_call_get_team` data source.
         :param pulumi.Input[_builtins.str] timezone: The team's timezone, as set in IRM. Empty when unset, in which case UTC is used.
         """
@@ -353,6 +353,18 @@ class TeamHours(pulumi.CustomResource):
         __props__.__dict__["team_id"] = team_id
         __props__.__dict__["timezone"] = timezone
         return TeamHours(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TeamHoursIntervalArgs', 'TeamHoursIntervalArgsDict', 'outputs.TeamHoursInterval']]]]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["intervals"] = intervals
+        __props__["teamId"] = team_id
+        __props__["timezone"] = timezone
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/teamHours:TeamHours', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

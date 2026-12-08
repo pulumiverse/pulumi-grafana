@@ -29,6 +29,17 @@ export class Schedule extends pulumi.CustomResource {
         return new Schedule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Schedule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ScheduleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/schedule:Schedule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:onCall/schedule:Schedule';
 
@@ -135,43 +146,43 @@ export interface ScheduleState {
     /**
      * Enable overrides via web UI (it will ignore ical*url*overrides).
      */
-    enableWebOverrides?: pulumi.Input<boolean>;
+    enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**
      * The URL of external iCal calendar which override primary events.
      */
-    icalUrlOverrides?: pulumi.Input<string>;
+    icalUrlOverrides?: pulumi.Input<string | undefined>;
     /**
      * The URL of the external calendar iCal file.
      */
-    icalUrlPrimary?: pulumi.Input<string>;
+    icalUrlPrimary?: pulumi.Input<string | undefined>;
     /**
      * Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
      */
-    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[]>;
+    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[] | undefined>;
     /**
      * The schedule's name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of ID's of on-call shifts.
      */
-    shifts?: pulumi.Input<pulumi.Input<string>[]>;
+    shifts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The Slack-specific settings for a schedule.
      */
-    slack?: pulumi.Input<inputs.onCall.ScheduleSlack>;
+    slack?: pulumi.Input<inputs.onCall.ScheduleSlack | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The schedule's time zone.
      */
-    timeZone?: pulumi.Input<string>;
+    timeZone?: pulumi.Input<string | undefined>;
     /**
      * The schedule's type. Valid values are `ical`, `calendar`, `web`.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -181,39 +192,39 @@ export interface ScheduleArgs {
     /**
      * Enable overrides via web UI (it will ignore ical*url*overrides).
      */
-    enableWebOverrides?: pulumi.Input<boolean>;
+    enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**
      * The URL of external iCal calendar which override primary events.
      */
-    icalUrlOverrides?: pulumi.Input<string>;
+    icalUrlOverrides?: pulumi.Input<string | undefined>;
     /**
      * The URL of the external calendar iCal file.
      */
-    icalUrlPrimary?: pulumi.Input<string>;
+    icalUrlPrimary?: pulumi.Input<string | undefined>;
     /**
      * Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
      */
-    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[]>;
+    labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[] | undefined>;
     /**
      * The schedule's name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of ID's of on-call shifts.
      */
-    shifts?: pulumi.Input<pulumi.Input<string>[]>;
+    shifts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The Slack-specific settings for a schedule.
      */
-    slack?: pulumi.Input<inputs.onCall.ScheduleSlack>;
+    slack?: pulumi.Input<inputs.onCall.ScheduleSlack | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The schedule's time zone.
      */
-    timeZone?: pulumi.Input<string>;
+    timeZone?: pulumi.Input<string | undefined>;
     /**
      * The schedule's type. Valid values are `ical`, `calendar`, `web`.
      */

@@ -58,6 +58,17 @@ export class ContactPoint extends pulumi.CustomResource {
         return new ContactPoint(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ContactPoint resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ContactPointState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/contactPoint:ContactPoint", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/contactPoint:ContactPoint';
 
@@ -253,103 +264,103 @@ export interface ContactPointState {
     /**
      * A contact point that sends notifications to other Alertmanager instances.
      */
-    alertmanagers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointAlertmanager>[]>;
+    alertmanagers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointAlertmanager>[] | undefined>;
     /**
      * A contact point that sends notifications to DingDing.
      */
-    dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[]>;
+    dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[] | undefined>;
     /**
      * Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * A contact point that sends notifications as Discord messages
      */
-    discords?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDiscord>[]>;
+    discords?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDiscord>[] | undefined>;
     /**
      * A contact point that sends notifications to an email address.
      */
-    emails?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointEmail>[]>;
+    emails?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointEmail>[] | undefined>;
     /**
      * A contact point that sends notifications to Google Chat.
      */
-    googlechats?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointGooglechat>[]>;
+    googlechats?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointGooglechat>[] | undefined>;
     /**
      * A contact point that sends notifications to Jira.
      */
-    jiras?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointJira>[]>;
+    jiras?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointJira>[] | undefined>;
     /**
      * A contact point that publishes notifications to Apache Kafka topics.
      */
-    kafkas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointKafka>[]>;
+    kafkas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointKafka>[] | undefined>;
     /**
      * A contact point that sends notifications to LINE.me.
      */
-    lines?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointLine>[]>;
+    lines?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointLine>[] | undefined>;
     /**
      * The name of the contact point.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A contact point that sends notifications to Grafana On-Call.
      */
-    oncalls?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOncall>[]>;
+    oncalls?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOncall>[] | undefined>;
     /**
      * A contact point that sends notifications to OpsGenie.
      */
-    opsgenies?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOpsgeny>[]>;
+    opsgenies?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOpsgeny>[] | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * A contact point that sends notifications to PagerDuty.
      */
-    pagerduties?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPagerduty>[]>;
+    pagerduties?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPagerduty>[] | undefined>;
     /**
      * A contact point that sends notifications to Pushover.
      */
-    pushovers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPushover>[]>;
+    pushovers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPushover>[] | undefined>;
     /**
      * A contact point that sends notifications to SensuGo.
      */
-    sensugos?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSensugo>[]>;
+    sensugos?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSensugo>[] | undefined>;
     /**
      * A contact point that sends notifications to Slack.
      */
-    slacks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSlack>[]>;
+    slacks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSlack>[] | undefined>;
     /**
      * A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
      */
-    sns?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSn>[]>;
+    sns?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSn>[] | undefined>;
     /**
      * A contact point that sends notifications to Microsoft Teams.
      */
-    teams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTeam>[]>;
+    teams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTeam>[] | undefined>;
     /**
      * A contact point that sends notifications to Telegram.
      */
-    telegrams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTelegram>[]>;
+    telegrams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTelegram>[] | undefined>;
     /**
      * A contact point that sends notifications to Threema.
      */
-    threemas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointThreema>[]>;
+    threemas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointThreema>[] | undefined>;
     /**
      * A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
      */
-    victorops?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointVictorop>[]>;
+    victorops?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointVictorop>[] | undefined>;
     /**
      * A contact point that sends notifications to Cisco Webex.
      */
-    webexes?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebex>[]>;
+    webexes?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebex>[] | undefined>;
     /**
      * A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
      */
-    webhooks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebhook>[]>;
+    webhooks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebhook>[] | undefined>;
     /**
      * A contact point that sends notifications to WeCom.
      */
-    wecoms?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWecom>[]>;
+    wecoms?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWecom>[] | undefined>;
 }
 
 /**
@@ -359,101 +370,101 @@ export interface ContactPointArgs {
     /**
      * A contact point that sends notifications to other Alertmanager instances.
      */
-    alertmanagers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointAlertmanager>[]>;
+    alertmanagers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointAlertmanager>[] | undefined>;
     /**
      * A contact point that sends notifications to DingDing.
      */
-    dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[]>;
+    dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[] | undefined>;
     /**
      * Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * A contact point that sends notifications as Discord messages
      */
-    discords?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDiscord>[]>;
+    discords?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDiscord>[] | undefined>;
     /**
      * A contact point that sends notifications to an email address.
      */
-    emails?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointEmail>[]>;
+    emails?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointEmail>[] | undefined>;
     /**
      * A contact point that sends notifications to Google Chat.
      */
-    googlechats?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointGooglechat>[]>;
+    googlechats?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointGooglechat>[] | undefined>;
     /**
      * A contact point that sends notifications to Jira.
      */
-    jiras?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointJira>[]>;
+    jiras?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointJira>[] | undefined>;
     /**
      * A contact point that publishes notifications to Apache Kafka topics.
      */
-    kafkas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointKafka>[]>;
+    kafkas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointKafka>[] | undefined>;
     /**
      * A contact point that sends notifications to LINE.me.
      */
-    lines?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointLine>[]>;
+    lines?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointLine>[] | undefined>;
     /**
      * The name of the contact point.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A contact point that sends notifications to Grafana On-Call.
      */
-    oncalls?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOncall>[]>;
+    oncalls?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOncall>[] | undefined>;
     /**
      * A contact point that sends notifications to OpsGenie.
      */
-    opsgenies?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOpsgeny>[]>;
+    opsgenies?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointOpsgeny>[] | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * A contact point that sends notifications to PagerDuty.
      */
-    pagerduties?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPagerduty>[]>;
+    pagerduties?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPagerduty>[] | undefined>;
     /**
      * A contact point that sends notifications to Pushover.
      */
-    pushovers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPushover>[]>;
+    pushovers?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointPushover>[] | undefined>;
     /**
      * A contact point that sends notifications to SensuGo.
      */
-    sensugos?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSensugo>[]>;
+    sensugos?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSensugo>[] | undefined>;
     /**
      * A contact point that sends notifications to Slack.
      */
-    slacks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSlack>[]>;
+    slacks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSlack>[] | undefined>;
     /**
      * A contact point that sends notifications to Amazon SNS. Requires Amazon Managed Grafana.
      */
-    sns?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSn>[]>;
+    sns?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointSn>[] | undefined>;
     /**
      * A contact point that sends notifications to Microsoft Teams.
      */
-    teams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTeam>[]>;
+    teams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTeam>[] | undefined>;
     /**
      * A contact point that sends notifications to Telegram.
      */
-    telegrams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTelegram>[]>;
+    telegrams?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointTelegram>[] | undefined>;
     /**
      * A contact point that sends notifications to Threema.
      */
-    threemas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointThreema>[]>;
+    threemas?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointThreema>[] | undefined>;
     /**
      * A contact point that sends notifications to VictorOps (now known as Splunk OnCall).
      */
-    victorops?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointVictorop>[]>;
+    victorops?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointVictorop>[] | undefined>;
     /**
      * A contact point that sends notifications to Cisco Webex.
      */
-    webexes?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebex>[]>;
+    webexes?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebex>[] | undefined>;
     /**
      * A contact point that sends notifications to an arbitrary webhook, using the Prometheus webhook format defined here: https://prometheus.io/docs/alerting/latest/configuration/#webhook_config
      */
-    webhooks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebhook>[]>;
+    webhooks?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWebhook>[] | undefined>;
     /**
      * A contact point that sends notifications to WeCom.
      */
-    wecoms?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWecom>[]>;
+    wecoms?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointWecom>[] | undefined>;
 }

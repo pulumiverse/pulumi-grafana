@@ -28,6 +28,17 @@ export class Escalation extends pulumi.CustomResource {
         return new Escalation(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Escalation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: EscalationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/escalation:Escalation", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:onCall/escalation:Escalation';
 
@@ -176,67 +187,67 @@ export interface EscalationState {
     /**
      * The ID of an Action for triggerWebhook type step.
      */
-    actionToTrigger?: pulumi.Input<string>;
+    actionToTrigger?: pulumi.Input<string | undefined>;
     /**
      * The duration of delay for wait type step. (60-86400) seconds
      */
-    duration?: pulumi.Input<number>;
+    duration?: pulumi.Input<number | undefined>;
     /**
      * The ID of the escalation chain.
      */
-    escalationChainId?: pulumi.Input<string>;
+    escalationChainId?: pulumi.Input<string | undefined>;
     /**
      * The ID of a User Group for notify*user*group type step.
      */
-    groupToNotify?: pulumi.Input<string>;
+    groupToNotify?: pulumi.Input<string | undefined>;
     /**
      * Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
      */
-    notifyIfTimeFrom?: pulumi.Input<string>;
+    notifyIfTimeFrom?: pulumi.Input<string | undefined>;
     /**
      * The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
      */
-    notifyIfTimeTo?: pulumi.Input<string>;
+    notifyIfTimeTo?: pulumi.Input<string | undefined>;
     /**
      * ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
      */
-    notifyOnCallFromSchedule?: pulumi.Input<string>;
+    notifyOnCallFromSchedule?: pulumi.Input<string | undefined>;
     /**
      * The ID of a Team for a notify*team*members or pause*until*team_hours type step.
      */
-    notifyToTeamMembers?: pulumi.Input<string>;
+    notifyToTeamMembers?: pulumi.Input<string | undefined>;
     /**
      * Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
      */
-    numAlertsInWindow?: pulumi.Input<number>;
+    numAlertsInWindow?: pulumi.Input<number | undefined>;
     /**
      * Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
      */
-    numMinutesInWindow?: pulumi.Input<number>;
+    numMinutesInWindow?: pulumi.Input<number | undefined>;
     /**
      * The list of ID's of users for notifyPersons type step.
      */
-    personsToNotifies?: pulumi.Input<pulumi.Input<string>[]>;
+    personsToNotifies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The list of ID's of users for notify*person*next*each*time type step.
      */
-    personsToNotifyNextEachTimes?: pulumi.Input<pulumi.Input<string>[]>;
+    personsToNotifyNextEachTimes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The position of the escalation step (starts from 0).
      */
-    position?: pulumi.Input<number>;
+    position?: pulumi.Input<number | undefined>;
     /**
      * The severity of the incident for declareIncident type step.
      */
-    severity?: pulumi.Input<string>;
+    severity?: pulumi.Input<string | undefined>;
     /**
      * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -246,11 +257,11 @@ export interface EscalationArgs {
     /**
      * The ID of an Action for triggerWebhook type step.
      */
-    actionToTrigger?: pulumi.Input<string>;
+    actionToTrigger?: pulumi.Input<string | undefined>;
     /**
      * The duration of delay for wait type step. (60-86400) seconds
      */
-    duration?: pulumi.Input<number>;
+    duration?: pulumi.Input<number | undefined>;
     /**
      * The ID of the escalation chain.
      */
@@ -258,43 +269,43 @@ export interface EscalationArgs {
     /**
      * The ID of a User Group for notify*user*group type step.
      */
-    groupToNotify?: pulumi.Input<string>;
+    groupToNotify?: pulumi.Input<string | undefined>;
     /**
      * Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
      */
-    notifyIfTimeFrom?: pulumi.Input<string>;
+    notifyIfTimeFrom?: pulumi.Input<string | undefined>;
     /**
      * The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
      */
-    notifyIfTimeTo?: pulumi.Input<string>;
+    notifyIfTimeTo?: pulumi.Input<string | undefined>;
     /**
      * ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
      */
-    notifyOnCallFromSchedule?: pulumi.Input<string>;
+    notifyOnCallFromSchedule?: pulumi.Input<string | undefined>;
     /**
      * The ID of a Team for a notify*team*members or pause*until*team_hours type step.
      */
-    notifyToTeamMembers?: pulumi.Input<string>;
+    notifyToTeamMembers?: pulumi.Input<string | undefined>;
     /**
      * Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
      */
-    numAlertsInWindow?: pulumi.Input<number>;
+    numAlertsInWindow?: pulumi.Input<number | undefined>;
     /**
      * Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
      */
-    numMinutesInWindow?: pulumi.Input<number>;
+    numMinutesInWindow?: pulumi.Input<number | undefined>;
     /**
      * The list of ID's of users for notifyPersons type step.
      */
-    personsToNotifies?: pulumi.Input<pulumi.Input<string>[]>;
+    personsToNotifies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The list of ID's of users for notify*person*next*each*time type step.
      */
-    personsToNotifyNextEachTimes?: pulumi.Input<pulumi.Input<string>[]>;
+    personsToNotifyNextEachTimes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The position of the escalation step (starts from 0).
      */
@@ -302,7 +313,7 @@ export interface EscalationArgs {
     /**
      * The severity of the incident for declareIncident type step.
      */
-    severity?: pulumi.Input<string>;
+    severity?: pulumi.Input<string | undefined>;
     /**
      * The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
      */

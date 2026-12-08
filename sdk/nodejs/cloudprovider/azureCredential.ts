@@ -89,6 +89,17 @@ export class AzureCredential extends pulumi.CustomResource {
         return new AzureCredential(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AzureCredential resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AzureCredentialState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloudProvider/azureCredential:AzureCredential", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloudProvider/azureCredential:AzureCredential';
 
@@ -212,47 +223,47 @@ export interface AzureCredentialState {
     /**
      * The list of auto discovery configurations.
      */
-    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialAutoDiscoveryConfiguration>[]>;
+    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialAutoDiscoveryConfiguration>[] | undefined>;
     /**
      * The client ID of the Azure Credential.
      */
-    clientId?: pulumi.Input<string>;
+    clientId?: pulumi.Input<string | undefined>;
     /**
      * The client secret of the Azure Credential.
      */
-    clientSecret?: pulumi.Input<string>;
+    clientSecret?: pulumi.Input<string | undefined>;
     /**
      * Whether the Azure Credential is enabled or not. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the Azure Credential.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of tag filters to apply to resources.
      */
-    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialResourceDiscoveryTagFilter>[]>;
+    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialResourceDiscoveryTagFilter>[] | undefined>;
     /**
      * The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
      */
-    resourceId?: pulumi.Input<string>;
+    resourceId?: pulumi.Input<string | undefined>;
     /**
      * The list of resource tags to add to metrics.
      */
-    resourceTagsToAddToMetrics?: pulumi.Input<pulumi.Input<string>[]>;
+    resourceTagsToAddToMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
     /**
      * A set of static labels to add to all metrics exported using this credential.
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The tenant ID of the Azure Credential.
      */
-    tenantId?: pulumi.Input<string>;
+    tenantId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -262,7 +273,7 @@ export interface AzureCredentialArgs {
     /**
      * The list of auto discovery configurations.
      */
-    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialAutoDiscoveryConfiguration>[]>;
+    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialAutoDiscoveryConfiguration>[] | undefined>;
     /**
      * The client ID of the Azure Credential.
      */
@@ -274,19 +285,19 @@ export interface AzureCredentialArgs {
     /**
      * Whether the Azure Credential is enabled or not. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the Azure Credential.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of tag filters to apply to resources.
      */
-    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialResourceDiscoveryTagFilter>[]>;
+    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AzureCredentialResourceDiscoveryTagFilter>[] | undefined>;
     /**
      * The list of resource tags to add to metrics.
      */
-    resourceTagsToAddToMetrics?: pulumi.Input<pulumi.Input<string>[]>;
+    resourceTagsToAddToMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
@@ -294,7 +305,7 @@ export interface AzureCredentialArgs {
     /**
      * A set of static labels to add to all metrics exported using this credential.
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The tenant ID of the Azure Credential.
      */

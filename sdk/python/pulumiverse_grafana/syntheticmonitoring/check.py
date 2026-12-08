@@ -25,14 +25,14 @@ class CheckArgs:
                  probes: pulumi.Input[Sequence[pulumi.Input[_builtins.int]]],
                  settings: pulumi.Input['CheckSettingsArgs'],
                  target: pulumi.Input[_builtins.str],
-                 alert_sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_metrics_only: Optional[pulumi.Input[_builtins.bool]] = None,
-                 channels: Optional[pulumi.Input['CheckChannelsArgs']] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.int]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 timeout: Optional[pulumi.Input[_builtins.int]] = None):
+                 alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 channels: pulumi.Input[Optional['CheckChannelsArgs']] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.int]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a Check resource.
 
@@ -120,117 +120,117 @@ class CheckArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertSensitivity")
-    def alert_sensitivity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         """
         return pulumi.get(self, "alert_sensitivity")
 
     @alert_sensitivity.setter
-    def alert_sensitivity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_sensitivity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_sensitivity", value)
 
     @_builtins.property
     @pulumi.getter(name="basicMetricsOnly")
-    def basic_metrics_only(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def basic_metrics_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         """
         return pulumi.get(self, "basic_metrics_only")
 
     @basic_metrics_only.setter
-    def basic_metrics_only(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def basic_metrics_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "basic_metrics_only", value)
 
     @_builtins.property
     @pulumi.getter
-    def channels(self) -> Optional[pulumi.Input['CheckChannelsArgs']]:
+    def channels(self) -> pulumi.Input[Optional['CheckChannelsArgs']]:
         """
         Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
         """
         return pulumi.get(self, "channels")
 
     @channels.setter
-    def channels(self, value: Optional[pulumi.Input['CheckChannelsArgs']]):
+    def channels(self, value: pulumi.Input[Optional['CheckChannelsArgs']]):
         pulumi.set(self, "channels", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable the check. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the Grafana folder to associate the check with.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def frequency(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def timeout(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         return pulumi.get(self, "timeout")
 
     @timeout.setter
-    def timeout(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout", value)
 
 
 @pulumi.input_type
 class _CheckState:
     def __init__(__self__, *,
-                 alert_sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_metrics_only: Optional[pulumi.Input[_builtins.bool]] = None,
-                 channels: Optional[pulumi.Input['CheckChannelsArgs']] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.int]] = None,
-                 job: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 probes: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 settings: Optional[pulumi.Input['CheckSettingsArgs']] = None,
-                 target: Optional[pulumi.Input[_builtins.str]] = None,
-                 tenant_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 timeout: Optional[pulumi.Input[_builtins.int]] = None):
+                 alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 channels: pulumi.Input[Optional['CheckChannelsArgs']] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.int]] = None,
+                 job: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 probes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 settings: pulumi.Input[Optional['CheckSettingsArgs']] = None,
+                 target: pulumi.Input[Optional[_builtins.str]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering Check resources.
 
@@ -277,158 +277,158 @@ class _CheckState:
 
     @_builtins.property
     @pulumi.getter(name="alertSensitivity")
-    def alert_sensitivity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         """
         return pulumi.get(self, "alert_sensitivity")
 
     @alert_sensitivity.setter
-    def alert_sensitivity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_sensitivity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_sensitivity", value)
 
     @_builtins.property
     @pulumi.getter(name="basicMetricsOnly")
-    def basic_metrics_only(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def basic_metrics_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         """
         return pulumi.get(self, "basic_metrics_only")
 
     @basic_metrics_only.setter
-    def basic_metrics_only(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def basic_metrics_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "basic_metrics_only", value)
 
     @_builtins.property
     @pulumi.getter
-    def channels(self) -> Optional[pulumi.Input['CheckChannelsArgs']]:
+    def channels(self) -> pulumi.Input[Optional['CheckChannelsArgs']]:
         """
         Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
         """
         return pulumi.get(self, "channels")
 
     @channels.setter
-    def channels(self, value: Optional[pulumi.Input['CheckChannelsArgs']]):
+    def channels(self, value: pulumi.Input[Optional['CheckChannelsArgs']]):
         pulumi.set(self, "channels", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable the check. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the Grafana folder to associate the check with.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def frequency(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter
-    def job(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def job(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name used for job label.
         """
         return pulumi.get(self, "job")
 
     @job.setter
-    def job(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def job(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "job", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def probes(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def probes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         List of probe location IDs where this target will be checked from.
         """
         return pulumi.get(self, "probes")
 
     @probes.setter
-    def probes(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def probes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "probes", value)
 
     @_builtins.property
     @pulumi.getter
-    def settings(self) -> Optional[pulumi.Input['CheckSettingsArgs']]:
+    def settings(self) -> pulumi.Input[Optional['CheckSettingsArgs']]:
         """
         Check settings. Should contain exactly one nested block.
         """
         return pulumi.get(self, "settings")
 
     @settings.setter
-    def settings(self, value: Optional[pulumi.Input['CheckSettingsArgs']]):
+    def settings(self, value: pulumi.Input[Optional['CheckSettingsArgs']]):
         pulumi.set(self, "settings", value)
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Hostname to ping.
         """
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def target(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def tenant_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The tenant ID of the check.
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def tenant_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tenant_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def timeout(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         return pulumi.get(self, "timeout")
 
     @timeout.setter
-    def timeout(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout", value)
 
 
@@ -438,18 +438,18 @@ class Check(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_metrics_only: Optional[pulumi.Input[_builtins.bool]] = None,
-                 channels: Optional[pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict']]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.int]] = None,
-                 job: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 probes: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 settings: Optional[pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict']]] = None,
-                 target: Optional[pulumi.Input[_builtins.str]] = None,
-                 timeout: Optional[pulumi.Input[_builtins.int]] = None,
+                 alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 channels: pulumi.Input[Optional[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.int]] = None,
+                 job: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 probes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 settings: pulumi.Input[Optional[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']]] = None,
+                 target: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Synthetic Monitoring checks are tests that run on selected probes at defined
@@ -469,7 +469,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         dns = grafana.syntheticmonitoring.Check("dns",
             job="DNS Defaults",
             target="grafana.com",
@@ -490,7 +490,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         dns = grafana.syntheticmonitoring.Check("dns",
             job="DNS Updated",
             target="grafana.net",
@@ -536,7 +536,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Defaults",
             target="https://grafana.com",
@@ -557,7 +557,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Defaults",
             target="https://grafana.org",
@@ -652,7 +652,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Secret Manager",
             target="https://api.example.com",
@@ -693,7 +693,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ping = grafana.syntheticmonitoring.Check("ping",
             job="Ping Defaults",
             target="grafana.com",
@@ -714,7 +714,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ping = grafana.syntheticmonitoring.Check("ping",
             job="Ping Updated",
             target="grafana.net",
@@ -742,7 +742,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         tcp = grafana.syntheticmonitoring.Check("tcp",
             job="TCP Defaults",
             target="grafana.com:80",
@@ -763,7 +763,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         tcp = grafana.syntheticmonitoring.Check("tcp",
             job="TCP Defaults",
             target="grafana.com:443",
@@ -832,7 +832,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         traceroute = grafana.syntheticmonitoring.Check("traceroute",
             job="Traceroute defaults",
             target="grafana.com",
@@ -855,7 +855,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         traceroute = grafana.syntheticmonitoring.Check("traceroute",
             job="Traceroute complex",
             target="grafana.net",
@@ -889,14 +889,14 @@ class Check(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
-        :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
+        :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
         :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[_builtins.str] job: Name used for job label.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
-        :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict']] settings: Check settings. Should contain exactly one nested block.
+        :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
         :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
@@ -924,7 +924,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         dns = grafana.syntheticmonitoring.Check("dns",
             job="DNS Defaults",
             target="grafana.com",
@@ -945,7 +945,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         dns = grafana.syntheticmonitoring.Check("dns",
             job="DNS Updated",
             target="grafana.net",
@@ -991,7 +991,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Defaults",
             target="https://grafana.com",
@@ -1012,7 +1012,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Defaults",
             target="https://grafana.org",
@@ -1107,7 +1107,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         http = grafana.syntheticmonitoring.Check("http",
             job="HTTP Secret Manager",
             target="https://api.example.com",
@@ -1148,7 +1148,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ping = grafana.syntheticmonitoring.Check("ping",
             job="Ping Defaults",
             target="grafana.com",
@@ -1169,7 +1169,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         ping = grafana.syntheticmonitoring.Check("ping",
             job="Ping Updated",
             target="grafana.net",
@@ -1197,7 +1197,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         tcp = grafana.syntheticmonitoring.Check("tcp",
             job="TCP Defaults",
             target="grafana.com:80",
@@ -1218,7 +1218,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         tcp = grafana.syntheticmonitoring.Check("tcp",
             job="TCP Defaults",
             target="grafana.com:443",
@@ -1287,7 +1287,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         traceroute = grafana.syntheticmonitoring.Check("traceroute",
             job="Traceroute defaults",
             target="grafana.com",
@@ -1310,7 +1310,7 @@ class Check(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        main = grafana.syntheticMonitoring.get_probes()
+        main = grafana.syntheticmonitoring.get_probes()
         traceroute = grafana.syntheticmonitoring.Check("traceroute",
             job="Traceroute complex",
             target="grafana.net",
@@ -1355,18 +1355,18 @@ class Check(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_metrics_only: Optional[pulumi.Input[_builtins.bool]] = None,
-                 channels: Optional[pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict']]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.int]] = None,
-                 job: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 probes: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-                 settings: Optional[pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict']]] = None,
-                 target: Optional[pulumi.Input[_builtins.str]] = None,
-                 timeout: Optional[pulumi.Input[_builtins.int]] = None,
+                 alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 channels: pulumi.Input[Optional[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.int]] = None,
+                 job: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 probes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 settings: pulumi.Input[Optional[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']]] = None,
+                 target: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1407,19 +1407,19 @@ class Check(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alert_sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-            basic_metrics_only: Optional[pulumi.Input[_builtins.bool]] = None,
-            channels: Optional[pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict']]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            frequency: Optional[pulumi.Input[_builtins.int]] = None,
-            job: Optional[pulumi.Input[_builtins.str]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            probes: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
-            settings: Optional[pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict']]] = None,
-            target: Optional[pulumi.Input[_builtins.str]] = None,
-            tenant_id: Optional[pulumi.Input[_builtins.int]] = None,
-            timeout: Optional[pulumi.Input[_builtins.int]] = None) -> 'Check':
+            alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+            basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            channels: pulumi.Input[Optional[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            frequency: pulumi.Input[Optional[_builtins.int]] = None,
+            job: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            probes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            settings: pulumi.Input[Optional[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']]] = None,
+            target: pulumi.Input[Optional[_builtins.str]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.int]] = None,
+            timeout: pulumi.Input[Optional[_builtins.int]] = None) -> 'Check':
         """
         Get an existing Check resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1429,14 +1429,14 @@ class Check(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
-        :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
+        :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
         :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
         :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[_builtins.str] job: Name used for job label.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
-        :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict']] settings: Check settings. Should contain exactly one nested block.
+        :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
         :param pulumi.Input[_builtins.int] tenant_id: The tenant ID of the check.
         :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
@@ -1459,6 +1459,38 @@ class Check(pulumi.CustomResource):
         __props__.__dict__["tenant_id"] = tenant_id
         __props__.__dict__["timeout"] = timeout
         return Check(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alert_sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+            basic_metrics_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            channels: pulumi.Input[Optional[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            frequency: pulumi.Input[Optional[_builtins.int]] = None,
+            job: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            probes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+            settings: pulumi.Input[Optional[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']]] = None,
+            target: pulumi.Input[Optional[_builtins.str]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.int]] = None,
+            timeout: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertSensitivity"] = alert_sensitivity
+        __props__["basicMetricsOnly"] = basic_metrics_only
+        __props__["channels"] = channels
+        __props__["enabled"] = enabled
+        __props__["folderUid"] = folder_uid
+        __props__["frequency"] = frequency
+        __props__["job"] = job
+        __props__["labels"] = labels
+        __props__["probes"] = probes
+        __props__["settings"] = settings
+        __props__["target"] = target
+        __props__["tenantId"] = tenant_id
+        __props__["timeout"] = timeout
+        return pulumi.runtime.exists_resource(None, 'grafana:syntheticMonitoring/check:Check', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertSensitivity")

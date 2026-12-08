@@ -22,7 +22,7 @@ class OrgMemberArgs:
                  org: pulumi.Input[_builtins.str],
                  role: pulumi.Input[_builtins.str],
                  user: pulumi.Input[_builtins.str],
-                 receive_billing_emails: Optional[pulumi.Input[_builtins.bool]] = None):
+                 receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a OrgMember resource.
 
@@ -75,24 +75,24 @@ class OrgMemberArgs:
 
     @_builtins.property
     @pulumi.getter(name="receiveBillingEmails")
-    def receive_billing_emails(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def receive_billing_emails(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the user should receive billing emails.
         """
         return pulumi.get(self, "receive_billing_emails")
 
     @receive_billing_emails.setter
-    def receive_billing_emails(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def receive_billing_emails(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "receive_billing_emails", value)
 
 
 @pulumi.input_type
 class _OrgMemberState:
     def __init__(__self__, *,
-                 org: Optional[pulumi.Input[_builtins.str]] = None,
-                 receive_billing_emails: Optional[pulumi.Input[_builtins.bool]] = None,
-                 role: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None):
+                 org: pulumi.Input[Optional[_builtins.str]] = None,
+                 receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OrgMember resources.
 
@@ -112,50 +112,50 @@ class _OrgMemberState:
 
     @_builtins.property
     @pulumi.getter
-    def org(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slug or ID of the organization.
         """
         return pulumi.get(self, "org")
 
     @org.setter
-    def org(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org", value)
 
     @_builtins.property
     @pulumi.getter(name="receiveBillingEmails")
-    def receive_billing_emails(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def receive_billing_emails(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the user should receive billing emails.
         """
         return pulumi.get(self, "receive_billing_emails")
 
     @receive_billing_emails.setter
-    def receive_billing_emails(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def receive_billing_emails(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "receive_billing_emails", value)
 
     @_builtins.property
     @pulumi.getter
-    def role(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The role to assign to the user in the organization.
         """
         return pulumi.get(self, "role")
 
     @role.setter
-    def role(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "role", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username or ID of the user to add to the org's members.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
@@ -165,10 +165,10 @@ class OrgMember(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org: Optional[pulumi.Input[_builtins.str]] = None,
-                 receive_billing_emails: Optional[pulumi.Input[_builtins.bool]] = None,
-                 role: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None,
+                 org: pulumi.Input[Optional[_builtins.str]] = None,
+                 receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages the membership of a user in an organization.
@@ -218,10 +218,10 @@ class OrgMember(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org: Optional[pulumi.Input[_builtins.str]] = None,
-                 receive_billing_emails: Optional[pulumi.Input[_builtins.bool]] = None,
-                 role: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None,
+                 org: pulumi.Input[Optional[_builtins.str]] = None,
+                 receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -251,10 +251,10 @@ class OrgMember(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            org: Optional[pulumi.Input[_builtins.str]] = None,
-            receive_billing_emails: Optional[pulumi.Input[_builtins.bool]] = None,
-            role: Optional[pulumi.Input[_builtins.str]] = None,
-            user: Optional[pulumi.Input[_builtins.str]] = None) -> 'OrgMember':
+            org: pulumi.Input[Optional[_builtins.str]] = None,
+            receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None,
+            role: pulumi.Input[Optional[_builtins.str]] = None,
+            user: pulumi.Input[Optional[_builtins.str]] = None) -> 'OrgMember':
         """
         Get an existing OrgMember resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -276,6 +276,20 @@ class OrgMember(pulumi.CustomResource):
         __props__.__dict__["role"] = role
         __props__.__dict__["user"] = user
         return OrgMember(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            org: pulumi.Input[Optional[_builtins.str]] = None,
+            receive_billing_emails: pulumi.Input[Optional[_builtins.bool]] = None,
+            role: pulumi.Input[Optional[_builtins.str]] = None,
+            user: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["org"] = org
+        __props__["receiveBillingEmails"] = receive_billing_emails
+        __props__["role"] = role
+        __props__["user"] = user
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/orgMember:OrgMember', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

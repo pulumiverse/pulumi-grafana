@@ -91,6 +91,17 @@ export class CustomField extends pulumi.CustomResource {
         return new CustomField(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing CustomField resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: CustomFieldState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:incident/customField:CustomField", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:incident/customField:CustomField';
 
@@ -200,43 +211,43 @@ export interface CustomFieldState {
     /**
      * Whether the custom field is archived. Archived fields can't be used on new incidents, but incidents that already use them keep their values. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * The color of the custom field, as a CSS color such as `#FF5286`.
      */
-    color?: pulumi.Input<string>;
+    color?: pulumi.Input<string | undefined>;
     /**
      * A description of what the custom field records.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the icon shown for the custom field.
      */
-    icon?: pulumi.Input<string>;
+    icon?: pulumi.Input<string | undefined>;
     /**
      * The display name of the custom field, for example `Affected team`.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
      */
-    required?: pulumi.Input<boolean>;
+    required?: pulumi.Input<boolean | undefined>;
     /**
      * The UUIDs of the select options, keyed by the option value.
      */
-    selectOptionIds?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    selectOptionIds?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
      */
-    selectOptions?: pulumi.Input<pulumi.Input<inputs.incident.CustomFieldSelectOption>[]>;
+    selectOptions?: pulumi.Input<pulumi.Input<inputs.incident.CustomFieldSelectOption>[] | undefined>;
     /**
      * The slug of the custom field, used to search for it and to reference it as a metric. Up to 63 letters, digits and underscores, starting and ending with a letter. It must be unique among the organization's incident custom fields, archived ones included.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
     /**
      * The type of the custom field. One of `string`, `single-select`, `multi-select`, `number`, `bool` (shown as Yes/No) or `date` (shown as Date & time). Changing it forces a new custom field to be created, which fails if any incident has a value for the field. `createBeforeDestroy` cannot be used, because the new field would conflict with the old one's slug.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -246,31 +257,31 @@ export interface CustomFieldArgs {
     /**
      * Whether the custom field is archived. Archived fields can't be used on new incidents, but incidents that already use them keep their values. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * The color of the custom field, as a CSS color such as `#FF5286`.
      */
-    color?: pulumi.Input<string>;
+    color?: pulumi.Input<string | undefined>;
     /**
      * A description of what the custom field records.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the icon shown for the custom field.
      */
-    icon?: pulumi.Input<string>;
+    icon?: pulumi.Input<string | undefined>;
     /**
      * The display name of the custom field, for example `Affected team`.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
      */
-    required?: pulumi.Input<boolean>;
+    required?: pulumi.Input<boolean | undefined>;
     /**
      * An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
      */
-    selectOptions?: pulumi.Input<pulumi.Input<inputs.incident.CustomFieldSelectOption>[]>;
+    selectOptions?: pulumi.Input<pulumi.Input<inputs.incident.CustomFieldSelectOption>[] | undefined>;
     /**
      * The slug of the custom field, used to search for it and to reference it as a metric. Up to 63 letters, digits and underscores, starting and ending with a letter. It must be unique among the organization's incident custom fields, archived ones included.
      */

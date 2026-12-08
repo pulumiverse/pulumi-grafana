@@ -135,7 +135,7 @@ def get_organization(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         viewers=pulumi.get(__ret__, 'viewers'))
-def get_organization_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_organization_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)

@@ -69,6 +69,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         /// </summary>
         [Output("autoIncrementVersion")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Output<bool?> AutoIncrementVersion { get; private set; } = null!;
 
         /// <summary>
@@ -129,6 +130,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Version of the role. The server manages this automatically.
         /// </summary>
         [Output("version")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Output<int> Version { get; private set; } = null!;
 
 
@@ -186,6 +188,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         /// </summary>
         [Input("autoIncrementVersion")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Input<bool>? AutoIncrementVersion { get; set; }
 
         /// <summary>
@@ -252,6 +255,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Version of the role. The server manages this automatically.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Input<int>? Version { get; set; }
 
         public RoleArgs()
@@ -266,6 +270,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         /// </summary>
         [Input("autoIncrementVersion")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Input<bool>? AutoIncrementVersion { get; set; }
 
         /// <summary>
@@ -332,6 +337,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// Version of the role. The server manages this automatically.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public Input<int>? Version { get; set; }
 
         public RoleState()

@@ -71,16 +71,16 @@ namespace Pulumiverse.Grafana.K6
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["completeScheduleInfo"] = 
+        ///         ["completeScheduleInfo"] = new Dictionary&lt;string, object?&gt;
         ///         {
-        ///             { "id", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id) },
-        ///             { "loadTestId", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId) },
-        ///             { "starts", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts) },
-        ///             { "deactivated", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated) },
-        ///             { "nextRun", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun) },
-        ///             { "createdBy", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy) },
-        ///             { "recurrenceRule", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule) },
-        ///             { "cron", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron) },
+        ///             ["id"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id),
+        ///             ["loadTestId"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId),
+        ///             ["starts"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts),
+        ///             ["deactivated"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated),
+        ///             ["nextRun"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun),
+        ///             ["createdBy"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy),
+        ///             ["recurrenceRule"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule),
+        ///             ["cron"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron),
         ///         },
         ///     };
         /// });
@@ -148,16 +148,16 @@ namespace Pulumiverse.Grafana.K6
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["completeScheduleInfo"] = 
+        ///         ["completeScheduleInfo"] = new Dictionary&lt;string, object?&gt;
         ///         {
-        ///             { "id", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id) },
-        ///             { "loadTestId", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId) },
-        ///             { "starts", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts) },
-        ///             { "deactivated", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated) },
-        ///             { "nextRun", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun) },
-        ///             { "createdBy", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy) },
-        ///             { "recurrenceRule", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule) },
-        ///             { "cron", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron) },
+        ///             ["id"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id),
+        ///             ["loadTestId"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId),
+        ///             ["starts"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts),
+        ///             ["deactivated"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated),
+        ///             ["nextRun"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun),
+        ///             ["createdBy"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy),
+        ///             ["recurrenceRule"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule),
+        ///             ["cron"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron),
         ///         },
         ///     };
         /// });
@@ -225,16 +225,16 @@ namespace Pulumiverse.Grafana.K6
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["completeScheduleInfo"] = 
+        ///         ["completeScheduleInfo"] = new Dictionary&lt;string, object?&gt;
         ///         {
-        ///             { "id", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id) },
-        ///             { "loadTestId", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId) },
-        ///             { "starts", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts) },
-        ///             { "deactivated", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated) },
-        ///             { "nextRun", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun) },
-        ///             { "createdBy", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy) },
-        ///             { "recurrenceRule", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule) },
-        ///             { "cron", fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron) },
+        ///             ["id"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Id),
+        ///             ["loadTestId"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.LoadTestId),
+        ///             ["starts"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Starts),
+        ///             ["deactivated"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Deactivated),
+        ///             ["nextRun"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.NextRun),
+        ///             ["createdBy"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.CreatedBy),
+        ///             ["recurrenceRule"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.RecurrenceRule),
+        ///             ["cron"] = fromLoadTest.Apply(getScheduleResult =&gt; getScheduleResult.Cron),
         ///         },
         ///     };
         /// });

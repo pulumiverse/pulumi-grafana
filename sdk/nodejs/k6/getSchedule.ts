@@ -41,12 +41,12 @@ import * as utilities from "../utilities";
  *     loadTestId: scheduleLoadTest.id,
  * });
  * export const completeScheduleInfo = {
- *     id: fromLoadTest.apply(fromLoadTest => fromLoadTest.id),
- *     loadTestId: fromLoadTest.apply(fromLoadTest => fromLoadTest.loadTestId),
- *     starts: fromLoadTest.apply(fromLoadTest => fromLoadTest.starts),
- *     deactivated: fromLoadTest.apply(fromLoadTest => fromLoadTest.deactivated),
- *     nextRun: fromLoadTest.apply(fromLoadTest => fromLoadTest.nextRun),
- *     createdBy: fromLoadTest.apply(fromLoadTest => fromLoadTest.createdBy),
+ *     id: fromLoadTest.id,
+ *     loadTestId: fromLoadTest.loadTestId,
+ *     starts: fromLoadTest.starts,
+ *     deactivated: fromLoadTest.deactivated,
+ *     nextRun: fromLoadTest.nextRun,
+ *     createdBy: fromLoadTest.createdBy,
  *     recurrenceRule: fromLoadTest.apply(fromLoadTest => fromLoadTest.recurrenceRule),
  *     cron: fromLoadTest.apply(fromLoadTest => fromLoadTest.cron),
  * };
@@ -151,12 +151,12 @@ export interface GetScheduleResult {
  *     loadTestId: scheduleLoadTest.id,
  * });
  * export const completeScheduleInfo = {
- *     id: fromLoadTest.apply(fromLoadTest => fromLoadTest.id),
- *     loadTestId: fromLoadTest.apply(fromLoadTest => fromLoadTest.loadTestId),
- *     starts: fromLoadTest.apply(fromLoadTest => fromLoadTest.starts),
- *     deactivated: fromLoadTest.apply(fromLoadTest => fromLoadTest.deactivated),
- *     nextRun: fromLoadTest.apply(fromLoadTest => fromLoadTest.nextRun),
- *     createdBy: fromLoadTest.apply(fromLoadTest => fromLoadTest.createdBy),
+ *     id: fromLoadTest.id,
+ *     loadTestId: fromLoadTest.loadTestId,
+ *     starts: fromLoadTest.starts,
+ *     deactivated: fromLoadTest.deactivated,
+ *     nextRun: fromLoadTest.nextRun,
+ *     createdBy: fromLoadTest.createdBy,
  *     recurrenceRule: fromLoadTest.apply(fromLoadTest => fromLoadTest.recurrenceRule),
  *     cron: fromLoadTest.apply(fromLoadTest => fromLoadTest.cron),
  * };
@@ -178,7 +178,7 @@ export interface GetScheduleOutputArgs {
     /**
      * The cron schedule to trigger the test periodically. If null, the test will run only once on the 'starts' date.
      */
-    cron?: pulumi.Input<inputs.k6.GetScheduleCronArgs>;
+    cron?: pulumi.Input<inputs.k6.GetScheduleCronArgs | undefined>;
     /**
      * The identifier of the load test to retrieve the schedule for.
      */
@@ -186,5 +186,5 @@ export interface GetScheduleOutputArgs {
     /**
      * The schedule recurrence settings. If null, the test will run only once on the starts date.
      */
-    recurrenceRule?: pulumi.Input<inputs.k6.GetScheduleRecurrenceRuleArgs>;
+    recurrenceRule?: pulumi.Input<inputs.k6.GetScheduleRecurrenceRuleArgs | undefined>;
 }

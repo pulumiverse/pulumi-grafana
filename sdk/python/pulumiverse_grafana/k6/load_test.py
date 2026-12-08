@@ -21,9 +21,9 @@ class LoadTestArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
                  script: pulumi.Input[_builtins.str],
-                 baseline_test_run_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a LoadTest resource.
 
@@ -72,51 +72,51 @@ class LoadTestArgs:
     @_builtins.property
     @pulumi.getter(name="baselineTestRunId")
     @_utilities.deprecated("""Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.""")
-    def baseline_test_run_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def baseline_test_run_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of a baseline test run used for results comparison.
         """
         return pulumi.get(self, "baseline_test_run_id")
 
     @baseline_test_run_id.setter
-    def baseline_test_run_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def baseline_test_run_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "baseline_test_run_id", value)
 
     @_builtins.property
     @pulumi.getter(name="k6Version")
-    def k6_version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of the k6 version used to run the test. If not set, the test is pinned at creation to the current default major version established by Grafana Cloud. Example: 2
         """
         return pulumi.get(self, "k6_version")
 
     @k6_version.setter
-    def k6_version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly identifier of the load test.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _LoadTestState:
     def __init__(__self__, *,
-                 baseline_test_run_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 created: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 script: Optional[pulumi.Input[_builtins.str]] = None,
-                 updated: Optional[pulumi.Input[_builtins.str]] = None):
+                 baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 created: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 script: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering LoadTest resources.
 
@@ -149,86 +149,86 @@ class _LoadTestState:
     @_builtins.property
     @pulumi.getter(name="baselineTestRunId")
     @_utilities.deprecated("""Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.""")
-    def baseline_test_run_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def baseline_test_run_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of a baseline test run used for results comparison.
         """
         return pulumi.get(self, "baseline_test_run_id")
 
     @baseline_test_run_id.setter
-    def baseline_test_run_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def baseline_test_run_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "baseline_test_run_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def created(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The date when the load test was created.
         """
         return pulumi.get(self, "created")
 
     @created.setter
-    def created(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created", value)
 
     @_builtins.property
     @pulumi.getter(name="k6Version")
-    def k6_version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of the k6 version used to run the test. If not set, the test is pinned at creation to the current default major version established by Grafana Cloud. Example: 2
         """
         return pulumi.get(self, "k6_version")
 
     @k6_version.setter
-    def k6_version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly identifier of the load test.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier of the project this load test belongs to.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def script(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def script(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The k6 test script content. Can be provided inline or via the `file()` function.
         """
         return pulumi.get(self, "script")
 
     @script.setter
-    def script(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def script(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "script", value)
 
     @_builtins.property
     @pulumi.getter
-    def updated(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def updated(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The date when the load test was last updated.
         """
         return pulumi.get(self, "updated")
 
     @updated.setter
-    def updated(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def updated(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated", value)
 
 
@@ -238,11 +238,11 @@ class LoadTest(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 baseline_test_run_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 script: Optional[pulumi.Input[_builtins.str]] = None,
+                 baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 script: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a k6 load test.
@@ -325,11 +325,11 @@ class LoadTest(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 baseline_test_run_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 script: Optional[pulumi.Input[_builtins.str]] = None,
+                 baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 script: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -360,13 +360,13 @@ class LoadTest(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            baseline_test_run_id: Optional[pulumi.Input[_builtins.str]] = None,
-            created: Optional[pulumi.Input[_builtins.str]] = None,
-            k6_version: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            script: Optional[pulumi.Input[_builtins.str]] = None,
-            updated: Optional[pulumi.Input[_builtins.str]] = None) -> 'LoadTest':
+            baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            script: pulumi.Input[Optional[_builtins.str]] = None,
+            updated: pulumi.Input[Optional[_builtins.str]] = None) -> 'LoadTest':
         """
         Get an existing LoadTest resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -394,6 +394,26 @@ class LoadTest(pulumi.CustomResource):
         __props__.__dict__["script"] = script
         __props__.__dict__["updated"] = updated
         return LoadTest(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            baseline_test_run_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_version: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            script: pulumi.Input[Optional[_builtins.str]] = None,
+            updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["baselineTestRunId"] = baseline_test_run_id
+        __props__["created"] = created
+        __props__["k6Version"] = k6_version
+        __props__["name"] = name
+        __props__["projectId"] = project_id
+        __props__["script"] = script
+        __props__["updated"] = updated
+        return pulumi.runtime.exists_resource(None, 'grafana:k6/loadTest:LoadTest', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="baselineTestRunId")

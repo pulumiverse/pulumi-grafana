@@ -21,9 +21,9 @@ class UserNotificationRuleArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
                  user_id: pulumi.Input[_builtins.str],
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None):
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a UserNotificationRule resource.
 
@@ -68,49 +68,49 @@ class UserNotificationRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def important(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Boolean value which indicates if a rule is “important”
         """
         return pulumi.get(self, "important")
 
     @important.setter
-    def important(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def important(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "important", value)
 
     @_builtins.property
     @pulumi.getter
-    def position(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
         """
         return pulumi.get(self, "position")
 
     @position.setter
-    def position(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
 
 
 @pulumi.input_type
 class _UserNotificationRuleState:
     def __init__(__self__, *,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering UserNotificationRule resources.
 
@@ -133,62 +133,62 @@ class _UserNotificationRuleState:
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def important(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Boolean value which indicates if a rule is “important”
         """
         return pulumi.get(self, "important")
 
     @important.setter
-    def important(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def important(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "important", value)
 
     @_builtins.property
     @pulumi.getter
-    def position(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
         """
         return pulumi.get(self, "position")
 
     @position.setter
-    def position(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User ID
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -198,11 +198,11 @@ class UserNotificationRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
@@ -216,7 +216,7 @@ class UserNotificationRule(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        my_user = grafana.onCall.get_user(username="my_username")
+        my_user = grafana.oncall.get_user(username="my_username")
         my_user_step1 = grafana.oncall.UserNotificationRule("my_user_step_1",
             user_id=my_user.id,
             position=0,
@@ -290,7 +290,7 @@ class UserNotificationRule(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        my_user = grafana.onCall.get_user(username="my_username")
+        my_user = grafana.oncall.get_user(username="my_username")
         my_user_step1 = grafana.oncall.UserNotificationRule("my_user_step_1",
             user_id=my_user.id,
             position=0,
@@ -353,11 +353,11 @@ class UserNotificationRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -386,11 +386,11 @@ class UserNotificationRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            duration: Optional[pulumi.Input[_builtins.int]] = None,
-            important: Optional[pulumi.Input[_builtins.bool]] = None,
-            position: Optional[pulumi.Input[_builtins.int]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None,
-            user_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'UserNotificationRule':
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            important: pulumi.Input[Optional[_builtins.bool]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            user_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'UserNotificationRule':
         """
         Get an existing UserNotificationRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -414,6 +414,22 @@ class UserNotificationRule(pulumi.CustomResource):
         __props__.__dict__["type"] = type
         __props__.__dict__["user_id"] = user_id
         return UserNotificationRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            important: pulumi.Input[Optional[_builtins.bool]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            user_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["duration"] = duration
+        __props__["important"] = important
+        __props__["position"] = position
+        __props__["type"] = type
+        __props__["userId"] = user_id
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/userNotificationRule:UserNotificationRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

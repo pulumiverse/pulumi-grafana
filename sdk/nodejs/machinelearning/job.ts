@@ -193,6 +193,17 @@ export class Job extends pulumi.CustomResource {
         return new Job(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Job resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: JobState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:machineLearning/job:Job", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:machineLearning/job:Job';
 
@@ -314,47 +325,47 @@ export interface JobState {
     /**
      * An object representing the custom labels added on the forecast.
      */
-    customLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    customLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
      */
-    datasourceType?: pulumi.Input<string>;
+    datasourceType?: pulumi.Input<string | undefined>;
     /**
      * The uid of the datasource to query.
      */
-    datasourceUid?: pulumi.Input<string>;
+    datasourceUid?: pulumi.Input<string | undefined>;
     /**
      * A description of the job.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * A list of holiday IDs or names to take into account when training the model.
      */
-    holidays?: pulumi.Input<pulumi.Input<string>[]>;
+    holidays?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The hyperparameters used to fine tune the algorithm. See https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/forecasts/models/ for the full list of available hyperparameters.
      */
-    hyperParams?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    hyperParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The data interval in seconds to train the data on.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The metric used to query the job results.
      */
-    metric?: pulumi.Input<string>;
+    metric?: pulumi.Input<string | undefined>;
     /**
      * The name of the job.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * An object representing the query params to query Grafana with.
      */
-    queryParams?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    queryParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The data interval in seconds to train the data on.
      */
-    trainingWindow?: pulumi.Input<number>;
+    trainingWindow?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -364,7 +375,7 @@ export interface JobArgs {
     /**
      * An object representing the custom labels added on the forecast.
      */
-    customLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    customLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
      */
@@ -376,19 +387,19 @@ export interface JobArgs {
     /**
      * A description of the job.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * A list of holiday IDs or names to take into account when training the model.
      */
-    holidays?: pulumi.Input<pulumi.Input<string>[]>;
+    holidays?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The hyperparameters used to fine tune the algorithm. See https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/forecasts/models/ for the full list of available hyperparameters.
      */
-    hyperParams?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    hyperParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The data interval in seconds to train the data on.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The metric used to query the job results.
      */
@@ -396,7 +407,7 @@ export interface JobArgs {
     /**
      * The name of the job.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * An object representing the query params to query Grafana with.
      */
@@ -404,5 +415,5 @@ export interface JobArgs {
     /**
      * The data interval in seconds to train the data on.
      */
-    trainingWindow?: pulumi.Input<number>;
+    trainingWindow?: pulumi.Input<number | undefined>;
 }

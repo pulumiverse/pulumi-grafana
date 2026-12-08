@@ -58,8 +58,8 @@ class TeamAccessManagementArgs:
 @pulumi.input_type
 class _TeamAccessManagementState:
     def __init__(__self__, *,
-                 is_sharing_resources_to_all: Optional[pulumi.Input[_builtins.bool]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 is_sharing_resources_to_all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering TeamAccessManagement resources.
 
@@ -73,26 +73,26 @@ class _TeamAccessManagementState:
 
     @_builtins.property
     @pulumi.getter(name="isSharingResourcesToAll")
-    def is_sharing_resources_to_all(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_sharing_resources_to_all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the team's resources are visible to all users (`true`), or only to team members and admins (`false`).
         """
         return pulumi.get(self, "is_sharing_resources_to_all")
 
     @is_sharing_resources_to_all.setter
-    def is_sharing_resources_to_all(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_sharing_resources_to_all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_sharing_resources_to_all", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team, for example from the `on_call_get_team` data source.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
 
@@ -102,8 +102,8 @@ class TeamAccessManagement(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 is_sharing_resources_to_all: Optional[pulumi.Input[_builtins.bool]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 is_sharing_resources_to_all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages the Team Access Management setting of a Grafana OnCall team.
@@ -121,7 +121,7 @@ class TeamAccessManagement(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         example_team = grafana.oss.Team("example", name="Example team")
-        example = grafana.onCall.get_team_output(name=example_team.name)
+        example = grafana.oncall.get_team_output(name=example_team.name)
         # Restrict the team's OnCall resources to team members and admins
         example_team_access_management = grafana.oncall.TeamAccessManagement("example",
             team_id=example.id,
@@ -162,7 +162,7 @@ class TeamAccessManagement(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         example_team = grafana.oss.Team("example", name="Example team")
-        example = grafana.onCall.get_team_output(name=example_team.name)
+        example = grafana.oncall.get_team_output(name=example_team.name)
         # Restrict the team's OnCall resources to team members and admins
         example_team_access_management = grafana.oncall.TeamAccessManagement("example",
             team_id=example.id,
@@ -191,8 +191,8 @@ class TeamAccessManagement(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 is_sharing_resources_to_all: Optional[pulumi.Input[_builtins.bool]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 is_sharing_resources_to_all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -218,8 +218,8 @@ class TeamAccessManagement(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            is_sharing_resources_to_all: Optional[pulumi.Input[_builtins.bool]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'TeamAccessManagement':
+            is_sharing_resources_to_all: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'TeamAccessManagement':
         """
         Get an existing TeamAccessManagement resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -237,6 +237,16 @@ class TeamAccessManagement(pulumi.CustomResource):
         __props__.__dict__["is_sharing_resources_to_all"] = is_sharing_resources_to_all
         __props__.__dict__["team_id"] = team_id
         return TeamAccessManagement(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            is_sharing_resources_to_all: pulumi.Input[Optional[_builtins.bool]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["isSharingResourcesToAll"] = is_sharing_resources_to_all
+        __props__["teamId"] = team_id
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/teamAccessManagement:TeamAccessManagement', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="isSharingResourcesToAll")

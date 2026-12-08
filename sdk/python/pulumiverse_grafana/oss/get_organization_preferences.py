@@ -139,7 +139,7 @@ def get_organization_preferences(org_id: Optional[_builtins.str] = None,
         theme=pulumi.get(__ret__, 'theme'),
         timezone=pulumi.get(__ret__, 'timezone'),
         week_start=pulumi.get(__ret__, 'week_start'))
-def get_organization_preferences_output(org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_organization_preferences_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationPreferencesResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)

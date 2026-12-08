@@ -49,7 +49,7 @@ namespace Pulumiverse.Grafana.MachineLearning
     ///             Sensitivity = 0.5,
     ///             Config = new Grafana.MachineLearning.Inputs.OutlierDetectorAlgorithmConfigArgs
     ///             {
-    ///                 Epsilon = 1,
+    ///                 Epsilon = 1.0,
     ///             },
     ///         },
     ///     });

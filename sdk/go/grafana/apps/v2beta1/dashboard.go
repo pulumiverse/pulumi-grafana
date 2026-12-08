@@ -39,7 +39,7 @@ import (
 //				"elements":   map[string]interface{}{},
 //				"layout": map[string]interface{}{
 //					"kind": "GridLayout",
-//					"spec": map[string]interface{}{
+//					"spec": map[string][]interface{}{
 //						"items": []interface{}{},
 //					},
 //				},
@@ -47,7 +47,7 @@ import (
 //				"preload":     false,
 //				"annotations": []interface{}{},
 //				"variables":   []interface{}{},
-//				"timeSettings": map[string]interface{}{
+//				"timeSettings": map[string]string{
 //					"timezone": "browser",
 //					"from":     "now-6h",
 //					"to":       "now",
@@ -63,7 +63,7 @@ import (
 //				},
 //				Spec: &appsv2beta1.DashboardSpecArgs{
 //					Title: pulumi.String("Example Dashboard V2"),
-//					Json:  pulumi.String(pulumi.String(json0)),
+//					Json:  pulumi.String(json0),
 //				},
 //			})
 //			if err != nil {
@@ -134,6 +134,12 @@ type DashboardState struct {
 
 func (DashboardState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardState)(nil)).Elem()
+}
+
+// DashboardExists checks whether an existing Dashboard resource with the given ID exists.
+func DashboardExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:apps/v2beta1/dashboard:Dashboard", id, state, "", opts...)
 }
 
 type dashboardArgs struct {

@@ -159,6 +159,17 @@ export class AlertEnrichment extends pulumi.CustomResource {
         return new AlertEnrichment(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AlertEnrichment resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AlertEnrichmentState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment';
 
@@ -222,15 +233,15 @@ export interface AlertEnrichmentState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentSpec | undefined>;
 }
 
 /**
@@ -240,13 +251,13 @@ export interface AlertEnrichmentArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertEnrichmentSpec | undefined>;
 }

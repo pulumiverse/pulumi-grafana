@@ -63,9 +63,9 @@ import (
 //				Uid: loki.Uid,
 //				JsonDataEncoded: tempo.Uid.ApplyT(func(uid string) (pulumi.String, error) {
 //					var _zero pulumi.String
-//					tmpJSON0, err := json.Marshal(map[string]interface{}{
-//						"derivedFields": []map[string]interface{}{
-//							map[string]interface{}{
+//					tmpJSON0, err := json.Marshal(map[string][]map[string]string{
+//						"derivedFields": []map[string]string{
+//							{
 //								"datasourceUid": uid,
 //								"matcherRegex":  "[tT]race_?[iI][dD]\"?[:=]\"?(\\w+)",
 //								"matcherType":   "regex",
@@ -88,7 +88,7 @@ import (
 //				Uid: tempo.Uid,
 //				JsonDataEncoded: loki.Uid.ApplyT(func(uid string) (pulumi.String, error) {
 //					var _zero pulumi.String
-//					tmpJSON1, err := json.Marshal(map[string]interface{}{
+//					tmpJSON1, err := json.Marshal(map[string]map[string]interface{}{
 //						"tracesToLogsV2": map[string]interface{}{
 //							"customQuery":     true,
 //							"datasourceUid":   uid,
@@ -208,6 +208,12 @@ type DataSourceConfigState struct {
 
 func (DataSourceConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataSourceConfigState)(nil)).Elem()
+}
+
+// DataSourceConfigExists checks whether an existing DataSourceConfig resource with the given ID exists.
+func DataSourceConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataSourceConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/dataSourceConfig:DataSourceConfig", id, state, "", opts...)
 }
 
 type dataSourceConfigArgs struct {

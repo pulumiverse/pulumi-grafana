@@ -61,7 +61,7 @@ import (
 //				GithubApp: &assistant.McpServerGithubAppArgs{
 //					AppId:          pulumi.Int(123456),
 //					InstallationId: pulumi.Int(12345678),
-//					PrivateKey:     pulumi.String(pulumi.String(githubAppPrivateKey)),
+//					PrivateKey:     pulumi.String(githubAppPrivateKey),
 //				},
 //			})
 //			if err != nil {
@@ -180,6 +180,12 @@ type McpServerState struct {
 
 func (McpServerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*mcpServerState)(nil)).Elem()
+}
+
+// McpServerExists checks whether an existing McpServer resource with the given ID exists.
+func McpServerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *McpServerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/mcpServer:McpServer", id, state, "", opts...)
 }
 
 type mcpServerArgs struct {

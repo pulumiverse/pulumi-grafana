@@ -22,18 +22,18 @@ __all__ = ['AutomationArgs', 'Automation']
 class AutomationArgs:
     def __init__(__self__, *,
                  prompt: pulumi.Input[_builtins.str],
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 notifications: Optional[pulumi.Input['AutomationNotificationsArgs']] = None,
-                 schedule_cron: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_ends_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
-                 triggers: Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]] = None):
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notifications: pulumi.Input[Optional['AutomationNotificationsArgs']] = None,
+                 schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]] = None):
         """
         The set of arguments for constructing a Automation resource.
 
@@ -91,166 +91,166 @@ class AutomationArgs:
 
     @_builtins.property
     @pulumi.getter(name="contextItems")
-    def context_items(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def context_items(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Context items attached to the prompt, as a JSON array string.
         """
         return pulumi.get(self, "context_items")
 
     @context_items.setter
-    def context_items(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def context_items(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "context_items", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the automation runs on its schedule. Disabled automations can still be run manually.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="executionMode")
-    def execution_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         """
         return pulumi.get(self, "execution_mode")
 
     @execution_mode.setter
-    def execution_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def execution_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "execution_mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Operator labels. Omit or use an empty map to remove managed labels.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly automation name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def notifications(self) -> Optional[pulumi.Input['AutomationNotificationsArgs']]:
+    def notifications(self) -> pulumi.Input[Optional['AutomationNotificationsArgs']]:
         """
         Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
         """
         return pulumi.get(self, "notifications")
 
     @notifications.setter
-    def notifications(self, value: Optional[pulumi.Input['AutomationNotificationsArgs']]):
+    def notifications(self, value: pulumi.Input[Optional['AutomationNotificationsArgs']]):
         pulumi.set(self, "notifications", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleCron")
-    def schedule_cron(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_cron(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
         """
         return pulumi.get(self, "schedule_cron")
 
     @schedule_cron.setter
-    def schedule_cron(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_cron(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_cron", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleEndsAt")
-    def schedule_ends_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_ends_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inclusive schedule deadline in RFC3339 format with second precision. Requires schedule_cron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
         """
         return pulumi.get(self, "schedule_ends_at")
 
     @schedule_ends_at.setter
-    def schedule_ends_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_ends_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_ends_at", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleTimezone")
-    def schedule_timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when schedule_cron is set; absent for manual-only automations.
         """
         return pulumi.get(self, "schedule_timezone")
 
     @schedule_timezone.setter
-    def schedule_timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_timezone", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter
-    def triggers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]:
+    def triggers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]:
         """
         Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
         """
         return pulumi.get(self, "triggers")
 
     @triggers.setter
-    def triggers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]):
+    def triggers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]):
         pulumi.set(self, "triggers", value)
 
 
 @pulumi.input_type
 class _AutomationState:
     def __init__(__self__, *,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 next_run_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 notifications: Optional[pulumi.Input['AutomationNotificationsArgs']] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_cron: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_ends_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
-                 triggers: Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]] = None):
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 next_run_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 notifications: pulumi.Input[Optional['AutomationNotificationsArgs']] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]] = None):
         """
         Input properties used for looking up and filtering Automation resources.
 
@@ -300,170 +300,170 @@ class _AutomationState:
 
     @_builtins.property
     @pulumi.getter(name="contextItems")
-    def context_items(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def context_items(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Context items attached to the prompt, as a JSON array string.
         """
         return pulumi.get(self, "context_items")
 
     @context_items.setter
-    def context_items(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def context_items(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "context_items", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the automation runs on its schedule. Disabled automations can still be run manually.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="executionMode")
-    def execution_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         """
         return pulumi.get(self, "execution_mode")
 
     @execution_mode.setter
-    def execution_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def execution_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "execution_mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Operator labels. Omit or use an empty map to remove managed labels.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly automation name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="nextRunAt")
-    def next_run_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def next_run_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Read-only timestamp calculated by Grafana for the next scheduled run. Refreshed when Terraform reads the automation; absent when there is no enabled schedule or no occurrence before its deadline. This is scheduling information, not confirmation that a run executed.
         """
         return pulumi.get(self, "next_run_at")
 
     @next_run_at.setter
-    def next_run_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def next_run_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "next_run_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def notifications(self) -> Optional[pulumi.Input['AutomationNotificationsArgs']]:
+    def notifications(self) -> pulumi.Input[Optional['AutomationNotificationsArgs']]:
         """
         Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
         """
         return pulumi.get(self, "notifications")
 
     @notifications.setter
-    def notifications(self, value: Optional[pulumi.Input['AutomationNotificationsArgs']]):
+    def notifications(self, value: pulumi.Input[Optional['AutomationNotificationsArgs']]):
         pulumi.set(self, "notifications", value)
 
     @_builtins.property
     @pulumi.getter
-    def prompt(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prompt(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The prompt sent to Assistant on each run. Prefix with `/<skill-name>` to start from a skill.
         """
         return pulumi.get(self, "prompt")
 
     @prompt.setter
-    def prompt(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prompt(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prompt", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleCron")
-    def schedule_cron(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_cron(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
         """
         return pulumi.get(self, "schedule_cron")
 
     @schedule_cron.setter
-    def schedule_cron(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_cron(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_cron", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleEndsAt")
-    def schedule_ends_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_ends_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Inclusive schedule deadline in RFC3339 format with second precision. Requires schedule_cron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
         """
         return pulumi.get(self, "schedule_ends_at")
 
     @schedule_ends_at.setter
-    def schedule_ends_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_ends_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_ends_at", value)
 
     @_builtins.property
     @pulumi.getter(name="scheduleTimezone")
-    def schedule_timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when schedule_cron is set; absent for manual-only automations.
         """
         return pulumi.get(self, "schedule_timezone")
 
     @schedule_timezone.setter
-    def schedule_timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule_timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule_timezone", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
     @_builtins.property
     @pulumi.getter
-    def triggers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]:
+    def triggers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]:
         """
         Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
         """
         return pulumi.get(self, "triggers")
 
     @triggers.setter
-    def triggers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]):
+    def triggers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['AutomationTriggersArgs']]]]):
         pulumi.set(self, "triggers", value)
 
 
@@ -473,19 +473,19 @@ class Automation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 notifications: Optional[pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict']]] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_cron: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_ends_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
-                 triggers: Optional[pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict']]]]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notifications: pulumi.Input[Optional[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']]] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]]] = None,
                  __props__=None):
         """
         Manages a Grafana Assistant Automation: a saved Assistant prompt that runs on
@@ -575,13 +575,13 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
-        :param pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict']] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
+        :param pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
         :param pulumi.Input[_builtins.str] prompt: The prompt sent to Assistant on each run. Prefix with `/<skill-name>` to start from a skill.
         :param pulumi.Input[_builtins.str] schedule_cron: Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
         :param pulumi.Input[_builtins.str] schedule_ends_at: Inclusive schedule deadline in RFC3339 format with second precision. Requires schedule_cron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
         :param pulumi.Input[_builtins.str] schedule_timezone: IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when schedule_cron is set; absent for manual-only automations.
         :param pulumi.Input[_builtins.str] scope: Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict']]]] triggers: Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]] triggers: Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
         """
         ...
     @overload
@@ -684,19 +684,19 @@ class Automation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 notifications: Optional[pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict']]] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_cron: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_ends_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
-                 triggers: Optional[pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict']]]]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notifications: pulumi.Input[Optional[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']]] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                 triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -732,20 +732,20 @@ class Automation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            context_items: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            next_run_at: Optional[pulumi.Input[_builtins.str]] = None,
-            notifications: Optional[pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict']]] = None,
-            prompt: Optional[pulumi.Input[_builtins.str]] = None,
-            schedule_cron: Optional[pulumi.Input[_builtins.str]] = None,
-            schedule_ends_at: Optional[pulumi.Input[_builtins.str]] = None,
-            schedule_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-            scope: Optional[pulumi.Input[_builtins.str]] = None,
-            triggers: Optional[pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict']]]]] = None) -> 'Automation':
+            context_items: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            next_run_at: pulumi.Input[Optional[_builtins.str]] = None,
+            notifications: pulumi.Input[Optional[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']]] = None,
+            prompt: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None,
+            triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]]] = None) -> 'Automation':
         """
         Get an existing Automation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -760,13 +760,13 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
         :param pulumi.Input[_builtins.str] next_run_at: Read-only timestamp calculated by Grafana for the next scheduled run. Refreshed when Terraform reads the automation; absent when there is no enabled schedule or no occurrence before its deadline. This is scheduling information, not confirmation that a run executed.
-        :param pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict']] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
+        :param pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
         :param pulumi.Input[_builtins.str] prompt: The prompt sent to Assistant on each run. Prefix with `/<skill-name>` to start from a skill.
         :param pulumi.Input[_builtins.str] schedule_cron: Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
         :param pulumi.Input[_builtins.str] schedule_ends_at: Inclusive schedule deadline in RFC3339 format with second precision. Requires schedule_cron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
         :param pulumi.Input[_builtins.str] schedule_timezone: IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when schedule_cron is set; absent for manual-only automations.
         :param pulumi.Input[_builtins.str] scope: Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
-        :param pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict']]]] triggers: Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]] triggers: Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require service_account execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -787,6 +787,40 @@ class Automation(pulumi.CustomResource):
         __props__.__dict__["scope"] = scope
         __props__.__dict__["triggers"] = triggers
         return Automation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            context_items: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            next_run_at: pulumi.Input[Optional[_builtins.str]] = None,
+            notifications: pulumi.Input[Optional[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']]] = None,
+            prompt: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_cron: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_ends_at: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None,
+            triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["contextItems"] = context_items
+        __props__["description"] = description
+        __props__["enabled"] = enabled
+        __props__["executionMode"] = execution_mode
+        __props__["labels"] = labels
+        __props__["name"] = name
+        __props__["nextRunAt"] = next_run_at
+        __props__["notifications"] = notifications
+        __props__["prompt"] = prompt
+        __props__["scheduleCron"] = schedule_cron
+        __props__["scheduleEndsAt"] = schedule_ends_at
+        __props__["scheduleTimezone"] = schedule_timezone
+        __props__["scope"] = scope
+        __props__["triggers"] = triggers
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/automation:Automation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="contextItems")

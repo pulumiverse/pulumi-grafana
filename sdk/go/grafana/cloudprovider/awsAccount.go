@@ -107,6 +107,12 @@ func (AwsAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*awsAccountState)(nil)).Elem()
 }
 
+// AwsAccountExists checks whether an existing AwsAccount resource with the given ID exists.
+func AwsAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AwsAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloudProvider/awsAccount:AwsAccount", id, state, "", opts...)
+}
+
 type awsAccountArgs struct {
 	// An optional human-readable name for this AWS Account resource.
 	Name *string `pulumi:"name"`

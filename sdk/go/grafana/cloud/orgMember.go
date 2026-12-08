@@ -96,6 +96,12 @@ func (OrgMemberState) ElementType() reflect.Type {
 	return reflect.TypeOf((*orgMemberState)(nil)).Elem()
 }
 
+// OrgMemberExists checks whether an existing OrgMember resource with the given ID exists.
+func OrgMemberExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrgMemberState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/orgMember:OrgMember", id, state, "", opts...)
+}
+
 type orgMemberArgs struct {
 	// The slug or ID of the organization.
 	Org string `pulumi:"org"`

@@ -22,9 +22,9 @@ __all__ = ['SsoSettingsArgs', 'SsoSettings']
 class SsoSettingsArgs:
     def __init__(__self__, *,
                  provider_name: pulumi.Input[_builtins.str],
-                 ldap_settings: Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']] = None,
-                 oauth2_settings: Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']] = None,
-                 saml_settings: Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']] = None):
+                 ldap_settings: pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']] = None,
+                 oauth2_settings: pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']] = None,
+                 saml_settings: pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']] = None):
         """
         The set of arguments for constructing a SsoSettings resource.
 
@@ -55,48 +55,48 @@ class SsoSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="ldapSettings")
-    def ldap_settings(self) -> Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']]:
+    def ldap_settings(self) -> pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']]:
         """
         The LDAP settings set. Required for the ldap provider.
         """
         return pulumi.get(self, "ldap_settings")
 
     @ldap_settings.setter
-    def ldap_settings(self, value: Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']]):
+    def ldap_settings(self, value: pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']]):
         pulumi.set(self, "ldap_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="oauth2Settings")
-    def oauth2_settings(self) -> Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']]:
+    def oauth2_settings(self) -> pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]:
         """
         The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
         """
         return pulumi.get(self, "oauth2_settings")
 
     @oauth2_settings.setter
-    def oauth2_settings(self, value: Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']]):
+    def oauth2_settings(self, value: pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]):
         pulumi.set(self, "oauth2_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="samlSettings")
-    def saml_settings(self) -> Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']]:
+    def saml_settings(self) -> pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']]:
         """
         The SAML settings set. Required for the saml provider.
         """
         return pulumi.get(self, "saml_settings")
 
     @saml_settings.setter
-    def saml_settings(self, value: Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']]):
+    def saml_settings(self, value: pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']]):
         pulumi.set(self, "saml_settings", value)
 
 
 @pulumi.input_type
 class _SsoSettingsState:
     def __init__(__self__, *,
-                 ldap_settings: Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']] = None,
-                 oauth2_settings: Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']] = None,
-                 provider_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 saml_settings: Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']] = None):
+                 ldap_settings: pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']] = None,
+                 oauth2_settings: pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']] = None,
+                 provider_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 saml_settings: pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']] = None):
         """
         Input properties used for looking up and filtering SsoSettings resources.
 
@@ -116,50 +116,50 @@ class _SsoSettingsState:
 
     @_builtins.property
     @pulumi.getter(name="ldapSettings")
-    def ldap_settings(self) -> Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']]:
+    def ldap_settings(self) -> pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']]:
         """
         The LDAP settings set. Required for the ldap provider.
         """
         return pulumi.get(self, "ldap_settings")
 
     @ldap_settings.setter
-    def ldap_settings(self, value: Optional[pulumi.Input['SsoSettingsLdapSettingsArgs']]):
+    def ldap_settings(self, value: pulumi.Input[Optional['SsoSettingsLdapSettingsArgs']]):
         pulumi.set(self, "ldap_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="oauth2Settings")
-    def oauth2_settings(self) -> Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']]:
+    def oauth2_settings(self) -> pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]:
         """
         The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
         """
         return pulumi.get(self, "oauth2_settings")
 
     @oauth2_settings.setter
-    def oauth2_settings(self, value: Optional[pulumi.Input['SsoSettingsOauth2SettingsArgs']]):
+    def oauth2_settings(self, value: pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]):
         pulumi.set(self, "oauth2_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="providerName")
-    def provider_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def provider_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
         """
         return pulumi.get(self, "provider_name")
 
     @provider_name.setter
-    def provider_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def provider_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "provider_name", value)
 
     @_builtins.property
     @pulumi.getter(name="samlSettings")
-    def saml_settings(self) -> Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']]:
+    def saml_settings(self) -> pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']]:
         """
         The SAML settings set. Required for the saml provider.
         """
         return pulumi.get(self, "saml_settings")
 
     @saml_settings.setter
-    def saml_settings(self, value: Optional[pulumi.Input['SsoSettingsSamlSettingsArgs']]):
+    def saml_settings(self, value: pulumi.Input[Optional['SsoSettingsSamlSettingsArgs']]):
         pulumi.set(self, "saml_settings", value)
 
 
@@ -169,10 +169,10 @@ class SsoSettings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 ldap_settings: Optional[pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict']]] = None,
-                 oauth2_settings: Optional[pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict']]] = None,
-                 provider_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 saml_settings: Optional[pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict']]] = None,
+                 ldap_settings: pulumi.Input[Optional[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']]] = None,
+                 oauth2_settings: pulumi.Input[Optional[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']]] = None,
+                 provider_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 saml_settings: pulumi.Input[Optional[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']]] = None,
                  __props__=None):
         """
         Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
@@ -280,10 +280,10 @@ class SsoSettings(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict']] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']] ldap_settings: The LDAP settings set. Required for the ldap provider.
+        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
-        :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict']] saml_settings: The SAML settings set. Required for the saml provider.
+        :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']] saml_settings: The SAML settings set. Required for the saml provider.
         """
         ...
     @overload
@@ -410,10 +410,10 @@ class SsoSettings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 ldap_settings: Optional[pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict']]] = None,
-                 oauth2_settings: Optional[pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict']]] = None,
-                 provider_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 saml_settings: Optional[pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict']]] = None,
+                 ldap_settings: pulumi.Input[Optional[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']]] = None,
+                 oauth2_settings: pulumi.Input[Optional[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']]] = None,
+                 provider_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 saml_settings: pulumi.Input[Optional[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -441,10 +441,10 @@ class SsoSettings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            ldap_settings: Optional[pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict']]] = None,
-            oauth2_settings: Optional[pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict']]] = None,
-            provider_name: Optional[pulumi.Input[_builtins.str]] = None,
-            saml_settings: Optional[pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict']]] = None) -> 'SsoSettings':
+            ldap_settings: pulumi.Input[Optional[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']]] = None,
+            oauth2_settings: pulumi.Input[Optional[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']]] = None,
+            provider_name: pulumi.Input[Optional[_builtins.str]] = None,
+            saml_settings: pulumi.Input[Optional[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']]] = None) -> 'SsoSettings':
         """
         Get an existing SsoSettings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -452,10 +452,10 @@ class SsoSettings(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict']] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']] ldap_settings: The LDAP settings set. Required for the ldap provider.
+        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
-        :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict']] saml_settings: The SAML settings set. Required for the saml provider.
+        :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']] saml_settings: The SAML settings set. Required for the saml provider.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -466,6 +466,20 @@ class SsoSettings(pulumi.CustomResource):
         __props__.__dict__["provider_name"] = provider_name
         __props__.__dict__["saml_settings"] = saml_settings
         return SsoSettings(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            ldap_settings: pulumi.Input[Optional[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']]] = None,
+            oauth2_settings: pulumi.Input[Optional[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']]] = None,
+            provider_name: pulumi.Input[Optional[_builtins.str]] = None,
+            saml_settings: pulumi.Input[Optional[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["ldapSettings"] = ldap_settings
+        __props__["oauth2Settings"] = oauth2_settings
+        __props__["providerName"] = provider_name
+        __props__["samlSettings"] = saml_settings
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/ssoSettings:SsoSettings', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="ldapSettings")

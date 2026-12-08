@@ -33,8 +33,8 @@ namespace Pulumiverse.Grafana.Assistant
     /// 
     ///     // A quickstart with a context item pre-attached. `context_items` is a
     ///     // JSON-encoded array of Assistant `ChatContextItem` objects. The example below
-    ///     // attaches a Prometheus data source so the Assistant starts the conversation
-    ///     // with that data source already in context.
+    ///     // attaches a Prometheus function so the Assistant starts the conversation
+    ///     // with that function already in context.
     ///     //
     ///     // This is an advanced, internal-format field. The most reliable way to obtain a
     ///     // valid value is to create the quickstart with the desired context through the

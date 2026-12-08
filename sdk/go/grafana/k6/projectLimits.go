@@ -132,6 +132,12 @@ func (ProjectLimitsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*projectLimitsState)(nil)).Elem()
 }
 
+// ProjectLimitsExists checks whether an existing ProjectLimits resource with the given ID exists.
+func ProjectLimitsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProjectLimitsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:k6/projectLimits:ProjectLimits", id, state, "", opts...)
+}
+
 type projectLimitsArgs struct {
 	// Maximum duration of a test in seconds.
 	DurationMaxPerTest *int `pulumi:"durationMaxPerTest"`

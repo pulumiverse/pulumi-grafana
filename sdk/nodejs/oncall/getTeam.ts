@@ -14,7 +14,7 @@ import * as utilities from "../utilities";
  * const myTeam = grafana.oss.getTeam({
  *     name: "my team",
  * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.onCall.getTeam({
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
  *     name: myTeam.name,
  * }));
  * ```
@@ -65,7 +65,7 @@ export interface GetTeamResult {
  * const myTeam = grafana.oss.getTeam({
  *     name: "my team",
  * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.onCall.getTeam({
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
  *     name: myTeam.name,
  * }));
  * ```

@@ -146,6 +146,12 @@ func (DataSourceCacheConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataSourceCacheConfigState)(nil)).Elem()
 }
 
+// DataSourceCacheConfigExists checks whether an existing DataSourceCacheConfig resource with the given ID exists.
+func DataSourceCacheConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataSourceCacheConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/dataSourceCacheConfig:DataSourceCacheConfig", id, state, "", opts...)
+}
+
 type dataSourceCacheConfigArgs struct {
 	// UID of the data source to configure.
 	DatasourceUid string `pulumi:"datasourceUid"`

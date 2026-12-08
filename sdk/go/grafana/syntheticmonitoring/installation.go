@@ -43,8 +43,10 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
 //			// Cloud Access Policy token for Grafana Cloud with the following scopes: accesspolicies:read|write|delete, stacks:read|write|delete
-//			cloudAccessPolicyToken := cfg.RequireObject("cloudAccessPolicyToken")
-//			stackSlug := cfg.RequireObject("stackSlug")
+//			var cloudAccessPolicyToken interface{}
+//			cfg.RequireObject("cloudAccessPolicyToken", &cloudAccessPolicyToken)
+//			var stackSlug interface{}
+//			cfg.RequireObject("stackSlug", &stackSlug)
 //			cloudRegion := "prod-us-east-0"
 //			if param := cfg.Get("cloudRegion"); param != "" {
 //				cloudRegion = param
@@ -52,14 +54,14 @@ import (
 //			smStack, err := cloud.NewStack(ctx, "sm_stack", &cloud.StackArgs{
 //				Name:       pulumi.Any(stackSlug),
 //				Slug:       pulumi.Any(stackSlug),
-//				RegionSlug: pulumi.String(pulumi.String(cloudRegion)),
+//				RegionSlug: pulumi.String(cloudRegion),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			// Step 2: Install Synthetic Monitoring on the stack
 //			smMetricsPublish, err := cloud.NewAccessPolicy(ctx, "sm_metrics_publish", &cloud.AccessPolicyArgs{
-//				Region: pulumi.String(pulumi.String(cloudRegion)),
+//				Region: pulumi.String(cloudRegion),
 //				Name:   pulumi.String("metric-publisher-for-sm"),
 //				Scopes: pulumi.StringArray{
 //					pulumi.String("metrics:write"),
@@ -78,7 +80,7 @@ import (
 //				return err
 //			}
 //			smMetricsPublishAccessPolicyToken, err := cloud.NewAccessPolicyToken(ctx, "sm_metrics_publish", &cloud.AccessPolicyTokenArgs{
-//				Region:         pulumi.String(pulumi.String(cloudRegion)),
+//				Region:         pulumi.String(cloudRegion),
 //				AccessPolicyId: smMetricsPublish.PolicyId,
 //				Name:           pulumi.String("metric-publisher-for-sm"),
 //			})
@@ -180,6 +182,12 @@ type InstallationState struct {
 
 func (InstallationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*installationState)(nil)).Elem()
+}
+
+// InstallationExists checks whether an existing Installation resource with the given ID exists.
+func InstallationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *InstallationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:syntheticMonitoring/installation:Installation", id, state, "", opts...)
 }
 
 type installationArgs struct {

@@ -40,7 +40,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -49,7 +49,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -63,8 +63,8 @@ import (
 //				Url:                   pulumi.String("https://my-instance.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -106,7 +106,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -115,7 +115,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -129,8 +129,8 @@ import (
 //				Url:                   pulumi.String("https://my-instance.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -179,7 +179,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -188,7 +188,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -202,8 +202,8 @@ import (
 //				Url:                   pulumi.String("https://my-instance.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -248,7 +248,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -257,7 +257,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -271,8 +271,8 @@ import (
 //				Url:                   pulumi.String("https://my-instance.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -436,6 +436,12 @@ type JobState struct {
 
 func (JobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*jobState)(nil)).Elem()
+}
+
+// JobExists checks whether an existing Job resource with the given ID exists.
+func JobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *JobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:machineLearning/job:Job", id, state, "", opts...)
 }
 
 type jobArgs struct {

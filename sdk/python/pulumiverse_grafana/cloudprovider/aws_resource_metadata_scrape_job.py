@@ -23,11 +23,11 @@ class AwsResourceMetadataScrapeJobArgs:
     def __init__(__self__, *,
                  aws_account_resource_id: pulumi.Input[_builtins.str],
                  stack_id: pulumi.Input[_builtins.str],
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 regions_subset_overrides: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 services: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 services: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a AwsResourceMetadataScrapeJob resource.
 
@@ -78,76 +78,76 @@ class AwsResourceMetadataScrapeJobArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="regionsSubsetOverrides")
-    def regions_subset_overrides(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def regions_subset_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
         """
         return pulumi.get(self, "regions_subset_overrides")
 
     @regions_subset_overrides.setter
-    def regions_subset_overrides(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def regions_subset_overrides(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "regions_subset_overrides", value)
 
     @_builtins.property
     @pulumi.getter
-    def services(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]:
+    def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]:
         """
         One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "services")
 
     @services.setter
-    def services(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]):
+    def services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]):
         pulumi.set(self, "services", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A set of static labels to add to all metrics exported by this scrape job.
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
 
 @pulumi.input_type
 class _AwsResourceMetadataScrapeJobState:
     def __init__(__self__, *,
-                 aws_account_resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 disabled_reason: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 regions_subset_overrides: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 services: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 aws_account_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 disabled_reason: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 services: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering AwsResourceMetadataScrapeJob resources.
 
@@ -179,98 +179,98 @@ class _AwsResourceMetadataScrapeJobState:
 
     @_builtins.property
     @pulumi.getter(name="awsAccountResourceId")
-    def aws_account_resource_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def aws_account_resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID assigned by the Grafana Cloud Provider API to an AWS Account resource that should be associated with this Resource Metadata Scrape Job. This can be provided by the `resource_id` attribute of the `cloudProvider.AwsAccount` resource.
         """
         return pulumi.get(self, "aws_account_resource_id")
 
     @aws_account_resource_id.setter
-    def aws_account_resource_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def aws_account_resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "aws_account_resource_id", value)
 
     @_builtins.property
     @pulumi.getter(name="disabledReason")
-    def disabled_reason(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def disabled_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When the AWS Resource Metadata Scrape Job is disabled, this will show the reason that it is in that state.
         """
         return pulumi.get(self, "disabled_reason")
 
     @disabled_reason.setter
-    def disabled_reason(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def disabled_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "disabled_reason", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="regionsSubsetOverrides")
-    def regions_subset_overrides(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def regions_subset_overrides(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
         """
         return pulumi.get(self, "regions_subset_overrides")
 
     @regions_subset_overrides.setter
-    def regions_subset_overrides(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def regions_subset_overrides(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "regions_subset_overrides", value)
 
     @_builtins.property
     @pulumi.getter
-    def services(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]:
+    def services(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]:
         """
         One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "services")
 
     @services.setter
-    def services(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]):
+    def services(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceArgs']]]]):
         pulumi.set(self, "services", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_id", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A set of static labels to add to all metrics exported by this scrape job.
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
 
@@ -280,13 +280,13 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 aws_account_resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 regions_subset_overrides: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 services: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict']]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 aws_account_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         This resource allows you to scrape AWS resource metadata such as ARN and tags as info metrics in Grafana Cloud without needing to run your own infrastructure.
@@ -311,7 +311,7 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions_subset_overrides: A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict']]]] services: One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]] services: One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
         :param pulumi.Input[_builtins.str] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] static_labels: A set of static labels to add to all metrics exported by this scrape job.
         """
@@ -353,13 +353,13 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 aws_account_resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 regions_subset_overrides: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 services: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict']]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 aws_account_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -391,14 +391,14 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            aws_account_resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-            disabled_reason: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            regions_subset_overrides: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            services: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict']]]]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-            static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'AwsResourceMetadataScrapeJob':
+            aws_account_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            disabled_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'AwsResourceMetadataScrapeJob':
         """
         Get an existing AwsResourceMetadataScrapeJob resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -411,7 +411,7 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions_subset_overrides: A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict']]]] services: One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]] services: One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
         :param pulumi.Input[_builtins.str] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] static_labels: A set of static labels to add to all metrics exported by this scrape job.
         """
@@ -428,6 +428,28 @@ class AwsResourceMetadataScrapeJob(pulumi.CustomResource):
         __props__.__dict__["stack_id"] = stack_id
         __props__.__dict__["static_labels"] = static_labels
         return AwsResourceMetadataScrapeJob(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            aws_account_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            disabled_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            regions_subset_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AwsResourceMetadataScrapeJobServiceArgs', 'AwsResourceMetadataScrapeJobServiceArgsDict', 'outputs.AwsResourceMetadataScrapeJobService']]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["awsAccountResourceId"] = aws_account_resource_id
+        __props__["disabledReason"] = disabled_reason
+        __props__["enabled"] = enabled
+        __props__["name"] = name
+        __props__["regionsSubsetOverrides"] = regions_subset_overrides
+        __props__["services"] = services
+        __props__["stackId"] = stack_id
+        __props__["staticLabels"] = static_labels
+        return pulumi.runtime.exists_resource(None, 'grafana:cloudProvider/awsResourceMetadataScrapeJob:AwsResourceMetadataScrapeJob', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="awsAccountResourceId")

@@ -22,19 +22,19 @@ class EscalationArgs:
                  escalation_chain_id: pulumi.Input[_builtins.str],
                  position: pulumi.Input[_builtins.int],
                  type: pulumi.Input[_builtins.str],
-                 action_to_trigger: Optional[pulumi.Input[_builtins.str]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 group_to_notify: Optional[pulumi.Input[_builtins.str]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_if_time_from: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_if_time_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_on_call_from_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_to_team_members: Optional[pulumi.Input[_builtins.str]] = None,
-                 num_alerts_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 num_minutes_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 persons_to_notifies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 persons_to_notify_next_each_times: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None):
+                 action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+                 num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Escalation resource.
 
@@ -123,180 +123,180 @@ class EscalationArgs:
 
     @_builtins.property
     @pulumi.getter(name="actionToTrigger")
-    def action_to_trigger(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def action_to_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of an Action for trigger_webhook type step.
         """
         return pulumi.get(self, "action_to_trigger")
 
     @action_to_trigger.setter
-    def action_to_trigger(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def action_to_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action_to_trigger", value)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The duration of delay for wait type step. (60-86400) seconds
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter(name="groupToNotify")
-    def group_to_notify(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_to_notify(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a User Group for notify*user*group type step.
         """
         return pulumi.get(self, "group_to_notify")
 
     @group_to_notify.setter
-    def group_to_notify(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_to_notify(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_to_notify", value)
 
     @_builtins.property
     @pulumi.getter
-    def important(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
         """
         return pulumi.get(self, "important")
 
     @important.setter
-    def important(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def important(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "important", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyIfTimeFrom")
-    def notify_if_time_from(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_if_time_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_from")
 
     @notify_if_time_from.setter
-    def notify_if_time_from(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_if_time_from(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_if_time_from", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyIfTimeTo")
-    def notify_if_time_to(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_if_time_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_to")
 
     @notify_if_time_to.setter
-    def notify_if_time_to(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_if_time_to(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_if_time_to", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyOnCallFromSchedule")
-    def notify_on_call_from_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_on_call_from_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
         """
         return pulumi.get(self, "notify_on_call_from_schedule")
 
     @notify_on_call_from_schedule.setter
-    def notify_on_call_from_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_on_call_from_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_on_call_from_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyToTeamMembers")
-    def notify_to_team_members(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_to_team_members(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a Team for a notify*team*members or pause*until*team_hours type step.
         """
         return pulumi.get(self, "notify_to_team_members")
 
     @notify_to_team_members.setter
-    def notify_to_team_members(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_to_team_members(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_to_team_members", value)
 
     @_builtins.property
     @pulumi.getter(name="numAlertsInWindow")
-    def num_alerts_in_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def num_alerts_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_alerts_in_window")
 
     @num_alerts_in_window.setter
-    def num_alerts_in_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def num_alerts_in_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "num_alerts_in_window", value)
 
     @_builtins.property
     @pulumi.getter(name="numMinutesInWindow")
-    def num_minutes_in_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def num_minutes_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_minutes_in_window")
 
     @num_minutes_in_window.setter
-    def num_minutes_in_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def num_minutes_in_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "num_minutes_in_window", value)
 
     @_builtins.property
     @pulumi.getter(name="personsToNotifies")
-    def persons_to_notifies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def persons_to_notifies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of users for notify_persons type step.
         """
         return pulumi.get(self, "persons_to_notifies")
 
     @persons_to_notifies.setter
-    def persons_to_notifies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def persons_to_notifies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "persons_to_notifies", value)
 
     @_builtins.property
     @pulumi.getter(name="personsToNotifyNextEachTimes")
-    def persons_to_notify_next_each_times(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def persons_to_notify_next_each_times(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of users for notify*person*next*each*time type step.
         """
         return pulumi.get(self, "persons_to_notify_next_each_times")
 
     @persons_to_notify_next_each_times.setter
-    def persons_to_notify_next_each_times(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def persons_to_notify_next_each_times(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "persons_to_notify_next_each_times", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def severity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The severity of the incident for declare_incident type step.
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def severity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity", value)
 
 
 @pulumi.input_type
 class _EscalationState:
     def __init__(__self__, *,
-                 action_to_trigger: Optional[pulumi.Input[_builtins.str]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_to_notify: Optional[pulumi.Input[_builtins.str]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_if_time_from: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_if_time_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_on_call_from_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_to_team_members: Optional[pulumi.Input[_builtins.str]] = None,
-                 num_alerts_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 num_minutes_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 persons_to_notifies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 persons_to_notify_next_each_times: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None):
+                 action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+                 num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Escalation resources.
 
@@ -352,194 +352,194 @@ class _EscalationState:
 
     @_builtins.property
     @pulumi.getter(name="actionToTrigger")
-    def action_to_trigger(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def action_to_trigger(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of an Action for trigger_webhook type step.
         """
         return pulumi.get(self, "action_to_trigger")
 
     @action_to_trigger.setter
-    def action_to_trigger(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def action_to_trigger(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action_to_trigger", value)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The duration of delay for wait type step. (60-86400) seconds
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter(name="escalationChainId")
-    def escalation_chain_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def escalation_chain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the escalation chain.
         """
         return pulumi.get(self, "escalation_chain_id")
 
     @escalation_chain_id.setter
-    def escalation_chain_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def escalation_chain_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "escalation_chain_id", value)
 
     @_builtins.property
     @pulumi.getter(name="groupToNotify")
-    def group_to_notify(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_to_notify(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a User Group for notify*user*group type step.
         """
         return pulumi.get(self, "group_to_notify")
 
     @group_to_notify.setter
-    def group_to_notify(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_to_notify(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_to_notify", value)
 
     @_builtins.property
     @pulumi.getter
-    def important(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
         """
         return pulumi.get(self, "important")
 
     @important.setter
-    def important(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def important(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "important", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyIfTimeFrom")
-    def notify_if_time_from(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_if_time_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_from")
 
     @notify_if_time_from.setter
-    def notify_if_time_from(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_if_time_from(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_if_time_from", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyIfTimeTo")
-    def notify_if_time_to(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_if_time_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_to")
 
     @notify_if_time_to.setter
-    def notify_if_time_to(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_if_time_to(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_if_time_to", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyOnCallFromSchedule")
-    def notify_on_call_from_schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_on_call_from_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
         """
         return pulumi.get(self, "notify_on_call_from_schedule")
 
     @notify_on_call_from_schedule.setter
-    def notify_on_call_from_schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_on_call_from_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_on_call_from_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyToTeamMembers")
-    def notify_to_team_members(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def notify_to_team_members(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of a Team for a notify*team*members or pause*until*team_hours type step.
         """
         return pulumi.get(self, "notify_to_team_members")
 
     @notify_to_team_members.setter
-    def notify_to_team_members(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def notify_to_team_members(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "notify_to_team_members", value)
 
     @_builtins.property
     @pulumi.getter(name="numAlertsInWindow")
-    def num_alerts_in_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def num_alerts_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_alerts_in_window")
 
     @num_alerts_in_window.setter
-    def num_alerts_in_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def num_alerts_in_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "num_alerts_in_window", value)
 
     @_builtins.property
     @pulumi.getter(name="numMinutesInWindow")
-    def num_minutes_in_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def num_minutes_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_minutes_in_window")
 
     @num_minutes_in_window.setter
-    def num_minutes_in_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def num_minutes_in_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "num_minutes_in_window", value)
 
     @_builtins.property
     @pulumi.getter(name="personsToNotifies")
-    def persons_to_notifies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def persons_to_notifies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of users for notify_persons type step.
         """
         return pulumi.get(self, "persons_to_notifies")
 
     @persons_to_notifies.setter
-    def persons_to_notifies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def persons_to_notifies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "persons_to_notifies", value)
 
     @_builtins.property
     @pulumi.getter(name="personsToNotifyNextEachTimes")
-    def persons_to_notify_next_each_times(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def persons_to_notify_next_each_times(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of users for notify*person*next*each*time type step.
         """
         return pulumi.get(self, "persons_to_notify_next_each_times")
 
     @persons_to_notify_next_each_times.setter
-    def persons_to_notify_next_each_times(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def persons_to_notify_next_each_times(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "persons_to_notify_next_each_times", value)
 
     @_builtins.property
     @pulumi.getter
-    def position(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The position of the escalation step (starts from 0).
         """
         return pulumi.get(self, "position")
 
     @position.setter
-    def position(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def severity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The severity of the incident for declare_incident type step.
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def severity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "severity", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
@@ -549,22 +549,22 @@ class Escalation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_to_trigger: Optional[pulumi.Input[_builtins.str]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_to_notify: Optional[pulumi.Input[_builtins.str]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_if_time_from: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_if_time_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_on_call_from_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_to_team_members: Optional[pulumi.Input[_builtins.str]] = None,
-                 num_alerts_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 num_minutes_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 persons_to_notifies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 persons_to_notify_next_each_times: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+                 num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/oncall/latest/configure/escalation-chains-and-routes/)
@@ -628,22 +628,22 @@ class Escalation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_to_trigger: Optional[pulumi.Input[_builtins.str]] = None,
-                 duration: Optional[pulumi.Input[_builtins.int]] = None,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_to_notify: Optional[pulumi.Input[_builtins.str]] = None,
-                 important: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_if_time_from: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_if_time_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_on_call_from_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 notify_to_team_members: Optional[pulumi.Input[_builtins.str]] = None,
-                 num_alerts_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 num_minutes_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-                 persons_to_notifies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 persons_to_notify_next_each_times: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 severity: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration: pulumi.Input[Optional[_builtins.int]] = None,
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+                 important: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+                 num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+                 persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -685,22 +685,22 @@ class Escalation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            action_to_trigger: Optional[pulumi.Input[_builtins.str]] = None,
-            duration: Optional[pulumi.Input[_builtins.int]] = None,
-            escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-            group_to_notify: Optional[pulumi.Input[_builtins.str]] = None,
-            important: Optional[pulumi.Input[_builtins.bool]] = None,
-            notify_if_time_from: Optional[pulumi.Input[_builtins.str]] = None,
-            notify_if_time_to: Optional[pulumi.Input[_builtins.str]] = None,
-            notify_on_call_from_schedule: Optional[pulumi.Input[_builtins.str]] = None,
-            notify_to_team_members: Optional[pulumi.Input[_builtins.str]] = None,
-            num_alerts_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-            num_minutes_in_window: Optional[pulumi.Input[_builtins.int]] = None,
-            persons_to_notifies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            persons_to_notify_next_each_times: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            position: Optional[pulumi.Input[_builtins.int]] = None,
-            severity: Optional[pulumi.Input[_builtins.str]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None) -> 'Escalation':
+            action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+            group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+            important: pulumi.Input[Optional[_builtins.bool]] = None,
+            notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+            num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+            num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+            persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            severity: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'Escalation':
         """
         Get an existing Escalation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -746,6 +746,44 @@ class Escalation(pulumi.CustomResource):
         __props__.__dict__["severity"] = severity
         __props__.__dict__["type"] = type
         return Escalation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            action_to_trigger: pulumi.Input[Optional[_builtins.str]] = None,
+            duration: pulumi.Input[Optional[_builtins.int]] = None,
+            escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+            group_to_notify: pulumi.Input[Optional[_builtins.str]] = None,
+            important: pulumi.Input[Optional[_builtins.bool]] = None,
+            notify_if_time_from: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_if_time_to: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_on_call_from_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_to_team_members: pulumi.Input[Optional[_builtins.str]] = None,
+            num_alerts_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+            num_minutes_in_window: pulumi.Input[Optional[_builtins.int]] = None,
+            persons_to_notifies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            persons_to_notify_next_each_times: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            severity: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["actionToTrigger"] = action_to_trigger
+        __props__["duration"] = duration
+        __props__["escalationChainId"] = escalation_chain_id
+        __props__["groupToNotify"] = group_to_notify
+        __props__["important"] = important
+        __props__["notifyIfTimeFrom"] = notify_if_time_from
+        __props__["notifyIfTimeTo"] = notify_if_time_to
+        __props__["notifyOnCallFromSchedule"] = notify_on_call_from_schedule
+        __props__["notifyToTeamMembers"] = notify_to_team_members
+        __props__["numAlertsInWindow"] = num_alerts_in_window
+        __props__["numMinutesInWindow"] = num_minutes_in_window
+        __props__["personsToNotifies"] = persons_to_notifies
+        __props__["personsToNotifyNextEachTimes"] = persons_to_notify_next_each_times
+        __props__["position"] = position
+        __props__["severity"] = severity
+        __props__["type"] = type
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/escalation:Escalation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="actionToTrigger")

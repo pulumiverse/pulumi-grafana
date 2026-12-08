@@ -148,8 +148,8 @@ def get_organization(id: Optional[_builtins.str] = None,
         slug=pulumi.get(__ret__, 'slug'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         url=pulumi.get(__ret__, 'url'))
-def get_organization_output(id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                            slug: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_organization_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
     Fetches a Grafana Cloud organization.

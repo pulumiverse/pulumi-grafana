@@ -110,7 +110,7 @@ def get_user(username: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    alex = grafana.onCall.get_user(username="alex")
+    alex = grafana.oncall.get_user(username="alex")
     ```
 
 
@@ -127,7 +127,7 @@ def get_user(username: Optional[_builtins.str] = None,
         role=pulumi.get(__ret__, 'role'),
         teams=pulumi.get(__ret__, 'teams'),
         username=pulumi.get(__ret__, 'username'))
-def get_user_output(username: Optional[pulumi.Input[_builtins.str]] = None,
+def get_user_output(username: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
     Looks up a single Grafana OnCall user by username. To look up many users at once, use `on_call_get_users`.
@@ -140,7 +140,7 @@ def get_user_output(username: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    alex = grafana.onCall.get_user(username="alex")
+    alex = grafana.oncall.get_user(username="alex")
     ```
 
 

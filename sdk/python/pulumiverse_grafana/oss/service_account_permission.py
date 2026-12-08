@@ -22,8 +22,8 @@ __all__ = ['ServiceAccountPermissionArgs', 'ServiceAccountPermission']
 class ServiceAccountPermissionArgs:
     def __init__(__self__, *,
                  service_account_id: pulumi.Input[_builtins.str],
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]] = None):
         """
         The set of arguments for constructing a ServiceAccountPermission resource.
 
@@ -51,35 +51,35 @@ class ServiceAccountPermissionArgs:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]:
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]:
         """
         The permission items to add/update. Items that are omitted from the list will be removed.
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]):
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]):
         pulumi.set(self, "permissions", value)
 
 
 @pulumi.input_type
 class _ServiceAccountPermissionState:
     def __init__(__self__, *,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ServiceAccountPermission resources.
 
@@ -96,38 +96,38 @@ class _ServiceAccountPermissionState:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]:
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]:
         """
         The permission items to add/update. Items that are omitted from the list will be removed.
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]):
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceAccountPermissionPermissionArgs']]]]):
         pulumi.set(self, "permissions", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountId")
-    def service_account_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The id of the service account.
         """
         return pulumi.get(self, "service_account_id")
 
     @service_account_id.setter
-    def service_account_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_account_id", value)
 
 
@@ -137,9 +137,9 @@ class ServiceAccountPermission(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict']]]]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
@@ -188,7 +188,7 @@ class ServiceAccountPermission(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
         :param pulumi.Input[_builtins.str] service_account_id: The id of the service account.
         """
         ...
@@ -256,9 +256,9 @@ class ServiceAccountPermission(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict']]]]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -285,9 +285,9 @@ class ServiceAccountPermission(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict']]]]] = None,
-            service_account_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'ServiceAccountPermission':
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'ServiceAccountPermission':
         """
         Get an existing ServiceAccountPermission resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -296,7 +296,7 @@ class ServiceAccountPermission(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
         :param pulumi.Input[_builtins.str] service_account_id: The id of the service account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -307,6 +307,18 @@ class ServiceAccountPermission(pulumi.CustomResource):
         __props__.__dict__["permissions"] = permissions
         __props__.__dict__["service_account_id"] = service_account_id
         return ServiceAccountPermission(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ServiceAccountPermissionPermissionArgs', 'ServiceAccountPermissionPermissionArgsDict', 'outputs.ServiceAccountPermissionPermission']]]]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["orgId"] = org_id
+        __props__["permissions"] = permissions
+        __props__["serviceAccountId"] = service_account_id
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/serviceAccountPermission:ServiceAccountPermission', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="orgId")

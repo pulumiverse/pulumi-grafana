@@ -24,7 +24,7 @@ class HookRuleRedactArgsDict(TypedDict):
     """
     Regular expression to redact.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional stable identifier for the pattern.
     """
@@ -33,7 +33,7 @@ class HookRuleRedactArgsDict(TypedDict):
 class HookRuleRedactArgs:
     def __init__(__self__, *,
                  regex: pulumi.Input[_builtins.str],
-                 id: Optional[pulumi.Input[_builtins.str]] = None):
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] regex: Regular expression to redact.
         :param pulumi.Input[_builtins.str] id: Optional stable identifier for the pattern.
@@ -56,14 +56,14 @@ class HookRuleRedactArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional stable identifier for the pattern.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 

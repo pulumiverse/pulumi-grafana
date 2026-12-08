@@ -69,10 +69,8 @@ type GetIpsResult struct {
 }
 
 func GetIpsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetIpsResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetIpsResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("grafana:cloud/getIps:getIps", nil, GetIpsResultOutput{}, options).(GetIpsResultOutput), nil
-	}).(GetIpsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloud/getIps:getIps", nil, GetIpsResultOutput{}, options).(GetIpsResultOutput)
 }
 
 // A collection of values returned by getIps.

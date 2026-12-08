@@ -72,12 +72,8 @@ type GetTeamResult struct {
 }
 
 func GetTeamOutput(ctx *pulumi.Context, args GetTeamOutputArgs, opts ...pulumi.InvokeOption) GetTeamResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetTeamResultOutput, error) {
-			args := v.(GetTeamArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:onCall/getTeam:getTeam", args, GetTeamResultOutput{}, options).(GetTeamResultOutput), nil
-		}).(GetTeamResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:onCall/getTeam:getTeam", args, GetTeamResultOutput{}, options).(GetTeamResultOutput)
 }
 
 // A collection of arguments for invoking getTeam.

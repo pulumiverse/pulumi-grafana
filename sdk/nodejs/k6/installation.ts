@@ -71,6 +71,17 @@ export class Installation extends pulumi.CustomResource {
         return new Installation(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Installation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: InstallationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:k6/installation:Installation", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:k6/installation:Installation';
 
@@ -171,31 +182,31 @@ export interface InstallationState {
      *
      * @deprecated This attribute is no longer used by the k6 Cloud API and will be removed in the next major release. It can be safely removed from your configuration.
      */
-    cloudAccessPolicyToken?: pulumi.Input<string>;
+    cloudAccessPolicyToken?: pulumi.Input<string | undefined>;
     /**
      * The [service account](https://grafana.com/docs/grafana/latest/administration/service-accounts/) token.
      */
-    grafanaSaToken?: pulumi.Input<string>;
+    grafanaSaToken?: pulumi.Input<string | undefined>;
     /**
      * The user to use for the installation.
      */
-    grafanaUser?: pulumi.Input<string>;
+    grafanaUser?: pulumi.Input<string | undefined>;
     /**
      * Generated token to access the k6 API.
      */
-    k6AccessToken?: pulumi.Input<string>;
+    k6AccessToken?: pulumi.Input<string | undefined>;
     /**
      * The Grafana Cloud k6 API url.
      */
-    k6ApiUrl?: pulumi.Input<string>;
+    k6ApiUrl?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the k6 organization.
      */
-    k6Organization?: pulumi.Input<string>;
+    k6Organization?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the stack to install k6 on.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -207,7 +218,7 @@ export interface InstallationArgs {
      *
      * @deprecated This attribute is no longer used by the k6 Cloud API and will be removed in the next major release. It can be safely removed from your configuration.
      */
-    cloudAccessPolicyToken?: pulumi.Input<string>;
+    cloudAccessPolicyToken?: pulumi.Input<string | undefined>;
     /**
      * The [service account](https://grafana.com/docs/grafana/latest/administration/service-accounts/) token.
      */
@@ -219,7 +230,7 @@ export interface InstallationArgs {
     /**
      * The Grafana Cloud k6 API url.
      */
-    k6ApiUrl?: pulumi.Input<string>;
+    k6ApiUrl?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the stack to install k6 on.
      */

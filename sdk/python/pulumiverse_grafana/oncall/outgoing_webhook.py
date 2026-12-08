@@ -19,21 +19,21 @@ __all__ = ['OutgoingWebhookArgs', 'OutgoingWebhook']
 @pulumi.input_type
 class OutgoingWebhookArgs:
     def __init__(__self__, *,
-                 authorization_header: Optional[pulumi.Input[_builtins.str]] = None,
-                 data: Optional[pulumi.Input[_builtins.str]] = None,
-                 forward_whole_payload: Optional[pulumi.Input[_builtins.bool]] = None,
-                 headers: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_filters: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 is_webhook_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 password: Optional[pulumi.Input[_builtins.str]] = None,
-                 preset: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_template: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None):
+                 authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+                 data: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+                 headers: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 preset: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OutgoingWebhook resource.
 
@@ -86,203 +86,203 @@ class OutgoingWebhookArgs:
 
     @_builtins.property
     @pulumi.getter(name="authorizationHeader")
-    def authorization_header(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authorization_header(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The auth data of the webhook. Used in Authorization header instead of user/password auth.
         """
         return pulumi.get(self, "authorization_header")
 
     @authorization_header.setter
-    def authorization_header(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authorization_header(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authorization_header", value)
 
     @_builtins.property
     @pulumi.getter
-    def data(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The data of the webhook.
         """
         return pulumi.get(self, "data")
 
     @data.setter
-    def data(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def data(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data", value)
 
     @_builtins.property
     @pulumi.getter(name="forwardWholePayload")
-    def forward_whole_payload(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def forward_whole_payload(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Toggle to send the entire webhook payload instead of using the values in the Data field.
         """
         return pulumi.get(self, "forward_whole_payload")
 
     @forward_whole_payload.setter
-    def forward_whole_payload(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def forward_whole_payload(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "forward_whole_payload", value)
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def headers(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Headers to add to the outgoing webhook request.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def headers(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
     @pulumi.getter(name="httpMethod")
-    def http_method(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def http_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         """
         return pulumi.get(self, "http_method")
 
     @http_method.setter
-    def http_method(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def http_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_method", value)
 
     @_builtins.property
     @pulumi.getter(name="integrationFilters")
-    def integration_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def integration_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
         """
         return pulumi.get(self, "integration_filters")
 
     @integration_filters.setter
-    def integration_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def integration_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "integration_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="isWebhookEnabled")
-    def is_webhook_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_webhook_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         """
         return pulumi.get(self, "is_webhook_enabled")
 
     @is_webhook_enabled.setter
-    def is_webhook_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_webhook_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_webhook_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the outgoing webhook.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The auth data of the webhook. Used for Basic authentication
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def preset(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def preset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         """
         return pulumi.get(self, "preset")
 
     @preset.setter
-    def preset(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def preset(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "preset", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerTemplate")
-    def trigger_template(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def trigger_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A template used to dynamically determine whether the webhook should execute based on the content of the payload.
         """
         return pulumi.get(self, "trigger_template")
 
     @trigger_template.setter
-    def trigger_template(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def trigger_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trigger_template", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerType")
-    def trigger_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         """
         return pulumi.get(self, "trigger_type")
 
     @trigger_type.setter
-    def trigger_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def trigger_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trigger_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The webhook URL. Required when not using a preset that controls this field.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username to use when making the outgoing webhook request.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 @pulumi.input_type
 class _OutgoingWebhookState:
     def __init__(__self__, *,
-                 authorization_header: Optional[pulumi.Input[_builtins.str]] = None,
-                 data: Optional[pulumi.Input[_builtins.str]] = None,
-                 forward_whole_payload: Optional[pulumi.Input[_builtins.bool]] = None,
-                 headers: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_filters: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 is_webhook_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 password: Optional[pulumi.Input[_builtins.str]] = None,
-                 preset: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_template: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None):
+                 authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+                 data: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+                 headers: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 preset: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OutgoingWebhook resources.
 
@@ -335,182 +335,182 @@ class _OutgoingWebhookState:
 
     @_builtins.property
     @pulumi.getter(name="authorizationHeader")
-    def authorization_header(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authorization_header(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The auth data of the webhook. Used in Authorization header instead of user/password auth.
         """
         return pulumi.get(self, "authorization_header")
 
     @authorization_header.setter
-    def authorization_header(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authorization_header(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authorization_header", value)
 
     @_builtins.property
     @pulumi.getter
-    def data(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The data of the webhook.
         """
         return pulumi.get(self, "data")
 
     @data.setter
-    def data(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def data(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data", value)
 
     @_builtins.property
     @pulumi.getter(name="forwardWholePayload")
-    def forward_whole_payload(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def forward_whole_payload(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Toggle to send the entire webhook payload instead of using the values in the Data field.
         """
         return pulumi.get(self, "forward_whole_payload")
 
     @forward_whole_payload.setter
-    def forward_whole_payload(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def forward_whole_payload(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "forward_whole_payload", value)
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def headers(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Headers to add to the outgoing webhook request.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def headers(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
     @pulumi.getter(name="httpMethod")
-    def http_method(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def http_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         """
         return pulumi.get(self, "http_method")
 
     @http_method.setter
-    def http_method(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def http_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_method", value)
 
     @_builtins.property
     @pulumi.getter(name="integrationFilters")
-    def integration_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def integration_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
         """
         return pulumi.get(self, "integration_filters")
 
     @integration_filters.setter
-    def integration_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def integration_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "integration_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="isWebhookEnabled")
-    def is_webhook_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_webhook_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         """
         return pulumi.get(self, "is_webhook_enabled")
 
     @is_webhook_enabled.setter
-    def is_webhook_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_webhook_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_webhook_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the outgoing webhook.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The auth data of the webhook. Used for Basic authentication
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def preset(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def preset(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         """
         return pulumi.get(self, "preset")
 
     @preset.setter
-    def preset(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def preset(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "preset", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerTemplate")
-    def trigger_template(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def trigger_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A template used to dynamically determine whether the webhook should execute based on the content of the payload.
         """
         return pulumi.get(self, "trigger_template")
 
     @trigger_template.setter
-    def trigger_template(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def trigger_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trigger_template", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerType")
-    def trigger_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         """
         return pulumi.get(self, "trigger_type")
 
     @trigger_type.setter
-    def trigger_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def trigger_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trigger_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The webhook URL. Required when not using a preset that controls this field.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username to use when making the outgoing webhook request.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
@@ -520,21 +520,21 @@ class OutgoingWebhook(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 authorization_header: Optional[pulumi.Input[_builtins.str]] = None,
-                 data: Optional[pulumi.Input[_builtins.str]] = None,
-                 forward_whole_payload: Optional[pulumi.Input[_builtins.bool]] = None,
-                 headers: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_filters: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 is_webhook_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 password: Optional[pulumi.Input[_builtins.str]] = None,
-                 preset: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_template: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None,
+                 authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+                 data: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+                 headers: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 preset: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
@@ -547,7 +547,7 @@ class OutgoingWebhook(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
         test_acc_outgoing_webhook = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook",
             name="my outgoing webhook",
             url="https://example.com/",
@@ -602,7 +602,7 @@ class OutgoingWebhook(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
         test_acc_outgoing_webhook = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook",
             name="my outgoing webhook",
             url="https://example.com/",
@@ -637,21 +637,21 @@ class OutgoingWebhook(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 authorization_header: Optional[pulumi.Input[_builtins.str]] = None,
-                 data: Optional[pulumi.Input[_builtins.str]] = None,
-                 forward_whole_payload: Optional[pulumi.Input[_builtins.bool]] = None,
-                 headers: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_filters: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 is_webhook_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 password: Optional[pulumi.Input[_builtins.str]] = None,
-                 preset: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_template: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 user: Optional[pulumi.Input[_builtins.str]] = None,
+                 authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+                 data: pulumi.Input[Optional[_builtins.str]] = None,
+                 forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+                 headers: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 preset: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -688,21 +688,21 @@ class OutgoingWebhook(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            authorization_header: Optional[pulumi.Input[_builtins.str]] = None,
-            data: Optional[pulumi.Input[_builtins.str]] = None,
-            forward_whole_payload: Optional[pulumi.Input[_builtins.bool]] = None,
-            headers: Optional[pulumi.Input[_builtins.str]] = None,
-            http_method: Optional[pulumi.Input[_builtins.str]] = None,
-            integration_filters: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            is_webhook_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            password: Optional[pulumi.Input[_builtins.str]] = None,
-            preset: Optional[pulumi.Input[_builtins.str]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None,
-            trigger_template: Optional[pulumi.Input[_builtins.str]] = None,
-            trigger_type: Optional[pulumi.Input[_builtins.str]] = None,
-            url: Optional[pulumi.Input[_builtins.str]] = None,
-            user: Optional[pulumi.Input[_builtins.str]] = None) -> 'OutgoingWebhook':
+            authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+            data: pulumi.Input[Optional[_builtins.str]] = None,
+            forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+            headers: pulumi.Input[Optional[_builtins.str]] = None,
+            http_method: pulumi.Input[Optional[_builtins.str]] = None,
+            integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            password: pulumi.Input[Optional[_builtins.str]] = None,
+            preset: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            user: pulumi.Input[Optional[_builtins.str]] = None) -> 'OutgoingWebhook':
         """
         Get an existing OutgoingWebhook resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -746,6 +746,42 @@ class OutgoingWebhook(pulumi.CustomResource):
         __props__.__dict__["url"] = url
         __props__.__dict__["user"] = user
         return OutgoingWebhook(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            authorization_header: pulumi.Input[Optional[_builtins.str]] = None,
+            data: pulumi.Input[Optional[_builtins.str]] = None,
+            forward_whole_payload: pulumi.Input[Optional[_builtins.bool]] = None,
+            headers: pulumi.Input[Optional[_builtins.str]] = None,
+            http_method: pulumi.Input[Optional[_builtins.str]] = None,
+            integration_filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            is_webhook_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            password: pulumi.Input[Optional[_builtins.str]] = None,
+            preset: pulumi.Input[Optional[_builtins.str]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_template: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_type: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            user: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["authorizationHeader"] = authorization_header
+        __props__["data"] = data
+        __props__["forwardWholePayload"] = forward_whole_payload
+        __props__["headers"] = headers
+        __props__["httpMethod"] = http_method
+        __props__["integrationFilters"] = integration_filters
+        __props__["isWebhookEnabled"] = is_webhook_enabled
+        __props__["name"] = name
+        __props__["password"] = password
+        __props__["preset"] = preset
+        __props__["teamId"] = team_id
+        __props__["triggerTemplate"] = trigger_template
+        __props__["triggerType"] = trigger_type
+        __props__["url"] = url
+        __props__["user"] = user
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/outgoingWebhook:OutgoingWebhook', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="authorizationHeader")

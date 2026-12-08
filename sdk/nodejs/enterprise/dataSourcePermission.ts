@@ -83,6 +83,17 @@ export class DataSourcePermission extends pulumi.CustomResource {
         return new DataSourcePermission(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing DataSourcePermission resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DataSourcePermissionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/dataSourcePermission:DataSourcePermission", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/dataSourcePermission:DataSourcePermission';
 
@@ -155,19 +166,19 @@ export interface DataSourcePermissionState {
     /**
      * The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
      */
-    datasourceType?: pulumi.Input<string>;
+    datasourceType?: pulumi.Input<string | undefined>;
     /**
      * UID of the datasource to apply permissions to.
      */
-    datasourceUid?: pulumi.Input<string>;
+    datasourceUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.DataSourcePermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.DataSourcePermissionPermission>[] | undefined>;
 }
 
 /**
@@ -177,7 +188,7 @@ export interface DataSourcePermissionArgs {
     /**
      * The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
      */
-    datasourceType?: pulumi.Input<string>;
+    datasourceType?: pulumi.Input<string | undefined>;
     /**
      * UID of the datasource to apply permissions to.
      */
@@ -185,9 +196,9 @@ export interface DataSourcePermissionArgs {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.DataSourcePermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.DataSourcePermissionPermission>[] | undefined>;
 }

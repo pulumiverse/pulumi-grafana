@@ -149,6 +149,12 @@ func (SeverityState) ElementType() reflect.Type {
 	return reflect.TypeOf((*severityState)(nil)).Elem()
 }
 
+// SeverityExists checks whether an existing Severity resource with the given ID exists.
+func SeverityExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SeverityState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:incident/severity:Severity", id, state, "", opts...)
+}
+
 type severityArgs struct {
 	// Whether the severity is archived. Archived severities cannot be assigned to new incidents, but remain on historical ones. The Pending severity cannot be archived. Defaults to `false`.
 	Archived *bool `pulumi:"archived"`

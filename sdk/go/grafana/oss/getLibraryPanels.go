@@ -39,7 +39,7 @@ import (
 //			json0 := string(tmpJSON0)
 //			_, err = oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
 //				Name:      pulumi.String("panelname"),
-//				ModelJson: pulumi.String(pulumi.String(json0)),
+//				ModelJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -52,7 +52,7 @@ import (
 //				return err
 //			}
 //			tmpJSON1, err := json.Marshal(map[string]interface{}{
-//				"gridPos": map[string]interface{}{
+//				"gridPos": map[string]int{
 //					"x": 0,
 //					"y": 0,
 //					"h": 10,
@@ -69,7 +69,7 @@ import (
 //			_, err = oss.NewLibraryPanel(ctx, "folder", &oss.LibraryPanelArgs{
 //				Name:      pulumi.String("panelname In Folder"),
 //				FolderUid: testFolder.Uid,
-//				ModelJson: pulumi.String(pulumi.String(json1)),
+//				ModelJson: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -109,12 +109,8 @@ type GetLibraryPanelsResult struct {
 }
 
 func GetLibraryPanelsOutput(ctx *pulumi.Context, args GetLibraryPanelsOutputArgs, opts ...pulumi.InvokeOption) GetLibraryPanelsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetLibraryPanelsResultOutput, error) {
-			args := v.(GetLibraryPanelsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getLibraryPanels:getLibraryPanels", args, GetLibraryPanelsResultOutput{}, options).(GetLibraryPanelsResultOutput), nil
-		}).(GetLibraryPanelsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getLibraryPanels:getLibraryPanels", args, GetLibraryPanelsResultOutput{}, options).(GetLibraryPanelsResultOutput)
 }
 
 // A collection of arguments for invoking getLibraryPanels.

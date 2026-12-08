@@ -61,30 +61,20 @@ import (
 //				LoadTestId: scheduleLoadTest.ID(),
 //			}, nil)
 //			ctx.Export("completeScheduleInfo", pulumi.Map{
-//				"id": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*string, error) {
-//					return &fromLoadTest.Id, nil
-//				}).(pulumi.StringPtrOutput),
-//				"loadTestId": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*string, error) {
-//					return &fromLoadTest.LoadTestId, nil
-//				}).(pulumi.StringPtrOutput),
-//				"starts": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*string, error) {
-//					return &fromLoadTest.Starts, nil
-//				}).(pulumi.StringPtrOutput),
-//				"deactivated": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*bool, error) {
-//					return &fromLoadTest.Deactivated, nil
-//				}).(pulumi.BoolPtrOutput),
-//				"nextRun": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*string, error) {
-//					return &fromLoadTest.NextRun, nil
-//				}).(pulumi.StringPtrOutput),
-//				"createdBy": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*string, error) {
-//					return &fromLoadTest.CreatedBy, nil
-//				}).(pulumi.StringPtrOutput),
-//				"recurrenceRule": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (k6.GetScheduleRecurrenceRule, error) {
-//					return fromLoadTest.RecurrenceRule, nil
-//				}).(k6.GetScheduleRecurrenceRuleOutput),
-//				"cron": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (k6.GetScheduleCron, error) {
-//					return fromLoadTest.Cron, nil
-//				}).(k6.GetScheduleCronOutput),
+//				"id":          fromLoadTest.Id(),
+//				"loadTestId":  fromLoadTest.LoadTestId(),
+//				"starts":      fromLoadTest.Starts(),
+//				"deactivated": fromLoadTest.Deactivated(),
+//				"nextRun":     fromLoadTest.NextRun(),
+//				"createdBy":   fromLoadTest.CreatedBy(),
+//				"recurrenceRule": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*k6.GetScheduleRecurrenceRule, error) {
+//					val := fromLoadTest.RecurrenceRule.(*k6.GetScheduleRecurrenceRule)
+//					return &val, nil
+//				}).(K6.GetScheduleRecurrenceRulePtrOutput),
+//				"cron": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*k6.GetScheduleCron, error) {
+//					val := fromLoadTest.Cron.(*k6.GetScheduleCron)
+//					return &val, nil
+//				}).(K6.GetScheduleCronPtrOutput),
 //			})
 //			return nil
 //		})
@@ -132,12 +122,8 @@ type LookupScheduleResult struct {
 }
 
 func LookupScheduleOutput(ctx *pulumi.Context, args LookupScheduleOutputArgs, opts ...pulumi.InvokeOption) LookupScheduleResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupScheduleResultOutput, error) {
-			args := v.(LookupScheduleArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:k6/getSchedule:getSchedule", args, LookupScheduleResultOutput{}, options).(LookupScheduleResultOutput), nil
-		}).(LookupScheduleResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:k6/getSchedule:getSchedule", args, LookupScheduleResultOutput{}, options).(LookupScheduleResultOutput)
 }
 
 // A collection of arguments for invoking getSchedule.

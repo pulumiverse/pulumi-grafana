@@ -223,6 +223,17 @@ export class NotificationsTimeInterval extends pulumi.CustomResource {
         return new NotificationsTimeInterval(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NotificationsTimeInterval resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: NotificationsTimeIntervalState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval';
 
@@ -284,15 +295,15 @@ export interface NotificationsTimeIntervalState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalSpec | undefined>;
 }
 
 /**
@@ -302,13 +313,13 @@ export interface NotificationsTimeIntervalArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsTimeIntervalSpec | undefined>;
 }

@@ -135,8 +135,8 @@ def get_aws_account(resource_id: Optional[_builtins.str] = None,
             "us-east-2",
             "eu-west-3",
         ])
-    test_get_aws_account = test_aws_account.resource_id.apply(lambda resource_id: grafana.cloudProvider.get_aws_account(stack_id=test.id,
-        resource_id=resource_id))
+    test_get_aws_account = grafana.cloudprovider.get_aws_account_output(stack_id=test.id,
+        resource_id=test_aws_account.resource_id)
     ```
 
 
@@ -156,8 +156,8 @@ def get_aws_account(resource_id: Optional[_builtins.str] = None,
         resource_id=pulumi.get(__ret__, 'resource_id'),
         role_arn=pulumi.get(__ret__, 'role_arn'),
         stack_id=pulumi.get(__ret__, 'stack_id'))
-def get_aws_account_output(resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                           stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_aws_account_output(resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsAccountResult]:
     """
     This data source allows you to look up an existing Grafana Cloud AWS Account resource in your stack.
@@ -182,8 +182,8 @@ def get_aws_account_output(resource_id: Optional[pulumi.Input[_builtins.str]] = 
             "us-east-2",
             "eu-west-3",
         ])
-    test_get_aws_account = test_aws_account.resource_id.apply(lambda resource_id: grafana.cloudProvider.get_aws_account(stack_id=test.id,
-        resource_id=resource_id))
+    test_get_aws_account = grafana.cloudprovider.get_aws_account_output(stack_id=test.id,
+        resource_id=test_aws_account.resource_id)
     ```
 
 

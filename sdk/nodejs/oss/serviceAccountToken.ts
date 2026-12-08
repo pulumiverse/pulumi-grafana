@@ -47,6 +47,17 @@ export class ServiceAccountToken extends pulumi.CustomResource {
         return new ServiceAccountToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ServiceAccountToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ServiceAccountTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/serviceAccountToken:ServiceAccountToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/serviceAccountToken:ServiceAccountToken';
 
@@ -133,27 +144,27 @@ export interface ServiceAccountTokenState {
     /**
      * The expiration date of the service account token.
      */
-    expiration?: pulumi.Input<string>;
+    expiration?: pulumi.Input<string | undefined>;
     /**
      * The status of the service account token.
      */
-    hasExpired?: pulumi.Input<boolean>;
+    hasExpired?: pulumi.Input<boolean | undefined>;
     /**
      * The key of the service account token.
      */
-    key?: pulumi.Input<string>;
+    key?: pulumi.Input<string | undefined>;
     /**
      * The name of the service account token.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The key expiration in seconds. It is optional. If it is a positive number an expiration date for the key is set. If it is null, zero or is omitted completely (unless `apiKeyMaxSecondsToLive` configuration option is set) the key will never expire.
      */
-    secondsToLive?: pulumi.Input<number>;
+    secondsToLive?: pulumi.Input<number | undefined>;
     /**
      * The ID of the service account to which the token belongs.
      */
-    serviceAccountId?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -163,11 +174,11 @@ export interface ServiceAccountTokenArgs {
     /**
      * The name of the service account token.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The key expiration in seconds. It is optional. If it is a positive number an expiration date for the key is set. If it is null, zero or is omitted completely (unless `apiKeyMaxSecondsToLive` configuration option is set) the key will never expire.
      */
-    secondsToLive?: pulumi.Input<number>;
+    secondsToLive?: pulumi.Input<number | undefined>;
     /**
      * The ID of the service account to which the token belongs.
      */

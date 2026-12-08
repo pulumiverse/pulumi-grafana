@@ -108,7 +108,7 @@ def get_folders(org_id: Optional[_builtins.str] = None,
         folders=pulumi.get(__ret__, 'folders'),
         id=pulumi.get(__ret__, 'id'),
         org_id=pulumi.get(__ret__, 'org_id'))
-def get_folders_output(org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_folders_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFoldersResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)

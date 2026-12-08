@@ -61,19 +61,19 @@ namespace Pulumiverse.Grafana.Cloud
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
-    ///         ["linuxNodeIntegration"] = 
+    ///         ["linuxNodeIntegration"] = new Dictionary&lt;string, object?&gt;
     ///         {
-    ///             { "name", linux_node.Name },
-    ///             { "latestVersion", linux_node.LatestVersion },
-    ///             { "installedVersion", linux_node.InstalledVersion },
-    ///             { "dashboardFolder", linux_node.DashboardFolder },
+    ///             ["name"] = linux_node.Name,
+    ///             ["latestVersion"] = linux_node.LatestVersion,
+    ///             ["installedVersion"] = linux_node.InstalledVersion,
+    ///             ["dashboardFolder"] = linux_node.DashboardFolder,
     ///         },
-    ///         ["kafkaIntegration"] = 
+    ///         ["kafkaIntegration"] = new Dictionary&lt;string, object?&gt;
     ///         {
-    ///             { "name", kafka.Name },
-    ///             { "latestVersion", kafka.LatestVersion },
-    ///             { "installedVersion", kafka.InstalledVersion },
-    ///             { "dashboardFolder", kafka.DashboardFolder },
+    ///             ["name"] = kafka.Name,
+    ///             ["latestVersion"] = kafka.LatestVersion,
+    ///             ["installedVersion"] = kafka.InstalledVersion,
+    ///             ["dashboardFolder"] = kafka.DashboardFolder,
     ///         },
     ///     };
     /// });

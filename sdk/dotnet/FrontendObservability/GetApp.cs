@@ -14,18 +14,84 @@ namespace Pulumiverse.Grafana.FrontendObservability
     {
         /// <summary>
         /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
+        ///     {
+        ///         Name = "gcloudstacktest",
+        ///     });
+        /// 
+        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
+        ///     {
+        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
+        ///         Name = "test-app",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Task<GetAppResult> InvokeAsync(GetAppArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppArgs(), options.WithDefaults());
 
         /// <summary>
         /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
+        ///     {
+        ///         Name = "gcloudstacktest",
+        ///     });
+        /// 
+        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
+        ///     {
+        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
+        ///         Name = "test-app",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Output<GetAppResult> Invoke(GetAppInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
+        ///     {
+        ///         Name = "gcloudstacktest",
+        ///     });
+        /// 
+        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
+        ///     {
+        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
+        ///         Name = "test-app",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// </summary>
         public static Output<GetAppResult> Invoke(GetAppInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppInvokeArgs(), options.WithDefaults());

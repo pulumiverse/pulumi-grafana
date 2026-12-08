@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const test = new grafana.fleetmanagement.Collector("test", {
- *     id: "my_collector",
+ *     fleetManagementCollectorId: "my_collector",
  *     remoteAttributes: {
  *         env: "PROD",
  *         owner: "TEAM-A",
@@ -52,6 +52,17 @@ export class Collector extends pulumi.CustomResource {
         return new Collector(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Collector resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: CollectorState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:fleetManagement/collector:Collector", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:fleetManagement/collector:Collector';
 
@@ -75,6 +86,10 @@ export class Collector extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
+     * ID of the collector
+     */
+    declare public readonly fleetManagementCollectorId: pulumi.Output<string>;
+    /**
      * Remote attributes for the collector
      */
     declare public readonly remoteAttributes: pulumi.Output<{[key: string]: string}>;
@@ -86,7 +101,7 @@ export class Collector extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: CollectorArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: CollectorArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: CollectorArgs | CollectorState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
@@ -94,11 +109,16 @@ export class Collector extends pulumi.CustomResource {
             const state = argsOrState as CollectorState | undefined;
             resourceInputs["collectorType"] = state?.collectorType;
             resourceInputs["enabled"] = state?.enabled;
+            resourceInputs["fleetManagementCollectorId"] = state?.fleetManagementCollectorId;
             resourceInputs["remoteAttributes"] = state?.remoteAttributes;
         } else {
             const args = argsOrState as CollectorArgs | undefined;
+            if (args?.fleetManagementCollectorId === undefined && !opts.urn) {
+                throw new Error("Missing required property 'fleetManagementCollectorId'");
+            }
             resourceInputs["collectorType"] = args?.collectorType;
             resourceInputs["enabled"] = args?.enabled;
+            resourceInputs["fleetManagementCollectorId"] = args?.fleetManagementCollectorId;
             resourceInputs["remoteAttributes"] = args?.remoteAttributes;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -113,15 +133,19 @@ export interface CollectorState {
     /**
      * Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
      */
-    collectorType?: pulumi.Input<string>;
+    collectorType?: pulumi.Input<string | undefined>;
     /**
      * Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * ID of the collector
+     */
+    fleetManagementCollectorId?: pulumi.Input<string | undefined>;
     /**
      * Remote attributes for the collector
      */
-    remoteAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    remoteAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
 /**
@@ -131,13 +155,17 @@ export interface CollectorArgs {
     /**
      * Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
      */
-    collectorType?: pulumi.Input<string>;
+    collectorType?: pulumi.Input<string | undefined>;
     /**
      * Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * ID of the collector
+     */
+    fleetManagementCollectorId: pulumi.Input<string>;
     /**
      * Remote attributes for the collector
      */
-    remoteAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    remoteAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

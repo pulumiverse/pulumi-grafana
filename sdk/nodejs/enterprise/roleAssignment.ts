@@ -38,7 +38,7 @@ import * as utilities from "../utilities";
  * });
  * const test = new grafana.enterprise.RoleAssignment("test", {
  *     roleUid: testRole.uid,
- *     users: [testUser.id],
+ *     users: [testUser.id.apply(x =>Number(x))],
  *     teams: [testTeam.id],
  *     serviceAccounts: [testSa.id],
  * });
@@ -63,6 +63,17 @@ export class RoleAssignment extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: RoleAssignmentState, opts?: pulumi.CustomResourceOptions): RoleAssignment {
         return new RoleAssignment(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing RoleAssignment resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RoleAssignmentState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/roleAssignment:RoleAssignment", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -143,23 +154,23 @@ export interface RoleAssignmentState {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Grafana RBAC role UID.
      */
-    roleUid?: pulumi.Input<string>;
+    roleUid?: pulumi.Input<string | undefined>;
     /**
      * IDs of service accounts that the role should be assigned to.
      */
-    serviceAccounts?: pulumi.Input<pulumi.Input<string>[]>;
+    serviceAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * IDs of teams that the role should be assigned to.
      */
-    teams?: pulumi.Input<pulumi.Input<string>[]>;
+    teams?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * IDs of users that the role should be assigned to.
      */
-    users?: pulumi.Input<pulumi.Input<number>[]>;
+    users?: pulumi.Input<pulumi.Input<number>[] | undefined>;
 }
 
 /**
@@ -169,7 +180,7 @@ export interface RoleAssignmentArgs {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Grafana RBAC role UID.
      */
@@ -177,13 +188,13 @@ export interface RoleAssignmentArgs {
     /**
      * IDs of service accounts that the role should be assigned to.
      */
-    serviceAccounts?: pulumi.Input<pulumi.Input<string>[]>;
+    serviceAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * IDs of teams that the role should be assigned to.
      */
-    teams?: pulumi.Input<pulumi.Input<string>[]>;
+    teams?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * IDs of users that the role should be assigned to.
      */
-    users?: pulumi.Input<pulumi.Input<number>[]>;
+    users?: pulumi.Input<pulumi.Input<number>[] | undefined>;
 }

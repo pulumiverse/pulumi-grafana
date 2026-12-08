@@ -40,11 +40,9 @@ import (
 //			_ = oss.GetOrganizationUserOutput(ctx, oss.GetOrganizationUserOutputArgs{
 //				Email: test.Email,
 //			}, nil)
-//			_ = test.Login.ApplyT(func(login *string) (oss.GetOrganizationUserResult, error) {
-//				return oss.GetOrganizationUserResult(interface{}(oss.GetOrganizationUser(ctx, &oss.GetOrganizationUserArgs{
-//					Login: pulumi.StringRef(pulumi.StringRef(pulumi.String(login))),
-//				}, nil))), nil
-//			}).(oss.GetOrganizationUserResultOutput)
+//			_ = oss.GetOrganizationUserOutput(ctx, oss.GetOrganizationUserOutputArgs{
+//				Login: test.Login,
+//			}, nil)
 //			return nil
 //		})
 //	}
@@ -85,12 +83,8 @@ type GetOrganizationUserResult struct {
 }
 
 func GetOrganizationUserOutput(ctx *pulumi.Context, args GetOrganizationUserOutputArgs, opts ...pulumi.InvokeOption) GetOrganizationUserResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetOrganizationUserResultOutput, error) {
-			args := v.(GetOrganizationUserArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getOrganizationUser:getOrganizationUser", args, GetOrganizationUserResultOutput{}, options).(GetOrganizationUserResultOutput), nil
-		}).(GetOrganizationUserResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getOrganizationUser:getOrganizationUser", args, GetOrganizationUserResultOutput{}, options).(GetOrganizationUserResultOutput)
 }
 
 // A collection of arguments for invoking getOrganizationUser.

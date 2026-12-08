@@ -74,6 +74,12 @@ func (SecretSecureValueState) ElementType() reflect.Type {
 	return reflect.TypeOf((*secretSecureValueState)(nil)).Elem()
 }
 
+// SecretSecureValueExists checks whether an existing SecretSecureValue resource with the given ID exists.
+func SecretSecureValueExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SecretSecureValueState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue", id, state, "", opts...)
+}
+
 type secretSecureValueArgs struct {
 	// The metadata of the resource.
 	Metadata *SecretSecureValueMetadata `pulumi:"metadata"`

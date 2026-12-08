@@ -170,5 +170,5 @@ export interface GetSlosOutputArgs {
     /**
      * List of all SLOs.
      */
-    slos?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloArgs>[]>;
+    slos?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloArgs>[] | undefined>;
 }

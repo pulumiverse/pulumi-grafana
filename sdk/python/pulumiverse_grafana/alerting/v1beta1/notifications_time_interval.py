@@ -21,9 +21,9 @@ __all__ = ['NotificationsTimeIntervalArgs', 'NotificationsTimeInterval']
 @pulumi.input_type
 class NotificationsTimeIntervalArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']] = None):
         """
         The set of arguments for constructing a NotificationsTimeInterval resource.
 
@@ -40,47 +40,47 @@ class NotificationsTimeIntervalArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _NotificationsTimeIntervalState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']] = None):
         """
         Input properties used for looking up and filtering NotificationsTimeInterval resources.
 
@@ -97,38 +97,38 @@ class _NotificationsTimeIntervalState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsTimeIntervalMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsTimeIntervalMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsTimeIntervalOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsTimeIntervalOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsTimeIntervalSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsTimeIntervalSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class NotificationsTimeInterval(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Alerting time intervals, which define when notifications are muted or active.
@@ -345,9 +345,9 @@ class NotificationsTimeInterval(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -571,9 +571,9 @@ class NotificationsTimeInterval(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -596,9 +596,9 @@ class NotificationsTimeInterval(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict']]] = None) -> 'NotificationsTimeInterval':
+            metadata: pulumi.Input[Optional[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']]] = None) -> 'NotificationsTimeInterval':
         """
         Get an existing NotificationsTimeInterval resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -606,9 +606,9 @@ class NotificationsTimeInterval(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -618,6 +618,18 @@ class NotificationsTimeInterval(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return NotificationsTimeInterval(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['NotificationsTimeIntervalMetadataArgs', 'NotificationsTimeIntervalMetadataArgsDict', 'outputs.NotificationsTimeIntervalMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsTimeIntervalOptionsArgs', 'NotificationsTimeIntervalOptionsArgsDict', 'outputs.NotificationsTimeIntervalOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsTimeIntervalSpecArgs', 'NotificationsTimeIntervalSpecArgsDict', 'outputs.NotificationsTimeIntervalSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

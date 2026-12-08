@@ -52,7 +52,7 @@ import (
 //			// Example: Asserts Stack with Cloud Access Policy Token
 //			//
 //			// This example shows how to configure the Asserts stack using existing
-//			// Terraform resources to create the required tokens.
+//			// Pulumi resources to create the required tokens.
 //			//
 //			// The resource performs the full onboarding flow:
 //			// 1. Provisions API tokens
@@ -70,7 +70,7 @@ import (
 //				Realms: cloud.AccessPolicyRealmArray{
 //					&cloud.AccessPolicyRealmArgs{
 //						Type:       pulumi.String("stack"),
-//						Identifier: pulumi.String(pulumi.String(stackId)),
+//						Identifier: pulumi.String(stackId),
 //					},
 //				},
 //			})
@@ -89,10 +89,10 @@ import (
 //			stackSlug := cfg.Require("stackSlug")
 //			// Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
 //			// Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
-//			// datasources:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+//			// functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
 //			// alert.notifications:write, alert.rules:read/create/delete
 //			assertsStackServiceAccount, err := cloud.NewStackServiceAccount(ctx, "asserts", &cloud.StackServiceAccountArgs{
-//				StackSlug:  pulumi.String(pulumi.String(stackSlug)),
+//				StackSlug:  pulumi.String(stackSlug),
 //				Name:       pulumi.String("asserts-managed-alerts-sa"),
 //				Role:       pulumi.String("Admin"),
 //				IsDisabled: pulumi.Bool(false),
@@ -101,7 +101,7 @@ import (
 //				return err
 //			}
 //			assertsStackServiceAccountToken, err := cloud.NewStackServiceAccountToken(ctx, "asserts", &cloud.StackServiceAccountTokenArgs{
-//				StackSlug:        pulumi.String(pulumi.String(stackSlug)),
+//				StackSlug:        pulumi.String(stackSlug),
 //				ServiceAccountId: assertsStackServiceAccount.ID(),
 //				Name:             pulumi.String("asserts-managed-alerts-token"),
 //			})
@@ -269,6 +269,12 @@ type StackState struct {
 
 func (StackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackState)(nil)).Elem()
+}
+
+// StackExists checks whether an existing Stack resource with the given ID exists.
+func StackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/stack:Stack", id, state, "", opts...)
 }
 
 type stackArgs struct {

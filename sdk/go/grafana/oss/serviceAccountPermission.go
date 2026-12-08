@@ -153,6 +153,12 @@ func (ServiceAccountPermissionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceAccountPermissionState)(nil)).Elem()
 }
 
+// ServiceAccountPermissionExists checks whether an existing ServiceAccountPermission resource with the given ID exists.
+func ServiceAccountPermissionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceAccountPermissionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/serviceAccountPermission:ServiceAccountPermission", id, state, "", opts...)
+}
+
 type serviceAccountPermissionArgs struct {
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`

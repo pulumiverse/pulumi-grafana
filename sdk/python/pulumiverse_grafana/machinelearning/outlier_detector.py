@@ -26,9 +26,9 @@ class OutlierDetectorArgs:
                  datasource_uid: pulumi.Input[_builtins.str],
                  metric: pulumi.Input[_builtins.str],
                  query_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OutlierDetector resource.
 
@@ -115,52 +115,52 @@ class OutlierDetectorArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the outlier detector.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to monitor.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the outlier detector.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _OutlierDetectorState:
     def __init__(__self__, *,
-                 algorithm: Optional[pulumi.Input['OutlierDetectorAlgorithmArgs']] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 algorithm: pulumi.Input[Optional['OutlierDetectorAlgorithmArgs']] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering OutlierDetector resources.
 
@@ -192,98 +192,98 @@ class _OutlierDetectorState:
 
     @_builtins.property
     @pulumi.getter
-    def algorithm(self) -> Optional[pulumi.Input['OutlierDetectorAlgorithmArgs']]:
+    def algorithm(self) -> pulumi.Input[Optional['OutlierDetectorAlgorithmArgs']]:
         """
         The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
         """
         return pulumi.get(self, "algorithm")
 
     @algorithm.setter
-    def algorithm(self, value: Optional[pulumi.Input['OutlierDetectorAlgorithmArgs']]):
+    def algorithm(self, value: pulumi.Input[Optional['OutlierDetectorAlgorithmArgs']]):
         pulumi.set(self, "algorithm", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceType")
-    def datasource_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
         """
         return pulumi.get(self, "datasource_type")
 
     @datasource_type.setter
-    def datasource_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_type", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")
-    def datasource_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The uid of the datasource to query.
         """
         return pulumi.get(self, "datasource_uid")
 
     @datasource_uid.setter
-    def datasource_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the outlier detector.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to monitor.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metric(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The metric used to query the outlier detector results.
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metric(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the outlier detector.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="queryParams")
-    def query_params(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def query_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         An object representing the query params to query Grafana with.
         """
         return pulumi.get(self, "query_params")
 
     @query_params.setter
-    def query_params(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def query_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "query_params", value)
 
 
@@ -293,14 +293,14 @@ class OutlierDetector(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 algorithm: Optional[pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict']]] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 algorithm: pulumi.Input[Optional[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         An outlier detector monitors the results of a query and reports when its values are outside normal bands.
@@ -333,7 +333,7 @@ class OutlierDetector(pulumi.CustomResource):
                 "name": "dbscan",
                 "sensitivity": 0.5,
                 "config": {
-                    "epsilon": 1,
+                    "epsilon": float(1),
                 },
             })
         ```
@@ -371,7 +371,7 @@ class OutlierDetector(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict']] algorithm: The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
+        :param pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']] algorithm: The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
         :param pulumi.Input[_builtins.str] datasource_type: The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
         :param pulumi.Input[_builtins.str] datasource_uid: The uid of the datasource to query.
         :param pulumi.Input[_builtins.str] description: A description of the outlier detector.
@@ -417,7 +417,7 @@ class OutlierDetector(pulumi.CustomResource):
                 "name": "dbscan",
                 "sensitivity": 0.5,
                 "config": {
-                    "epsilon": 1,
+                    "epsilon": float(1),
                 },
             })
         ```
@@ -468,14 +468,14 @@ class OutlierDetector(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 algorithm: Optional[pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict']]] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 algorithm: pulumi.Input[Optional[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -513,14 +513,14 @@ class OutlierDetector(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            algorithm: Optional[pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict']]] = None,
-            datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-            datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            interval: Optional[pulumi.Input[_builtins.int]] = None,
-            metric: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'OutlierDetector':
+            algorithm: pulumi.Input[Optional[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']]] = None,
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            metric: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'OutlierDetector':
         """
         Get an existing OutlierDetector resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -528,7 +528,7 @@ class OutlierDetector(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict']] algorithm: The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
+        :param pulumi.Input[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']] algorithm: The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
         :param pulumi.Input[_builtins.str] datasource_type: The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
         :param pulumi.Input[_builtins.str] datasource_uid: The uid of the datasource to query.
         :param pulumi.Input[_builtins.str] description: A description of the outlier detector.
@@ -550,6 +550,28 @@ class OutlierDetector(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["query_params"] = query_params
         return OutlierDetector(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            algorithm: pulumi.Input[Optional[Union['OutlierDetectorAlgorithmArgs', 'OutlierDetectorAlgorithmArgsDict', 'outputs.OutlierDetectorAlgorithm']]] = None,
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            metric: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["algorithm"] = algorithm
+        __props__["datasourceType"] = datasource_type
+        __props__["datasourceUid"] = datasource_uid
+        __props__["description"] = description
+        __props__["interval"] = interval
+        __props__["metric"] = metric
+        __props__["name"] = name
+        __props__["queryParams"] = query_params
+        return pulumi.runtime.exists_resource(None, 'grafana:machineLearning/outlierDetector:OutlierDetector', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

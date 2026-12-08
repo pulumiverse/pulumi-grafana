@@ -51,6 +51,17 @@ export class AppsDashboard extends pulumi.CustomResource {
         return new AppsDashboard(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AppsDashboard resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AppsDashboardState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:experimental/appsDashboard:AppsDashboard", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:experimental/appsDashboard:AppsDashboard';
 
@@ -117,15 +128,15 @@ export interface AppsDashboardState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.experimental.AppsDashboardMetadata>;
+    metadata?: pulumi.Input<inputs.experimental.AppsDashboardMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.experimental.AppsDashboardOptions>;
+    options?: pulumi.Input<inputs.experimental.AppsDashboardOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.experimental.AppsDashboardSpec>;
+    spec?: pulumi.Input<inputs.experimental.AppsDashboardSpec | undefined>;
 }
 
 /**
@@ -135,13 +146,13 @@ export interface AppsDashboardArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.experimental.AppsDashboardMetadata>;
+    metadata?: pulumi.Input<inputs.experimental.AppsDashboardMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.experimental.AppsDashboardOptions>;
+    options?: pulumi.Input<inputs.experimental.AppsDashboardOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.experimental.AppsDashboardSpec>;
+    spec?: pulumi.Input<inputs.experimental.AppsDashboardSpec | undefined>;
 }

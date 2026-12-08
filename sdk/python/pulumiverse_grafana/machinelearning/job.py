@@ -23,13 +23,13 @@ class JobArgs:
                  datasource_uid: pulumi.Input[_builtins.str],
                  metric: pulumi.Input[_builtins.str],
                  query_params: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
-                 custom_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 holidays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 hyper_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 training_window: Optional[pulumi.Input[_builtins.int]] = None):
+                 custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 training_window: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a Job resource.
 
@@ -114,103 +114,103 @@ class JobArgs:
 
     @_builtins.property
     @pulumi.getter(name="customLabels")
-    def custom_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def custom_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         An object representing the custom labels added on the forecast.
         """
         return pulumi.get(self, "custom_labels")
 
     @custom_labels.setter
-    def custom_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def custom_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "custom_labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the job.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def holidays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def holidays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of holiday IDs or names to take into account when training the model.
         """
         return pulumi.get(self, "holidays")
 
     @holidays.setter
-    def holidays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def holidays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "holidays", value)
 
     @_builtins.property
     @pulumi.getter(name="hyperParams")
-    def hyper_params(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def hyper_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The hyperparameters used to fine tune the algorithm. See https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/forecasts/models/ for the full list of available hyperparameters.
         """
         return pulumi.get(self, "hyper_params")
 
     @hyper_params.setter
-    def hyper_params(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def hyper_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "hyper_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to train the data on.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the job.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="trainingWindow")
-    def training_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def training_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to train the data on.
         """
         return pulumi.get(self, "training_window")
 
     @training_window.setter
-    def training_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def training_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "training_window", value)
 
 
 @pulumi.input_type
 class _JobState:
     def __init__(__self__, *,
-                 custom_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 holidays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 hyper_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 training_window: Optional[pulumi.Input[_builtins.int]] = None):
+                 custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 training_window: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering Job resources.
 
@@ -251,134 +251,134 @@ class _JobState:
 
     @_builtins.property
     @pulumi.getter(name="customLabels")
-    def custom_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def custom_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         An object representing the custom labels added on the forecast.
         """
         return pulumi.get(self, "custom_labels")
 
     @custom_labels.setter
-    def custom_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def custom_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "custom_labels", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceType")
-    def datasource_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of datasource being queried. Currently allowed values are prometheus, grafana-prometheus-datasource, grafana-amazonprometheus-datasource, loki, grafana-loki-datasource, graphite, grafana-graphite-datasource, grafana-datadog-datasource, postgres, grafana-postgresql-datasource, doitintl-bigquery-datasource, grafana-bigquery-datasource, grafana-snowflake-datasource, influxdb, grafana-influxdb-datasource, grafana-splunk-datasource, elasticsearch, grafana-elasticsearch-datasource, and grafana-mongodb-datasource.
         """
         return pulumi.get(self, "datasource_type")
 
     @datasource_type.setter
-    def datasource_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_type", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")
-    def datasource_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The uid of the datasource to query.
         """
         return pulumi.get(self, "datasource_uid")
 
     @datasource_uid.setter
-    def datasource_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the job.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def holidays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def holidays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of holiday IDs or names to take into account when training the model.
         """
         return pulumi.get(self, "holidays")
 
     @holidays.setter
-    def holidays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def holidays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "holidays", value)
 
     @_builtins.property
     @pulumi.getter(name="hyperParams")
-    def hyper_params(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def hyper_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The hyperparameters used to fine tune the algorithm. See https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/forecasts/models/ for the full list of available hyperparameters.
         """
         return pulumi.get(self, "hyper_params")
 
     @hyper_params.setter
-    def hyper_params(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def hyper_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "hyper_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to train the data on.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def metric(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metric(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The metric used to query the job results.
         """
         return pulumi.get(self, "metric")
 
     @metric.setter
-    def metric(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metric(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metric", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the job.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="queryParams")
-    def query_params(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def query_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         An object representing the query params to query Grafana with.
         """
         return pulumi.get(self, "query_params")
 
     @query_params.setter
-    def query_params(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def query_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "query_params", value)
 
     @_builtins.property
     @pulumi.getter(name="trainingWindow")
-    def training_window(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def training_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The data interval in seconds to train the data on.
         """
         return pulumi.get(self, "training_window")
 
     @training_window.setter
-    def training_window(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def training_window(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "training_window", value)
 
 
@@ -388,17 +388,17 @@ class Job(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 custom_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 holidays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 hyper_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 training_window: Optional[pulumi.Input[_builtins.int]] = None,
+                 custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 training_window: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         A job defines the queries and model parameters for a machine learning task.
@@ -777,17 +777,17 @@ class Job(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 custom_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 holidays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 hyper_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 metric: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 training_window: Optional[pulumi.Input[_builtins.int]] = None,
+                 custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 training_window: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -826,17 +826,17 @@ class Job(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            custom_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-            datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            holidays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            hyper_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            interval: Optional[pulumi.Input[_builtins.int]] = None,
-            metric: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            query_params: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            training_window: Optional[pulumi.Input[_builtins.int]] = None) -> 'Job':
+            custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            metric: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            training_window: pulumi.Input[Optional[_builtins.int]] = None) -> 'Job':
         """
         Get an existing Job resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -872,6 +872,34 @@ class Job(pulumi.CustomResource):
         __props__.__dict__["query_params"] = query_params
         __props__.__dict__["training_window"] = training_window
         return Job(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            custom_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            holidays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            hyper_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            interval: pulumi.Input[Optional[_builtins.int]] = None,
+            metric: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            training_window: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["customLabels"] = custom_labels
+        __props__["datasourceType"] = datasource_type
+        __props__["datasourceUid"] = datasource_uid
+        __props__["description"] = description
+        __props__["holidays"] = holidays
+        __props__["hyperParams"] = hyper_params
+        __props__["interval"] = interval
+        __props__["metric"] = metric
+        __props__["name"] = name
+        __props__["queryParams"] = query_params
+        __props__["trainingWindow"] = training_window
+        return pulumi.runtime.exists_resource(None, 'grafana:machineLearning/job:Job', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="customLabels")

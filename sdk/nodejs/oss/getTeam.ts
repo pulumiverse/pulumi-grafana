@@ -160,17 +160,17 @@ export interface GetTeamOutputArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Team preferences.
      */
-    preferences?: pulumi.Input<pulumi.Input<inputs.oss.GetTeamPreferenceArgs>[]>;
+    preferences?: pulumi.Input<pulumi.Input<inputs.oss.GetTeamPreferenceArgs>[] | undefined>;
     /**
      * Whether to read the team sync settings. This is only available in Grafana Enterprise.
      */
-    readTeamSync?: pulumi.Input<boolean>;
+    readTeamSync?: pulumi.Input<boolean | undefined>;
     /**
      * Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
      */
-    teamSyncs?: pulumi.Input<pulumi.Input<inputs.oss.GetTeamTeamSyncArgs>[]>;
+    teamSyncs?: pulumi.Input<pulumi.Input<inputs.oss.GetTeamTeamSyncArgs>[] | undefined>;
 }

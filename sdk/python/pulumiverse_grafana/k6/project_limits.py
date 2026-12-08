@@ -20,10 +20,10 @@ __all__ = ['ProjectLimitsArgs', 'ProjectLimits']
 class ProjectLimitsArgs:
     def __init__(__self__, *,
                  project_id: pulumi.Input[_builtins.str],
-                 duration_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vu_browser_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vu_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vuh_max_per_month: Optional[pulumi.Input[_builtins.int]] = None):
+                 duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a ProjectLimits resource.
 
@@ -57,61 +57,61 @@ class ProjectLimitsArgs:
 
     @_builtins.property
     @pulumi.getter(name="durationMaxPerTest")
-    def duration_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum duration of a test in seconds.
         """
         return pulumi.get(self, "duration_max_per_test")
 
     @duration_max_per_test.setter
-    def duration_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="vuBrowserMaxPerTest")
-    def vu_browser_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vu_browser_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of concurrent browser virtual users (VUs) used in one test.
         """
         return pulumi.get(self, "vu_browser_max_per_test")
 
     @vu_browser_max_per_test.setter
-    def vu_browser_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vu_browser_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vu_browser_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="vuMaxPerTest")
-    def vu_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vu_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of concurrent virtual users (VUs) used in one test.
         """
         return pulumi.get(self, "vu_max_per_test")
 
     @vu_max_per_test.setter
-    def vu_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vu_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vu_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="vuhMaxPerMonth")
-    def vuh_max_per_month(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vuh_max_per_month(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum amount of virtual user hours (VU/h) used per one calendar month.
         """
         return pulumi.get(self, "vuh_max_per_month")
 
     @vuh_max_per_month.setter
-    def vuh_max_per_month(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vuh_max_per_month(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vuh_max_per_month", value)
 
 
 @pulumi.input_type
 class _ProjectLimitsState:
     def __init__(__self__, *,
-                 duration_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 vu_browser_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vu_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vuh_max_per_month: Optional[pulumi.Input[_builtins.int]] = None):
+                 duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering ProjectLimits resources.
 
@@ -134,62 +134,62 @@ class _ProjectLimitsState:
 
     @_builtins.property
     @pulumi.getter(name="durationMaxPerTest")
-    def duration_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def duration_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum duration of a test in seconds.
         """
         return pulumi.get(self, "duration_max_per_test")
 
     @duration_max_per_test.setter
-    def duration_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def duration_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier of the project to manage limits for.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="vuBrowserMaxPerTest")
-    def vu_browser_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vu_browser_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of concurrent browser virtual users (VUs) used in one test.
         """
         return pulumi.get(self, "vu_browser_max_per_test")
 
     @vu_browser_max_per_test.setter
-    def vu_browser_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vu_browser_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vu_browser_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="vuMaxPerTest")
-    def vu_max_per_test(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vu_max_per_test(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of concurrent virtual users (VUs) used in one test.
         """
         return pulumi.get(self, "vu_max_per_test")
 
     @vu_max_per_test.setter
-    def vu_max_per_test(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vu_max_per_test(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vu_max_per_test", value)
 
     @_builtins.property
     @pulumi.getter(name="vuhMaxPerMonth")
-    def vuh_max_per_month(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def vuh_max_per_month(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum amount of virtual user hours (VU/h) used per one calendar month.
         """
         return pulumi.get(self, "vuh_max_per_month")
 
     @vuh_max_per_month.setter
-    def vuh_max_per_month(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def vuh_max_per_month(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "vuh_max_per_month", value)
 
 
@@ -199,11 +199,11 @@ class ProjectLimits(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 duration_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 vu_browser_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vu_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vuh_max_per_month: Optional[pulumi.Input[_builtins.int]] = None,
+                 duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages limits for a k6 project.
@@ -284,11 +284,11 @@ class ProjectLimits(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 duration_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 project_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 vu_browser_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vu_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-                 vuh_max_per_month: Optional[pulumi.Input[_builtins.int]] = None,
+                 duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+                 vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -315,11 +315,11 @@ class ProjectLimits(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            duration_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-            project_id: Optional[pulumi.Input[_builtins.str]] = None,
-            vu_browser_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-            vu_max_per_test: Optional[pulumi.Input[_builtins.int]] = None,
-            vuh_max_per_month: Optional[pulumi.Input[_builtins.int]] = None) -> 'ProjectLimits':
+            duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None) -> 'ProjectLimits':
         """
         Get an existing ProjectLimits resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -343,6 +343,22 @@ class ProjectLimits(pulumi.CustomResource):
         __props__.__dict__["vu_max_per_test"] = vu_max_per_test
         __props__.__dict__["vuh_max_per_month"] = vuh_max_per_month
         return ProjectLimits(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            duration_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vu_browser_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            vu_max_per_test: pulumi.Input[Optional[_builtins.int]] = None,
+            vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["durationMaxPerTest"] = duration_max_per_test
+        __props__["projectId"] = project_id
+        __props__["vuBrowserMaxPerTest"] = vu_browser_max_per_test
+        __props__["vuMaxPerTest"] = vu_max_per_test
+        __props__["vuhMaxPerMonth"] = vuh_max_per_month
+        return pulumi.runtime.exists_resource(None, 'grafana:k6/projectLimits:ProjectLimits', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="durationMaxPerTest")

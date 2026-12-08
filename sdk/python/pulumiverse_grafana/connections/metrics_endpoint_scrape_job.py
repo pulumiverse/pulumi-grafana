@@ -22,13 +22,13 @@ class MetricsEndpointScrapeJobArgs:
                  authentication_method: pulumi.Input[_builtins.str],
                  stack_id: pulumi.Input[_builtins.str],
                  url: pulumi.Input[_builtins.str],
-                 authentication_basic_password: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_basic_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a MetricsEndpointScrapeJob resource.
 
@@ -99,102 +99,102 @@ class MetricsEndpointScrapeJobArgs:
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicPassword")
-    def authentication_basic_password(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_basic_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for basic authentication, use if scrape job is using basic authentication method
         """
         return pulumi.get(self, "authentication_basic_password")
 
     @authentication_basic_password.setter
-    def authentication_basic_password(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_basic_password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_basic_password", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicUsername")
-    def authentication_basic_username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_basic_username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for basic authentication, use if scrape job is using basic authentication method
         """
         return pulumi.get(self, "authentication_basic_username")
 
     @authentication_basic_username.setter
-    def authentication_basic_username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_basic_username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_basic_username", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticationBearerToken")
-    def authentication_bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Bearer token used for authentication, use if scrape job is using bearer authentication method
         """
         return pulumi.get(self, "authentication_bearer_token")
 
     @authentication_bearer_token.setter
-    def authentication_bearer_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_bearer_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the metrics endpoint scrape job is enabled or not.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the metrics endpoint scrape job. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
-    def scrape_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def scrape_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
         """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @scrape_interval_seconds.setter
-    def scrape_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def scrape_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "scrape_interval_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Extra labels to add to scraped series
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
 
 @pulumi.input_type
 class _MetricsEndpointScrapeJobState:
     def __init__(__self__, *,
-                 authentication_basic_password: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_basic_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering MetricsEndpointScrapeJob resources.
 
@@ -232,122 +232,122 @@ class _MetricsEndpointScrapeJobState:
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicPassword")
-    def authentication_basic_password(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_basic_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for basic authentication, use if scrape job is using basic authentication method
         """
         return pulumi.get(self, "authentication_basic_password")
 
     @authentication_basic_password.setter
-    def authentication_basic_password(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_basic_password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_basic_password", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicUsername")
-    def authentication_basic_username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_basic_username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for basic authentication, use if scrape job is using basic authentication method
         """
         return pulumi.get(self, "authentication_basic_username")
 
     @authentication_basic_username.setter
-    def authentication_basic_username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_basic_username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_basic_username", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticationBearerToken")
-    def authentication_bearer_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_bearer_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Bearer token used for authentication, use if scrape job is using bearer authentication method
         """
         return pulumi.get(self, "authentication_bearer_token")
 
     @authentication_bearer_token.setter
-    def authentication_bearer_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_bearer_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_bearer_token", value)
 
     @_builtins.property
     @pulumi.getter(name="authenticationMethod")
-    def authentication_method(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def authentication_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Method to pass authentication credentials: basic or bearer.
         """
         return pulumi.get(self, "authentication_method")
 
     @authentication_method.setter
-    def authentication_method(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def authentication_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "authentication_method", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the metrics endpoint scrape job is enabled or not.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the metrics endpoint scrape job. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
-    def scrape_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def scrape_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
         """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @scrape_interval_seconds.setter
-    def scrape_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def scrape_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "scrape_interval_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_id", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Extra labels to add to scraped series
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The url to scrape metrics from; a valid HTTPs URL is required.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
@@ -357,16 +357,16 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 authentication_basic_password: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_basic_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
+                 authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         ## Example Usage
@@ -458,16 +458,16 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 authentication_basic_password: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_basic_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 authentication_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
+                 authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 authentication_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -505,16 +505,16 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            authentication_basic_password: Optional[pulumi.Input[_builtins.str]] = None,
-            authentication_basic_username: Optional[pulumi.Input[_builtins.str]] = None,
-            authentication_bearer_token: Optional[pulumi.Input[_builtins.str]] = None,
-            authentication_method: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-            static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            url: Optional[pulumi.Input[_builtins.str]] = None) -> 'MetricsEndpointScrapeJob':
+            authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_method: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> 'MetricsEndpointScrapeJob':
         """
         Get an existing MetricsEndpointScrapeJob resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -548,6 +548,32 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
         __props__.__dict__["static_labels"] = static_labels
         __props__.__dict__["url"] = url
         return MetricsEndpointScrapeJob(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            authentication_basic_password: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_basic_username: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_bearer_token: pulumi.Input[Optional[_builtins.str]] = None,
+            authentication_method: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["authenticationBasicPassword"] = authentication_basic_password
+        __props__["authenticationBasicUsername"] = authentication_basic_username
+        __props__["authenticationBearerToken"] = authentication_bearer_token
+        __props__["authenticationMethod"] = authentication_method
+        __props__["enabled"] = enabled
+        __props__["name"] = name
+        __props__["scrapeIntervalSeconds"] = scrape_interval_seconds
+        __props__["stackId"] = stack_id
+        __props__["staticLabels"] = static_labels
+        __props__["url"] = url
+        return pulumi.runtime.exists_resource(None, 'grafana:connections/metricsEndpointScrapeJob:MetricsEndpointScrapeJob', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicPassword")

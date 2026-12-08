@@ -19,16 +19,19 @@ __all__ = ['CollectorArgs', 'Collector']
 @pulumi.input_type
 class CollectorArgs:
     def __init__(__self__, *,
-                 collector_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 remote_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 fleet_management_collector_id: pulumi.Input[_builtins.str],
+                 collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Collector resource.
 
+        :param pulumi.Input[_builtins.str] fleet_management_collector_id: ID of the collector
         :param pulumi.Input[_builtins.str] collector_type: Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         :param pulumi.Input[_builtins.bool] enabled: Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] remote_attributes: Remote attributes for the collector
         """
+        pulumi.set(__self__, "fleet_management_collector_id", fleet_management_collector_id)
         if collector_type is not None:
             pulumi.set(__self__, "collector_type", collector_type)
         if enabled is not None:
@@ -37,96 +40,124 @@ class CollectorArgs:
             pulumi.set(__self__, "remote_attributes", remote_attributes)
 
     @_builtins.property
+    @pulumi.getter(name="fleetManagementCollectorId")
+    def fleet_management_collector_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        ID of the collector
+        """
+        return pulumi.get(self, "fleet_management_collector_id")
+
+    @fleet_management_collector_id.setter
+    def fleet_management_collector_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "fleet_management_collector_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="collectorType")
-    def collector_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def collector_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         """
         return pulumi.get(self, "collector_type")
 
     @collector_type.setter
-    def collector_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def collector_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "collector_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="remoteAttributes")
-    def remote_attributes(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def remote_attributes(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Remote attributes for the collector
         """
         return pulumi.get(self, "remote_attributes")
 
     @remote_attributes.setter
-    def remote_attributes(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def remote_attributes(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "remote_attributes", value)
 
 
 @pulumi.input_type
 class _CollectorState:
     def __init__(__self__, *,
-                 collector_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 remote_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 fleet_management_collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering Collector resources.
 
         :param pulumi.Input[_builtins.str] collector_type: Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         :param pulumi.Input[_builtins.bool] enabled: Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
+        :param pulumi.Input[_builtins.str] fleet_management_collector_id: ID of the collector
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] remote_attributes: Remote attributes for the collector
         """
         if collector_type is not None:
             pulumi.set(__self__, "collector_type", collector_type)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
+        if fleet_management_collector_id is not None:
+            pulumi.set(__self__, "fleet_management_collector_id", fleet_management_collector_id)
         if remote_attributes is not None:
             pulumi.set(__self__, "remote_attributes", remote_attributes)
 
     @_builtins.property
     @pulumi.getter(name="collectorType")
-    def collector_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def collector_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         """
         return pulumi.get(self, "collector_type")
 
     @collector_type.setter
-    def collector_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def collector_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "collector_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="fleetManagementCollectorId")
+    def fleet_management_collector_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the collector
+        """
+        return pulumi.get(self, "fleet_management_collector_id")
+
+    @fleet_management_collector_id.setter
+    def fleet_management_collector_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fleet_management_collector_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="remoteAttributes")
-    def remote_attributes(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def remote_attributes(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Remote attributes for the collector
         """
         return pulumi.get(self, "remote_attributes")
 
     @remote_attributes.setter
-    def remote_attributes(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def remote_attributes(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "remote_attributes", value)
 
 
@@ -136,9 +167,10 @@ class Collector(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 collector_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 remote_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 fleet_management_collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         Manages Grafana Fleet Management collectors.
@@ -159,7 +191,7 @@ class Collector(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         test = grafana.fleetmanagement.Collector("test",
-            id="my_collector",
+            fleet_management_collector_id="my_collector",
             remote_attributes={
                 "env": "PROD",
                 "owner": "TEAM-A",
@@ -178,13 +210,14 @@ class Collector(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] collector_type: Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         :param pulumi.Input[_builtins.bool] enabled: Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
+        :param pulumi.Input[_builtins.str] fleet_management_collector_id: ID of the collector
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] remote_attributes: Remote attributes for the collector
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[CollectorArgs] = None,
+                 args: CollectorArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages Grafana Fleet Management collectors.
@@ -205,7 +238,7 @@ class Collector(pulumi.CustomResource):
         import pulumiverse_grafana as grafana
 
         test = grafana.fleetmanagement.Collector("test",
-            id="my_collector",
+            fleet_management_collector_id="my_collector",
             remote_attributes={
                 "env": "PROD",
                 "owner": "TEAM-A",
@@ -235,9 +268,10 @@ class Collector(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 collector_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 remote_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 fleet_management_collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -249,6 +283,9 @@ class Collector(pulumi.CustomResource):
 
             __props__.__dict__["collector_type"] = collector_type
             __props__.__dict__["enabled"] = enabled
+            if fleet_management_collector_id is None and not opts.urn:
+                raise TypeError("Missing required property 'fleet_management_collector_id'")
+            __props__.__dict__["fleet_management_collector_id"] = fleet_management_collector_id
             __props__.__dict__["remote_attributes"] = remote_attributes
         super(Collector, __self__).__init__(
             'grafana:fleetManagement/collector:Collector',
@@ -260,9 +297,10 @@ class Collector(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            collector_type: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            remote_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Collector':
+            collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            fleet_management_collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+            remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> 'Collector':
         """
         Get an existing Collector resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -272,6 +310,7 @@ class Collector(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] collector_type: Type of the collector. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
         :param pulumi.Input[_builtins.bool] enabled: Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
+        :param pulumi.Input[_builtins.str] fleet_management_collector_id: ID of the collector
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] remote_attributes: Remote attributes for the collector
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -280,8 +319,23 @@ class Collector(pulumi.CustomResource):
 
         __props__.__dict__["collector_type"] = collector_type
         __props__.__dict__["enabled"] = enabled
+        __props__.__dict__["fleet_management_collector_id"] = fleet_management_collector_id
         __props__.__dict__["remote_attributes"] = remote_attributes
         return Collector(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            collector_type: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            fleet_management_collector_id: pulumi.Input[Optional[_builtins.str]] = None,
+            remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["collectorType"] = collector_type
+        __props__["enabled"] = enabled
+        __props__["fleetManagementCollectorId"] = fleet_management_collector_id
+        __props__["remoteAttributes"] = remote_attributes
+        return pulumi.runtime.exists_resource(None, 'grafana:fleetManagement/collector:Collector', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="collectorType")
@@ -298,6 +352,14 @@ class Collector(pulumi.CustomResource):
         Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
         """
         return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="fleetManagementCollectorId")
+    def fleet_management_collector_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the collector
+        """
+        return pulumi.get(self, "fleet_management_collector_id")
 
     @_builtins.property
     @pulumi.getter(name="remoteAttributes")

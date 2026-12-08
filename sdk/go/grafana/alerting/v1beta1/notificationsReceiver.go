@@ -347,6 +347,12 @@ func (NotificationsReceiverState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationsReceiverState)(nil)).Elem()
 }
 
+// NotificationsReceiverExists checks whether an existing NotificationsReceiver resource with the given ID exists.
+func NotificationsReceiverExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationsReceiverState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver", id, state, "", opts...)
+}
+
 type notificationsReceiverArgs struct {
 	// The metadata of the resource.
 	Metadata *NotificationsReceiverMetadata `pulumi:"metadata"`

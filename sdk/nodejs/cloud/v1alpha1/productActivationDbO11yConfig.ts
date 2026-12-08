@@ -52,6 +52,17 @@ export class ProductActivationDbO11yConfig extends pulumi.CustomResource {
         return new ProductActivationDbO11yConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ProductActivationDbO11yConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProductActivationDbO11yConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig';
 
@@ -113,15 +124,15 @@ export interface ProductActivationDbO11yConfigState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigMetadata>;
+    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigOptions>;
+    options?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigSpec>;
+    spec?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigSpec | undefined>;
 }
 
 /**
@@ -131,13 +142,13 @@ export interface ProductActivationDbO11yConfigArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigMetadata>;
+    metadata?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigOptions>;
+    options?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigSpec>;
+    spec?: pulumi.Input<inputs.cloud.v1alpha1.ProductActivationDbO11yConfigSpec | undefined>;
 }

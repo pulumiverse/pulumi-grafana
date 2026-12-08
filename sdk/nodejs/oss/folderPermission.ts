@@ -64,6 +64,17 @@ export class FolderPermission extends pulumi.CustomResource {
         return new FolderPermission(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing FolderPermission resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: FolderPermissionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/folderPermission:FolderPermission", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/folderPermission:FolderPermission';
 
@@ -130,15 +141,15 @@ export interface FolderPermissionState {
     /**
      * The UID of the folder.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.oss.FolderPermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.oss.FolderPermissionPermission>[] | undefined>;
 }
 
 /**
@@ -152,9 +163,9 @@ export interface FolderPermissionArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.oss.FolderPermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.oss.FolderPermissionPermission>[] | undefined>;
 }

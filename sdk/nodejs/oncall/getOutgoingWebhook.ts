@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleOutgoingWebhook = grafana.onCall.getOutgoingWebhook({
+ * const exampleOutgoingWebhook = grafana.oncall.getOutgoingWebhook({
  *     name: "example_outgoing_webhook",
  * });
  * ```
@@ -57,7 +57,7 @@ export interface GetOutgoingWebhookResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleOutgoingWebhook = grafana.onCall.getOutgoingWebhook({
+ * const exampleOutgoingWebhook = grafana.oncall.getOutgoingWebhook({
  *     name: "example_outgoing_webhook",
  * });
  * ```

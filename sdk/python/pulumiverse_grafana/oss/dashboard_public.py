@@ -20,13 +20,13 @@ __all__ = ['DashboardPublicArgs', 'DashboardPublic']
 class DashboardPublicArgs:
     def __init__(__self__, *,
                  dashboard_uid: pulumi.Input[_builtins.str],
-                 access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 annotations_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 is_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 share: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_selection_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None):
+                 access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a DashboardPublic resource.
 
@@ -69,100 +69,100 @@ class DashboardPublicArgs:
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
-    def access_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def access_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A public unique identifier of a public dashboard. This is used to construct its URL. It's automatically generated if not provided when creating a public dashboard.
         """
         return pulumi.get(self, "access_token")
 
     @access_token.setter
-    def access_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def access_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_token", value)
 
     @_builtins.property
     @pulumi.getter(name="annotationsEnabled")
-    def annotations_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def annotations_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to show annotations. The default value is `false`.
         """
         return pulumi.get(self, "annotations_enabled")
 
     @annotations_enabled.setter
-    def annotations_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def annotations_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "annotations_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="isEnabled")
-    def is_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to enable the public dashboard. The default value is `false`.
         """
         return pulumi.get(self, "is_enabled")
 
     @is_enabled.setter
-    def is_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def share(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def share(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Set the share mode. The default value is `public`.
         """
         return pulumi.get(self, "share")
 
     @share.setter
-    def share(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def share(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "share", value)
 
     @_builtins.property
     @pulumi.getter(name="timeSelectionEnabled")
-    def time_selection_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def time_selection_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to enable the time picker in the public dashboard. The default value is `false`.
         """
         return pulumi.get(self, "time_selection_enabled")
 
     @time_selection_enabled.setter
-    def time_selection_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def time_selection_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "time_selection_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The unique identifier of a public dashboard. It's automatically generated if not provided when creating a public dashboard.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
 
 @pulumi.input_type
 class _DashboardPublicState:
     def __init__(__self__, *,
-                 access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 annotations_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 is_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 share: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_selection_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None):
+                 access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering DashboardPublic resources.
 
@@ -194,98 +194,98 @@ class _DashboardPublicState:
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
-    def access_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def access_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A public unique identifier of a public dashboard. This is used to construct its URL. It's automatically generated if not provided when creating a public dashboard.
         """
         return pulumi.get(self, "access_token")
 
     @access_token.setter
-    def access_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def access_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_token", value)
 
     @_builtins.property
     @pulumi.getter(name="annotationsEnabled")
-    def annotations_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def annotations_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to show annotations. The default value is `false`.
         """
         return pulumi.get(self, "annotations_enabled")
 
     @annotations_enabled.setter
-    def annotations_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def annotations_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "annotations_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="dashboardUid")
-    def dashboard_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dashboard_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The unique identifier of the original dashboard.
         """
         return pulumi.get(self, "dashboard_uid")
 
     @dashboard_uid.setter
-    def dashboard_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dashboard_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dashboard_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="isEnabled")
-    def is_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to enable the public dashboard. The default value is `false`.
         """
         return pulumi.get(self, "is_enabled")
 
     @is_enabled.setter
-    def is_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def share(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def share(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Set the share mode. The default value is `public`.
         """
         return pulumi.get(self, "share")
 
     @share.setter
-    def share(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def share(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "share", value)
 
     @_builtins.property
     @pulumi.getter(name="timeSelectionEnabled")
-    def time_selection_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def time_selection_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to `true` to enable the time picker in the public dashboard. The default value is `false`.
         """
         return pulumi.get(self, "time_selection_enabled")
 
     @time_selection_enabled.setter
-    def time_selection_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def time_selection_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "time_selection_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The unique identifier of a public dashboard. It's automatically generated if not provided when creating a public dashboard.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
 
@@ -295,14 +295,14 @@ class DashboardPublic(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 annotations_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 is_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 share: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_selection_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages Grafana public dashboards.
@@ -323,17 +323,17 @@ class DashboardPublic(pulumi.CustomResource):
         my_org = grafana.oss.Organization("my_org", name="test 1")
         # Create resources (optional: within the organization)
         my_folder = grafana.oss.Folder("my_folder",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             title="test Folder")
         test_dash = grafana.oss.Dashboard("test_dash",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             folder=my_folder.id,
             config_json=json.dumps({
                 "title": "My Terraform Dashboard",
                 "uid": "my-dashboard-uid",
             }))
         my_public_dashboard = grafana.oss.DashboardPublic("my_public_dashboard",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             dashboard_uid=test_dash.uid,
             uid="my-custom-public-uid",
             access_token="e99e4275da6f410d83760eefa934d8d2",
@@ -344,13 +344,13 @@ class DashboardPublic(pulumi.CustomResource):
         # Optional (On-premise, not supported in Grafana Cloud): Create an organization
         my_org2 = grafana.oss.Organization("my_org2", name="test 2")
         test_dash2 = grafana.oss.Dashboard("test_dash2",
-            org_id=my_org2.org_id,
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
             config_json=json.dumps({
                 "title": "My Terraform Dashboard2",
                 "uid": "my-dashboard-uid2",
             }))
         my_public_dashboard2 = grafana.oss.DashboardPublic("my_public_dashboard2",
-            org_id=my_org2.org_id,
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
             dashboard_uid=test_dash2.uid,
             share="public")
         ```
@@ -399,17 +399,17 @@ class DashboardPublic(pulumi.CustomResource):
         my_org = grafana.oss.Organization("my_org", name="test 1")
         # Create resources (optional: within the organization)
         my_folder = grafana.oss.Folder("my_folder",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             title="test Folder")
         test_dash = grafana.oss.Dashboard("test_dash",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             folder=my_folder.id,
             config_json=json.dumps({
                 "title": "My Terraform Dashboard",
                 "uid": "my-dashboard-uid",
             }))
         my_public_dashboard = grafana.oss.DashboardPublic("my_public_dashboard",
-            org_id=my_org.org_id,
+            org_id=my_org.org_id.apply(lambda x: str(x)),
             dashboard_uid=test_dash.uid,
             uid="my-custom-public-uid",
             access_token="e99e4275da6f410d83760eefa934d8d2",
@@ -420,13 +420,13 @@ class DashboardPublic(pulumi.CustomResource):
         # Optional (On-premise, not supported in Grafana Cloud): Create an organization
         my_org2 = grafana.oss.Organization("my_org2", name="test 2")
         test_dash2 = grafana.oss.Dashboard("test_dash2",
-            org_id=my_org2.org_id,
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
             config_json=json.dumps({
                 "title": "My Terraform Dashboard2",
                 "uid": "my-dashboard-uid2",
             }))
         my_public_dashboard2 = grafana.oss.DashboardPublic("my_public_dashboard2",
-            org_id=my_org2.org_id,
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
             dashboard_uid=test_dash2.uid,
             share="public")
         ```
@@ -454,14 +454,14 @@ class DashboardPublic(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 annotations_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 is_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 share: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_selection_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -493,14 +493,14 @@ class DashboardPublic(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            access_token: Optional[pulumi.Input[_builtins.str]] = None,
-            annotations_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            is_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            share: Optional[pulumi.Input[_builtins.str]] = None,
-            time_selection_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            uid: Optional[pulumi.Input[_builtins.str]] = None) -> 'DashboardPublic':
+            access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            share: pulumi.Input[Optional[_builtins.str]] = None,
+            time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None) -> 'DashboardPublic':
         """
         Get an existing DashboardPublic resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -530,6 +530,28 @@ class DashboardPublic(pulumi.CustomResource):
         __props__.__dict__["time_selection_enabled"] = time_selection_enabled
         __props__.__dict__["uid"] = uid
         return DashboardPublic(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            annotations_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            share: pulumi.Input[Optional[_builtins.str]] = None,
+            time_selection_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["accessToken"] = access_token
+        __props__["annotationsEnabled"] = annotations_enabled
+        __props__["dashboardUid"] = dashboard_uid
+        __props__["isEnabled"] = is_enabled
+        __props__["orgId"] = org_id
+        __props__["share"] = share
+        __props__["timeSelectionEnabled"] = time_selection_enabled
+        __props__["uid"] = uid
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/dashboardPublic:DashboardPublic', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="accessToken")

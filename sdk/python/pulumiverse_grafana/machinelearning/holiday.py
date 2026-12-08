@@ -21,11 +21,11 @@ __all__ = ['HolidayArgs', 'Holiday']
 @pulumi.input_type
 class HolidayArgs:
     def __init__(__self__, *,
-                 custom_periods: Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Holiday resource.
 
@@ -48,73 +48,73 @@ class HolidayArgs:
 
     @_builtins.property
     @pulumi.getter(name="customPeriods")
-    def custom_periods(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]:
+    def custom_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]:
         """
         A list of custom periods for the holiday.
         """
         return pulumi.get(self, "custom_periods")
 
     @custom_periods.setter
-    def custom_periods(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]):
+    def custom_periods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]):
         pulumi.set(self, "custom_periods", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the holiday.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="icalTimezone")
-    def ical_timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The timezone to use for events in the iCal file pointed to by ical_url.
         """
         return pulumi.get(self, "ical_timezone")
 
     @ical_timezone.setter
-    def ical_timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_timezone", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrl")
-    def ical_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A URL to an iCal file containing all occurrences of the holiday.
         """
         return pulumi.get(self, "ical_url")
 
     @ical_url.setter
-    def ical_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the holiday.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _HolidayState:
     def __init__(__self__, *,
-                 custom_periods: Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Holiday resources.
 
@@ -137,62 +137,62 @@ class _HolidayState:
 
     @_builtins.property
     @pulumi.getter(name="customPeriods")
-    def custom_periods(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]:
+    def custom_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]:
         """
         A list of custom periods for the holiday.
         """
         return pulumi.get(self, "custom_periods")
 
     @custom_periods.setter
-    def custom_periods(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]):
+    def custom_periods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['HolidayCustomPeriodArgs']]]]):
         pulumi.set(self, "custom_periods", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of the holiday.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="icalTimezone")
-    def ical_timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The timezone to use for events in the iCal file pointed to by ical_url.
         """
         return pulumi.get(self, "ical_timezone")
 
     @ical_timezone.setter
-    def ical_timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_timezone", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrl")
-    def ical_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A URL to an iCal file containing all occurrences of the holiday.
         """
         return pulumi.get(self, "ical_url")
 
     @ical_url.setter
-    def ical_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the holiday.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
@@ -202,11 +202,11 @@ class Holiday(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 custom_periods: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict']]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         A holiday describes time periods where a time series is expected to behave differently to normal.
@@ -262,7 +262,7 @@ class Holiday(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict']]]] custom_periods: A list of custom periods for the holiday.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]] custom_periods: A list of custom periods for the holiday.
         :param pulumi.Input[_builtins.str] description: A description of the holiday.
         :param pulumi.Input[_builtins.str] ical_timezone: The timezone to use for events in the iCal file pointed to by ical_url.
         :param pulumi.Input[_builtins.str] ical_url: A URL to an iCal file containing all occurrences of the holiday.
@@ -341,11 +341,11 @@ class Holiday(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 custom_periods: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict']]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
+                 custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -370,11 +370,11 @@ class Holiday(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            custom_periods: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict']]]]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            ical_timezone: Optional[pulumi.Input[_builtins.str]] = None,
-            ical_url: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None) -> 'Holiday':
+            custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Holiday':
         """
         Get an existing Holiday resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -382,7 +382,7 @@ class Holiday(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict']]]] custom_periods: A list of custom periods for the holiday.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]] custom_periods: A list of custom periods for the holiday.
         :param pulumi.Input[_builtins.str] description: A description of the holiday.
         :param pulumi.Input[_builtins.str] ical_timezone: The timezone to use for events in the iCal file pointed to by ical_url.
         :param pulumi.Input[_builtins.str] ical_url: A URL to an iCal file containing all occurrences of the holiday.
@@ -398,6 +398,22 @@ class Holiday(pulumi.CustomResource):
         __props__.__dict__["ical_url"] = ical_url
         __props__.__dict__["name"] = name
         return Holiday(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            custom_periods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HolidayCustomPeriodArgs', 'HolidayCustomPeriodArgsDict', 'outputs.HolidayCustomPeriod']]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_url: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["customPeriods"] = custom_periods
+        __props__["description"] = description
+        __props__["icalTimezone"] = ical_timezone
+        __props__["icalUrl"] = ical_url
+        __props__["name"] = name
+        return pulumi.runtime.exists_resource(None, 'grafana:machineLearning/holiday:Holiday', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="customPeriods")

@@ -84,7 +84,7 @@ def get_probes(filter_deprecated: Optional[_builtins.bool] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    main = grafana.syntheticMonitoring.get_probes()
+    main = grafana.syntheticmonitoring.get_probes()
     ```
 
 
@@ -99,7 +99,7 @@ def get_probes(filter_deprecated: Optional[_builtins.bool] = None,
         filter_deprecated=pulumi.get(__ret__, 'filter_deprecated'),
         id=pulumi.get(__ret__, 'id'),
         probes=pulumi.get(__ret__, 'probes'))
-def get_probes_output(filter_deprecated: Optional[pulumi.Input[Optional[_builtins.bool]]] = None,
+def get_probes_output(filter_deprecated: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProbesResult]:
     """
     Data source for retrieving all probes.
@@ -110,7 +110,7 @@ def get_probes_output(filter_deprecated: Optional[pulumi.Input[Optional[_builtin
     import pulumi
     import pulumi_grafana as grafana
 
-    main = grafana.syntheticMonitoring.get_probes()
+    main = grafana.syntheticmonitoring.get_probes()
     ```
 
 

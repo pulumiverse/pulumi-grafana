@@ -17,18 +17,18 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleIntegration = grafana.onCall.getIntegration({
+ * const exampleIntegration = grafana.oncall.getIntegration({
  *     id: "CEXAMPLEID123",
  * });
- * const myTeam = grafana.onCall.getTeam({
+ * const myTeam = grafana.oncall.getTeam({
  *     name: "my_team",
  * });
  * // The direct paging integration of a team, without its ID.
- * const myTeamDirectPaging = myTeam.then(myTeam => grafana.onCall.getIntegration({
+ * const myTeamDirectPaging = myTeam.then(myTeam => grafana.oncall.getIntegration({
  *     teamId: myTeam.id,
  *     type: "direct_paging",
  * }));
- * const byName = grafana.onCall.getIntegration({
+ * const byName = grafana.oncall.getIntegration({
  *     name: "My integration",
  * });
  * ```
@@ -108,18 +108,18 @@ export interface GetIntegrationResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleIntegration = grafana.onCall.getIntegration({
+ * const exampleIntegration = grafana.oncall.getIntegration({
  *     id: "CEXAMPLEID123",
  * });
- * const myTeam = grafana.onCall.getTeam({
+ * const myTeam = grafana.oncall.getTeam({
  *     name: "my_team",
  * });
  * // The direct paging integration of a team, without its ID.
- * const myTeamDirectPaging = myTeam.then(myTeam => grafana.onCall.getIntegration({
+ * const myTeamDirectPaging = myTeam.then(myTeam => grafana.oncall.getIntegration({
  *     teamId: myTeam.id,
  *     type: "direct_paging",
  * }));
- * const byName = grafana.onCall.getIntegration({
+ * const byName = grafana.oncall.getIntegration({
  *     name: "My integration",
  * });
  * ```
@@ -142,17 +142,17 @@ export interface GetIntegrationOutputArgs {
     /**
      * The integration ID. Conflicts with `name`, `teamId` and `type`.
      */
-    id?: pulumi.Input<string>;
+    id?: pulumi.Input<string | undefined>;
     /**
      * The integration name. When set, only the integration with this exact name matches.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team the integration belongs to (using the `grafana.onCall.getTeam` datasource). When set, only integrations of this team match. Set it to `"null"` to match only integrations that do not belong to a team.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The type of integration, for example `directPaging`. When set, only integrations of this type match. A `directPaging` lookup waits up to a minute for the integration to be created, since a team's direct paging integration can appear shortly after the team.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }

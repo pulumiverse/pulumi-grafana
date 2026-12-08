@@ -21,9 +21,9 @@ __all__ = ['RecordingRuleArgs', 'RecordingRule']
 @pulumi.input_type
 class RecordingRuleArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['RecordingRuleMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['RecordingRuleOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['RecordingRuleSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['RecordingRuleMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['RecordingRuleOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['RecordingRuleSpecArgs']] = None):
         """
         The set of arguments for constructing a RecordingRule resource.
 
@@ -40,47 +40,47 @@ class RecordingRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['RecordingRuleMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['RecordingRuleMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['RecordingRuleMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['RecordingRuleMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['RecordingRuleOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['RecordingRuleOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['RecordingRuleOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['RecordingRuleOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['RecordingRuleSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['RecordingRuleSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['RecordingRuleSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['RecordingRuleSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _RecordingRuleState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['RecordingRuleMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['RecordingRuleOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['RecordingRuleSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['RecordingRuleMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['RecordingRuleOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['RecordingRuleSpecArgs']] = None):
         """
         Input properties used for looking up and filtering RecordingRule resources.
 
@@ -97,38 +97,38 @@ class _RecordingRuleState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['RecordingRuleMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['RecordingRuleMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['RecordingRuleMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['RecordingRuleMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['RecordingRuleOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['RecordingRuleOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['RecordingRuleOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['RecordingRuleOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['RecordingRuleSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['RecordingRuleSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['RecordingRuleSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['RecordingRuleSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class RecordingRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Recording Rules.
@@ -198,9 +198,9 @@ class RecordingRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -277,9 +277,9 @@ class RecordingRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -304,9 +304,9 @@ class RecordingRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict']]] = None) -> 'RecordingRule':
+            metadata: pulumi.Input[Optional[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']]] = None) -> 'RecordingRule':
         """
         Get an existing RecordingRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -314,9 +314,9 @@ class RecordingRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -326,6 +326,18 @@ class RecordingRule(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return RecordingRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['RecordingRuleMetadataArgs', 'RecordingRuleMetadataArgsDict', 'outputs.RecordingRuleMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['RecordingRuleOptionsArgs', 'RecordingRuleOptionsArgsDict', 'outputs.RecordingRuleOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v1beta1/recordingRule:RecordingRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

@@ -264,6 +264,12 @@ func (ContactPointState) ElementType() reflect.Type {
 	return reflect.TypeOf((*contactPointState)(nil)).Elem()
 }
 
+// ContactPointExists checks whether an existing ContactPoint resource with the given ID exists.
+func ContactPointExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ContactPointState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/contactPoint:ContactPoint", id, state, "", opts...)
+}
+
 type contactPointArgs struct {
 	// A contact point that sends notifications to other Alertmanager instances.
 	Alertmanagers []ContactPointAlertmanager `pulumi:"alertmanagers"`

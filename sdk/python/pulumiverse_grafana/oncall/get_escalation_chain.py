@@ -72,7 +72,7 @@ def get_escalation_chain(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    default = grafana.onCall.get_escalation_chain(name="default")
+    default = grafana.oncall.get_escalation_chain(name="default")
     ```
 
 
@@ -86,7 +86,7 @@ def get_escalation_chain(name: Optional[_builtins.str] = None,
     return AwaitableGetEscalationChainResult(
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
-def get_escalation_chain_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_escalation_chain_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEscalationChainResult]:
     """
     * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
@@ -97,7 +97,7 @@ def get_escalation_chain_output(name: Optional[pulumi.Input[_builtins.str]] = No
     import pulumi
     import pulumi_grafana as grafana
 
-    default = grafana.onCall.get_escalation_chain(name="default")
+    default = grafana.oncall.get_escalation_chain(name="default")
     ```
 
 

@@ -22,13 +22,13 @@ __all__ = ['McpServerArgs', 'McpServer']
 class McpServerArgs:
     def __init__(__self__, *,
                  scope: pulumi.Input[_builtins.str],
-                 applications: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 configuration: Optional[pulumi.Input['McpServerConfigurationArgs']] = None,
-                 custom_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 github_app: Optional[pulumi.Input['McpServerGithubAppArgs']] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 configuration: pulumi.Input[Optional['McpServerConfigurationArgs']] = None,
+                 custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 github_app: pulumi.Input[Optional['McpServerGithubAppArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a McpServer resource.
 
@@ -71,100 +71,100 @@ class McpServerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def applications(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def applications(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
         """
         return pulumi.get(self, "applications")
 
     @applications.setter
-    def applications(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def applications(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "applications", value)
 
     @_builtins.property
     @pulumi.getter
-    def configuration(self) -> Optional[pulumi.Input['McpServerConfigurationArgs']]:
+    def configuration(self) -> pulumi.Input[Optional['McpServerConfigurationArgs']]:
         """
         MCP server configuration.
         """
         return pulumi.get(self, "configuration")
 
     @configuration.setter
-    def configuration(self, value: Optional[pulumi.Input['McpServerConfigurationArgs']]):
+    def configuration(self, value: pulumi.Input[Optional['McpServerConfigurationArgs']]):
         pulumi.set(self, "configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="customHeaders")
-    def custom_headers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def custom_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
         """
         return pulumi.get(self, "custom_headers")
 
     @custom_headers.setter
-    def custom_headers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def custom_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "custom_headers", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the resource is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="githubApp")
-    def github_app(self) -> Optional[pulumi.Input['McpServerGithubAppArgs']]:
+    def github_app(self) -> pulumi.Input[Optional['McpServerGithubAppArgs']]:
         """
         GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
         """
         return pulumi.get(self, "github_app")
 
     @github_app.setter
-    def github_app(self, value: Optional[pulumi.Input['McpServerGithubAppArgs']]):
+    def github_app(self, value: pulumi.Input[Optional['McpServerGithubAppArgs']]):
         pulumi.set(self, "github_app", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The MCP server integration name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _McpServerState:
     def __init__(__self__, *,
-                 applications: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 configuration: Optional[pulumi.Input['McpServerConfigurationArgs']] = None,
-                 custom_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 github_app: Optional[pulumi.Input['McpServerGithubAppArgs']] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None):
+                 applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 configuration: pulumi.Input[Optional['McpServerConfigurationArgs']] = None,
+                 custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 github_app: pulumi.Input[Optional['McpServerGithubAppArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering McpServer resources.
 
@@ -196,98 +196,98 @@ class _McpServerState:
 
     @_builtins.property
     @pulumi.getter
-    def applications(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def applications(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
         """
         return pulumi.get(self, "applications")
 
     @applications.setter
-    def applications(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def applications(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "applications", value)
 
     @_builtins.property
     @pulumi.getter
-    def configuration(self) -> Optional[pulumi.Input['McpServerConfigurationArgs']]:
+    def configuration(self) -> pulumi.Input[Optional['McpServerConfigurationArgs']]:
         """
         MCP server configuration.
         """
         return pulumi.get(self, "configuration")
 
     @configuration.setter
-    def configuration(self, value: Optional[pulumi.Input['McpServerConfigurationArgs']]):
+    def configuration(self, value: pulumi.Input[Optional['McpServerConfigurationArgs']]):
         pulumi.set(self, "configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="customHeaders")
-    def custom_headers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def custom_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
         """
         return pulumi.get(self, "custom_headers")
 
     @custom_headers.setter
-    def custom_headers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def custom_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "custom_headers", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the resource is enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="githubApp")
-    def github_app(self) -> Optional[pulumi.Input['McpServerGithubAppArgs']]:
+    def github_app(self) -> pulumi.Input[Optional['McpServerGithubAppArgs']]:
         """
         GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
         """
         return pulumi.get(self, "github_app")
 
     @github_app.setter
-    def github_app(self, value: Optional[pulumi.Input['McpServerGithubAppArgs']]):
+    def github_app(self, value: pulumi.Input[Optional['McpServerGithubAppArgs']]):
         pulumi.set(self, "github_app", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The MCP server integration name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
 
@@ -297,14 +297,14 @@ class McpServer(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 applications: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 configuration: Optional[pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict']]] = None,
-                 custom_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 github_app: Optional[pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict']]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
+                 applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 configuration: pulumi.Input[Optional[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']]] = None,
+                 custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 github_app: pulumi.Input[Optional[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Grafana Assistant MCP server integration.
@@ -355,11 +355,11 @@ class McpServer(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] applications: Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
-        :param pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict']] configuration: MCP server configuration.
+        :param pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']] configuration: MCP server configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] custom_headers: Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the resource is enabled.
-        :param pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict']] github_app: GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
+        :param pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']] github_app: GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
         :param pulumi.Input[_builtins.str] name: The MCP server integration name.
         :param pulumi.Input[_builtins.str] scope: Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
         """
@@ -430,14 +430,14 @@ class McpServer(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 applications: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 configuration: Optional[pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict']]] = None,
-                 custom_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 github_app: Optional[pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict']]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
+                 applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 configuration: pulumi.Input[Optional[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']]] = None,
+                 custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 github_app: pulumi.Input[Optional[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -469,14 +469,14 @@ class McpServer(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            applications: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            configuration: Optional[pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict']]] = None,
-            custom_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            github_app: Optional[pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict']]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            scope: Optional[pulumi.Input[_builtins.str]] = None) -> 'McpServer':
+            applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            configuration: pulumi.Input[Optional[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']]] = None,
+            custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            github_app: pulumi.Input[Optional[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None) -> 'McpServer':
         """
         Get an existing McpServer resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -485,11 +485,11 @@ class McpServer(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] applications: Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
-        :param pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict']] configuration: MCP server configuration.
+        :param pulumi.Input[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']] configuration: MCP server configuration.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] custom_headers: Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the resource is enabled.
-        :param pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict']] github_app: GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
+        :param pulumi.Input[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']] github_app: GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
         :param pulumi.Input[_builtins.str] name: The MCP server integration name.
         :param pulumi.Input[_builtins.str] scope: Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
         """
@@ -506,6 +506,28 @@ class McpServer(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["scope"] = scope
         return McpServer(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            applications: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            configuration: pulumi.Input[Optional[Union['McpServerConfigurationArgs', 'McpServerConfigurationArgsDict', 'outputs.McpServerConfiguration']]] = None,
+            custom_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            github_app: pulumi.Input[Optional[Union['McpServerGithubAppArgs', 'McpServerGithubAppArgsDict', 'outputs.McpServerGithubApp']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["applications"] = applications
+        __props__["configuration"] = configuration
+        __props__["customHeaders"] = custom_headers
+        __props__["description"] = description
+        __props__["enabled"] = enabled
+        __props__["githubApp"] = github_app
+        __props__["name"] = name
+        __props__["scope"] = scope
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/mcpServer:McpServer', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

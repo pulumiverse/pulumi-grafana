@@ -152,6 +152,12 @@ func (StackServiceAccountTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackServiceAccountTokenState)(nil)).Elem()
 }
 
+// StackServiceAccountTokenExists checks whether an existing StackServiceAccountToken resource with the given ID exists.
+func StackServiceAccountTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackServiceAccountTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/stackServiceAccountToken:StackServiceAccountToken", id, state, "", opts...)
+}
+
 type stackServiceAccountTokenArgs struct {
 	// The name of the service account token.
 	Name *string `pulumi:"name"`

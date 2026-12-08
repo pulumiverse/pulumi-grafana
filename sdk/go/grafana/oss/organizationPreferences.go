@@ -127,6 +127,12 @@ func (OrganizationPreferencesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*organizationPreferencesState)(nil)).Elem()
 }
 
+// OrganizationPreferencesExists checks whether an existing OrganizationPreferences resource with the given ID exists.
+func OrganizationPreferencesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrganizationPreferencesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/organizationPreferences:OrganizationPreferences", id, state, "", opts...)
+}
+
 type organizationPreferencesArgs struct {
 	// The Organization home dashboard UID. This is only available in Grafana 9.0+.
 	HomeDashboardUid *string `pulumi:"homeDashboardUid"`

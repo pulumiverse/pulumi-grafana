@@ -21,14 +21,14 @@ class EvaluationRuleArgs:
     def __init__(__self__, *,
                  evaluator_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  rule_id: pulumi.Input[_builtins.str],
-                 alert_rule_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 filterable_tag_keys: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 min_idle_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 sample_rate: Optional[pulumi.Input[_builtins.float]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None):
+                 alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a EvaluationRule resource.
 
@@ -88,114 +88,114 @@ class EvaluationRuleArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertRuleUids")
-    def alert_rule_uids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def alert_rule_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Optional Grafana alert rule UIDs associated with this evaluation rule.
         """
         return pulumi.get(self, "alert_rule_uids")
 
     @alert_rule_uids.setter
-    def alert_rule_uids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def alert_rule_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "alert_rule_uids", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the rule is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="executionMode")
-    def execution_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How evaluators execute. `parallel` runs all evaluators independently; `sequential` treats `evaluator_ids` as an ordered gate chain. Defaults to `parallel`.
         """
         return pulumi.get(self, "execution_mode")
 
     @execution_mode.setter
-    def execution_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def execution_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "execution_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="filterableTagKeys")
-    def filterable_tag_keys(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def filterable_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Generation tag keys to promote to Prometheus labels on evaluation metrics. Supports at most 10 unique, non-empty keys and cannot be set when `selector` is `conversation`.
         """
         return pulumi.get(self, "filterable_tag_keys")
 
     @filterable_tag_keys.setter
-    def filterable_tag_keys(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def filterable_tag_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filterable_tag_keys", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         """
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def match(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter(name="minIdleSeconds")
-    def min_idle_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def min_idle_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Idle window, in seconds, before a conversation-scope rule runs. Required when `selector` is `conversation`; must be unset otherwise.
         """
         return pulumi.get(self, "min_idle_seconds")
 
     @min_idle_seconds.setter
-    def min_idle_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def min_idle_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "min_idle_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleRate")
-    def sample_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def sample_rate(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Fraction of matching generations to evaluate, in `[0,1]`. Defaults to `0.01`.
         """
         return pulumi.get(self, "sample_rate")
 
     @sample_rate.setter
-    def sample_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def sample_rate(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "sample_rate", value)
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Which generations the rule applies to. One of `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`, `conversation`. Defaults to `user_visible_turn`.
         """
         return pulumi.get(self, "selector")
 
     @selector.setter
-    def selector(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "selector", value)
 
 
 @pulumi.input_type
 class _EvaluationRuleState:
     def __init__(__self__, *,
-                 alert_rule_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 filterable_tag_keys: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 min_idle_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 sample_rate: Optional[pulumi.Input[_builtins.float]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None):
+                 alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering EvaluationRule resources.
 
@@ -233,122 +233,122 @@ class _EvaluationRuleState:
 
     @_builtins.property
     @pulumi.getter(name="alertRuleUids")
-    def alert_rule_uids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def alert_rule_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Optional Grafana alert rule UIDs associated with this evaluation rule.
         """
         return pulumi.get(self, "alert_rule_uids")
 
     @alert_rule_uids.setter
-    def alert_rule_uids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def alert_rule_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "alert_rule_uids", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the rule is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluatorIds")
-    def evaluator_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def evaluator_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of the evaluators to run against matching generations. Must be non-empty.
         """
         return pulumi.get(self, "evaluator_ids")
 
     @evaluator_ids.setter
-    def evaluator_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def evaluator_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "evaluator_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="executionMode")
-    def execution_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How evaluators execute. `parallel` runs all evaluators independently; `sequential` treats `evaluator_ids` as an ordered gate chain. Defaults to `parallel`.
         """
         return pulumi.get(self, "execution_mode")
 
     @execution_mode.setter
-    def execution_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def execution_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "execution_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="filterableTagKeys")
-    def filterable_tag_keys(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def filterable_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Generation tag keys to promote to Prometheus labels on evaluation metrics. Supports at most 10 unique, non-empty keys and cannot be set when `selector` is `conversation`.
         """
         return pulumi.get(self, "filterable_tag_keys")
 
     @filterable_tag_keys.setter
-    def filterable_tag_keys(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def filterable_tag_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "filterable_tag_keys", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         """
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def match(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter(name="minIdleSeconds")
-    def min_idle_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def min_idle_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Idle window, in seconds, before a conversation-scope rule runs. Required when `selector` is `conversation`; must be unset otherwise.
         """
         return pulumi.get(self, "min_idle_seconds")
 
     @min_idle_seconds.setter
-    def min_idle_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def min_idle_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "min_idle_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="ruleId")
-    def rule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Tenant-unique identifier of the rule. Changing this forces a new resource.
         """
         return pulumi.get(self, "rule_id")
 
     @rule_id.setter
-    def rule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def rule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "rule_id", value)
 
     @_builtins.property
     @pulumi.getter(name="sampleRate")
-    def sample_rate(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def sample_rate(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Fraction of matching generations to evaluate, in `[0,1]`. Defaults to `0.01`.
         """
         return pulumi.get(self, "sample_rate")
 
     @sample_rate.setter
-    def sample_rate(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def sample_rate(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "sample_rate", value)
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Which generations the rule applies to. One of `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`, `conversation`. Defaults to `user_visible_turn`.
         """
         return pulumi.get(self, "selector")
 
     @selector.setter
-    def selector(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "selector", value)
 
 
@@ -358,16 +358,16 @@ class EvaluationRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_rule_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 filterable_tag_keys: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 min_idle_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 sample_rate: Optional[pulumi.Input[_builtins.float]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
+                 alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
@@ -495,16 +495,16 @@ class EvaluationRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alert_rule_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 filterable_tag_keys: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 min_idle_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 sample_rate: Optional[pulumi.Input[_builtins.float]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
+                 alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -538,16 +538,16 @@ class EvaluationRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alert_rule_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            execution_mode: Optional[pulumi.Input[_builtins.str]] = None,
-            filterable_tag_keys: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            match: Optional[pulumi.Input[_builtins.str]] = None,
-            min_idle_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-            rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-            sample_rate: Optional[pulumi.Input[_builtins.float]] = None,
-            selector: Optional[pulumi.Input[_builtins.str]] = None) -> 'EvaluationRule':
+            alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            match: pulumi.Input[Optional[_builtins.str]] = None,
+            min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+            selector: pulumi.Input[Optional[_builtins.str]] = None) -> 'EvaluationRule':
         """
         Get an existing EvaluationRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -581,6 +581,32 @@ class EvaluationRule(pulumi.CustomResource):
         __props__.__dict__["sample_rate"] = sample_rate
         __props__.__dict__["selector"] = selector
         return EvaluationRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            execution_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            filterable_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            match: pulumi.Input[Optional[_builtins.str]] = None,
+            min_idle_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            sample_rate: pulumi.Input[Optional[_builtins.float]] = None,
+            selector: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertRuleUids"] = alert_rule_uids
+        __props__["enabled"] = enabled
+        __props__["evaluatorIds"] = evaluator_ids
+        __props__["executionMode"] = execution_mode
+        __props__["filterableTagKeys"] = filterable_tag_keys
+        __props__["match"] = match
+        __props__["minIdleSeconds"] = min_idle_seconds
+        __props__["ruleId"] = rule_id
+        __props__["sampleRate"] = sample_rate
+        __props__["selector"] = selector
+        return pulumi.runtime.exists_resource(None, 'grafana:agento11y/evaluationRule:EvaluationRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertRuleUids")

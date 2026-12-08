@@ -165,6 +165,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Inputs
         /// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.&lt;name&gt;}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `False`.
         /// </summary>
         [Input("secretManagerEnabled")]
+        [Obsolete(@"`SecretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `SecretManagerEnabled` from your configuration.")]
         public Input<bool>? SecretManagerEnabled { get; set; }
 
         /// <summary>

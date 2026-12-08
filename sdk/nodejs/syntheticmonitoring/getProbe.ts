@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const ohio = grafana.syntheticMonitoring.getProbe({
+ * const ohio = grafana.syntheticmonitoring.getProbe({
  *     name: "Ohio",
  * });
  * ```
@@ -89,7 +89,7 @@ export interface GetProbeResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const ohio = grafana.syntheticMonitoring.getProbe({
+ * const ohio = grafana.syntheticmonitoring.getProbe({
  *     name: "Ohio",
  * });
  * ```

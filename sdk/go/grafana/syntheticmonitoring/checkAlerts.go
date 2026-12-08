@@ -23,6 +23,8 @@ import (
 //
 // import (
 //
+//	"strconv"
+//
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/syntheticmonitoring"
 //
@@ -49,7 +51,7 @@ import (
 //				return err
 //			}
 //			_, err = syntheticmonitoring.NewCheckAlerts(ctx, "main", &syntheticmonitoring.CheckAlertsArgs{
-//				CheckId: main.ID(),
+//				CheckId: main.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 //				Alerts: syntheticmonitoring.CheckAlertsAlertArray{
 //					&syntheticmonitoring.CheckAlertsAlertArgs{
 //						Name:       pulumi.String("ProbeFailedExecutionsTooHigh"),
@@ -145,6 +147,12 @@ type CheckAlertsState struct {
 
 func (CheckAlertsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*checkAlertsState)(nil)).Elem()
+}
+
+// CheckAlertsExists checks whether an existing CheckAlerts resource with the given ID exists.
+func CheckAlertsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CheckAlertsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:syntheticMonitoring/checkAlerts:CheckAlerts", id, state, "", opts...)
 }
 
 type checkAlertsArgs struct {

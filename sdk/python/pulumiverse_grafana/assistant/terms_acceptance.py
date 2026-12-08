@@ -43,7 +43,7 @@ class TermsAcceptanceArgs:
 @pulumi.input_type
 class _TermsAcceptanceState:
     def __init__(__self__, *,
-                 accepted: Optional[pulumi.Input[_builtins.bool]] = None):
+                 accepted: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering TermsAcceptance resources.
 
@@ -54,14 +54,14 @@ class _TermsAcceptanceState:
 
     @_builtins.property
     @pulumi.getter
-    def accepted(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def accepted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the current Grafana Assistant terms are accepted for the stack. Setting this to `false` withdraws acceptance.
         """
         return pulumi.get(self, "accepted")
 
     @accepted.setter
-    def accepted(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def accepted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "accepted", value)
 
 
@@ -71,7 +71,7 @@ class TermsAcceptance(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 accepted: Optional[pulumi.Input[_builtins.bool]] = None,
+                 accepted: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `accepted` to `true` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
@@ -136,7 +136,7 @@ class TermsAcceptance(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 accepted: Optional[pulumi.Input[_builtins.bool]] = None,
+                 accepted: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -159,7 +159,7 @@ class TermsAcceptance(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            accepted: Optional[pulumi.Input[_builtins.bool]] = None) -> 'TermsAcceptance':
+            accepted: pulumi.Input[Optional[_builtins.bool]] = None) -> 'TermsAcceptance':
         """
         Get an existing TermsAcceptance resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -175,6 +175,14 @@ class TermsAcceptance(pulumi.CustomResource):
 
         __props__.__dict__["accepted"] = accepted
         return TermsAcceptance(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            accepted: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["accepted"] = accepted
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/termsAcceptance:TermsAcceptance', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

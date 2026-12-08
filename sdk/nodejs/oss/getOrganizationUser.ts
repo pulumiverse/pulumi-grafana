@@ -23,9 +23,9 @@ import * as utilities from "../utilities";
  * const fromEmail = grafana.oss.getOrganizationUserOutput({
  *     email: test.email,
  * });
- * const fromLogin = test.login.apply(login => grafana.oss.getOrganizationUserOutput({
- *     login: login,
- * }));
+ * const fromLogin = grafana.oss.getOrganizationUserOutput({
+ *     login: test.login,
+ * });
  * ```
  */
 export function getOrganizationUser(args?: GetOrganizationUserArgs, opts?: pulumi.InvokeOptions): Promise<GetOrganizationUserResult> {
@@ -100,9 +100,9 @@ export interface GetOrganizationUserResult {
  * const fromEmail = grafana.oss.getOrganizationUserOutput({
  *     email: test.email,
  * });
- * const fromLogin = test.login.apply(login => grafana.oss.getOrganizationUserOutput({
- *     login: login,
- * }));
+ * const fromLogin = grafana.oss.getOrganizationUserOutput({
+ *     login: test.login,
+ * });
  * ```
  */
 export function getOrganizationUserOutput(args?: GetOrganizationUserOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetOrganizationUserResult> {
@@ -122,13 +122,13 @@ export interface GetOrganizationUserOutputArgs {
     /**
      * The email address of the Grafana user. Defaults to ``.
      */
-    email?: pulumi.Input<string>;
+    email?: pulumi.Input<string | undefined>;
     /**
      * The username of the Grafana user. Defaults to ``.
      */
-    login?: pulumi.Input<string>;
+    login?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }

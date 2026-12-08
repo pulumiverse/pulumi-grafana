@@ -54,6 +54,17 @@ export class Role extends pulumi.CustomResource {
         return new Role(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Role resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RoleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:incident/role:Role", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:incident/role:Role';
 
@@ -127,23 +138,23 @@ export interface RoleState {
     /**
      * Whether the role is archived. Archived roles cannot be assigned on new incidents, but remain on historical ones. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what the role is responsible for.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether assigning this role is recorded as an important activity on the incident. Defaults to `false`.
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * Whether this role must be assigned on every incident. Defaults to `false`.
      */
-    mandatory?: pulumi.Input<boolean>;
+    mandatory?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the role, for example `Commander`.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -153,21 +164,21 @@ export interface RoleArgs {
     /**
      * Whether the role is archived. Archived roles cannot be assigned on new incidents, but remain on historical ones. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * A description of what the role is responsible for.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether assigning this role is recorded as an important activity on the incident. Defaults to `false`.
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * Whether this role must be assigned on every incident. Defaults to `false`.
      */
-    mandatory?: pulumi.Input<boolean>;
+    mandatory?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the role, for example `Commander`.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

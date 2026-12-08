@@ -43,7 +43,7 @@ import (
 //			_, err = oncall.NewOutgoingWebhook(ctx, "test-acc-outgoing_webhook", &oncall.OutgoingWebhookArgs{
 //				Name:   pulumi.String("my outgoing webhook"),
 //				Url:    pulumi.String("https://example.com/"),
-//				TeamId: pulumi.String(pulumi.String(myTeamGetTeam.Id)),
+//				TeamId: pulumi.String(myTeamGetTeam.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -212,6 +212,12 @@ type OutgoingWebhookState struct {
 
 func (OutgoingWebhookState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outgoingWebhookState)(nil)).Elem()
+}
+
+// OutgoingWebhookExists checks whether an existing OutgoingWebhook resource with the given ID exists.
+func OutgoingWebhookExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutgoingWebhookState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/outgoingWebhook:OutgoingWebhook", id, state, "", opts...)
 }
 
 type outgoingWebhookArgs struct {

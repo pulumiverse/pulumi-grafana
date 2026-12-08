@@ -58,6 +58,17 @@ export class ServiceAccountPermissionItem extends pulumi.CustomResource {
         return new ServiceAccountPermissionItem(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ServiceAccountPermissionItem resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ServiceAccountPermissionItemState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/serviceAccountPermissionItem:ServiceAccountPermissionItem", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/serviceAccountPermissionItem:ServiceAccountPermissionItem';
 
@@ -139,23 +150,23 @@ export interface ServiceAccountPermissionItemState {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the permission to be assigned
      */
-    permission?: pulumi.Input<string>;
+    permission?: pulumi.Input<string | undefined>;
     /**
      * The ID of the service account.
      */
-    serviceAccountId?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
     /**
      * the team onto which the permission is to be assigned
      */
-    team?: pulumi.Input<string>;
+    team?: pulumi.Input<string | undefined>;
     /**
      * the user or service account onto which the permission is to be assigned
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -165,7 +176,7 @@ export interface ServiceAccountPermissionItemArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the permission to be assigned
      */
@@ -177,9 +188,9 @@ export interface ServiceAccountPermissionItemArgs {
     /**
      * the team onto which the permission is to be assigned
      */
-    team?: pulumi.Input<string>;
+    team?: pulumi.Input<string | undefined>;
     /**
      * the user or service account onto which the permission is to be assigned
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }

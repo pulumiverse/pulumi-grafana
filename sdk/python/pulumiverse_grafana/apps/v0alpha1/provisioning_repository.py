@@ -21,11 +21,11 @@ __all__ = ['ProvisioningRepositoryArgs', 'ProvisioningRepository']
 @pulumi.input_type
 class ProvisioningRepositoryArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']] = None,
-                 secure: Optional[pulumi.Input['ProvisioningRepositorySecureArgs']] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input['ProvisioningRepositorySpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']] = None,
+                 secure: pulumi.Input[Optional['ProvisioningRepositorySecureArgs']] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional['ProvisioningRepositorySpecArgs']] = None):
         """
         The set of arguments for constructing a ProvisioningRepository resource.
 
@@ -48,73 +48,73 @@ class ProvisioningRepositoryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def secure(self) -> Optional[pulumi.Input['ProvisioningRepositorySecureArgs']]:
+    def secure(self) -> pulumi.Input[Optional['ProvisioningRepositorySecureArgs']]:
         """
         Sensitive credentials. Values are write-only and never stored in Terraform state.
         """
         return pulumi.get(self, "secure")
 
     @secure.setter
-    def secure(self, value: Optional[pulumi.Input['ProvisioningRepositorySecureArgs']]):
+    def secure(self, value: pulumi.Input[Optional['ProvisioningRepositorySecureArgs']]):
         pulumi.set(self, "secure", value)
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _ProvisioningRepositoryState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']] = None,
-                 secure: Optional[pulumi.Input['ProvisioningRepositorySecureArgs']] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input['ProvisioningRepositorySpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']] = None,
+                 secure: pulumi.Input[Optional['ProvisioningRepositorySecureArgs']] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional['ProvisioningRepositorySpecArgs']] = None):
         """
         Input properties used for looking up and filtering ProvisioningRepository resources.
 
@@ -137,62 +137,62 @@ class _ProvisioningRepositoryState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProvisioningRepositoryMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProvisioningRepositoryMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProvisioningRepositoryOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProvisioningRepositoryOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def secure(self) -> Optional[pulumi.Input['ProvisioningRepositorySecureArgs']]:
+    def secure(self) -> pulumi.Input[Optional['ProvisioningRepositorySecureArgs']]:
         """
         Sensitive credentials. Values are write-only and never stored in Terraform state.
         """
         return pulumi.get(self, "secure")
 
     @secure.setter
-    def secure(self, value: Optional[pulumi.Input['ProvisioningRepositorySecureArgs']]):
+    def secure(self, value: pulumi.Input[Optional['ProvisioningRepositorySecureArgs']]):
         pulumi.set(self, "secure", value)
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -202,11 +202,11 @@ class ProvisioningRepository(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict']]] = None,
-                 secure: Optional[pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict']]] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']]] = None,
+                 secure: pulumi.Input[Optional[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Git Sync repositories for provisioning dashboards and related resources.
@@ -405,11 +405,11 @@ class ProvisioningRepository(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
+        :param pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
         :param pulumi.Input[_builtins.int] secure_version: Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
-        :param pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -627,11 +627,11 @@ class ProvisioningRepository(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict']]] = None,
-                 secure: Optional[pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict']]] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']]] = None,
+                 secure: pulumi.Input[Optional[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -656,11 +656,11 @@ class ProvisioningRepository(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict']]] = None,
-            secure: Optional[pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict']]] = None,
-            secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-            spec: Optional[pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict']]] = None) -> 'ProvisioningRepository':
+            metadata: pulumi.Input[Optional[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']]] = None,
+            secure: pulumi.Input[Optional[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']]] = None,
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+            spec: pulumi.Input[Optional[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']]] = None) -> 'ProvisioningRepository':
         """
         Get an existing ProvisioningRepository resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -668,11 +668,11 @@ class ProvisioningRepository(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
+        :param pulumi.Input[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
         :param pulumi.Input[_builtins.int] secure_version: Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
-        :param pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -684,6 +684,22 @@ class ProvisioningRepository(pulumi.CustomResource):
         __props__.__dict__["secure_version"] = secure_version
         __props__.__dict__["spec"] = spec
         return ProvisioningRepository(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['ProvisioningRepositoryMetadataArgs', 'ProvisioningRepositoryMetadataArgsDict', 'outputs.ProvisioningRepositoryMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProvisioningRepositoryOptionsArgs', 'ProvisioningRepositoryOptionsArgsDict', 'outputs.ProvisioningRepositoryOptions']]] = None,
+            secure: pulumi.Input[Optional[Union['ProvisioningRepositorySecureArgs', 'ProvisioningRepositorySecureArgsDict', 'outputs.ProvisioningRepositorySecure']]] = None,
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+            spec: pulumi.Input[Optional[Union['ProvisioningRepositorySpecArgs', 'ProvisioningRepositorySpecArgsDict', 'outputs.ProvisioningRepositorySpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["secure"] = secure
+        __props__["secureVersion"] = secure_version
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:apps/v0alpha1/provisioningRepository:ProvisioningRepository', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

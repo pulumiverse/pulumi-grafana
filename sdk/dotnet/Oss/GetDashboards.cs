@@ -76,7 +76,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     var folderUids = Grafana.Oss.GetDashboards.Invoke(new()
@@ -98,7 +98,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     // use depends_on to wait for dashboard resource to be created before searching
@@ -187,7 +187,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     var folderUids = Grafana.Oss.GetDashboards.Invoke(new()
@@ -209,7 +209,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     // use depends_on to wait for dashboard resource to be created before searching
@@ -298,7 +298,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     var folderUids = Grafana.Oss.GetDashboards.Invoke(new()
@@ -320,7 +320,7 @@ namespace Pulumiverse.Grafana.Oss
         ///         Tags = Std.Jsondecode.Invoke(new()
         ///         {
         ///             Input = dataSourceDashboards1.ConfigJson,
-        ///         }).Result?.Tags,
+        ///         }).Result["tags"],
         ///     });
         /// 
         ///     // use depends_on to wait for dashboard resource to be created before searching

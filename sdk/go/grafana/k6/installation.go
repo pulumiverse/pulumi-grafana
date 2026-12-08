@@ -45,8 +45,10 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
 //			// Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
-//			cloudAccessPolicyToken := cfg.RequireObject("cloudAccessPolicyToken")
-//			stackSlug := cfg.RequireObject("stackSlug")
+//			var cloudAccessPolicyToken interface{}
+//			cfg.RequireObject("cloudAccessPolicyToken", &cloudAccessPolicyToken)
+//			var stackSlug interface{}
+//			cfg.RequireObject("stackSlug", &stackSlug)
 //			cloudRegion := "us"
 //			if param := cfg.Get("cloudRegion"); param != "" {
 //				cloudRegion = param
@@ -54,7 +56,7 @@ import (
 //			k6Stack, err := cloud.NewStack(ctx, "k6_stack", &cloud.StackArgs{
 //				Name:       pulumi.Any(stackSlug),
 //				Slug:       pulumi.Any(stackSlug),
-//				RegionSlug: pulumi.String(pulumi.String(cloudRegion)),
+//				RegionSlug: pulumi.String(cloudRegion),
 //			})
 //			if err != nil {
 //				return err
@@ -208,6 +210,12 @@ type InstallationState struct {
 
 func (InstallationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*installationState)(nil)).Elem()
+}
+
+// InstallationExists checks whether an existing Installation resource with the given ID exists.
+func InstallationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *InstallationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:k6/installation:Installation", id, state, "", opts...)
 }
 
 type installationArgs struct {

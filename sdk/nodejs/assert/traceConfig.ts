@@ -126,6 +126,17 @@ export class TraceConfig extends pulumi.CustomResource {
         return new TraceConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing TraceConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TraceConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/traceConfig:TraceConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/traceConfig:TraceConfig';
 
@@ -214,27 +225,27 @@ export interface TraceConfigState {
     /**
      * DataSource to be queried (e.g., a Tempo instance).
      */
-    dataSourceUid?: pulumi.Input<string>;
+    dataSourceUid?: pulumi.Input<string | undefined>;
     /**
      * Is it the default config, therefore undeletable?
      */
-    defaultConfig?: pulumi.Input<boolean>;
+    defaultConfig?: pulumi.Input<boolean | undefined>;
     /**
      * Mapping of entity properties to trace labels.
      */
-    entityPropertyToTraceLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToTraceLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.TraceConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.TraceConfigMatch>[] | undefined>;
     /**
      * The name of the trace configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the trace configuration. A lower number means a higher priority.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -252,15 +263,15 @@ export interface TraceConfigArgs {
     /**
      * Mapping of entity properties to trace labels.
      */
-    entityPropertyToTraceLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToTraceLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.TraceConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.TraceConfigMatch>[] | undefined>;
     /**
      * The name of the trace configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the trace configuration. A lower number means a higher priority.
      */

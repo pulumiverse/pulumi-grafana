@@ -50,6 +50,17 @@ export class Folder extends pulumi.CustomResource {
         return new Folder(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Folder resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: FolderState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/folder:Folder", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/folder:Folder';
 
@@ -134,27 +145,27 @@ export interface FolderState {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
      */
-    parentFolderUid?: pulumi.Input<string>;
+    parentFolderUid?: pulumi.Input<string | undefined>;
     /**
      * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
      */
-    preventDestroyIfNotEmpty?: pulumi.Input<boolean>;
+    preventDestroyIfNotEmpty?: pulumi.Input<boolean | undefined>;
     /**
      * The title of the folder.
      */
-    title?: pulumi.Input<string>;
+    title?: pulumi.Input<string | undefined>;
     /**
      * Unique identifier.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * The full URL of the folder.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -164,15 +175,15 @@ export interface FolderArgs {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
      */
-    parentFolderUid?: pulumi.Input<string>;
+    parentFolderUid?: pulumi.Input<string | undefined>;
     /**
      * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
      */
-    preventDestroyIfNotEmpty?: pulumi.Input<boolean>;
+    preventDestroyIfNotEmpty?: pulumi.Input<boolean | undefined>;
     /**
      * The title of the folder.
      */
@@ -180,5 +191,5 @@ export interface FolderArgs {
     /**
      * Unique identifier.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

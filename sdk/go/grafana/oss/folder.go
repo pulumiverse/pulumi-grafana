@@ -150,6 +150,12 @@ func (FolderState) ElementType() reflect.Type {
 	return reflect.TypeOf((*folderState)(nil)).Elem()
 }
 
+// FolderExists checks whether an existing Folder resource with the given ID exists.
+func FolderExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FolderState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/folder:Folder", id, state, "", opts...)
+}
+
 type folderArgs struct {
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`

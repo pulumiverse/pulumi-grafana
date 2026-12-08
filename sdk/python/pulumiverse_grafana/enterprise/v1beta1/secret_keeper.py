@@ -21,9 +21,9 @@ __all__ = ['SecretKeeperArgs', 'SecretKeeper']
 @pulumi.input_type
 class SecretKeeperArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretKeeperMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['SecretKeeperOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['SecretKeeperSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretKeeperMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['SecretKeeperOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['SecretKeeperSpecArgs']] = None):
         """
         The set of arguments for constructing a SecretKeeper resource.
 
@@ -40,47 +40,47 @@ class SecretKeeperArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretKeeperMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretKeeperMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretKeeperMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretKeeperMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['SecretKeeperOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['SecretKeeperOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['SecretKeeperOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['SecretKeeperOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['SecretKeeperSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['SecretKeeperSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['SecretKeeperSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['SecretKeeperSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _SecretKeeperState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretKeeperMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['SecretKeeperOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['SecretKeeperSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretKeeperMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['SecretKeeperOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['SecretKeeperSpecArgs']] = None):
         """
         Input properties used for looking up and filtering SecretKeeper resources.
 
@@ -97,38 +97,38 @@ class _SecretKeeperState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretKeeperMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretKeeperMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretKeeperMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretKeeperMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['SecretKeeperOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['SecretKeeperOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['SecretKeeperOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['SecretKeeperOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['SecretKeeperSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['SecretKeeperSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['SecretKeeperSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['SecretKeeperSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class SecretKeeper(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']]] = None,
                  __props__=None):
         """
         Manages a Secrets Management keeper.
@@ -148,9 +148,9 @@ class SecretKeeper(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -177,9 +177,9 @@ class SecretKeeper(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -202,9 +202,9 @@ class SecretKeeper(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict']]] = None) -> 'SecretKeeper':
+            metadata: pulumi.Input[Optional[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']]] = None) -> 'SecretKeeper':
         """
         Get an existing SecretKeeper resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -212,9 +212,9 @@ class SecretKeeper(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -224,6 +224,18 @@ class SecretKeeper(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return SecretKeeper(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['SecretKeeperMetadataArgs', 'SecretKeeperMetadataArgsDict', 'outputs.SecretKeeperMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['SecretKeeperOptionsArgs', 'SecretKeeperOptionsArgsDict', 'outputs.SecretKeeperOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/v1beta1/secretKeeper:SecretKeeper', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

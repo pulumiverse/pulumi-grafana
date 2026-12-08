@@ -23,7 +23,7 @@ class AppArgs:
                  extra_log_attributes: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  settings: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  stack_id: pulumi.Input[_builtins.int],
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a App resource.
 
@@ -90,26 +90,26 @@ class AppArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of Frontend Observability App. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _AppState:
     def __init__(__self__, *,
-                 allowed_origins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 collector_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-                 extra_log_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 settings: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.int]] = None):
+                 allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering App resources.
 
@@ -135,74 +135,74 @@ class _AppState:
 
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
-    def allowed_origins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def allowed_origins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of allowed origins for CORS.
         """
         return pulumi.get(self, "allowed_origins")
 
     @allowed_origins.setter
-    def allowed_origins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def allowed_origins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allowed_origins", value)
 
     @_builtins.property
     @pulumi.getter(name="collectorEndpoint")
-    def collector_endpoint(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def collector_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
         """
         return pulumi.get(self, "collector_endpoint")
 
     @collector_endpoint.setter
-    def collector_endpoint(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def collector_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "collector_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="extraLogAttributes")
-    def extra_log_attributes(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def extra_log_attributes(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The extra attributes to append in each signal.
         """
         return pulumi.get(self, "extra_log_attributes")
 
     @extra_log_attributes.setter
-    def extra_log_attributes(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def extra_log_attributes(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "extra_log_attributes", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of Frontend Observability App. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def settings(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         """
         return pulumi.get(self, "settings")
 
     @settings.setter
-    def settings(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def settings(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "settings", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "stack_id", value)
 
 
@@ -212,14 +212,36 @@ class App(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_origins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 extra_log_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 settings: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.int]] = None,
+                 allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+        test_app = grafana.frontendobservability.App("test-app",
+            stack_id=output(teststack.id).apply(lambda x: int(x)),
+            name="test-app",
+            allowed_origins=["https://grafana.com"],
+            extra_log_attributes={
+                "terraform": "true",
+            },
+            settings={
+                "combineLabData": "1",
+                "geolocation.enabled": "1",
+                "geolocation.level": "3",
+                "geolocation.country_denylist": "DE,GR",
+                "page_id_parsing.enabled": "0",
+            })
+        ```
 
         ## Import
 
@@ -245,6 +267,28 @@ class App(pulumi.CustomResource):
         """
         ## Example Usage
 
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+        test_app = grafana.frontendobservability.App("test-app",
+            stack_id=output(teststack.id).apply(lambda x: int(x)),
+            name="test-app",
+            allowed_origins=["https://grafana.com"],
+            extra_log_attributes={
+                "terraform": "true",
+            },
+            settings={
+                "combineLabData": "1",
+                "geolocation.enabled": "1",
+                "geolocation.level": "3",
+                "geolocation.country_denylist": "DE,GR",
+                "page_id_parsing.enabled": "0",
+            })
+        ```
+
         ## Import
 
         ```sh
@@ -267,11 +311,11 @@ class App(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_origins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 extra_log_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 settings: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.int]] = None,
+                 allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -305,12 +349,12 @@ class App(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            allowed_origins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            collector_endpoint: Optional[pulumi.Input[_builtins.str]] = None,
-            extra_log_attributes: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            settings: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.int]] = None) -> 'App':
+            allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'App':
         """
         Get an existing App resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -336,6 +380,24 @@ class App(pulumi.CustomResource):
         __props__.__dict__["settings"] = settings
         __props__.__dict__["stack_id"] = stack_id
         return App(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["allowedOrigins"] = allowed_origins
+        __props__["collectorEndpoint"] = collector_endpoint
+        __props__["extraLogAttributes"] = extra_log_attributes
+        __props__["name"] = name
+        __props__["settings"] = settings
+        __props__["stackId"] = stack_id
+        return pulumi.runtime.exists_resource(None, 'grafana:frontendObservability/app:App', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")

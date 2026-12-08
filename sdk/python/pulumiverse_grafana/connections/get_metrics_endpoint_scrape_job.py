@@ -208,9 +208,9 @@ def get_metrics_endpoint_scrape_job(name: Optional[_builtins.str] = None,
         stack_id=pulumi.get(__ret__, 'stack_id'),
         static_labels=pulumi.get(__ret__, 'static_labels'),
         url=pulumi.get(__ret__, 'url'))
-def get_metrics_endpoint_scrape_job_output(name: Optional[pulumi.Input[_builtins.str]] = None,
-                                           stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                                           static_labels: Optional[pulumi.Input[Optional[Mapping[str, _builtins.str]]]] = None,
+def get_metrics_endpoint_scrape_job_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           static_labels: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricsEndpointScrapeJobResult]:
     """
     ## Example Usage

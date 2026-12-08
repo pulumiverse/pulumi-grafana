@@ -74,6 +74,17 @@ export class ScimConfig extends pulumi.CustomResource {
         return new ScimConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ScimConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ScimConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/scimConfig:ScimConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/scimConfig:ScimConfig';
 
@@ -150,19 +161,19 @@ export interface ScimConfigState {
     /**
      * Whether group synchronization is enabled.
      */
-    enableGroupSync?: pulumi.Input<boolean>;
+    enableGroupSync?: pulumi.Input<boolean | undefined>;
     /**
      * Whether user synchronization is enabled.
      */
-    enableUserSync?: pulumi.Input<boolean>;
+    enableUserSync?: pulumi.Input<boolean | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Whether to block non-provisioned user access to Grafana. Cloud Portal users will always be able to access Grafana, regardless of this setting.
      */
-    rejectNonProvisionedUsers?: pulumi.Input<boolean>;
+    rejectNonProvisionedUsers?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -180,7 +191,7 @@ export interface ScimConfigArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Whether to block non-provisioned user access to Grafana. Cloud Portal users will always be able to access Grafana, regardless of this setting.
      */

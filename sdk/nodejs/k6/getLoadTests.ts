@@ -139,7 +139,7 @@ export interface GetLoadTestsOutputArgs {
     /**
      * Human-friendly identifier of the load test.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the project the load tests belong to.
      */

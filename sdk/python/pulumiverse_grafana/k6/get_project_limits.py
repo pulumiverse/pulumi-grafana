@@ -146,7 +146,7 @@ def get_project_limits(project_id: Optional[_builtins.str] = None,
         vu_browser_max_per_test=pulumi.get(__ret__, 'vu_browser_max_per_test'),
         vu_max_per_test=pulumi.get(__ret__, 'vu_max_per_test'),
         vuh_max_per_month=pulumi.get(__ret__, 'vuh_max_per_month'))
-def get_project_limits_output(project_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_project_limits_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectLimitsResult]:
     """
     Retrieves a k6 project limits.

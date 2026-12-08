@@ -59,6 +59,17 @@ export class Report extends pulumi.CustomResource {
         return new Report(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Report resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ReportState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/report:Report", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/report:Report';
 
@@ -179,51 +190,51 @@ export interface ReportState {
     /**
      * List of dashboards to render into the report
      */
-    dashboards?: pulumi.Input<pulumi.Input<inputs.enterprise.ReportDashboard>[]>;
+    dashboards?: pulumi.Input<pulumi.Input<inputs.enterprise.ReportDashboard>[] | undefined>;
     /**
      * Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
      */
-    formats?: pulumi.Input<pulumi.Input<string>[]>;
+    formats?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether to include a link to the dashboard in the report.
      */
-    includeDashboardLink?: pulumi.Input<boolean>;
+    includeDashboardLink?: pulumi.Input<boolean | undefined>;
     /**
      * Whether to include a CSV file of table panel data.
      */
-    includeTableCsv?: pulumi.Input<boolean>;
+    includeTableCsv?: pulumi.Input<boolean | undefined>;
     /**
      * Layout of the report. Allowed values: `simple`, `grid`.
      */
-    layout?: pulumi.Input<string>;
+    layout?: pulumi.Input<string | undefined>;
     /**
      * Message to be sent in the report.
      */
-    message?: pulumi.Input<string>;
+    message?: pulumi.Input<string | undefined>;
     /**
      * Name of the report.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Orientation of the report. Allowed values: `landscape`, `portrait`.
      */
-    orientation?: pulumi.Input<string>;
+    orientation?: pulumi.Input<string | undefined>;
     /**
      * List of recipients of the report.
      */
-    recipients?: pulumi.Input<pulumi.Input<string>[]>;
+    recipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Reply-to email address of the report.
      */
-    replyTo?: pulumi.Input<string>;
+    replyTo?: pulumi.Input<string | undefined>;
     /**
      * (Required) Schedule of the report.
      */
-    schedule?: pulumi.Input<inputs.enterprise.ReportSchedule>;
+    schedule?: pulumi.Input<inputs.enterprise.ReportSchedule | undefined>;
 }
 
 /**
@@ -233,39 +244,39 @@ export interface ReportArgs {
     /**
      * List of dashboards to render into the report
      */
-    dashboards?: pulumi.Input<pulumi.Input<inputs.enterprise.ReportDashboard>[]>;
+    dashboards?: pulumi.Input<pulumi.Input<inputs.enterprise.ReportDashboard>[] | undefined>;
     /**
      * Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
      */
-    formats?: pulumi.Input<pulumi.Input<string>[]>;
+    formats?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether to include a link to the dashboard in the report.
      */
-    includeDashboardLink?: pulumi.Input<boolean>;
+    includeDashboardLink?: pulumi.Input<boolean | undefined>;
     /**
      * Whether to include a CSV file of table panel data.
      */
-    includeTableCsv?: pulumi.Input<boolean>;
+    includeTableCsv?: pulumi.Input<boolean | undefined>;
     /**
      * Layout of the report. Allowed values: `simple`, `grid`.
      */
-    layout?: pulumi.Input<string>;
+    layout?: pulumi.Input<string | undefined>;
     /**
      * Message to be sent in the report.
      */
-    message?: pulumi.Input<string>;
+    message?: pulumi.Input<string | undefined>;
     /**
      * Name of the report.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Orientation of the report. Allowed values: `landscape`, `portrait`.
      */
-    orientation?: pulumi.Input<string>;
+    orientation?: pulumi.Input<string | undefined>;
     /**
      * List of recipients of the report.
      */
@@ -273,9 +284,9 @@ export interface ReportArgs {
     /**
      * Reply-to email address of the report.
      */
-    replyTo?: pulumi.Input<string>;
+    replyTo?: pulumi.Input<string | undefined>;
     /**
      * (Required) Schedule of the report.
      */
-    schedule?: pulumi.Input<inputs.enterprise.ReportSchedule>;
+    schedule?: pulumi.Input<inputs.enterprise.ReportSchedule | undefined>;
 }

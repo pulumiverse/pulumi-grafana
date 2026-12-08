@@ -22,7 +22,7 @@ class ScimConfigArgs:
                  enable_group_sync: pulumi.Input[_builtins.bool],
                  enable_user_sync: pulumi.Input[_builtins.bool],
                  reject_non_provisioned_users: pulumi.Input[_builtins.bool],
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ScimConfig resource.
 
@@ -75,24 +75,24 @@ class ScimConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
 
 @pulumi.input_type
 class _ScimConfigState:
     def __init__(__self__, *,
-                 enable_group_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 enable_user_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 reject_non_provisioned_users: Optional[pulumi.Input[_builtins.bool]] = None):
+                 enable_group_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_user_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 reject_non_provisioned_users: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering ScimConfig resources.
 
@@ -112,50 +112,50 @@ class _ScimConfigState:
 
     @_builtins.property
     @pulumi.getter(name="enableGroupSync")
-    def enable_group_sync(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enable_group_sync(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether group synchronization is enabled.
         """
         return pulumi.get(self, "enable_group_sync")
 
     @enable_group_sync.setter
-    def enable_group_sync(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enable_group_sync(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_group_sync", value)
 
     @_builtins.property
     @pulumi.getter(name="enableUserSync")
-    def enable_user_sync(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enable_user_sync(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether user synchronization is enabled.
         """
         return pulumi.get(self, "enable_user_sync")
 
     @enable_user_sync.setter
-    def enable_user_sync(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enable_user_sync(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_user_sync", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="rejectNonProvisionedUsers")
-    def reject_non_provisioned_users(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def reject_non_provisioned_users(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to block non-provisioned user access to Grafana. Cloud Portal users will always be able to access Grafana, regardless of this setting.
         """
         return pulumi.get(self, "reject_non_provisioned_users")
 
     @reject_non_provisioned_users.setter
-    def reject_non_provisioned_users(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def reject_non_provisioned_users(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "reject_non_provisioned_users", value)
 
 
@@ -165,10 +165,10 @@ class ScimConfig(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enable_group_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 enable_user_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 reject_non_provisioned_users: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enable_group_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_user_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 reject_non_provisioned_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         **Note:** Available in [Grafana Enterprise](https://grafana.com/docs/grafana/latest/introduction/grafana-enterprise/) and [Grafana Cloud](https://grafana.com/docs/grafana-cloud/).
@@ -302,10 +302,10 @@ class ScimConfig(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enable_group_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 enable_user_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 reject_non_provisioned_users: Optional[pulumi.Input[_builtins.bool]] = None,
+                 enable_group_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_user_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 reject_non_provisioned_users: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -335,10 +335,10 @@ class ScimConfig(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            enable_group_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-            enable_user_sync: Optional[pulumi.Input[_builtins.bool]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            reject_non_provisioned_users: Optional[pulumi.Input[_builtins.bool]] = None) -> 'ScimConfig':
+            enable_group_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_user_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            reject_non_provisioned_users: pulumi.Input[Optional[_builtins.bool]] = None) -> 'ScimConfig':
         """
         Get an existing ScimConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -360,6 +360,20 @@ class ScimConfig(pulumi.CustomResource):
         __props__.__dict__["org_id"] = org_id
         __props__.__dict__["reject_non_provisioned_users"] = reject_non_provisioned_users
         return ScimConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            enable_group_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_user_sync: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            reject_non_provisioned_users: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["enableGroupSync"] = enable_group_sync
+        __props__["enableUserSync"] = enable_user_sync
+        __props__["orgId"] = org_id
+        __props__["rejectNonProvisionedUsers"] = reject_non_provisioned_users
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/scimConfig:ScimConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="enableGroupSync")

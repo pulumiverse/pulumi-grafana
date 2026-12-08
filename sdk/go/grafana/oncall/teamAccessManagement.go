@@ -45,9 +45,7 @@ import (
 //			}, nil)
 //			// Restrict the team's OnCall resources to team members and admins
 //			_, err = oncall.NewTeamAccessManagement(ctx, "example", &oncall.TeamAccessManagementArgs{
-//				TeamId: pulumi.String(example.ApplyT(func(example oncall.GetTeamResult) (*string, error) {
-//					return &example.Id, nil
-//				}).(pulumi.StringPtrOutput)),
+//				TeamId:                  example.Id(),
 //				IsSharingResourcesToAll: pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -124,6 +122,12 @@ type TeamAccessManagementState struct {
 
 func (TeamAccessManagementState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamAccessManagementState)(nil)).Elem()
+}
+
+// TeamAccessManagementExists checks whether an existing TeamAccessManagement resource with the given ID exists.
+func TeamAccessManagementExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamAccessManagementState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/teamAccessManagement:TeamAccessManagement", id, state, "", opts...)
 }
 
 type teamAccessManagementArgs struct {

@@ -20,8 +20,8 @@ __all__ = ['WatcherCalibrationArgs', 'WatcherCalibration']
 class WatcherCalibrationArgs:
     def __init__(__self__, *,
                  watcher_id: pulumi.Input[_builtins.str],
-                 started: Optional[pulumi.Input[_builtins.bool]] = None,
-                 timeout_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a WatcherCalibration resource.
 
@@ -49,38 +49,38 @@ class WatcherCalibrationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def started(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def started(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.
         """
         return pulumi.get(self, "started")
 
     @started.setter
-    def started(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def started(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "started", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum time to wait for initial calibration. A timeout leaves the Watcher and its attempt intact; reapply to resume observation.
         """
         return pulumi.get(self, "timeout_seconds")
 
     @timeout_seconds.setter
-    def timeout_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout_seconds", value)
 
 
 @pulumi.input_type
 class _WatcherCalibrationState:
     def __init__(__self__, *,
-                 failure_reason: Optional[pulumi.Input[_builtins.str]] = None,
-                 started: Optional[pulumi.Input[_builtins.bool]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 summary: Optional[pulumi.Input[_builtins.str]] = None,
-                 timeout_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 watcher_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
+                 started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 summary: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 watcher_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering WatcherCalibration resources.
 
@@ -106,74 +106,74 @@ class _WatcherCalibrationState:
 
     @_builtins.property
     @pulumi.getter(name="failureReason")
-    def failure_reason(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def failure_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Machine-readable calibration failure reason, when available.
         """
         return pulumi.get(self, "failure_reason")
 
     @failure_reason.setter
-    def failure_reason(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def failure_reason(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "failure_reason", value)
 
     @_builtins.property
     @pulumi.getter
-    def started(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def started(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.
         """
         return pulumi.get(self, "started")
 
     @started.setter
-    def started(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def started(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "started", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Most recently observed calibration status.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def summary(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def summary(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Requester-visible failure summary. May be empty when the agent did not produce a closing message.
         """
         return pulumi.get(self, "summary")
 
     @summary.setter
-    def summary(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def summary(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "summary", value)
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum time to wait for initial calibration. A timeout leaves the Watcher and its attempt intact; reapply to resume observation.
         """
         return pulumi.get(self, "timeout_seconds")
 
     @timeout_seconds.setter
-    def timeout_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "timeout_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="watcherId")
-    def watcher_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def watcher_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the Watcher to calibrate. Import uses the same ID.
         """
         return pulumi.get(self, "watcher_id")
 
     @watcher_id.setter
-    def watcher_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def watcher_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "watcher_id", value)
 
 
@@ -183,9 +183,9 @@ class WatcherCalibration(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 started: Optional[pulumi.Input[_builtins.bool]] = None,
-                 timeout_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 watcher_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 watcher_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
@@ -266,9 +266,9 @@ class WatcherCalibration(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 started: Optional[pulumi.Input[_builtins.bool]] = None,
-                 timeout_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 watcher_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 started: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 watcher_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -296,12 +296,12 @@ class WatcherCalibration(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            failure_reason: Optional[pulumi.Input[_builtins.str]] = None,
-            started: Optional[pulumi.Input[_builtins.bool]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            summary: Optional[pulumi.Input[_builtins.str]] = None,
-            timeout_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-            watcher_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'WatcherCalibration':
+            failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            started: pulumi.Input[Optional[_builtins.bool]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            summary: pulumi.Input[Optional[_builtins.str]] = None,
+            timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            watcher_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'WatcherCalibration':
         """
         Get an existing WatcherCalibration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -327,6 +327,24 @@ class WatcherCalibration(pulumi.CustomResource):
         __props__.__dict__["timeout_seconds"] = timeout_seconds
         __props__.__dict__["watcher_id"] = watcher_id
         return WatcherCalibration(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            failure_reason: pulumi.Input[Optional[_builtins.str]] = None,
+            started: pulumi.Input[Optional[_builtins.bool]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            summary: pulumi.Input[Optional[_builtins.str]] = None,
+            timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            watcher_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["failureReason"] = failure_reason
+        __props__["started"] = started
+        __props__["status"] = status
+        __props__["summary"] = summary
+        __props__["timeoutSeconds"] = timeout_seconds
+        __props__["watcherId"] = watcher_id
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/watcherCalibration:WatcherCalibration', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="failureReason")

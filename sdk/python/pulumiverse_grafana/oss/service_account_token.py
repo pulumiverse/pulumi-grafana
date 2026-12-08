@@ -20,8 +20,8 @@ __all__ = ['ServiceAccountTokenArgs', 'ServiceAccountToken']
 class ServiceAccountTokenArgs:
     def __init__(__self__, *,
                  service_account_id: pulumi.Input[_builtins.str],
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a ServiceAccountToken resource.
 
@@ -49,38 +49,38 @@ class ServiceAccountTokenArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the service account token.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="secondsToLive")
-    def seconds_to_live(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def seconds_to_live(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The key expiration in seconds. It is optional. If it is a positive number an expiration date for the key is set. If it is null, zero or is omitted completely (unless `api_key_max_seconds_to_live` configuration option is set) the key will never expire.
         """
         return pulumi.get(self, "seconds_to_live")
 
     @seconds_to_live.setter
-    def seconds_to_live(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def seconds_to_live(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "seconds_to_live", value)
 
 
 @pulumi.input_type
 class _ServiceAccountTokenState:
     def __init__(__self__, *,
-                 expiration: Optional[pulumi.Input[_builtins.str]] = None,
-                 has_expired: Optional[pulumi.Input[_builtins.bool]] = None,
-                 key: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ServiceAccountToken resources.
 
@@ -106,74 +106,74 @@ class _ServiceAccountTokenState:
 
     @_builtins.property
     @pulumi.getter
-    def expiration(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expiration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The expiration date of the service account token.
         """
         return pulumi.get(self, "expiration")
 
     @expiration.setter
-    def expiration(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expiration(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expiration", value)
 
     @_builtins.property
     @pulumi.getter(name="hasExpired")
-    def has_expired(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def has_expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The status of the service account token.
         """
         return pulumi.get(self, "has_expired")
 
     @has_expired.setter
-    def has_expired(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def has_expired(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "has_expired", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The key of the service account token.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the service account token.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="secondsToLive")
-    def seconds_to_live(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def seconds_to_live(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The key expiration in seconds. It is optional. If it is a positive number an expiration date for the key is set. If it is null, zero or is omitted completely (unless `api_key_max_seconds_to_live` configuration option is set) the key will never expire.
         """
         return pulumi.get(self, "seconds_to_live")
 
     @seconds_to_live.setter
-    def seconds_to_live(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def seconds_to_live(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "seconds_to_live", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountId")
-    def service_account_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the service account to which the token belongs.
         """
         return pulumi.get(self, "service_account_id")
 
     @service_account_id.setter
-    def service_account_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_account_id", value)
 
 
@@ -183,9 +183,9 @@ class ServiceAccountToken(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         **Note:** This resource is available only with Grafana 9.1+.
@@ -268,9 +268,9 @@ class ServiceAccountToken(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -302,12 +302,12 @@ class ServiceAccountToken(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            expiration: Optional[pulumi.Input[_builtins.str]] = None,
-            has_expired: Optional[pulumi.Input[_builtins.bool]] = None,
-            key: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-            service_account_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'ServiceAccountToken':
+            expiration: pulumi.Input[Optional[_builtins.str]] = None,
+            has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'ServiceAccountToken':
         """
         Get an existing ServiceAccountToken resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -333,6 +333,24 @@ class ServiceAccountToken(pulumi.CustomResource):
         __props__.__dict__["seconds_to_live"] = seconds_to_live
         __props__.__dict__["service_account_id"] = service_account_id
         return ServiceAccountToken(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            expiration: pulumi.Input[Optional[_builtins.str]] = None,
+            has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["expiration"] = expiration
+        __props__["hasExpired"] = has_expired
+        __props__["key"] = key
+        __props__["name"] = name
+        __props__["secondsToLive"] = seconds_to_live
+        __props__["serviceAccountId"] = service_account_id
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/serviceAccountToken:ServiceAccountToken', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

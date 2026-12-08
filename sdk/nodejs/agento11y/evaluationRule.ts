@@ -64,6 +64,17 @@ export class EvaluationRule extends pulumi.CustomResource {
         return new EvaluationRule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing EvaluationRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: EvaluationRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:agento11y/evaluationRule:EvaluationRule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:agento11y/evaluationRule:EvaluationRule';
 
@@ -173,43 +184,43 @@ export interface EvaluationRuleState {
     /**
      * Optional Grafana alert rule UIDs associated with this evaluation rule.
      */
-    alertRuleUids?: pulumi.Input<pulumi.Input<string>[]>;
+    alertRuleUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether the rule is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * IDs of the evaluators to run against matching generations. Must be non-empty.
      */
-    evaluatorIds?: pulumi.Input<pulumi.Input<string>[]>;
+    evaluatorIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * How evaluators execute. `parallel` runs all evaluators independently; `sequential` treats `evaluatorIds` as an ordered gate chain. Defaults to `parallel`.
      */
-    executionMode?: pulumi.Input<string>;
+    executionMode?: pulumi.Input<string | undefined>;
     /**
      * Generation tag keys to promote to Prometheus labels on evaluation metrics. Supports at most 10 unique, non-empty keys and cannot be set when `selector` is `conversation`.
      */
-    filterableTagKeys?: pulumi.Input<pulumi.Input<string>[]>;
+    filterableTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Optional JSON object of match filters (for example `{"agentName":"checkout-*"}`). Omit to match everything.
      */
-    match?: pulumi.Input<string>;
+    match?: pulumi.Input<string | undefined>;
     /**
      * Idle window, in seconds, before a conversation-scope rule runs. Required when `selector` is `conversation`; must be unset otherwise.
      */
-    minIdleSeconds?: pulumi.Input<number>;
+    minIdleSeconds?: pulumi.Input<number | undefined>;
     /**
      * Tenant-unique identifier of the rule. Changing this forces a new resource.
      */
-    ruleId?: pulumi.Input<string>;
+    ruleId?: pulumi.Input<string | undefined>;
     /**
      * Fraction of matching generations to evaluate, in `[0,1]`. Defaults to `0.01`.
      */
-    sampleRate?: pulumi.Input<number>;
+    sampleRate?: pulumi.Input<number | undefined>;
     /**
      * Which generations the rule applies to. One of `userVisibleTurn`, `allAssistantGenerations`, `toolCallSteps`, `erroredGenerations`, `conversation`. Defaults to `userVisibleTurn`.
      */
-    selector?: pulumi.Input<string>;
+    selector?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -219,11 +230,11 @@ export interface EvaluationRuleArgs {
     /**
      * Optional Grafana alert rule UIDs associated with this evaluation rule.
      */
-    alertRuleUids?: pulumi.Input<pulumi.Input<string>[]>;
+    alertRuleUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether the rule is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * IDs of the evaluators to run against matching generations. Must be non-empty.
      */
@@ -231,19 +242,19 @@ export interface EvaluationRuleArgs {
     /**
      * How evaluators execute. `parallel` runs all evaluators independently; `sequential` treats `evaluatorIds` as an ordered gate chain. Defaults to `parallel`.
      */
-    executionMode?: pulumi.Input<string>;
+    executionMode?: pulumi.Input<string | undefined>;
     /**
      * Generation tag keys to promote to Prometheus labels on evaluation metrics. Supports at most 10 unique, non-empty keys and cannot be set when `selector` is `conversation`.
      */
-    filterableTagKeys?: pulumi.Input<pulumi.Input<string>[]>;
+    filterableTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Optional JSON object of match filters (for example `{"agentName":"checkout-*"}`). Omit to match everything.
      */
-    match?: pulumi.Input<string>;
+    match?: pulumi.Input<string | undefined>;
     /**
      * Idle window, in seconds, before a conversation-scope rule runs. Required when `selector` is `conversation`; must be unset otherwise.
      */
-    minIdleSeconds?: pulumi.Input<number>;
+    minIdleSeconds?: pulumi.Input<number | undefined>;
     /**
      * Tenant-unique identifier of the rule. Changing this forces a new resource.
      */
@@ -251,9 +262,9 @@ export interface EvaluationRuleArgs {
     /**
      * Fraction of matching generations to evaluate, in `[0,1]`. Defaults to `0.01`.
      */
-    sampleRate?: pulumi.Input<number>;
+    sampleRate?: pulumi.Input<number | undefined>;
     /**
      * Which generations the rule applies to. One of `userVisibleTurn`, `allAssistantGenerations`, `toolCallSteps`, `erroredGenerations`, `conversation`. Defaults to `userVisibleTurn`.
      */
-    selector?: pulumi.Input<string>;
+    selector?: pulumi.Input<string | undefined>;
 }

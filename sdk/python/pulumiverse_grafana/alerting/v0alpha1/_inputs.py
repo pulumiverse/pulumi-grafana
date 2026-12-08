@@ -56,27 +56,27 @@ class AlertRuleMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -85,12 +85,12 @@ class AlertRuleMetadataArgsDict(TypedDict):
 class AlertRuleMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -128,83 +128,83 @@ class AlertRuleMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class AlertRuleOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -212,8 +212,8 @@ class AlertRuleOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class AlertRuleOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -225,26 +225,26 @@ class AlertRuleOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -265,39 +265,39 @@ class AlertRuleSpecArgsDict(TypedDict):
     """
     The title of the alert rule.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts.
     """
-    for_: NotRequired[pulumi.Input[_builtins.str]]
+    for_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
     """
-    keep_firing_for: NotRequired[pulumi.Input[_builtins.str]]
+    keep_firing_for: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
     """
-    labels: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
     """
-    missing_series_evals_to_resolve: NotRequired[pulumi.Input[_builtins.int]]
+    missing_series_evals_to_resolve: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of missing series evaluations that must occur before the rule is considered to be resolved.
     """
-    notification_settings: NotRequired[pulumi.Input['AlertRuleSpecNotificationSettingsArgsDict']]
+    notification_settings: NotRequired[pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgsDict']]]
     """
     Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
     """
-    panel_ref: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    panel_ref: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
     """
-    paused: NotRequired[pulumi.Input[_builtins.bool]]
+    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Sets whether the rule should be paused or not.
     """
-    trigger: NotRequired[pulumi.Input['AlertRuleSpecTriggerArgsDict']]
+    trigger: NotRequired[pulumi.Input[Optional['AlertRuleSpecTriggerArgsDict']]]
     """
     The trigger configuration for the alert rule.
     """
@@ -309,15 +309,15 @@ class AlertRuleSpecArgs:
                  expressions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  no_data_state: pulumi.Input[_builtins.str],
                  title: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 for_: Optional[pulumi.Input[_builtins.str]] = None,
-                 keep_firing_for: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 missing_series_evals_to_resolve: Optional[pulumi.Input[_builtins.int]] = None,
-                 notification_settings: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsArgs']] = None,
-                 panel_ref: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 trigger: Optional[pulumi.Input['AlertRuleSpecTriggerArgs']] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 for_: pulumi.Input[Optional[_builtins.str]] = None,
+                 keep_firing_for: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 missing_series_evals_to_resolve: pulumi.Input[Optional[_builtins.int]] = None,
+                 notification_settings: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgs']] = None,
+                 panel_ref: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 trigger: pulumi.Input[Optional['AlertRuleSpecTriggerArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] exec_err_state: Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] expressions: A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
@@ -406,147 +406,147 @@ class AlertRuleSpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="for")
-    def for_(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def for_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
         """
         return pulumi.get(self, "for_")
 
     @for_.setter
-    def for_(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def for_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "for_", value)
 
     @_builtins.property
     @pulumi.getter(name="keepFiringFor")
-    def keep_firing_for(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def keep_firing_for(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
         """
         return pulumi.get(self, "keep_firing_for")
 
     @keep_firing_for.setter
-    def keep_firing_for(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def keep_firing_for(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "keep_firing_for", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter(name="missingSeriesEvalsToResolve")
-    def missing_series_evals_to_resolve(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def missing_series_evals_to_resolve(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of missing series evaluations that must occur before the rule is considered to be resolved.
         """
         return pulumi.get(self, "missing_series_evals_to_resolve")
 
     @missing_series_evals_to_resolve.setter
-    def missing_series_evals_to_resolve(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def missing_series_evals_to_resolve(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "missing_series_evals_to_resolve", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationSettings")
-    def notification_settings(self) -> Optional[pulumi.Input['AlertRuleSpecNotificationSettingsArgs']]:
+    def notification_settings(self) -> pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgs']]:
         """
         Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
         """
         return pulumi.get(self, "notification_settings")
 
     @notification_settings.setter
-    def notification_settings(self, value: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsArgs']]):
+    def notification_settings(self, value: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgs']]):
         pulumi.set(self, "notification_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="panelRef")
-    def panel_ref(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def panel_ref(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
         """
         return pulumi.get(self, "panel_ref")
 
     @panel_ref.setter
-    def panel_ref(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def panel_ref(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "panel_ref", value)
 
     @_builtins.property
     @pulumi.getter
-    def paused(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Sets whether the rule should be paused or not.
         """
         return pulumi.get(self, "paused")
 
     @paused.setter
-    def paused(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "paused", value)
 
     @_builtins.property
     @pulumi.getter
-    def trigger(self) -> Optional[pulumi.Input['AlertRuleSpecTriggerArgs']]:
+    def trigger(self) -> pulumi.Input[Optional['AlertRuleSpecTriggerArgs']]:
         """
         The trigger configuration for the alert rule.
         """
         return pulumi.get(self, "trigger")
 
     @trigger.setter
-    def trigger(self, value: Optional[pulumi.Input['AlertRuleSpecTriggerArgs']]):
+    def trigger(self, value: pulumi.Input[Optional['AlertRuleSpecTriggerArgs']]):
         pulumi.set(self, "trigger", value)
 
 
 class AlertRuleSpecNotificationSettingsArgsDict(TypedDict):
-    active_timings: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    active_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Deprecated. A list of time interval names to apply to alerts that match this policy.
     """
-    contact_point: NotRequired[pulumi.Input[_builtins.str]]
+    contact_point: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deprecated. The contact point to route notifications that match this rule to.
     """
-    group_bies: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    group_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Deprecated. A list of alert labels to group alerts into notifications by.
     """
-    group_interval: NotRequired[pulumi.Input[_builtins.str]]
+    group_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deprecated. Minimum time interval between two notifications for the same group.
     """
-    group_wait: NotRequired[pulumi.Input[_builtins.str]]
+    group_wait: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
     """
-    mute_timings: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    mute_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Deprecated. A list of mute timing names to apply to alerts that match this policy.
     """
-    named_routing_tree: NotRequired[pulumi.Input['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgsDict']]
+    named_routing_tree: NotRequired[pulumi.Input[Optional['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgsDict']]]
     """
     Route notifications to a specific routing tree.
     """
-    repeat_interval: NotRequired[pulumi.Input[_builtins.str]]
+    repeat_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
     """
-    simplified_routing: NotRequired[pulumi.Input['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgsDict']]
+    simplified_routing: NotRequired[pulumi.Input[Optional['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgsDict']]]
     """
     Simplified routing to a contact point with optional grouping and timing overrides.
     """
@@ -554,15 +554,15 @@ class AlertRuleSpecNotificationSettingsArgsDict(TypedDict):
 @pulumi.input_type
 class AlertRuleSpecNotificationSettingsArgs:
     def __init__(__self__, *,
-                 active_timings: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 mute_timings: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 named_routing_tree: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 simplified_routing: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']] = None):
+                 active_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 mute_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 named_routing_tree: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 simplified_routing: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] active_timings: Deprecated. A list of time interval names to apply to alerts that match this policy.
         :param pulumi.Input[_builtins.str] contact_point: Deprecated. The contact point to route notifications that match this rule to.
@@ -617,121 +617,121 @@ class AlertRuleSpecNotificationSettingsArgs:
     @_builtins.property
     @pulumi.getter(name="activeTimings")
     @_utilities.deprecated("""Use `simplified_routing.active_timings` instead.""")
-    def active_timings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def active_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deprecated. A list of time interval names to apply to alerts that match this policy.
         """
         return pulumi.get(self, "active_timings")
 
     @active_timings.setter
-    def active_timings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def active_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "active_timings", value)
 
     @_builtins.property
     @pulumi.getter(name="contactPoint")
     @_utilities.deprecated("""Use `simplified_routing.contact_point` instead.""")
-    def contact_point(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def contact_point(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated. The contact point to route notifications that match this rule to.
         """
         return pulumi.get(self, "contact_point")
 
     @contact_point.setter
-    def contact_point(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def contact_point(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contact_point", value)
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
     @_utilities.deprecated("""Use `simplified_routing.group_by` instead.""")
-    def group_bies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def group_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deprecated. A list of alert labels to group alerts into notifications by.
         """
         return pulumi.get(self, "group_bies")
 
     @group_bies.setter
-    def group_bies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def group_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "group_bies", value)
 
     @_builtins.property
     @pulumi.getter(name="groupInterval")
     @_utilities.deprecated("""Use `simplified_routing.group_interval` instead.""")
-    def group_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated. Minimum time interval between two notifications for the same group.
         """
         return pulumi.get(self, "group_interval")
 
     @group_interval.setter
-    def group_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="groupWait")
     @_utilities.deprecated("""Use `simplified_routing.group_wait` instead.""")
-    def group_wait(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
         """
         return pulumi.get(self, "group_wait")
 
     @group_wait.setter
-    def group_wait(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_wait", value)
 
     @_builtins.property
     @pulumi.getter(name="muteTimings")
     @_utilities.deprecated("""Use `simplified_routing.mute_timings` instead.""")
-    def mute_timings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def mute_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Deprecated. A list of mute timing names to apply to alerts that match this policy.
         """
         return pulumi.get(self, "mute_timings")
 
     @mute_timings.setter
-    def mute_timings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def mute_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "mute_timings", value)
 
     @_builtins.property
     @pulumi.getter(name="namedRoutingTree")
-    def named_routing_tree(self) -> Optional[pulumi.Input['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']]:
+    def named_routing_tree(self) -> pulumi.Input[Optional['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']]:
         """
         Route notifications to a specific routing tree.
         """
         return pulumi.get(self, "named_routing_tree")
 
     @named_routing_tree.setter
-    def named_routing_tree(self, value: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']]):
+    def named_routing_tree(self, value: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs']]):
         pulumi.set(self, "named_routing_tree", value)
 
     @_builtins.property
     @pulumi.getter(name="repeatInterval")
     @_utilities.deprecated("""Use `simplified_routing.repeat_interval` instead.""")
-    def repeat_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
         """
         return pulumi.get(self, "repeat_interval")
 
     @repeat_interval.setter
-    def repeat_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repeat_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="simplifiedRouting")
-    def simplified_routing(self) -> Optional[pulumi.Input['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']]:
+    def simplified_routing(self) -> pulumi.Input[Optional['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']]:
         """
         Simplified routing to a contact point with optional grouping and timing overrides.
         """
         return pulumi.get(self, "simplified_routing")
 
     @simplified_routing.setter
-    def simplified_routing(self, value: Optional[pulumi.Input['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']]):
+    def simplified_routing(self, value: pulumi.Input[Optional['AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs']]):
         pulumi.set(self, "simplified_routing", value)
 
 
 class AlertRuleSpecNotificationSettingsNamedRoutingTreeArgsDict(TypedDict):
-    routing_tree: NotRequired[pulumi.Input[_builtins.str]]
+    routing_tree: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the routing tree to use.
     """
@@ -739,7 +739,7 @@ class AlertRuleSpecNotificationSettingsNamedRoutingTreeArgsDict(TypedDict):
 @pulumi.input_type
 class AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs:
     def __init__(__self__, *,
-                 routing_tree: Optional[pulumi.Input[_builtins.str]] = None):
+                 routing_tree: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] routing_tree: The name of the routing tree to use.
         """
@@ -748,43 +748,43 @@ class AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs:
 
     @_builtins.property
     @pulumi.getter(name="routingTree")
-    def routing_tree(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def routing_tree(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the routing tree to use.
         """
         return pulumi.get(self, "routing_tree")
 
     @routing_tree.setter
-    def routing_tree(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def routing_tree(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "routing_tree", value)
 
 
 class AlertRuleSpecNotificationSettingsSimplifiedRoutingArgsDict(TypedDict):
-    active_timings: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    active_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
     """
-    contact_point: NotRequired[pulumi.Input[_builtins.str]]
+    contact_point: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The contact point to route notifications that match this rule to.
     """
-    group_bies: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    group_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A list of alert labels to group alerts into notifications by.
     """
-    group_interval: NotRequired[pulumi.Input[_builtins.str]]
+    group_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Minimum time interval between two notifications for the same group.
     """
-    group_wait: NotRequired[pulumi.Input[_builtins.str]]
+    group_wait: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Time to wait to buffer alerts of the same group before sending a notification.
     """
-    mute_timings: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    mute_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A list of mute timing names to apply to alerts that match this policy.
     """
-    repeat_interval: NotRequired[pulumi.Input[_builtins.str]]
+    repeat_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Minimum time interval for re-sending a notification if an alert is still firing.
     """
@@ -792,13 +792,13 @@ class AlertRuleSpecNotificationSettingsSimplifiedRoutingArgsDict(TypedDict):
 @pulumi.input_type
 class AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs:
     def __init__(__self__, *,
-                 active_timings: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 mute_timings: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 active_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 mute_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] active_timings: A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
         :param pulumi.Input[_builtins.str] contact_point: The contact point to route notifications that match this rule to.
@@ -825,86 +825,86 @@ class AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs:
 
     @_builtins.property
     @pulumi.getter(name="activeTimings")
-    def active_timings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def active_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
         """
         return pulumi.get(self, "active_timings")
 
     @active_timings.setter
-    def active_timings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def active_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "active_timings", value)
 
     @_builtins.property
     @pulumi.getter(name="contactPoint")
-    def contact_point(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def contact_point(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The contact point to route notifications that match this rule to.
         """
         return pulumi.get(self, "contact_point")
 
     @contact_point.setter
-    def contact_point(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def contact_point(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contact_point", value)
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
-    def group_bies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def group_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of alert labels to group alerts into notifications by.
         """
         return pulumi.get(self, "group_bies")
 
     @group_bies.setter
-    def group_bies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def group_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "group_bies", value)
 
     @_builtins.property
     @pulumi.getter(name="groupInterval")
-    def group_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval between two notifications for the same group.
         """
         return pulumi.get(self, "group_interval")
 
     @group_interval.setter
-    def group_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="groupWait")
-    def group_wait(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Time to wait to buffer alerts of the same group before sending a notification.
         """
         return pulumi.get(self, "group_wait")
 
     @group_wait.setter
-    def group_wait(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_wait", value)
 
     @_builtins.property
     @pulumi.getter(name="muteTimings")
-    def mute_timings(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def mute_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of mute timing names to apply to alerts that match this policy.
         """
         return pulumi.get(self, "mute_timings")
 
     @mute_timings.setter
-    def mute_timings(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def mute_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "mute_timings", value)
 
     @_builtins.property
     @pulumi.getter(name="repeatInterval")
-    def repeat_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval for re-sending a notification if an alert is still firing.
         """
         return pulumi.get(self, "repeat_interval")
 
     @repeat_interval.setter
-    def repeat_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repeat_interval", value)
 
 
@@ -941,27 +941,27 @@ class RecordingRuleMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -970,12 +970,12 @@ class RecordingRuleMetadataArgsDict(TypedDict):
 class RecordingRuleMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -1013,83 +1013,83 @@ class RecordingRuleMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class RecordingRuleOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -1097,8 +1097,8 @@ class RecordingRuleOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class RecordingRuleOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -1110,26 +1110,26 @@ class RecordingRuleOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -1150,15 +1150,15 @@ class RecordingRuleSpecArgsDict(TypedDict):
     """
     The title of the recording rule.
     """
-    labels: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Key-value pairs to attach to the recorded metric.
     """
-    paused: NotRequired[pulumi.Input[_builtins.bool]]
+    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Sets whether the recording rule should be paused or not.
     """
-    trigger: NotRequired[pulumi.Input['RecordingRuleSpecTriggerArgsDict']]
+    trigger: NotRequired[pulumi.Input[Optional['RecordingRuleSpecTriggerArgsDict']]]
     """
     The trigger configuration for the recording rule.
     """
@@ -1170,9 +1170,9 @@ class RecordingRuleSpecArgs:
                  metric: pulumi.Input[_builtins.str],
                  target_datasource_uid: pulumi.Input[_builtins.str],
                  title: pulumi.Input[_builtins.str],
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 paused: Optional[pulumi.Input[_builtins.bool]] = None,
-                 trigger: Optional[pulumi.Input['RecordingRuleSpecTriggerArgs']] = None):
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
+                 trigger: pulumi.Input[Optional['RecordingRuleSpecTriggerArgs']] = None):
         """
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] expressions: A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
         :param pulumi.Input[_builtins.str] metric: The name of the metric to write to.
@@ -1243,38 +1243,38 @@ class RecordingRuleSpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Key-value pairs to attach to the recorded metric.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def paused(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Sets whether the recording rule should be paused or not.
         """
         return pulumi.get(self, "paused")
 
     @paused.setter
-    def paused(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "paused", value)
 
     @_builtins.property
     @pulumi.getter
-    def trigger(self) -> Optional[pulumi.Input['RecordingRuleSpecTriggerArgs']]:
+    def trigger(self) -> pulumi.Input[Optional['RecordingRuleSpecTriggerArgs']]:
         """
         The trigger configuration for the recording rule.
         """
         return pulumi.get(self, "trigger")
 
     @trigger.setter
-    def trigger(self, value: Optional[pulumi.Input['RecordingRuleSpecTriggerArgs']]):
+    def trigger(self, value: pulumi.Input[Optional['RecordingRuleSpecTriggerArgs']]):
         pulumi.set(self, "trigger", value)
 
 
@@ -1311,27 +1311,27 @@ class RuleSequenceMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -1340,12 +1340,12 @@ class RuleSequenceMetadataArgsDict(TypedDict):
 class RuleSequenceMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -1383,83 +1383,83 @@ class RuleSequenceMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class RuleSequenceOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -1467,8 +1467,8 @@ class RuleSequenceOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class RuleSequenceOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -1480,26 +1480,26 @@ class RuleSequenceOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -1508,11 +1508,11 @@ class RuleSequenceSpecArgsDict(TypedDict):
     """
     The recording rules that belong to this sequence, evaluated in the order listed. At least one recording rule is required. Each entry references a recording rule by its `name` (the rule's UID).
     """
-    alerting_rules: NotRequired[pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgsDict']]]]
+    alerting_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgsDict']]]]]
     """
     The alert rules that belong to this sequence, evaluated in the order listed. Each entry references an alert rule by its `name` (the rule's UID).
     """
-    trigger: NotRequired[pulumi.Input['RuleSequenceSpecTriggerArgsDict']]
+    trigger: NotRequired[pulumi.Input[Optional['RuleSequenceSpecTriggerArgsDict']]]
     """
     The trigger configuration shared by every rule in the sequence.
     """
@@ -1521,8 +1521,8 @@ class RuleSequenceSpecArgsDict(TypedDict):
 class RuleSequenceSpecArgs:
     def __init__(__self__, *,
                  recording_rules: pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecRecordingRuleArgs']]],
-                 alerting_rules: Optional[pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]] = None,
-                 trigger: Optional[pulumi.Input['RuleSequenceSpecTriggerArgs']] = None):
+                 alerting_rules: pulumi.Input[Optional[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]] = None,
+                 trigger: pulumi.Input[Optional['RuleSequenceSpecTriggerArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecRecordingRuleArgs']]] recording_rules: The recording rules that belong to this sequence, evaluated in the order listed. At least one recording rule is required. Each entry references a recording rule by its `name` (the rule's UID).
         :param pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]] alerting_rules: The alert rules that belong to this sequence, evaluated in the order listed. Each entry references an alert rule by its `name` (the rule's UID).
@@ -1548,26 +1548,26 @@ class RuleSequenceSpecArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertingRules")
-    def alerting_rules(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]]:
+    def alerting_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]]:
         """
         The alert rules that belong to this sequence, evaluated in the order listed. Each entry references an alert rule by its `name` (the rule's UID).
         """
         return pulumi.get(self, "alerting_rules")
 
     @alerting_rules.setter
-    def alerting_rules(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]]):
+    def alerting_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuleSequenceSpecAlertingRuleArgs']]]]):
         pulumi.set(self, "alerting_rules", value)
 
     @_builtins.property
     @pulumi.getter
-    def trigger(self) -> Optional[pulumi.Input['RuleSequenceSpecTriggerArgs']]:
+    def trigger(self) -> pulumi.Input[Optional['RuleSequenceSpecTriggerArgs']]:
         """
         The trigger configuration shared by every rule in the sequence.
         """
         return pulumi.get(self, "trigger")
 
     @trigger.setter
-    def trigger(self, value: Optional[pulumi.Input['RuleSequenceSpecTriggerArgs']]):
+    def trigger(self, value: pulumi.Input[Optional['RuleSequenceSpecTriggerArgs']]):
         pulumi.set(self, "trigger", value)
 
 

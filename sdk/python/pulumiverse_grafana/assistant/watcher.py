@@ -22,16 +22,16 @@ __all__ = ['WatcherArgs', 'Watcher']
 class WatcherArgs:
     def __init__(__self__, *,
                  prompt: pulumi.Input[_builtins.str],
-                 actions: Optional[pulumi.Input['WatcherActionsArgs']] = None,
-                 archive_on_stop: Optional[pulumi.Input[_builtins.bool]] = None,
-                 datasource_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_decision_skip: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 pause_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 actions: pulumi.Input[Optional['WatcherActionsArgs']] = None,
+                 archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a Watcher resource.
 
@@ -83,144 +83,144 @@ class WatcherArgs:
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Optional[pulumi.Input['WatcherActionsArgs']]:
+    def actions(self) -> pulumi.Input[Optional['WatcherActionsArgs']]:
         """
         What the watcher does after a run that raises concern.
         """
         return pulumi.get(self, "actions")
 
     @actions.setter
-    def actions(self, value: Optional[pulumi.Input['WatcherActionsArgs']]):
+    def actions(self, value: pulumi.Input[Optional['WatcherActionsArgs']]):
         pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter(name="archiveOnStop")
-    def archive_on_stop(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archive_on_stop(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Archive at pause_at. Requires a deadline. Defaults to false.
         """
         return pulumi.get(self, "archive_on_stop")
 
     @archive_on_stop.setter
-    def archive_on_stop(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archive_on_stop(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archive_on_stop", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceUids")
-    def datasource_uids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def datasource_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
         """
         return pulumi.get(self, "datasource_uids")
 
     @datasource_uids.setter
-    def datasource_uids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def datasource_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "datasource_uids", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="disableDecisionSkip")
-    def disable_decision_skip(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_decision_skip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
         """
         return pulumi.get(self, "disable_decision_skip")
 
     @disable_decision_skip.setter
-    def disable_decision_skip(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_decision_skip(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_decision_skip", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Operator labels propagated to notifications.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly watcher name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="pauseAt")
-    def pause_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pause_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         RFC3339 deadline for automatic pause. Removing it cancels the deadline.
         """
         return pulumi.get(self, "pause_at")
 
     @pause_at.setter
-    def pause_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pause_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pause_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def sensitivity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
         """
         return pulumi.get(self, "sensitivity")
 
     @sensitivity.setter
-    def sensitivity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def sensitivity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sensitivity", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerIntervalSeconds")
-    def trigger_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def trigger_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
         """
         return pulumi.get(self, "trigger_interval_seconds")
 
     @trigger_interval_seconds.setter
-    def trigger_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def trigger_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "trigger_interval_seconds", value)
 
 
 @pulumi.input_type
 class _WatcherState:
     def __init__(__self__, *,
-                 actions: Optional[pulumi.Input['WatcherActionsArgs']] = None,
-                 archive_on_stop: Optional[pulumi.Input[_builtins.bool]] = None,
-                 calibrated_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 calibration_context: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 definition_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_decision_skip: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 pause_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 review_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 actions: pulumi.Input[Optional['WatcherActionsArgs']] = None,
+                 archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+                 calibrated_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 calibration_context: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 definition_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 review_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering Watcher resources.
 
@@ -276,194 +276,194 @@ class _WatcherState:
 
     @_builtins.property
     @pulumi.getter
-    def actions(self) -> Optional[pulumi.Input['WatcherActionsArgs']]:
+    def actions(self) -> pulumi.Input[Optional['WatcherActionsArgs']]:
         """
         What the watcher does after a run that raises concern.
         """
         return pulumi.get(self, "actions")
 
     @actions.setter
-    def actions(self, value: Optional[pulumi.Input['WatcherActionsArgs']]):
+    def actions(self, value: pulumi.Input[Optional['WatcherActionsArgs']]):
         pulumi.set(self, "actions", value)
 
     @_builtins.property
     @pulumi.getter(name="archiveOnStop")
-    def archive_on_stop(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archive_on_stop(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Archive at pause_at. Requires a deadline. Defaults to false.
         """
         return pulumi.get(self, "archive_on_stop")
 
     @archive_on_stop.setter
-    def archive_on_stop(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archive_on_stop(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archive_on_stop", value)
 
     @_builtins.property
     @pulumi.getter(name="calibratedAt")
-    def calibrated_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def calibrated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When the watcher was last calibrated.
         """
         return pulumi.get(self, "calibrated_at")
 
     @calibrated_at.setter
-    def calibrated_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def calibrated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "calibrated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="calibrationContext")
-    def calibration_context(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def calibration_context(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Read-only guidance produced by Assistant calibration.
         """
         return pulumi.get(self, "calibration_context")
 
     @calibration_context.setter
-    def calibration_context(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def calibration_context(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "calibration_context", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceUids")
-    def datasource_uids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def datasource_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
         """
         return pulumi.get(self, "datasource_uids")
 
     @datasource_uids.setter
-    def datasource_uids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def datasource_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "datasource_uids", value)
 
     @_builtins.property
     @pulumi.getter(name="definitionVersion")
-    def definition_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def definition_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Current server definition revision. Updates retain this guard; Assistant rejects stale changes to the definition while allowing already-applied repeats. Labels, actions and stop settings are not versioned.
         """
         return pulumi.get(self, "definition_version")
 
     @definition_version.setter
-    def definition_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def definition_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "definition_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="disableDecisionSkip")
-    def disable_decision_skip(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_decision_skip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
         """
         return pulumi.get(self, "disable_decision_skip")
 
     @disable_decision_skip.setter
-    def disable_decision_skip(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_decision_skip(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_decision_skip", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Operator labels propagated to notifications.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Human-friendly watcher name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="pauseAt")
-    def pause_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def pause_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         RFC3339 deadline for automatic pause. Removing it cancels the deadline.
         """
         return pulumi.get(self, "pause_at")
 
     @pause_at.setter
-    def pause_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def pause_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "pause_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def prompt(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def prompt(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
         """
         return pulumi.get(self, "prompt")
 
     @prompt.setter
-    def prompt(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def prompt(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "prompt", value)
 
     @_builtins.property
     @pulumi.getter(name="reviewUrl")
-    def review_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def review_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Assistant URL for reviewing generated checks and calibration.
         """
         return pulumi.get(self, "review_url")
 
     @review_url.setter
-    def review_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def review_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "review_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def sensitivity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
         """
         return pulumi.get(self, "sensitivity")
 
     @sensitivity.setter
-    def sensitivity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def sensitivity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sensitivity", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lifecycle state reported by the API: `draft`, `calibrating`, `ready`, `running`, `paused`, or `error`.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter(name="triggerIntervalSeconds")
-    def trigger_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def trigger_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
         """
         return pulumi.get(self, "trigger_interval_seconds")
 
     @trigger_interval_seconds.setter
-    def trigger_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def trigger_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "trigger_interval_seconds", value)
 
 
@@ -473,17 +473,17 @@ class Watcher(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 actions: Optional[pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict']]] = None,
-                 archive_on_stop: Optional[pulumi.Input[_builtins.bool]] = None,
-                 datasource_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_decision_skip: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 pause_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 actions: pulumi.Input[Optional[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']]] = None,
+                 archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages operator configuration for a Grafana Assistant Watcher. Assistant owns generated checks, calibration guidance and learned state. Use assistant.WatcherCalibration to perform unattended setup and explicitly opt into activation. Changes to the monitoring goal or data-source scope replace the Watcher; metadata and delivery updates preserve it. Watchers require the Grafana Assistant app and credentials with access to the monitored data sources. Team assignment is not managed: service accounts cannot belong to Grafana teams. Enabled investigations require explicit team_names for human access.
@@ -529,7 +529,7 @@ class Watcher(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict']] actions: What the watcher does after a run that raises concern.
+        :param pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']] actions: What the watcher does after a run that raises concern.
         :param pulumi.Input[_builtins.bool] archive_on_stop: Archive at pause_at. Requires a deadline. Defaults to false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] datasource_uids: Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
         :param pulumi.Input[_builtins.str] description: Optional description.
@@ -604,17 +604,17 @@ class Watcher(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 actions: Optional[pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict']]] = None,
-                 archive_on_stop: Optional[pulumi.Input[_builtins.bool]] = None,
-                 datasource_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_decision_skip: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 pause_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 prompt: Optional[pulumi.Input[_builtins.str]] = None,
-                 sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-                 trigger_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
+                 actions: pulumi.Input[Optional[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']]] = None,
+                 archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+                 datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 prompt: pulumi.Input[Optional[_builtins.str]] = None,
+                 sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+                 trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -652,22 +652,22 @@ class Watcher(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            actions: Optional[pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict']]] = None,
-            archive_on_stop: Optional[pulumi.Input[_builtins.bool]] = None,
-            calibrated_at: Optional[pulumi.Input[_builtins.str]] = None,
-            calibration_context: Optional[pulumi.Input[_builtins.str]] = None,
-            datasource_uids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            definition_version: Optional[pulumi.Input[_builtins.int]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            disable_decision_skip: Optional[pulumi.Input[_builtins.bool]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            pause_at: Optional[pulumi.Input[_builtins.str]] = None,
-            prompt: Optional[pulumi.Input[_builtins.str]] = None,
-            review_url: Optional[pulumi.Input[_builtins.str]] = None,
-            sensitivity: Optional[pulumi.Input[_builtins.str]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            trigger_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None) -> 'Watcher':
+            actions: pulumi.Input[Optional[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']]] = None,
+            archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+            calibrated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            calibration_context: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            definition_version: pulumi.Input[Optional[_builtins.int]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+            prompt: pulumi.Input[Optional[_builtins.str]] = None,
+            review_url: pulumi.Input[Optional[_builtins.str]] = None,
+            sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None) -> 'Watcher':
         """
         Get an existing Watcher resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -675,7 +675,7 @@ class Watcher(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict']] actions: What the watcher does after a run that raises concern.
+        :param pulumi.Input[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']] actions: What the watcher does after a run that raises concern.
         :param pulumi.Input[_builtins.bool] archive_on_stop: Archive at pause_at. Requires a deadline. Defaults to false.
         :param pulumi.Input[_builtins.str] calibrated_at: When the watcher was last calibrated.
         :param pulumi.Input[_builtins.str] calibration_context: Read-only guidance produced by Assistant calibration.
@@ -713,6 +713,44 @@ class Watcher(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["trigger_interval_seconds"] = trigger_interval_seconds
         return Watcher(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            actions: pulumi.Input[Optional[Union['WatcherActionsArgs', 'WatcherActionsArgsDict', 'outputs.WatcherActions']]] = None,
+            archive_on_stop: pulumi.Input[Optional[_builtins.bool]] = None,
+            calibrated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            calibration_context: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            definition_version: pulumi.Input[Optional[_builtins.int]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_decision_skip: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            pause_at: pulumi.Input[Optional[_builtins.str]] = None,
+            prompt: pulumi.Input[Optional[_builtins.str]] = None,
+            review_url: pulumi.Input[Optional[_builtins.str]] = None,
+            sensitivity: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            trigger_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["actions"] = actions
+        __props__["archiveOnStop"] = archive_on_stop
+        __props__["calibratedAt"] = calibrated_at
+        __props__["calibrationContext"] = calibration_context
+        __props__["datasourceUids"] = datasource_uids
+        __props__["definitionVersion"] = definition_version
+        __props__["description"] = description
+        __props__["disableDecisionSkip"] = disable_decision_skip
+        __props__["labels"] = labels
+        __props__["name"] = name
+        __props__["pauseAt"] = pause_at
+        __props__["prompt"] = prompt
+        __props__["reviewUrl"] = review_url
+        __props__["sensitivity"] = sensitivity
+        __props__["status"] = status
+        __props__["triggerIntervalSeconds"] = trigger_interval_seconds
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/watcher:Watcher', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

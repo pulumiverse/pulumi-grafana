@@ -722,6 +722,12 @@ func (StackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackState)(nil)).Elem()
 }
 
+// StackExists checks whether an existing Stack resource with the given ID exists.
+func StackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/stack:Stack", id, state, "", opts...)
+}
+
 type stackArgs struct {
 	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection *bool `pulumi:"deleteProtection"`

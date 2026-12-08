@@ -50,6 +50,17 @@ export class StackServiceAccount extends pulumi.CustomResource {
         return new StackServiceAccount(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing StackServiceAccount resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StackServiceAccountState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/stackServiceAccount:StackServiceAccount", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/stackServiceAccount:StackServiceAccount';
 
@@ -120,16 +131,16 @@ export interface StackServiceAccountState {
     /**
      * The disabled status for the service account. Defaults to `false`.
      */
-    isDisabled?: pulumi.Input<boolean>;
+    isDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the service account.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The basic role of the service account in the organization.
      */
-    role?: pulumi.Input<string>;
-    stackSlug?: pulumi.Input<string>;
+    role?: pulumi.Input<string | undefined>;
+    stackSlug?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -139,11 +150,11 @@ export interface StackServiceAccountArgs {
     /**
      * The disabled status for the service account. Defaults to `false`.
      */
-    isDisabled?: pulumi.Input<boolean>;
+    isDisabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the service account.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The basic role of the service account in the organization.
      */

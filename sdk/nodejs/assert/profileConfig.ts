@@ -126,6 +126,17 @@ export class ProfileConfig extends pulumi.CustomResource {
         return new ProfileConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ProfileConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProfileConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/profileConfig:ProfileConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/profileConfig:ProfileConfig';
 
@@ -214,27 +225,27 @@ export interface ProfileConfigState {
     /**
      * DataSource to be queried (e.g., a Pyroscope instance).
      */
-    dataSourceUid?: pulumi.Input<string>;
+    dataSourceUid?: pulumi.Input<string | undefined>;
     /**
      * Is it the default config, therefore undeletable?
      */
-    defaultConfig?: pulumi.Input<boolean>;
+    defaultConfig?: pulumi.Input<boolean | undefined>;
     /**
      * Mapping of entity properties to profile labels.
      */
-    entityPropertyToProfileLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToProfileLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.ProfileConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.ProfileConfigMatch>[] | undefined>;
     /**
      * The name of the profile configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the profile configuration. A lower number means a higher priority.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -252,15 +263,15 @@ export interface ProfileConfigArgs {
     /**
      * Mapping of entity properties to profile labels.
      */
-    entityPropertyToProfileLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToProfileLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.ProfileConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.ProfileConfigMatch>[] | undefined>;
     /**
      * The name of the profile configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the profile configuration. A lower number means a higher priority.
      */

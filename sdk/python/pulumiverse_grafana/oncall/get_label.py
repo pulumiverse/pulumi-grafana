@@ -93,8 +93,8 @@ def get_label(key: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         key=pulumi.get(__ret__, 'key'),
         value=pulumi.get(__ret__, 'value'))
-def get_label_output(key: Optional[pulumi.Input[_builtins.str]] = None,
-                     value: Optional[pulumi.Input[_builtins.str]] = None,
+def get_label_output(key: pulumi.Input[Optional[_builtins.str]] = None,
+                     value: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLabelResult]:
     """
     * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)

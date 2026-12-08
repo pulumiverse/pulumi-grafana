@@ -30,6 +30,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         /// Deprecated. The contact point to route notifications that match this rule to.
         /// </summary>
         [Input("contactPoint")]
+        [Obsolete(@"Use `simplified_routing.contact_point` instead.")]
         public Input<string>? ContactPoint { get; set; }
 
         [Input("groupBies")]
@@ -49,12 +50,14 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         /// Deprecated. Minimum time interval between two notifications for the same group.
         /// </summary>
         [Input("groupInterval")]
+        [Obsolete(@"Use `simplified_routing.group_interval` instead.")]
         public Input<string>? GroupInterval { get; set; }
 
         /// <summary>
         /// Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
         /// </summary>
         [Input("groupWait")]
+        [Obsolete(@"Use `simplified_routing.group_wait` instead.")]
         public Input<string>? GroupWait { get; set; }
 
         [Input("muteTimings")]
@@ -80,6 +83,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         /// Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
         /// </summary>
         [Input("repeatInterval")]
+        [Obsolete(@"Use `simplified_routing.repeat_interval` instead.")]
         public Input<string>? RepeatInterval { get; set; }
 
         /// <summary>

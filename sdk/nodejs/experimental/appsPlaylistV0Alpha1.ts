@@ -50,6 +50,17 @@ export class AppsPlaylistV0Alpha1 extends pulumi.CustomResource {
         return new AppsPlaylistV0Alpha1(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AppsPlaylistV0Alpha1 resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AppsPlaylistV0Alpha1State, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1';
 
@@ -116,15 +127,15 @@ export interface AppsPlaylistV0Alpha1State {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Metadata>;
+    metadata?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Metadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Options>;
+    options?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Options | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Spec>;
+    spec?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Spec | undefined>;
 }
 
 /**
@@ -134,13 +145,13 @@ export interface AppsPlaylistV0Alpha1Args {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Metadata>;
+    metadata?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Metadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Options>;
+    options?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Options | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Spec>;
+    spec?: pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1Spec | undefined>;
 }

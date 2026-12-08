@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  * const myTeam = grafana.oss.getTeam({
  *     name: "my team",
  * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.onCall.getTeam({
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
  *     name: myTeam.name,
  * }));
  * const _default = new grafana.oncall.EscalationChain("default", {
@@ -43,6 +43,17 @@ export class EscalationChain extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: EscalationChainState, opts?: pulumi.CustomResourceOptions): EscalationChain {
         return new EscalationChain(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing EscalationChain resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: EscalationChainState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/escalationChain:EscalationChain", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -100,11 +111,11 @@ export interface EscalationChainState {
     /**
      * The name of the escalation chain.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -114,9 +125,9 @@ export interface EscalationChainArgs {
     /**
      * The name of the escalation chain.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

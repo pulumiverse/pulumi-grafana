@@ -21,9 +21,9 @@ __all__ = ['ProductActivationAppO11yConfigArgs', 'ProductActivationAppO11yConfig
 @pulumi.input_type
 class ProductActivationAppO11yConfigArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']] = None):
         """
         The set of arguments for constructing a ProductActivationAppO11yConfig resource.
 
@@ -40,47 +40,47 @@ class ProductActivationAppO11yConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _ProductActivationAppO11yConfigState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']] = None):
         """
         Input properties used for looking up and filtering ProductActivationAppO11yConfig resources.
 
@@ -97,38 +97,38 @@ class _ProductActivationAppO11yConfigState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProductActivationAppO11yConfigSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProductActivationAppO11yConfigSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Application Observability configurations using the Grafana APIs.
@@ -176,9 +176,9 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -233,9 +233,9 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -260,9 +260,9 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict']]] = None) -> 'ProductActivationAppO11yConfig':
+            metadata: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']]] = None) -> 'ProductActivationAppO11yConfig':
         """
         Get an existing ProductActivationAppO11yConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -270,9 +270,9 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -282,6 +282,18 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return ProductActivationAppO11yConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigMetadataArgs', 'ProductActivationAppO11yConfigMetadataArgsDict', 'outputs.ProductActivationAppO11yConfigMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigOptionsArgs', 'ProductActivationAppO11yConfigOptionsArgsDict', 'outputs.ProductActivationAppO11yConfigOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

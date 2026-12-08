@@ -29,7 +29,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -38,7 +38,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -52,8 +52,8 @@ import (
 //				Url:                   pulumi.String("https://my-instance.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -118,12 +118,8 @@ type LookupDataSourceResult struct {
 }
 
 func LookupDataSourceOutput(ctx *pulumi.Context, args LookupDataSourceOutputArgs, opts ...pulumi.InvokeOption) LookupDataSourceResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupDataSourceResultOutput, error) {
-			args := v.(LookupDataSourceArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getDataSource:getDataSource", args, LookupDataSourceResultOutput{}, options).(LookupDataSourceResultOutput), nil
-		}).(LookupDataSourceResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getDataSource:getDataSource", args, LookupDataSourceResultOutput{}, options).(LookupDataSourceResultOutput)
 }
 
 // A collection of arguments for invoking getDataSource.

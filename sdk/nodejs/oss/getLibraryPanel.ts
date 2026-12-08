@@ -49,19 +49,19 @@ import * as utilities from "../utilities";
  * // Grafana will then connect any library panels found in dashboard JSON
  * const withLibraryPanel = new grafana.oss.Dashboard("with_library_panel", {configJson: pulumi.jsonStringify({
  *     id: 12345,
- *     panels: [pulumi.all([std.jsondecodeOutput({
- *         input: dashboard.modelJson,
- *     }), dashboard.name, dashboard.uid]).apply(([invoke, name, uid]) => std.mergeOutput({
+ *     panels: [std.mergeOutput({
  *         input: [
- *             invoke.result,
+ *             std.jsondecodeOutput({
+ *                 input: dashboard.modelJson,
+ *             }).result,
  *             {
  *                 libraryPanel: {
- *                     name: name,
- *                     uid: uid,
+ *                     name: dashboard.name,
+ *                     uid: dashboard.uid,
  *                 },
  *             },
  *         ],
- *     })).apply(invoke => invoke.result)],
+ *     }).result],
  *     title: "Production Overview",
  *     tags: ["templated"],
  *     timezone: "browser",
@@ -209,19 +209,19 @@ export interface GetLibraryPanelResult {
  * // Grafana will then connect any library panels found in dashboard JSON
  * const withLibraryPanel = new grafana.oss.Dashboard("with_library_panel", {configJson: pulumi.jsonStringify({
  *     id: 12345,
- *     panels: [pulumi.all([std.jsondecodeOutput({
- *         input: dashboard.modelJson,
- *     }), dashboard.name, dashboard.uid]).apply(([invoke, name, uid]) => std.mergeOutput({
+ *     panels: [std.mergeOutput({
  *         input: [
- *             invoke.result,
+ *             std.jsondecodeOutput({
+ *                 input: dashboard.modelJson,
+ *             }).result,
  *             {
  *                 libraryPanel: {
- *                     name: name,
- *                     uid: uid,
+ *                     name: dashboard.name,
+ *                     uid: dashboard.uid,
  *                 },
  *             },
  *         ],
- *     })).apply(invoke => invoke.result)],
+ *     }).result],
  *     title: "Production Overview",
  *     tags: ["templated"],
  *     timezone: "browser",
@@ -252,13 +252,13 @@ export interface GetLibraryPanelOutputArgs {
     /**
      * Name of the library panel.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The unique identifier (UID) of the library panel.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

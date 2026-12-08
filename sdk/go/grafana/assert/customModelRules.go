@@ -140,6 +140,12 @@ func (CustomModelRulesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customModelRulesState)(nil)).Elem()
 }
 
+// CustomModelRulesExists checks whether an existing CustomModelRules resource with the given ID exists.
+func CustomModelRulesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomModelRulesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/customModelRules:CustomModelRules", id, state, "", opts...)
+}
+
 type customModelRulesArgs struct {
 	// The name of the custom model rules.
 	Name *string `pulumi:"name"`

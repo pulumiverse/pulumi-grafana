@@ -58,8 +58,8 @@ class DataSourceConfigLbacRulesArgs:
 @pulumi.input_type
 class _DataSourceConfigLbacRulesState:
     def __init__(__self__, *,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input[_builtins.str]] = None):
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering DataSourceConfigLbacRules resources.
 
@@ -73,26 +73,26 @@ class _DataSourceConfigLbacRulesState:
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")
-    def datasource_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the datasource.
         """
         return pulumi.get(self, "datasource_uid")
 
     @datasource_uid.setter
-    def datasource_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def rules(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         JSON-encoded LBAC rules for the data source. Map of team UIDs to lists of rule strings.
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def rules(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "rules", value)
 
 
@@ -102,13 +102,13 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages LBAC rules for a data source.
 
-        !> Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+        > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
 
         * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
@@ -168,7 +168,7 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
         """
         Manages LBAC rules for a data source.
 
-        !> Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+        > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
 
         * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
@@ -229,8 +229,8 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -256,8 +256,8 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            rules: Optional[pulumi.Input[_builtins.str]] = None) -> 'DataSourceConfigLbacRules':
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            rules: pulumi.Input[Optional[_builtins.str]] = None) -> 'DataSourceConfigLbacRules':
         """
         Get an existing DataSourceConfigLbacRules resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -275,6 +275,16 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
         __props__.__dict__["datasource_uid"] = datasource_uid
         __props__.__dict__["rules"] = rules
         return DataSourceConfigLbacRules(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            rules: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["datasourceUid"] = datasource_uid
+        __props__["rules"] = rules
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/dataSourceConfigLbacRules:DataSourceConfigLbacRules', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")

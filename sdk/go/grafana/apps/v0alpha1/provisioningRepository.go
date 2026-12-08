@@ -379,6 +379,12 @@ func (ProvisioningRepositoryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*provisioningRepositoryState)(nil)).Elem()
 }
 
+// ProvisioningRepositoryExists checks whether an existing ProvisioningRepository resource with the given ID exists.
+func ProvisioningRepositoryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProvisioningRepositoryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:apps/v0alpha1/provisioningRepository:ProvisioningRepository", id, state, "", opts...)
+}
+
 type provisioningRepositoryArgs struct {
 	// The metadata of the resource.
 	Metadata *ProvisioningRepositoryMetadata `pulumi:"metadata"`

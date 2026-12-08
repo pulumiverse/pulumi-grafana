@@ -236,6 +236,12 @@ func (ProfileConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*profileConfigState)(nil)).Elem()
 }
 
+// ProfileConfigExists checks whether an existing ProfileConfig resource with the given ID exists.
+func ProfileConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProfileConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/profileConfig:ProfileConfig", id, state, "", opts...)
+}
+
 type profileConfigArgs struct {
 	// DataSource to be queried (e.g., a Pyroscope instance).
 	DataSourceUid string `pulumi:"dataSourceUid"`

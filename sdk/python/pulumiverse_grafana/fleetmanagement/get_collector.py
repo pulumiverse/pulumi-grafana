@@ -116,7 +116,7 @@ def get_collector(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    test = grafana.fleetManagement.get_collector(id="my_collector")
+    test = grafana.fleetmanagement.get_collector(id="my_collector")
     ```
 
 
@@ -133,7 +133,7 @@ def get_collector(id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         local_attributes=pulumi.get(__ret__, 'local_attributes'),
         remote_attributes=pulumi.get(__ret__, 'remote_attributes'))
-def get_collector_output(id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_collector_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCollectorResult]:
     """
     Represents a Grafana Fleet Management collector.
@@ -152,7 +152,7 @@ def get_collector_output(id: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    test = grafana.fleetManagement.get_collector(id="my_collector")
+    test = grafana.fleetmanagement.get_collector(id="my_collector")
     ```
 
 

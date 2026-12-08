@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleUserGroup = grafana.onCall.getUserGroup({
+ * const exampleUserGroup = grafana.oncall.getUserGroup({
  *     slackHandle: "example_slack_handle",
  * });
  * ```
@@ -52,7 +52,7 @@ export interface GetUserGroupResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleUserGroup = grafana.onCall.getUserGroup({
+ * const exampleUserGroup = grafana.oncall.getUserGroup({
  *     slackHandle: "example_slack_handle",
  * });
  * ```

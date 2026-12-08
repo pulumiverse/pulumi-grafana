@@ -21,9 +21,9 @@ __all__ = ['NotificationsRoutingTreeArgs', 'NotificationsRoutingTree']
 @pulumi.input_type
 class NotificationsRoutingTreeArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']] = None):
         """
         The set of arguments for constructing a NotificationsRoutingTree resource.
 
@@ -40,47 +40,47 @@ class NotificationsRoutingTreeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _NotificationsRoutingTreeState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']] = None):
         """
         Input properties used for looking up and filtering NotificationsRoutingTree resources.
 
@@ -97,38 +97,38 @@ class _NotificationsRoutingTreeState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsRoutingTreeMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsRoutingTreeMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsRoutingTreeOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsRoutingTreeOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsRoutingTreeSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsRoutingTreeSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class NotificationsRoutingTree(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']]] = None,
                  __props__=None):
         """
         Manages the Grafana notification routing tree using the Grafana Alerting Notifications API.
@@ -199,9 +199,9 @@ class NotificationsRoutingTree(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -279,9 +279,9 @@ class NotificationsRoutingTree(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -304,9 +304,9 @@ class NotificationsRoutingTree(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict']]] = None) -> 'NotificationsRoutingTree':
+            metadata: pulumi.Input[Optional[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']]] = None) -> 'NotificationsRoutingTree':
         """
         Get an existing NotificationsRoutingTree resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -314,9 +314,9 @@ class NotificationsRoutingTree(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -326,6 +326,18 @@ class NotificationsRoutingTree(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return NotificationsRoutingTree(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['NotificationsRoutingTreeMetadataArgs', 'NotificationsRoutingTreeMetadataArgsDict', 'outputs.NotificationsRoutingTreeMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsRoutingTreeOptionsArgs', 'NotificationsRoutingTreeOptionsArgsDict', 'outputs.NotificationsRoutingTreeOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

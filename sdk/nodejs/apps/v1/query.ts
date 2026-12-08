@@ -68,6 +68,17 @@ export class Query extends pulumi.CustomResource {
         return new Query(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Query resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: QueryState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:apps/v1/query:Query", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:apps/v1/query:Query';
 
@@ -129,15 +140,15 @@ export interface QueryState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v1.QueryMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v1.QueryMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v1.QueryOptions>;
+    options?: pulumi.Input<inputs.apps.v1.QueryOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v1.QuerySpec>;
+    spec?: pulumi.Input<inputs.apps.v1.QuerySpec | undefined>;
 }
 
 /**
@@ -147,13 +158,13 @@ export interface QueryArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v1.QueryMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v1.QueryMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v1.QueryOptions>;
+    options?: pulumi.Input<inputs.apps.v1.QueryOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v1.QuerySpec>;
+    spec?: pulumi.Input<inputs.apps.v1.QuerySpec | undefined>;
 }

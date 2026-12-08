@@ -183,8 +183,8 @@ class AwaitableGetAzureCredentialResult(GetAzureCredentialResult):
             tenant_id=self.tenant_id)
 
 
-def get_azure_credential(auto_discovery_configurations: Optional[Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict']]] = None,
-                         resource_discovery_tag_filters: Optional[Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict']]] = None,
+def get_azure_credential(auto_discovery_configurations: Optional[Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.GetAzureCredentialAutoDiscoveryConfigurationResult']]] = None,
+                         resource_discovery_tag_filters: Optional[Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.GetAzureCredentialResourceDiscoveryTagFilterResult']]] = None,
                          resource_id: Optional[_builtins.str] = None,
                          stack_id: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAzureCredentialResult:
@@ -249,13 +249,13 @@ def get_azure_credential(auto_discovery_configurations: Optional[Sequence[Union[
                 },
             ],
         }])
-    test = grafana.cloudProvider.get_azure_credential_output(stack_id=test_azure_credential.stack_id,
+    test = grafana.cloudprovider.get_azure_credential_output(stack_id=test_azure_credential.stack_id,
         resource_id=test_azure_credential.resource_id)
     ```
 
 
-    :param Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict']] auto_discovery_configurations: The list of auto discovery configurations.
-    :param Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict']] resource_discovery_tag_filters: The list of tag filters to apply to resources.
+    :param Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.GetAzureCredentialAutoDiscoveryConfigurationResult']] auto_discovery_configurations: The list of auto discovery configurations.
+    :param Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.GetAzureCredentialResourceDiscoveryTagFilterResult']] resource_discovery_tag_filters: The list of tag filters to apply to resources.
     :param _builtins.str resource_id: The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
     :param _builtins.str stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
@@ -280,10 +280,10 @@ def get_azure_credential(auto_discovery_configurations: Optional[Sequence[Union[
         stack_id=pulumi.get(__ret__, 'stack_id'),
         static_labels=pulumi.get(__ret__, 'static_labels'),
         tenant_id=pulumi.get(__ret__, 'tenant_id'))
-def get_azure_credential_output(auto_discovery_configurations: Optional[pulumi.Input[Optional[Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict']]]]] = None,
-                                resource_discovery_tag_filters: Optional[pulumi.Input[Optional[Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict']]]]] = None,
-                                resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                                stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_azure_credential_output(auto_discovery_configurations: pulumi.Input[Optional[Optional[Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.GetAzureCredentialAutoDiscoveryConfigurationResult']]]]] = None,
+                                resource_discovery_tag_filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.GetAzureCredentialResourceDiscoveryTagFilterResult']]]]] = None,
+                                resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAzureCredentialResult]:
     """
     This data source allows you to look up an existing Grafana Cloud Azure Credential resource in your stack.
@@ -346,13 +346,13 @@ def get_azure_credential_output(auto_discovery_configurations: Optional[pulumi.I
                 },
             ],
         }])
-    test = grafana.cloudProvider.get_azure_credential_output(stack_id=test_azure_credential.stack_id,
+    test = grafana.cloudprovider.get_azure_credential_output(stack_id=test_azure_credential.stack_id,
         resource_id=test_azure_credential.resource_id)
     ```
 
 
-    :param Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict']] auto_discovery_configurations: The list of auto discovery configurations.
-    :param Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict']] resource_discovery_tag_filters: The list of tag filters to apply to resources.
+    :param Sequence[Union['GetAzureCredentialAutoDiscoveryConfigurationArgs', 'GetAzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.GetAzureCredentialAutoDiscoveryConfigurationResult']] auto_discovery_configurations: The list of auto discovery configurations.
+    :param Sequence[Union['GetAzureCredentialResourceDiscoveryTagFilterArgs', 'GetAzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.GetAzureCredentialResourceDiscoveryTagFilterResult']] resource_discovery_tag_filters: The list of tag filters to apply to resources.
     :param _builtins.str resource_id: The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
     :param _builtins.str stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """

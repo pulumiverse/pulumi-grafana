@@ -50,7 +50,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"title": "My Terraform Dashboard",
 //				"uid":   "my-dashboard-uid",
 //			})
@@ -61,7 +61,7 @@ import (
 //			testDash, err := oss.NewDashboard(ctx, "test_dash", &oss.DashboardArgs{
 //				OrgId:      myOrg.OrgId,
 //				Folder:     myFolder.ID(),
-//				ConfigJson: pulumi.String(pulumi.String(json0)),
+//				ConfigJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -86,7 +86,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"title": "My Terraform Dashboard2",
 //				"uid":   "my-dashboard-uid2",
 //			})
@@ -96,7 +96,7 @@ import (
 //			json1 := string(tmpJSON1)
 //			testDash2, err := oss.NewDashboard(ctx, "test_dash2", &oss.DashboardArgs{
 //				OrgId:      myOrg2.OrgId,
-//				ConfigJson: pulumi.String(pulumi.String(json1)),
+//				ConfigJson: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -220,6 +220,12 @@ type DashboardPublicState struct {
 
 func (DashboardPublicState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardPublicState)(nil)).Elem()
+}
+
+// DashboardPublicExists checks whether an existing DashboardPublic resource with the given ID exists.
+func DashboardPublicExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardPublicState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/dashboardPublic:DashboardPublic", id, state, "", opts...)
 }
 
 type dashboardPublicArgs struct {

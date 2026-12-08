@@ -22,8 +22,8 @@ class InstallationArgs:
                  grafana_sa_token: pulumi.Input[_builtins.str],
                  grafana_user: pulumi.Input[_builtins.str],
                  stack_id: pulumi.Input[_builtins.str],
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_api_url: Optional[pulumi.Input[_builtins.str]] = None):
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_api_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Installation resource.
 
@@ -83,39 +83,39 @@ class InstallationArgs:
     @_builtins.property
     @pulumi.getter(name="cloudAccessPolicyToken")
     @_utilities.deprecated("""This attribute is no longer used by the k6 Cloud API and will be removed in the next major release. It can be safely removed from your configuration.""")
-    def cloud_access_policy_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cloud_access_policy_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated: The [Grafana Cloud access policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) token. It is no longer used to install the k6 App and can be safely removed.
         """
         return pulumi.get(self, "cloud_access_policy_token")
 
     @cloud_access_policy_token.setter
-    def cloud_access_policy_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cloud_access_policy_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cloud_access_policy_token", value)
 
     @_builtins.property
     @pulumi.getter(name="k6ApiUrl")
-    def k6_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Grafana Cloud k6 API url.
         """
         return pulumi.get(self, "k6_api_url")
 
     @k6_api_url.setter
-    def k6_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_api_url", value)
 
 
 @pulumi.input_type
 class _InstallationState:
     def __init__(__self__, *,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_sa_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_access_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_organization: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_sa_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_organization: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Installation resources.
 
@@ -148,86 +148,86 @@ class _InstallationState:
     @_builtins.property
     @pulumi.getter(name="cloudAccessPolicyToken")
     @_utilities.deprecated("""This attribute is no longer used by the k6 Cloud API and will be removed in the next major release. It can be safely removed from your configuration.""")
-    def cloud_access_policy_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cloud_access_policy_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deprecated: The [Grafana Cloud access policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) token. It is no longer used to install the k6 App and can be safely removed.
         """
         return pulumi.get(self, "cloud_access_policy_token")
 
     @cloud_access_policy_token.setter
-    def cloud_access_policy_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cloud_access_policy_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cloud_access_policy_token", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanaSaToken")
-    def grafana_sa_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafana_sa_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The [service account](https://grafana.com/docs/grafana/latest/administration/service-accounts/) token.
         """
         return pulumi.get(self, "grafana_sa_token")
 
     @grafana_sa_token.setter
-    def grafana_sa_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafana_sa_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafana_sa_token", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanaUser")
-    def grafana_user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafana_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The user to use for the installation.
         """
         return pulumi.get(self, "grafana_user")
 
     @grafana_user.setter
-    def grafana_user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafana_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafana_user", value)
 
     @_builtins.property
     @pulumi.getter(name="k6AccessToken")
-    def k6_access_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_access_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Generated token to access the k6 API.
         """
         return pulumi.get(self, "k6_access_token")
 
     @k6_access_token.setter
-    def k6_access_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_access_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_access_token", value)
 
     @_builtins.property
     @pulumi.getter(name="k6ApiUrl")
-    def k6_api_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_api_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Grafana Cloud k6 API url.
         """
         return pulumi.get(self, "k6_api_url")
 
     @k6_api_url.setter
-    def k6_api_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_api_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_api_url", value)
 
     @_builtins.property
     @pulumi.getter(name="k6Organization")
-    def k6_organization(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def k6_organization(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier of the k6 organization.
         """
         return pulumi.get(self, "k6_organization")
 
     @k6_organization.setter
-    def k6_organization(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def k6_organization(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "k6_organization", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier of the stack to install k6 on.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_id", value)
 
 
@@ -237,11 +237,11 @@ class Installation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_sa_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_sa_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Sets up the k6 App on a Grafana Cloud instance and generates a token.
@@ -376,11 +376,11 @@ class Installation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_sa_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 grafana_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 k6_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_sa_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 grafana_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 k6_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -415,13 +415,13 @@ class Installation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-            grafana_sa_token: Optional[pulumi.Input[_builtins.str]] = None,
-            grafana_user: Optional[pulumi.Input[_builtins.str]] = None,
-            k6_access_token: Optional[pulumi.Input[_builtins.str]] = None,
-            k6_api_url: Optional[pulumi.Input[_builtins.str]] = None,
-            k6_organization: Optional[pulumi.Input[_builtins.str]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'Installation':
+            cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+            grafana_sa_token: pulumi.Input[Optional[_builtins.str]] = None,
+            grafana_user: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_organization: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'Installation':
         """
         Get an existing Installation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -449,6 +449,26 @@ class Installation(pulumi.CustomResource):
         __props__.__dict__["k6_organization"] = k6_organization
         __props__.__dict__["stack_id"] = stack_id
         return Installation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+            grafana_sa_token: pulumi.Input[Optional[_builtins.str]] = None,
+            grafana_user: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_access_token: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_api_url: pulumi.Input[Optional[_builtins.str]] = None,
+            k6_organization: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["cloudAccessPolicyToken"] = cloud_access_policy_token
+        __props__["grafanaSaToken"] = grafana_sa_token
+        __props__["grafanaUser"] = grafana_user
+        __props__["k6AccessToken"] = k6_access_token
+        __props__["k6ApiUrl"] = k6_api_url
+        __props__["k6Organization"] = k6_organization
+        __props__["stackId"] = stack_id
+        return pulumi.runtime.exists_resource(None, 'grafana:k6/installation:Installation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="cloudAccessPolicyToken")

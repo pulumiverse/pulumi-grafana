@@ -22,15 +22,15 @@ __all__ = ['ScheduleArgs', 'Schedule']
 class ScheduleArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
-                 enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
-                 ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 slack: Optional[pulumi.Input['ScheduleSlackArgs']] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None):
+                 enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slack: pulumi.Input[Optional['ScheduleSlackArgs']] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Schedule resource.
 
@@ -79,126 +79,126 @@ class ScheduleArgs:
 
     @_builtins.property
     @pulumi.getter(name="enableWebOverrides")
-    def enable_web_overrides(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enable_web_overrides(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable overrides via web UI (it will ignore ical*url*overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
 
     @enable_web_overrides.setter
-    def enable_web_overrides(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enable_web_overrides(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_web_overrides", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlOverrides")
-    def ical_url_overrides(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url_overrides(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of external iCal calendar which override primary events.
         """
         return pulumi.get(self, "ical_url_overrides")
 
     @ical_url_overrides.setter
-    def ical_url_overrides(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url_overrides(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url_overrides", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlPrimary")
-    def ical_url_primary(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url_primary(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of the external calendar iCal file.
         """
         return pulumi.get(self, "ical_url_primary")
 
     @ical_url_primary.setter
-    def ical_url_primary(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url_primary(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url_primary", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
+    def labels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
         """
         Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
+    def labels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The schedule's name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def shifts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def shifts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of on-call shifts.
         """
         return pulumi.get(self, "shifts")
 
     @shifts.setter
-    def shifts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def shifts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "shifts", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['ScheduleSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['ScheduleSlackArgs']]:
         """
         The Slack-specific settings for a schedule.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['ScheduleSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['ScheduleSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The schedule's time zone.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_zone", value)
 
 
 @pulumi.input_type
 class _ScheduleState:
     def __init__(__self__, *,
-                 enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
-                 ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 slack: Optional[pulumi.Input['ScheduleSlackArgs']] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None):
+                 enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slack: pulumi.Input[Optional['ScheduleSlackArgs']] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Schedule resources.
 
@@ -236,122 +236,122 @@ class _ScheduleState:
 
     @_builtins.property
     @pulumi.getter(name="enableWebOverrides")
-    def enable_web_overrides(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enable_web_overrides(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable overrides via web UI (it will ignore ical*url*overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
 
     @enable_web_overrides.setter
-    def enable_web_overrides(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enable_web_overrides(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_web_overrides", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlOverrides")
-    def ical_url_overrides(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url_overrides(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of external iCal calendar which override primary events.
         """
         return pulumi.get(self, "ical_url_overrides")
 
     @ical_url_overrides.setter
-    def ical_url_overrides(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url_overrides(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url_overrides", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlPrimary")
-    def ical_url_primary(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def ical_url_primary(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL of the external calendar iCal file.
         """
         return pulumi.get(self, "ical_url_primary")
 
     @ical_url_primary.setter
-    def ical_url_primary(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def ical_url_primary(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ical_url_primary", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
+    def labels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]]:
         """
         Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
+    def labels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The schedule's name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def shifts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def shifts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of ID's of on-call shifts.
         """
         return pulumi.get(self, "shifts")
 
     @shifts.setter
-    def shifts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def shifts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "shifts", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['ScheduleSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['ScheduleSlackArgs']]:
         """
         The Slack-specific settings for a schedule.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['ScheduleSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['ScheduleSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the OnCall team (using the `on_call_get_team` datasource).
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The schedule's time zone.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_zone", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The schedule's type. Valid values are `ical`, `calendar`, `web`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
@@ -361,16 +361,16 @@ class Schedule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
-                 ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
@@ -387,10 +387,10 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
-        :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']] slack: The Slack-specific settings for a schedule.
+        :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The schedule's time zone.
         :param pulumi.Input[_builtins.str] type: The schedule's type. Valid values are `ical`, `calendar`, `web`.
@@ -426,16 +426,16 @@ class Schedule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
-                 ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
-                 ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+                 ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -467,16 +467,16 @@ class Schedule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            enable_web_overrides: Optional[pulumi.Input[_builtins.bool]] = None,
-            ical_url_overrides: Optional[pulumi.Input[_builtins.str]] = None,
-            ical_url_primary: Optional[pulumi.Input[_builtins.str]] = None,
-            labels: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            shifts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            slack: Optional[pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']]] = None,
-            team_id: Optional[pulumi.Input[_builtins.str]] = None,
-            time_zone: Optional[pulumi.Input[_builtins.str]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None) -> 'Schedule':
+            enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+            ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'Schedule':
         """
         Get an existing Schedule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -487,10 +487,10 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
-        :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict']] slack: The Slack-specific settings for a schedule.
+        :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The schedule's time zone.
         :param pulumi.Input[_builtins.str] type: The schedule's type. Valid values are `ical`, `calendar`, `web`.
@@ -510,6 +510,32 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["time_zone"] = time_zone
         __props__.__dict__["type"] = type
         return Schedule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+            ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
+            ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.str]] = None,
+            time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["enableWebOverrides"] = enable_web_overrides
+        __props__["icalUrlOverrides"] = ical_url_overrides
+        __props__["icalUrlPrimary"] = ical_url_primary
+        __props__["labels"] = labels
+        __props__["name"] = name
+        __props__["shifts"] = shifts
+        __props__["slack"] = slack
+        __props__["teamId"] = team_id
+        __props__["timeZone"] = time_zone
+        __props__["type"] = type
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/schedule:Schedule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="enableWebOverrides")

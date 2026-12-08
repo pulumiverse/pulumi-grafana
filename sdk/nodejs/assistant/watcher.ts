@@ -63,6 +63,17 @@ export class Watcher extends pulumi.CustomResource {
         return new Watcher(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Watcher resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: WatcherState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/watcher:Watcher", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assistant/watcher:Watcher';
 
@@ -205,67 +216,67 @@ export interface WatcherState {
     /**
      * What the watcher does after a run that raises concern.
      */
-    actions?: pulumi.Input<inputs.assistant.WatcherActions>;
+    actions?: pulumi.Input<inputs.assistant.WatcherActions | undefined>;
     /**
      * Archive at pause_at. Requires a deadline. Defaults to false.
      */
-    archiveOnStop?: pulumi.Input<boolean>;
+    archiveOnStop?: pulumi.Input<boolean | undefined>;
     /**
      * When the watcher was last calibrated.
      */
-    calibratedAt?: pulumi.Input<string>;
+    calibratedAt?: pulumi.Input<string | undefined>;
     /**
      * Read-only guidance produced by Assistant calibration.
      */
-    calibrationContext?: pulumi.Input<string>;
+    calibrationContext?: pulumi.Input<string | undefined>;
     /**
      * Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
      */
-    datasourceUids?: pulumi.Input<pulumi.Input<string>[]>;
+    datasourceUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Current server definition revision. Updates retain this guard; Assistant rejects stale changes to the definition while allowing already-applied repeats. Labels, actions and stop settings are not versioned.
      */
-    definitionVersion?: pulumi.Input<number>;
+    definitionVersion?: pulumi.Input<number | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
      */
-    disableDecisionSkip?: pulumi.Input<boolean>;
+    disableDecisionSkip?: pulumi.Input<boolean | undefined>;
     /**
      * Operator labels propagated to notifications.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Human-friendly watcher name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * RFC3339 deadline for automatic pause. Removing it cancels the deadline.
      */
-    pauseAt?: pulumi.Input<string>;
+    pauseAt?: pulumi.Input<string | undefined>;
     /**
      * Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
      */
-    prompt?: pulumi.Input<string>;
+    prompt?: pulumi.Input<string | undefined>;
     /**
      * Assistant URL for reviewing generated checks and calibration.
      */
-    reviewUrl?: pulumi.Input<string>;
+    reviewUrl?: pulumi.Input<string | undefined>;
     /**
      * How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
      */
-    sensitivity?: pulumi.Input<string>;
+    sensitivity?: pulumi.Input<string | undefined>;
     /**
      * Lifecycle state reported by the API: `draft`, `calibrating`, `ready`, `running`, `paused`, or `error`.
      */
-    status?: pulumi.Input<string>;
+    status?: pulumi.Input<string | undefined>;
     /**
      * Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
      */
-    triggerIntervalSeconds?: pulumi.Input<number>;
+    triggerIntervalSeconds?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -275,35 +286,35 @@ export interface WatcherArgs {
     /**
      * What the watcher does after a run that raises concern.
      */
-    actions?: pulumi.Input<inputs.assistant.WatcherActions>;
+    actions?: pulumi.Input<inputs.assistant.WatcherActions | undefined>;
     /**
      * Archive at pause_at. Requires a deadline. Defaults to false.
      */
-    archiveOnStop?: pulumi.Input<boolean>;
+    archiveOnStop?: pulumi.Input<boolean | undefined>;
     /**
      * Allowed data-source UIDs. Changing scope replaces the Watcher and requires new calibration.
      */
-    datasourceUids?: pulumi.Input<pulumi.Input<string>[]>;
+    datasourceUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Send every run to the decision model, even when its telemetry is deterministically clean. Defaults to letting provably uneventful runs skip the model review.
      */
-    disableDecisionSkip?: pulumi.Input<boolean>;
+    disableDecisionSkip?: pulumi.Input<boolean | undefined>;
     /**
      * Operator labels propagated to notifications.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Human-friendly watcher name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * RFC3339 deadline for automatic pause. Removing it cancels the deadline.
      */
-    pauseAt?: pulumi.Input<string>;
+    pauseAt?: pulumi.Input<string | undefined>;
     /**
      * Monitoring goal. Changing the goal replaces the Watcher so stale checks cannot silently monitor different intent.
      */
@@ -311,9 +322,9 @@ export interface WatcherArgs {
     /**
      * How readily the watcher raises concern. One of `sensitive`, `balanced`, or `relaxed`.
      */
-    sensitivity?: pulumi.Input<string>;
+    sensitivity?: pulumi.Input<string | undefined>;
     /**
      * Evaluation interval in seconds: 300, 360, 600, 720, 900, 1200, 1800, 3600, 7200 or 10800. Assistant adjusts generated range selectors when this changes; interval changes can reset affected learning.
      */
-    triggerIntervalSeconds?: pulumi.Input<number>;
+    triggerIntervalSeconds?: pulumi.Input<number | undefined>;
 }

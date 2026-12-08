@@ -127,6 +127,17 @@ export class SsoSettings extends pulumi.CustomResource {
         return new SsoSettings(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing SsoSettings resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SsoSettingsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/ssoSettings:SsoSettings", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/ssoSettings:SsoSettings';
 
@@ -199,19 +210,19 @@ export interface SsoSettingsState {
     /**
      * The LDAP settings set. Required for the ldap provider.
      */
-    ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings>;
+    ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings | undefined>;
     /**
      * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
      */
-    oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings>;
+    oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings | undefined>;
     /**
      * The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
      */
-    providerName?: pulumi.Input<string>;
+    providerName?: pulumi.Input<string | undefined>;
     /**
      * The SAML settings set. Required for the saml provider.
      */
-    samlSettings?: pulumi.Input<inputs.oss.SsoSettingsSamlSettings>;
+    samlSettings?: pulumi.Input<inputs.oss.SsoSettingsSamlSettings | undefined>;
 }
 
 /**
@@ -221,11 +232,11 @@ export interface SsoSettingsArgs {
     /**
      * The LDAP settings set. Required for the ldap provider.
      */
-    ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings>;
+    ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings | undefined>;
     /**
      * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
      */
-    oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings>;
+    oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings | undefined>;
     /**
      * The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
      */
@@ -233,5 +244,5 @@ export interface SsoSettingsArgs {
     /**
      * The SAML settings set. Required for the saml provider.
      */
-    samlSettings?: pulumi.Input<inputs.oss.SsoSettingsSamlSettings>;
+    samlSettings?: pulumi.Input<inputs.oss.SsoSettingsSamlSettings | undefined>;
 }

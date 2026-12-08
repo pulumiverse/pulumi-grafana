@@ -25,12 +25,12 @@ class AzureCredentialArgs:
                  client_secret: pulumi.Input[_builtins.str],
                  stack_id: pulumi.Input[_builtins.str],
                  tenant_id: pulumi.Input[_builtins.str],
-                 auto_discovery_configurations: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]] = None,
-                 resource_tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]] = None,
+                 resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a AzureCredential resource.
 
@@ -112,91 +112,91 @@ class AzureCredentialArgs:
 
     @_builtins.property
     @pulumi.getter(name="autoDiscoveryConfigurations")
-    def auto_discovery_configurations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]:
+    def auto_discovery_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]:
         """
         The list of auto discovery configurations.
         """
         return pulumi.get(self, "auto_discovery_configurations")
 
     @auto_discovery_configurations.setter
-    def auto_discovery_configurations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]):
+    def auto_discovery_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]):
         pulumi.set(self, "auto_discovery_configurations", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the Azure Credential is enabled or not. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the Azure Credential.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceDiscoveryTagFilters")
-    def resource_discovery_tag_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]:
+    def resource_discovery_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]:
         """
         The list of tag filters to apply to resources.
         """
         return pulumi.get(self, "resource_discovery_tag_filters")
 
     @resource_discovery_tag_filters.setter
-    def resource_discovery_tag_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]):
+    def resource_discovery_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]):
         pulumi.set(self, "resource_discovery_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceTagsToAddToMetrics")
-    def resource_tags_to_add_to_metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def resource_tags_to_add_to_metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of resource tags to add to metrics.
         """
         return pulumi.get(self, "resource_tags_to_add_to_metrics")
 
     @resource_tags_to_add_to_metrics.setter
-    def resource_tags_to_add_to_metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def resource_tags_to_add_to_metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_tags_to_add_to_metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A set of static labels to add to all metrics exported using this credential.
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
 
 @pulumi.input_type
 class _AzureCredentialState:
     def __init__(__self__, *,
-                 auto_discovery_configurations: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]] = None,
-                 client_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 client_secret: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]] = None,
-                 resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 resource_tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 tenant_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]] = None,
+                 client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]] = None,
+                 resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering AzureCredential resources.
 
@@ -237,134 +237,134 @@ class _AzureCredentialState:
 
     @_builtins.property
     @pulumi.getter(name="autoDiscoveryConfigurations")
-    def auto_discovery_configurations(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]:
+    def auto_discovery_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]:
         """
         The list of auto discovery configurations.
         """
         return pulumi.get(self, "auto_discovery_configurations")
 
     @auto_discovery_configurations.setter
-    def auto_discovery_configurations(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]):
+    def auto_discovery_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialAutoDiscoveryConfigurationArgs']]]]):
         pulumi.set(self, "auto_discovery_configurations", value)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
-    def client_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The client ID of the Azure Credential.
         """
         return pulumi.get(self, "client_id")
 
     @client_id.setter
-    def client_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_id", value)
 
     @_builtins.property
     @pulumi.getter(name="clientSecret")
-    def client_secret(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The client secret of the Azure Credential.
         """
         return pulumi.get(self, "client_secret")
 
     @client_secret.setter
-    def client_secret(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_secret", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the Azure Credential is enabled or not. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the Azure Credential.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceDiscoveryTagFilters")
-    def resource_discovery_tag_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]:
+    def resource_discovery_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]:
         """
         The list of tag filters to apply to resources.
         """
         return pulumi.get(self, "resource_discovery_tag_filters")
 
     @resource_discovery_tag_filters.setter
-    def resource_discovery_tag_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]):
+    def resource_discovery_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AzureCredentialResourceDiscoveryTagFilterArgs']]]]):
         pulumi.set(self, "resource_discovery_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
-    def resource_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def resource_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
         """
         return pulumi.get(self, "resource_id")
 
     @resource_id.setter
-    def resource_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def resource_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_id", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceTagsToAddToMetrics")
-    def resource_tags_to_add_to_metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def resource_tags_to_add_to_metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The list of resource tags to add to metrics.
         """
         return pulumi.get(self, "resource_tags_to_add_to_metrics")
 
     @resource_tags_to_add_to_metrics.setter
-    def resource_tags_to_add_to_metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def resource_tags_to_add_to_metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "resource_tags_to_add_to_metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="stackId")
-    def stack_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         """
         return pulumi.get(self, "stack_id")
 
     @stack_id.setter
-    def stack_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_id", value)
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
-    def static_labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def static_labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         A set of static labels to add to all metrics exported using this credential.
         """
         return pulumi.get(self, "static_labels")
 
     @static_labels.setter
-    def static_labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def static_labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "static_labels", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The tenant ID of the Azure Credential.
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def tenant_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tenant_id", value)
 
 
@@ -374,16 +374,16 @@ class AzureCredential(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 auto_discovery_configurations: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict']]]]] = None,
-                 client_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 client_secret: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict']]]]] = None,
-                 resource_tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 tenant_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]]] = None,
+                 client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]]] = None,
+                 resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
@@ -456,12 +456,12 @@ class AzureCredential(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict']]]] auto_discovery_configurations: The list of auto discovery configurations.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]] auto_discovery_configurations: The list of auto discovery configurations.
         :param pulumi.Input[_builtins.str] client_id: The client ID of the Azure Credential.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of the Azure Credential.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Azure Credential is enabled or not. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Azure Credential.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict']]]] resource_discovery_tag_filters: The list of tag filters to apply to resources.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]] resource_discovery_tag_filters: The list of tag filters to apply to resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_tags_to_add_to_metrics: The list of resource tags to add to metrics.
         :param pulumi.Input[_builtins.str] stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] static_labels: A set of static labels to add to all metrics exported using this credential.
@@ -557,16 +557,16 @@ class AzureCredential(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 auto_discovery_configurations: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict']]]]] = None,
-                 client_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 client_secret: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict']]]]] = None,
-                 resource_tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 tenant_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]]] = None,
+                 client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]]] = None,
+                 resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -607,17 +607,17 @@ class AzureCredential(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            auto_discovery_configurations: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict']]]]] = None,
-            client_id: Optional[pulumi.Input[_builtins.str]] = None,
-            client_secret: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict']]]]] = None,
-            resource_id: Optional[pulumi.Input[_builtins.str]] = None,
-            resource_tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            stack_id: Optional[pulumi.Input[_builtins.str]] = None,
-            static_labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            tenant_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'AzureCredential':
+            auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]]] = None,
+            client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]]] = None,
+            resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'AzureCredential':
         """
         Get an existing AzureCredential resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -625,12 +625,12 @@ class AzureCredential(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict']]]] auto_discovery_configurations: The list of auto discovery configurations.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]] auto_discovery_configurations: The list of auto discovery configurations.
         :param pulumi.Input[_builtins.str] client_id: The client ID of the Azure Credential.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of the Azure Credential.
         :param pulumi.Input[_builtins.bool] enabled: Whether the Azure Credential is enabled or not. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Azure Credential.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict']]]] resource_discovery_tag_filters: The list of tag filters to apply to resources.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]] resource_discovery_tag_filters: The list of tag filters to apply to resources.
         :param pulumi.Input[_builtins.str] resource_id: The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_tags_to_add_to_metrics: The list of resource tags to add to metrics.
         :param pulumi.Input[_builtins.str] stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
@@ -653,6 +653,34 @@ class AzureCredential(pulumi.CustomResource):
         __props__.__dict__["static_labels"] = static_labels
         __props__.__dict__["tenant_id"] = tenant_id
         return AzureCredential(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            auto_discovery_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialAutoDiscoveryConfigurationArgs', 'AzureCredentialAutoDiscoveryConfigurationArgsDict', 'outputs.AzureCredentialAutoDiscoveryConfiguration']]]]] = None,
+            client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AzureCredentialResourceDiscoveryTagFilterArgs', 'AzureCredentialResourceDiscoveryTagFilterArgsDict', 'outputs.AzureCredentialResourceDiscoveryTagFilter']]]]] = None,
+            resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
+            static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["autoDiscoveryConfigurations"] = auto_discovery_configurations
+        __props__["clientId"] = client_id
+        __props__["clientSecret"] = client_secret
+        __props__["enabled"] = enabled
+        __props__["name"] = name
+        __props__["resourceDiscoveryTagFilters"] = resource_discovery_tag_filters
+        __props__["resourceId"] = resource_id
+        __props__["resourceTagsToAddToMetrics"] = resource_tags_to_add_to_metrics
+        __props__["stackId"] = stack_id
+        __props__["staticLabels"] = static_labels
+        __props__["tenantId"] = tenant_id
+        return pulumi.runtime.exists_resource(None, 'grafana:cloudProvider/azureCredential:AzureCredential', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="autoDiscoveryConfigurations")

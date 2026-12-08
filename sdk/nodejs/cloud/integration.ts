@@ -77,6 +77,17 @@ export class Integration extends pulumi.CustomResource {
         return new Integration(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Integration resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: IntegrationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/integration:Integration", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/integration:Integration';
 
@@ -159,27 +170,27 @@ export interface IntegrationState {
     /**
      * Whether alerts are enabled for this integration.
      */
-    alertsEnabled?: pulumi.Input<boolean>;
+    alertsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The dashboard folder associated with this integration.
      */
-    dashboardFolder?: pulumi.Input<string>;
+    dashboardFolder?: pulumi.Input<string | undefined>;
     /**
      * The version of the installed integration.
      */
-    installedVersion?: pulumi.Input<string>;
+    installedVersion?: pulumi.Input<string | undefined>;
     /**
      * The latest version available for this integration.
      */
-    latestVersion?: pulumi.Input<string>;
+    latestVersion?: pulumi.Input<string | undefined>;
     /**
      * The display name of the integration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The slug of the integration to install (e.g., 'docker', 'linux-node').
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -189,7 +200,7 @@ export interface IntegrationArgs {
     /**
      * Whether alerts are enabled for this integration.
      */
-    alertsEnabled?: pulumi.Input<boolean>;
+    alertsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The slug of the integration to install (e.g., 'docker', 'linux-node').
      */

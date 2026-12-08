@@ -72,7 +72,7 @@ def get_outgoing_webhook(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    example_outgoing_webhook = grafana.onCall.get_outgoing_webhook(name="example_outgoing_webhook")
+    example_outgoing_webhook = grafana.oncall.get_outgoing_webhook(name="example_outgoing_webhook")
     ```
 
 
@@ -86,7 +86,7 @@ def get_outgoing_webhook(name: Optional[_builtins.str] = None,
     return AwaitableGetOutgoingWebhookResult(
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
-def get_outgoing_webhook_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_outgoing_webhook_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOutgoingWebhookResult]:
     """
     * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
@@ -97,7 +97,7 @@ def get_outgoing_webhook_output(name: Optional[pulumi.Input[_builtins.str]] = No
     import pulumi
     import pulumi_grafana as grafana
 
-    example_outgoing_webhook = grafana.onCall.get_outgoing_webhook(name="example_outgoing_webhook")
+    example_outgoing_webhook = grafana.oncall.get_outgoing_webhook(name="example_outgoing_webhook")
     ```
 
 

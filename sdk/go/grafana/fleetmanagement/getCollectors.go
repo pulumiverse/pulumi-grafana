@@ -58,15 +58,11 @@ func GetCollectors(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetCollec
 type GetCollectorsResult struct {
 	// List of collectors
 	Collectors []GetCollectorsCollector `pulumi:"collectors"`
-	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
 }
 
 func GetCollectorsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetCollectorsResultOutput {
-	return pulumi.ToOutput(0).ApplyT(func(int) (GetCollectorsResultOutput, error) {
-		options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-		return ctx.InvokeOutput("grafana:fleetManagement/getCollectors:getCollectors", nil, GetCollectorsResultOutput{}, options).(GetCollectorsResultOutput), nil
-	}).(GetCollectorsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:fleetManagement/getCollectors:getCollectors", nil, GetCollectorsResultOutput{}, options).(GetCollectorsResultOutput)
 }
 
 // A collection of values returned by getCollectors.
@@ -87,11 +83,6 @@ func (o GetCollectorsResultOutput) ToGetCollectorsResultOutputWithContext(ctx co
 // List of collectors
 func (o GetCollectorsResultOutput) Collectors() GetCollectorsCollectorArrayOutput {
 	return o.ApplyT(func(v GetCollectorsResult) []GetCollectorsCollector { return v.Collectors }).(GetCollectorsCollectorArrayOutput)
-}
-
-// The provider-assigned unique ID for this managed resource.
-func (o GetCollectorsResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetCollectorsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 func init() {

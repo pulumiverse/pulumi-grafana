@@ -61,6 +61,17 @@ export class DashboardPermissionItem extends pulumi.CustomResource {
         return new DashboardPermissionItem(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing DashboardPermissionItem resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DashboardPermissionItemState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/dashboardPermissionItem:DashboardPermissionItem", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/dashboardPermissionItem:DashboardPermissionItem';
 
@@ -148,27 +159,27 @@ export interface DashboardPermissionItemState {
     /**
      * The UID of the dashboard.
      */
-    dashboardUid?: pulumi.Input<string>;
+    dashboardUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the permission to be assigned
      */
-    permission?: pulumi.Input<string>;
+    permission?: pulumi.Input<string | undefined>;
     /**
      * the role onto which the permission is to be assigned
      */
-    role?: pulumi.Input<string>;
+    role?: pulumi.Input<string | undefined>;
     /**
      * the team onto which the permission is to be assigned
      */
-    team?: pulumi.Input<string>;
+    team?: pulumi.Input<string | undefined>;
     /**
      * the user or service account onto which the permission is to be assigned
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -182,7 +193,7 @@ export interface DashboardPermissionItemArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * the permission to be assigned
      */
@@ -190,13 +201,13 @@ export interface DashboardPermissionItemArgs {
     /**
      * the role onto which the permission is to be assigned
      */
-    role?: pulumi.Input<string>;
+    role?: pulumi.Input<string | undefined>;
     /**
      * the team onto which the permission is to be assigned
      */
-    team?: pulumi.Input<string>;
+    team?: pulumi.Input<string | undefined>;
     /**
      * the user or service account onto which the permission is to be assigned
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }

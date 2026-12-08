@@ -98,6 +98,12 @@ func (TermsAcceptanceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*termsAcceptanceState)(nil)).Elem()
 }
 
+// TermsAcceptanceExists checks whether an existing TermsAcceptance resource with the given ID exists.
+func TermsAcceptanceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TermsAcceptanceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/termsAcceptance:TermsAcceptance", id, state, "", opts...)
+}
+
 type termsAcceptanceArgs struct {
 	// Whether the current Grafana Assistant terms are accepted for the stack. Setting this to `false` withdraws acceptance.
 	Accepted bool `pulumi:"accepted"`

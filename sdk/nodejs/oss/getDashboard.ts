@@ -148,13 +148,13 @@ export interface GetDashboardOutputArgs {
     /**
      * The numerical ID of the Grafana dashboard. Specify either this or `uid`. Defaults to `-1`.
      */
-    dashboardId?: pulumi.Input<number>;
+    dashboardId?: pulumi.Input<number | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The uid of the Grafana dashboard. Specify either this or `dashboardId`. Defaults to ``.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

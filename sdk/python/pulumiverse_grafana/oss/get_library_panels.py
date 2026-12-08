@@ -122,7 +122,7 @@ def get_library_panels(org_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         org_id=pulumi.get(__ret__, 'org_id'),
         panels=pulumi.get(__ret__, 'panels'))
-def get_library_panels_output(org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_library_panels_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLibraryPanelsResult]:
     """
     ## Example Usage

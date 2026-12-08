@@ -128,6 +128,12 @@ func (SuppressedAssertionsConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*suppressedAssertionsConfigState)(nil)).Elem()
 }
 
+// SuppressedAssertionsConfigExists checks whether an existing SuppressedAssertionsConfig resource with the given ID exists.
+func SuppressedAssertionsConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SuppressedAssertionsConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/suppressedAssertionsConfig:SuppressedAssertionsConfig", id, state, "", opts...)
+}
+
 type suppressedAssertionsConfigArgs struct {
 	// Labels to match for this disabled alert configuration.
 	MatchLabels map[string]string `pulumi:"matchLabels"`

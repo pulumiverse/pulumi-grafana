@@ -70,12 +70,8 @@ type LookupAwsCloudwatchScrapeJobResult struct {
 }
 
 func LookupAwsCloudwatchScrapeJobOutput(ctx *pulumi.Context, args LookupAwsCloudwatchScrapeJobOutputArgs, opts ...pulumi.InvokeOption) LookupAwsCloudwatchScrapeJobResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupAwsCloudwatchScrapeJobResultOutput, error) {
-			args := v.(LookupAwsCloudwatchScrapeJobArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:cloudProvider/getAwsCloudwatchScrapeJob:getAwsCloudwatchScrapeJob", args, LookupAwsCloudwatchScrapeJobResultOutput{}, options).(LookupAwsCloudwatchScrapeJobResultOutput), nil
-		}).(LookupAwsCloudwatchScrapeJobResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloudProvider/getAwsCloudwatchScrapeJob:getAwsCloudwatchScrapeJob", args, LookupAwsCloudwatchScrapeJobResultOutput{}, options).(LookupAwsCloudwatchScrapeJobResultOutput)
 }
 
 // A collection of arguments for invoking getAwsCloudwatchScrapeJob.

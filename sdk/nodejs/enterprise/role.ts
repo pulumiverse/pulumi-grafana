@@ -61,6 +61,17 @@ export class Role extends pulumi.CustomResource {
         return new Role(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Role resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RoleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/role:Role", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/role:Role';
 
@@ -178,49 +189,49 @@ export interface RoleState {
      *
      * @deprecated This attribute is ignored. The server manages role versions automatically.
      */
-    autoIncrementVersion?: pulumi.Input<boolean>;
+    autoIncrementVersion?: pulumi.Input<boolean | undefined>;
     /**
      * Description of the role.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Display name of the role. Available with Grafana 8.5+.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
      */
-    global?: pulumi.Input<boolean>;
+    global?: pulumi.Input<boolean | undefined>;
     /**
      * Group of the role. Available with Grafana 8.5+.
      */
-    group?: pulumi.Input<string>;
+    group?: pulumi.Input<string | undefined>;
     /**
      * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
      */
-    hidden?: pulumi.Input<boolean>;
+    hidden?: pulumi.Input<boolean | undefined>;
     /**
      * Name of the role
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Specific set of actions granted by the role.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.RolePermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.RolePermission>[] | undefined>;
     /**
      * Unique identifier of the role. Used for assignments.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * Version of the role. The server manages this automatically.
      *
      * @deprecated This attribute is ignored. The server manages role versions automatically.
      */
-    version?: pulumi.Input<number>;
+    version?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -232,47 +243,47 @@ export interface RoleArgs {
      *
      * @deprecated This attribute is ignored. The server manages role versions automatically.
      */
-    autoIncrementVersion?: pulumi.Input<boolean>;
+    autoIncrementVersion?: pulumi.Input<boolean | undefined>;
     /**
      * Description of the role.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Display name of the role. Available with Grafana 8.5+.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
      */
-    global?: pulumi.Input<boolean>;
+    global?: pulumi.Input<boolean | undefined>;
     /**
      * Group of the role. Available with Grafana 8.5+.
      */
-    group?: pulumi.Input<string>;
+    group?: pulumi.Input<string | undefined>;
     /**
      * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
      */
-    hidden?: pulumi.Input<boolean>;
+    hidden?: pulumi.Input<boolean | undefined>;
     /**
      * Name of the role
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Specific set of actions granted by the role.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.RolePermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.enterprise.RolePermission>[] | undefined>;
     /**
      * Unique identifier of the role. Used for assignments.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * Version of the role. The server manages this automatically.
      *
      * @deprecated This attribute is ignored. The server manages role versions automatically.
      */
-    version?: pulumi.Input<number>;
+    version?: pulumi.Input<number | undefined>;
 }

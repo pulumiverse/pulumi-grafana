@@ -14,7 +14,7 @@ import (
 
 // Manages LBAC rules for a data source.
 //
-// !> Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+// > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
 //
 // * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
 // * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
@@ -44,7 +44,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"authType":          "default",
 //				"basicAuthPassword": "password",
 //			})
@@ -58,7 +58,7 @@ import (
 //				Url:               pulumi.String("https://mylokiurl.net"),
 //				BasicAuthEnabled:  pulumi.Bool(true),
 //				BasicAuthUsername: pulumi.String("username"),
-//				JsonDataEncoded:   pulumi.String(pulumi.String(json0)),
+//				JsonDataEncoded:   pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -157,6 +157,12 @@ type DataSourceConfigLbacRulesState struct {
 
 func (DataSourceConfigLbacRulesState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataSourceConfigLbacRulesState)(nil)).Elem()
+}
+
+// DataSourceConfigLbacRulesExists checks whether an existing DataSourceConfigLbacRules resource with the given ID exists.
+func DataSourceConfigLbacRulesExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataSourceConfigLbacRulesState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/dataSourceConfigLbacRules:DataSourceConfigLbacRules", id, state, "", opts...)
 }
 
 type dataSourceConfigLbacRulesArgs struct {

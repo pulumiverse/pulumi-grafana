@@ -66,6 +66,17 @@ export class ServiceAccountPermission extends pulumi.CustomResource {
         return new ServiceAccountPermission(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ServiceAccountPermission resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ServiceAccountPermissionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/serviceAccountPermission:ServiceAccountPermission", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/serviceAccountPermission:ServiceAccountPermission';
 
@@ -132,15 +143,15 @@ export interface ServiceAccountPermissionState {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.oss.ServiceAccountPermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.oss.ServiceAccountPermissionPermission>[] | undefined>;
     /**
      * The id of the service account.
      */
-    serviceAccountId?: pulumi.Input<string>;
+    serviceAccountId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -150,11 +161,11 @@ export interface ServiceAccountPermissionArgs {
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The permission items to add/update. Items that are omitted from the list will be removed.
      */
-    permissions?: pulumi.Input<pulumi.Input<inputs.oss.ServiceAccountPermissionPermission>[]>;
+    permissions?: pulumi.Input<pulumi.Input<inputs.oss.ServiceAccountPermissionPermission>[] | undefined>;
     /**
      * The id of the service account.
      */

@@ -254,6 +254,17 @@ export class NotificationsReceiver extends pulumi.CustomResource {
         return new NotificationsReceiver(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NotificationsReceiver resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: NotificationsReceiverState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver';
 
@@ -315,15 +326,15 @@ export interface NotificationsReceiverState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpec | undefined>;
 }
 
 /**
@@ -333,13 +344,13 @@ export interface NotificationsReceiverArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpec | undefined>;
 }

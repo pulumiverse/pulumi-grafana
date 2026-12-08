@@ -84,12 +84,8 @@ type LookupProjectLimitsResult struct {
 }
 
 func LookupProjectLimitsOutput(ctx *pulumi.Context, args LookupProjectLimitsOutputArgs, opts ...pulumi.InvokeOption) LookupProjectLimitsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupProjectLimitsResultOutput, error) {
-			args := v.(LookupProjectLimitsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:k6/getProjectLimits:getProjectLimits", args, LookupProjectLimitsResultOutput{}, options).(LookupProjectLimitsResultOutput), nil
-		}).(LookupProjectLimitsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:k6/getProjectLimits:getProjectLimits", args, LookupProjectLimitsResultOutput{}, options).(LookupProjectLimitsResultOutput)
 }
 
 // A collection of arguments for invoking getProjectLimits.

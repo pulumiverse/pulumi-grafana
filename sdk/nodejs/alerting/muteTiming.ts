@@ -71,6 +71,17 @@ export class MuteTiming extends pulumi.CustomResource {
         return new MuteTiming(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing MuteTiming resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: MuteTimingState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/muteTiming:MuteTiming", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/muteTiming:MuteTiming';
 
@@ -140,19 +151,19 @@ export interface MuteTimingState {
     /**
      * Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The time intervals at which to mute notifications. Use an empty block to mute all the time.
      */
-    intervals?: pulumi.Input<pulumi.Input<inputs.alerting.MuteTimingInterval>[]>;
+    intervals?: pulumi.Input<pulumi.Input<inputs.alerting.MuteTimingInterval>[] | undefined>;
     /**
      * The name of the mute timing.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -162,17 +173,17 @@ export interface MuteTimingArgs {
     /**
      * Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The time intervals at which to mute notifications. Use an empty block to mute all the time.
      */
-    intervals?: pulumi.Input<pulumi.Input<inputs.alerting.MuteTimingInterval>[]>;
+    intervals?: pulumi.Input<pulumi.Input<inputs.alerting.MuteTimingInterval>[] | undefined>;
     /**
      * The name of the mute timing.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }

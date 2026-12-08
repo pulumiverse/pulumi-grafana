@@ -19,13 +19,13 @@ __all__ = ['OrganizationArgs', 'Organization']
 @pulumi.input_type
 class OrganizationArgs:
     def __init__(__self__, *,
-                 admin_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 create_users: Optional[pulumi.Input[_builtins.bool]] = None,
-                 editors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 users_without_accesses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 viewers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+                 editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Organization resource.
 
@@ -73,7 +73,7 @@ class OrganizationArgs:
 
     @_builtins.property
     @pulumi.getter(name="adminUser")
-    def admin_user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def admin_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The login name of the configured default admin user for the Grafana
         installation. If unset, this value defaults to admin, the Grafana default.
@@ -85,12 +85,12 @@ class OrganizationArgs:
         return pulumi.get(self, "admin_user")
 
     @admin_user.setter
-    def admin_user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def admin_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "admin_user", value)
 
     @_builtins.property
     @pulumi.getter
-    def admins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def admins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given admin
         access to the organization. Note: users specified here must already exist in
@@ -99,12 +99,12 @@ class OrganizationArgs:
         return pulumi.get(self, "admins")
 
     @admins.setter
-    def admins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def admins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "admins", value)
 
     @_builtins.property
     @pulumi.getter(name="createUsers")
-    def create_users(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def create_users(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether or not to create Grafana users specified in the organization's
         membership if they don't already exist in Grafana. If unspecified, this
@@ -117,12 +117,12 @@ class OrganizationArgs:
         return pulumi.get(self, "create_users")
 
     @create_users.setter
-    def create_users(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def create_users(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "create_users", value)
 
     @_builtins.property
     @pulumi.getter
-    def editors(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def editors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given editor
         access to the organization. Note: users specified here must already exist in
@@ -131,24 +131,24 @@ class OrganizationArgs:
         return pulumi.get(self, "editors")
 
     @editors.setter
-    def editors(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def editors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "editors", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name for the Grafana organization created.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="usersWithoutAccesses")
-    def users_without_accesses(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def users_without_accesses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given none access to the organization.
         Note: users specified here must already exist in Grafana, unless 'create_users' is
@@ -157,12 +157,12 @@ class OrganizationArgs:
         return pulumi.get(self, "users_without_accesses")
 
     @users_without_accesses.setter
-    def users_without_accesses(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def users_without_accesses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "users_without_accesses", value)
 
     @_builtins.property
     @pulumi.getter
-    def viewers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def viewers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given viewer
         access to the organization. Note: users specified here must already exist in
@@ -171,21 +171,21 @@ class OrganizationArgs:
         return pulumi.get(self, "viewers")
 
     @viewers.setter
-    def viewers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def viewers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "viewers", value)
 
 
 @pulumi.input_type
 class _OrganizationState:
     def __init__(__self__, *,
-                 admin_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 create_users: Optional[pulumi.Input[_builtins.bool]] = None,
-                 editors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 users_without_accesses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 viewers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+                 editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering Organization resources.
 
@@ -236,7 +236,7 @@ class _OrganizationState:
 
     @_builtins.property
     @pulumi.getter(name="adminUser")
-    def admin_user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def admin_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The login name of the configured default admin user for the Grafana
         installation. If unset, this value defaults to admin, the Grafana default.
@@ -248,12 +248,12 @@ class _OrganizationState:
         return pulumi.get(self, "admin_user")
 
     @admin_user.setter
-    def admin_user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def admin_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "admin_user", value)
 
     @_builtins.property
     @pulumi.getter
-    def admins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def admins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given admin
         access to the organization. Note: users specified here must already exist in
@@ -262,12 +262,12 @@ class _OrganizationState:
         return pulumi.get(self, "admins")
 
     @admins.setter
-    def admins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def admins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "admins", value)
 
     @_builtins.property
     @pulumi.getter(name="createUsers")
-    def create_users(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def create_users(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether or not to create Grafana users specified in the organization's
         membership if they don't already exist in Grafana. If unspecified, this
@@ -280,12 +280,12 @@ class _OrganizationState:
         return pulumi.get(self, "create_users")
 
     @create_users.setter
-    def create_users(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def create_users(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "create_users", value)
 
     @_builtins.property
     @pulumi.getter
-    def editors(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def editors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given editor
         access to the organization. Note: users specified here must already exist in
@@ -294,36 +294,36 @@ class _OrganizationState:
         return pulumi.get(self, "editors")
 
     @editors.setter
-    def editors(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def editors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "editors", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name for the Grafana organization created.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The organization id assigned to this organization by Grafana.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="usersWithoutAccesses")
-    def users_without_accesses(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def users_without_accesses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given none access to the organization.
         Note: users specified here must already exist in Grafana, unless 'create_users' is
@@ -332,12 +332,12 @@ class _OrganizationState:
         return pulumi.get(self, "users_without_accesses")
 
     @users_without_accesses.setter
-    def users_without_accesses(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def users_without_accesses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "users_without_accesses", value)
 
     @_builtins.property
     @pulumi.getter
-    def viewers(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def viewers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of email addresses corresponding to users who should be given viewer
         access to the organization. Note: users specified here must already exist in
@@ -346,7 +346,7 @@ class _OrganizationState:
         return pulumi.get(self, "viewers")
 
     @viewers.setter
-    def viewers(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def viewers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "viewers", value)
 
 
@@ -356,13 +356,13 @@ class Organization(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 admin_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 create_users: Optional[pulumi.Input[_builtins.bool]] = None,
-                 editors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 users_without_accesses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 viewers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+                 editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
@@ -488,13 +488,13 @@ class Organization(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 admin_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 create_users: Optional[pulumi.Input[_builtins.bool]] = None,
-                 editors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 users_without_accesses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 viewers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+                 editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -524,14 +524,14 @@ class Organization(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            admin_user: Optional[pulumi.Input[_builtins.str]] = None,
-            admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            create_users: Optional[pulumi.Input[_builtins.bool]] = None,
-            editors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.int]] = None,
-            users_without_accesses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            viewers: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Organization':
+            admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+            admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+            editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.int]] = None,
+            users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Organization':
         """
         Get an existing Organization resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -580,6 +580,28 @@ class Organization(pulumi.CustomResource):
         __props__.__dict__["users_without_accesses"] = users_without_accesses
         __props__.__dict__["viewers"] = viewers
         return Organization(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            admin_user: pulumi.Input[Optional[_builtins.str]] = None,
+            admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            create_users: pulumi.Input[Optional[_builtins.bool]] = None,
+            editors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.int]] = None,
+            users_without_accesses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["adminUser"] = admin_user
+        __props__["admins"] = admins
+        __props__["createUsers"] = create_users
+        __props__["editors"] = editors
+        __props__["name"] = name
+        __props__["orgId"] = org_id
+        __props__["usersWithoutAccesses"] = users_without_accesses
+        __props__["viewers"] = viewers
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/organization:Organization', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="adminUser")

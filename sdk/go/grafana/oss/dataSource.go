@@ -38,7 +38,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"tokenUri":           "https://oauth2.googleapis.com/token",
 //				"authenticationType": "jwt",
 //				"defaultProject":     "default-project",
@@ -48,7 +48,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"privateKey": "-----BEGIN PRIVATE KEY-----\nprivate-key\n-----END PRIVATE KEY-----\n",
 //			})
 //			if err != nil {
@@ -58,13 +58,13 @@ import (
 //			_, err = oss.NewDataSource(ctx, "arbitrary-data", &oss.DataSourceArgs{
 //				Type:                  pulumi.String("stackdriver"),
 //				Name:                  pulumi.String("sd-arbitrary-data"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON2, err := json.Marshal(map[string]interface{}{
+//			tmpJSON2, err := json.Marshal(map[string]string{
 //				"authType":          "default",
 //				"basicAuthPassword": "mypassword",
 //			})
@@ -79,12 +79,12 @@ import (
 //				BasicAuthEnabled:  pulumi.Bool(true),
 //				BasicAuthUsername: pulumi.String("username"),
 //				DatabaseName:      pulumi.String("dbname"),
-//				JsonDataEncoded:   pulumi.String(pulumi.String(json2)),
+//				JsonDataEncoded:   pulumi.String(json2),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON3, err := json.Marshal(map[string]interface{}{
+//			tmpJSON3, err := json.Marshal(map[string]string{
 //				"defaultRegion": "us-east-1",
 //				"authType":      "keys",
 //			})
@@ -92,7 +92,7 @@ import (
 //				return err
 //			}
 //			json3 := string(tmpJSON3)
-//			tmpJSON4, err := json.Marshal(map[string]interface{}{
+//			tmpJSON4, err := json.Marshal(map[string]string{
 //				"accessKey": "123",
 //				"secretKey": "456",
 //			})
@@ -103,13 +103,13 @@ import (
 //			_, err = oss.NewDataSource(ctx, "cloudwatch", &oss.DataSourceArgs{
 //				Type:                  pulumi.String("cloudwatch"),
 //				Name:                  pulumi.String("cw-example"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json3)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json4)),
+//				JsonDataEncoded:       pulumi.String(json3),
+//				SecureJsonDataEncoded: pulumi.String(json4),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON5, err := json.Marshal(map[string]interface{}{
+//			tmpJSON5, err := json.Marshal(map[string]string{
 //				"defaultRegion": "us-east-1",
 //				"authType":      "grafana_assume_role",
 //				"assumeRoleArn": "arn:aws:iam::123456789012:root",
@@ -121,12 +121,12 @@ import (
 //			_, err = oss.NewDataSource(ctx, "cloudwatch_assumeARN", &oss.DataSourceArgs{
 //				Type:            pulumi.String("cloudwatch"),
 //				Name:            pulumi.String("cw-assumeARN-example"),
-//				JsonDataEncoded: pulumi.String(pulumi.String(json5)),
+//				JsonDataEncoded: pulumi.String(json5),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON6, err := json.Marshal(map[string]interface{}{
+//			tmpJSON6, err := json.Marshal(map[string]string{
 //				"httpMethod":        "POST",
 //				"prometheusType":    "Mimir",
 //				"prometheusVersion": "2.4.0",
@@ -135,7 +135,7 @@ import (
 //				return err
 //			}
 //			json6 := string(tmpJSON6)
-//			tmpJSON7, err := json.Marshal(map[string]interface{}{
+//			tmpJSON7, err := json.Marshal(map[string]string{
 //				"basicAuthPassword": "password",
 //			})
 //			if err != nil {
@@ -148,13 +148,13 @@ import (
 //				Url:                   pulumi.String("https://my-instances.com"),
 //				BasicAuthEnabled:      pulumi.Bool(true),
 //				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json6)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json7)),
+//				JsonDataEncoded:       pulumi.String(json6),
+//				SecureJsonDataEncoded: pulumi.String(json7),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON8, err := json.Marshal(map[string]interface{}{
+//			tmpJSON8, err := json.Marshal(map[string]string{
 //				"httpMethod":    "POST",
 //				"authType":      "default",
 //				"defaultRegion": "us-east-1",
@@ -165,14 +165,14 @@ import (
 //			}
 //			json8 := string(tmpJSON8)
 //			// Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
-//			// Use the grafana-amazonprometheus-datasource type with assumeRoleArn.
+//			// Use the grafana-amazonprometheus-function type with assumeRoleArn.
 //			// Note: the core 'prometheus' type does not support IAM role assumption
 //			// ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
 //			_, err = oss.NewDataSource(ctx, "amp", &oss.DataSourceArgs{
 //				Type:            pulumi.String("grafana-amazonprometheus-datasource"),
 //				Name:            pulumi.String("amp"),
 //				Url:             pulumi.String("https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-example"),
-//				JsonDataEncoded: pulumi.String(pulumi.String(json8)),
+//				JsonDataEncoded: pulumi.String(json8),
 //			})
 //			if err != nil {
 //				return err
@@ -341,6 +341,12 @@ type DataSourceState struct {
 
 func (DataSourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataSourceState)(nil)).Elem()
+}
+
+// DataSourceExists checks whether an existing DataSource resource with the given ID exists.
+func DataSourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataSourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/dataSource:DataSource", id, state, "", opts...)
 }
 
 type dataSourceArgs struct {

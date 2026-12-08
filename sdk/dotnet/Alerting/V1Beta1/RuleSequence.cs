@@ -143,14 +143,14 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.RuleSequenceSpecRecordingRuleArgs
     ///                 {
-    ///                     Name = example.Metadata.Apply(metadata =&gt; metadata[0]?.Uid),
+    ///                     Name = example.Metadata.Apply(metadata =&gt; metadata[0]?.Uid).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///                 },
     ///             },
     ///             AlertRules = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.RuleSequenceSpecAlertRuleArgs
     ///                 {
-    ///                     Name = exampleAlertRule.Metadata.Apply(metadata =&gt; metadata[0]?.Uid),
+    ///                     Name = exampleAlertRule.Metadata.Apply(metadata =&gt; metadata[0]?.Uid).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///                 },
     ///             },
     ///         },

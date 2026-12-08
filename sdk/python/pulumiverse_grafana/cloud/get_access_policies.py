@@ -111,8 +111,8 @@ def get_access_policies(name_filter: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name_filter=pulumi.get(__ret__, 'name_filter'),
         region_filter=pulumi.get(__ret__, 'region_filter'))
-def get_access_policies_output(name_filter: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                               region_filter: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_access_policies_output(name_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               region_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessPoliciesResult]:
     """
     Fetches access policies from Grafana Cloud.
