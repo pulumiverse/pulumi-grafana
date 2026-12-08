@@ -27,8 +27,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlertRule{}
 	case "grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule":
 		r = &NotificationsInhibitionRule{}
+	case "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver":
+		r = &NotificationsReceiver{}
 	case "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree":
 		r = &NotificationsRoutingTree{}
+	case "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup":
+		r = &NotificationsTemplateGroup{}
 	case "grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval":
 		r = &NotificationsTimeInterval{}
 	case "grafana:alerting/v1beta1/recordingRule:RecordingRule":
@@ -65,7 +69,17 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"grafana",
+		"alerting/v1beta1/notificationsReceiver",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
 		"alerting/v1beta1/notificationsRoutingTree",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"alerting/v1beta1/notificationsTemplateGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

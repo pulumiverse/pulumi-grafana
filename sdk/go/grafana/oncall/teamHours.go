@@ -47,14 +47,12 @@ import (
 //			// Up to three named intervals. The team is in hours when the current time is in any range of any interval.
 //			// Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
 //			exampleTeamHours, err := oncall.NewTeamHours(ctx, "example", &oncall.TeamHoursArgs{
+//				TeamId: pulumi.String(example.ApplyT(func(example oncall.GetTeamResult) (*string, error) {
+//					return &example.Id, nil
+//				}).(pulumi.StringPtrOutput)),
 //				Intervals: oncall.TeamHoursIntervalArray{
 //					&oncall.TeamHoursIntervalArgs{
-//						Fridays: oncall.TeamHoursIntervalFridayArray{
-//							&oncall.TeamHoursIntervalFridayArgs{
-//								Start: pulumi.String("09:00"),
-//								End:   pulumi.String("17:00"),
-//							},
-//						},
+//						Name: pulumi.String("Business hours"),
 //						Mondays: oncall.TeamHoursIntervalMondayArray{
 //							&oncall.TeamHoursIntervalMondayArgs{
 //								Start: pulumi.String("09:00"),
@@ -62,12 +60,6 @@ import (
 //							},
 //							&oncall.TeamHoursIntervalMondayArgs{
 //								Start: pulumi.String("13:00"),
-//								End:   pulumi.String("17:00"),
-//							},
-//						},
-//						Thursdays: oncall.TeamHoursIntervalThursdayArray{
-//							&oncall.TeamHoursIntervalThursdayArgs{
-//								Start: pulumi.String("09:00"),
 //								End:   pulumi.String("17:00"),
 //							},
 //						},
@@ -83,21 +75,29 @@ import (
 //								End:   pulumi.String("17:00"),
 //							},
 //						},
-//						Name: pulumi.String("Business hours"),
+//						Thursdays: oncall.TeamHoursIntervalThursdayArray{
+//							&oncall.TeamHoursIntervalThursdayArgs{
+//								Start: pulumi.String("09:00"),
+//								End:   pulumi.String("17:00"),
+//							},
+//						},
+//						Fridays: oncall.TeamHoursIntervalFridayArray{
+//							&oncall.TeamHoursIntervalFridayArgs{
+//								Start: pulumi.String("09:00"),
+//								End:   pulumi.String("17:00"),
+//							},
+//						},
 //					},
 //					&oncall.TeamHoursIntervalArgs{
+//						Name: pulumi.String("Weekend coverage"),
 //						Saturdays: oncall.TeamHoursIntervalSaturdayArray{
 //							&oncall.TeamHoursIntervalSaturdayArgs{
 //								Start: pulumi.String("10:00"),
 //								End:   pulumi.String("14:00"),
 //							},
 //						},
-//						Name: pulumi.String("Weekend coverage"),
 //					},
 //				},
-//				TeamId: pulumi.String(example.ApplyT(func(example oncall.GetTeamResult) (*string, error) {
-//					return &example.Id, nil
-//				}).(pulumi.StringPtrOutput)),
 //			})
 //			if err != nil {
 //				return err

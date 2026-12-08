@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Manages Grafana Alerting contact points.
  *
- * > **Deprecated:** use `grafana.AppsNotificationsReceiverV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+ * > **Deprecated:** use `grafana.alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
  *
  * * Official documentation
  * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
@@ -23,6 +23,7 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const myContactPoint = new grafana.alerting.ContactPoint("my_contact_point", {
+ *     name: "My Contact Point",
  *     emails: [{
  *         addresses: [
  *             "one@company.org",
@@ -33,7 +34,6 @@ import * as utilities from "../utilities";
  *         singleEmail: true,
  *         disableResolveMessage: false,
  *     }],
- *     name: "My Contact Point",
  * });
  * ```
  *

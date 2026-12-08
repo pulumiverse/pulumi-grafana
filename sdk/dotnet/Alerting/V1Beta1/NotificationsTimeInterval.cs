@@ -37,6 +37,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///         },
     ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecArgs
     ///         {
+    ///             Name = "business-hours",
     ///             TimeIntervals = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecTimeIntervalArgs
@@ -55,7 +56,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                     },
     ///                 },
     ///             },
-    ///             Name = "business-hours",
     ///         },
     ///     });
     /// 
@@ -121,6 +121,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///     // Before
     ///     var weekend = new Grafana.Alerting.MuteTiming("weekend", new()
     ///     {
+    ///         Name = "Weekend",
     ///         Intervals = new[]
     ///         {
     ///             new Grafana.Alerting.Inputs.MuteTimingIntervalArgs
@@ -146,7 +147,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                 Location = "America/New_York",
     ///             },
     ///         },
-    ///         Name = "Weekend",
     ///     });
     /// 
     ///     // After
@@ -158,6 +158,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///         },
     ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecArgs
     ///         {
+    ///             Name = "Weekend",
     ///             TimeIntervals = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsTimeIntervalSpecTimeIntervalArgs
@@ -183,7 +184,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                     Location = "America/New_York",
     ///                 },
     ///             },
-    ///             Name = "Weekend",
     ///         },
     ///     });
     /// 

@@ -175,7 +175,7 @@ class MessageTemplate(pulumi.CustomResource):
         """
         Manages Grafana Alerting notification template groups, including notification templates.
 
-        > **Deprecated:** use `AppsNotificationsTemplategroupV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
 
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
@@ -219,7 +219,7 @@ class MessageTemplate(pulumi.CustomResource):
         """
         Manages Grafana Alerting notification template groups, including notification templates.
 
-        > **Deprecated:** use `AppsNotificationsTemplategroupV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
 
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)

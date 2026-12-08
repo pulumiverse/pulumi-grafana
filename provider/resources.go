@@ -244,8 +244,14 @@ func Provider() tfbridge.ProviderInfo {
 			"grafana_apps_notifications_inhibitionrule_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsInhibitionRule"),
 			},
+			"grafana_apps_notifications_receiver_v1beta1": {
+				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsReceiver"),
+			},
 			"grafana_apps_notifications_routingtree_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsRoutingTree"),
+			},
+			"grafana_apps_notifications_templategroup_v1beta1": {
+				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsTemplateGroup"),
 			},
 			"grafana_apps_notifications_timeinterval_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsTimeInterval"),

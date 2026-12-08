@@ -26,6 +26,7 @@ import * as utilities from "../../utilities";
  *         uid: "business-hours",
  *     },
  *     spec: {
+ *         name: "business-hours",
  *         timeIntervals: [{
  *             weekdays: ["monday:friday"],
  *             times: [{
@@ -33,7 +34,6 @@ import * as utilities from "../../utilities";
  *                 endTime: "17:00",
  *             }],
  *         }],
- *         name: "business-hours",
  *     },
  * });
  * ```
@@ -92,6 +92,7 @@ import * as utilities from "../../utilities";
  *
  * // Before
  * const weekend = new grafana.alerting.MuteTiming("weekend", {
+ *     name: "Weekend",
  *     intervals: [{
  *         times: [{
  *             start: "04:56",
@@ -107,7 +108,6 @@ import * as utilities from "../../utilities";
  *         ],
  *         location: "America/New_York",
  *     }],
- *     name: "Weekend",
  * });
  * // After
  * const weekendNotificationsTimeInterval = new grafana.alerting.v1beta1.NotificationsTimeInterval("weekend", {
@@ -115,6 +115,7 @@ import * as utilities from "../../utilities";
  *         uid: "existing-time-interval-uid",
  *     },
  *     spec: {
+ *         name: "Weekend",
  *         timeIntervals: [{
  *             times: [{
  *                 startTime: "04:56",
@@ -130,7 +131,6 @@ import * as utilities from "../../utilities";
  *             ],
  *             location: "America/New_York",
  *         }],
- *         name: "Weekend",
  *     },
  * });
  * ```

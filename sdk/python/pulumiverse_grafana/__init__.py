@@ -6,11 +6,7 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
-from .apps_notifications_receiver_v1beta1 import *
-from .apps_notifications_templategroup_v1beta1 import *
 from .provider import *
-from ._inputs import *
-from . import outputs
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
@@ -233,10 +229,26 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
+  "mod": "alerting/v1beta1/notificationsReceiver",
+  "fqn": "pulumiverse_grafana.alerting.v1beta1",
+  "classes": {
+   "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver": "NotificationsReceiver"
+  }
+ },
+ {
+  "pkg": "grafana",
   "mod": "alerting/v1beta1/notificationsRoutingTree",
   "fqn": "pulumiverse_grafana.alerting.v1beta1",
   "classes": {
    "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree": "NotificationsRoutingTree"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "alerting/v1beta1/notificationsTemplateGroup",
+  "fqn": "pulumiverse_grafana.alerting.v1beta1",
+  "classes": {
+   "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup": "NotificationsTemplateGroup"
   }
  },
  {
@@ -821,22 +833,6 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.incident",
   "classes": {
    "grafana:incident/severity:Severity": "Severity"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "index/appsNotificationsReceiverV1beta1",
-  "fqn": "pulumiverse_grafana",
-  "classes": {
-   "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1": "AppsNotificationsReceiverV1beta1"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "index/appsNotificationsTemplategroupV1beta1",
-  "fqn": "pulumiverse_grafana",
-  "classes": {
-   "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1": "AppsNotificationsTemplategroupV1beta1"
   }
  },
  {

@@ -13,7 +13,7 @@ namespace Pulumiverse.Grafana.Alerting
     /// <summary>
     /// Manages Grafana Alerting contact points.
     /// 
-    /// &gt; **Deprecated:** use `grafana.AppsNotificationsReceiverV1beta1` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+    /// &gt; **Deprecated:** use `grafana.alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
     /// 
     /// * Official documentation
     /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
@@ -32,6 +32,7 @@ namespace Pulumiverse.Grafana.Alerting
     /// {
     ///     var myContactPoint = new Grafana.Alerting.ContactPoint("my_contact_point", new()
     ///     {
+    ///         Name = "My Contact Point",
     ///         Emails = new[]
     ///         {
     ///             new Grafana.Alerting.Inputs.ContactPointEmailArgs
@@ -47,7 +48,6 @@ namespace Pulumiverse.Grafana.Alerting
     ///                 DisableResolveMessage = false,
     ///             },
     ///         },
-    ///         Name = "My Contact Point",
     ///     });
     /// 
     /// });

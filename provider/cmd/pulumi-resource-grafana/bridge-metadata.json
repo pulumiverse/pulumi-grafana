@@ -191,7 +191,7 @@
                 }
             },
             "grafana_apps_notifications_receiver_v1beta1": {
-                "current": "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1",
+                "current": "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver",
                 "majorVersion": 2,
                 "fields": {
                     "spec": {
@@ -415,7 +415,7 @@
                 }
             },
             "grafana_apps_notifications_templategroup_v1beta1": {
-                "current": "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1",
+                "current": "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup",
                 "majorVersion": 2
             },
             "grafana_apps_notifications_timeinterval_v1beta1": {
@@ -3157,7 +3157,9 @@
             "grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment": 1,
             "grafana:alerting/v1beta1/alertRule:AlertRule": 1,
             "grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule": 1,
+            "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver": 1,
             "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree": 1,
+            "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup": 1,
             "grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval": 1,
             "grafana:alerting/v1beta1/recordingRule:RecordingRule": 1,
             "grafana:alerting/v1beta1/ruleSequence:RuleSequence": 1,
@@ -3231,8 +3233,6 @@
             "grafana:incident/customField:CustomField": 1,
             "grafana:incident/role:Role": 1,
             "grafana:incident/severity:Severity": 1,
-            "grafana:index/appsNotificationsReceiverV1beta1:AppsNotificationsReceiverV1beta1": 1,
-            "grafana:index/appsNotificationsTemplategroupV1beta1:AppsNotificationsTemplategroupV1beta1": 1,
             "grafana:k6/installation:Installation": 0,
             "grafana:k6/loadTest:LoadTest": 1,
             "grafana:k6/project:Project": 1,

@@ -162,6 +162,7 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                 "uid": "business-hours",
             },
             spec={
+                "name": "business-hours",
                 "time_intervals": [{
                     "weekdays": ["monday:friday"],
                     "times": [{
@@ -169,7 +170,6 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                         "end_time": "17:00",
                     }],
                 }],
-                "name": "business-hours",
             })
         ```
 
@@ -227,6 +227,7 @@ class NotificationsTimeInterval(pulumi.CustomResource):
 
         # Before
         weekend = grafana.alerting.MuteTiming("weekend",
+            name="Weekend",
             intervals=[{
                 "times": [{
                     "start": "04:56",
@@ -241,14 +242,14 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                     "december",
                 ],
                 "location": "America/New_York",
-            }],
-            name="Weekend")
+            }])
         # After
         weekend_notifications_time_interval = grafana.alerting.v1beta1.NotificationsTimeInterval("weekend",
             metadata={
                 "uid": "existing-time-interval-uid",
             },
             spec={
+                "name": "Weekend",
                 "time_intervals": [{
                     "times": [{
                         "start_time": "04:56",
@@ -264,7 +265,6 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                     ],
                     "location": "America/New_York",
                 }],
-                "name": "Weekend",
             })
         ```
 
@@ -375,6 +375,7 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                 "uid": "business-hours",
             },
             spec={
+                "name": "business-hours",
                 "time_intervals": [{
                     "weekdays": ["monday:friday"],
                     "times": [{
@@ -382,7 +383,6 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                         "end_time": "17:00",
                     }],
                 }],
-                "name": "business-hours",
             })
         ```
 
@@ -440,6 +440,7 @@ class NotificationsTimeInterval(pulumi.CustomResource):
 
         # Before
         weekend = grafana.alerting.MuteTiming("weekend",
+            name="Weekend",
             intervals=[{
                 "times": [{
                     "start": "04:56",
@@ -454,14 +455,14 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                     "december",
                 ],
                 "location": "America/New_York",
-            }],
-            name="Weekend")
+            }])
         # After
         weekend_notifications_time_interval = grafana.alerting.v1beta1.NotificationsTimeInterval("weekend",
             metadata={
                 "uid": "existing-time-interval-uid",
             },
             spec={
+                "name": "Weekend",
                 "time_intervals": [{
                     "times": [{
                         "start_time": "04:56",
@@ -477,7 +478,6 @@ class NotificationsTimeInterval(pulumi.CustomResource):
                     ],
                     "location": "America/New_York",
                 }],
-                "name": "Weekend",
             })
         ```
 

@@ -20,10 +20,20 @@ export type NotificationsInhibitionRule = import("./notificationsInhibitionRule"
 export const NotificationsInhibitionRule: typeof import("./notificationsInhibitionRule").NotificationsInhibitionRule = null as any;
 utilities.lazyLoad(exports, ["NotificationsInhibitionRule"], () => require("./notificationsInhibitionRule"));
 
+export { NotificationsReceiverArgs, NotificationsReceiverState } from "./notificationsReceiver";
+export type NotificationsReceiver = import("./notificationsReceiver").NotificationsReceiver;
+export const NotificationsReceiver: typeof import("./notificationsReceiver").NotificationsReceiver = null as any;
+utilities.lazyLoad(exports, ["NotificationsReceiver"], () => require("./notificationsReceiver"));
+
 export { NotificationsRoutingTreeArgs, NotificationsRoutingTreeState } from "./notificationsRoutingTree";
 export type NotificationsRoutingTree = import("./notificationsRoutingTree").NotificationsRoutingTree;
 export const NotificationsRoutingTree: typeof import("./notificationsRoutingTree").NotificationsRoutingTree = null as any;
 utilities.lazyLoad(exports, ["NotificationsRoutingTree"], () => require("./notificationsRoutingTree"));
+
+export { NotificationsTemplateGroupArgs, NotificationsTemplateGroupState } from "./notificationsTemplateGroup";
+export type NotificationsTemplateGroup = import("./notificationsTemplateGroup").NotificationsTemplateGroup;
+export const NotificationsTemplateGroup: typeof import("./notificationsTemplateGroup").NotificationsTemplateGroup = null as any;
+utilities.lazyLoad(exports, ["NotificationsTemplateGroup"], () => require("./notificationsTemplateGroup"));
 
 export { NotificationsTimeIntervalArgs, NotificationsTimeIntervalState } from "./notificationsTimeInterval";
 export type NotificationsTimeInterval = import("./notificationsTimeInterval").NotificationsTimeInterval;
@@ -51,8 +61,12 @@ const _module = {
                 return new AlertRule(name, <any>undefined, { urn })
             case "grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule":
                 return new NotificationsInhibitionRule(name, <any>undefined, { urn })
+            case "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver":
+                return new NotificationsReceiver(name, <any>undefined, { urn })
             case "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree":
                 return new NotificationsRoutingTree(name, <any>undefined, { urn })
+            case "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup":
+                return new NotificationsTemplateGroup(name, <any>undefined, { urn })
             case "grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval":
                 return new NotificationsTimeInterval(name, <any>undefined, { urn })
             case "grafana:alerting/v1beta1/recordingRule:RecordingRule":
@@ -67,7 +81,9 @@ const _module = {
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/alertEnrichment", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/alertRule", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/notificationsInhibitionRule", _module)
+pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/notificationsReceiver", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/notificationsRoutingTree", _module)
+pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/notificationsTemplateGroup", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/notificationsTimeInterval", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/recordingRule", _module)
 pulumi.runtime.registerResourceModule("grafana", "alerting/v1beta1/ruleSequence", _module)
