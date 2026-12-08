@@ -43,12 +43,18 @@ namespace Pulumiverse.Grafana.OnCall
     ///     // Times are read in the team's timezone (set in IRM &gt; Settings &gt; Teams, UTC by default).
     ///     var exampleTeamHours = new Grafana.OnCall.TeamHours("example", new()
     ///     {
-    ///         TeamId = example.Apply(getTeamResult =&gt; getTeamResult.Id),
     ///         Intervals = new[]
     ///         {
     ///             new Grafana.OnCall.Inputs.TeamHoursIntervalArgs
     ///             {
-    ///                 Name = "Business hours",
+    ///                 Fridays = new[]
+    ///                 {
+    ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalFridayArgs
+    ///                     {
+    ///                         Start = "09:00",
+    ///                         End = "17:00",
+    ///                     },
+    ///                 },
     ///                 Mondays = new[]
     ///                 {
     ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalMondayArgs
@@ -59,6 +65,14 @@ namespace Pulumiverse.Grafana.OnCall
     ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalMondayArgs
     ///                     {
     ///                         Start = "13:00",
+    ///                         End = "17:00",
+    ///                     },
+    ///                 },
+    ///                 Thursdays = new[]
+    ///                 {
+    ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalThursdayArgs
+    ///                     {
+    ///                         Start = "09:00",
     ///                         End = "17:00",
     ///                     },
     ///                 },
@@ -78,26 +92,10 @@ namespace Pulumiverse.Grafana.OnCall
     ///                         End = "17:00",
     ///                     },
     ///                 },
-    ///                 Thursdays = new[]
-    ///                 {
-    ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalThursdayArgs
-    ///                     {
-    ///                         Start = "09:00",
-    ///                         End = "17:00",
-    ///                     },
-    ///                 },
-    ///                 Fridays = new[]
-    ///                 {
-    ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalFridayArgs
-    ///                     {
-    ///                         Start = "09:00",
-    ///                         End = "17:00",
-    ///                     },
-    ///                 },
+    ///                 Name = "Business hours",
     ///             },
     ///             new Grafana.OnCall.Inputs.TeamHoursIntervalArgs
     ///             {
-    ///                 Name = "Weekend coverage",
     ///                 Saturdays = new[]
     ///                 {
     ///                     new Grafana.OnCall.Inputs.TeamHoursIntervalSaturdayArgs
@@ -106,8 +104,10 @@ namespace Pulumiverse.Grafana.OnCall
     ///                         End = "14:00",
     ///                     },
     ///                 },
+    ///                 Name = "Weekend coverage",
     ///             },
     ///         },
+    ///         TeamId = example.Apply(getTeamResult =&gt; getTeamResult.Id),
     ///     });
     /// 
     ///     // Hold escalation until the team is in its hours

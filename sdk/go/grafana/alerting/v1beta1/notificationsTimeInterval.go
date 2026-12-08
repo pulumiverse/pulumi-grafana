@@ -39,7 +39,6 @@ import (
 //					Uid: pulumi.String("business-hours"),
 //				},
 //				Spec: &alertingv1beta1.NotificationsTimeIntervalSpecArgs{
-//					Name: pulumi.String("business-hours"),
 //					TimeIntervals: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
 //						&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
 //							Weekdays: pulumi.StringArray{
@@ -53,6 +52,7 @@ import (
 //							},
 //						},
 //					},
+//					Name: pulumi.String("business-hours"),
 //				},
 //			})
 //			if err != nil {
@@ -129,7 +129,6 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Before
 //			_, err := alerting.NewMuteTiming(ctx, "weekend", &alerting.MuteTimingArgs{
-//				Name: pulumi.String("Weekend"),
 //				Intervals: alerting.MuteTimingIntervalArray{
 //					&alerting.MuteTimingIntervalArgs{
 //						Times: alerting.MuteTimingIntervalTimeArray{
@@ -149,6 +148,7 @@ import (
 //						Location: pulumi.String("America/New_York"),
 //					},
 //				},
+//				Name: pulumi.String("Weekend"),
 //			})
 //			if err != nil {
 //				return err
@@ -159,7 +159,6 @@ import (
 //					Uid: pulumi.String("existing-time-interval-uid"),
 //				},
 //				Spec: &alertingv1beta1.NotificationsTimeIntervalSpecArgs{
-//					Name: pulumi.String("Weekend"),
 //					TimeIntervals: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
 //						&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
 //							Times: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArray{
@@ -179,6 +178,7 @@ import (
 //							Location: pulumi.String("America/New_York"),
 //						},
 //					},
+//					Name: pulumi.String("Weekend"),
 //				},
 //			})
 //			if err != nil {

@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Grafana
+namespace Pulumiverse.Grafana.K6
 {
-    public static class K6bundle
+    public static class GetBundle
     {
         /// <summary>
         /// Takes a file path to a JavaScript or TypeScript k6 test and bundles it using ESbuild. Returns the bundled JavaScript code as a string.
@@ -27,7 +27,7 @@ namespace Pulumiverse.Grafana
             var builder = ImmutableDictionary.CreateBuilder<string, object?>();
             builder["filePath"] = filePath;
             var args = new global::Pulumi.DictionaryInvokeArgs(builder.ToImmutableDictionary());
-            return await global::Pulumi.Deployment.Instance.InvokeSingleAsync<string>("grafana:index/k6bundle:k6bundle", args, invokeOptions.WithDefaults());
+            return await global::Pulumi.Deployment.Instance.InvokeSingleAsync<string>("grafana:k6/getBundle:getBundle", args, invokeOptions.WithDefaults());
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace Pulumiverse.Grafana
             var builder = ImmutableDictionary.CreateBuilder<string, object?>();
             builder["filePath"] = filePath;
             var args = new global::Pulumi.DictionaryInvokeArgs(builder.ToImmutableDictionary());
-            return global::Pulumi.Deployment.Instance.InvokeSingle<string>("grafana:index/k6bundle:k6bundle", args, invokeOptions.WithDefaults());
+            return global::Pulumi.Deployment.Instance.InvokeSingle<string>("grafana:k6/getBundle:getBundle", args, invokeOptions.WithDefaults());
         }
     }
 }

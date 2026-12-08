@@ -144,10 +144,12 @@ class TeamHours(pulumi.CustomResource):
         # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
         # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
         example_team_hours = grafana.oncall.TeamHours("example",
-            team_id=example.id,
             intervals=[
                 {
-                    "name": "Business hours",
+                    "fridays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
                     "mondays": [
                         {
                             "start": "09:00",
@@ -158,6 +160,10 @@ class TeamHours(pulumi.CustomResource):
                             "end": "17:00",
                         },
                     ],
+                    "thursdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
                     "tuesdays": [{
                         "start": "09:00",
                         "end": "17:00",
@@ -166,23 +172,17 @@ class TeamHours(pulumi.CustomResource):
                         "start": "09:00",
                         "end": "17:00",
                     }],
-                    "thursdays": [{
-                        "start": "09:00",
-                        "end": "17:00",
-                    }],
-                    "fridays": [{
-                        "start": "09:00",
-                        "end": "17:00",
-                    }],
+                    "name": "Business hours",
                 },
                 {
-                    "name": "Weekend coverage",
                     "saturdays": [{
                         "start": "10:00",
                         "end": "14:00",
                     }],
+                    "name": "Weekend coverage",
                 },
-            ])
+            ],
+            team_id=example.id)
         # Hold escalation until the team is in its hours
         example_escalation_chain = grafana.oncall.EscalationChain("example", name="Example chain")
         wait_for_team_hours = grafana.oncall.Escalation("wait_for_team_hours",
@@ -232,10 +232,12 @@ class TeamHours(pulumi.CustomResource):
         # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
         # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
         example_team_hours = grafana.oncall.TeamHours("example",
-            team_id=example.id,
             intervals=[
                 {
-                    "name": "Business hours",
+                    "fridays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
                     "mondays": [
                         {
                             "start": "09:00",
@@ -246,6 +248,10 @@ class TeamHours(pulumi.CustomResource):
                             "end": "17:00",
                         },
                     ],
+                    "thursdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
                     "tuesdays": [{
                         "start": "09:00",
                         "end": "17:00",
@@ -254,23 +260,17 @@ class TeamHours(pulumi.CustomResource):
                         "start": "09:00",
                         "end": "17:00",
                     }],
-                    "thursdays": [{
-                        "start": "09:00",
-                        "end": "17:00",
-                    }],
-                    "fridays": [{
-                        "start": "09:00",
-                        "end": "17:00",
-                    }],
+                    "name": "Business hours",
                 },
                 {
-                    "name": "Weekend coverage",
                     "saturdays": [{
                         "start": "10:00",
                         "end": "14:00",
                     }],
+                    "name": "Weekend coverage",
                 },
-            ])
+            ],
+            team_id=example.id)
         # Hold escalation until the team is in its hours
         example_escalation_chain = grafana.oncall.EscalationChain("example", name="Example chain")
         wait_for_team_hours = grafana.oncall.Escalation("wait_for_team_hours",

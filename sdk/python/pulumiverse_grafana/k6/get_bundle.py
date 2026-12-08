@@ -12,15 +12,15 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 
 __all__ = [
-    'k6bundle',
-    'k6bundle_output',
+    'get_bundle',
+    'get_bundle_output',
 ]
 
-def k6bundle(file_path: Optional[_builtins.str] = None,
-             opts: Optional[pulumi.InvokeOptions] = None) -> str:
+def get_bundle(file_path: Optional[_builtins.str] = None,
+               opts: Optional[pulumi.InvokeOptions] = None) -> str:
     """
     Takes a file path to a JavaScript or TypeScript k6 test and bundles it using ESbuild. Returns the bundled JavaScript code as a string.
 
@@ -34,11 +34,11 @@ def k6bundle(file_path: Optional[_builtins.str] = None,
     __args__ = dict()
     __args__['filePath'] = file_path
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_single('grafana:index/k6bundle:k6bundle', __args__, opts=opts).value
+    __ret__ = pulumi.runtime.invoke_single('grafana:k6/getBundle:getBundle', __args__, opts=opts).value
 
     return __ret__
-def k6bundle_output(file_path: pulumi.Input[Optional[_builtins.str]] = None,
-                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[str]:
+def get_bundle_output(file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[str]:
     """
     Takes a file path to a JavaScript or TypeScript k6 test and bundles it using ESbuild. Returns the bundled JavaScript code as a string.
 
@@ -52,5 +52,5 @@ def k6bundle_output(file_path: pulumi.Input[Optional[_builtins.str]] = None,
     __args__ = dict()
     __args__['filePath'] = file_path
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
-    __ret__ = pulumi.runtime.invoke_output_single('grafana:index/k6bundle:k6bundle', __args__, opts=opts)
+    __ret__ = pulumi.runtime.invoke_output_single('grafana:k6/getBundle:getBundle', __args__, opts=opts)
     return __ret__

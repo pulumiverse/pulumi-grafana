@@ -41,7 +41,17 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///         },
     ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecArgs
     ///         {
-    ///             Title = "Operations",
+    ///             EmailV1s = new[]
+    ///             {
+    ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecEmailV1Args
+    ///                 {
+    ///                     Uid = "operations-email",
+    ///                     Addresses = new[]
+    ///                     {
+    ///                         "operations@example.com",
+    ///                     },
+    ///                 },
+    ///             },
     ///             SlackV1s = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecSlackV1Args
@@ -57,25 +67,10 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                     DisableResolveMessage = true,
     ///                 },
     ///             },
-    ///             EmailV1s = new[]
-    ///             {
-    ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecEmailV1Args
-    ///                 {
-    ///                     Uid = "operations-email",
-    ///                     Addresses = new[]
-    ///                     {
-    ///                         "operations@example.com",
-    ///                     },
-    ///                 },
-    ///             },
     ///             WebhookV1s = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecWebhookV1Args
     ///                 {
-    ///                     Uid = "operations-webhook",
-    ///                     Url = "https://example.com/hook",
-    ///                     HttpMethod = "POST",
-    ///                     MaxAlerts = 10,
     ///                     HttpConfig = new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecWebhookV1HttpConfigArgs
     ///                     {
     ///                         Oauth2 = new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args
@@ -85,8 +80,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                             TokenUrl = "https://example.com/oauth/token",
     ///                         },
     ///                     },
+    ///                     Uid = "operations-webhook",
+    ///                     Url = "https://example.com/hook",
+    ///                     HttpMethod = "POST",
+    ///                     MaxAlerts = 10,
     ///                 },
     ///             },
+    ///             Title = "Operations",
     ///         },
     ///     });
     /// 
@@ -161,7 +161,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///         },
     ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecArgs
     ///         {
-    ///             Title = "Operations",
     ///             SlackV1s = new[]
     ///             {
     ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsReceiverSpecSlackV1Args
@@ -177,6 +176,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
     ///                     DisableResolveMessage = true,
     ///                 },
     ///             },
+    ///             Title = "Operations",
     ///         },
     ///     });
     /// 

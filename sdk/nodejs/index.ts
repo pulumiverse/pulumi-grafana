@@ -5,10 +5,6 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
-export const k6bundle: typeof import("./k6bundle").k6bundle = null as any;
-export const k6bundleOutput: typeof import("./k6bundle").k6bundleOutput = null as any;
-utilities.lazyLoad(exports, ["k6bundle","k6bundleOutput"], () => require("./k6bundle"));
-
 export * from "./provider";
 import { Provider } from "./provider";
 

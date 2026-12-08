@@ -43,7 +43,14 @@ import (
 //					Uid: pulumi.String("operations"),
 //				},
 //				Spec: &alertingv1beta1.NotificationsReceiverSpecArgs{
-//					Title: pulumi.String("Operations"),
+//					EmailV1s: alertingv1beta1.NotificationsReceiverSpecEmailV1Array{
+//						&alertingv1beta1.NotificationsReceiverSpecEmailV1Args{
+//							Uid: pulumi.String("operations-email"),
+//							Addresses: pulumi.StringArray{
+//								pulumi.String("operations@example.com"),
+//							},
+//						},
+//					},
 //					SlackV1s: alertingv1beta1.NotificationsReceiverSpecSlackV1Array{
 //						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:   pulumi.String("operations-slack-primary"),
@@ -56,20 +63,8 @@ import (
 //							DisableResolveMessage: pulumi.Bool(true),
 //						},
 //					},
-//					EmailV1s: alertingv1beta1.NotificationsReceiverSpecEmailV1Array{
-//						&alertingv1beta1.NotificationsReceiverSpecEmailV1Args{
-//							Uid: pulumi.String("operations-email"),
-//							Addresses: pulumi.StringArray{
-//								pulumi.String("operations@example.com"),
-//							},
-//						},
-//					},
 //					WebhookV1s: alertingv1beta1.NotificationsReceiverSpecWebhookV1Array{
 //						&alertingv1beta1.NotificationsReceiverSpecWebhookV1Args{
-//							Uid:        pulumi.String("operations-webhook"),
-//							Url:        pulumi.String("https://example.com/hook"),
-//							HttpMethod: pulumi.String("POST"),
-//							MaxAlerts:  pulumi.Int(10),
 //							HttpConfig: &alertingv1beta1.NotificationsReceiverSpecWebhookV1HttpConfigArgs{
 //								Oauth2: &alertingv1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{
 //									ClientId:     pulumi.String("grafana"),
@@ -77,8 +72,13 @@ import (
 //									TokenUrl:     pulumi.String("https://example.com/oauth/token"),
 //								},
 //							},
+//							Uid:        pulumi.String("operations-webhook"),
+//							Url:        pulumi.String("https://example.com/hook"),
+//							HttpMethod: pulumi.String("POST"),
+//							MaxAlerts:  pulumi.Int(10),
 //						},
 //					},
+//					Title: pulumi.String("Operations"),
 //				},
 //			})
 //			if err != nil {
@@ -162,7 +162,6 @@ import (
 //					Uid: pulumi.String("existing-receiver-uid"),
 //				},
 //				Spec: &alertingv1beta1.NotificationsReceiverSpecArgs{
-//					Title: pulumi.String("Operations"),
 //					SlackV1s: alertingv1beta1.NotificationsReceiverSpecSlackV1Array{
 //						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:   pulumi.String("existing-primary-slack-uid"),
@@ -175,6 +174,7 @@ import (
 //							DisableResolveMessage: pulumi.Bool(true),
 //						},
 //					},
+//					Title: pulumi.String("Operations"),
 //				},
 //			})
 //			if err != nil {
