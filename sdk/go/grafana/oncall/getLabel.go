@@ -41,12 +41,8 @@ type GetLabelResult struct {
 }
 
 func GetLabelOutput(ctx *pulumi.Context, args GetLabelOutputArgs, opts ...pulumi.InvokeOption) GetLabelResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetLabelResultOutput, error) {
-			args := v.(GetLabelArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:onCall/getLabel:getLabel", args, GetLabelResultOutput{}, options).(GetLabelResultOutput), nil
-		}).(GetLabelResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:onCall/getLabel:getLabel", args, GetLabelResultOutput{}, options).(GetLabelResultOutput)
 }
 
 // A collection of arguments for invoking getLabel.

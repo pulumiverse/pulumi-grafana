@@ -31,9 +31,9 @@ import * as utilities from "../utilities";
  * const fromEmail = grafana.oss.getUserOutput({
  *     email: test.email,
  * });
- * const fromLogin = test.login.apply(login => grafana.oss.getUserOutput({
- *     login: login,
- * }));
+ * const fromLogin = grafana.oss.getUserOutput({
+ *     login: test.login,
+ * });
  * ```
  */
 export function getUser(args?: GetUserArgs, opts?: pulumi.InvokeOptions): Promise<GetUserResult> {
@@ -120,9 +120,9 @@ export interface GetUserResult {
  * const fromEmail = grafana.oss.getUserOutput({
  *     email: test.email,
  * });
- * const fromLogin = test.login.apply(login => grafana.oss.getUserOutput({
- *     login: login,
- * }));
+ * const fromLogin = grafana.oss.getUserOutput({
+ *     login: test.login,
+ * });
  * ```
  */
 export function getUserOutput(args?: GetUserOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUserResult> {
@@ -142,13 +142,13 @@ export interface GetUserOutputArgs {
     /**
      * The email address of the Grafana user. Defaults to ``.
      */
-    email?: pulumi.Input<string>;
+    email?: pulumi.Input<string | undefined>;
     /**
      * The username for the Grafana user. Defaults to ``.
      */
-    login?: pulumi.Input<string>;
+    login?: pulumi.Input<string | undefined>;
     /**
      * The numerical ID of the Grafana user. Defaults to `-1`.
      */
-    userId?: pulumi.Input<number>;
+    userId?: pulumi.Input<number | undefined>;
 }

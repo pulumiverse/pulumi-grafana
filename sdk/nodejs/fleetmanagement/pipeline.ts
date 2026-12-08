@@ -58,6 +58,17 @@ export class Pipeline extends pulumi.CustomResource {
         return new Pipeline(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Pipeline resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PipelineState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:fleetManagement/pipeline:Pipeline", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:fleetManagement/pipeline:Pipeline';
 
@@ -140,27 +151,27 @@ export interface PipelineState {
     /**
      * Type of the config. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
      */
-    configType?: pulumi.Input<string>;
+    configType?: pulumi.Input<string | undefined>;
     /**
      * Configuration contents of the pipeline to be used by collectors (can be Alloy config syntax or OTel YAML)
      */
-    contents?: pulumi.Input<string>;
+    contents?: pulumi.Input<string | undefined>;
     /**
      * Whether the pipeline is enabled for collectors
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * Used to match against collectors and assign pipelines to them; follows the syntax of Prometheus Alertmanager matchers
      */
-    matchers?: pulumi.Input<pulumi.Input<string>[]>;
+    matchers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Name of the pipeline which is the unique identifier for the pipeline
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Namespace sent with the pipeline source (always `SOURCE_TYPE_TERRAFORM` in the Fleet Management API). Use a stable value per Terraform root or workspace so the UI shows Terraform as the source and API sync semantics stay consistent. If omitted, the namespace `default` is used.
      */
-    terraformSourceNamespace?: pulumi.Input<string>;
+    terraformSourceNamespace?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -170,7 +181,7 @@ export interface PipelineArgs {
     /**
      * Type of the config. Must be one of: ALLOY, OTEL. Defaults to ALLOY if not specified.
      */
-    configType?: pulumi.Input<string>;
+    configType?: pulumi.Input<string | undefined>;
     /**
      * Configuration contents of the pipeline to be used by collectors (can be Alloy config syntax or OTel YAML)
      */
@@ -178,17 +189,17 @@ export interface PipelineArgs {
     /**
      * Whether the pipeline is enabled for collectors
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * Used to match against collectors and assign pipelines to them; follows the syntax of Prometheus Alertmanager matchers
      */
-    matchers?: pulumi.Input<pulumi.Input<string>[]>;
+    matchers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Name of the pipeline which is the unique identifier for the pipeline
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Namespace sent with the pipeline source (always `SOURCE_TYPE_TERRAFORM` in the Fleet Management API). Use a stable value per Terraform root or workspace so the UI shows Terraform as the source and API sync semantics stay consistent. If omitted, the namespace `default` is used.
      */
-    terraformSourceNamespace?: pulumi.Input<string>;
+    terraformSourceNamespace?: pulumi.Input<string | undefined>;
 }

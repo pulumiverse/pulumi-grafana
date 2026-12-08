@@ -102,9 +102,9 @@ export interface GetTeamsOutputArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * A keyword to filter teams by name (substring match). If omitted, all teams are returned.
      */
-    query?: pulumi.Input<string>;
+    query?: pulumi.Input<string | undefined>;
 }

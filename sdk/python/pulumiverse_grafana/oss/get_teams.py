@@ -120,8 +120,8 @@ def get_teams(org_id: Optional[_builtins.str] = None,
         org_id=pulumi.get(__ret__, 'org_id'),
         query=pulumi.get(__ret__, 'query'),
         teams=pulumi.get(__ret__, 'teams'))
-def get_teams_output(org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                     query: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_teams_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamsResult]:
     """
     Fetches a list of teams from Grafana, optionally filtered by a search keyword.

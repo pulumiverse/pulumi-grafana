@@ -124,6 +124,12 @@ func (AppsPlaylistV0Alpha1State) ElementType() reflect.Type {
 	return reflect.TypeOf((*appsPlaylistV0Alpha1State)(nil)).Elem()
 }
 
+// AppsPlaylistV0Alpha1Exists checks whether an existing AppsPlaylistV0Alpha1 resource with the given ID exists.
+func AppsPlaylistV0Alpha1Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AppsPlaylistV0Alpha1State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1", id, state, "", opts...)
+}
+
 type appsPlaylistV0Alpha1Args struct {
 	// The metadata of the resource.
 	Metadata *AppsPlaylistV0Alpha1Metadata `pulumi:"metadata"`

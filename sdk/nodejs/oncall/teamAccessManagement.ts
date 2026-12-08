@@ -19,12 +19,12 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const exampleTeam = new grafana.oss.Team("example", {name: "Example team"});
- * const example = grafana.onCall.getTeamOutput({
+ * const example = grafana.oncall.getTeamOutput({
  *     name: exampleTeam.name,
  * });
  * // Restrict the team's OnCall resources to team members and admins
  * const exampleTeamAccessManagement = new grafana.oncall.TeamAccessManagement("example", {
- *     teamId: example.apply(example => example.id),
+ *     teamId: example.id,
  *     isSharingResourcesToAll: false,
  * });
  * ```
@@ -47,6 +47,17 @@ export class TeamAccessManagement extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: TeamAccessManagementState, opts?: pulumi.CustomResourceOptions): TeamAccessManagement {
         return new TeamAccessManagement(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing TeamAccessManagement resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamAccessManagementState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/teamAccessManagement:TeamAccessManagement", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -110,11 +121,11 @@ export interface TeamAccessManagementState {
     /**
      * Whether the team's resources are visible to all users (`true`), or only to team members and admins (`false`).
      */
-    isSharingResourcesToAll?: pulumi.Input<boolean>;
+    isSharingResourcesToAll?: pulumi.Input<boolean | undefined>;
     /**
      * The ID of the OnCall team, for example from the `grafana.onCall.getTeam` data source.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }
 
 /**

@@ -127,6 +127,12 @@ func (ProductActivationK8sO11yConfigV1Alpha1State) ElementType() reflect.Type {
 	return reflect.TypeOf((*productActivationK8sO11yConfigV1Alpha1State)(nil)).Elem()
 }
 
+// ProductActivationK8sO11yConfigV1Alpha1Exists checks whether an existing ProductActivationK8sO11yConfigV1Alpha1 resource with the given ID exists.
+func ProductActivationK8sO11yConfigV1Alpha1Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProductActivationK8sO11yConfigV1Alpha1State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1", id, state, "", opts...)
+}
+
 type productActivationK8sO11yConfigV1Alpha1Args struct {
 	// The metadata of the resource.
 	Metadata *ProductActivationK8sO11yConfigV1Alpha1Metadata `pulumi:"metadata"`

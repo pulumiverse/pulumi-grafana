@@ -136,7 +136,7 @@ def get_user(email: Optional[_builtins.str] = None,
         is_admin=True)
     from_id = grafana.oss.get_user_output(user_id=test.user_id)
     from_email = grafana.oss.get_user_output(email=test.email)
-    from_login = test.login.apply(lambda login: grafana.oss.get_user_output(login=login))
+    from_login = grafana.oss.get_user_output(login=test.login)
     ```
 
 
@@ -158,9 +158,9 @@ def get_user(email: Optional[_builtins.str] = None,
         login=pulumi.get(__ret__, 'login'),
         name=pulumi.get(__ret__, 'name'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def get_user_output(email: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                    login: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                    user_id: Optional[pulumi.Input[Optional[_builtins.int]]] = None,
+def get_user_output(email: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    login: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    user_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
@@ -185,7 +185,7 @@ def get_user_output(email: Optional[pulumi.Input[Optional[_builtins.str]]] = Non
         is_admin=True)
     from_id = grafana.oss.get_user_output(user_id=test.user_id)
     from_email = grafana.oss.get_user_output(email=test.email)
-    from_login = test.login.apply(lambda login: grafana.oss.get_user_output(login=login))
+    from_login = grafana.oss.get_user_output(login=test.login)
     ```
 
 

@@ -134,6 +134,12 @@ func (AwsCloudwatchScrapeJobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*awsCloudwatchScrapeJobState)(nil)).Elem()
 }
 
+// AwsCloudwatchScrapeJobExists checks whether an existing AwsCloudwatchScrapeJob resource with the given ID exists.
+func AwsCloudwatchScrapeJobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AwsCloudwatchScrapeJobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloudProvider/awsCloudwatchScrapeJob:AwsCloudwatchScrapeJob", id, state, "", opts...)
+}
+
 type awsCloudwatchScrapeJobArgs struct {
 	// The ID assigned by the Grafana Cloud Provider API to an AWS Account resource that should be associated with this CloudWatch Scrape Job. This can be provided by the `resourceId` attribute of the `cloudProvider.AwsAccount` resource.
 	AwsAccountResourceId string `pulumi:"awsAccountResourceId"`

@@ -65,12 +65,8 @@ type GetSlackChannelResult struct {
 }
 
 func GetSlackChannelOutput(ctx *pulumi.Context, args GetSlackChannelOutputArgs, opts ...pulumi.InvokeOption) GetSlackChannelResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetSlackChannelResultOutput, error) {
-			args := v.(GetSlackChannelArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:onCall/getSlackChannel:getSlackChannel", args, GetSlackChannelResultOutput{}, options).(GetSlackChannelResultOutput), nil
-		}).(GetSlackChannelResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:onCall/getSlackChannel:getSlackChannel", args, GetSlackChannelResultOutput{}, options).(GetSlackChannelResultOutput)
 }
 
 // A collection of arguments for invoking getSlackChannel.

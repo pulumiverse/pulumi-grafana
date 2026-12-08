@@ -153,6 +153,12 @@ func (FolderPermissionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*folderPermissionState)(nil)).Elem()
 }
 
+// FolderPermissionExists checks whether an existing FolderPermission resource with the given ID exists.
+func FolderPermissionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *FolderPermissionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/folderPermission:FolderPermission", id, state, "", opts...)
+}
+
 type folderPermissionArgs struct {
 	// The UID of the folder.
 	FolderUid string `pulumi:"folderUid"`

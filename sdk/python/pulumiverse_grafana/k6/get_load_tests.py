@@ -133,8 +133,8 @@ def get_load_tests(name: Optional[_builtins.str] = None,
         load_tests=pulumi.get(__ret__, 'load_tests'),
         name=pulumi.get(__ret__, 'name'),
         project_id=pulumi.get(__ret__, 'project_id'))
-def get_load_tests_output(name: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                          project_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_load_tests_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          project_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadTestsResult]:
     """
     Retrieves all k6 load tests that belong to a project.

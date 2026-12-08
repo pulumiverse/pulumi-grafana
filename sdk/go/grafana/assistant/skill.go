@@ -140,6 +140,12 @@ func (SkillState) ElementType() reflect.Type {
 	return reflect.TypeOf((*skillState)(nil)).Elem()
 }
 
+// SkillExists checks whether an existing Skill resource with the given ID exists.
+func SkillExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SkillState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/skill:Skill", id, state, "", opts...)
+}
+
 type skillArgs struct {
 	// MCP tools to auto-approve when this skill is invoked.
 	AllowedTools []SkillAllowedTool `pulumi:"allowedTools"`

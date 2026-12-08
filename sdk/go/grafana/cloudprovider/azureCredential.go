@@ -63,8 +63,8 @@ import (
 //						ResourceTypeConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArray{
 //							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
 //								ResourceTypeName: pulumi.String("Microsoft.App/containerApps"),
-//								MetricConfiguration: []map[string]interface{}{
-//									map[string]interface{}{
+//								MetricConfiguration: []map[string]string{
+//									{
 //										"name": "TotalCoresQuotaUsed",
 //									},
 //								},
@@ -229,6 +229,12 @@ type AzureCredentialState struct {
 
 func (AzureCredentialState) ElementType() reflect.Type {
 	return reflect.TypeOf((*azureCredentialState)(nil)).Elem()
+}
+
+// AzureCredentialExists checks whether an existing AzureCredential resource with the given ID exists.
+func AzureCredentialExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AzureCredentialState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloudProvider/azureCredential:AzureCredential", id, state, "", opts...)
 }
 
 type azureCredentialArgs struct {

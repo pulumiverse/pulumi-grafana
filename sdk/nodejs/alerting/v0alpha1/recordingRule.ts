@@ -76,6 +76,17 @@ export class RecordingRule extends pulumi.CustomResource {
         return new RecordingRule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing RecordingRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RecordingRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v0alpha1/recordingRule:RecordingRule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v0alpha1/recordingRule:RecordingRule';
 
@@ -142,15 +153,15 @@ export interface RecordingRuleState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleOptions>;
+    options?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleSpec>;
+    spec?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleSpec | undefined>;
 }
 
 /**
@@ -160,13 +171,13 @@ export interface RecordingRuleArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleOptions>;
+    options?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleSpec>;
+    spec?: pulumi.Input<inputs.alerting.v0alpha1.RecordingRuleSpec | undefined>;
 }

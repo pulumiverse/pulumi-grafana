@@ -14,20 +14,17 @@
         "build": "tsc"
     },
     "dependencies": {
-        "@pulumi/pulumi": "^3.142.0"
+        "@pulumi/pulumi": "^3.269.0"
     },
     "devDependencies": {
         "@types/mime": "^2.0.0",
         "@types/node": "^10.0.0",
-        "typescript": "^4.3.5"
+        "typescript": "^4.7.0"
     },
     "pulumi": {
         "resource": true,
         "name": "grafana",
         "version": "2.0.0-alpha.0+dev",
         "server": "github://api.github.com/pulumiverse"
-    },
-    "publishConfig": {
-        "access": "public"
     }
 }

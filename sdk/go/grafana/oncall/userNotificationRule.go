@@ -37,7 +37,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_1", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:   pulumi.String(myUser.Id),
 //				Position: pulumi.Int(0),
 //				Type:     pulumi.String("notify_by_mobile_app"),
 //			})
@@ -45,7 +45,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_2", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:   pulumi.String(myUser.Id),
 //				Position: pulumi.Int(1),
 //				Duration: pulumi.Int(600),
 //				Type:     pulumi.String("wait"),
@@ -54,7 +54,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_3", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:   pulumi.String(myUser.Id),
 //				Position: pulumi.Int(2),
 //				Type:     pulumi.String("notify_by_phone_call"),
 //			})
@@ -62,7 +62,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_4", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:   pulumi.String(myUser.Id),
 //				Position: pulumi.Int(3),
 //				Duration: pulumi.Int(300),
 //				Type:     pulumi.String("wait"),
@@ -71,7 +71,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_5", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:   pulumi.String(myUser.Id),
 //				Position: pulumi.Int(4),
 //				Type:     pulumi.String("notify_by_slack"),
 //			})
@@ -79,7 +79,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_1", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:    pulumi.String(myUser.Id),
 //				Important: pulumi.Bool(true),
 //				Position:  pulumi.Int(0),
 //				Type:      pulumi.String("notify_by_mobile_app_critical"),
@@ -88,7 +88,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_2", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:    pulumi.String(myUser.Id),
 //				Important: pulumi.Bool(true),
 //				Position:  pulumi.Int(1),
 //				Duration:  pulumi.Int(300),
@@ -98,7 +98,7 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_3", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(pulumi.String(myUser.Id)),
+//				UserId:    pulumi.String(myUser.Id),
 //				Important: pulumi.Bool(true),
 //				Position:  pulumi.Int(2),
 //				Type:      pulumi.String("notify_by_mobile_app_critical"),
@@ -195,6 +195,12 @@ type UserNotificationRuleState struct {
 
 func (UserNotificationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*userNotificationRuleState)(nil)).Elem()
+}
+
+// UserNotificationRuleExists checks whether an existing UserNotificationRule resource with the given ID exists.
+func UserNotificationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *UserNotificationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/userNotificationRule:UserNotificationRule", id, state, "", opts...)
 }
 
 type userNotificationRuleArgs struct {

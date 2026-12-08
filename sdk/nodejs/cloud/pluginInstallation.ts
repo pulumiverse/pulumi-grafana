@@ -48,6 +48,17 @@ export class PluginInstallation extends pulumi.CustomResource {
         return new PluginInstallation(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing PluginInstallation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PluginInstallationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/pluginInstallation:PluginInstallation", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/pluginInstallation:PluginInstallation';
 
@@ -115,15 +126,15 @@ export interface PluginInstallationState {
     /**
      * Slug of the plugin to be installed.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
     /**
      * The stack id to which the plugin should be installed.
      */
-    stackSlug?: pulumi.Input<string>;
+    stackSlug?: pulumi.Input<string | undefined>;
     /**
      * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
      */
-    version?: pulumi.Input<string>;
+    version?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -141,5 +152,5 @@ export interface PluginInstallationArgs {
     /**
      * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
      */
-    version?: pulumi.Input<string>;
+    version?: pulumi.Input<string | undefined>;
 }

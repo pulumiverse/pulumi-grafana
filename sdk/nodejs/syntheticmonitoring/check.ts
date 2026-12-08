@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const dns = new grafana.syntheticmonitoring.Check("dns", {
  *     job: "DNS Defaults",
  *     target: "grafana.com",
@@ -44,7 +44,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const dns = new grafana.syntheticmonitoring.Check("dns", {
  *     job: "DNS Updated",
  *     target: "grafana.net",
@@ -90,7 +90,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const http = new grafana.syntheticmonitoring.Check("http", {
  *     job: "HTTP Defaults",
  *     target: "https://grafana.com",
@@ -111,7 +111,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const http = new grafana.syntheticmonitoring.Check("http", {
  *     job: "HTTP Defaults",
  *     target: "https://grafana.org",
@@ -206,7 +206,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const http = new grafana.syntheticmonitoring.Check("http", {
  *     job: "HTTP Secret Manager",
  *     target: "https://api.example.com",
@@ -247,7 +247,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const ping = new grafana.syntheticmonitoring.Check("ping", {
  *     job: "Ping Defaults",
  *     target: "grafana.com",
@@ -268,7 +268,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const ping = new grafana.syntheticmonitoring.Check("ping", {
  *     job: "Ping Updated",
  *     target: "grafana.net",
@@ -296,7 +296,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const tcp = new grafana.syntheticmonitoring.Check("tcp", {
  *     job: "TCP Defaults",
  *     target: "grafana.com:80",
@@ -317,7 +317,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const tcp = new grafana.syntheticmonitoring.Check("tcp", {
  *     job: "TCP Defaults",
  *     target: "grafana.com:443",
@@ -386,7 +386,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const traceroute = new grafana.syntheticmonitoring.Check("traceroute", {
  *     job: "Traceroute defaults",
  *     target: "grafana.com",
@@ -409,7 +409,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * const traceroute = new grafana.syntheticmonitoring.Check("traceroute", {
  *     job: "Traceroute complex",
  *     target: "grafana.net",
@@ -451,6 +451,17 @@ export class Check extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: CheckState, opts?: pulumi.CustomResourceOptions): Check {
         return new Check(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Check resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: CheckState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:syntheticMonitoring/check:Check", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -586,55 +597,55 @@ export interface CheckState {
     /**
      * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
      */
-    alertSensitivity?: pulumi.Input<string>;
+    alertSensitivity?: pulumi.Input<string | undefined>;
     /**
      * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
      */
-    basicMetricsOnly?: pulumi.Input<boolean>;
+    basicMetricsOnly?: pulumi.Input<boolean | undefined>;
     /**
      * Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
      */
-    channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels>;
+    channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels | undefined>;
     /**
      * Whether to enable the check. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The UID of the Grafana folder to associate the check with.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
      */
-    frequency?: pulumi.Input<number>;
+    frequency?: pulumi.Input<number | undefined>;
     /**
      * Name used for job label.
      */
-    job?: pulumi.Input<string>;
+    job?: pulumi.Input<string | undefined>;
     /**
      * Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of probe location IDs where this target will be checked from.
      */
-    probes?: pulumi.Input<pulumi.Input<number>[]>;
+    probes?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * Check settings. Should contain exactly one nested block.
      */
-    settings?: pulumi.Input<inputs.syntheticMonitoring.CheckSettings>;
+    settings?: pulumi.Input<inputs.syntheticMonitoring.CheckSettings | undefined>;
     /**
      * Hostname to ping.
      */
-    target?: pulumi.Input<string>;
+    target?: pulumi.Input<string | undefined>;
     /**
      * The tenant ID of the check.
      */
-    tenantId?: pulumi.Input<number>;
+    tenantId?: pulumi.Input<number | undefined>;
     /**
      * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
      */
-    timeout?: pulumi.Input<number>;
+    timeout?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -644,27 +655,27 @@ export interface CheckArgs {
     /**
      * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
      */
-    alertSensitivity?: pulumi.Input<string>;
+    alertSensitivity?: pulumi.Input<string | undefined>;
     /**
      * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
      */
-    basicMetricsOnly?: pulumi.Input<boolean>;
+    basicMetricsOnly?: pulumi.Input<boolean | undefined>;
     /**
      * Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
      */
-    channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels>;
+    channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels | undefined>;
     /**
      * Whether to enable the check. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The UID of the Grafana folder to associate the check with.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
      */
-    frequency?: pulumi.Input<number>;
+    frequency?: pulumi.Input<number | undefined>;
     /**
      * Name used for job label.
      */
@@ -672,7 +683,7 @@ export interface CheckArgs {
     /**
      * Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * List of probe location IDs where this target will be checked from.
      */
@@ -688,5 +699,5 @@ export interface CheckArgs {
     /**
      * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
      */
-    timeout?: pulumi.Input<number>;
+    timeout?: pulumi.Input<number | undefined>;
 }

@@ -195,9 +195,9 @@ class AwaitableGetAwsCloudwatchScrapeJobResult(GetAwsCloudwatchScrapeJobResult):
             static_labels=self.static_labels)
 
 
-def get_aws_cloudwatch_scrape_job(custom_namespaces: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict']]] = None,
+def get_aws_cloudwatch_scrape_job(custom_namespaces: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']]] = None,
                                   name: Optional[_builtins.str] = None,
-                                  services: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict']]] = None,
+                                  services: Optional[Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']]] = None,
                                   stack_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsCloudwatchScrapeJobResult:
     """
@@ -209,9 +209,9 @@ def get_aws_cloudwatch_scrape_job(custom_namespaces: Optional[Sequence[Union['Ge
     * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
 
 
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
     :param _builtins.str name: The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
     :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
@@ -236,10 +236,10 @@ def get_aws_cloudwatch_scrape_job(custom_namespaces: Optional[Sequence[Union['Ge
         services=pulumi.get(__ret__, 'services'),
         stack_id=pulumi.get(__ret__, 'stack_id'),
         static_labels=pulumi.get(__ret__, 'static_labels'))
-def get_aws_cloudwatch_scrape_job_output(custom_namespaces: Optional[pulumi.Input[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict']]]]] = None,
-                                         name: Optional[pulumi.Input[_builtins.str]] = None,
-                                         services: Optional[pulumi.Input[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict']]]]] = None,
-                                         stack_id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_aws_cloudwatch_scrape_job_output(custom_namespaces: pulumi.Input[Optional[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']]]]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         services: pulumi.Input[Optional[Optional[Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']]]]] = None,
+                                         stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsCloudwatchScrapeJobResult]:
     """
     This data source allows you to look up an existing Grafana Cloud AWS CloudWatch Scrape Job resource in your stack.
@@ -250,9 +250,9 @@ def get_aws_cloudwatch_scrape_job_output(custom_namespaces: Optional[pulumi.Inpu
     * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
 
 
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
     :param _builtins.str name: The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
-    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
     :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()

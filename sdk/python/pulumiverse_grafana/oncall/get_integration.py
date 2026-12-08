@@ -127,12 +127,12 @@ def get_integration(id: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    example_integration = grafana.onCall.get_integration(id="CEXAMPLEID123")
-    my_team = grafana.onCall.get_team(name="my_team")
+    example_integration = grafana.oncall.get_integration(id="CEXAMPLEID123")
+    my_team = grafana.oncall.get_team(name="my_team")
     # The direct paging integration of a team, without its ID.
-    my_team_direct_paging = grafana.onCall.get_integration(team_id=my_team.id,
+    my_team_direct_paging = grafana.oncall.get_integration(team_id=my_team.id,
         type="direct_paging")
-    by_name = grafana.onCall.get_integration(name="My integration")
+    by_name = grafana.oncall.get_integration(name="My integration")
     ```
 
 
@@ -156,10 +156,10 @@ def get_integration(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         team_id=pulumi.get(__ret__, 'team_id'),
         type=pulumi.get(__ret__, 'type'))
-def get_integration_output(id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                           name: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                           team_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                           type: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_integration_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIntegrationResult]:
     """
     Looks up an integration by ID, or by any combination of `name`, `team_id` and `type`. Exactly one integration must match.
@@ -174,12 +174,12 @@ def get_integration_output(id: Optional[pulumi.Input[Optional[_builtins.str]]] =
     import pulumi
     import pulumi_grafana as grafana
 
-    example_integration = grafana.onCall.get_integration(id="CEXAMPLEID123")
-    my_team = grafana.onCall.get_team(name="my_team")
+    example_integration = grafana.oncall.get_integration(id="CEXAMPLEID123")
+    my_team = grafana.oncall.get_team(name="my_team")
     # The direct paging integration of a team, without its ID.
-    my_team_direct_paging = grafana.onCall.get_integration(team_id=my_team.id,
+    my_team_direct_paging = grafana.oncall.get_integration(team_id=my_team.id,
         type="direct_paging")
-    by_name = grafana.onCall.get_integration(name="My integration")
+    by_name = grafana.oncall.get_integration(name="My integration")
     ```
 
 

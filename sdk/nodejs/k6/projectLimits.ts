@@ -43,6 +43,17 @@ export class ProjectLimits extends pulumi.CustomResource {
         return new ProjectLimits(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ProjectLimits resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProjectLimitsState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:k6/projectLimits:ProjectLimits", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:k6/projectLimits:ProjectLimits';
 
@@ -119,23 +130,23 @@ export interface ProjectLimitsState {
     /**
      * Maximum duration of a test in seconds.
      */
-    durationMaxPerTest?: pulumi.Input<number>;
+    durationMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * The identifier of the project to manage limits for.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * Maximum number of concurrent browser virtual users (VUs) used in one test.
      */
-    vuBrowserMaxPerTest?: pulumi.Input<number>;
+    vuBrowserMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of concurrent virtual users (VUs) used in one test.
      */
-    vuMaxPerTest?: pulumi.Input<number>;
+    vuMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * Maximum amount of virtual user hours (VU/h) used per one calendar month.
      */
-    vuhMaxPerMonth?: pulumi.Input<number>;
+    vuhMaxPerMonth?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -145,7 +156,7 @@ export interface ProjectLimitsArgs {
     /**
      * Maximum duration of a test in seconds.
      */
-    durationMaxPerTest?: pulumi.Input<number>;
+    durationMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * The identifier of the project to manage limits for.
      */
@@ -153,13 +164,13 @@ export interface ProjectLimitsArgs {
     /**
      * Maximum number of concurrent browser virtual users (VUs) used in one test.
      */
-    vuBrowserMaxPerTest?: pulumi.Input<number>;
+    vuBrowserMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * Maximum number of concurrent virtual users (VUs) used in one test.
      */
-    vuMaxPerTest?: pulumi.Input<number>;
+    vuMaxPerTest?: pulumi.Input<number | undefined>;
     /**
      * Maximum amount of virtual user hours (VU/h) used per one calendar month.
      */
-    vuhMaxPerMonth?: pulumi.Input<number>;
+    vuhMaxPerMonth?: pulumi.Input<number | undefined>;
 }

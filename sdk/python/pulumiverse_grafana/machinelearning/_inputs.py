@@ -26,7 +26,7 @@ __all__ = [
 class HolidayCustomPeriodArgsDict(TypedDict):
     end_time: pulumi.Input[_builtins.str]
     start_time: pulumi.Input[_builtins.str]
-    name: NotRequired[pulumi.Input[_builtins.str]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the custom period.
     """
@@ -36,7 +36,7 @@ class HolidayCustomPeriodArgs:
     def __init__(__self__, *,
                  end_time: pulumi.Input[_builtins.str],
                  start_time: pulumi.Input[_builtins.str],
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the custom period.
         """
@@ -65,14 +65,14 @@ class HolidayCustomPeriodArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the custom period.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
@@ -85,7 +85,7 @@ class OutlierDetectorAlgorithmArgsDict(TypedDict):
     """
     Specify the sensitivity of the detector (in range [0,1]).
     """
-    config: NotRequired[pulumi.Input['OutlierDetectorAlgorithmConfigArgsDict']]
+    config: NotRequired[pulumi.Input[Optional['OutlierDetectorAlgorithmConfigArgsDict']]]
     """
     For DBSCAN only, specify the configuration map
     """
@@ -95,7 +95,7 @@ class OutlierDetectorAlgorithmArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  sensitivity: pulumi.Input[_builtins.float],
-                 config: Optional[pulumi.Input['OutlierDetectorAlgorithmConfigArgs']] = None):
+                 config: pulumi.Input[Optional['OutlierDetectorAlgorithmConfigArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the algorithm to use ('mad' or 'dbscan').
         :param pulumi.Input[_builtins.float] sensitivity: Specify the sensitivity of the detector (in range [0,1]).
@@ -132,14 +132,14 @@ class OutlierDetectorAlgorithmArgs:
 
     @_builtins.property
     @pulumi.getter
-    def config(self) -> Optional[pulumi.Input['OutlierDetectorAlgorithmConfigArgs']]:
+    def config(self) -> pulumi.Input[Optional['OutlierDetectorAlgorithmConfigArgs']]:
         """
         For DBSCAN only, specify the configuration map
         """
         return pulumi.get(self, "config")
 
     @config.setter
-    def config(self, value: Optional[pulumi.Input['OutlierDetectorAlgorithmConfigArgs']]):
+    def config(self, value: pulumi.Input[Optional['OutlierDetectorAlgorithmConfigArgs']]):
         pulumi.set(self, "config", value)
 
 

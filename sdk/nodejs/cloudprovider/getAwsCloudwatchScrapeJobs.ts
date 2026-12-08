@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * const test = grafana.cloud.getStack({
  *     slug: "gcloudstacktest",
  * });
- * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudProvider.getAwsCloudwatchScrapeJobs({
+ * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudprovider.getAwsCloudwatchScrapeJobs({
  *     stackId: test.id,
  * }));
  * ```
@@ -84,7 +84,7 @@ export interface GetAwsCloudwatchScrapeJobsResult {
  * const test = grafana.cloud.getStack({
  *     slug: "gcloudstacktest",
  * });
- * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudProvider.getAwsCloudwatchScrapeJobs({
+ * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudprovider.getAwsCloudwatchScrapeJobs({
  *     stackId: test.id,
  * }));
  * ```
@@ -104,7 +104,7 @@ export interface GetAwsCloudwatchScrapeJobsOutputArgs {
     /**
      * A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
      */
-    scrapeJobs?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobsScrapeJobArgs>[]>;
+    scrapeJobs?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobsScrapeJobArgs>[] | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */

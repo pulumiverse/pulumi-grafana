@@ -104,10 +104,10 @@ import * as utilities from "../../utilities";
  *             interval: "1m",
  *         },
  *         recordingRules: [{
- *             name: example.metadata.apply(metadata => metadata?.[0]?.uid),
+ *             name: example.metadata.apply(metadata => metadata?.[0]?.uid).apply(x =>String(x)),
  *         }],
  *         alertRules: [{
- *             name: exampleAlertRule.metadata.apply(metadata => metadata?.[0]?.uid),
+ *             name: exampleAlertRule.metadata.apply(metadata => metadata?.[0]?.uid).apply(x =>String(x)),
  *         }],
  *     },
  * });
@@ -125,6 +125,17 @@ export class RuleSequence extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: RuleSequenceState, opts?: pulumi.CustomResourceOptions): RuleSequence {
         return new RuleSequence(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing RuleSequence resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RuleSequenceState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/ruleSequence:RuleSequence", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -190,15 +201,15 @@ export interface RuleSequenceState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceSpec | undefined>;
 }
 
 /**
@@ -208,13 +219,13 @@ export interface RuleSequenceArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.RuleSequenceSpec | undefined>;
 }

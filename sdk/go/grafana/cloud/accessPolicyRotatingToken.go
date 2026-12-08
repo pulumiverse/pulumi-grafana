@@ -226,6 +226,12 @@ func (AccessPolicyRotatingTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accessPolicyRotatingTokenState)(nil)).Elem()
 }
 
+// AccessPolicyRotatingTokenExists checks whether an existing AccessPolicyRotatingToken resource with the given ID exists.
+func AccessPolicyRotatingTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccessPolicyRotatingTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken", id, state, "", opts...)
+}
+
 type accessPolicyRotatingTokenArgs struct {
 	// ID of the access policy for which to create a token.
 	AccessPolicyId string `pulumi:"accessPolicyId"`

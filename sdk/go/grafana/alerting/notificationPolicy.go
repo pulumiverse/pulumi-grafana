@@ -14,7 +14,7 @@ import (
 
 // Sets the global notification policy for Grafana.
 //
-// !> This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
+// > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
 //
 // * Official documentation
 // * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
@@ -265,6 +265,12 @@ type NotificationPolicyState struct {
 
 func (NotificationPolicyState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationPolicyState)(nil)).Elem()
+}
+
+// NotificationPolicyExists checks whether an existing NotificationPolicy resource with the given ID exists.
+func NotificationPolicyExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationPolicyState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/notificationPolicy:NotificationPolicy", id, state, "", opts...)
 }
 
 type notificationPolicyArgs struct {

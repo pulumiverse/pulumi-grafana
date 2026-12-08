@@ -54,6 +54,7 @@ namespace Pulumiverse.Grafana.K6
         /// Identifier of a baseline test run used for results comparison.
         /// </summary>
         [Output("baselineTestRunId")]
+        [Obsolete(@"Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.")]
         public Output<string?> BaselineTestRunId { get; private set; } = null!;
 
         /// <summary>
@@ -143,6 +144,7 @@ namespace Pulumiverse.Grafana.K6
         /// Identifier of a baseline test run used for results comparison.
         /// </summary>
         [Input("baselineTestRunId")]
+        [Obsolete(@"Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.")]
         public Input<string>? BaselineTestRunId { get; set; }
 
         /// <summary>
@@ -181,6 +183,7 @@ namespace Pulumiverse.Grafana.K6
         /// Identifier of a baseline test run used for results comparison.
         /// </summary>
         [Input("baselineTestRunId")]
+        [Obsolete(@"Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.")]
         public Input<string>? BaselineTestRunId { get; set; }
 
         /// <summary>

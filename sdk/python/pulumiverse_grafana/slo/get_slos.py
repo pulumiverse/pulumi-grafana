@@ -63,7 +63,7 @@ class AwaitableGetSlosResult(GetSlosResult):
             slos=self.slos)
 
 
-def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict']]] = None,
+def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']]] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSlosResult:
     """
     Data source for retrieving all SLOs.
@@ -125,7 +125,7 @@ def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict
     ```
 
 
-    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict']] slos: List of all SLOs.
+    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']] slos: List of all SLOs.
     """
     __args__ = dict()
     __args__['slos'] = slos
@@ -135,7 +135,7 @@ def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict
     return AwaitableGetSlosResult(
         id=pulumi.get(__ret__, 'id'),
         slos=pulumi.get(__ret__, 'slos'))
-def get_slos_output(slos: Optional[pulumi.Input[Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict']]]]] = None,
+def get_slos_output(slos: pulumi.Input[Optional[Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSlosResult]:
     """
     Data source for retrieving all SLOs.
@@ -197,7 +197,7 @@ def get_slos_output(slos: Optional[pulumi.Input[Optional[Sequence[Union['GetSlos
     ```
 
 
-    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict']] slos: List of all SLOs.
+    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']] slos: List of all SLOs.
     """
     __args__ = dict()
     __args__['slos'] = slos

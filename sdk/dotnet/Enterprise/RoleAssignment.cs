@@ -65,7 +65,7 @@ namespace Pulumiverse.Grafana.Enterprise
     ///         RoleUid = testRole.Uid,
     ///         Users = new[]
     ///         {
-    ///             testUser.Id,
+    ///             testUser.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///         },
     ///         Teams = new[]
     ///         {

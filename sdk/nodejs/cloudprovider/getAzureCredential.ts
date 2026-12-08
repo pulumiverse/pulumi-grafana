@@ -67,7 +67,7 @@ import * as utilities from "../utilities";
  *         ],
  *     }],
  * });
- * const test = grafana.cloudProvider.getAzureCredentialOutput({
+ * const test = grafana.cloudprovider.getAzureCredentialOutput({
  *     stackId: testAzureCredential.stackId,
  *     resourceId: testAzureCredential.resourceId,
  * });
@@ -219,7 +219,7 @@ export interface GetAzureCredentialResult {
  *         ],
  *     }],
  * });
- * const test = grafana.cloudProvider.getAzureCredentialOutput({
+ * const test = grafana.cloudprovider.getAzureCredentialOutput({
  *     stackId: testAzureCredential.stackId,
  *     resourceId: testAzureCredential.resourceId,
  * });
@@ -242,11 +242,11 @@ export interface GetAzureCredentialOutputArgs {
     /**
      * The list of auto discovery configurations.
      */
-    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAzureCredentialAutoDiscoveryConfigurationArgs>[]>;
+    autoDiscoveryConfigurations?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAzureCredentialAutoDiscoveryConfigurationArgs>[] | undefined>;
     /**
      * The list of tag filters to apply to resources.
      */
-    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAzureCredentialResourceDiscoveryTagFilterArgs>[]>;
+    resourceDiscoveryTagFilters?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAzureCredentialResourceDiscoveryTagFilterArgs>[] | undefined>;
     /**
      * The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
      */

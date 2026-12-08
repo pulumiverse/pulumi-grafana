@@ -101,7 +101,7 @@ def get_team(name: Optional[_builtins.str] = None,
     import pulumi_grafana as grafana
 
     my_team = grafana.oss.get_team(name="my team")
-    my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+    my_team_get_team = grafana.oncall.get_team(name=my_team.name)
     ```
 
 
@@ -118,7 +118,7 @@ def get_team(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         is_sharing_resources_to_all=pulumi.get(__ret__, 'is_sharing_resources_to_all'),
         name=pulumi.get(__ret__, 'name'))
-def get_team_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_team_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamResult]:
     """
     ## Example Usage
@@ -128,7 +128,7 @@ def get_team_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi_grafana as grafana
 
     my_team = grafana.oss.get_team(name="my team")
-    my_team_get_team = grafana.onCall.get_team(name=my_team.name)
+    my_team_get_team = grafana.oncall.get_team(name=my_team.name)
     ```
 
 

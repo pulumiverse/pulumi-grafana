@@ -53,6 +53,17 @@ export class LibraryPanel extends pulumi.CustomResource {
         return new LibraryPanel(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing LibraryPanel resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: LibraryPanelState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/libraryPanel:LibraryPanel", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/libraryPanel:LibraryPanel';
 
@@ -179,55 +190,55 @@ export interface LibraryPanelState {
     /**
      * Timestamp when the library panel was created.
      */
-    created?: pulumi.Input<string>;
+    created?: pulumi.Input<string | undefined>;
     /**
      * Numerical IDs of Grafana dashboards containing the library panel.
      */
-    dashboardIds?: pulumi.Input<pulumi.Input<number>[]>;
+    dashboardIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * Description of the library panel.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Name of the folder containing the library panel.
      */
-    folderName?: pulumi.Input<string>;
+    folderName?: pulumi.Input<string | undefined>;
     /**
      * Unique ID (UID) of the folder containing the library panel.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * The JSON model for the library panel.
      */
-    modelJson?: pulumi.Input<string>;
+    modelJson?: pulumi.Input<string | undefined>;
     /**
      * Name of the library panel.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The numeric ID of the library panel computed by Grafana.
      */
-    panelId?: pulumi.Input<number>;
+    panelId?: pulumi.Input<number | undefined>;
     /**
      * Type of the library panel (eg. text).
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
     /**
      * The unique identifier (UID) of a library panel uniquely identifies library panels between multiple Grafana installs. It’s automatically generated unless you specify it during library panel creation.The UID provides consistent URLs for accessing library panels and when syncing library panels between multiple Grafana installs.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * Timestamp when the library panel was last modified.
      */
-    updated?: pulumi.Input<string>;
+    updated?: pulumi.Input<string | undefined>;
     /**
      * Version of the library panel.
      */
-    version?: pulumi.Input<number>;
+    version?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -237,7 +248,7 @@ export interface LibraryPanelArgs {
     /**
      * Unique ID (UID) of the folder containing the library panel.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * The JSON model for the library panel.
      */
@@ -245,13 +256,13 @@ export interface LibraryPanelArgs {
     /**
      * Name of the library panel.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The unique identifier (UID) of a library panel uniquely identifies library panels between multiple Grafana installs. It’s automatically generated unless you specify it during library panel creation.The UID provides consistent URLs for accessing library panels and when syncing library panels between multiple Grafana installs.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

@@ -63,12 +63,8 @@ type LookupEscalationChainResult struct {
 }
 
 func LookupEscalationChainOutput(ctx *pulumi.Context, args LookupEscalationChainOutputArgs, opts ...pulumi.InvokeOption) LookupEscalationChainResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupEscalationChainResultOutput, error) {
-			args := v.(LookupEscalationChainArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:onCall/getEscalationChain:getEscalationChain", args, LookupEscalationChainResultOutput{}, options).(LookupEscalationChainResultOutput), nil
-		}).(LookupEscalationChainResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:onCall/getEscalationChain:getEscalationChain", args, LookupEscalationChainResultOutput{}, options).(LookupEscalationChainResultOutput)
 }
 
 // A collection of arguments for invoking getEscalationChain.

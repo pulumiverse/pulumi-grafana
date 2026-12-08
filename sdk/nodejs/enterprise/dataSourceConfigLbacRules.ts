@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Manages LBAC rules for a data source.
  *
- * !> Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+ * > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
  *
  * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
  * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
@@ -66,6 +66,17 @@ export class DataSourceConfigLbacRules extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: DataSourceConfigLbacRulesState, opts?: pulumi.CustomResourceOptions): DataSourceConfigLbacRules {
         return new DataSourceConfigLbacRules(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing DataSourceConfigLbacRules resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DataSourceConfigLbacRulesState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/dataSourceConfigLbacRules:DataSourceConfigLbacRules", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -129,11 +140,11 @@ export interface DataSourceConfigLbacRulesState {
     /**
      * The UID of the datasource.
      */
-    datasourceUid?: pulumi.Input<string>;
+    datasourceUid?: pulumi.Input<string | undefined>;
     /**
      * JSON-encoded LBAC rules for the data source. Map of team UIDs to lists of rule strings.
      */
-    rules?: pulumi.Input<string>;
+    rules?: pulumi.Input<string | undefined>;
 }
 
 /**

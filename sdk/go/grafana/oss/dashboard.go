@@ -41,7 +41,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"title": "My Dashboard",
 //				"uid":   "my-dashboard-uid",
 //			})
@@ -51,7 +51,7 @@ import (
 //			json0 := string(tmpJSON0)
 //			_, err = oss.NewDashboard(ctx, "test", &oss.DashboardArgs{
 //				Folder:     test.Uid,
-//				ConfigJson: pulumi.String(pulumi.String(json0)),
+//				ConfigJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -173,6 +173,12 @@ type DashboardState struct {
 
 func (DashboardState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardState)(nil)).Elem()
+}
+
+// DashboardExists checks whether an existing Dashboard resource with the given ID exists.
+func DashboardExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/dashboard:Dashboard", id, state, "", opts...)
 }
 
 type dashboardArgs struct {

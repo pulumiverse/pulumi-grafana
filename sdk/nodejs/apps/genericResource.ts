@@ -94,6 +94,17 @@ export class GenericResource extends pulumi.CustomResource {
         return new GenericResource(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing GenericResource resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: GenericResourceState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:apps/genericResource:GenericResource", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:apps/genericResource:GenericResource';
 
@@ -170,24 +181,24 @@ export interface GenericResourceState {
     /**
      * Whether the resource can be edited from the Grafana UI. Defaults to `false` — Terraform-managed resources are locked from UI edits unless you opt in. Set to `true` to allow UI modifications; not supported by all resources.
      */
-    allowUiUpdates?: pulumi.Input<boolean>;
+    allowUiUpdates?: pulumi.Input<boolean | undefined>;
     /**
      * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
      */
-    managerIdentity?: pulumi.Input<string>;
+    managerIdentity?: pulumi.Input<string | undefined>;
     /**
      * Kubernetes-style manifest, typically from `yamldecode(file(...))` or `jsondecode(file(...))`. Must contain `apiVersion`, `kind`, `metadata` (with `name` or `uid`), and `spec`. Use HCL `merge()` to inject Terraform variables. If you start from an exported manifest, remove noisy server-managed metadata such as `resourceVersion`, `generation`, and `managedFields`, or import the resource first and use the normalized state shape. If `metadata.namespace` is set, it must match the namespace selected from provider `orgId` or `stackId` / autodiscovery. Top-level manifest fields are limited to `apiVersion`, `kind`, `metadata`, `spec`, and the ignored `status` field. The `secure` field must not be set here; use the top-level `secure` argument instead.
      */
-    manifest?: any;
+    manifest?: any | undefined;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * Write-only secure values map. Each key must contain exactly one of `create` or `name`; empty objects are invalid.
      */
-    secure?: any;
+    secure?: any | undefined;
     /**
      * Set this to 1 when using `secure`, then increment it whenever you want Terraform to re-apply secure values.
      */
-    secureVersion?: pulumi.Input<number>;
+    secureVersion?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -197,22 +208,22 @@ export interface GenericResourceArgs {
     /**
      * Whether the resource can be edited from the Grafana UI. Defaults to `false` — Terraform-managed resources are locked from UI edits unless you opt in. Set to `true` to allow UI modifications; not supported by all resources.
      */
-    allowUiUpdates?: pulumi.Input<boolean>;
+    allowUiUpdates?: pulumi.Input<boolean | undefined>;
     /**
      * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
      */
-    managerIdentity?: pulumi.Input<string>;
+    managerIdentity?: pulumi.Input<string | undefined>;
     /**
      * Kubernetes-style manifest, typically from `yamldecode(file(...))` or `jsondecode(file(...))`. Must contain `apiVersion`, `kind`, `metadata` (with `name` or `uid`), and `spec`. Use HCL `merge()` to inject Terraform variables. If you start from an exported manifest, remove noisy server-managed metadata such as `resourceVersion`, `generation`, and `managedFields`, or import the resource first and use the normalized state shape. If `metadata.namespace` is set, it must match the namespace selected from provider `orgId` or `stackId` / autodiscovery. Top-level manifest fields are limited to `apiVersion`, `kind`, `metadata`, `spec`, and the ignored `status` field. The `secure` field must not be set here; use the top-level `secure` argument instead.
      */
-    manifest?: any;
+    manifest?: any | undefined;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
      * Write-only secure values map. Each key must contain exactly one of `create` or `name`; empty objects are invalid.
      */
-    secure?: any;
+    secure?: any | undefined;
     /**
      * Set this to 1 when using `secure`, then increment it whenever you want Terraform to re-apply secure values.
      */
-    secureVersion?: pulumi.Input<number>;
+    secureVersion?: pulumi.Input<number | undefined>;
 }

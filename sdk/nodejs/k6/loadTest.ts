@@ -44,6 +44,17 @@ export class LoadTest extends pulumi.CustomResource {
         return new LoadTest(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing LoadTest resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: LoadTestState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:k6/loadTest:LoadTest", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:k6/loadTest:LoadTest';
 
@@ -139,31 +150,31 @@ export interface LoadTestState {
      *
      * @deprecated Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.
      */
-    baselineTestRunId?: pulumi.Input<string>;
+    baselineTestRunId?: pulumi.Input<string | undefined>;
     /**
      * The date when the load test was created.
      */
-    created?: pulumi.Input<string>;
+    created?: pulumi.Input<string | undefined>;
     /**
      * Identifier of the k6 version used to run the test. If not set, the test is pinned at creation to the current default major version established by Grafana Cloud. Example: 2
      */
-    k6Version?: pulumi.Input<string>;
+    k6Version?: pulumi.Input<string | undefined>;
     /**
      * Human-friendly identifier of the load test.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the project this load test belongs to.
      */
-    projectId?: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
     /**
      * The k6 test script content. Can be provided inline or via the `file()` function.
      */
-    script?: pulumi.Input<string>;
+    script?: pulumi.Input<string | undefined>;
     /**
      * The date when the load test was last updated.
      */
-    updated?: pulumi.Input<string>;
+    updated?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -175,15 +186,15 @@ export interface LoadTestArgs {
      *
      * @deprecated Setting the baseline test run is no longer supported by this resource. This attribute is ignored and will be removed in a future release.
      */
-    baselineTestRunId?: pulumi.Input<string>;
+    baselineTestRunId?: pulumi.Input<string | undefined>;
     /**
      * Identifier of the k6 version used to run the test. If not set, the test is pinned at creation to the current default major version established by Grafana Cloud. Example: 2
      */
-    k6Version?: pulumi.Input<string>;
+    k6Version?: pulumi.Input<string | undefined>;
     /**
      * Human-friendly identifier of the load test.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The identifier of the project this load test belongs to.
      */

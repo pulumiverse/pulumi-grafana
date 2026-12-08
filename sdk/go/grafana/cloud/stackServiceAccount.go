@@ -128,6 +128,12 @@ func (StackServiceAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackServiceAccountState)(nil)).Elem()
 }
 
+// StackServiceAccountExists checks whether an existing StackServiceAccount resource with the given ID exists.
+func StackServiceAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackServiceAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/stackServiceAccount:StackServiceAccount", id, state, "", opts...)
+}
+
 type stackServiceAccountArgs struct {
 	// The disabled status for the service account. Defaults to `false`.
 	IsDisabled *bool `pulumi:"isDisabled"`

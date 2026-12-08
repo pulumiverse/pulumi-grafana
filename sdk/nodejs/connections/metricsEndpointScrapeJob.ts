@@ -46,6 +46,17 @@ export class MetricsEndpointScrapeJob extends pulumi.CustomResource {
         return new MetricsEndpointScrapeJob(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing MetricsEndpointScrapeJob resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: MetricsEndpointScrapeJobState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:connections/metricsEndpointScrapeJob:MetricsEndpointScrapeJob", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:connections/metricsEndpointScrapeJob:MetricsEndpointScrapeJob';
 
@@ -160,43 +171,43 @@ export interface MetricsEndpointScrapeJobState {
     /**
      * Password for basic authentication, use if scrape job is using basic authentication method
      */
-    authenticationBasicPassword?: pulumi.Input<string>;
+    authenticationBasicPassword?: pulumi.Input<string | undefined>;
     /**
      * Username for basic authentication, use if scrape job is using basic authentication method
      */
-    authenticationBasicUsername?: pulumi.Input<string>;
+    authenticationBasicUsername?: pulumi.Input<string | undefined>;
     /**
      * Bearer token used for authentication, use if scrape job is using bearer authentication method
      */
-    authenticationBearerToken?: pulumi.Input<string>;
+    authenticationBearerToken?: pulumi.Input<string | undefined>;
     /**
      * Method to pass authentication credentials: basic or bearer.
      */
-    authenticationMethod?: pulumi.Input<string>;
+    authenticationMethod?: pulumi.Input<string | undefined>;
     /**
      * Whether the metrics endpoint scrape job is enabled or not.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the metrics endpoint scrape job. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
      */
-    scrapeIntervalSeconds?: pulumi.Input<number>;
+    scrapeIntervalSeconds?: pulumi.Input<number | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
     /**
      * Extra labels to add to scraped series
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The url to scrape metrics from; a valid HTTPs URL is required.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -206,15 +217,15 @@ export interface MetricsEndpointScrapeJobArgs {
     /**
      * Password for basic authentication, use if scrape job is using basic authentication method
      */
-    authenticationBasicPassword?: pulumi.Input<string>;
+    authenticationBasicPassword?: pulumi.Input<string | undefined>;
     /**
      * Username for basic authentication, use if scrape job is using basic authentication method
      */
-    authenticationBasicUsername?: pulumi.Input<string>;
+    authenticationBasicUsername?: pulumi.Input<string | undefined>;
     /**
      * Bearer token used for authentication, use if scrape job is using bearer authentication method
      */
-    authenticationBearerToken?: pulumi.Input<string>;
+    authenticationBearerToken?: pulumi.Input<string | undefined>;
     /**
      * Method to pass authentication credentials: basic or bearer.
      */
@@ -222,15 +233,15 @@ export interface MetricsEndpointScrapeJobArgs {
     /**
      * Whether the metrics endpoint scrape job is enabled or not.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the metrics endpoint scrape job. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
      */
-    scrapeIntervalSeconds?: pulumi.Input<number>;
+    scrapeIntervalSeconds?: pulumi.Input<number | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
@@ -238,7 +249,7 @@ export interface MetricsEndpointScrapeJobArgs {
     /**
      * Extra labels to add to scraped series
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The url to scrape metrics from; a valid HTTPs URL is required.
      */

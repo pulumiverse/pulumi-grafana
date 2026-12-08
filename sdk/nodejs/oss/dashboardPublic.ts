@@ -22,11 +22,11 @@ import * as utilities from "../utilities";
  * const myOrg = new grafana.oss.Organization("my_org", {name: "test 1"});
  * // Create resources (optional: within the organization)
  * const myFolder = new grafana.oss.Folder("my_folder", {
- *     orgId: myOrg.orgId,
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
  *     title: "test Folder",
  * });
  * const testDash = new grafana.oss.Dashboard("test_dash", {
- *     orgId: myOrg.orgId,
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
  *     folder: myFolder.id,
  *     configJson: JSON.stringify({
  *         title: "My Terraform Dashboard",
@@ -34,7 +34,7 @@ import * as utilities from "../utilities";
  *     }),
  * });
  * const myPublicDashboard = new grafana.oss.DashboardPublic("my_public_dashboard", {
- *     orgId: myOrg.orgId,
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
  *     dashboardUid: testDash.uid,
  *     uid: "my-custom-public-uid",
  *     accessToken: "e99e4275da6f410d83760eefa934d8d2",
@@ -46,14 +46,14 @@ import * as utilities from "../utilities";
  * // Optional (On-premise, not supported in Grafana Cloud): Create an organization
  * const myOrg2 = new grafana.oss.Organization("my_org2", {name: "test 2"});
  * const testDash2 = new grafana.oss.Dashboard("test_dash2", {
- *     orgId: myOrg2.orgId,
+ *     orgId: myOrg2.orgId.apply(x =>String(x)),
  *     configJson: JSON.stringify({
  *         title: "My Terraform Dashboard2",
  *         uid: "my-dashboard-uid2",
  *     }),
  * });
  * const myPublicDashboard2 = new grafana.oss.DashboardPublic("my_public_dashboard2", {
- *     orgId: myOrg2.orgId,
+ *     orgId: myOrg2.orgId.apply(x =>String(x)),
  *     dashboardUid: testDash2.uid,
  *     share: "public",
  * });
@@ -78,6 +78,17 @@ export class DashboardPublic extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: DashboardPublicState, opts?: pulumi.CustomResourceOptions): DashboardPublic {
         return new DashboardPublic(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing DashboardPublic resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DashboardPublicState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/dashboardPublic:DashboardPublic", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -176,35 +187,35 @@ export interface DashboardPublicState {
     /**
      * A public unique identifier of a public dashboard. This is used to construct its URL. It's automatically generated if not provided when creating a public dashboard.
      */
-    accessToken?: pulumi.Input<string>;
+    accessToken?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to show annotations. The default value is `false`.
      */
-    annotationsEnabled?: pulumi.Input<boolean>;
+    annotationsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier of the original dashboard.
      */
-    dashboardUid?: pulumi.Input<string>;
+    dashboardUid?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to enable the public dashboard. The default value is `false`.
      */
-    isEnabled?: pulumi.Input<boolean>;
+    isEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Set the share mode. The default value is `public`.
      */
-    share?: pulumi.Input<string>;
+    share?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to enable the time picker in the public dashboard. The default value is `false`.
      */
-    timeSelectionEnabled?: pulumi.Input<boolean>;
+    timeSelectionEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier of a public dashboard. It's automatically generated if not provided when creating a public dashboard.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -214,11 +225,11 @@ export interface DashboardPublicArgs {
     /**
      * A public unique identifier of a public dashboard. This is used to construct its URL. It's automatically generated if not provided when creating a public dashboard.
      */
-    accessToken?: pulumi.Input<string>;
+    accessToken?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to show annotations. The default value is `false`.
      */
-    annotationsEnabled?: pulumi.Input<boolean>;
+    annotationsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier of the original dashboard.
      */
@@ -226,21 +237,21 @@ export interface DashboardPublicArgs {
     /**
      * Set to `true` to enable the public dashboard. The default value is `false`.
      */
-    isEnabled?: pulumi.Input<boolean>;
+    isEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Set the share mode. The default value is `public`.
      */
-    share?: pulumi.Input<string>;
+    share?: pulumi.Input<string | undefined>;
     /**
      * Set to `true` to enable the time picker in the public dashboard. The default value is `false`.
      */
-    timeSelectionEnabled?: pulumi.Input<boolean>;
+    timeSelectionEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The unique identifier of a public dashboard. It's automatically generated if not provided when creating a public dashboard.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

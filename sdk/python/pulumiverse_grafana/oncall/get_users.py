@@ -99,7 +99,7 @@ def get_users(team_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         team_id=pulumi.get(__ret__, 'team_id'),
         users=pulumi.get(__ret__, 'users'))
-def get_users_output(team_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_users_output(team_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUsersResult]:
     """
     Lists Grafana OnCall users. Without `team_id`, every plan reads the full user list from the API and stores it in state, so in organizations with many users every plan makes more API requests. To look up a single user, use `on_call_get_user`.

@@ -66,7 +66,7 @@ import (
 // },
 // Expressions: alertingv1beta1.RecordingRuleSpecExpressionsMap{
 // "A": &alertingv1beta1.RecordingRuleSpecExpressionsArgs{
-// Model: pulumi.String(pulumi.String(json0)),
+// Model: pulumi.String(json0),
 // DatasourceUid: pulumi.String("ds_uid"),
 // RelativeTimeRange: &alertingv1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
 // From: pulumi.String("600s"),
@@ -84,7 +84,7 @@ import (
 // return err
 // }
 // tmpJSON1, err := json.Marshal(map[string]interface{}{
-// "datasource": map[string]interface{}{
+// "datasource": map[string]string{
 // "type": "prometheus",
 // "uid": "ds_uid",
 // },
@@ -113,7 +113,7 @@ import (
 // },
 // Expressions: alertingv1beta1.AlertRuleSpecExpressionsMap{
 // "A": &alertingv1beta1.AlertRuleSpecExpressionsArgs{
-// Model: pulumi.String(pulumi.String(json1)),
+// Model: pulumi.String(json1),
 // DatasourceUid: pulumi.String("ds_uid"),
 // RelativeTimeRange: &alertingv1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
 // From: pulumi.String("600s"),
@@ -141,14 +141,14 @@ import (
 // },
 // RecordingRules: alertingv1beta1.RuleSequenceSpecRecordingRuleArray{
 // &alertingv1beta1.RuleSequenceSpecRecordingRuleArgs{
-// Name: pulumi.String(example.Metadata.ApplyT(func(metadata alertingv1beta1.RecordingRuleMetadata) (*interface{}, error) {
+// Name: pulumi.String(example.Metadata.ApplyT(func(metadata *alertingv1beta1.RecordingRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },
 // },
 // AlertRules: alertingv1beta1.RuleSequenceSpecAlertRuleArray{
 // &alertingv1beta1.RuleSequenceSpecAlertRuleArgs{
-// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata alertingv1beta1.AlertRuleMetadata) (*interface{}, error) {
+// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata *alertingv1beta1.AlertRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },
@@ -228,6 +228,12 @@ type RuleSequenceState struct {
 
 func (RuleSequenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ruleSequenceState)(nil)).Elem()
+}
+
+// RuleSequenceExists checks whether an existing RuleSequence resource with the given ID exists.
+func RuleSequenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuleSequenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/ruleSequence:RuleSequence", id, state, "", opts...)
 }
 
 type ruleSequenceArgs struct {

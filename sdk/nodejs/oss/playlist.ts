@@ -57,6 +57,17 @@ export class Playlist extends pulumi.CustomResource {
         return new Playlist(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Playlist resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PlaylistState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/playlist:Playlist", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/playlist:Playlist';
 
@@ -120,16 +131,16 @@ export class Playlist extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Playlist resources.
  */
 export interface PlaylistState {
-    interval?: pulumi.Input<string>;
-    items?: pulumi.Input<pulumi.Input<inputs.oss.PlaylistItem>[]>;
+    interval?: pulumi.Input<string | undefined>;
+    items?: pulumi.Input<pulumi.Input<inputs.oss.PlaylistItem>[] | undefined>;
     /**
      * The name of the playlist.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -137,13 +148,13 @@ export interface PlaylistState {
  */
 export interface PlaylistArgs {
     interval: pulumi.Input<string>;
-    items?: pulumi.Input<pulumi.Input<inputs.oss.PlaylistItem>[]>;
+    items?: pulumi.Input<pulumi.Input<inputs.oss.PlaylistItem>[] | undefined>;
     /**
      * The name of the playlist.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }

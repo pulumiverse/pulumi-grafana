@@ -85,7 +85,7 @@ def get_schedule(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    schedule = grafana.onCall.get_schedule(name="example_schedule")
+    schedule = grafana.oncall.get_schedule(name="example_schedule")
     ```
 
 
@@ -100,7 +100,7 @@ def get_schedule(name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         type=pulumi.get(__ret__, 'type'))
-def get_schedule_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_schedule_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetScheduleResult]:
     """
     * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
@@ -112,7 +112,7 @@ def get_schedule_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    schedule = grafana.onCall.get_schedule(name="example_schedule")
+    schedule = grafana.oncall.get_schedule(name="example_schedule")
     ```
 
 

@@ -229,7 +229,7 @@ def get_role(name: Optional[_builtins.str] = None,
         permissions=pulumi.get(__ret__, 'permissions'),
         uid=pulumi.get(__ret__, 'uid'),
         version=pulumi.get(__ret__, 'version'))
-def get_role_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_role_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleResult]:
     """
     **Note:** This resource is available only with Grafana Enterprise 8.+.

@@ -20,11 +20,11 @@ __all__ = ['DataSourceCacheConfigArgs', 'DataSourceCacheConfig']
 class DataSourceCacheConfigArgs:
     def __init__(__self__, *,
                  datasource_uid: pulumi.Input[_builtins.str],
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 ttl_queries_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 ttl_resources_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 use_default_ttl: Optional[pulumi.Input[_builtins.bool]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a DataSourceCacheConfig resource.
 
@@ -61,74 +61,74 @@ class DataSourceCacheConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether caching is enabled for this data source.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="ttlQueriesMs")
-    def ttl_queries_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def ttl_queries_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_queries_ms")
 
     @ttl_queries_ms.setter
-    def ttl_queries_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def ttl_queries_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "ttl_queries_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="ttlResourcesMs")
-    def ttl_resources_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def ttl_resources_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_resources_ms")
 
     @ttl_resources_ms.setter
-    def ttl_resources_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def ttl_resources_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "ttl_resources_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="useDefaultTtl")
-    def use_default_ttl(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def use_default_ttl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         return pulumi.get(self, "use_default_ttl")
 
     @use_default_ttl.setter
-    def use_default_ttl(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def use_default_ttl(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "use_default_ttl", value)
 
 
 @pulumi.input_type
 class _DataSourceCacheConfigState:
     def __init__(__self__, *,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 ttl_queries_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 ttl_resources_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 use_default_ttl: Optional[pulumi.Input[_builtins.bool]] = None):
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering DataSourceCacheConfig resources.
 
@@ -154,74 +154,74 @@ class _DataSourceCacheConfigState:
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")
-    def datasource_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UID of the data source to configure.
         """
         return pulumi.get(self, "datasource_uid")
 
     @datasource_uid.setter
-    def datasource_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether caching is enabled for this data source.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="ttlQueriesMs")
-    def ttl_queries_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def ttl_queries_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_queries_ms")
 
     @ttl_queries_ms.setter
-    def ttl_queries_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def ttl_queries_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "ttl_queries_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="ttlResourcesMs")
-    def ttl_resources_ms(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def ttl_resources_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_resources_ms")
 
     @ttl_resources_ms.setter
-    def ttl_resources_ms(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def ttl_resources_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "ttl_resources_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="useDefaultTtl")
-    def use_default_ttl(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def use_default_ttl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         return pulumi.get(self, "use_default_ttl")
 
     @use_default_ttl.setter
-    def use_default_ttl(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def use_default_ttl(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "use_default_ttl", value)
 
 
@@ -231,12 +231,12 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 ttl_queries_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 ttl_resources_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 use_default_ttl: Optional[pulumi.Input[_builtins.bool]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages cache configuration for a data source (Grafana Enterprise).
@@ -334,12 +334,12 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 ttl_queries_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 ttl_resources_ms: Optional[pulumi.Input[_builtins.int]] = None,
-                 use_default_ttl: Optional[pulumi.Input[_builtins.bool]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -367,12 +367,12 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            ttl_queries_ms: Optional[pulumi.Input[_builtins.int]] = None,
-            ttl_resources_ms: Optional[pulumi.Input[_builtins.int]] = None,
-            use_default_ttl: Optional[pulumi.Input[_builtins.bool]] = None) -> 'DataSourceCacheConfig':
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+            ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+            use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None) -> 'DataSourceCacheConfig':
         """
         Get an existing DataSourceCacheConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -398,6 +398,24 @@ class DataSourceCacheConfig(pulumi.CustomResource):
         __props__.__dict__["ttl_resources_ms"] = ttl_resources_ms
         __props__.__dict__["use_default_ttl"] = use_default_ttl
         return DataSourceCacheConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            ttl_queries_ms: pulumi.Input[Optional[_builtins.int]] = None,
+            ttl_resources_ms: pulumi.Input[Optional[_builtins.int]] = None,
+            use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["datasourceUid"] = datasource_uid
+        __props__["enabled"] = enabled
+        __props__["orgId"] = org_id
+        __props__["ttlQueriesMs"] = ttl_queries_ms
+        __props__["ttlResourcesMs"] = ttl_resources_ms
+        __props__["useDefaultTtl"] = use_default_ttl
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/dataSourceCacheConfig:DataSourceCacheConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")

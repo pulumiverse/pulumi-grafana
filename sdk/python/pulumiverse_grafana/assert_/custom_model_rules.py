@@ -22,7 +22,7 @@ __all__ = ['CustomModelRulesArgs', 'CustomModelRules']
 class CustomModelRulesArgs:
     def __init__(__self__, *,
                  rules: pulumi.Input['CustomModelRulesRulesArgs'],
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a CustomModelRules resource.
 
@@ -47,22 +47,22 @@ class CustomModelRulesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the custom model rules.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _CustomModelRulesState:
     def __init__(__self__, *,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input['CustomModelRulesRulesArgs']] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional['CustomModelRulesRulesArgs']] = None):
         """
         Input properties used for looking up and filtering CustomModelRules resources.
 
@@ -76,26 +76,26 @@ class _CustomModelRulesState:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the custom model rules.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> Optional[pulumi.Input['CustomModelRulesRulesArgs']]:
+    def rules(self) -> pulumi.Input[Optional['CustomModelRulesRulesArgs']]:
         """
         The rules configuration for the custom model rules.
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: Optional[pulumi.Input['CustomModelRulesRulesArgs']]):
+    def rules(self, value: pulumi.Input[Optional['CustomModelRulesRulesArgs']]):
         pulumi.set(self, "rules", value)
 
 
@@ -105,8 +105,8 @@ class CustomModelRules(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict']]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']]] = None,
                  __props__=None):
         """
         Manages Knowledge Graph Custom Model Rules through the Grafana API.
@@ -165,7 +165,7 @@ class CustomModelRules(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The name of the custom model rules.
-        :param pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict']] rules: The rules configuration for the custom model rules.
+        :param pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']] rules: The rules configuration for the custom model rules.
         """
         ...
     @overload
@@ -242,8 +242,8 @@ class CustomModelRules(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 rules: Optional[pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict']]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rules: pulumi.Input[Optional[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -267,8 +267,8 @@ class CustomModelRules(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            rules: Optional[pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict']]] = None) -> 'CustomModelRules':
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rules: pulumi.Input[Optional[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']]] = None) -> 'CustomModelRules':
         """
         Get an existing CustomModelRules resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -277,7 +277,7 @@ class CustomModelRules(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The name of the custom model rules.
-        :param pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict']] rules: The rules configuration for the custom model rules.
+        :param pulumi.Input[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']] rules: The rules configuration for the custom model rules.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -286,6 +286,16 @@ class CustomModelRules(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["rules"] = rules
         return CustomModelRules(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            rules: pulumi.Input[Optional[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["name"] = name
+        __props__["rules"] = rules
+        return pulumi.runtime.exists_resource(None, 'grafana:assert/customModelRules:CustomModelRules', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

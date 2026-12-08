@@ -44,7 +44,7 @@ namespace Pulumiverse.Grafana.OnCall
     ///         Name = "Example Shift",
     ///         Type = "recurrent_event",
     ///         Start = "2020-09-07T14:00:00",
-    ///         Duration = 60 * 30,
+    ///         Duration = (int)(60 * 30),
     ///         Frequency = "weekly",
     ///         Interval = 2,
     ///         ByDays = new[]
@@ -64,7 +64,7 @@ namespace Pulumiverse.Grafana.OnCall
     ///     ////////
     ///     // Advanced example: a rotation built from a list of emails
     ///     ////////
-    ///     // Reads every OnCall user once, instead of one data source per person
+    ///     // Reads every OnCall user once, instead of one function per person
     ///     var all = Grafana.OnCall.GetUsers.Invoke();
     /// 
     ///     // The people in the rotation, in order. Each person takes one turn.
@@ -83,16 +83,16 @@ namespace Pulumiverse.Grafana.OnCall
     ///     {
     ///         var all = values.Item1;
     ///         var invoke = values.Item2;
-    ///         return .ToDictionary(item =&gt; {
+    ///         return .ToDictionary(user =&gt; {
     ///             return invoke.Result;
-    ///         }, item =&gt; {
-    ///             var user = item.Value;
+    ///         }, user =&gt; {
     ///             return user.Id;
     ///         });
     ///     });
     /// 
-    ///     var emeaMissingEmails = emeaRotation.Where(email =&gt; !_arg0_.Result).Select(email =&gt; 
-    ///     {
+    ///     var emeaMissingEmails = emeaRotation.Where(email =&gt; {
+    ///         return !_arg0_.Result;
+    ///     }).Select(email =&gt; {
     ///         return email;
     ///     }).ToList();
     /// 
@@ -102,7 +102,7 @@ namespace Pulumiverse.Grafana.OnCall
     ///         Name = "EMEA Weekday Shift",
     ///         Type = "rolling_users",
     ///         Start = "2022-02-28T03:00:00",
-    ///         Duration = 60 * 60 * 12,
+    ///         Duration = (int)(60 * 60 * 12.0),
     ///         Frequency = "weekly",
     ///         Interval = 1,
     ///         ByDays = new[]
@@ -115,8 +115,7 @@ namespace Pulumiverse.Grafana.OnCall
     ///         },
     ///         WeekStart = "MO",
     ///         TimeZone = "UTC",
-    ///         RollingUsers = emeaRotation.Select(email =&gt; 
-    ///         {
+    ///         RollingUsers = emeaRotation.Select(email =&gt; {
     ///             return new[]
     ///             {
     ///                 Std.Lower.Invoke(new()

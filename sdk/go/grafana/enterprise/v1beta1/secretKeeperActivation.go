@@ -62,6 +62,12 @@ func (SecretKeeperActivationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*secretKeeperActivationState)(nil)).Elem()
 }
 
+// SecretKeeperActivationExists checks whether an existing SecretKeeperActivation resource with the given ID exists.
+func SecretKeeperActivationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SecretKeeperActivationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/v1beta1/secretKeeperActivation:SecretKeeperActivation", id, state, "", opts...)
+}
+
 type secretKeeperActivationArgs struct {
 	// The metadata of the resource.
 	Metadata *SecretKeeperActivationMetadata `pulumi:"metadata"`

@@ -166,6 +166,7 @@ namespace Pulumiverse.Grafana.K6
         /// <summary>
         /// Identifier of a baseline test run used for results comparison.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed in a future release.")]
         public readonly string BaselineTestRunId;
         /// <summary>
         /// The date when the load test was created.
@@ -214,7 +215,9 @@ namespace Pulumiverse.Grafana.K6
 
             string updated)
         {
+#pragma warning disable CS0618
             BaselineTestRunId = baselineTestRunId;
+#pragma warning restore CS0618
             Created = created;
             Id = id;
             K6Version = k6Version;

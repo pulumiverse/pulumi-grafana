@@ -57,6 +57,17 @@ export class PrivateDataSourceConnectNetworkToken extends pulumi.CustomResource 
         return new PrivateDataSourceConnectNetworkToken(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing PrivateDataSourceConnectNetworkToken resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PrivateDataSourceConnectNetworkTokenState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/privateDataSourceConnectNetworkToken:PrivateDataSourceConnectNetworkToken", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/privateDataSourceConnectNetworkToken:PrivateDataSourceConnectNetworkToken';
 
@@ -153,32 +164,32 @@ export interface PrivateDataSourceConnectNetworkTokenState {
     /**
      * Creation date of the private data source network token.
      */
-    createdAt?: pulumi.Input<string>;
+    createdAt?: pulumi.Input<string | undefined>;
     /**
      * Display name of the private data source network token. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Expiration date of the private data source network token. Does not expire by default.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Name of the private data source network token.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * ID of the private data source network for which to create a token.
      */
-    pdcNetworkId?: pulumi.Input<string>;
+    pdcNetworkId?: pulumi.Input<string | undefined>;
     /**
      * Region of the private data source network. Should be set to the same region as the private data source network. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
      */
-    region?: pulumi.Input<string>;
-    token?: pulumi.Input<string>;
+    region?: pulumi.Input<string | undefined>;
+    token?: pulumi.Input<string | undefined>;
     /**
      * Last update date of the private data source network token.
      */
-    updatedAt?: pulumi.Input<string>;
+    updatedAt?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -188,15 +199,15 @@ export interface PrivateDataSourceConnectNetworkTokenArgs {
     /**
      * Display name of the private data source network token. Defaults to the name.
      */
-    displayName?: pulumi.Input<string>;
+    displayName?: pulumi.Input<string | undefined>;
     /**
      * Expiration date of the private data source network token. Does not expire by default.
      */
-    expiresAt?: pulumi.Input<string>;
+    expiresAt?: pulumi.Input<string | undefined>;
     /**
      * Name of the private data source network token.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * ID of the private data source network for which to create a token.
      */

@@ -21,9 +21,9 @@ __all__ = ['NotificationsTemplateGroupArgs', 'NotificationsTemplateGroup']
 @pulumi.input_type
 class NotificationsTemplateGroupArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']] = None):
         """
         The set of arguments for constructing a NotificationsTemplateGroup resource.
 
@@ -40,47 +40,47 @@ class NotificationsTemplateGroupArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _NotificationsTemplateGroupState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']] = None):
         """
         Input properties used for looking up and filtering NotificationsTemplateGroup resources.
 
@@ -97,38 +97,38 @@ class _NotificationsTemplateGroupState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['NotificationsTemplateGroupMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['NotificationsTemplateGroupMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['NotificationsTemplateGroupOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['NotificationsTemplateGroupOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['NotificationsTemplateGroupSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['NotificationsTemplateGroupSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']]] = None,
                  __props__=None):
         """
         Manages a Grafana Alerting notification template group containing one or more notification templates.
@@ -305,9 +305,9 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -491,9 +491,9 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -516,9 +516,9 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict']]] = None) -> 'NotificationsTemplateGroup':
+            metadata: pulumi.Input[Optional[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']]] = None) -> 'NotificationsTemplateGroup':
         """
         Get an existing NotificationsTemplateGroup resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -526,9 +526,9 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -538,6 +538,18 @@ class NotificationsTemplateGroup(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return NotificationsTemplateGroup(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['NotificationsTemplateGroupMetadataArgs', 'NotificationsTemplateGroupMetadataArgsDict', 'outputs.NotificationsTemplateGroupMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['NotificationsTemplateGroupOptionsArgs', 'NotificationsTemplateGroupOptionsArgsDict', 'outputs.NotificationsTemplateGroupOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['NotificationsTemplateGroupSpecArgs', 'NotificationsTemplateGroupSpecArgsDict', 'outputs.NotificationsTemplateGroupSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

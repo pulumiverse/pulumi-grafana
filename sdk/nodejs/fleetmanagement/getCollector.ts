@@ -21,7 +21,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const test = grafana.fleetManagement.getCollector({
+ * const test = grafana.fleetmanagement.getCollector({
  *     id: "my_collector",
  * });
  * ```
@@ -85,7 +85,7 @@ export interface GetCollectorResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const test = grafana.fleetManagement.getCollector({
+ * const test = grafana.fleetmanagement.getCollector({
  *     id: "my_collector",
  * });
  * ```

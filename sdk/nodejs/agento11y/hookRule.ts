@@ -52,6 +52,17 @@ export class HookRule extends pulumi.CustomResource {
         return new HookRule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing HookRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: HookRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:agento11y/hookRule:HookRule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:agento11y/hookRule:HookRule';
 
@@ -164,47 +175,47 @@ export interface HookRuleState {
     /**
      * Action taken when the hook fails. One of `deny`, `warn`. Defaults to `deny`.
      */
-    actionOnFail?: pulumi.Input<string>;
+    actionOnFail?: pulumi.Input<string | undefined>;
     /**
      * Glob patterns of tool call names to block (for example `["delete_*"]`).
      */
-    blockedTools?: pulumi.Input<pulumi.Input<string>[]>;
+    blockedTools?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether the hook rule is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * IDs of the evaluators to run synchronously. Optional when `blockedTools` or `redact` is set.
      */
-    evaluatorIds?: pulumi.Input<pulumi.Input<string>[]>;
+    evaluatorIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Optional JSON object of match filters (for example `{"agentName":"checkout-*"}`). Omit to match everything.
      */
-    match?: pulumi.Input<string>;
+    match?: pulumi.Input<string | undefined>;
     /**
      * When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
      */
-    phase?: pulumi.Input<string>;
+    phase?: pulumi.Input<string | undefined>;
     /**
      * Evaluation priority; lower priority rules run first. Defaults to `0`.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
     /**
      * Ordered regex redaction patterns applied to request/response text.
      */
-    redacts?: pulumi.Input<pulumi.Input<inputs.agento11y.HookRuleRedact>[]>;
+    redacts?: pulumi.Input<pulumi.Input<inputs.agento11y.HookRuleRedact>[] | undefined>;
     /**
      * Tenant-unique identifier of the hook rule. Changing this forces a new resource.
      */
-    ruleId?: pulumi.Input<string>;
+    ruleId?: pulumi.Input<string | undefined>;
     /**
      * Which generations the hook applies to. One of `all`, `userVisibleTurn`, `allAssistantGenerations`, `toolCallSteps`, `erroredGenerations`. Defaults to `all`.
      */
-    selector?: pulumi.Input<string>;
+    selector?: pulumi.Input<string | undefined>;
     /**
      * When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
      */
-    shortCircuit?: pulumi.Input<boolean>;
+    shortCircuit?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -214,35 +225,35 @@ export interface HookRuleArgs {
     /**
      * Action taken when the hook fails. One of `deny`, `warn`. Defaults to `deny`.
      */
-    actionOnFail?: pulumi.Input<string>;
+    actionOnFail?: pulumi.Input<string | undefined>;
     /**
      * Glob patterns of tool call names to block (for example `["delete_*"]`).
      */
-    blockedTools?: pulumi.Input<pulumi.Input<string>[]>;
+    blockedTools?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Whether the hook rule is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * IDs of the evaluators to run synchronously. Optional when `blockedTools` or `redact` is set.
      */
-    evaluatorIds?: pulumi.Input<pulumi.Input<string>[]>;
+    evaluatorIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Optional JSON object of match filters (for example `{"agentName":"checkout-*"}`). Omit to match everything.
      */
-    match?: pulumi.Input<string>;
+    match?: pulumi.Input<string | undefined>;
     /**
      * When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
      */
-    phase?: pulumi.Input<string>;
+    phase?: pulumi.Input<string | undefined>;
     /**
      * Evaluation priority; lower priority rules run first. Defaults to `0`.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
     /**
      * Ordered regex redaction patterns applied to request/response text.
      */
-    redacts?: pulumi.Input<pulumi.Input<inputs.agento11y.HookRuleRedact>[]>;
+    redacts?: pulumi.Input<pulumi.Input<inputs.agento11y.HookRuleRedact>[] | undefined>;
     /**
      * Tenant-unique identifier of the hook rule. Changing this forces a new resource.
      */
@@ -250,9 +261,9 @@ export interface HookRuleArgs {
     /**
      * Which generations the hook applies to. One of `all`, `userVisibleTurn`, `allAssistantGenerations`, `toolCallSteps`, `erroredGenerations`. Defaults to `all`.
      */
-    selector?: pulumi.Input<string>;
+    selector?: pulumi.Input<string | undefined>;
     /**
      * When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
      */
-    shortCircuit?: pulumi.Input<boolean>;
+    shortCircuit?: pulumi.Input<boolean | undefined>;
 }

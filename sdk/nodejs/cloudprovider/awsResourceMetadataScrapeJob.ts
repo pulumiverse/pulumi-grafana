@@ -36,6 +36,17 @@ export class AwsResourceMetadataScrapeJob extends pulumi.CustomResource {
         return new AwsResourceMetadataScrapeJob(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AwsResourceMetadataScrapeJob resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AwsResourceMetadataScrapeJobState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloudProvider/awsResourceMetadataScrapeJob:AwsResourceMetadataScrapeJob", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloudProvider/awsResourceMetadataScrapeJob:AwsResourceMetadataScrapeJob';
 
@@ -133,35 +144,35 @@ export interface AwsResourceMetadataScrapeJobState {
     /**
      * The ID assigned by the Grafana Cloud Provider API to an AWS Account resource that should be associated with this Resource Metadata Scrape Job. This can be provided by the `resourceId` attribute of the `grafana.cloudProvider.AwsAccount` resource.
      */
-    awsAccountResourceId?: pulumi.Input<string>;
+    awsAccountResourceId?: pulumi.Input<string | undefined>;
     /**
      * When the AWS Resource Metadata Scrape Job is disabled, this will show the reason that it is in that state.
      */
-    disabledReason?: pulumi.Input<string>;
+    disabledReason?: pulumi.Input<string | undefined>;
     /**
      * Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
      */
-    regionsSubsetOverrides?: pulumi.Input<pulumi.Input<string>[]>;
+    regionsSubsetOverrides?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
      */
-    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AwsResourceMetadataScrapeJobService>[]>;
+    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AwsResourceMetadataScrapeJobService>[] | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
     /**
      * A set of static labels to add to all metrics exported by this scrape job.
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }
 
 /**
@@ -175,19 +186,19 @@ export interface AwsResourceMetadataScrapeJobArgs {
     /**
      * Whether the AWS Resource Metadata Scrape Job is enabled or not. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the AWS Resource Metadata Scrape Job. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * A subset of the regions that are configured in the associated AWS Account resource to apply to this scrape job. If not set or empty, all of the Account resource's regions are scraped.
      */
-    regionsSubsetOverrides?: pulumi.Input<pulumi.Input<string>[]>;
+    regionsSubsetOverrides?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * One or more configuration blocks to configure AWS services for the Resource Metadata Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
      */
-    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AwsResourceMetadataScrapeJobService>[]>;
+    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.AwsResourceMetadataScrapeJobService>[] | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
@@ -195,5 +206,5 @@ export interface AwsResourceMetadataScrapeJobArgs {
     /**
      * A set of static labels to add to all metrics exported by this scrape job.
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

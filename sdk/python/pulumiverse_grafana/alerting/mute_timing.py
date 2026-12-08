@@ -21,10 +21,10 @@ __all__ = ['MuteTimingArgs', 'MuteTiming']
 @pulumi.input_type
 class MuteTimingArgs:
     def __init__(__self__, *,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a MuteTiming resource.
 
@@ -44,60 +44,60 @@ class MuteTimingArgs:
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def intervals(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]:
+    def intervals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]:
         """
         The time intervals at which to mute notifications. Use an empty block to mute all the time.
         """
         return pulumi.get(self, "intervals")
 
     @intervals.setter
-    def intervals(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]):
+    def intervals(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]):
         pulumi.set(self, "intervals", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the mute timing.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
 
 @pulumi.input_type
 class _MuteTimingState:
     def __init__(__self__, *,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering MuteTiming resources.
 
@@ -117,50 +117,50 @@ class _MuteTimingState:
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter
-    def intervals(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]:
+    def intervals(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]:
         """
         The time intervals at which to mute notifications. Use an empty block to mute all the time.
         """
         return pulumi.get(self, "intervals")
 
     @intervals.setter
-    def intervals(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]):
+    def intervals(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['MuteTimingIntervalArgs']]]]):
         pulumi.set(self, "intervals", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the mute timing.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
 
@@ -170,10 +170,10 @@ class MuteTiming(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages Grafana Alerting mute timings.
@@ -229,7 +229,7 @@ class MuteTiming(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
@@ -305,10 +305,10 @@ class MuteTiming(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -334,10 +334,10 @@ class MuteTiming(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-            intervals: Optional[pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict']]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None) -> 'MuteTiming':
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'MuteTiming':
         """
         Get an existing MuteTiming resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -346,7 +346,7 @@ class MuteTiming(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
@@ -359,6 +359,20 @@ class MuteTiming(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["org_id"] = org_id
         return MuteTiming(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            intervals: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["disableProvenance"] = disable_provenance
+        __props__["intervals"] = intervals
+        __props__["name"] = name
+        __props__["orgId"] = org_id
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/muteTiming:MuteTiming', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")

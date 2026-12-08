@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Sets the global notification policy for Grafana.
  *
- * !> This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
+ * > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
  *
  * * Official documentation
  * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
@@ -123,6 +123,17 @@ export class NotificationPolicy extends pulumi.CustomResource {
         return new NotificationPolicy(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NotificationPolicy resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: NotificationPolicyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/notificationPolicy:NotificationPolicy", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/notificationPolicy:NotificationPolicy';
 
@@ -222,35 +233,35 @@ export interface NotificationPolicyState {
     /**
      * The default contact point to route all unmatched notifications to.
      */
-    contactPoint?: pulumi.Input<string>;
+    contactPoint?: pulumi.Input<string | undefined>;
     /**
      * Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
      */
-    groupBies?: pulumi.Input<pulumi.Input<string>[]>;
+    groupBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Minimum time interval between two notifications for the same group. Default is 5 minutes.
      */
-    groupInterval?: pulumi.Input<string>;
+    groupInterval?: pulumi.Input<string | undefined>;
     /**
      * Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
      */
-    groupWait?: pulumi.Input<string>;
+    groupWait?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Routing rules for specific label sets.
      */
-    policies?: pulumi.Input<pulumi.Input<inputs.alerting.NotificationPolicyPolicy>[]>;
+    policies?: pulumi.Input<pulumi.Input<inputs.alerting.NotificationPolicyPolicy>[] | undefined>;
     /**
      * Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
      */
-    repeatInterval?: pulumi.Input<string>;
+    repeatInterval?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -264,7 +275,7 @@ export interface NotificationPolicyArgs {
     /**
      * Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
      */
@@ -272,21 +283,21 @@ export interface NotificationPolicyArgs {
     /**
      * Minimum time interval between two notifications for the same group. Default is 5 minutes.
      */
-    groupInterval?: pulumi.Input<string>;
+    groupInterval?: pulumi.Input<string | undefined>;
     /**
      * Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
      */
-    groupWait?: pulumi.Input<string>;
+    groupWait?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Routing rules for specific label sets.
      */
-    policies?: pulumi.Input<pulumi.Input<inputs.alerting.NotificationPolicyPolicy>[]>;
+    policies?: pulumi.Input<pulumi.Input<inputs.alerting.NotificationPolicyPolicy>[] | undefined>;
     /**
      * Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
      */
-    repeatInterval?: pulumi.Input<string>;
+    repeatInterval?: pulumi.Input<string | undefined>;
 }

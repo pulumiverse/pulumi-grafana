@@ -7,6 +7,30 @@ import * as utilities from "../utilities";
 /**
  * ## Example Usage
  *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = new grafana.frontendobservability.App("test-app", {
+ *     stackId: output(teststack.then(teststack => teststack.id)).apply(x =>Number(x)),
+ *     name: "test-app",
+ *     allowedOrigins: ["https://grafana.com"],
+ *     extraLogAttributes: {
+ *         terraform: "true",
+ *     },
+ *     settings: {
+ *         combineLabData: "1",
+ *         "geolocation.enabled": "1",
+ *         "geolocation.level": "3",
+ *         "geolocation.country_denylist": "DE,GR",
+ *         "page_id_parsing.enabled": "0",
+ *     },
+ * });
+ * ```
+ *
  * ## Import
  *
  * ```sh
@@ -25,6 +49,17 @@ export class App extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: AppState, opts?: pulumi.CustomResourceOptions): App {
         return new App(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing App resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AppState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:frontendObservability/app:App", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -118,27 +153,27 @@ export interface AppState {
     /**
      * A list of allowed origins for CORS.
      */
-    allowedOrigins?: pulumi.Input<pulumi.Input<string>[]>;
+    allowedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
      */
-    collectorEndpoint?: pulumi.Input<string>;
+    collectorEndpoint?: pulumi.Input<string | undefined>;
     /**
      * The extra attributes to append in each signal.
      */
-    extraLogAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    extraLogAttributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The name of Frontend Observability App. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*&#47;edit`); set it to `0` to keep the raw path for every page.
      */
-    settings?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    settings?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */
-    stackId?: pulumi.Input<number>;
+    stackId?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -156,7 +191,7 @@ export interface AppArgs {
     /**
      * The name of Frontend Observability App. Part of the Terraform Resource ID.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*&#47;edit`); set it to `0` to keep the raw path for every page.
      */

@@ -51,7 +51,7 @@ import (
 //				Manifest: pulumi.Any(map[string]interface{}{
 //					"apiVersion": "provisioning.grafana.app/v1beta1",
 //					"kind":       "Repository",
-//					"metadata": map[string]interface{}{
+//					"metadata": map[string]string{
 //						"name": "platform-repo",
 //					},
 //					"spec": map[string]interface{}{
@@ -184,6 +184,12 @@ type GenericResourceState struct {
 
 func (GenericResourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*genericResourceState)(nil)).Elem()
+}
+
+// GenericResourceExists checks whether an existing GenericResource resource with the given ID exists.
+func GenericResourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GenericResourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:apps/genericResource:GenericResource", id, state, "", opts...)
 }
 
 type genericResourceArgs struct {

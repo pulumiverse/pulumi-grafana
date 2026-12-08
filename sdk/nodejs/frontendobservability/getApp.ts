@@ -6,6 +6,19 @@ import * as utilities from "../utilities";
 
 /**
  * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = teststack.then(teststack => grafana.frontendobservability.getApp({
+ *     stackId: Number(teststack.id),
+ *     name: "test-app",
+ * }));
+ * ```
  */
 export function getApp(args: GetAppArgs, opts?: pulumi.InvokeOptions): Promise<GetAppResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -64,6 +77,19 @@ export interface GetAppResult {
 }
 /**
  * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = teststack.then(teststack => grafana.frontendobservability.getApp({
+ *     stackId: Number(teststack.id),
+ *     name: "test-app",
+ * }));
+ * ```
  */
 export function getAppOutput(args: GetAppOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAppResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

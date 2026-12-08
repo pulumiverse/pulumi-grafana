@@ -23,12 +23,12 @@ class NotificationPolicyArgs:
     def __init__(__self__, *,
                  contact_point: pulumi.Input[_builtins.str],
                  group_bies: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 policies: Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 policies: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a NotificationPolicy resource.
 
@@ -82,88 +82,88 @@ class NotificationPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter(name="groupInterval")
-    def group_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval between two notifications for the same group. Default is 5 minutes.
         """
         return pulumi.get(self, "group_interval")
 
     @group_interval.setter
-    def group_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="groupWait")
-    def group_wait(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
         """
         return pulumi.get(self, "group_wait")
 
     @group_wait.setter
-    def group_wait(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_wait", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def policies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]:
+    def policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]:
         """
         Routing rules for specific label sets.
         """
         return pulumi.get(self, "policies")
 
     @policies.setter
-    def policies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]):
+    def policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]):
         pulumi.set(self, "policies", value)
 
     @_builtins.property
     @pulumi.getter(name="repeatInterval")
-    def repeat_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
         """
         return pulumi.get(self, "repeat_interval")
 
     @repeat_interval.setter
-    def repeat_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repeat_interval", value)
 
 
 @pulumi.input_type
 class _NotificationPolicyState:
     def __init__(__self__, *,
-                 contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 policies: Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 policies: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering NotificationPolicy resources.
 
@@ -195,98 +195,98 @@ class _NotificationPolicyState:
 
     @_builtins.property
     @pulumi.getter(name="contactPoint")
-    def contact_point(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def contact_point(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The default contact point to route all unmatched notifications to.
         """
         return pulumi.get(self, "contact_point")
 
     @contact_point.setter
-    def contact_point(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def contact_point(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "contact_point", value)
 
     @_builtins.property
     @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
     @disable_provenance.setter
-    def disable_provenance(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_provenance", value)
 
     @_builtins.property
     @pulumi.getter(name="groupBies")
-    def group_bies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def group_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
         """
         return pulumi.get(self, "group_bies")
 
     @group_bies.setter
-    def group_bies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def group_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "group_bies", value)
 
     @_builtins.property
     @pulumi.getter(name="groupInterval")
-    def group_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval between two notifications for the same group. Default is 5 minutes.
         """
         return pulumi.get(self, "group_interval")
 
     @group_interval.setter
-    def group_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="groupWait")
-    def group_wait(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
         """
         return pulumi.get(self, "group_wait")
 
     @group_wait.setter
-    def group_wait(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group_wait", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def policies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]:
+    def policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]:
         """
         Routing rules for specific label sets.
         """
         return pulumi.get(self, "policies")
 
     @policies.setter
-    def policies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]):
+    def policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationPolicyPolicyArgs']]]]):
         pulumi.set(self, "policies", value)
 
     @_builtins.property
     @pulumi.getter(name="repeatInterval")
-    def repeat_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
         """
         return pulumi.get(self, "repeat_interval")
 
     @repeat_interval.setter
-    def repeat_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repeat_interval", value)
 
 
@@ -296,19 +296,19 @@ class NotificationPolicy(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 policies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict']]]]] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None,
+                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]]] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Sets the global notification policy for Grafana.
 
-        !> This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
+        > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
 
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
@@ -413,7 +413,7 @@ class NotificationPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict']]]] policies: Routing rules for specific label sets.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]] policies: Routing rules for specific label sets.
         :param pulumi.Input[_builtins.str] repeat_interval: Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
         """
         ...
@@ -425,7 +425,7 @@ class NotificationPolicy(pulumi.CustomResource):
         """
         Sets the global notification policy for Grafana.
 
-        !> This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
+        > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
 
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
@@ -537,14 +537,14 @@ class NotificationPolicy(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-                 group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 policies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict']]]]] = None,
-                 repeat_interval: Optional[pulumi.Input[_builtins.str]] = None,
+                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]]] = None,
+                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -578,14 +578,14 @@ class NotificationPolicy(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            contact_point: Optional[pulumi.Input[_builtins.str]] = None,
-            disable_provenance: Optional[pulumi.Input[_builtins.bool]] = None,
-            group_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            group_interval: Optional[pulumi.Input[_builtins.str]] = None,
-            group_wait: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            policies: Optional[pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict']]]]] = None,
-            repeat_interval: Optional[pulumi.Input[_builtins.str]] = None) -> 'NotificationPolicy':
+            contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+            group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]]] = None,
+            repeat_interval: pulumi.Input[Optional[_builtins.str]] = None) -> 'NotificationPolicy':
         """
         Get an existing NotificationPolicy resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -599,7 +599,7 @@ class NotificationPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict']]]] policies: Routing rules for specific label sets.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]] policies: Routing rules for specific label sets.
         :param pulumi.Input[_builtins.str] repeat_interval: Minimum time interval for re-sending a notification if an alert is still firing. Default is 4 hours.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -615,6 +615,28 @@ class NotificationPolicy(pulumi.CustomResource):
         __props__.__dict__["policies"] = policies
         __props__.__dict__["repeat_interval"] = repeat_interval
         return NotificationPolicy(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            contact_point: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
+            group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            group_interval: pulumi.Input[Optional[_builtins.str]] = None,
+            group_wait: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotificationPolicyPolicyArgs', 'NotificationPolicyPolicyArgsDict', 'outputs.NotificationPolicyPolicy']]]]] = None,
+            repeat_interval: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["contactPoint"] = contact_point
+        __props__["disableProvenance"] = disable_provenance
+        __props__["groupBies"] = group_bies
+        __props__["groupInterval"] = group_interval
+        __props__["groupWait"] = group_wait
+        __props__["orgId"] = org_id
+        __props__["policies"] = policies
+        __props__["repeatInterval"] = repeat_interval
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/notificationPolicy:NotificationPolicy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="contactPoint")

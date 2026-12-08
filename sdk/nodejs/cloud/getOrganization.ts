@@ -114,9 +114,9 @@ export interface GetOrganizationOutputArgs {
     /**
      * The organization ID.
      */
-    id?: pulumi.Input<string>;
+    id?: pulumi.Input<string | undefined>;
     /**
      * The organization slug.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
 }

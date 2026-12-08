@@ -60,8 +60,8 @@ class CheckAlertsArgs:
 @pulumi.input_type
 class _CheckAlertsState:
     def __init__(__self__, *,
-                 alerts: Optional[pulumi.Input[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]] = None,
-                 check_id: Optional[pulumi.Input[_builtins.int]] = None):
+                 alerts: pulumi.Input[Optional[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]] = None,
+                 check_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering CheckAlerts resources.
 
@@ -75,26 +75,26 @@ class _CheckAlertsState:
 
     @_builtins.property
     @pulumi.getter
-    def alerts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]]:
+    def alerts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]]:
         """
         List of alerts for the check.
         """
         return pulumi.get(self, "alerts")
 
     @alerts.setter
-    def alerts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]]):
+    def alerts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CheckAlertsAlertArgs']]]]):
         pulumi.set(self, "alerts", value)
 
     @_builtins.property
     @pulumi.getter(name="checkId")
-    def check_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def check_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The ID of the check to manage alerts for.
         """
         return pulumi.get(self, "check_id")
 
     @check_id.setter
-    def check_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def check_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "check_id", value)
 
 
@@ -104,8 +104,8 @@ class CheckAlerts(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict']]]]] = None,
-                 check_id: Optional[pulumi.Input[_builtins.int]] = None,
+                 alerts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]]] = None,
+                 check_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages alerts for a check in Grafana Synthetic Monitoring.
@@ -131,23 +131,23 @@ class CheckAlerts(pulumi.CustomResource):
                 },
             })
         main_check_alerts = grafana.syntheticmonitoring.CheckAlerts("main",
-            check_id=main.id,
+            check_id=main.id.apply(lambda x: int(x)),
             alerts=[
                 {
                     "name": "ProbeFailedExecutionsTooHigh",
-                    "threshold": 1,
+                    "threshold": float(1),
                     "period": "15m",
                     "runbook_url": "",
                 },
                 {
                     "name": "TLSTargetCertificateCloseToExpiring",
-                    "threshold": 14,
+                    "threshold": float(14),
                     "period": "",
                     "runbook_url": "",
                 },
                 {
                     "name": "HTTPRequestDurationTooHighAvg",
-                    "threshold": 5000,
+                    "threshold": float(5000),
                     "period": "10m",
                     "runbook_url": "https://wiki.company.com/runbooks/http-duration",
                 },
@@ -163,7 +163,7 @@ class CheckAlerts(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict']]]] alerts: List of alerts for the check.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]] alerts: List of alerts for the check.
         :param pulumi.Input[_builtins.int] check_id: The ID of the check to manage alerts for.
         """
         ...
@@ -196,23 +196,23 @@ class CheckAlerts(pulumi.CustomResource):
                 },
             })
         main_check_alerts = grafana.syntheticmonitoring.CheckAlerts("main",
-            check_id=main.id,
+            check_id=main.id.apply(lambda x: int(x)),
             alerts=[
                 {
                     "name": "ProbeFailedExecutionsTooHigh",
-                    "threshold": 1,
+                    "threshold": float(1),
                     "period": "15m",
                     "runbook_url": "",
                 },
                 {
                     "name": "TLSTargetCertificateCloseToExpiring",
-                    "threshold": 14,
+                    "threshold": float(14),
                     "period": "",
                     "runbook_url": "",
                 },
                 {
                     "name": "HTTPRequestDurationTooHighAvg",
-                    "threshold": 5000,
+                    "threshold": float(5000),
                     "period": "10m",
                     "runbook_url": "https://wiki.company.com/runbooks/http-duration",
                 },
@@ -241,8 +241,8 @@ class CheckAlerts(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict']]]]] = None,
-                 check_id: Optional[pulumi.Input[_builtins.int]] = None,
+                 alerts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]]] = None,
+                 check_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -268,8 +268,8 @@ class CheckAlerts(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alerts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict']]]]] = None,
-            check_id: Optional[pulumi.Input[_builtins.int]] = None) -> 'CheckAlerts':
+            alerts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]]] = None,
+            check_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'CheckAlerts':
         """
         Get an existing CheckAlerts resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -277,7 +277,7 @@ class CheckAlerts(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict']]]] alerts: List of alerts for the check.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]] alerts: List of alerts for the check.
         :param pulumi.Input[_builtins.int] check_id: The ID of the check to manage alerts for.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -287,6 +287,16 @@ class CheckAlerts(pulumi.CustomResource):
         __props__.__dict__["alerts"] = alerts
         __props__.__dict__["check_id"] = check_id
         return CheckAlerts(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alerts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CheckAlertsAlertArgs', 'CheckAlertsAlertArgsDict', 'outputs.CheckAlertsAlert']]]]] = None,
+            check_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alerts"] = alerts
+        __props__["checkId"] = check_id
+        return pulumi.runtime.exists_resource(None, 'grafana:syntheticMonitoring/checkAlerts:CheckAlerts', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

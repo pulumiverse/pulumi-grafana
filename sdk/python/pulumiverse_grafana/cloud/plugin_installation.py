@@ -21,7 +21,7 @@ class PluginInstallationArgs:
     def __init__(__self__, *,
                  slug: pulumi.Input[_builtins.str],
                  stack_slug: pulumi.Input[_builtins.str],
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PluginInstallation resource.
 
@@ -60,23 +60,23 @@ class PluginInstallationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 @pulumi.input_type
 class _PluginInstallationState:
     def __init__(__self__, *,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering PluginInstallation resources.
 
@@ -93,38 +93,38 @@ class _PluginInstallationState:
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slug of the plugin to be installed.
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
     @_builtins.property
     @pulumi.getter(name="stackSlug")
-    def stack_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The stack id to which the plugin should be installed.
         """
         return pulumi.get(self, "stack_slug")
 
     @stack_slug.setter
-    def stack_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
@@ -134,9 +134,9 @@ class PluginInstallation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages Grafana Cloud Plugin Installations.
@@ -225,9 +225,9 @@ class PluginInstallation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -254,9 +254,9 @@ class PluginInstallation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            slug: Optional[pulumi.Input[_builtins.str]] = None,
-            stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
-            version: Optional[pulumi.Input[_builtins.str]] = None) -> 'PluginInstallation':
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            version: pulumi.Input[Optional[_builtins.str]] = None) -> 'PluginInstallation':
         """
         Get an existing PluginInstallation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -276,6 +276,18 @@ class PluginInstallation(pulumi.CustomResource):
         __props__.__dict__["stack_slug"] = stack_slug
         __props__.__dict__["version"] = version
         return PluginInstallation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
+            version: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["slug"] = slug
+        __props__["stackSlug"] = stack_slug
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/pluginInstallation:PluginInstallation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

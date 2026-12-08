@@ -127,6 +127,17 @@ export class LogConfig extends pulumi.CustomResource {
         return new LogConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing LogConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: LogConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/logConfig:LogConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/logConfig:LogConfig';
 
@@ -233,39 +244,39 @@ export interface LogConfigState {
     /**
      * DataSource to be queried (e.g., a Loki instance).
      */
-    dataSourceUid?: pulumi.Input<string>;
+    dataSourceUid?: pulumi.Input<string | undefined>;
     /**
      * Is it the default config, therefore undeletable?
      */
-    defaultConfig?: pulumi.Input<boolean>;
+    defaultConfig?: pulumi.Input<boolean | undefined>;
     /**
      * Mapping of entity properties to log labels.
      */
-    entityPropertyToLogLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToLogLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Error label to filter logs.
      */
-    errorLabel?: pulumi.Input<string>;
+    errorLabel?: pulumi.Input<string | undefined>;
     /**
      * Filter logs by span ID.
      */
-    filterBySpanId?: pulumi.Input<boolean>;
+    filterBySpanId?: pulumi.Input<boolean | undefined>;
     /**
      * Filter logs by trace ID.
      */
-    filterByTraceId?: pulumi.Input<boolean>;
+    filterByTraceId?: pulumi.Input<boolean | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.LogConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.LogConfigMatch>[] | undefined>;
     /**
      * The name of the log configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the log configuration. A lower number means a higher priority.
      */
-    priority?: pulumi.Input<number>;
+    priority?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -283,27 +294,27 @@ export interface LogConfigArgs {
     /**
      * Mapping of entity properties to log labels.
      */
-    entityPropertyToLogLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    entityPropertyToLogLabelMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Error label to filter logs.
      */
-    errorLabel?: pulumi.Input<string>;
+    errorLabel?: pulumi.Input<string | undefined>;
     /**
      * Filter logs by span ID.
      */
-    filterBySpanId?: pulumi.Input<boolean>;
+    filterBySpanId?: pulumi.Input<boolean | undefined>;
     /**
      * Filter logs by trace ID.
      */
-    filterByTraceId?: pulumi.Input<boolean>;
+    filterByTraceId?: pulumi.Input<boolean | undefined>;
     /**
      * List of match rules for entity properties.
      */
-    matches?: pulumi.Input<pulumi.Input<inputs.assert.LogConfigMatch>[]>;
+    matches?: pulumi.Input<pulumi.Input<inputs.assert.LogConfigMatch>[] | undefined>;
     /**
      * The name of the log configuration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Priority of the log configuration. A lower number means a higher priority.
      */

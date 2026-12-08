@@ -365,6 +365,12 @@ func (PromRuleFileState) ElementType() reflect.Type {
 	return reflect.TypeOf((*promRuleFileState)(nil)).Elem()
 }
 
+// PromRuleFileExists checks whether an existing PromRuleFile resource with the given ID exists.
+func PromRuleFileExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PromRuleFileState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/promRuleFile:PromRuleFile", id, state, "", opts...)
+}
+
 type promRuleFileArgs struct {
 	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active *bool `pulumi:"active"`

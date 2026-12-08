@@ -22,11 +22,11 @@ class ProbeArgs:
                  latitude: pulumi.Input[_builtins.float],
                  longitude: pulumi.Input[_builtins.float],
                  region: pulumi.Input[_builtins.str],
-                 disable_browser_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 disable_scripted_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 public: Optional[pulumi.Input[_builtins.bool]] = None):
+                 disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 public: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a Probe resource.
 
@@ -91,78 +91,78 @@ class ProbeArgs:
 
     @_builtins.property
     @pulumi.getter(name="disableBrowserChecks")
-    def disable_browser_checks(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_browser_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Disables browser checks for this probe. Defaults to `false`.
         """
         return pulumi.get(self, "disable_browser_checks")
 
     @disable_browser_checks.setter
-    def disable_browser_checks(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_browser_checks(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_browser_checks", value)
 
     @_builtins.property
     @pulumi.getter(name="disableScriptedChecks")
-    def disable_scripted_checks(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_scripted_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Disables scripted checks for this probe. Defaults to `false`.
         """
         return pulumi.get(self, "disable_scripted_checks")
 
     @disable_scripted_checks.setter
-    def disable_scripted_checks(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_scripted_checks(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_scripted_checks", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the probe.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def public(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
         """
         return pulumi.get(self, "public")
 
     @public.setter
-    def public(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "public", value)
 
 
 @pulumi.input_type
 class _ProbeState:
     def __init__(__self__, *,
-                 auth_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 disable_browser_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 disable_scripted_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 latitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 longitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 public: Optional[pulumi.Input[_builtins.bool]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
-                 tenant_id: Optional[pulumi.Input[_builtins.int]] = None):
+                 auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 latitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 longitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 tenant_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering Probe resources.
 
@@ -200,122 +200,122 @@ class _ProbeState:
 
     @_builtins.property
     @pulumi.getter(name="authToken")
-    def auth_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def auth_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
         """
         return pulumi.get(self, "auth_token")
 
     @auth_token.setter
-    def auth_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def auth_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "auth_token", value)
 
     @_builtins.property
     @pulumi.getter(name="disableBrowserChecks")
-    def disable_browser_checks(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_browser_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Disables browser checks for this probe. Defaults to `false`.
         """
         return pulumi.get(self, "disable_browser_checks")
 
     @disable_browser_checks.setter
-    def disable_browser_checks(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_browser_checks(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_browser_checks", value)
 
     @_builtins.property
     @pulumi.getter(name="disableScriptedChecks")
-    def disable_scripted_checks(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disable_scripted_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Disables scripted checks for this probe. Defaults to `false`.
         """
         return pulumi.get(self, "disable_scripted_checks")
 
     @disable_scripted_checks.setter
-    def disable_scripted_checks(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disable_scripted_checks(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disable_scripted_checks", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def latitude(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def latitude(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Latitude coordinates.
         """
         return pulumi.get(self, "latitude")
 
     @latitude.setter
-    def latitude(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def latitude(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "latitude", value)
 
     @_builtins.property
     @pulumi.getter
-    def longitude(self) -> Optional[pulumi.Input[_builtins.float]]:
+    def longitude(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Longitude coordinates.
         """
         return pulumi.get(self, "longitude")
 
     @longitude.setter
-    def longitude(self, value: Optional[pulumi.Input[_builtins.float]]):
+    def longitude(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "longitude", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the probe.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def public(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
         """
         return pulumi.get(self, "public")
 
     @public.setter
-    def public(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def public(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "public", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the probe.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
-    def tenant_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def tenant_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The tenant ID of the probe.
         """
         return pulumi.get(self, "tenant_id")
 
     @tenant_id.setter
-    def tenant_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def tenant_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "tenant_id", value)
 
 
@@ -325,14 +325,14 @@ class Probe(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disable_browser_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 disable_scripted_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 latitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 longitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 public: Optional[pulumi.Input[_builtins.bool]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
+                 disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 latitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 longitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Besides the public probes run by Grafana Labs, you can also install your
@@ -430,14 +430,14 @@ class Probe(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 disable_browser_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 disable_scripted_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 latitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 longitude: Optional[pulumi.Input[_builtins.float]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 public: Optional[pulumi.Input[_builtins.bool]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
+                 disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 latitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 longitude: pulumi.Input[Optional[_builtins.float]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 public: pulumi.Input[Optional[_builtins.bool]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -475,16 +475,16 @@ class Probe(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            auth_token: Optional[pulumi.Input[_builtins.str]] = None,
-            disable_browser_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-            disable_scripted_checks: Optional[pulumi.Input[_builtins.bool]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            latitude: Optional[pulumi.Input[_builtins.float]] = None,
-            longitude: Optional[pulumi.Input[_builtins.float]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            public: Optional[pulumi.Input[_builtins.bool]] = None,
-            region: Optional[pulumi.Input[_builtins.str]] = None,
-            tenant_id: Optional[pulumi.Input[_builtins.int]] = None) -> 'Probe':
+            auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+            disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            latitude: pulumi.Input[Optional[_builtins.float]] = None,
+            longitude: pulumi.Input[Optional[_builtins.float]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            public: pulumi.Input[Optional[_builtins.bool]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'Probe':
         """
         Get an existing Probe resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -518,6 +518,32 @@ class Probe(pulumi.CustomResource):
         __props__.__dict__["region"] = region
         __props__.__dict__["tenant_id"] = tenant_id
         return Probe(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            auth_token: pulumi.Input[Optional[_builtins.str]] = None,
+            disable_browser_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+            disable_scripted_checks: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            latitude: pulumi.Input[Optional[_builtins.float]] = None,
+            longitude: pulumi.Input[Optional[_builtins.float]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            public: pulumi.Input[Optional[_builtins.bool]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            tenant_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["authToken"] = auth_token
+        __props__["disableBrowserChecks"] = disable_browser_checks
+        __props__["disableScriptedChecks"] = disable_scripted_checks
+        __props__["labels"] = labels
+        __props__["latitude"] = latitude
+        __props__["longitude"] = longitude
+        __props__["name"] = name
+        __props__["public"] = public
+        __props__["region"] = region
+        __props__["tenantId"] = tenant_id
+        return pulumi.runtime.exists_resource(None, 'grafana:syntheticMonitoring/probe:Probe', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="authToken")

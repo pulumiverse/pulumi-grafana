@@ -72,14 +72,14 @@ class AccessPolicyRealmArgsDict(TypedDict):
     """
     Whether a policy applies to a Cloud org or a specific stack. Should be one of `org` or `stack`.
     """
-    label_policies: NotRequired[pulumi.Input[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgsDict']]]]
+    label_policies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgsDict']]]]]
 
 @pulumi.input_type
 class AccessPolicyRealmArgs:
     def __init__(__self__, *,
                  identifier: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 label_policies: Optional[pulumi.Input[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]] = None):
+                 label_policies: pulumi.Input[Optional[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] identifier: The identifier of the org or stack. For orgs, this is the slug, for stacks, this is the stack ID.
         :param pulumi.Input[_builtins.str] type: Whether a policy applies to a Cloud org or a specific stack. Should be one of `org` or `stack`.
@@ -115,11 +115,11 @@ class AccessPolicyRealmArgs:
 
     @_builtins.property
     @pulumi.getter(name="labelPolicies")
-    def label_policies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]]:
+    def label_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]]:
         return pulumi.get(self, "label_policies")
 
     @label_policies.setter
-    def label_policies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]]):
+    def label_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AccessPolicyRealmLabelPolicyArgs']]]]):
         pulumi.set(self, "label_policies", value)
 
 
@@ -156,27 +156,27 @@ class ProductActivationAppO11yConfigV1Alpha1MetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -185,12 +185,12 @@ class ProductActivationAppO11yConfigV1Alpha1MetadataArgsDict(TypedDict):
 class ProductActivationAppO11yConfigV1Alpha1MetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -228,83 +228,83 @@ class ProductActivationAppO11yConfigV1Alpha1MetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class ProductActivationAppO11yConfigV1Alpha1OptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -312,8 +312,8 @@ class ProductActivationAppO11yConfigV1Alpha1OptionsArgsDict(TypedDict):
 @pulumi.input_type
 class ProductActivationAppO11yConfigV1Alpha1OptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -325,26 +325,26 @@ class ProductActivationAppO11yConfigV1Alpha1OptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -381,27 +381,27 @@ class ProductActivationK8sO11yConfigV1Alpha1MetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -410,12 +410,12 @@ class ProductActivationK8sO11yConfigV1Alpha1MetadataArgsDict(TypedDict):
 class ProductActivationK8sO11yConfigV1Alpha1MetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -453,83 +453,83 @@ class ProductActivationK8sO11yConfigV1Alpha1MetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class ProductActivationK8sO11yConfigV1Alpha1OptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -537,8 +537,8 @@ class ProductActivationK8sO11yConfigV1Alpha1OptionsArgsDict(TypedDict):
 @pulumi.input_type
 class ProductActivationK8sO11yConfigV1Alpha1OptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -550,26 +550,26 @@ class ProductActivationK8sO11yConfigV1Alpha1OptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 

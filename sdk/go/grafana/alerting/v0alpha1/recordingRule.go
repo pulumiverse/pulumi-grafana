@@ -51,7 +51,7 @@ import (
 //					"refId":         "A",
 //				},
 //				"datasource_uid": "ds_uid",
-//				"relative_time_range": map[string]interface{}{
+//				"relative_time_range": map[string]string{
 //					"from": "600s",
 //					"to":   "0s",
 //				},
@@ -74,7 +74,7 @@ import (
 //					},
 //					Paused: pulumi.Bool(true),
 //					Expressions: pulumi.StringMap{
-//						"A": pulumi.String(pulumi.String(json0)),
+//						"A": pulumi.String(json0),
 //					},
 //					TargetDatasourceUid: pulumi.String("target_ds_uid"),
 //					Metric:              pulumi.String("tf-metric"),
@@ -159,6 +159,12 @@ type RecordingRuleState struct {
 
 func (RecordingRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*recordingRuleState)(nil)).Elem()
+}
+
+// RecordingRuleExists checks whether an existing RecordingRule resource with the given ID exists.
+func RecordingRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RecordingRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v0alpha1/recordingRule:RecordingRule", id, state, "", opts...)
 }
 
 type recordingRuleArgs struct {

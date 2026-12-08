@@ -146,31 +146,18 @@ def get_dashboards(folder_uids: Optional[Sequence[_builtins.str]] = None,
             "title": "data_source_dashboards 2",
             "tags": ["prod"],
         }))
-    tags = pulumi.Output.all(
-        id=test.id,
-        invoke=std.jsondecode_output(input=data_source_dashboards1.config_json)
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        tags=resolved_outputs['invoke'].result["tags"]))
-
-    folder_uids = pulumi.Output.all(
-        id=test.id,
-        folder=data_source_dashboards1.folder
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        folder_uids=[resolved_outputs['folder']]))
-
-    folder_uids_tags = pulumi.Output.all(
-        id=test.id,
-        folder=data_source_dashboards1.folder,
-        invoke=std.jsondecode_output(input=data_source_dashboards1.config_json)
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        folder_uids=[resolved_outputs['folder']],
-        tags=resolved_outputs['invoke'].result["tags"]))
-
+    tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    folder_uids = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder])
+    folder_uids_tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder],
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
     # use depends_on to wait for dashboard resource to be created before searching
     all = grafana.oss.get_dashboards_output(org_id=test.id)
     # get only one result
-    limit_one = test.id.apply(lambda id: grafana.oss.get_dashboards_output(org_id=id,
-        limit=1))
+    limit_one = grafana.oss.get_dashboards_output(org_id=test.id,
+        limit=1)
     # The dashboards are not in the default org so this should return an empty list
     wrong_org = grafana.oss.get_dashboards()
     ```
@@ -196,10 +183,10 @@ def get_dashboards(folder_uids: Optional[Sequence[_builtins.str]] = None,
         limit=pulumi.get(__ret__, 'limit'),
         org_id=pulumi.get(__ret__, 'org_id'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_dashboards_output(folder_uids: Optional[pulumi.Input[Optional[Sequence[_builtins.str]]]] = None,
-                          limit: Optional[pulumi.Input[Optional[_builtins.int]]] = None,
-                          org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                          tags: Optional[pulumi.Input[Optional[Sequence[_builtins.str]]]] = None,
+def get_dashboards_output(folder_uids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                          limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                          org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardsResult]:
     """
     Datasource for retrieving all dashboards. Specify list of folder IDs to search in for dashboards.
@@ -235,31 +222,18 @@ def get_dashboards_output(folder_uids: Optional[pulumi.Input[Optional[Sequence[_
             "title": "data_source_dashboards 2",
             "tags": ["prod"],
         }))
-    tags = pulumi.Output.all(
-        id=test.id,
-        invoke=std.jsondecode_output(input=data_source_dashboards1.config_json)
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        tags=resolved_outputs['invoke'].result["tags"]))
-
-    folder_uids = pulumi.Output.all(
-        id=test.id,
-        folder=data_source_dashboards1.folder
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        folder_uids=[resolved_outputs['folder']]))
-
-    folder_uids_tags = pulumi.Output.all(
-        id=test.id,
-        folder=data_source_dashboards1.folder,
-        invoke=std.jsondecode_output(input=data_source_dashboards1.config_json)
-    ).apply(lambda resolved_outputs: grafana.oss.get_dashboards_output(org_id=resolved_outputs['id'],
-        folder_uids=[resolved_outputs['folder']],
-        tags=resolved_outputs['invoke'].result["tags"]))
-
+    tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    folder_uids = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder])
+    folder_uids_tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder],
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
     # use depends_on to wait for dashboard resource to be created before searching
     all = grafana.oss.get_dashboards_output(org_id=test.id)
     # get only one result
-    limit_one = test.id.apply(lambda id: grafana.oss.get_dashboards_output(org_id=id,
-        limit=1))
+    limit_one = grafana.oss.get_dashboards_output(org_id=test.id,
+        limit=1)
     # The dashboards are not in the default org so this should return an empty list
     wrong_org = grafana.oss.get_dashboards()
     ```

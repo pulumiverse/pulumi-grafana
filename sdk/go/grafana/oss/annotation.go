@@ -144,6 +144,12 @@ func (AnnotationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*annotationState)(nil)).Elem()
 }
 
+// AnnotationExists checks whether an existing Annotation resource with the given ID exists.
+func AnnotationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AnnotationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/annotation:Annotation", id, state, "", opts...)
+}
+
 type annotationArgs struct {
 	// The UID of the dashboard on which to create the annotation.
 	DashboardUid *string `pulumi:"dashboardUid"`

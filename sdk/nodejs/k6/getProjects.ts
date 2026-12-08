@@ -83,5 +83,5 @@ export interface GetProjectsOutputArgs {
     /**
      * Human-friendly identifier of the project.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

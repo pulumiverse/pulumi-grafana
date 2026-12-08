@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * ```
  */
 export function getProbes(args?: GetProbesArgs, opts?: pulumi.InvokeOptions): Promise<GetProbesResult> {
@@ -60,7 +60,7 @@ export interface GetProbesResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * ```
  */
 export function getProbesOutput(args?: GetProbesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProbesResult> {
@@ -78,5 +78,5 @@ export interface GetProbesOutputArgs {
     /**
      * If true, only probes that are not deprecated will be returned. Defaults to `true`.
      */
-    filterDeprecated?: pulumi.Input<boolean>;
+    filterDeprecated?: pulumi.Input<boolean | undefined>;
 }

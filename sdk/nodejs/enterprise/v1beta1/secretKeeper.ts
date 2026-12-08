@@ -23,6 +23,17 @@ export class SecretKeeper extends pulumi.CustomResource {
         return new SecretKeeper(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing SecretKeeper resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SecretKeeperState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/v1beta1/secretKeeper:SecretKeeper", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/v1beta1/secretKeeper:SecretKeeper';
 
@@ -84,15 +95,15 @@ export interface SecretKeeperState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperMetadata>;
+    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperOptions>;
+    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperSpec>;
+    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperSpec | undefined>;
 }
 
 /**
@@ -102,13 +113,13 @@ export interface SecretKeeperArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperMetadata>;
+    metadata?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperOptions>;
+    options?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperSpec>;
+    spec?: pulumi.Input<inputs.enterprise.v1beta1.SecretKeeperSpec | undefined>;
 }

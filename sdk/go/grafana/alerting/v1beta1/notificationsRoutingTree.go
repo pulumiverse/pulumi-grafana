@@ -152,6 +152,12 @@ func (NotificationsRoutingTreeState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationsRoutingTreeState)(nil)).Elem()
 }
 
+// NotificationsRoutingTreeExists checks whether an existing NotificationsRoutingTree resource with the given ID exists.
+func NotificationsRoutingTreeExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationsRoutingTreeState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree", id, state, "", opts...)
+}
+
 type notificationsRoutingTreeArgs struct {
 	// The metadata of the resource.
 	Metadata *NotificationsRoutingTreeMetadata `pulumi:"metadata"`

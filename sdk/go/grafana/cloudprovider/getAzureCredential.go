@@ -62,8 +62,8 @@ import (
 //						ResourceTypeConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArray{
 //							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
 //								ResourceTypeName: pulumi.String("Microsoft.App/containerApps"),
-//								MetricConfiguration: []map[string]interface{}{
-//									map[string]interface{}{
+//								MetricConfiguration: []map[string]string{
+//									{
 //										"name": "TotalCoresQuotaUsed",
 //									},
 //								},
@@ -150,12 +150,8 @@ type LookupAzureCredentialResult struct {
 }
 
 func LookupAzureCredentialOutput(ctx *pulumi.Context, args LookupAzureCredentialOutputArgs, opts ...pulumi.InvokeOption) LookupAzureCredentialResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupAzureCredentialResultOutput, error) {
-			args := v.(LookupAzureCredentialArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:cloudProvider/getAzureCredential:getAzureCredential", args, LookupAzureCredentialResultOutput{}, options).(LookupAzureCredentialResultOutput), nil
-		}).(LookupAzureCredentialResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloudProvider/getAzureCredential:getAzureCredential", args, LookupAzureCredentialResultOutput{}, options).(LookupAzureCredentialResultOutput)
 }
 
 // A collection of arguments for invoking getAzureCredential.

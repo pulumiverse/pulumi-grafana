@@ -32,15 +32,15 @@ class DataSourcePermissionPermissionArgsDict(TypedDict):
     """
     Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
     """
-    built_in_role: NotRequired[pulumi.Input[_builtins.str]]
+    built_in_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the basic role to manage permissions for. Options: `Viewer`, `Editor` or `Admin`.
     """
-    team_id: NotRequired[pulumi.Input[_builtins.str]]
+    team_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ID of the team to manage permissions for. Defaults to `0`.
     """
-    user_id: NotRequired[pulumi.Input[_builtins.str]]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ID of the user or service account to manage permissions for. Defaults to `0`.
     """
@@ -49,9 +49,9 @@ class DataSourcePermissionPermissionArgsDict(TypedDict):
 class DataSourcePermissionPermissionArgs:
     def __init__(__self__, *,
                  permission: pulumi.Input[_builtins.str],
-                 built_in_role: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 built_in_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] permission: Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
         :param pulumi.Input[_builtins.str] built_in_role: Name of the basic role to manage permissions for. Options: `Viewer`, `Editor` or `Admin`.
@@ -80,38 +80,38 @@ class DataSourcePermissionPermissionArgs:
 
     @_builtins.property
     @pulumi.getter(name="builtInRole")
-    def built_in_role(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def built_in_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the basic role to manage permissions for. Options: `Viewer`, `Editor` or `Admin`.
         """
         return pulumi.get(self, "built_in_role")
 
     @built_in_role.setter
-    def built_in_role(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def built_in_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "built_in_role", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the team to manage permissions for. Defaults to `0`.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the user or service account to manage permissions for. Defaults to `0`.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -120,11 +120,11 @@ class ReportDashboardArgsDict(TypedDict):
     """
     Dashboard uid.
     """
-    report_variables: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    report_variables: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Add report variables to the dashboard. Values should be separated by commas.
     """
-    time_range: NotRequired[pulumi.Input['ReportDashboardTimeRangeArgsDict']]
+    time_range: NotRequired[pulumi.Input[Optional['ReportDashboardTimeRangeArgsDict']]]
     """
     Time range of the report.
     """
@@ -133,8 +133,8 @@ class ReportDashboardArgsDict(TypedDict):
 class ReportDashboardArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 report_variables: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 time_range: Optional[pulumi.Input['ReportDashboardTimeRangeArgs']] = None):
+                 report_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 time_range: pulumi.Input[Optional['ReportDashboardTimeRangeArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] uid: Dashboard uid.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] report_variables: Add report variables to the dashboard. Values should be separated by commas.
@@ -160,35 +160,35 @@ class ReportDashboardArgs:
 
     @_builtins.property
     @pulumi.getter(name="reportVariables")
-    def report_variables(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def report_variables(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Add report variables to the dashboard. Values should be separated by commas.
         """
         return pulumi.get(self, "report_variables")
 
     @report_variables.setter
-    def report_variables(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def report_variables(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "report_variables", value)
 
     @_builtins.property
     @pulumi.getter(name="timeRange")
-    def time_range(self) -> Optional[pulumi.Input['ReportDashboardTimeRangeArgs']]:
+    def time_range(self) -> pulumi.Input[Optional['ReportDashboardTimeRangeArgs']]:
         """
         Time range of the report.
         """
         return pulumi.get(self, "time_range")
 
     @time_range.setter
-    def time_range(self, value: Optional[pulumi.Input['ReportDashboardTimeRangeArgs']]):
+    def time_range(self, value: pulumi.Input[Optional['ReportDashboardTimeRangeArgs']]):
         pulumi.set(self, "time_range", value)
 
 
 class ReportDashboardTimeRangeArgsDict(TypedDict):
-    from_: NotRequired[pulumi.Input[_builtins.str]]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Start of the time range.
     """
-    to: NotRequired[pulumi.Input[_builtins.str]]
+    to: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     End of the time range.
     """
@@ -196,8 +196,8 @@ class ReportDashboardTimeRangeArgsDict(TypedDict):
 @pulumi.input_type
 class ReportDashboardTimeRangeArgs:
     def __init__(__self__, *,
-                 from_: Optional[pulumi.Input[_builtins.str]] = None,
-                 to: Optional[pulumi.Input[_builtins.str]] = None):
+                 from_: pulumi.Input[Optional[_builtins.str]] = None,
+                 to: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] from_: Start of the time range.
         :param pulumi.Input[_builtins.str] to: End of the time range.
@@ -209,26 +209,26 @@ class ReportDashboardTimeRangeArgs:
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Start of the time range.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
     @_builtins.property
     @pulumi.getter
-    def to(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         End of the time range.
         """
         return pulumi.get(self, "to")
 
     @to.setter
-    def to(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def to(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "to", value)
 
 
@@ -237,28 +237,28 @@ class ReportScheduleArgsDict(TypedDict):
     """
     Frequency of the report. Allowed values: `never`, `once`, `hourly`, `daily`, `weekly`, `monthly`, `custom`.
     """
-    custom_interval: NotRequired[pulumi.Input[_builtins.str]]
+    custom_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Custom interval of the report.
     **Note:** This field is only available when frequency is set to `custom`.
     """
-    end_time: NotRequired[pulumi.Input[_builtins.str]]
+    end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     End time of the report. If empty, the report will be sent indefinitely (according to frequency). Note that times will be saved as UTC in Grafana. Use 2006-01-02T15:04:05 format if you want to set a custom timezone
     """
-    last_day_of_month: NotRequired[pulumi.Input[_builtins.bool]]
+    last_day_of_month: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Send the report on the last day of the month
     """
-    start_time: NotRequired[pulumi.Input[_builtins.str]]
+    start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Start time of the report. If empty, the start date will be set to the creation time. Note that times will be saved as UTC in Grafana. Use 2006-01-02T15:04:05 format if you want to set a custom timezone
     """
-    timezone: NotRequired[pulumi.Input[_builtins.str]]
+    timezone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Set the report time zone.
     """
-    workdays_only: NotRequired[pulumi.Input[_builtins.bool]]
+    workdays_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to send the report only on work days.
     """
@@ -267,12 +267,12 @@ class ReportScheduleArgsDict(TypedDict):
 class ReportScheduleArgs:
     def __init__(__self__, *,
                  frequency: pulumi.Input[_builtins.str],
-                 custom_interval: Optional[pulumi.Input[_builtins.str]] = None,
-                 end_time: Optional[pulumi.Input[_builtins.str]] = None,
-                 last_day_of_month: Optional[pulumi.Input[_builtins.bool]] = None,
-                 start_time: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 workdays_only: Optional[pulumi.Input[_builtins.bool]] = None):
+                 custom_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_day_of_month: pulumi.Input[Optional[_builtins.bool]] = None,
+                 start_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 workdays_only: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] frequency: Frequency of the report. Allowed values: `never`, `once`, `hourly`, `daily`, `weekly`, `monthly`, `custom`.
         :param pulumi.Input[_builtins.str] custom_interval: Custom interval of the report.
@@ -311,7 +311,7 @@ class ReportScheduleArgs:
 
     @_builtins.property
     @pulumi.getter(name="customInterval")
-    def custom_interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def custom_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Custom interval of the report.
         **Note:** This field is only available when frequency is set to `custom`.
@@ -319,67 +319,67 @@ class ReportScheduleArgs:
         return pulumi.get(self, "custom_interval")
 
     @custom_interval.setter
-    def custom_interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def custom_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "custom_interval", value)
 
     @_builtins.property
     @pulumi.getter(name="endTime")
-    def end_time(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         End time of the report. If empty, the report will be sent indefinitely (according to frequency). Note that times will be saved as UTC in Grafana. Use 2006-01-02T15:04:05 format if you want to set a custom timezone
         """
         return pulumi.get(self, "end_time")
 
     @end_time.setter
-    def end_time(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_time", value)
 
     @_builtins.property
     @pulumi.getter(name="lastDayOfMonth")
-    def last_day_of_month(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def last_day_of_month(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Send the report on the last day of the month
         """
         return pulumi.get(self, "last_day_of_month")
 
     @last_day_of_month.setter
-    def last_day_of_month(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def last_day_of_month(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "last_day_of_month", value)
 
     @_builtins.property
     @pulumi.getter(name="startTime")
-    def start_time(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Start time of the report. If empty, the start date will be set to the creation time. Note that times will be saved as UTC in Grafana. Use 2006-01-02T15:04:05 format if you want to set a custom timezone
         """
         return pulumi.get(self, "start_time")
 
     @start_time.setter
-    def start_time(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Set the report time zone.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
     @_builtins.property
     @pulumi.getter(name="workdaysOnly")
-    def workdays_only(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def workdays_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to send the report only on work days.
         """
         return pulumi.get(self, "workdays_only")
 
     @workdays_only.setter
-    def workdays_only(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def workdays_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "workdays_only", value)
 
 
@@ -388,7 +388,7 @@ class RolePermissionArgsDict(TypedDict):
     """
     Specific action users granted with the role will be allowed to perform (for example: `users:read`)
     """
-    scope: NotRequired[pulumi.Input[_builtins.str]]
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
     """
@@ -397,7 +397,7 @@ class RolePermissionArgsDict(TypedDict):
 class RolePermissionArgs:
     def __init__(__self__, *,
                  action: pulumi.Input[_builtins.str],
-                 scope: Optional[pulumi.Input[_builtins.str]] = None):
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Specific action users granted with the role will be allowed to perform (for example: `users:read`)
         :param pulumi.Input[_builtins.str] scope: Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
@@ -420,14 +420,14 @@ class RolePermissionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
 

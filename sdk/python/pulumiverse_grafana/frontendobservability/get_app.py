@@ -127,6 +127,15 @@ def get_app(name: Optional[_builtins.str] = None,
     """
     ## Example Usage
 
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
+        name="test-app")
+    ```
+
 
     :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.
     :param _builtins.int stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
@@ -145,11 +154,20 @@ def get_app(name: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         settings=pulumi.get(__ret__, 'settings'),
         stack_id=pulumi.get(__ret__, 'stack_id'))
-def get_app_output(name: Optional[pulumi.Input[_builtins.str]] = None,
-                   stack_id: Optional[pulumi.Input[_builtins.int]] = None,
+def get_app_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                   stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """
     ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
+        name="test-app")
+    ```
 
 
     :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.

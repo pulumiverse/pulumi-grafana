@@ -15,7 +15,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const exampleSlackChannel = grafana.onCall.getSlackChannel({
+ * const exampleSlackChannel = grafana.oncall.getSlackChannel({
  *     name: "example_slack_channel",
  * });
  * const _default = new grafana.oncall.EscalationChain("default", {name: "default"});
@@ -62,6 +62,17 @@ export class Route extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: RouteState, opts?: pulumi.CustomResourceOptions): Route {
         return new Route(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Route resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RouteState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/route:Route", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -164,35 +175,35 @@ export interface RouteState {
     /**
      * The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
      */
-    escalationChainId?: pulumi.Input<string>;
+    escalationChainId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the integration.
      */
-    integrationId?: pulumi.Input<string>;
+    integrationId?: pulumi.Input<string | undefined>;
     /**
      * MS teams-specific settings for a route.
      */
-    msteams?: pulumi.Input<inputs.onCall.RouteMsteams>;
+    msteams?: pulumi.Input<inputs.onCall.RouteMsteams | undefined>;
     /**
      * The position of the route (starts from 0).
      */
-    position?: pulumi.Input<number>;
+    position?: pulumi.Input<number | undefined>;
     /**
      * Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
      */
-    routingRegex?: pulumi.Input<string>;
+    routingRegex?: pulumi.Input<string | undefined>;
     /**
      * The type of route. Can be jinja2, regex Defaults to `regex`.
      */
-    routingType?: pulumi.Input<string>;
+    routingType?: pulumi.Input<string | undefined>;
     /**
      * Slack-specific settings for a route.
      */
-    slack?: pulumi.Input<inputs.onCall.RouteSlack>;
+    slack?: pulumi.Input<inputs.onCall.RouteSlack | undefined>;
     /**
      * Telegram-specific settings for a route.
      */
-    telegram?: pulumi.Input<inputs.onCall.RouteTelegram>;
+    telegram?: pulumi.Input<inputs.onCall.RouteTelegram | undefined>;
 }
 
 /**
@@ -202,7 +213,7 @@ export interface RouteArgs {
     /**
      * The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
      */
-    escalationChainId?: pulumi.Input<string>;
+    escalationChainId?: pulumi.Input<string | undefined>;
     /**
      * The ID of the integration.
      */
@@ -210,7 +221,7 @@ export interface RouteArgs {
     /**
      * MS teams-specific settings for a route.
      */
-    msteams?: pulumi.Input<inputs.onCall.RouteMsteams>;
+    msteams?: pulumi.Input<inputs.onCall.RouteMsteams | undefined>;
     /**
      * The position of the route (starts from 0).
      */
@@ -222,13 +233,13 @@ export interface RouteArgs {
     /**
      * The type of route. Can be jinja2, regex Defaults to `regex`.
      */
-    routingType?: pulumi.Input<string>;
+    routingType?: pulumi.Input<string | undefined>;
     /**
      * Slack-specific settings for a route.
      */
-    slack?: pulumi.Input<inputs.onCall.RouteSlack>;
+    slack?: pulumi.Input<inputs.onCall.RouteSlack | undefined>;
     /**
      * Telegram-specific settings for a route.
      */
-    telegram?: pulumi.Input<inputs.onCall.RouteTelegram>;
+    telegram?: pulumi.Input<inputs.onCall.RouteTelegram | undefined>;
 }

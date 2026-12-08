@@ -215,6 +215,12 @@ func (OutlierDetectorState) ElementType() reflect.Type {
 	return reflect.TypeOf((*outlierDetectorState)(nil)).Elem()
 }
 
+// OutlierDetectorExists checks whether an existing OutlierDetector resource with the given ID exists.
+func OutlierDetectorExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OutlierDetectorState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:machineLearning/outlierDetector:OutlierDetector", id, state, "", opts...)
+}
+
 type outlierDetectorArgs struct {
 	// The algorithm to use and its configuration. See https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for details.
 	Algorithm OutlierDetectorAlgorithm `pulumi:"algorithm"`

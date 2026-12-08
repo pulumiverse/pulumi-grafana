@@ -75,6 +75,17 @@ export class NotificationsRoutingTree extends pulumi.CustomResource {
         return new NotificationsRoutingTree(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing NotificationsRoutingTree resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: NotificationsRoutingTreeState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree';
 
@@ -136,15 +147,15 @@ export interface NotificationsRoutingTreeState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeSpec | undefined>;
 }
 
 /**
@@ -154,13 +165,13 @@ export interface NotificationsRoutingTreeArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.NotificationsRoutingTreeSpec | undefined>;
 }

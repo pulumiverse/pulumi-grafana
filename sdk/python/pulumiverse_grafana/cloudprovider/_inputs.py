@@ -80,11 +80,11 @@ class AwsCloudwatchScrapeJobCustomNamespaceArgsDict(TypedDict):
     """
     The name of the custom namespace to scrape.
     """
-    metrics: NotRequired[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgsDict']]]]
+    metrics: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgsDict']]]]]
     """
     One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects.
     """
-    scrape_interval_seconds: NotRequired[pulumi.Input[_builtins.int]]
+    scrape_interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The interval in seconds to scrape the custom namespace. Defaults to `300`.
     """
@@ -93,8 +93,8 @@ class AwsCloudwatchScrapeJobCustomNamespaceArgsDict(TypedDict):
 class AwsCloudwatchScrapeJobCustomNamespaceArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 metrics: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 metrics: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the custom namespace to scrape.
         :param pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]] metrics: One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects.
@@ -120,26 +120,26 @@ class AwsCloudwatchScrapeJobCustomNamespaceArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]]:
+    def metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]]:
         """
         One or more configuration blocks to configure metrics and their statistics to scrape. Each block must represent a distinct metric name. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "metrics")
 
     @metrics.setter
-    def metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]]):
+    def metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobCustomNamespaceMetricArgs']]]]):
         pulumi.set(self, "metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
-    def scrape_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def scrape_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The interval in seconds to scrape the custom namespace. Defaults to `300`.
         """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @scrape_interval_seconds.setter
-    def scrape_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def scrape_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "scrape_interval_seconds", value)
 
 
@@ -195,23 +195,23 @@ class AwsCloudwatchScrapeJobServiceArgsDict(TypedDict):
     """
     The name of the service to scrape. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported services.
     """
-    enhanced_metrics: NotRequired[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgsDict']]]]
+    enhanced_metrics: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgsDict']]]]]
     """
     Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
     """
-    metrics: NotRequired[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgsDict']]]]
+    metrics: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgsDict']]]]]
     """
     Configuration block representing CloudWatch metrics and their statistics to scrape. Please note that AWS metric names must be supplied, and not their PromQL counterparts. Each block must represent a distinct metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
     """
-    resource_discovery_tag_filters: NotRequired[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgsDict']]]]
+    resource_discovery_tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgsDict']]]]]
     """
     One or more configuration blocks to configure tag filters applied to discovery of resource entities in the associated AWS account. When accessing this as an attribute reference, it is a list of objects.
     """
-    scrape_interval_seconds: NotRequired[pulumi.Input[_builtins.int]]
+    scrape_interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The interval in seconds to scrape the service. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported scrape intervals. Defaults to `300`.
     """
-    tags_to_add_to_metrics: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    tags_to_add_to_metrics: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     A set of tags to add to all metrics exported by this scrape job, for use in PromQL queries.
     """
@@ -220,11 +220,11 @@ class AwsCloudwatchScrapeJobServiceArgsDict(TypedDict):
 class AwsCloudwatchScrapeJobServiceArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 enhanced_metrics: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]] = None,
-                 metrics: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]] = None,
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 tags_to_add_to_metrics: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enhanced_metrics: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]] = None,
+                 metrics: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]] = None,
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags_to_add_to_metrics: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the service to scrape. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported services.
         :param pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]] enhanced_metrics: Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
@@ -259,62 +259,62 @@ class AwsCloudwatchScrapeJobServiceArgs:
 
     @_builtins.property
     @pulumi.getter(name="enhancedMetrics")
-    def enhanced_metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]]:
+    def enhanced_metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]]:
         """
         Configuration block representing AWS enhanced metrics as supported by Yet Another CloudWatch Exporter (YACE) to scrape. Each block must represent a distinct enhanced metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "enhanced_metrics")
 
     @enhanced_metrics.setter
-    def enhanced_metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]]):
+    def enhanced_metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceEnhancedMetricArgs']]]]):
         pulumi.set(self, "enhanced_metrics", value)
 
     @_builtins.property
     @pulumi.getter
-    def metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]]:
+    def metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]]:
         """
         Configuration block representing CloudWatch metrics and their statistics to scrape. Please note that AWS metric names must be supplied, and not their PromQL counterparts. Each block must represent a distinct metric name. At least one `metric` or `enhanced_metric` block must be configured. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "metrics")
 
     @metrics.setter
-    def metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]]):
+    def metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceMetricArgs']]]]):
         pulumi.set(self, "metrics", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceDiscoveryTagFilters")
-    def resource_discovery_tag_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]:
+    def resource_discovery_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]:
         """
         One or more configuration blocks to configure tag filters applied to discovery of resource entities in the associated AWS account. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "resource_discovery_tag_filters")
 
     @resource_discovery_tag_filters.setter
-    def resource_discovery_tag_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]):
+    def resource_discovery_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsCloudwatchScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]):
         pulumi.set(self, "resource_discovery_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
-    def scrape_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def scrape_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The interval in seconds to scrape the service. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported scrape intervals. Defaults to `300`.
         """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @scrape_interval_seconds.setter
-    def scrape_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def scrape_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "scrape_interval_seconds", value)
 
     @_builtins.property
     @pulumi.getter(name="tagsToAddToMetrics")
-    def tags_to_add_to_metrics(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def tags_to_add_to_metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of tags to add to all metrics exported by this scrape job, for use in PromQL queries.
         """
         return pulumi.get(self, "tags_to_add_to_metrics")
 
     @tags_to_add_to_metrics.setter
-    def tags_to_add_to_metrics(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def tags_to_add_to_metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags_to_add_to_metrics", value)
 
 
@@ -445,11 +445,11 @@ class AwsResourceMetadataScrapeJobServiceArgsDict(TypedDict):
     """
     The name of the service to scrape. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported services.
     """
-    resource_discovery_tag_filters: NotRequired[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgsDict']]]]
+    resource_discovery_tag_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgsDict']]]]]
     """
     One or more configuration blocks to configure tag filters applied to discovery of resource entities in the associated AWS account. When accessing this as an attribute reference, it is a list of objects.
     """
-    scrape_interval_seconds: NotRequired[pulumi.Input[_builtins.int]]
+    scrape_interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The interval in seconds to scrape the service. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported scrape intervals. Defaults to `300`.
     """
@@ -458,8 +458,8 @@ class AwsResourceMetadataScrapeJobServiceArgsDict(TypedDict):
 class AwsResourceMetadataScrapeJobServiceArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 resource_discovery_tag_filters: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]] = None,
-                 scrape_interval_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 resource_discovery_tag_filters: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]] = None,
+                 scrape_interval_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the service to scrape. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported services.
         :param pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]] resource_discovery_tag_filters: One or more configuration blocks to configure tag filters applied to discovery of resource entities in the associated AWS account. When accessing this as an attribute reference, it is a list of objects.
@@ -485,26 +485,26 @@ class AwsResourceMetadataScrapeJobServiceArgs:
 
     @_builtins.property
     @pulumi.getter(name="resourceDiscoveryTagFilters")
-    def resource_discovery_tag_filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]:
+    def resource_discovery_tag_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]:
         """
         One or more configuration blocks to configure tag filters applied to discovery of resource entities in the associated AWS account. When accessing this as an attribute reference, it is a list of objects.
         """
         return pulumi.get(self, "resource_discovery_tag_filters")
 
     @resource_discovery_tag_filters.setter
-    def resource_discovery_tag_filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]):
+    def resource_discovery_tag_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AwsResourceMetadataScrapeJobServiceResourceDiscoveryTagFilterArgs']]]]):
         pulumi.set(self, "resource_discovery_tag_filters", value)
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
-    def scrape_interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def scrape_interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The interval in seconds to scrape the service. See https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/services/ for supported scrape intervals. Defaults to `300`.
         """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @scrape_interval_seconds.setter
-    def scrape_interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def scrape_interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "scrape_interval_seconds", value)
 
 

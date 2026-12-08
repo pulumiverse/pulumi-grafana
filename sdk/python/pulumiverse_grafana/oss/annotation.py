@@ -20,12 +20,12 @@ __all__ = ['AnnotationArgs', 'Annotation']
 class AnnotationArgs:
     def __init__(__self__, *,
                  text: pulumi.Input[_builtins.str],
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 panel_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 time: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_end: Optional[pulumi.Input[_builtins.str]] = None):
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 time: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_end: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Annotation resource.
 
@@ -65,87 +65,87 @@ class AnnotationArgs:
 
     @_builtins.property
     @pulumi.getter(name="dashboardUid")
-    def dashboard_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dashboard_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the dashboard on which to create the annotation.
         """
         return pulumi.get(self, "dashboard_uid")
 
     @dashboard_uid.setter
-    def dashboard_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dashboard_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dashboard_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="panelId")
-    def panel_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def panel_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The ID of the dashboard panel on which to create the annotation.
         """
         return pulumi.get(self, "panel_id")
 
     @panel_id.setter
-    def panel_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def panel_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "panel_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The tags to associate with the annotation.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter
-    def time(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The RFC 3339-formatted time string indicating the annotation's time.
         """
         return pulumi.get(self, "time")
 
     @time.setter
-    def time(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time", value)
 
     @_builtins.property
     @pulumi.getter(name="timeEnd")
-    def time_end(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_end(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The RFC 3339-formatted time string indicating the annotation's end time.
         """
         return pulumi.get(self, "time_end")
 
     @time_end.setter
-    def time_end(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_end(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_end", value)
 
 
 @pulumi.input_type
 class _AnnotationState:
     def __init__(__self__, *,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 panel_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 text: Optional[pulumi.Input[_builtins.str]] = None,
-                 time: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_end: Optional[pulumi.Input[_builtins.str]] = None):
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 text: pulumi.Input[Optional[_builtins.str]] = None,
+                 time: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_end: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Annotation resources.
 
@@ -174,86 +174,86 @@ class _AnnotationState:
 
     @_builtins.property
     @pulumi.getter(name="dashboardUid")
-    def dashboard_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dashboard_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the dashboard on which to create the annotation.
         """
         return pulumi.get(self, "dashboard_uid")
 
     @dashboard_uid.setter
-    def dashboard_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dashboard_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dashboard_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="panelId")
-    def panel_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def panel_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The ID of the dashboard panel on which to create the annotation.
         """
         return pulumi.get(self, "panel_id")
 
     @panel_id.setter
-    def panel_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def panel_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "panel_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The tags to associate with the annotation.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
     @pulumi.getter
-    def text(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def text(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The text to associate with the annotation.
         """
         return pulumi.get(self, "text")
 
     @text.setter
-    def text(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def text(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "text", value)
 
     @_builtins.property
     @pulumi.getter
-    def time(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The RFC 3339-formatted time string indicating the annotation's time.
         """
         return pulumi.get(self, "time")
 
     @time.setter
-    def time(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time", value)
 
     @_builtins.property
     @pulumi.getter(name="timeEnd")
-    def time_end(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def time_end(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The RFC 3339-formatted time string indicating the annotation's end time.
         """
         return pulumi.get(self, "time_end")
 
     @time_end.setter
-    def time_end(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def time_end(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_end", value)
 
 
@@ -263,13 +263,13 @@ class Annotation(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 panel_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 text: Optional[pulumi.Input[_builtins.str]] = None,
-                 time: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_end: Optional[pulumi.Input[_builtins.str]] = None,
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 text: pulumi.Input[Optional[_builtins.str]] = None,
+                 time: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_end: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages Grafana annotations.
@@ -348,13 +348,13 @@ class Annotation(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 panel_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 text: Optional[pulumi.Input[_builtins.str]] = None,
-                 time: Optional[pulumi.Input[_builtins.str]] = None,
-                 time_end: Optional[pulumi.Input[_builtins.str]] = None,
+                 dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 text: pulumi.Input[Optional[_builtins.str]] = None,
+                 time: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_end: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -385,13 +385,13 @@ class Annotation(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            panel_id: Optional[pulumi.Input[_builtins.int]] = None,
-            tags: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            text: Optional[pulumi.Input[_builtins.str]] = None,
-            time: Optional[pulumi.Input[_builtins.str]] = None,
-            time_end: Optional[pulumi.Input[_builtins.str]] = None) -> 'Annotation':
+            dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            text: pulumi.Input[Optional[_builtins.str]] = None,
+            time: pulumi.Input[Optional[_builtins.str]] = None,
+            time_end: pulumi.Input[Optional[_builtins.str]] = None) -> 'Annotation':
         """
         Get an existing Annotation resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -419,6 +419,26 @@ class Annotation(pulumi.CustomResource):
         __props__.__dict__["time"] = time
         __props__.__dict__["time_end"] = time_end
         return Annotation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            panel_id: pulumi.Input[Optional[_builtins.int]] = None,
+            tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            text: pulumi.Input[Optional[_builtins.str]] = None,
+            time: pulumi.Input[Optional[_builtins.str]] = None,
+            time_end: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["dashboardUid"] = dashboard_uid
+        __props__["orgId"] = org_id
+        __props__["panelId"] = panel_id
+        __props__["tags"] = tags
+        __props__["text"] = text
+        __props__["time"] = time
+        __props__["timeEnd"] = time_end
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/annotation:Annotation', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="dashboardUid")

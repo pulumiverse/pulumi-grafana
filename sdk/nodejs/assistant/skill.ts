@@ -45,6 +45,17 @@ export class Skill extends pulumi.CustomResource {
         return new Skill(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Skill resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SkillState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/skill:Skill", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assistant/skill:Skill';
 
@@ -136,31 +147,31 @@ export interface SkillState {
     /**
      * MCP tools to auto-approve when this skill is invoked.
      */
-    allowedTools?: pulumi.Input<pulumi.Input<inputs.assistant.SkillAllowedTool>[]>;
+    allowedTools?: pulumi.Input<pulumi.Input<inputs.assistant.SkillAllowedTool>[] | undefined>;
     /**
      * The skill content.
      */
-    body?: pulumi.Input<string>;
+    body?: pulumi.Input<string | undefined>;
     /**
      * The slash command name that invokes the skill. Setting this enables the skill as a command.
      */
-    commandName?: pulumi.Input<string>;
+    commandName?: pulumi.Input<string | undefined>;
     /**
      * Optional JSON array of context items referenced by the skill.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Whether the skill is included in the knowledgebase.
      */
-    includeInKnowledgebase?: pulumi.Input<boolean>;
+    includeInKnowledgebase?: pulumi.Input<boolean | undefined>;
     /**
      * The skill name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
      */
-    scope?: pulumi.Input<string>;
+    scope?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -170,7 +181,7 @@ export interface SkillArgs {
     /**
      * MCP tools to auto-approve when this skill is invoked.
      */
-    allowedTools?: pulumi.Input<pulumi.Input<inputs.assistant.SkillAllowedTool>[]>;
+    allowedTools?: pulumi.Input<pulumi.Input<inputs.assistant.SkillAllowedTool>[] | undefined>;
     /**
      * The skill content.
      */
@@ -178,19 +189,19 @@ export interface SkillArgs {
     /**
      * The slash command name that invokes the skill. Setting this enables the skill as a command.
      */
-    commandName?: pulumi.Input<string>;
+    commandName?: pulumi.Input<string | undefined>;
     /**
      * Optional JSON array of context items referenced by the skill.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Whether the skill is included in the knowledgebase.
      */
-    includeInKnowledgebase?: pulumi.Input<boolean>;
+    includeInKnowledgebase?: pulumi.Input<boolean | undefined>;
     /**
      * The skill name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
      */

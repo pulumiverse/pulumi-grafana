@@ -86,19 +86,19 @@ class CustomModelRulesRulesEntityArgsDict(TypedDict):
     """
     The type of the entity (e.g., Service, Pod, Namespace).
     """
-    disabled: NotRequired[pulumi.Input[_builtins.bool]]
+    disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether this entity is disabled.
     """
-    enriched_bies: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    enriched_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of enrichment sources for the entity.
     """
-    lookup: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    lookup: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Lookup mappings for the entity.
     """
-    scope: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    scope: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Scope labels for the entity.
     """
@@ -109,10 +109,10 @@ class CustomModelRulesRulesEntityArgs:
                  defined_bies: pulumi.Input[Sequence[pulumi.Input['CustomModelRulesRulesEntityDefinedByArgs']]],
                  name: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 enriched_bies: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 lookup: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 scope: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enriched_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 lookup: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 scope: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['CustomModelRulesRulesEntityDefinedByArgs']]] defined_bies: List of queries that define this entity.
         :param pulumi.Input[_builtins.str] name: The name of the entity.
@@ -172,50 +172,50 @@ class CustomModelRulesRulesEntityArgs:
 
     @_builtins.property
     @pulumi.getter
-    def disabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether this entity is disabled.
         """
         return pulumi.get(self, "disabled")
 
     @disabled.setter
-    def disabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="enrichedBies")
-    def enriched_bies(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def enriched_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of enrichment sources for the entity.
         """
         return pulumi.get(self, "enriched_bies")
 
     @enriched_bies.setter
-    def enriched_bies(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def enriched_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "enriched_bies", value)
 
     @_builtins.property
     @pulumi.getter
-    def lookup(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def lookup(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Lookup mappings for the entity.
         """
         return pulumi.get(self, "lookup")
 
     @lookup.setter
-    def lookup(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def lookup(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "lookup", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def scope(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Scope labels for the entity.
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def scope(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "scope", value)
 
 
@@ -224,19 +224,19 @@ class CustomModelRulesRulesEntityDefinedByArgsDict(TypedDict):
     """
     The Prometheus query that defines this entity.
     """
-    disabled: NotRequired[pulumi.Input[_builtins.bool]]
+    disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether this rule is disabled. When true, only the 'query' field is used to match an existing rule to disable; other fields are ignored.
     """
-    label_values: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    label_values: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Label value mappings for the query.
     """
-    literals: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    literals: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Literal value mappings for the query.
     """
-    metric_value: NotRequired[pulumi.Input[_builtins.str]]
+    metric_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Metric value for the query.
     """
@@ -245,10 +245,10 @@ class CustomModelRulesRulesEntityDefinedByArgsDict(TypedDict):
 class CustomModelRulesRulesEntityDefinedByArgs:
     def __init__(__self__, *,
                  query: pulumi.Input[_builtins.str],
-                 disabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 label_values: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 literals: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 metric_value: Optional[pulumi.Input[_builtins.str]] = None):
+                 disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 label_values: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 literals: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 metric_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] query: The Prometheus query that defines this entity.
         :param pulumi.Input[_builtins.bool] disabled: Whether this rule is disabled. When true, only the 'query' field is used to match an existing rule to disable; other fields are ignored.
@@ -280,50 +280,50 @@ class CustomModelRulesRulesEntityDefinedByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def disabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether this rule is disabled. When true, only the 'query' field is used to match an existing rule to disable; other fields are ignored.
         """
         return pulumi.get(self, "disabled")
 
     @disabled.setter
-    def disabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def disabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "disabled", value)
 
     @_builtins.property
     @pulumi.getter(name="labelValues")
-    def label_values(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def label_values(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Label value mappings for the query.
         """
         return pulumi.get(self, "label_values")
 
     @label_values.setter
-    def label_values(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def label_values(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "label_values", value)
 
     @_builtins.property
     @pulumi.getter
-    def literals(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def literals(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Literal value mappings for the query.
         """
         return pulumi.get(self, "literals")
 
     @literals.setter
-    def literals(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def literals(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "literals", value)
 
     @_builtins.property
     @pulumi.getter(name="metricValue")
-    def metric_value(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def metric_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Metric value for the query.
         """
         return pulumi.get(self, "metric_value")
 
     @metric_value.setter
-    def metric_value(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def metric_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metric_value", value)
 
 
@@ -336,7 +336,7 @@ class LogConfigMatchArgsDict(TypedDict):
     """
     Entity property to match.
     """
-    values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
     """
@@ -346,7 +346,7 @@ class LogConfigMatchArgs:
     def __init__(__self__, *,
                  op: pulumi.Input[_builtins.str],
                  property: pulumi.Input[_builtins.str],
-                 values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] op: Operation to use for matching. One of: =, <>, <, >, <=, >=, IS NULL, IS NOT NULL, STARTS WITH, CONTAINS.
         :param pulumi.Input[_builtins.str] property: Entity property to match.
@@ -383,14 +383,14 @@ class LogConfigMatchArgs:
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
@@ -403,7 +403,7 @@ class ProfileConfigMatchArgsDict(TypedDict):
     """
     Entity property to match.
     """
-    values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
     """
@@ -413,7 +413,7 @@ class ProfileConfigMatchArgs:
     def __init__(__self__, *,
                  op: pulumi.Input[_builtins.str],
                  property: pulumi.Input[_builtins.str],
-                 values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] op: Operation to use for matching. One of: =, <>, <, >, <=, >=, IS NULL, IS NOT NULL, STARTS WITH, CONTAINS.
         :param pulumi.Input[_builtins.str] property: Entity property to match.
@@ -450,14 +450,14 @@ class ProfileConfigMatchArgs:
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 
@@ -470,7 +470,7 @@ class PromRuleFileGroupArgsDict(TypedDict):
     """
     List of Prometheus rules in this group.
     """
-    interval: NotRequired[pulumi.Input[_builtins.str]]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Evaluation interval for this group (e.g., '30s', '1m'). If not specified, uses the global evaluation interval.
     """
@@ -480,7 +480,7 @@ class PromRuleFileGroupArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  rules: pulumi.Input[Sequence[pulumi.Input['PromRuleFileGroupRuleArgs']]],
-                 interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The name of the rule group (e.g., 'latency_monitoring').
         :param pulumi.Input[Sequence[pulumi.Input['PromRuleFileGroupRuleArgs']]] rules: List of Prometheus rules in this group.
@@ -517,14 +517,14 @@ class PromRuleFileGroupArgs:
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Evaluation interval for this group (e.g., '30s', '1m'). If not specified, uses the global evaluation interval.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "interval", value)
 
 
@@ -533,31 +533,31 @@ class PromRuleFileGroupRuleArgsDict(TypedDict):
     """
     The PromQL expression to evaluate.
     """
-    active: NotRequired[pulumi.Input[_builtins.bool]]
+    active: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether this specific rule is active. This field is read-only and controlled by the API.
     """
-    alert: NotRequired[pulumi.Input[_builtins.str]]
+    alert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the alert for alerting rules. Either 'record' or 'alert' must be specified, but not both.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations to add to alerts (e.g., summary, description).
     """
-    disable_in_groups: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    disable_in_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of group names where this rule should be disabled. Useful for conditional rule enablement.
     """
-    duration: NotRequired[pulumi.Input[_builtins.str]]
+    duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     How long the condition must be true before firing the alert (e.g., '5m'). Only applicable for alerting rules. Maps to 'for' in Prometheus.
     """
-    labels: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Labels to attach to the resulting time series or alert.
     """
-    record: NotRequired[pulumi.Input[_builtins.str]]
+    record: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the time series to output for recording rules. Either 'record' or 'alert' must be specified, but not both.
     """
@@ -566,13 +566,13 @@ class PromRuleFileGroupRuleArgsDict(TypedDict):
 class PromRuleFileGroupRuleArgs:
     def __init__(__self__, *,
                  expr: pulumi.Input[_builtins.str],
-                 active: Optional[pulumi.Input[_builtins.bool]] = None,
-                 alert: Optional[pulumi.Input[_builtins.str]] = None,
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 disable_in_groups: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 duration: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 record: Optional[pulumi.Input[_builtins.str]] = None):
+                 active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 alert: pulumi.Input[Optional[_builtins.str]] = None,
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 disable_in_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 record: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] expr: The PromQL expression to evaluate.
         :param pulumi.Input[_builtins.bool] active: Whether this specific rule is active. This field is read-only and controlled by the API.
@@ -613,86 +613,86 @@ class PromRuleFileGroupRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def active(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether this specific rule is active. This field is read-only and controlled by the API.
         """
         return pulumi.get(self, "active")
 
     @active.setter
-    def active(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter
-    def alert(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the alert for alerting rules. Either 'record' or 'alert' must be specified, but not both.
         """
         return pulumi.get(self, "alert")
 
     @alert.setter
-    def alert(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert", value)
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations to add to alerts (e.g., summary, description).
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="disableInGroups")
-    def disable_in_groups(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def disable_in_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of group names where this rule should be disabled. Useful for conditional rule enablement.
         """
         return pulumi.get(self, "disable_in_groups")
 
     @disable_in_groups.setter
-    def disable_in_groups(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def disable_in_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "disable_in_groups", value)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How long the condition must be true before firing the alert (e.g., '5m'). Only applicable for alerting rules. Maps to 'for' in Prometheus.
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def duration(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Labels to attach to the resulting time series or alert.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def record(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def record(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the time series to output for recording rules. Either 'record' or 'alert' must be specified, but not both.
         """
         return pulumi.get(self, "record")
 
     @record.setter
-    def record(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def record(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "record", value)
 
 
@@ -701,11 +701,11 @@ class StackDatasetArgsDict(TypedDict):
     """
     The dataset type. Available types: `kubernetes`, `otel` (App O11y), `prometheus`, `aws`. Note: `kubernetes` requires K8s Monitoring to be enabled, and `otel` requires Application Observability to be enabled on the stack.
     """
-    disabled_vendors: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    disabled_vendors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of vendors to disable for this dataset.
     """
-    filter_groups: NotRequired[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupArgsDict']]]]
+    filter_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupArgsDict']]]]]
     """
     Filter groups for this dataset. Use when you need custom label mappings.
     """
@@ -714,8 +714,8 @@ class StackDatasetArgsDict(TypedDict):
 class StackDatasetArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
-                 disabled_vendors: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 filter_groups: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]] = None):
+                 disabled_vendors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 filter_groups: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] type: The dataset type. Available types: `kubernetes`, `otel` (App O11y), `prometheus`, `aws`. Note: `kubernetes` requires K8s Monitoring to be enabled, and `otel` requires Application Observability to be enabled on the stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disabled_vendors: List of vendors to disable for this dataset.
@@ -741,51 +741,51 @@ class StackDatasetArgs:
 
     @_builtins.property
     @pulumi.getter(name="disabledVendors")
-    def disabled_vendors(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def disabled_vendors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of vendors to disable for this dataset.
         """
         return pulumi.get(self, "disabled_vendors")
 
     @disabled_vendors.setter
-    def disabled_vendors(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def disabled_vendors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "disabled_vendors", value)
 
     @_builtins.property
     @pulumi.getter(name="filterGroups")
-    def filter_groups(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]]:
+    def filter_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]]:
         """
         Filter groups for this dataset. Use when you need custom label mappings.
         """
         return pulumi.get(self, "filter_groups")
 
     @filter_groups.setter
-    def filter_groups(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]]):
+    def filter_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupArgs']]]]):
         pulumi.set(self, "filter_groups", value)
 
 
 class StackDatasetFilterGroupArgsDict(TypedDict):
-    env_label: NotRequired[pulumi.Input[_builtins.str]]
+    env_label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The metric label name used for environment (e.g., `env`, `environment`, `deployment_environment`). Defaults to standard labels if not set.
     """
-    env_label_values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    env_label_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific values of the environment label to match.
     """
-    env_name: NotRequired[pulumi.Input[_builtins.str]]
+    env_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A friendly name for the environment.
     """
-    filters: NotRequired[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgsDict']]]]
+    filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgsDict']]]]]
     """
     Additional metric filters.
     """
-    site_label: NotRequired[pulumi.Input[_builtins.str]]
+    site_label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The metric label name used for site/cluster.
     """
-    site_label_values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    site_label_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Specific values of the site label to match.
     """
@@ -793,12 +793,12 @@ class StackDatasetFilterGroupArgsDict(TypedDict):
 @pulumi.input_type
 class StackDatasetFilterGroupArgs:
     def __init__(__self__, *,
-                 env_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 env_label_values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 env_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 filters: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]] = None,
-                 site_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 site_label_values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 env_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 env_label_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 env_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 filters: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]] = None,
+                 site_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 site_label_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] env_label: The metric label name used for environment (e.g., `env`, `environment`, `deployment_environment`). Defaults to standard labels if not set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] env_label_values: Specific values of the environment label to match.
@@ -822,74 +822,74 @@ class StackDatasetFilterGroupArgs:
 
     @_builtins.property
     @pulumi.getter(name="envLabel")
-    def env_label(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def env_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The metric label name used for environment (e.g., `env`, `environment`, `deployment_environment`). Defaults to standard labels if not set.
         """
         return pulumi.get(self, "env_label")
 
     @env_label.setter
-    def env_label(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def env_label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "env_label", value)
 
     @_builtins.property
     @pulumi.getter(name="envLabelValues")
-    def env_label_values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def env_label_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific values of the environment label to match.
         """
         return pulumi.get(self, "env_label_values")
 
     @env_label_values.setter
-    def env_label_values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def env_label_values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "env_label_values", value)
 
     @_builtins.property
     @pulumi.getter(name="envName")
-    def env_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def env_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A friendly name for the environment.
         """
         return pulumi.get(self, "env_name")
 
     @env_name.setter
-    def env_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def env_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "env_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def filters(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]]:
+    def filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]]:
         """
         Additional metric filters.
         """
         return pulumi.get(self, "filters")
 
     @filters.setter
-    def filters(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]]):
+    def filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetFilterGroupFilterArgs']]]]):
         pulumi.set(self, "filters", value)
 
     @_builtins.property
     @pulumi.getter(name="siteLabel")
-    def site_label(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def site_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The metric label name used for site/cluster.
         """
         return pulumi.get(self, "site_label")
 
     @site_label.setter
-    def site_label(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def site_label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "site_label", value)
 
     @_builtins.property
     @pulumi.getter(name="siteLabelValues")
-    def site_label_values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def site_label_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specific values of the site label to match.
         """
         return pulumi.get(self, "site_label_values")
 
     @site_label_values.setter
-    def site_label_values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def site_label_values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "site_label_values", value)
 
 
@@ -972,7 +972,7 @@ class ThresholdsHealthThresholdArgsDict(TypedDict):
     """
     Prometheus expression.
     """
-    alert_category: NotRequired[pulumi.Input[_builtins.str]]
+    alert_category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional alert category label for the health threshold.
     """
@@ -983,7 +983,7 @@ class ThresholdsHealthThresholdArgs:
                  assertion_name: pulumi.Input[_builtins.str],
                  entity_type: pulumi.Input[_builtins.str],
                  expression: pulumi.Input[_builtins.str],
-                 alert_category: Optional[pulumi.Input[_builtins.str]] = None):
+                 alert_category: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] assertion_name: Assertion name.
         :param pulumi.Input[_builtins.str] entity_type: Entity type for the health threshold (e.g., Service, Pod, Namespace, Volume).
@@ -1034,14 +1034,14 @@ class ThresholdsHealthThresholdArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertCategory")
-    def alert_category(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def alert_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional alert category label for the health threshold.
         """
         return pulumi.get(self, "alert_category")
 
     @alert_category.setter
-    def alert_category(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def alert_category(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alert_category", value)
 
 
@@ -1281,7 +1281,7 @@ class TraceConfigMatchArgsDict(TypedDict):
     """
     Entity property to match.
     """
-    values: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
     """
@@ -1291,7 +1291,7 @@ class TraceConfigMatchArgs:
     def __init__(__self__, *,
                  op: pulumi.Input[_builtins.str],
                  property: pulumi.Input[_builtins.str],
-                 values: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] op: Operation to use for matching. One of: =, <>, <, >, <=, >=, IS NULL, IS NOT NULL, STARTS WITH, CONTAINS.
         :param pulumi.Input[_builtins.str] property: Entity property to match.
@@ -1328,14 +1328,14 @@ class TraceConfigMatchArgs:
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Values to match against. Required for all operators except "IS NULL" and "IS NOT NULL", which must not have any values.
         """
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "values", value)
 
 

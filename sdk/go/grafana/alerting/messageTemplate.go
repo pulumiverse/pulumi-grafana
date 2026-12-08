@@ -131,6 +131,12 @@ func (MessageTemplateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*messageTemplateState)(nil)).Elem()
 }
 
+// MessageTemplateExists checks whether an existing MessageTemplate resource with the given ID exists.
+func MessageTemplateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MessageTemplateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/messageTemplate:MessageTemplate", id, state, "", opts...)
+}
+
 type messageTemplateArgs struct {
 	// Allow modifying the message template from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance *bool `pulumi:"disableProvenance"`

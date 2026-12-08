@@ -140,7 +140,7 @@ def get_project(id: Optional[_builtins.str] = None,
         is_default=pulumi.get(__ret__, 'is_default'),
         name=pulumi.get(__ret__, 'name'),
         updated=pulumi.get(__ret__, 'updated'))
-def get_project_output(id: Optional[pulumi.Input[_builtins.str]] = None,
+def get_project_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectResult]:
     """
     Retrieves a k6 project.

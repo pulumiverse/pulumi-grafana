@@ -49,7 +49,7 @@ import (
 //				},
 //				Spec: &appsv1beta1.DashboardSpecArgs{
 //					Title: pulumi.String("Example Dashboard"),
-//					Json:  pulumi.String(pulumi.String(json0)),
+//					Json:  pulumi.String(json0),
 //				},
 //			})
 //			if err != nil {
@@ -128,6 +128,12 @@ type AppsDashboardState struct {
 
 func (AppsDashboardState) ElementType() reflect.Type {
 	return reflect.TypeOf((*appsDashboardState)(nil)).Elem()
+}
+
+// AppsDashboardExists checks whether an existing AppsDashboard resource with the given ID exists.
+func AppsDashboardExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AppsDashboardState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:experimental/appsDashboard:AppsDashboard", id, state, "", opts...)
 }
 
 type appsDashboardArgs struct {

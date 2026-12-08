@@ -24,9 +24,9 @@ class ProfileConfigArgs:
                  data_source_uid: pulumi.Input[_builtins.str],
                  default_config: pulumi.Input[_builtins.bool],
                  priority: pulumi.Input[_builtins.int],
-                 entity_property_to_profile_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ProfileConfig resource.
 
@@ -85,50 +85,50 @@ class ProfileConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="entityPropertyToProfileLabelMapping")
-    def entity_property_to_profile_label_mapping(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def entity_property_to_profile_label_mapping(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Mapping of entity properties to profile labels.
         """
         return pulumi.get(self, "entity_property_to_profile_label_mapping")
 
     @entity_property_to_profile_label_mapping.setter
-    def entity_property_to_profile_label_mapping(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def entity_property_to_profile_label_mapping(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_property_to_profile_label_mapping", value)
 
     @_builtins.property
     @pulumi.getter
-    def matches(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]:
+    def matches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]:
         """
         List of match rules for entity properties.
         """
         return pulumi.get(self, "matches")
 
     @matches.setter
-    def matches(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]):
+    def matches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]):
         pulumi.set(self, "matches", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the profile configuration.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _ProfileConfigState:
     def __init__(__self__, *,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_profile_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None):
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering ProfileConfig resources.
 
@@ -154,74 +154,74 @@ class _ProfileConfigState:
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUid")
-    def data_source_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def data_source_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         DataSource to be queried (e.g., a Pyroscope instance).
         """
         return pulumi.get(self, "data_source_uid")
 
     @data_source_uid.setter
-    def data_source_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def data_source_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data_source_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultConfig")
-    def default_config(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def default_config(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Is it the default config, therefore undeletable?
         """
         return pulumi.get(self, "default_config")
 
     @default_config.setter
-    def default_config(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def default_config(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "default_config", value)
 
     @_builtins.property
     @pulumi.getter(name="entityPropertyToProfileLabelMapping")
-    def entity_property_to_profile_label_mapping(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def entity_property_to_profile_label_mapping(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Mapping of entity properties to profile labels.
         """
         return pulumi.get(self, "entity_property_to_profile_label_mapping")
 
     @entity_property_to_profile_label_mapping.setter
-    def entity_property_to_profile_label_mapping(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def entity_property_to_profile_label_mapping(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_property_to_profile_label_mapping", value)
 
     @_builtins.property
     @pulumi.getter
-    def matches(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]:
+    def matches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]:
         """
         List of match rules for entity properties.
         """
         return pulumi.get(self, "matches")
 
     @matches.setter
-    def matches(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]):
+    def matches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ProfileConfigMatchArgs']]]]):
         pulumi.set(self, "matches", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the profile configuration.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Priority of the profile configuration. A lower number means a higher priority.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
 
@@ -231,12 +231,12 @@ class ProfileConfig(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_profile_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages Knowledge Graph Profile Configuration through Grafana API.
@@ -347,7 +347,7 @@ class ProfileConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data_source_uid: DataSource to be queried (e.g., a Pyroscope instance).
         :param pulumi.Input[_builtins.bool] default_config: Is it the default config, therefore undeletable?
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] entity_property_to_profile_label_mapping: Mapping of entity properties to profile labels.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict']]]] matches: List of match rules for entity properties.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]] matches: List of match rules for entity properties.
         :param pulumi.Input[_builtins.str] name: The name of the profile configuration.
         :param pulumi.Input[_builtins.int] priority: Priority of the profile configuration. A lower number means a higher priority.
         """
@@ -476,12 +476,12 @@ class ProfileConfig(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_profile_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -513,12 +513,12 @@ class ProfileConfig(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-            entity_property_to_profile_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict']]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            priority: Optional[pulumi.Input[_builtins.int]] = None) -> 'ProfileConfig':
+            data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+            entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None) -> 'ProfileConfig':
         """
         Get an existing ProfileConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -529,7 +529,7 @@ class ProfileConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data_source_uid: DataSource to be queried (e.g., a Pyroscope instance).
         :param pulumi.Input[_builtins.bool] default_config: Is it the default config, therefore undeletable?
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] entity_property_to_profile_label_mapping: Mapping of entity properties to profile labels.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict']]]] matches: List of match rules for entity properties.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]] matches: List of match rules for entity properties.
         :param pulumi.Input[_builtins.str] name: The name of the profile configuration.
         :param pulumi.Input[_builtins.int] priority: Priority of the profile configuration. A lower number means a higher priority.
         """
@@ -544,6 +544,24 @@ class ProfileConfig(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["priority"] = priority
         return ProfileConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+            entity_property_to_profile_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileConfigMatchArgs', 'ProfileConfigMatchArgsDict', 'outputs.ProfileConfigMatch']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["dataSourceUid"] = data_source_uid
+        __props__["defaultConfig"] = default_config
+        __props__["entityPropertyToProfileLabelMapping"] = entity_property_to_profile_label_mapping
+        __props__["matches"] = matches
+        __props__["name"] = name
+        __props__["priority"] = priority
+        return pulumi.runtime.exists_resource(None, 'grafana:assert/profileConfig:ProfileConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUid")

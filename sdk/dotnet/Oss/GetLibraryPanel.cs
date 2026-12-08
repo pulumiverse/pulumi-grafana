@@ -78,29 +78,23 @@ namespace Pulumiverse.Grafana.Oss
         ///             ["id"] = 12345,
         ///             ["panels"] = new[]
         ///             {
-        ///                 Output.Tuple(Std.Jsondecode.Invoke(new()
+        ///                 Std.Merge.Invoke(new()
         ///                 {
-        ///                     Input = dashboard.ModelJson,
-        ///                 }), dashboard.Name, dashboard.Uid).Apply(values =&gt;
-        ///                 {
-        ///                     var invoke = values.Item1;
-        ///                     var name = values.Item2;
-        ///                     var uid = values.Item3;
-        ///                     return Std.Merge.Invoke(new()
+        ///                     Input = new[]
         ///                     {
-        ///                         Input = new[]
+        ///                         Std.Jsondecode.Invoke(new()
         ///                         {
-        ///                             invoke.Result,
-        ///                             
+        ///                             Input = dashboard.ModelJson,
+        ///                         }).Apply(invoke =&gt; invoke.Result),
+        ///                         
+        ///                         {
+        ///                             { "libraryPanel", new Dictionary&lt;string, object?&gt;
         ///                             {
-        ///                                 { "libraryPanel", 
-        ///                                 {
-        ///                                     { "name", name },
-        ///                                     { "uid", uid },
-        ///                                 } },
-        ///                             },
+        ///                                 ["name"] = dashboard.Name,
+        ///                                 ["uid"] = dashboard.Uid,
+        ///                             } },
         ///                         },
-        ///                     });
+        ///                     },
         ///                 }).Apply(invoke =&gt; invoke.Result),
         ///             },
         ///             ["title"] = "Production Overview",
@@ -193,29 +187,23 @@ namespace Pulumiverse.Grafana.Oss
         ///             ["id"] = 12345,
         ///             ["panels"] = new[]
         ///             {
-        ///                 Output.Tuple(Std.Jsondecode.Invoke(new()
+        ///                 Std.Merge.Invoke(new()
         ///                 {
-        ///                     Input = dashboard.ModelJson,
-        ///                 }), dashboard.Name, dashboard.Uid).Apply(values =&gt;
-        ///                 {
-        ///                     var invoke = values.Item1;
-        ///                     var name = values.Item2;
-        ///                     var uid = values.Item3;
-        ///                     return Std.Merge.Invoke(new()
+        ///                     Input = new[]
         ///                     {
-        ///                         Input = new[]
+        ///                         Std.Jsondecode.Invoke(new()
         ///                         {
-        ///                             invoke.Result,
-        ///                             
+        ///                             Input = dashboard.ModelJson,
+        ///                         }).Apply(invoke =&gt; invoke.Result),
+        ///                         
+        ///                         {
+        ///                             { "libraryPanel", new Dictionary&lt;string, object?&gt;
         ///                             {
-        ///                                 { "libraryPanel", 
-        ///                                 {
-        ///                                     { "name", name },
-        ///                                     { "uid", uid },
-        ///                                 } },
-        ///                             },
+        ///                                 ["name"] = dashboard.Name,
+        ///                                 ["uid"] = dashboard.Uid,
+        ///                             } },
         ///                         },
-        ///                     });
+        ///                     },
         ///                 }).Apply(invoke =&gt; invoke.Result),
         ///             },
         ///             ["title"] = "Production Overview",
@@ -308,29 +296,23 @@ namespace Pulumiverse.Grafana.Oss
         ///             ["id"] = 12345,
         ///             ["panels"] = new[]
         ///             {
-        ///                 Output.Tuple(Std.Jsondecode.Invoke(new()
+        ///                 Std.Merge.Invoke(new()
         ///                 {
-        ///                     Input = dashboard.ModelJson,
-        ///                 }), dashboard.Name, dashboard.Uid).Apply(values =&gt;
-        ///                 {
-        ///                     var invoke = values.Item1;
-        ///                     var name = values.Item2;
-        ///                     var uid = values.Item3;
-        ///                     return Std.Merge.Invoke(new()
+        ///                     Input = new[]
         ///                     {
-        ///                         Input = new[]
+        ///                         Std.Jsondecode.Invoke(new()
         ///                         {
-        ///                             invoke.Result,
-        ///                             
+        ///                             Input = dashboard.ModelJson,
+        ///                         }).Apply(invoke =&gt; invoke.Result),
+        ///                         
+        ///                         {
+        ///                             { "libraryPanel", new Dictionary&lt;string, object?&gt;
         ///                             {
-        ///                                 { "libraryPanel", 
-        ///                                 {
-        ///                                     { "name", name },
-        ///                                     { "uid", uid },
-        ///                                 } },
-        ///                             },
+        ///                                 ["name"] = dashboard.Name,
+        ///                                 ["uid"] = dashboard.Uid,
+        ///                             } },
         ///                         },
-        ///                     });
+        ///                     },
         ///                 }).Apply(invoke =&gt; invoke.Result),
         ///             },
         ///             ["title"] = "Production Overview",

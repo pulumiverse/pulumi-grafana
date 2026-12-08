@@ -27,111 +27,105 @@ import (
 //	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// tmpJSON0, err := json.Marshal(map[string]interface{}{
-// "title": "test name",
-// "type": "text",
-// "version": 0,
-// })
-// if err != nil {
-// return err
-// }
-// json0 := string(tmpJSON0)
-// // create a minimal library panel inside the General folder
-// test, err := oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
-// Name: pulumi.String("test name"),
-// ModelJson: pulumi.String(pulumi.String(json0)),
-// })
-// if err != nil {
-// return err
-// }
-// _ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-// Name: test.Name,
-// }, nil);
-// _ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-// Uid: test.Uid,
-// }, nil);
-// tmpJSON1, err := json.Marshal(map[string]interface{}{
-// "gridPos": map[string]interface{}{
-// "x": 0,
-// "y": 0,
-// "h": 10,
-// "w": 10,
-// },
-// "title": "panel",
-// "type": "text",
-// "version": 0,
-// })
-// if err != nil {
-// return err
-// }
-// json1 := string(tmpJSON1)
-// // create library panels to be added to a dashboard
-// dashboard, err := oss.NewLibraryPanel(ctx, "dashboard", &oss.LibraryPanelArgs{
-// Name: pulumi.String("panel"),
-// ModelJson: pulumi.String(pulumi.String(json1)),
-// })
-// if err != nil {
-// return err
-// }
-// invokeMerge, err := std.Merge(ctx, &std.MergeArgs{
-// Input: interface{}{
-// map[string]interface{}(invoke.Result),
-// map[string]interface{}{
-// "libraryPanel": map[string]interface{}{
-// "name": name,
-// "uid": uid,
-// },
-// },
-// },
-// }, nil)
-// if err != nil {
-// return err
-// }
-// // create a dashboard using the library panel
-// // `merge()` will add `libraryPanel` attribute to each library panel JSON
-// // Grafana will then connect any library panels found in dashboard JSON
-// _, err = oss.NewDashboard(ctx, "with_library_panel", &oss.DashboardArgs{
-// ConfigJson: pulumi.All(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
-// Input: dashboard.ModelJson,
-// }, nil),dashboard.Name,dashboard.Uid).ApplyT(func(_args []interface{}) (std.MergeResult, error) {
-// invoke := _args[0].(std.JsondecodeResult)
-// name := _args[1].(string)
-// uid := _args[2].(string)
-// %!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference).ApplyT(func(invoke std.MergeResult) (pulumi.String, error) {
-// var _zero pulumi.String
-// tmpJSON2, err := json.Marshal(map[string]interface{}{
-// "id": 12345,
-// "panels": []map[string]interface{}{
-// invoke.Result,
-// },
-// "title": "Production Overview",
-// "tags": []string{
-// "templated",
-// },
-// "timezone": "browser",
-// "schemaVersion": 16,
-// "version": 0,
-// "refresh": "25s",
-// })
-// if err != nil {
-// return _zero, err
-// }
-// json2 := string(tmpJSON2)
-// return pulumi.String(json2), nil
-// }).(pulumi.StringOutput),
-// })
-// if err != nil {
-// return err
-// }
-// // dashboard_ids list attribute should contain dashboard id 12345
-// _ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-// Uid: dashboard.Uid,
-// }, nil);
-// return nil
-// })
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"title":   "test name",
+//				"type":    "text",
+//				"version": 0,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			// create a minimal library panel inside the General folder
+//			test, err := oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
+//				Name:      pulumi.String("test name"),
+//				ModelJson: pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
+//				Name: test.Name,
+//			}, nil)
+//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
+//				Uid: test.Uid,
+//			}, nil)
+//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//				"gridPos": map[string]int{
+//					"x": 0,
+//					"y": 0,
+//					"h": 10,
+//					"w": 10,
+//				},
+//				"title":   "panel",
+//				"type":    "text",
+//				"version": 0,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			// create library panels to be added to a dashboard
+//			dashboard, err := oss.NewLibraryPanel(ctx, "dashboard", &oss.LibraryPanelArgs{
+//				Name:      pulumi.String("panel"),
+//				ModelJson: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create a dashboard using the library panel
+//			// `merge()` will add `libraryPanel` attribute to each library panel JSON
+//			// Grafana will then connect any library panels found in dashboard JSON
+//			_, err = oss.NewDashboard(ctx, "with_library_panel", &oss.DashboardArgs{
+//				ConfigJson: std.MergeOutput(ctx, std.MergeOutputArgs{
+//					Input: pulumi.MapArray{
+//						pulumi.AnyMap(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
+//							Input: dashboard.ModelJson,
+//						}, nil).Result()),
+//						pulumi.Map{
+//							"libraryPanel": pulumi.Any(map[string]interface{}{
+//								"name": dashboard.Name,
+//								"uid":  dashboard.Uid,
+//							}),
+//						},
+//					},
+//				}, nil).ApplyT(func(invoke std.MergeResult) (pulumi.String, error) {
+//					var _zero pulumi.String
+//					tmpJSON2, err := json.Marshal(map[string]interface{}{
+//						"id": 12345,
+//						"panels": []map[string]interface{}{
+//							invoke.Result,
+//						},
+//						"title": "Production Overview",
+//						"tags": []string{
+//							"templated",
+//						},
+//						"timezone":      "browser",
+//						"schemaVersion": 16,
+//						"version":       0,
+//						"refresh":       "25s",
+//					})
+//					if err != nil {
+//						return _zero, err
+//					}
+//					json2 := string(tmpJSON2)
+//					return pulumi.String(json2), nil
+//				}).(pulumi.StringOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// dashboard_ids list attribute should contain dashboard id 12345
+//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
+//				Uid: dashboard.Uid,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
 // ```
 func LookupLibraryPanel(ctx *pulumi.Context, args *LookupLibraryPanelArgs, opts ...pulumi.InvokeOption) (*LookupLibraryPanelResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
@@ -186,12 +180,8 @@ type LookupLibraryPanelResult struct {
 }
 
 func LookupLibraryPanelOutput(ctx *pulumi.Context, args LookupLibraryPanelOutputArgs, opts ...pulumi.InvokeOption) LookupLibraryPanelResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupLibraryPanelResultOutput, error) {
-			args := v.(LookupLibraryPanelArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getLibraryPanel:getLibraryPanel", args, LookupLibraryPanelResultOutput{}, options).(LookupLibraryPanelResultOutput), nil
-		}).(LookupLibraryPanelResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getLibraryPanel:getLibraryPanel", args, LookupLibraryPanelResultOutput{}, options).(LookupLibraryPanelResultOutput)
 }
 
 // A collection of arguments for invoking getLibraryPanel.

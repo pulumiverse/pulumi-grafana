@@ -32,15 +32,15 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"pattern": "(?i)(api[_-]?key|password|secret)",
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal([]map[string]interface{}{
-//				map[string]interface{}{
+//			tmpJSON1, err := json.Marshal([]map[string]string{
+//				{
 //					"key":  "clean",
 //					"type": "bool",
 //				},
@@ -53,13 +53,13 @@ import (
 //				EvaluatorId: pulumi.String("no_secrets"),
 //				Version:     pulumi.String("1"),
 //				Kind:        pulumi.String("regex"),
-//				Config:      pulumi.String(pulumi.String(json0)),
-//				OutputKeys:  pulumi.String(pulumi.String(json1)),
+//				Config:      pulumi.String(json0),
+//				OutputKeys:  pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON2, err := json.Marshal(map[string]interface{}{
+//			tmpJSON2, err := json.Marshal(map[string]string{
 //				"agent_name": "checkout-*",
 //			})
 //			if err != nil {
@@ -79,7 +79,7 @@ import (
 //					pulumi.String("environment"),
 //					pulumi.String("team"),
 //				},
-//				Match: pulumi.String(pulumi.String(json2)),
+//				Match: pulumi.String(json2),
 //			})
 //			if err != nil {
 //				return err
@@ -203,6 +203,12 @@ type EvaluationRuleState struct {
 
 func (EvaluationRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*evaluationRuleState)(nil)).Elem()
+}
+
+// EvaluationRuleExists checks whether an existing EvaluationRule resource with the given ID exists.
+func EvaluationRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EvaluationRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:agento11y/evaluationRule:EvaluationRule", id, state, "", opts...)
 }
 
 type evaluationRuleArgs struct {

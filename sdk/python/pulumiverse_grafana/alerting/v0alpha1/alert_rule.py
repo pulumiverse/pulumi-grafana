@@ -21,9 +21,9 @@ __all__ = ['AlertRuleArgs', 'AlertRule']
 @pulumi.input_type
 class AlertRuleArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AlertRuleMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AlertRuleOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AlertRuleSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AlertRuleMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AlertRuleOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AlertRuleSpecArgs']] = None):
         """
         The set of arguments for constructing a AlertRule resource.
 
@@ -40,47 +40,47 @@ class AlertRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AlertRuleMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AlertRuleMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AlertRuleMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AlertRuleMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AlertRuleOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AlertRuleOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AlertRuleOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AlertRuleOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AlertRuleSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AlertRuleSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AlertRuleSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AlertRuleSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _AlertRuleState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AlertRuleMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AlertRuleOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AlertRuleSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AlertRuleMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AlertRuleOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AlertRuleSpecArgs']] = None):
         """
         Input properties used for looking up and filtering AlertRule resources.
 
@@ -97,38 +97,38 @@ class _AlertRuleState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AlertRuleMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AlertRuleMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AlertRuleMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AlertRuleMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AlertRuleOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AlertRuleOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AlertRuleOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AlertRuleOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AlertRuleSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AlertRuleSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AlertRuleSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AlertRuleSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -143,9 +143,9 @@ class AlertRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Alert Rules.
@@ -256,9 +256,9 @@ class AlertRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -388,9 +388,9 @@ class AlertRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None,
                  __props__=None):
         pulumi.log.warn("""AlertRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -416,9 +416,9 @@ class AlertRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict']]] = None) -> 'AlertRule':
+            metadata: pulumi.Input[Optional[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None) -> 'AlertRule':
         """
         Get an existing AlertRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -426,9 +426,9 @@ class AlertRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -438,6 +438,18 @@ class AlertRule(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return AlertRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['AlertRuleMetadataArgs', 'AlertRuleMetadataArgsDict', 'outputs.AlertRuleMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v0alpha1/alertRule:AlertRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

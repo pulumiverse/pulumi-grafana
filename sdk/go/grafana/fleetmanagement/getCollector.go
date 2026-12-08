@@ -77,12 +77,8 @@ type LookupCollectorResult struct {
 }
 
 func LookupCollectorOutput(ctx *pulumi.Context, args LookupCollectorOutputArgs, opts ...pulumi.InvokeOption) LookupCollectorResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupCollectorResultOutput, error) {
-			args := v.(LookupCollectorArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:fleetManagement/getCollector:getCollector", args, LookupCollectorResultOutput{}, options).(LookupCollectorResultOutput), nil
-		}).(LookupCollectorResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:fleetManagement/getCollector:getCollector", args, LookupCollectorResultOutput{}, options).(LookupCollectorResultOutput)
 }
 
 // A collection of arguments for invoking getCollector.

@@ -87,6 +87,7 @@ namespace Pulumiverse.Grafana.K6
         /// Deprecated: The [Grafana Cloud access policy](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/) token. It is no longer used to install the k6 App and can be safely removed.
         /// </summary>
         [Output("cloudAccessPolicyToken")]
+        [Obsolete(@"This attribute is no longer used by the k6 Cloud API and will be removed in the next major release. It can be safely removed from your configuration.")]
         public Output<string?> CloudAccessPolicyToken { get; private set; } = null!;
 
         /// <summary>

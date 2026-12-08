@@ -128,7 +128,7 @@ export interface GetAwsCloudwatchScrapeJobOutputArgs {
     /**
      * Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
      */
-    customNamespaces?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobCustomNamespaceArgs>[]>;
+    customNamespaces?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobCustomNamespaceArgs>[] | undefined>;
     /**
      * The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
      */
@@ -136,7 +136,7 @@ export interface GetAwsCloudwatchScrapeJobOutputArgs {
     /**
      * One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
      */
-    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobServiceArgs>[]>;
+    services?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobServiceArgs>[] | undefined>;
     /**
      * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
      */

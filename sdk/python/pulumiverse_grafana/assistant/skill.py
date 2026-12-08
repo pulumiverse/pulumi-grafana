@@ -23,11 +23,11 @@ class SkillArgs:
     def __init__(__self__, *,
                  body: pulumi.Input[_builtins.str],
                  scope: pulumi.Input[_builtins.str],
-                 allowed_tools: Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]] = None,
-                 command_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 include_in_knowledgebase: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]] = None,
+                 command_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Skill resource.
 
@@ -78,75 +78,75 @@ class SkillArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowedTools")
-    def allowed_tools(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]:
+    def allowed_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]:
         """
         MCP tools to auto-approve when this skill is invoked.
         """
         return pulumi.get(self, "allowed_tools")
 
     @allowed_tools.setter
-    def allowed_tools(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]):
+    def allowed_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]):
         pulumi.set(self, "allowed_tools", value)
 
     @_builtins.property
     @pulumi.getter(name="commandName")
-    def command_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def command_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slash command name that invokes the skill. Setting this enables the skill as a command.
         """
         return pulumi.get(self, "command_name")
 
     @command_name.setter
-    def command_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def command_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "command_name", value)
 
     @_builtins.property
     @pulumi.getter(name="contextItems")
-    def context_items(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def context_items(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON array of context items referenced by the skill.
         """
         return pulumi.get(self, "context_items")
 
     @context_items.setter
-    def context_items(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def context_items(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "context_items", value)
 
     @_builtins.property
     @pulumi.getter(name="includeInKnowledgebase")
-    def include_in_knowledgebase(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_in_knowledgebase(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the skill is included in the knowledgebase.
         """
         return pulumi.get(self, "include_in_knowledgebase")
 
     @include_in_knowledgebase.setter
-    def include_in_knowledgebase(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_in_knowledgebase(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_in_knowledgebase", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The skill name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _SkillState:
     def __init__(__self__, *,
-                 allowed_tools: Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]] = None,
-                 body: Optional[pulumi.Input[_builtins.str]] = None,
-                 command_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 include_in_knowledgebase: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None):
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]] = None,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 command_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Skill resources.
 
@@ -175,86 +175,86 @@ class _SkillState:
 
     @_builtins.property
     @pulumi.getter(name="allowedTools")
-    def allowed_tools(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]:
+    def allowed_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]:
         """
         MCP tools to auto-approve when this skill is invoked.
         """
         return pulumi.get(self, "allowed_tools")
 
     @allowed_tools.setter
-    def allowed_tools(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]):
+    def allowed_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SkillAllowedToolArgs']]]]):
         pulumi.set(self, "allowed_tools", value)
 
     @_builtins.property
     @pulumi.getter
-    def body(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The skill content.
         """
         return pulumi.get(self, "body")
 
     @body.setter
-    def body(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "body", value)
 
     @_builtins.property
     @pulumi.getter(name="commandName")
-    def command_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def command_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slash command name that invokes the skill. Setting this enables the skill as a command.
         """
         return pulumi.get(self, "command_name")
 
     @command_name.setter
-    def command_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def command_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "command_name", value)
 
     @_builtins.property
     @pulumi.getter(name="contextItems")
-    def context_items(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def context_items(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON array of context items referenced by the skill.
         """
         return pulumi.get(self, "context_items")
 
     @context_items.setter
-    def context_items(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def context_items(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "context_items", value)
 
     @_builtins.property
     @pulumi.getter(name="includeInKnowledgebase")
-    def include_in_knowledgebase(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_in_knowledgebase(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the skill is included in the knowledgebase.
         """
         return pulumi.get(self, "include_in_knowledgebase")
 
     @include_in_knowledgebase.setter
-    def include_in_knowledgebase(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_in_knowledgebase(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_in_knowledgebase", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The skill name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
 
@@ -264,13 +264,13 @@ class Skill(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_tools: Optional[pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict']]]]] = None,
-                 body: Optional[pulumi.Input[_builtins.str]] = None,
-                 command_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 include_in_knowledgebase: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]]] = None,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 command_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Grafana Assistant skill.
@@ -299,7 +299,7 @@ class Skill(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict']]]] allowed_tools: MCP tools to auto-approve when this skill is invoked.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]] allowed_tools: MCP tools to auto-approve when this skill is invoked.
         :param pulumi.Input[_builtins.str] body: The skill content.
         :param pulumi.Input[_builtins.str] command_name: The slash command name that invokes the skill. Setting this enables the skill as a command.
         :param pulumi.Input[_builtins.str] context_items: Optional JSON array of context items referenced by the skill.
@@ -353,13 +353,13 @@ class Skill(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allowed_tools: Optional[pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict']]]]] = None,
-                 body: Optional[pulumi.Input[_builtins.str]] = None,
-                 command_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 context_items: Optional[pulumi.Input[_builtins.str]] = None,
-                 include_in_knowledgebase: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 scope: Optional[pulumi.Input[_builtins.str]] = None,
+                 allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]]] = None,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 command_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 context_items: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -390,13 +390,13 @@ class Skill(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            allowed_tools: Optional[pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict']]]]] = None,
-            body: Optional[pulumi.Input[_builtins.str]] = None,
-            command_name: Optional[pulumi.Input[_builtins.str]] = None,
-            context_items: Optional[pulumi.Input[_builtins.str]] = None,
-            include_in_knowledgebase: Optional[pulumi.Input[_builtins.bool]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            scope: Optional[pulumi.Input[_builtins.str]] = None) -> 'Skill':
+            allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]]] = None,
+            body: pulumi.Input[Optional[_builtins.str]] = None,
+            command_name: pulumi.Input[Optional[_builtins.str]] = None,
+            context_items: pulumi.Input[Optional[_builtins.str]] = None,
+            include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None) -> 'Skill':
         """
         Get an existing Skill resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -404,7 +404,7 @@ class Skill(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict']]]] allowed_tools: MCP tools to auto-approve when this skill is invoked.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]] allowed_tools: MCP tools to auto-approve when this skill is invoked.
         :param pulumi.Input[_builtins.str] body: The skill content.
         :param pulumi.Input[_builtins.str] command_name: The slash command name that invokes the skill. Setting this enables the skill as a command.
         :param pulumi.Input[_builtins.str] context_items: Optional JSON array of context items referenced by the skill.
@@ -424,6 +424,26 @@ class Skill(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["scope"] = scope
         return Skill(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            allowed_tools: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SkillAllowedToolArgs', 'SkillAllowedToolArgsDict', 'outputs.SkillAllowedTool']]]]] = None,
+            body: pulumi.Input[Optional[_builtins.str]] = None,
+            command_name: pulumi.Input[Optional[_builtins.str]] = None,
+            context_items: pulumi.Input[Optional[_builtins.str]] = None,
+            include_in_knowledgebase: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            scope: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["allowedTools"] = allowed_tools
+        __props__["body"] = body
+        __props__["commandName"] = command_name
+        __props__["contextItems"] = context_items
+        __props__["includeInKnowledgebase"] = include_in_knowledgebase
+        __props__["name"] = name
+        __props__["scope"] = scope
+        return pulumi.runtime.exists_resource(None, 'grafana:assistant/skill:Skill', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="allowedTools")

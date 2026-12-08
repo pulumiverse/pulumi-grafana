@@ -73,6 +73,17 @@ export class Holiday extends pulumi.CustomResource {
         return new Holiday(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Holiday resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: HolidayState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:machineLearning/holiday:Holiday", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:machineLearning/holiday:Holiday';
 
@@ -146,23 +157,23 @@ export interface HolidayState {
     /**
      * A list of custom periods for the holiday.
      */
-    customPeriods?: pulumi.Input<pulumi.Input<inputs.machineLearning.HolidayCustomPeriod>[]>;
+    customPeriods?: pulumi.Input<pulumi.Input<inputs.machineLearning.HolidayCustomPeriod>[] | undefined>;
     /**
      * A description of the holiday.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The timezone to use for events in the iCal file pointed to by ical_url.
      */
-    icalTimezone?: pulumi.Input<string>;
+    icalTimezone?: pulumi.Input<string | undefined>;
     /**
      * A URL to an iCal file containing all occurrences of the holiday.
      */
-    icalUrl?: pulumi.Input<string>;
+    icalUrl?: pulumi.Input<string | undefined>;
     /**
      * The name of the holiday.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -172,21 +183,21 @@ export interface HolidayArgs {
     /**
      * A list of custom periods for the holiday.
      */
-    customPeriods?: pulumi.Input<pulumi.Input<inputs.machineLearning.HolidayCustomPeriod>[]>;
+    customPeriods?: pulumi.Input<pulumi.Input<inputs.machineLearning.HolidayCustomPeriod>[] | undefined>;
     /**
      * A description of the holiday.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The timezone to use for events in the iCal file pointed to by ical_url.
      */
-    icalTimezone?: pulumi.Input<string>;
+    icalTimezone?: pulumi.Input<string | undefined>;
     /**
      * A URL to an iCal file containing all occurrences of the holiday.
      */
-    icalUrl?: pulumi.Input<string>;
+    icalUrl?: pulumi.Input<string | undefined>;
     /**
      * The name of the holiday.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

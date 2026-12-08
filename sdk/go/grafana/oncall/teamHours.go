@@ -47,9 +47,7 @@ import (
 //			// Up to three named intervals. The team is in hours when the current time is in any range of any interval.
 //			// Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
 //			exampleTeamHours, err := oncall.NewTeamHours(ctx, "example", &oncall.TeamHoursArgs{
-//				TeamId: pulumi.String(example.ApplyT(func(example oncall.GetTeamResult) (*string, error) {
-//					return &example.Id, nil
-//				}).(pulumi.StringPtrOutput)),
+//				TeamId: example.Id(),
 //				Intervals: oncall.TeamHoursIntervalArray{
 //					&oncall.TeamHoursIntervalArgs{
 //						Name: pulumi.String("Business hours"),
@@ -110,12 +108,10 @@ import (
 //				return err
 //			}
 //			_, err = oncall.NewEscalation(ctx, "wait_for_team_hours", &oncall.EscalationArgs{
-//				EscalationChainId: exampleEscalationChain.ID(),
-//				Type:              pulumi.String("pause_until_team_hours"),
-//				NotifyToTeamMembers: pulumi.String(example.ApplyT(func(example oncall.GetTeamResult) (*string, error) {
-//					return &example.Id, nil
-//				}).(pulumi.StringPtrOutput)),
-//				Position: pulumi.Int(0),
+//				EscalationChainId:   exampleEscalationChain.ID(),
+//				Type:                pulumi.String("pause_until_team_hours"),
+//				NotifyToTeamMembers: example.Id(),
+//				Position:            pulumi.Int(0),
 //			}, pulumi.DependsOn([]pulumi.Resource{
 //				exampleTeamHours,
 //			}))
@@ -199,6 +195,12 @@ type TeamHoursState struct {
 
 func (TeamHoursState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamHoursState)(nil)).Elem()
+}
+
+// TeamHoursExists checks whether an existing TeamHours resource with the given ID exists.
+func TeamHoursExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamHoursState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/teamHours:TeamHours", id, state, "", opts...)
 }
 
 type teamHoursArgs struct {

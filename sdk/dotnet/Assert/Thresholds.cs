@@ -45,7 +45,7 @@ namespace Pulumiverse.Grafana.Assert
     ///                 ContainerName = "worker",
     ///                 Source = "metrics",
     ///                 Severity = "warning",
-    ///                 Value = 75,
+    ///                 Value = 75.0,
     ///             },
     ///         },
     ///         HealthThresholds = new[]

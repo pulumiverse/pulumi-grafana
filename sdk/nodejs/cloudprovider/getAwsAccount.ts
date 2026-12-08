@@ -29,10 +29,10 @@ import * as utilities from "../utilities";
  *         "eu-west-3",
  *     ],
  * });
- * const testGetAwsAccount = pulumi.all([test, testAwsAccount.resourceId]).apply(([test, resourceId]) => grafana.cloudProvider.getAwsAccountOutput({
- *     stackId: test.id,
- *     resourceId: resourceId,
- * }));
+ * const testGetAwsAccount = grafana.cloudprovider.getAwsAccountOutput({
+ *     stackId: test.then(test => test.id),
+ *     resourceId: testAwsAccount.resourceId,
+ * });
  * ```
  */
 export function getAwsAccount(args: GetAwsAccountArgs, opts?: pulumi.InvokeOptions): Promise<GetAwsAccountResult> {
@@ -111,10 +111,10 @@ export interface GetAwsAccountResult {
  *         "eu-west-3",
  *     ],
  * });
- * const testGetAwsAccount = pulumi.all([test, testAwsAccount.resourceId]).apply(([test, resourceId]) => grafana.cloudProvider.getAwsAccountOutput({
- *     stackId: test.id,
- *     resourceId: resourceId,
- * }));
+ * const testGetAwsAccount = grafana.cloudprovider.getAwsAccountOutput({
+ *     stackId: test.then(test => test.id),
+ *     resourceId: testAwsAccount.resourceId,
+ * });
  * ```
  */
 export function getAwsAccountOutput(args: GetAwsAccountOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAwsAccountResult> {

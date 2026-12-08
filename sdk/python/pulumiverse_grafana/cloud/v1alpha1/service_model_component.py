@@ -21,9 +21,9 @@ __all__ = ['ServiceModelComponentArgs', 'ServiceModelComponent']
 @pulumi.input_type
 class ServiceModelComponentArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ServiceModelComponentMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ServiceModelComponentOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['ServiceModelComponentSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ServiceModelComponentMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ServiceModelComponentOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['ServiceModelComponentSpecArgs']] = None):
         """
         The set of arguments for constructing a ServiceModelComponent resource.
 
@@ -40,47 +40,47 @@ class ServiceModelComponentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ServiceModelComponentMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ServiceModelComponentMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ServiceModelComponentMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ServiceModelComponentMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ServiceModelComponentOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ServiceModelComponentOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ServiceModelComponentOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ServiceModelComponentOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ServiceModelComponentSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ServiceModelComponentSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ServiceModelComponentSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ServiceModelComponentSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _ServiceModelComponentState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ServiceModelComponentMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ServiceModelComponentOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['ServiceModelComponentSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ServiceModelComponentMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ServiceModelComponentOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['ServiceModelComponentSpecArgs']] = None):
         """
         Input properties used for looking up and filtering ServiceModelComponent resources.
 
@@ -97,38 +97,38 @@ class _ServiceModelComponentState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ServiceModelComponentMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ServiceModelComponentMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ServiceModelComponentMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ServiceModelComponentMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ServiceModelComponentOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ServiceModelComponentOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ServiceModelComponentOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ServiceModelComponentOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ServiceModelComponentSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ServiceModelComponentSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ServiceModelComponentSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ServiceModelComponentSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class ServiceModelComponent(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']]] = None,
                  __props__=None):
         """
         Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
@@ -218,9 +218,9 @@ class ServiceModelComponent(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -317,9 +317,9 @@ class ServiceModelComponent(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -342,9 +342,9 @@ class ServiceModelComponent(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict']]] = None) -> 'ServiceModelComponent':
+            metadata: pulumi.Input[Optional[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']]] = None) -> 'ServiceModelComponent':
         """
         Get an existing ServiceModelComponent resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -352,9 +352,9 @@ class ServiceModelComponent(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -364,6 +364,18 @@ class ServiceModelComponent(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return ServiceModelComponent(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['ServiceModelComponentMetadataArgs', 'ServiceModelComponentMetadataArgsDict', 'outputs.ServiceModelComponentMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ServiceModelComponentOptionsArgs', 'ServiceModelComponentOptionsArgsDict', 'outputs.ServiceModelComponentOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

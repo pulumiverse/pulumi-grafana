@@ -166,6 +166,12 @@ func (HolidayState) ElementType() reflect.Type {
 	return reflect.TypeOf((*holidayState)(nil)).Elem()
 }
 
+// HolidayExists checks whether an existing Holiday resource with the given ID exists.
+func HolidayExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HolidayState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:machineLearning/holiday:Holiday", id, state, "", opts...)
+}
+
 type holidayArgs struct {
 	// A list of custom periods for the holiday.
 	CustomPeriods []HolidayCustomPeriod `pulumi:"customPeriods"`

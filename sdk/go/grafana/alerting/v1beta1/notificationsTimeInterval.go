@@ -327,6 +327,12 @@ func (NotificationsTimeIntervalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationsTimeIntervalState)(nil)).Elem()
 }
 
+// NotificationsTimeIntervalExists checks whether an existing NotificationsTimeInterval resource with the given ID exists.
+func NotificationsTimeIntervalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationsTimeIntervalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval", id, state, "", opts...)
+}
+
 type notificationsTimeIntervalArgs struct {
 	// The metadata of the resource.
 	Metadata *NotificationsTimeIntervalMetadata `pulumi:"metadata"`

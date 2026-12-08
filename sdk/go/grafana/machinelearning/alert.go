@@ -221,6 +221,12 @@ func (AlertState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertState)(nil)).Elem()
 }
 
+// AlertExists checks whether an existing Alert resource with the given ID exists.
+func AlertExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:machineLearning/alert:Alert", id, state, "", opts...)
+}
+
 type alertArgs struct {
 	// Annotations to add to the alert generated in Grafana.
 	Annotations map[string]string `pulumi:"annotations"`

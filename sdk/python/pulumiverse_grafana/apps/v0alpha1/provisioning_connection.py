@@ -21,11 +21,11 @@ __all__ = ['ProvisioningConnectionArgs', 'ProvisioningConnection']
 @pulumi.input_type
 class ProvisioningConnectionArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']] = None,
-                 secure: Optional[pulumi.Input['ProvisioningConnectionSecureArgs']] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input['ProvisioningConnectionSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']] = None,
+                 secure: pulumi.Input[Optional['ProvisioningConnectionSecureArgs']] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional['ProvisioningConnectionSpecArgs']] = None):
         """
         The set of arguments for constructing a ProvisioningConnection resource.
 
@@ -48,73 +48,73 @@ class ProvisioningConnectionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def secure(self) -> Optional[pulumi.Input['ProvisioningConnectionSecureArgs']]:
+    def secure(self) -> pulumi.Input[Optional['ProvisioningConnectionSecureArgs']]:
         """
         Sensitive credentials. Values are write-only and never stored in Terraform state.
         """
         return pulumi.get(self, "secure")
 
     @secure.setter
-    def secure(self, value: Optional[pulumi.Input['ProvisioningConnectionSecureArgs']]):
+    def secure(self, value: pulumi.Input[Optional['ProvisioningConnectionSecureArgs']]):
         pulumi.set(self, "secure", value)
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProvisioningConnectionSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProvisioningConnectionSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProvisioningConnectionSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProvisioningConnectionSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _ProvisioningConnectionState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']] = None,
-                 secure: Optional[pulumi.Input['ProvisioningConnectionSecureArgs']] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input['ProvisioningConnectionSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']] = None,
+                 secure: pulumi.Input[Optional['ProvisioningConnectionSecureArgs']] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional['ProvisioningConnectionSpecArgs']] = None):
         """
         Input properties used for looking up and filtering ProvisioningConnection resources.
 
@@ -137,62 +137,62 @@ class _ProvisioningConnectionState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['ProvisioningConnectionMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['ProvisioningConnectionMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['ProvisioningConnectionOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['ProvisioningConnectionOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def secure(self) -> Optional[pulumi.Input['ProvisioningConnectionSecureArgs']]:
+    def secure(self) -> pulumi.Input[Optional['ProvisioningConnectionSecureArgs']]:
         """
         Sensitive credentials. Values are write-only and never stored in Terraform state.
         """
         return pulumi.get(self, "secure")
 
     @secure.setter
-    def secure(self, value: Optional[pulumi.Input['ProvisioningConnectionSecureArgs']]):
+    def secure(self, value: pulumi.Input[Optional['ProvisioningConnectionSecureArgs']]):
         pulumi.set(self, "secure", value)
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['ProvisioningConnectionSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['ProvisioningConnectionSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['ProvisioningConnectionSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['ProvisioningConnectionSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -202,11 +202,11 @@ class ProvisioningConnection(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict']]] = None,
-                 secure: Optional[pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict']]] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']]] = None,
+                 secure: pulumi.Input[Optional[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Git Sync connections used by repositories for provider authentication.
@@ -227,11 +227,11 @@ class ProvisioningConnection(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
+        :param pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
         :param pulumi.Input[_builtins.int] secure_version: Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
-        :param pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -271,11 +271,11 @@ class ProvisioningConnection(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict']]] = None,
-                 secure: Optional[pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict']]] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-                 spec: Optional[pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']]] = None,
+                 secure: pulumi.Input[Optional[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec: pulumi.Input[Optional[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -300,11 +300,11 @@ class ProvisioningConnection(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict']]] = None,
-            secure: Optional[pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict']]] = None,
-            secure_version: Optional[pulumi.Input[_builtins.int]] = None,
-            spec: Optional[pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict']]] = None) -> 'ProvisioningConnection':
+            metadata: pulumi.Input[Optional[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']]] = None,
+            secure: pulumi.Input[Optional[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']]] = None,
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+            spec: pulumi.Input[Optional[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']]] = None) -> 'ProvisioningConnection':
         """
         Get an existing ProvisioningConnection resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -312,11 +312,11 @@ class ProvisioningConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
+        :param pulumi.Input[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']] secure: Sensitive credentials. Values are write-only and never stored in Terraform state.
         :param pulumi.Input[_builtins.int] secure_version: Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
-        :param pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -328,6 +328,22 @@ class ProvisioningConnection(pulumi.CustomResource):
         __props__.__dict__["secure_version"] = secure_version
         __props__.__dict__["spec"] = spec
         return ProvisioningConnection(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['ProvisioningConnectionMetadataArgs', 'ProvisioningConnectionMetadataArgsDict', 'outputs.ProvisioningConnectionMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['ProvisioningConnectionOptionsArgs', 'ProvisioningConnectionOptionsArgsDict', 'outputs.ProvisioningConnectionOptions']]] = None,
+            secure: pulumi.Input[Optional[Union['ProvisioningConnectionSecureArgs', 'ProvisioningConnectionSecureArgsDict', 'outputs.ProvisioningConnectionSecure']]] = None,
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None,
+            spec: pulumi.Input[Optional[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["secure"] = secure
+        __props__["secureVersion"] = secure_version
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:apps/v0alpha1/provisioningConnection:ProvisioningConnection', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

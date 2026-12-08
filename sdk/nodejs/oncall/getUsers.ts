@@ -78,5 +78,5 @@ export interface GetUsersOutputArgs {
     /**
      * Return only the members of this team, using the ID from the `grafana.onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana.onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }

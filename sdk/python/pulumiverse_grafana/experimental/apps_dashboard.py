@@ -21,9 +21,9 @@ __all__ = ['AppsDashboardArgs', 'AppsDashboard']
 @pulumi.input_type
 class AppsDashboardArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AppsDashboardMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AppsDashboardOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AppsDashboardSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AppsDashboardMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AppsDashboardOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AppsDashboardSpecArgs']] = None):
         """
         The set of arguments for constructing a AppsDashboard resource.
 
@@ -40,47 +40,47 @@ class AppsDashboardArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AppsDashboardMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AppsDashboardMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AppsDashboardMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AppsDashboardMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AppsDashboardOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AppsDashboardOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AppsDashboardOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AppsDashboardOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AppsDashboardSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AppsDashboardSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AppsDashboardSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AppsDashboardSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _AppsDashboardState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AppsDashboardMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AppsDashboardOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AppsDashboardSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AppsDashboardMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AppsDashboardOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AppsDashboardSpecArgs']] = None):
         """
         Input properties used for looking up and filtering AppsDashboard resources.
 
@@ -97,38 +97,38 @@ class _AppsDashboardState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AppsDashboardMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AppsDashboardMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AppsDashboardMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AppsDashboardMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AppsDashboardOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AppsDashboardOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AppsDashboardOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AppsDashboardOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AppsDashboardSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AppsDashboardSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AppsDashboardSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AppsDashboardSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -143,9 +143,9 @@ class AppsDashboard(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana dashboards using the new Grafana APIs.
@@ -178,9 +178,9 @@ class AppsDashboard(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -232,9 +232,9 @@ class AppsDashboard(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']]] = None,
                  __props__=None):
         pulumi.log.warn("""AppsDashboard is deprecated: grafana.experimental/appsdashboard.AppsDashboard has been deprecated in favor of grafana.apps/v1beta1/dashboard.Dashboard""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -260,9 +260,9 @@ class AppsDashboard(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict']]] = None) -> 'AppsDashboard':
+            metadata: pulumi.Input[Optional[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']]] = None) -> 'AppsDashboard':
         """
         Get an existing AppsDashboard resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -270,9 +270,9 @@ class AppsDashboard(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -282,6 +282,18 @@ class AppsDashboard(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return AppsDashboard(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['AppsDashboardMetadataArgs', 'AppsDashboardMetadataArgsDict', 'outputs.AppsDashboardMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AppsDashboardOptionsArgs', 'AppsDashboardOptionsArgsDict', 'outputs.AppsDashboardOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AppsDashboardSpecArgs', 'AppsDashboardSpecArgsDict', 'outputs.AppsDashboardSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:experimental/appsDashboard:AppsDashboard', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

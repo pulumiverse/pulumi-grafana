@@ -44,7 +44,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"title": "My Dashboard",
 //				"uid":   "my-dashboard-uid",
 //			})
@@ -53,7 +53,7 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			dashboard, err := oss.NewDashboard(ctx, "dashboard", &oss.DashboardArgs{
-//				ConfigJson: pulumi.String(pulumi.String(json0)),
+//				ConfigJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -184,6 +184,12 @@ type DashboardPermissionItemState struct {
 
 func (DashboardPermissionItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dashboardPermissionItemState)(nil)).Elem()
+}
+
+// DashboardPermissionItemExists checks whether an existing DashboardPermissionItem resource with the given ID exists.
+func DashboardPermissionItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DashboardPermissionItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/dashboardPermissionItem:DashboardPermissionItem", id, state, "", opts...)
 }
 
 type dashboardPermissionItemArgs struct {

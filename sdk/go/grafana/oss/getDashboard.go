@@ -47,7 +47,7 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = oss.NewDashboard(ctx, "test", &oss.DashboardArgs{
-//				ConfigJson: pulumi.String(pulumi.String(json0)),
+//				ConfigJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -110,12 +110,8 @@ type LookupDashboardResult struct {
 }
 
 func LookupDashboardOutput(ctx *pulumi.Context, args LookupDashboardOutputArgs, opts ...pulumi.InvokeOption) LookupDashboardResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupDashboardResultOutput, error) {
-			args := v.(LookupDashboardArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getDashboard:getDashboard", args, LookupDashboardResultOutput{}, options).(LookupDashboardResultOutput), nil
-		}).(LookupDashboardResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getDashboard:getDashboard", args, LookupDashboardResultOutput{}, options).(LookupDashboardResultOutput)
 }
 
 // A collection of arguments for invoking getDashboard.

@@ -20,15 +20,15 @@ __all__ = ['AlertArgs', 'Alert']
 class AlertArgs:
     def __init__(__self__, *,
                  title: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 anomaly_condition: Optional[pulumi.Input[_builtins.str]] = None,
-                 for_: Optional[pulumi.Input[_builtins.str]] = None,
-                 job_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 no_data_state: Optional[pulumi.Input[_builtins.str]] = None,
-                 outlier_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 window: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 for_: pulumi.Input[Optional[_builtins.str]] = None,
+                 job_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Alert resource.
 
@@ -77,126 +77,126 @@ class AlertArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations to add to the alert generated in Grafana.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="anomalyCondition")
-    def anomaly_condition(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def anomaly_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The condition for when to consider a point as anomalous.
         """
         return pulumi.get(self, "anomaly_condition")
 
     @anomaly_condition.setter
-    def anomaly_condition(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def anomaly_condition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "anomaly_condition", value)
 
     @_builtins.property
     @pulumi.getter(name="for")
-    def for_(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def for_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How long values must be anomalous before firing an alert.
         """
         return pulumi.get(self, "for_")
 
     @for_.setter
-    def for_(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def for_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "for_", value)
 
     @_builtins.property
     @pulumi.getter(name="jobId")
-    def job_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The forecast this alert belongs to.
         """
         return pulumi.get(self, "job_id")
 
     @job_id.setter
-    def job_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def job_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "job_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Labels to add to the alert generated in Grafana.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter(name="noDataState")
-    def no_data_state(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def no_data_state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How the alert should be processed when no data is returned by the underlying series
         """
         return pulumi.get(self, "no_data_state")
 
     @no_data_state.setter
-    def no_data_state(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def no_data_state(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "no_data_state", value)
 
     @_builtins.property
     @pulumi.getter(name="outlierId")
-    def outlier_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def outlier_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The forecast this alert belongs to.
         """
         return pulumi.get(self, "outlier_id")
 
     @outlier_id.setter
-    def outlier_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def outlier_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "outlier_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def threshold(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def threshold(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The threshold of points over the window that need to be anomalous to alert.
         """
         return pulumi.get(self, "threshold")
 
     @threshold.setter
-    def threshold(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def threshold(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "threshold", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How much time to average values over
         """
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def window(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "window", value)
 
 
 @pulumi.input_type
 class _AlertState:
     def __init__(__self__, *,
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 anomaly_condition: Optional[pulumi.Input[_builtins.str]] = None,
-                 for_: Optional[pulumi.Input[_builtins.str]] = None,
-                 job_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 no_data_state: Optional[pulumi.Input[_builtins.str]] = None,
-                 outlier_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 window: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 for_: pulumi.Input[Optional[_builtins.str]] = None,
+                 job_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Alert resources.
 
@@ -234,122 +234,122 @@ class _AlertState:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations to add to the alert generated in Grafana.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="anomalyCondition")
-    def anomaly_condition(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def anomaly_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The condition for when to consider a point as anomalous.
         """
         return pulumi.get(self, "anomaly_condition")
 
     @anomaly_condition.setter
-    def anomaly_condition(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def anomaly_condition(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "anomaly_condition", value)
 
     @_builtins.property
     @pulumi.getter(name="for")
-    def for_(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def for_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How long values must be anomalous before firing an alert.
         """
         return pulumi.get(self, "for_")
 
     @for_.setter
-    def for_(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def for_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "for_", value)
 
     @_builtins.property
     @pulumi.getter(name="jobId")
-    def job_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The forecast this alert belongs to.
         """
         return pulumi.get(self, "job_id")
 
     @job_id.setter
-    def job_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def job_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "job_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Labels to add to the alert generated in Grafana.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter(name="noDataState")
-    def no_data_state(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def no_data_state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How the alert should be processed when no data is returned by the underlying series
         """
         return pulumi.get(self, "no_data_state")
 
     @no_data_state.setter
-    def no_data_state(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def no_data_state(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "no_data_state", value)
 
     @_builtins.property
     @pulumi.getter(name="outlierId")
-    def outlier_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def outlier_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The forecast this alert belongs to.
         """
         return pulumi.get(self, "outlier_id")
 
     @outlier_id.setter
-    def outlier_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def outlier_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "outlier_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def threshold(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def threshold(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The threshold of points over the window that need to be anomalous to alert.
         """
         return pulumi.get(self, "threshold")
 
     @threshold.setter
-    def threshold(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def threshold(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "threshold", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The title of the alert.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
     @_builtins.property
     @pulumi.getter
-    def window(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         How much time to average values over
         """
         return pulumi.get(self, "window")
 
     @window.setter
-    def window(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def window(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "window", value)
 
 
@@ -359,16 +359,16 @@ class Alert(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 anomaly_condition: Optional[pulumi.Input[_builtins.str]] = None,
-                 for_: Optional[pulumi.Input[_builtins.str]] = None,
-                 job_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 no_data_state: Optional[pulumi.Input[_builtins.str]] = None,
-                 outlier_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 window: Optional[pulumi.Input[_builtins.str]] = None,
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 for_: pulumi.Input[Optional[_builtins.str]] = None,
+                 job_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         ## Example Usage
@@ -419,7 +419,7 @@ class Alert(pulumi.CustomResource):
                 "name": "dbscan",
                 "sensitivity": 0.5,
                 "config": {
-                    "epsilon": 1,
+                    "epsilon": float(1),
                 },
             })
         test_outlier_alert = grafana.machinelearning.Alert("test_outlier_alert",
@@ -503,7 +503,7 @@ class Alert(pulumi.CustomResource):
                 "name": "dbscan",
                 "sensitivity": 0.5,
                 "config": {
-                    "epsilon": 1,
+                    "epsilon": float(1),
                 },
             })
         test_outlier_alert = grafana.machinelearning.Alert("test_outlier_alert",
@@ -534,16 +534,16 @@ class Alert(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 anomaly_condition: Optional[pulumi.Input[_builtins.str]] = None,
-                 for_: Optional[pulumi.Input[_builtins.str]] = None,
-                 job_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 no_data_state: Optional[pulumi.Input[_builtins.str]] = None,
-                 outlier_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 threshold: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 window: Optional[pulumi.Input[_builtins.str]] = None,
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 for_: pulumi.Input[Optional[_builtins.str]] = None,
+                 job_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 threshold: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 window: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -575,16 +575,16 @@ class Alert(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            anomaly_condition: Optional[pulumi.Input[_builtins.str]] = None,
-            for_: Optional[pulumi.Input[_builtins.str]] = None,
-            job_id: Optional[pulumi.Input[_builtins.str]] = None,
-            labels: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            no_data_state: Optional[pulumi.Input[_builtins.str]] = None,
-            outlier_id: Optional[pulumi.Input[_builtins.str]] = None,
-            threshold: Optional[pulumi.Input[_builtins.str]] = None,
-            title: Optional[pulumi.Input[_builtins.str]] = None,
-            window: Optional[pulumi.Input[_builtins.str]] = None) -> 'Alert':
+            annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+            for_: pulumi.Input[Optional[_builtins.str]] = None,
+            job_id: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+            outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+            threshold: pulumi.Input[Optional[_builtins.str]] = None,
+            title: pulumi.Input[Optional[_builtins.str]] = None,
+            window: pulumi.Input[Optional[_builtins.str]] = None) -> 'Alert':
         """
         Get an existing Alert resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -618,6 +618,32 @@ class Alert(pulumi.CustomResource):
         __props__.__dict__["title"] = title
         __props__.__dict__["window"] = window
         return Alert(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            anomaly_condition: pulumi.Input[Optional[_builtins.str]] = None,
+            for_: pulumi.Input[Optional[_builtins.str]] = None,
+            job_id: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            no_data_state: pulumi.Input[Optional[_builtins.str]] = None,
+            outlier_id: pulumi.Input[Optional[_builtins.str]] = None,
+            threshold: pulumi.Input[Optional[_builtins.str]] = None,
+            title: pulumi.Input[Optional[_builtins.str]] = None,
+            window: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["annotations"] = annotations
+        __props__["anomalyCondition"] = anomaly_condition
+        __props__["for"] = for_
+        __props__["jobId"] = job_id
+        __props__["labels"] = labels
+        __props__["noDataState"] = no_data_state
+        __props__["outlierId"] = outlier_id
+        __props__["threshold"] = threshold
+        __props__["title"] = title
+        __props__["window"] = window
+        return pulumi.runtime.exists_resource(None, 'grafana:machineLearning/alert:Alert', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

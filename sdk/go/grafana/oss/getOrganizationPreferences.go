@@ -70,12 +70,8 @@ type LookupOrganizationPreferencesResult struct {
 }
 
 func LookupOrganizationPreferencesOutput(ctx *pulumi.Context, args LookupOrganizationPreferencesOutputArgs, opts ...pulumi.InvokeOption) LookupOrganizationPreferencesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupOrganizationPreferencesResultOutput, error) {
-			args := v.(LookupOrganizationPreferencesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getOrganizationPreferences:getOrganizationPreferences", args, LookupOrganizationPreferencesResultOutput{}, options).(LookupOrganizationPreferencesResultOutput), nil
-		}).(LookupOrganizationPreferencesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getOrganizationPreferences:getOrganizationPreferences", args, LookupOrganizationPreferencesResultOutput{}, options).(LookupOrganizationPreferencesResultOutput)
 }
 
 // A collection of arguments for invoking getOrganizationPreferences.

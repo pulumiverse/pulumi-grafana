@@ -153,6 +153,12 @@ func (MuteTimingState) ElementType() reflect.Type {
 	return reflect.TypeOf((*muteTimingState)(nil)).Elem()
 }
 
+// MuteTimingExists checks whether an existing MuteTiming resource with the given ID exists.
+func MuteTimingExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *MuteTimingState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/muteTiming:MuteTiming", id, state, "", opts...)
+}
+
 type muteTimingArgs struct {
 	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance *bool `pulumi:"disableProvenance"`

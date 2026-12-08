@@ -49,12 +49,8 @@ type GetPrivateDataSourceConnectNetworksResult struct {
 }
 
 func GetPrivateDataSourceConnectNetworksOutput(ctx *pulumi.Context, args GetPrivateDataSourceConnectNetworksOutputArgs, opts ...pulumi.InvokeOption) GetPrivateDataSourceConnectNetworksResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetPrivateDataSourceConnectNetworksResultOutput, error) {
-			args := v.(GetPrivateDataSourceConnectNetworksArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:cloud/getPrivateDataSourceConnectNetworks:getPrivateDataSourceConnectNetworks", args, GetPrivateDataSourceConnectNetworksResultOutput{}, options).(GetPrivateDataSourceConnectNetworksResultOutput), nil
-		}).(GetPrivateDataSourceConnectNetworksResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloud/getPrivateDataSourceConnectNetworks:getPrivateDataSourceConnectNetworks", args, GetPrivateDataSourceConnectNetworksResultOutput{}, options).(GetPrivateDataSourceConnectNetworksResultOutput)
 }
 
 // A collection of arguments for invoking getPrivateDataSourceConnectNetworks.

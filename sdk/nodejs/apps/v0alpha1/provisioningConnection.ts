@@ -36,6 +36,17 @@ export class ProvisioningConnection extends pulumi.CustomResource {
         return new ProvisioningConnection(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing ProvisioningConnection resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ProvisioningConnectionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:apps/v0alpha1/provisioningConnection:ProvisioningConnection", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:apps/v0alpha1/provisioningConnection:ProvisioningConnection';
 
@@ -109,23 +120,23 @@ export interface ProvisioningConnectionState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionOptions>;
+    options?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionOptions | undefined>;
     /**
      * Sensitive credentials. Values are write-only and never stored in Terraform state.
      */
-    secure?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSecure>;
+    secure?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSecure | undefined>;
     /**
      * Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
      */
-    secureVersion?: pulumi.Input<number>;
+    secureVersion?: pulumi.Input<number | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSpec>;
+    spec?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSpec | undefined>;
 }
 
 /**
@@ -135,21 +146,21 @@ export interface ProvisioningConnectionArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionMetadata>;
+    metadata?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionOptions>;
+    options?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionOptions | undefined>;
     /**
      * Sensitive credentials. Values are write-only and never stored in Terraform state.
      */
-    secure?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSecure>;
+    secure?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSecure | undefined>;
     /**
      * Set this to 1 when using `secure`, then increment it to trigger re-application of secure values.
      */
-    secureVersion?: pulumi.Input<number>;
+    secureVersion?: pulumi.Input<number | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSpec>;
+    spec?: pulumi.Input<inputs.apps.v0alpha1.ProvisioningConnectionSpec | undefined>;
 }

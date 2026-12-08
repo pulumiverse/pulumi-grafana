@@ -34,7 +34,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"gridPos": map[string]interface{}{
+//				"gridPos": map[string]int{
 //					"x": 0,
 //					"y": 0,
 //					"h": 10,
@@ -50,7 +50,7 @@ import (
 //			json0 := string(tmpJSON0)
 //			_, err = oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
 //				Name:      pulumi.String("panel"),
-//				ModelJson: pulumi.String(pulumi.String(json0)),
+//				ModelJson: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -196,6 +196,12 @@ type LibraryPanelState struct {
 
 func (LibraryPanelState) ElementType() reflect.Type {
 	return reflect.TypeOf((*libraryPanelState)(nil)).Elem()
+}
+
+// LibraryPanelExists checks whether an existing LibraryPanel resource with the given ID exists.
+func LibraryPanelExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *LibraryPanelState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/libraryPanel:LibraryPanel", id, state, "", opts...)
 }
 
 type libraryPanelArgs struct {

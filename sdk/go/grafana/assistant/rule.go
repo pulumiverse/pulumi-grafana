@@ -143,6 +143,12 @@ func (RuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ruleState)(nil)).Elem()
 }
 
+// RuleExists checks whether an existing Rule resource with the given ID exists.
+func RuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/rule:Rule", id, state, "", opts...)
+}
+
 type ruleArgs struct {
 	// Applications where this resource applies. Valid values: `assistant`, `loop`, `infrastructureMemory` (rules only), `all`. Defaults to all applications when unset.
 	Applications []string `pulumi:"applications"`

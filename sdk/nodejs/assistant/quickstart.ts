@@ -20,8 +20,8 @@ import * as utilities from "../utilities";
  * });
  * // A quickstart with a context item pre-attached. `context_items` is a
  * // JSON-encoded array of Assistant `ChatContextItem` objects. The example below
- * // attaches a Prometheus data source so the Assistant starts the conversation
- * // with that data source already in context.
+ * // attaches a Prometheus function so the Assistant starts the conversation
+ * // with that function already in context.
  * //
  * // This is an advanced, internal-format field. The most reliable way to obtain a
  * // valid value is to create the quickstart with the desired context through the
@@ -67,6 +67,17 @@ export class Quickstart extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: QuickstartState, opts?: pulumi.CustomResourceOptions): Quickstart {
         return new Quickstart(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Quickstart resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: QuickstartState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/quickstart:Quickstart", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -148,23 +159,23 @@ export interface QuickstartState {
     /**
      * Optional JSON-encoded array of context items pre-attached to the quickstart. Each element is an Assistant `ChatContextItem`; only `node.id`, `node.name`, and `node.data` (`{"type": ..., "data": {...}}`) are required, e.g. `{"node": {"id": ..., "name": ..., "data": {"type": ..., "data": {...}}}}`. This is an advanced, internal-format field. The most reliable way to produce a valid value is to create a quickstart with the desired context through the Assistant UI, then copy the resulting `contextItems` JSON. Omit this field if no pre-attached context is needed. See the example for a typical datasource context item.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is enabled.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The quickstart question text.
      */
-    prompt?: pulumi.Input<string>;
+    prompt?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
      */
-    scope?: pulumi.Input<string>;
+    scope?: pulumi.Input<string | undefined>;
     /**
      * Optional title for the quickstart.
      */
-    title?: pulumi.Input<string>;
+    title?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -174,11 +185,11 @@ export interface QuickstartArgs {
     /**
      * Optional JSON-encoded array of context items pre-attached to the quickstart. Each element is an Assistant `ChatContextItem`; only `node.id`, `node.name`, and `node.data` (`{"type": ..., "data": {...}}`) are required, e.g. `{"node": {"id": ..., "name": ..., "data": {"type": ..., "data": {...}}}}`. This is an advanced, internal-format field. The most reliable way to produce a valid value is to create a quickstart with the desired context through the Assistant UI, then copy the resulting `contextItems` JSON. Omit this field if no pre-attached context is needed. See the example for a typical datasource context item.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is enabled.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The quickstart question text.
      */
@@ -190,5 +201,5 @@ export interface QuickstartArgs {
     /**
      * Optional title for the quickstart.
      */
-    title?: pulumi.Input<string>;
+    title?: pulumi.Input<string | undefined>;
 }

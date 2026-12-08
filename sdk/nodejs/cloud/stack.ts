@@ -47,6 +47,17 @@ export class Stack extends pulumi.CustomResource {
         return new Stack(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Stack resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StackState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:cloud/stack:Stack", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:cloud/stack:Stack';
 
@@ -714,402 +725,402 @@ export interface StackState {
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
      */
-    alertmanagerAllowlistUrl?: pulumi.Input<string>;
+    alertmanagerAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
      */
-    alertmanagerIpAllowListCname?: pulumi.Input<string>;
+    alertmanagerIpAllowListCname?: pulumi.Input<string | undefined>;
     /**
      * Name of the Alertmanager instance configured for this stack.
      */
-    alertmanagerName?: pulumi.Input<string>;
+    alertmanagerName?: pulumi.Input<string | undefined>;
     /**
      * Status of the Alertmanager instance configured for this stack.
      */
-    alertmanagerStatus?: pulumi.Input<string>;
+    alertmanagerStatus?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the Alertmanager instance configured for this stack.
      */
-    alertmanagerUrl?: pulumi.Input<string>;
+    alertmanagerUrl?: pulumi.Input<string | undefined>;
     /**
      * User ID of the Alertmanager instance configured for this stack.
      */
-    alertmanagerUserId?: pulumi.Input<number>;
+    alertmanagerUserId?: pulumi.Input<number | undefined>;
     /**
      * Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloudProviderUrl` provider config option to manage Cloud Provider resources for this stack.
      */
-    cloudProviderUrl?: pulumi.Input<string>;
+    cloudProviderUrl?: pulumi.Input<string | undefined>;
     /**
      * Name of the cluster where this stack resides.
      */
-    clusterName?: pulumi.Input<string>;
+    clusterName?: pulumi.Input<string | undefined>;
     /**
      * Slug of the cluster where this stack resides.
      */
-    clusterSlug?: pulumi.Input<string>;
+    clusterSlug?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
      */
-    connectionsApiUrl?: pulumi.Input<string>;
+    connectionsApiUrl?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
      */
-    deleteProtection?: pulumi.Input<boolean>;
+    deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
      * Description of stack.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
      */
-    fleetManagementAllowlistUrl?: pulumi.Input<string>;
+    fleetManagementAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Name of the Fleet Management instance configured for this stack.
      */
-    fleetManagementName?: pulumi.Input<string>;
+    fleetManagementName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
-    fleetManagementPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    fleetManagementPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
-    fleetManagementPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    fleetManagementPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
-    fleetManagementPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    fleetManagementPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
-    fleetManagementPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    fleetManagementPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
-    fleetManagementPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
+    fleetManagementPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
     /**
      * Status of the Fleet Management instance configured for this stack.
      */
-    fleetManagementStatus?: pulumi.Input<string>;
+    fleetManagementStatus?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the Fleet Management instance configured for this stack.
      */
-    fleetManagementUrl?: pulumi.Input<string>;
+    fleetManagementUrl?: pulumi.Input<string | undefined>;
     /**
      * User ID of the Fleet Management instance configured for this stack.
      */
-    fleetManagementUserId?: pulumi.Input<number>;
+    fleetManagementUserId?: pulumi.Input<number | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
      */
-    grafanasAllowlistUrl?: pulumi.Input<string>;
+    grafanasAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
      */
-    grafanasIpAllowListCname?: pulumi.Input<string>;
+    grafanasIpAllowListCname?: pulumi.Input<string | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
      */
-    graphiteAllowlistUrl?: pulumi.Input<string>;
+    graphiteAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
      */
-    graphiteIpAllowListCname?: pulumi.Input<string>;
-    graphiteName?: pulumi.Input<string>;
+    graphiteIpAllowListCname?: pulumi.Input<string | undefined>;
+    graphiteName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
-    graphitePrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    graphitePrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
-    graphitePrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    graphitePrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
-    graphitePrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    graphitePrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
-    graphitePrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    graphitePrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
-    graphitePrivateConnectivityInfoServiceName?: pulumi.Input<string>;
-    graphiteStatus?: pulumi.Input<string>;
-    graphiteUrl?: pulumi.Input<string>;
-    graphiteUserId?: pulumi.Input<number>;
+    graphitePrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
+    graphiteStatus?: pulumi.Input<string | undefined>;
+    graphiteUrl?: pulumi.Input<string | undefined>;
+    graphiteUserId?: pulumi.Input<number | undefined>;
     /**
      * Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
      */
-    influxUrl?: pulumi.Input<string>;
+    influxUrl?: pulumi.Input<string | undefined>;
     /**
      * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
      */
-    logsAllowlistUrl?: pulumi.Input<string>;
+    logsAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
      */
-    logsIpAllowListCname?: pulumi.Input<string>;
-    logsName?: pulumi.Input<string>;
+    logsIpAllowListCname?: pulumi.Input<string | undefined>;
+    logsName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
      */
-    logsPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    logsPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
      */
-    logsPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    logsPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
      */
-    logsPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    logsPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Logs when using AWS PrivateLink (only for AWS stacks)
      */
-    logsPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    logsPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
      */
-    logsPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
-    logsStatus?: pulumi.Input<string>;
-    logsUrl?: pulumi.Input<string>;
-    logsUserId?: pulumi.Input<number>;
+    logsPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
+    logsStatus?: pulumi.Input<string | undefined>;
+    logsUrl?: pulumi.Input<string | undefined>;
+    logsUserId?: pulumi.Input<number | undefined>;
     /**
      * Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the OnCall API instance configured for this stack.
      */
-    oncallApiUrl?: pulumi.Input<string>;
+    oncallApiUrl?: pulumi.Input<string | undefined>;
     /**
      * Organization id to assign to this stack.
      */
-    orgId?: pulumi.Input<number>;
+    orgId?: pulumi.Input<number | undefined>;
     /**
      * Organization name to assign to this stack.
      */
-    orgName?: pulumi.Input<string>;
+    orgName?: pulumi.Input<string | undefined>;
     /**
      * Organization slug to assign to this stack.
      */
-    orgSlug?: pulumi.Input<string>;
+    orgSlug?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
-    otlpPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    otlpPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
-    otlpPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    otlpPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
-    otlpPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    otlpPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
-    otlpPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    otlpPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
-    otlpPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
+    otlpPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
      */
-    otlpUrl?: pulumi.Input<string>;
+    otlpUrl?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcApiPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcApiPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcApiPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcApiPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcApiPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    pdcApiPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcApiPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcApiPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcApiPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
+    pdcApiPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcGatewayPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcGatewayPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcGatewayPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    pdcGatewayPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcGatewayPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    pdcGatewayPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
-    pdcGatewayPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
+    pdcGatewayPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
      */
-    profilesAllowlistUrl?: pulumi.Input<string>;
+    profilesAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
      */
-    profilesIpAllowListCname?: pulumi.Input<string>;
-    profilesName?: pulumi.Input<string>;
+    profilesIpAllowListCname?: pulumi.Input<string | undefined>;
+    profilesName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
-    profilesPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    profilesPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
-    profilesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    profilesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
-    profilesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    profilesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
-    profilesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    profilesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
-    profilesPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
-    profilesStatus?: pulumi.Input<string>;
-    profilesUrl?: pulumi.Input<string>;
-    profilesUserId?: pulumi.Input<number>;
+    profilesPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
+    profilesStatus?: pulumi.Input<string | undefined>;
+    profilesUrl?: pulumi.Input<string | undefined>;
+    profilesUserId?: pulumi.Input<number | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
      */
-    prometheusAllowlistUrl?: pulumi.Input<string>;
+    prometheusAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
      */
-    prometheusIpAllowListCname?: pulumi.Input<string>;
+    prometheusIpAllowListCname?: pulumi.Input<string | undefined>;
     /**
      * Prometheus name for this instance.
      */
-    prometheusName?: pulumi.Input<string>;
+    prometheusName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
-    prometheusPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    prometheusPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
-    prometheusPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    prometheusPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
-    prometheusPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    prometheusPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
-    prometheusPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    prometheusPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
-    prometheusPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
+    prometheusPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
     /**
      * Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
      */
-    prometheusRemoteEndpoint?: pulumi.Input<string>;
+    prometheusRemoteEndpoint?: pulumi.Input<string | undefined>;
     /**
      * Use this URL to send prometheus metrics to Grafana cloud
      */
-    prometheusRemoteWriteEndpoint?: pulumi.Input<string>;
+    prometheusRemoteWriteEndpoint?: pulumi.Input<string | undefined>;
     /**
      * Prometheus status for this instance.
      */
-    prometheusStatus?: pulumi.Input<string>;
+    prometheusStatus?: pulumi.Input<string | undefined>;
     /**
      * Prometheus url for this instance.
      */
-    prometheusUrl?: pulumi.Input<string>;
+    prometheusUrl?: pulumi.Input<string | undefined>;
     /**
      * Prometheus user ID. Used for e.g. remote_write.
      */
-    prometheusUserId?: pulumi.Input<number>;
+    prometheusUserId?: pulumi.Input<number | undefined>;
     /**
      * Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
      */
-    regionSlug?: pulumi.Input<string>;
+    regionSlug?: pulumi.Input<string | undefined>;
     /**
      * Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
      */
-    slug?: pulumi.Input<string>;
+    slug?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `smUrl` provider config option. Note: Synthetic Monitoring requires activation either via the `grafana.syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
      */
-    smUrl?: pulumi.Input<string>;
+    smUrl?: pulumi.Input<string | undefined>;
     /**
      * Status of the stack.
      */
-    status?: pulumi.Input<string>;
+    status?: pulumi.Input<string | undefined>;
     /**
      * Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
      */
-    tracesAllowlistUrl?: pulumi.Input<string>;
+    tracesAllowlistUrl?: pulumi.Input<string | undefined>;
     /**
      * Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
      */
-    tracesIpAllowListCname?: pulumi.Input<string>;
-    tracesName?: pulumi.Input<string>;
+    tracesIpAllowListCname?: pulumi.Input<string | undefined>;
+    tracesName?: pulumi.Input<string | undefined>;
     /**
      * Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
      */
-    tracesPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[]>;
+    tracesPrivateConnectivityInfoAvailabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
      */
-    tracesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[]>;
+    tracesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
      */
-    tracesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string>;
+    tracesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
     /**
      * Regions for Traces when using AWS PrivateLink (only for AWS stacks)
      */
-    tracesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[]>;
+    tracesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
      */
-    tracesPrivateConnectivityInfoServiceName?: pulumi.Input<string>;
-    tracesStatus?: pulumi.Input<string>;
+    tracesPrivateConnectivityInfoServiceName?: pulumi.Input<string | undefined>;
+    tracesStatus?: pulumi.Input<string | undefined>;
     /**
      * Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
      */
-    tracesUrl?: pulumi.Input<string>;
-    tracesUserId?: pulumi.Input<number>;
+    tracesUrl?: pulumi.Input<string | undefined>;
+    tracesUserId?: pulumi.Input<number | undefined>;
     /**
      * Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
      */
-    waitForReadiness?: pulumi.Input<boolean>;
+    waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
      * How long to wait for readiness (if enabled). Defaults to `10m0s`.
      */
-    waitForReadinessTimeout?: pulumi.Input<string>;
+    waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -1119,23 +1130,23 @@ export interface StackArgs {
     /**
      * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
      */
-    deleteProtection?: pulumi.Input<boolean>;
+    deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
      * Description of stack.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
      */
-    regionSlug?: pulumi.Input<string>;
+    regionSlug?: pulumi.Input<string | undefined>;
     /**
      * Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
      */
@@ -1143,13 +1154,13 @@ export interface StackArgs {
     /**
      * Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
      */
-    waitForReadiness?: pulumi.Input<boolean>;
+    waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
      * How long to wait for readiness (if enabled). Defaults to `10m0s`.
      */
-    waitForReadinessTimeout?: pulumi.Input<string>;
+    waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }

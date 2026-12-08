@@ -24,8 +24,8 @@ class AccessPolicyRotatingTokenArgs:
                  expire_after: pulumi.Input[_builtins.str],
                  name_prefix: pulumi.Input[_builtins.str],
                  region: pulumi.Input[_builtins.str],
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None):
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a AccessPolicyRotatingToken resource.
 
@@ -109,45 +109,45 @@ class AccessPolicyRotatingTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="deleteOnDestroy")
-    def delete_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
     @delete_on_destroy.setter
-    def delete_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_on_destroy", value)
 
     @_builtins.property
     @pulumi.getter(name="displayName")
-    def display_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name of the access policy token. Defaults to the name.
         """
         return pulumi.get(self, "display_name")
 
     @display_name.setter
-    def display_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "display_name", value)
 
 
 @pulumi.input_type
 class _AccessPolicyRotatingTokenState:
     def __init__(__self__, *,
-                 access_policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 created_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 early_rotation_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 expire_after: Optional[pulumi.Input[_builtins.str]] = None,
-                 expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 ready_for_rotation: Optional[pulumi.Input[_builtins.bool]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
-                 token: Optional[pulumi.Input[_builtins.str]] = None,
-                 updated_at: Optional[pulumi.Input[_builtins.str]] = None):
+                 access_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 early_rotation_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 expire_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering AccessPolicyRotatingToken resources.
 
@@ -193,155 +193,155 @@ class _AccessPolicyRotatingTokenState:
 
     @_builtins.property
     @pulumi.getter(name="accessPolicyId")
-    def access_policy_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def access_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ID of the access policy for which to create a token.
         """
         return pulumi.get(self, "access_policy_id")
 
     @access_policy_id.setter
-    def access_policy_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def access_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_policy_id", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Creation date of the access policy token.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteOnDestroy")
-    def delete_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
     @delete_on_destroy.setter
-    def delete_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_on_destroy", value)
 
     @_builtins.property
     @pulumi.getter(name="displayName")
-    def display_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Display name of the access policy token. Defaults to the name.
         """
         return pulumi.get(self, "display_name")
 
     @display_name.setter
-    def display_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "display_name", value)
 
     @_builtins.property
     @pulumi.getter(name="earlyRotationWindow")
-    def early_rotation_window(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def early_rotation_window(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         """
         return pulumi.get(self, "early_rotation_window")
 
     @early_rotation_window.setter
-    def early_rotation_window(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def early_rotation_window(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "early_rotation_window", value)
 
     @_builtins.property
     @pulumi.getter(name="expireAfter")
-    def expire_after(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expire_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         """
         return pulumi.get(self, "expire_after")
 
     @expire_after.setter
-    def expire_after(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expire_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expire_after", value)
 
     @_builtins.property
     @pulumi.getter(name="expiresAt")
-    def expires_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expiration date of the access policy token.
         """
         return pulumi.get(self, "expires_at")
 
     @expires_at.setter
-    def expires_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expires_at", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the access policy token.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="namePrefix")
-    def name_prefix(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         """
         return pulumi.get(self, "name_prefix")
 
     @name_prefix.setter
-    def name_prefix(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="readyForRotation")
-    def ready_for_rotation(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def ready_for_rotation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Signals that the token is either expired or within the period to be early rotated.
         """
         return pulumi.get(self, "ready_for_rotation")
 
     @ready_for_rotation.setter
-    def ready_for_rotation(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def ready_for_rotation(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ready_for_rotation", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Last update date of the access policy token.
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated_at", value)
 
 
@@ -351,13 +351,13 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 early_rotation_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 expire_after: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 early_rotation_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 expire_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
@@ -492,13 +492,13 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 display_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 early_rotation_window: Optional[pulumi.Input[_builtins.str]] = None,
-                 expire_after: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 region: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 early_rotation_window: pulumi.Input[Optional[_builtins.str]] = None,
+                 expire_after: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -543,19 +543,19 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            access_policy_id: Optional[pulumi.Input[_builtins.str]] = None,
-            created_at: Optional[pulumi.Input[_builtins.str]] = None,
-            delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-            display_name: Optional[pulumi.Input[_builtins.str]] = None,
-            early_rotation_window: Optional[pulumi.Input[_builtins.str]] = None,
-            expire_after: Optional[pulumi.Input[_builtins.str]] = None,
-            expires_at: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-            ready_for_rotation: Optional[pulumi.Input[_builtins.bool]] = None,
-            region: Optional[pulumi.Input[_builtins.str]] = None,
-            token: Optional[pulumi.Input[_builtins.str]] = None,
-            updated_at: Optional[pulumi.Input[_builtins.str]] = None) -> 'AccessPolicyRotatingToken':
+            access_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            early_rotation_window: pulumi.Input[Optional[_builtins.str]] = None,
+            expire_after: pulumi.Input[Optional[_builtins.str]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'AccessPolicyRotatingToken':
         """
         Get an existing AccessPolicyRotatingToken resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -594,6 +594,38 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
         __props__.__dict__["token"] = token
         __props__.__dict__["updated_at"] = updated_at
         return AccessPolicyRotatingToken(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            access_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            early_rotation_window: pulumi.Input[Optional[_builtins.str]] = None,
+            expire_after: pulumi.Input[Optional[_builtins.str]] = None,
+            expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            token: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["accessPolicyId"] = access_policy_id
+        __props__["createdAt"] = created_at
+        __props__["deleteOnDestroy"] = delete_on_destroy
+        __props__["displayName"] = display_name
+        __props__["earlyRotationWindow"] = early_rotation_window
+        __props__["expireAfter"] = expire_after
+        __props__["expiresAt"] = expires_at
+        __props__["name"] = name
+        __props__["namePrefix"] = name_prefix
+        __props__["readyForRotation"] = ready_for_rotation
+        __props__["region"] = region
+        __props__["token"] = token
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="accessPolicyId")

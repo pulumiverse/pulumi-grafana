@@ -37,7 +37,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//			tmpJSON0, err := json.Marshal(map[string]string{
 //				"defaultRegion": "us-east-1",
 //				"authType":      "keys",
 //			})
@@ -45,7 +45,7 @@ import (
 //				return err
 //			}
 //			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//			tmpJSON1, err := json.Marshal(map[string]string{
 //				"accessKey": "123",
 //				"secretKey": "456",
 //			})
@@ -56,8 +56,8 @@ import (
 //			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
 //				Type:                  pulumi.String("cloudwatch"),
 //				Name:                  pulumi.String("cw-example"),
-//				JsonDataEncoded:       pulumi.String(pulumi.String(json0)),
-//				SecureJsonDataEncoded: pulumi.String(pulumi.String(json1)),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
 //			})
 //			if err != nil {
 //				return err
@@ -218,6 +218,12 @@ type DataSourcePermissionItemState struct {
 
 func (DataSourcePermissionItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*dataSourcePermissionItemState)(nil)).Elem()
+}
+
+// DataSourcePermissionItemExists checks whether an existing DataSourcePermissionItem resource with the given ID exists.
+func DataSourcePermissionItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DataSourcePermissionItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/dataSourcePermissionItem:DataSourcePermissionItem", id, state, "", opts...)
 }
 
 type dataSourcePermissionItemArgs struct {

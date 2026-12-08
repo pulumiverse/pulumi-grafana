@@ -86,7 +86,7 @@ import * as utilities from "../utilities";
  *     }),
  * });
  * // Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
- * // Use the grafana-amazonprometheus-datasource type with assumeRoleArn.
+ * // Use the grafana-amazonprometheus-function type with assumeRoleArn.
  * // Note: the core 'prometheus' type does not support IAM role assumption
  * // ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
  * const amp = new grafana.oss.DataSource("amp", {
@@ -121,6 +121,17 @@ export class DataSource extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: DataSourceState, opts?: pulumi.CustomResourceOptions): DataSource {
         return new DataSource(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing DataSource resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DataSourceState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/dataSource:DataSource", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -263,63 +274,63 @@ export interface DataSourceState {
     /**
      * The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
      */
-    accessMode?: pulumi.Input<string>;
+    accessMode?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable basic auth for the data source. Defaults to `false`.
      */
-    basicAuthEnabled?: pulumi.Input<boolean>;
+    basicAuthEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Basic auth username. Defaults to ``.
      */
-    basicAuthUsername?: pulumi.Input<string>;
+    basicAuthUsername?: pulumi.Input<string | undefined>;
     /**
      * (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
      */
-    databaseName?: pulumi.Input<string>;
+    databaseName?: pulumi.Input<string | undefined>;
     /**
      * Custom HTTP headers
      */
-    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
      */
-    isDefault?: pulumi.Input<boolean>;
+    isDefault?: pulumi.Input<boolean | undefined>;
     /**
      * Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    jsonDataEncoded?: pulumi.Input<string>;
+    jsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * A unique name for the data source.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
      */
-    privateDataSourceConnectNetworkId?: pulumi.Input<string>;
+    privateDataSourceConnectNetworkId?: pulumi.Input<string | undefined>;
     /**
      * Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    secureJsonDataEncoded?: pulumi.Input<string>;
+    secureJsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * The data source type. Must be one of the supported data source keywords.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
     /**
      * Unique identifier. If unset, this will be automatically generated.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
      */
-    username?: pulumi.Input<string>;
+    username?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -329,47 +340,47 @@ export interface DataSourceArgs {
     /**
      * The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
      */
-    accessMode?: pulumi.Input<string>;
+    accessMode?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable basic auth for the data source. Defaults to `false`.
      */
-    basicAuthEnabled?: pulumi.Input<boolean>;
+    basicAuthEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Basic auth username. Defaults to ``.
      */
-    basicAuthUsername?: pulumi.Input<string>;
+    basicAuthUsername?: pulumi.Input<string | undefined>;
     /**
      * (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
      */
-    databaseName?: pulumi.Input<string>;
+    databaseName?: pulumi.Input<string | undefined>;
     /**
      * Custom HTTP headers
      */
-    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
      */
-    isDefault?: pulumi.Input<boolean>;
+    isDefault?: pulumi.Input<boolean | undefined>;
     /**
      * Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    jsonDataEncoded?: pulumi.Input<string>;
+    jsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * A unique name for the data source.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
      */
-    privateDataSourceConnectNetworkId?: pulumi.Input<string>;
+    privateDataSourceConnectNetworkId?: pulumi.Input<string | undefined>;
     /**
      * Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    secureJsonDataEncoded?: pulumi.Input<string>;
+    secureJsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * The data source type. Must be one of the supported data source keywords.
      */
@@ -377,13 +388,13 @@ export interface DataSourceArgs {
     /**
      * Unique identifier. If unset, this will be automatically generated.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
     /**
      * The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
      */
-    username?: pulumi.Input<string>;
+    username?: pulumi.Input<string | undefined>;
 }

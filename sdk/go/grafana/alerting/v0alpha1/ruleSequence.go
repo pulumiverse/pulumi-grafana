@@ -54,7 +54,7 @@ import (
 // "refId": "A",
 // },
 // "datasource_uid": "ds_uid",
-// "relative_time_range": map[string]interface{}{
+// "relative_time_range": map[string]string{
 // "from": "600s",
 // "to": "0s",
 // },
@@ -76,7 +76,7 @@ import (
 // Interval: pulumi.String("1m"),
 // },
 // Expressions: pulumi.StringMap{
-// "A": pulumi.String(pulumi.String(json0)),
+// "A": pulumi.String(json0),
 // },
 // TargetDatasourceUid: pulumi.String("target_ds_uid"),
 // Metric: pulumi.String("tf-seq-metric"),
@@ -87,7 +87,7 @@ import (
 // }
 // tmpJSON1, err := json.Marshal(map[string]interface{}{
 // "model": map[string]interface{}{
-// "datasource": map[string]interface{}{
+// "datasource": map[string]string{
 // "type": "prometheus",
 // "uid": "ds_uid",
 // },
@@ -101,7 +101,7 @@ import (
 // "refId": "A",
 // },
 // "datasource_uid": "ds_uid",
-// "relative_time_range": map[string]interface{}{
+// "relative_time_range": map[string]string{
 // "from": "600s",
 // "to": "0s",
 // },
@@ -123,7 +123,7 @@ import (
 // Interval: pulumi.String("1m"),
 // },
 // Expressions: pulumi.StringMap{
-// "A": pulumi.String(pulumi.String(json1)),
+// "A": pulumi.String(json1),
 // },
 // NoDataState: pulumi.String("KeepLast"),
 // ExecErrState: pulumi.String("KeepLast"),
@@ -143,14 +143,14 @@ import (
 // },
 // RecordingRules: alertingv0alpha1.RuleSequenceSpecRecordingRuleArray{
 // &alertingv0alpha1.RuleSequenceSpecRecordingRuleArgs{
-// Name: pulumi.String(example.Metadata.ApplyT(func(metadata alertingv0alpha1.RecordingRuleMetadata) (*interface{}, error) {
+// Name: pulumi.String(example.Metadata.ApplyT(func(metadata *alertingv0alpha1.RecordingRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },
 // },
 // AlertingRules: alertingv0alpha1.RuleSequenceSpecAlertingRuleArray{
 // &alertingv0alpha1.RuleSequenceSpecAlertingRuleArgs{
-// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata alertingv0alpha1.AlertRuleMetadata) (*interface{}, error) {
+// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata *alertingv0alpha1.AlertRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },
@@ -226,6 +226,12 @@ type RuleSequenceState struct {
 
 func (RuleSequenceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ruleSequenceState)(nil)).Elem()
+}
+
+// RuleSequenceExists checks whether an existing RuleSequence resource with the given ID exists.
+func RuleSequenceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuleSequenceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v0alpha1/ruleSequence:RuleSequence", id, state, "", opts...)
 }
 
 type ruleSequenceArgs struct {

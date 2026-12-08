@@ -161,10 +161,10 @@ export function getDataSourceOutput(args?: GetDataSourceOutputArgs, opts?: pulum
  * A collection of arguments for invoking getDataSource.
  */
 export interface GetDataSourceOutputArgs {
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
-    uid?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
+    uid?: pulumi.Input<string | undefined>;
 }

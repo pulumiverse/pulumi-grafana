@@ -215,6 +215,12 @@ func (CustomFieldState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customFieldState)(nil)).Elem()
 }
 
+// CustomFieldExists checks whether an existing CustomField resource with the given ID exists.
+func CustomFieldExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomFieldState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:incident/customField:CustomField", id, state, "", opts...)
+}
+
 type customFieldArgs struct {
 	// Whether the custom field is archived. Archived fields can't be used on new incidents, but incidents that already use them keep their values. Defaults to `false`.
 	Archived *bool `pulumi:"archived"`

@@ -23,13 +23,13 @@ class CustomFieldArgs:
     def __init__(__self__, *,
                  slug: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 required: Optional[pulumi.Input[_builtins.bool]] = None,
-                 select_options: Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]] = None):
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 select_options: pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]] = None):
         """
         The set of arguments for constructing a CustomField resource.
 
@@ -86,102 +86,102 @@ class CustomFieldArgs:
 
     @_builtins.property
     @pulumi.getter
-    def archived(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archived(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the custom field is archived. Archived fields can't be used on new incidents, but incidents that already use them keep their values. Defaults to `false`.
         """
         return pulumi.get(self, "archived")
 
     @archived.setter
-    def archived(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archived(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archived", value)
 
     @_builtins.property
     @pulumi.getter
-    def color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the custom field, as a CSS color such as `#FF5286`.
         """
         return pulumi.get(self, "color")
 
     @color.setter
-    def color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "color", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of what the custom field records.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def icon(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def icon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the icon shown for the custom field.
         """
         return pulumi.get(self, "icon")
 
     @icon.setter
-    def icon(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def icon(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "icon", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name of the custom field, for example `Affected team`.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def required(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
         """
         return pulumi.get(self, "required")
 
     @required.setter
-    def required(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "required", value)
 
     @_builtins.property
     @pulumi.getter(name="selectOptions")
-    def select_options(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]:
+    def select_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]:
         """
         An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
         """
         return pulumi.get(self, "select_options")
 
     @select_options.setter
-    def select_options(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]):
+    def select_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]):
         pulumi.set(self, "select_options", value)
 
 
 @pulumi.input_type
 class _CustomFieldState:
     def __init__(__self__, *,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 required: Optional[pulumi.Input[_builtins.bool]] = None,
-                 select_option_ids: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 select_options: Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None):
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 select_option_ids: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 select_options: pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering CustomField resources.
 
@@ -219,122 +219,122 @@ class _CustomFieldState:
 
     @_builtins.property
     @pulumi.getter
-    def archived(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archived(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the custom field is archived. Archived fields can't be used on new incidents, but incidents that already use them keep their values. Defaults to `false`.
         """
         return pulumi.get(self, "archived")
 
     @archived.setter
-    def archived(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archived(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archived", value)
 
     @_builtins.property
     @pulumi.getter
-    def color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the custom field, as a CSS color such as `#FF5286`.
         """
         return pulumi.get(self, "color")
 
     @color.setter
-    def color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "color", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of what the custom field records.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def icon(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def icon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the icon shown for the custom field.
         """
         return pulumi.get(self, "icon")
 
     @icon.setter
-    def icon(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def icon(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "icon", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name of the custom field, for example `Affected team`.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def required(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
         """
         return pulumi.get(self, "required")
 
     @required.setter
-    def required(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "required", value)
 
     @_builtins.property
     @pulumi.getter(name="selectOptionIds")
-    def select_option_ids(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def select_option_ids(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         The UUIDs of the select options, keyed by the option value.
         """
         return pulumi.get(self, "select_option_ids")
 
     @select_option_ids.setter
-    def select_option_ids(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def select_option_ids(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "select_option_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="selectOptions")
-    def select_options(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]:
+    def select_options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]:
         """
         An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
         """
         return pulumi.get(self, "select_options")
 
     @select_options.setter
-    def select_options(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]):
+    def select_options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['CustomFieldSelectOptionArgs']]]]):
         pulumi.set(self, "select_options", value)
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slug of the custom field, used to search for it and to reference it as a metric. Up to 63 letters, digits and underscores, starting and ending with a letter. It must be unique among the organization's incident custom fields, archived ones included.
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of the custom field. One of `string`, `single-select`, `multi-select`, `number`, `bool` (shown as Yes/No) or `date` (shown as Date & time). Changing it forces a new custom field to be created, which fails if any incident has a value for the field. `create_before_destroy` cannot be used, because the new field would conflict with the old one's slug.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
@@ -344,15 +344,15 @@ class CustomField(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 required: Optional[pulumi.Input[_builtins.bool]] = None,
-                 select_options: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict']]]]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 select_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Grafana Incident custom field, which records extra information on every incident, such as the affected team or the customer impact.
@@ -430,7 +430,7 @@ class CustomField(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] icon: The name of the icon shown for the custom field.
         :param pulumi.Input[_builtins.str] name: The display name of the custom field, for example `Affected team`.
         :param pulumi.Input[_builtins.bool] required: Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict']]]] select_options: An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]] select_options: An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
         :param pulumi.Input[_builtins.str] slug: The slug of the custom field, used to search for it and to reference it as a metric. Up to 63 letters, digits and underscores, starting and ending with a letter. It must be unique among the organization's incident custom fields, archived ones included.
         :param pulumi.Input[_builtins.str] type: The type of the custom field. One of `string`, `single-select`, `multi-select`, `number`, `bool` (shown as Yes/No) or `date` (shown as Date & time). Changing it forces a new custom field to be created, which fails if any incident has a value for the field. `create_before_destroy` cannot be used, because the new field would conflict with the old one's slug.
         """
@@ -523,15 +523,15 @@ class CustomField(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 required: Optional[pulumi.Input[_builtins.bool]] = None,
-                 select_options: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict']]]]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 select_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -565,16 +565,16 @@ class CustomField(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            archived: Optional[pulumi.Input[_builtins.bool]] = None,
-            color: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            icon: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            required: Optional[pulumi.Input[_builtins.bool]] = None,
-            select_option_ids: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            select_options: Optional[pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict']]]]] = None,
-            slug: Optional[pulumi.Input[_builtins.str]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None) -> 'CustomField':
+            archived: pulumi.Input[Optional[_builtins.bool]] = None,
+            color: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            icon: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            required: pulumi.Input[Optional[_builtins.bool]] = None,
+            select_option_ids: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            select_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'CustomField':
         """
         Get an existing CustomField resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -589,7 +589,7 @@ class CustomField(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The display name of the custom field, for example `Affected team`.
         :param pulumi.Input[_builtins.bool] required: Whether the custom field must be filled in on every incident. An incident cannot be resolved until it is set; for a `bool` field, No counts as set. Defaults to `false`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] select_option_ids: The UUIDs of the select options, keyed by the option value.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict']]]] select_options: An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]] select_options: An option of a `single-select` or `multi-select` field. Options are identified by their value, which must be unique within the field.
         :param pulumi.Input[_builtins.str] slug: The slug of the custom field, used to search for it and to reference it as a metric. Up to 63 letters, digits and underscores, starting and ending with a letter. It must be unique among the organization's incident custom fields, archived ones included.
         :param pulumi.Input[_builtins.str] type: The type of the custom field. One of `string`, `single-select`, `multi-select`, `number`, `bool` (shown as Yes/No) or `date` (shown as Date & time). Changing it forces a new custom field to be created, which fails if any incident has a value for the field. `create_before_destroy` cannot be used, because the new field would conflict with the old one's slug.
         """
@@ -608,6 +608,32 @@ class CustomField(pulumi.CustomResource):
         __props__.__dict__["slug"] = slug
         __props__.__dict__["type"] = type
         return CustomField(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            archived: pulumi.Input[Optional[_builtins.bool]] = None,
+            color: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            icon: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            required: pulumi.Input[Optional[_builtins.bool]] = None,
+            select_option_ids: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            select_options: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CustomFieldSelectOptionArgs', 'CustomFieldSelectOptionArgsDict', 'outputs.CustomFieldSelectOption']]]]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["archived"] = archived
+        __props__["color"] = color
+        __props__["description"] = description
+        __props__["icon"] = icon
+        __props__["name"] = name
+        __props__["required"] = required
+        __props__["selectOptionIds"] = select_option_ids
+        __props__["selectOptions"] = select_options
+        __props__["slug"] = slug
+        __props__["type"] = type
+        return pulumi.runtime.exists_resource(None, 'grafana:incident/customField:CustomField', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

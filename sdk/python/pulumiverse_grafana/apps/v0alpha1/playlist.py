@@ -21,9 +21,9 @@ __all__ = ['PlaylistArgs', 'Playlist']
 @pulumi.input_type
 class PlaylistArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['PlaylistMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['PlaylistOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['PlaylistSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['PlaylistMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['PlaylistOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['PlaylistSpecArgs']] = None):
         """
         The set of arguments for constructing a Playlist resource.
 
@@ -40,47 +40,47 @@ class PlaylistArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['PlaylistMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['PlaylistMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['PlaylistMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['PlaylistMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['PlaylistOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['PlaylistOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['PlaylistOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['PlaylistOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['PlaylistSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['PlaylistSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['PlaylistSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['PlaylistSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _PlaylistState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['PlaylistMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['PlaylistOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['PlaylistSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['PlaylistMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['PlaylistOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['PlaylistSpecArgs']] = None):
         """
         Input properties used for looking up and filtering Playlist resources.
 
@@ -97,38 +97,38 @@ class _PlaylistState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['PlaylistMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['PlaylistMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['PlaylistMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['PlaylistMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['PlaylistOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['PlaylistOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['PlaylistOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['PlaylistOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['PlaylistSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['PlaylistSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['PlaylistSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['PlaylistSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class Playlist(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']]] = None,
                  __props__=None):
         """
         Manages Grafana playlists using the new Grafana APIs.
@@ -171,9 +171,9 @@ class Playlist(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -223,9 +223,9 @@ class Playlist(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -250,9 +250,9 @@ class Playlist(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict']]] = None) -> 'Playlist':
+            metadata: pulumi.Input[Optional[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']]] = None) -> 'Playlist':
         """
         Get an existing Playlist resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -260,9 +260,9 @@ class Playlist(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -272,6 +272,18 @@ class Playlist(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return Playlist(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['PlaylistMetadataArgs', 'PlaylistMetadataArgsDict', 'outputs.PlaylistMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['PlaylistOptionsArgs', 'PlaylistOptionsArgsDict', 'outputs.PlaylistOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:apps/v0alpha1/playlist:Playlist', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

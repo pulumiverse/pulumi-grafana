@@ -20,10 +20,10 @@ __all__ = ['RoleAssignmentArgs', 'RoleAssignment']
 class RoleAssignmentArgs:
     def __init__(__self__, *,
                  role_uid: pulumi.Input[_builtins.str],
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_accounts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None):
         """
         The set of arguments for constructing a RoleAssignment resource.
 
@@ -57,61 +57,61 @@ class RoleAssignmentArgs:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccounts")
-    def service_accounts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def service_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of service accounts that the role should be assigned to.
         """
         return pulumi.get(self, "service_accounts")
 
     @service_accounts.setter
-    def service_accounts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def service_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "service_accounts", value)
 
     @_builtins.property
     @pulumi.getter
-    def teams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def teams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of teams that the role should be assigned to.
         """
         return pulumi.get(self, "teams")
 
     @teams.setter
-    def teams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def teams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "teams", value)
 
     @_builtins.property
     @pulumi.getter
-    def users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         IDs of users that the role should be assigned to.
         """
         return pulumi.get(self, "users")
 
     @users.setter
-    def users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "users", value)
 
 
 @pulumi.input_type
 class _RoleAssignmentState:
     def __init__(__self__, *,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 role_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_accounts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 role_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None):
         """
         Input properties used for looking up and filtering RoleAssignment resources.
 
@@ -134,62 +134,62 @@ class _RoleAssignmentState:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="roleUid")
-    def role_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def role_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Grafana RBAC role UID.
         """
         return pulumi.get(self, "role_uid")
 
     @role_uid.setter
-    def role_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def role_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "role_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccounts")
-    def service_accounts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def service_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of service accounts that the role should be assigned to.
         """
         return pulumi.get(self, "service_accounts")
 
     @service_accounts.setter
-    def service_accounts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def service_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "service_accounts", value)
 
     @_builtins.property
     @pulumi.getter
-    def teams(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def teams(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of teams that the role should be assigned to.
         """
         return pulumi.get(self, "teams")
 
     @teams.setter
-    def teams(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def teams(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "teams", value)
 
     @_builtins.property
     @pulumi.getter
-    def users(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]:
+    def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         IDs of users that the role should be assigned to.
         """
         return pulumi.get(self, "users")
 
     @users.setter
-    def users(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]]):
+    def users(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "users", value)
 
 
@@ -199,11 +199,11 @@ class RoleAssignment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 role_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_accounts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 role_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  __props__=None):
         """
         Manages the entire set of assignments for a role. Assignments that aren't specified when applying this resource will be removed.
@@ -236,7 +236,7 @@ class RoleAssignment(pulumi.CustomResource):
             role="Viewer")
         test = grafana.enterprise.RoleAssignment("test",
             role_uid=test_role.uid,
-            users=[test_user.id],
+            users=[test_user.id.apply(lambda x: int(x))],
             teams=[test_team.id],
             service_accounts=[test_sa.id])
         ```
@@ -294,7 +294,7 @@ class RoleAssignment(pulumi.CustomResource):
             role="Viewer")
         test = grafana.enterprise.RoleAssignment("test",
             role_uid=test_role.uid,
-            users=[test_user.id],
+            users=[test_user.id.apply(lambda x: int(x))],
             teams=[test_team.id],
             service_accounts=[test_sa.id])
         ```
@@ -322,11 +322,11 @@ class RoleAssignment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 role_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 service_accounts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 teams: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 role_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -355,11 +355,11 @@ class RoleAssignment(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            role_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            service_accounts: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            teams: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            users: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.int]]]] = None) -> 'RoleAssignment':
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            role_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None) -> 'RoleAssignment':
         """
         Get an existing RoleAssignment resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -383,6 +383,22 @@ class RoleAssignment(pulumi.CustomResource):
         __props__.__dict__["teams"] = teams
         __props__.__dict__["users"] = users
         return RoleAssignment(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            role_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            teams: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["orgId"] = org_id
+        __props__["roleUid"] = role_uid
+        __props__["serviceAccounts"] = service_accounts
+        __props__["teams"] = teams
+        __props__["users"] = users
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/roleAssignment:RoleAssignment', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="orgId")

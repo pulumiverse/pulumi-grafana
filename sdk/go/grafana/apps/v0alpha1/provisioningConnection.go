@@ -112,6 +112,12 @@ func (ProvisioningConnectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*provisioningConnectionState)(nil)).Elem()
 }
 
+// ProvisioningConnectionExists checks whether an existing ProvisioningConnection resource with the given ID exists.
+func ProvisioningConnectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ProvisioningConnectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:apps/v0alpha1/provisioningConnection:ProvisioningConnection", id, state, "", opts...)
+}
+
 type provisioningConnectionArgs struct {
 	// The metadata of the resource.
 	Metadata *ProvisioningConnectionMetadata `pulumi:"metadata"`

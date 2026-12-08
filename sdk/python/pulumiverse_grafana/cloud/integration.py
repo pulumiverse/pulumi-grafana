@@ -20,7 +20,7 @@ __all__ = ['IntegrationArgs', 'Integration']
 class IntegrationArgs:
     def __init__(__self__, *,
                  slug: pulumi.Input[_builtins.str],
-                 alerts_enabled: Optional[pulumi.Input[_builtins.bool]] = None):
+                 alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a Integration resource.
 
@@ -45,26 +45,26 @@ class IntegrationArgs:
 
     @_builtins.property
     @pulumi.getter(name="alertsEnabled")
-    def alerts_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def alerts_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether alerts are enabled for this integration.
         """
         return pulumi.get(self, "alerts_enabled")
 
     @alerts_enabled.setter
-    def alerts_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def alerts_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "alerts_enabled", value)
 
 
 @pulumi.input_type
 class _IntegrationState:
     def __init__(__self__, *,
-                 alerts_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dashboard_folder: Optional[pulumi.Input[_builtins.str]] = None,
-                 installed_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 latest_version: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dashboard_folder: pulumi.Input[Optional[_builtins.str]] = None,
+                 installed_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 latest_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Integration resources.
 
@@ -90,74 +90,74 @@ class _IntegrationState:
 
     @_builtins.property
     @pulumi.getter(name="alertsEnabled")
-    def alerts_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def alerts_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether alerts are enabled for this integration.
         """
         return pulumi.get(self, "alerts_enabled")
 
     @alerts_enabled.setter
-    def alerts_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def alerts_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "alerts_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="dashboardFolder")
-    def dashboard_folder(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dashboard_folder(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The dashboard folder associated with this integration.
         """
         return pulumi.get(self, "dashboard_folder")
 
     @dashboard_folder.setter
-    def dashboard_folder(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dashboard_folder(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dashboard_folder", value)
 
     @_builtins.property
     @pulumi.getter(name="installedVersion")
-    def installed_version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def installed_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the installed integration.
         """
         return pulumi.get(self, "installed_version")
 
     @installed_version.setter
-    def installed_version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def installed_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "installed_version", value)
 
     @_builtins.property
     @pulumi.getter(name="latestVersion")
-    def latest_version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def latest_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The latest version available for this integration.
         """
         return pulumi.get(self, "latest_version")
 
     @latest_version.setter
-    def latest_version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def latest_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "latest_version", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name of the integration.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The slug of the integration to install (e.g., 'docker', 'linux-node').
         """
         return pulumi.get(self, "slug")
 
     @slug.setter
-    def slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slug", value)
 
 
@@ -167,8 +167,8 @@ class Integration(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages Grafana Cloud integrations.
@@ -314,8 +314,8 @@ class Integration(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 alerts_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -343,12 +343,12 @@ class Integration(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            alerts_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            dashboard_folder: Optional[pulumi.Input[_builtins.str]] = None,
-            installed_version: Optional[pulumi.Input[_builtins.str]] = None,
-            latest_version: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            slug: Optional[pulumi.Input[_builtins.str]] = None) -> 'Integration':
+            alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_folder: pulumi.Input[Optional[_builtins.str]] = None,
+            installed_version: pulumi.Input[Optional[_builtins.str]] = None,
+            latest_version: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None) -> 'Integration':
         """
         Get an existing Integration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -374,6 +374,24 @@ class Integration(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["slug"] = slug
         return Integration(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            alerts_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            dashboard_folder: pulumi.Input[Optional[_builtins.str]] = None,
+            installed_version: pulumi.Input[Optional[_builtins.str]] = None,
+            latest_version: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            slug: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["alertsEnabled"] = alerts_enabled
+        __props__["dashboardFolder"] = dashboard_folder
+        __props__["installedVersion"] = installed_version
+        __props__["latestVersion"] = latest_version
+        __props__["name"] = name
+        __props__["slug"] = slug
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/integration:Integration', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="alertsEnabled")

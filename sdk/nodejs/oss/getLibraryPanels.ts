@@ -129,5 +129,5 @@ export interface GetLibraryPanelsOutputArgs {
     /**
      * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
 }

@@ -67,6 +67,17 @@ export class McpServer extends pulumi.CustomResource {
         return new McpServer(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing McpServer resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: McpServerState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/mcpServer:McpServer", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assistant/mcpServer:McpServer';
 
@@ -163,35 +174,35 @@ export interface McpServerState {
     /**
      * Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
      */
-    applications?: pulumi.Input<pulumi.Input<string>[]>;
+    applications?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * MCP server configuration.
      */
-    configuration?: pulumi.Input<inputs.assistant.McpServerConfiguration>;
+    configuration?: pulumi.Input<inputs.assistant.McpServerConfiguration | undefined>;
     /**
      * Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
      */
-    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is enabled.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
      */
-    githubApp?: pulumi.Input<inputs.assistant.McpServerGithubApp>;
+    githubApp?: pulumi.Input<inputs.assistant.McpServerGithubApp | undefined>;
     /**
      * The MCP server integration name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
      */
-    scope?: pulumi.Input<string>;
+    scope?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -201,31 +212,31 @@ export interface McpServerArgs {
     /**
      * Applications where this resource applies. Valid values: `assistant`, `loop`, `all`. Defaults to all applications when unset.
      */
-    applications?: pulumi.Input<pulumi.Input<string>[]>;
+    applications?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * MCP server configuration.
      */
-    configuration?: pulumi.Input<inputs.assistant.McpServerConfiguration>;
+    configuration?: pulumi.Input<inputs.assistant.McpServerConfiguration | undefined>;
     /**
      * Custom HTTP headers sent to the MCP server. Values are write-only and not returned by the API.
      */
-    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    customHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is enabled.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * GitHub App installation credentials, used instead of a personal access token for `tenant` scoped GitHub MCP servers (`https://api.githubcopilot.com/mcp` or `https://<HOSTNAME>.ghe.com/mcp`). The Assistant mints short-lived installation tokens from these credentials and uses them in place of any `Authorization` custom header. All three attributes are required when the block is set. Removing the block clears the credentials.
      */
-    githubApp?: pulumi.Input<inputs.assistant.McpServerGithubApp>;
+    githubApp?: pulumi.Input<inputs.assistant.McpServerGithubApp | undefined>;
     /**
      * The MCP server integration name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Whether the resource is visible to the whole tenant (`tenant`) or only the creating user (`user`).
      */

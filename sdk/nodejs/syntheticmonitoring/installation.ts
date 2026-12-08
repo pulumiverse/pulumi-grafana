@@ -58,7 +58,7 @@ import * as utilities from "../utilities";
  *     stackId: smStack.id,
  *     metricsPublisherKey: smMetricsPublishAccessPolicyToken.token,
  * });
- * const main = grafana.syntheticMonitoring.getProbes({});
+ * const main = grafana.syntheticmonitoring.getProbes({});
  * ```
  */
 export class Installation extends pulumi.CustomResource {
@@ -73,6 +73,17 @@ export class Installation extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: InstallationState, opts?: pulumi.CustomResourceOptions): Installation {
         return new Installation(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Installation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: InstallationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:syntheticMonitoring/installation:Installation", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -150,19 +161,19 @@ export interface InstallationState {
     /**
      * The [Grafana Cloud access policy](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/) with the following scopes: `stacks:read`, `metrics:write`, `logs:write`, `traces:write`. This is used to publish metrics and logs to Grafana Cloud stack.
      */
-    metricsPublisherKey?: pulumi.Input<string>;
+    metricsPublisherKey?: pulumi.Input<string | undefined>;
     /**
      * Generated token to access the SM API.
      */
-    smAccessToken?: pulumi.Input<string>;
+    smAccessToken?: pulumi.Input<string | undefined>;
     /**
      * The ID or slug of the stack to install SM on.
      */
-    stackId?: pulumi.Input<string>;
+    stackId?: pulumi.Input<string | undefined>;
     /**
      * The URL of the SM API to install SM on. This depends on the stack region, find the list of API URLs here: https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/#probe-api-server-url. A static mapping exists in the provider but it may not contain all the regions. If it does contain the stack's region, this field is computed automatically and readable.
      */
-    stackSmApiUrl?: pulumi.Input<string>;
+    stackSmApiUrl?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -180,5 +191,5 @@ export interface InstallationArgs {
     /**
      * The URL of the SM API to install SM on. This depends on the stack region, find the list of API URLs here: https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/#probe-api-server-url. A static mapping exists in the provider but it may not contain all the regions. If it does contain the stack's region, this field is computed automatically and readable.
      */
-    stackSmApiUrl?: pulumi.Input<string>;
+    stackSmApiUrl?: pulumi.Input<string | undefined>;
 }

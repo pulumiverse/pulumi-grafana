@@ -20,20 +20,20 @@ __all__ = ['DataSourceArgs', 'DataSource']
 class DataSourceArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
-                 access_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_auth_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 basic_auth_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 database_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 is_default: Optional[pulumi.Input[_builtins.bool]] = None,
-                 json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 private_data_source_connect_network_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 secure_json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 username: Optional[pulumi.Input[_builtins.str]] = None):
+                 access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a DataSource resource.
 
@@ -97,191 +97,191 @@ class DataSourceArgs:
 
     @_builtins.property
     @pulumi.getter(name="accessMode")
-    def access_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def access_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
         """
         return pulumi.get(self, "access_mode")
 
     @access_mode.setter
-    def access_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def access_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="basicAuthEnabled")
-    def basic_auth_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def basic_auth_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable basic auth for the data source. Defaults to `false`.
         """
         return pulumi.get(self, "basic_auth_enabled")
 
     @basic_auth_enabled.setter
-    def basic_auth_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def basic_auth_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "basic_auth_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="basicAuthUsername")
-    def basic_auth_username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def basic_auth_username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Basic auth username. Defaults to ``.
         """
         return pulumi.get(self, "basic_auth_username")
 
     @basic_auth_username.setter
-    def basic_auth_username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def basic_auth_username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "basic_auth_username", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
         """
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter(name="httpHeaders")
-    def http_headers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def http_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom HTTP headers
         """
         return pulumi.get(self, "http_headers")
 
     @http_headers.setter
-    def http_headers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def http_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "http_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter(name="jsonDataEncoded")
-    def json_data_encoded(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def json_data_encoded(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
         """
         return pulumi.get(self, "json_data_encoded")
 
     @json_data_encoded.setter
-    def json_data_encoded(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def json_data_encoded(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "json_data_encoded", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A unique name for the data source.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="privateDataSourceConnectNetworkId")
-    def private_data_source_connect_network_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def private_data_source_connect_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
         """
         return pulumi.get(self, "private_data_source_connect_network_id")
 
     @private_data_source_connect_network_id.setter
-    def private_data_source_connect_network_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def private_data_source_connect_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_data_source_connect_network_id", value)
 
     @_builtins.property
     @pulumi.getter(name="secureJsonDataEncoded")
-    def secure_json_data_encoded(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def secure_json_data_encoded(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
         """
         return pulumi.get(self, "secure_json_data_encoded")
 
     @secure_json_data_encoded.setter
-    def secure_json_data_encoded(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def secure_json_data_encoded(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secure_json_data_encoded", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique identifier. If unset, this will be automatically generated.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 @pulumi.input_type
 class _DataSourceState:
     def __init__(__self__, *,
-                 access_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_auth_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 basic_auth_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 database_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 is_default: Optional[pulumi.Input[_builtins.bool]] = None,
-                 json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 private_data_source_connect_network_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 secure_json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 username: Optional[pulumi.Input[_builtins.str]] = None):
+                 access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering DataSource resources.
 
@@ -334,182 +334,182 @@ class _DataSourceState:
 
     @_builtins.property
     @pulumi.getter(name="accessMode")
-    def access_mode(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def access_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
         """
         return pulumi.get(self, "access_mode")
 
     @access_mode.setter
-    def access_mode(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def access_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="basicAuthEnabled")
-    def basic_auth_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def basic_auth_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to enable basic auth for the data source. Defaults to `false`.
         """
         return pulumi.get(self, "basic_auth_enabled")
 
     @basic_auth_enabled.setter
-    def basic_auth_enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def basic_auth_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "basic_auth_enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="basicAuthUsername")
-    def basic_auth_username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def basic_auth_username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Basic auth username. Defaults to ``.
         """
         return pulumi.get(self, "basic_auth_username")
 
     @basic_auth_username.setter
-    def basic_auth_username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def basic_auth_username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "basic_auth_username", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
-    def database_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
         """
         return pulumi.get(self, "database_name")
 
     @database_name.setter
-    def database_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_name", value)
 
     @_builtins.property
     @pulumi.getter(name="httpHeaders")
-    def http_headers(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def http_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Custom HTTP headers
         """
         return pulumi.get(self, "http_headers")
 
     @http_headers.setter
-    def http_headers(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def http_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "http_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def is_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def is_default(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter(name="jsonDataEncoded")
-    def json_data_encoded(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def json_data_encoded(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
         """
         return pulumi.get(self, "json_data_encoded")
 
     @json_data_encoded.setter
-    def json_data_encoded(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def json_data_encoded(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "json_data_encoded", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A unique name for the data source.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="privateDataSourceConnectNetworkId")
-    def private_data_source_connect_network_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def private_data_source_connect_network_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
         """
         return pulumi.get(self, "private_data_source_connect_network_id")
 
     @private_data_source_connect_network_id.setter
-    def private_data_source_connect_network_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def private_data_source_connect_network_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_data_source_connect_network_id", value)
 
     @_builtins.property
     @pulumi.getter(name="secureJsonDataEncoded")
-    def secure_json_data_encoded(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def secure_json_data_encoded(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
         """
         return pulumi.get(self, "secure_json_data_encoded")
 
     @secure_json_data_encoded.setter
-    def secure_json_data_encoded(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def secure_json_data_encoded(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secure_json_data_encoded", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The data source type. Must be one of the supported data source keywords.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique identifier. If unset, this will be automatically generated.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
@@ -519,21 +519,21 @@ class DataSource(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_auth_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 basic_auth_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 database_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 is_default: Optional[pulumi.Input[_builtins.bool]] = None,
-                 json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 private_data_source_connect_network_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 secure_json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 username: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
@@ -613,7 +613,7 @@ class DataSource(pulumi.CustomResource):
                 "basicAuthPassword": "password",
             }))
         # Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
-        # Use the grafana-amazonprometheus-datasource type with assumeRoleArn.
+        # Use the grafana-amazonprometheus-function type with assumeRoleArn.
         # Note: the core 'prometheus' type does not support IAM role assumption
         # ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
         amp = grafana.oss.DataSource("amp",
@@ -738,7 +738,7 @@ class DataSource(pulumi.CustomResource):
                 "basicAuthPassword": "password",
             }))
         # Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
-        # Use the grafana-amazonprometheus-datasource type with assumeRoleArn.
+        # Use the grafana-amazonprometheus-function type with assumeRoleArn.
         # Note: the core 'prometheus' type does not support IAM role assumption
         # ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
         amp = grafana.oss.DataSource("amp",
@@ -776,21 +776,21 @@ class DataSource(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 access_mode: Optional[pulumi.Input[_builtins.str]] = None,
-                 basic_auth_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 basic_auth_username: Optional[pulumi.Input[_builtins.str]] = None,
-                 database_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 http_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 is_default: Optional[pulumi.Input[_builtins.bool]] = None,
-                 json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 private_data_source_connect_network_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 secure_json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 username: Optional[pulumi.Input[_builtins.str]] = None,
+                 access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                 json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -831,21 +831,21 @@ class DataSource(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            access_mode: Optional[pulumi.Input[_builtins.str]] = None,
-            basic_auth_enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            basic_auth_username: Optional[pulumi.Input[_builtins.str]] = None,
-            database_name: Optional[pulumi.Input[_builtins.str]] = None,
-            http_headers: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            is_default: Optional[pulumi.Input[_builtins.bool]] = None,
-            json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            private_data_source_connect_network_id: Optional[pulumi.Input[_builtins.str]] = None,
-            secure_json_data_encoded: Optional[pulumi.Input[_builtins.str]] = None,
-            type: Optional[pulumi.Input[_builtins.str]] = None,
-            uid: Optional[pulumi.Input[_builtins.str]] = None,
-            url: Optional[pulumi.Input[_builtins.str]] = None,
-            username: Optional[pulumi.Input[_builtins.str]] = None) -> 'DataSource':
+            access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+            database_name: pulumi.Input[Optional[_builtins.str]] = None,
+            http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+            json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+            secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            username: pulumi.Input[Optional[_builtins.str]] = None) -> 'DataSource':
         """
         Get an existing DataSource resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -889,6 +889,42 @@ class DataSource(pulumi.CustomResource):
         __props__.__dict__["url"] = url
         __props__.__dict__["username"] = username
         return DataSource(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            access_mode: pulumi.Input[Optional[_builtins.str]] = None,
+            basic_auth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            basic_auth_username: pulumi.Input[Optional[_builtins.str]] = None,
+            database_name: pulumi.Input[Optional[_builtins.str]] = None,
+            http_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            is_default: pulumi.Input[Optional[_builtins.bool]] = None,
+            json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            private_data_source_connect_network_id: pulumi.Input[Optional[_builtins.str]] = None,
+            secure_json_data_encoded: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None,
+            username: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["accessMode"] = access_mode
+        __props__["basicAuthEnabled"] = basic_auth_enabled
+        __props__["basicAuthUsername"] = basic_auth_username
+        __props__["databaseName"] = database_name
+        __props__["httpHeaders"] = http_headers
+        __props__["isDefault"] = is_default
+        __props__["jsonDataEncoded"] = json_data_encoded
+        __props__["name"] = name
+        __props__["orgId"] = org_id
+        __props__["privateDataSourceConnectNetworkId"] = private_data_source_connect_network_id
+        __props__["secureJsonDataEncoded"] = secure_json_data_encoded
+        __props__["type"] = type
+        __props__["uid"] = uid
+        __props__["url"] = url
+        __props__["username"] = username
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/dataSource:DataSource', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="accessMode")

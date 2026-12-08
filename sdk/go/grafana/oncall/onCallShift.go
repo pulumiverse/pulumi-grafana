@@ -176,6 +176,12 @@ func (OnCallShiftState) ElementType() reflect.Type {
 	return reflect.TypeOf((*onCallShiftState)(nil)).Elem()
 }
 
+// OnCallShiftExists checks whether an existing OnCallShift resource with the given ID exists.
+func OnCallShiftExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OnCallShiftState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/onCallShift:OnCallShift", id, state, "", opts...)
+}
+
 type onCallShiftArgs struct {
 	// This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	ByDays []string `pulumi:"byDays"`

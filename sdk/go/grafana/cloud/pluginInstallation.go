@@ -123,6 +123,12 @@ func (PluginInstallationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*pluginInstallationState)(nil)).Elem()
 }
 
+// PluginInstallationExists checks whether an existing PluginInstallation resource with the given ID exists.
+func PluginInstallationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PluginInstallationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/pluginInstallation:PluginInstallation", id, state, "", opts...)
+}
+
 type pluginInstallationArgs struct {
 	// Slug of the plugin to be installed.
 	Slug string `pulumi:"slug"`

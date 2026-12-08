@@ -125,6 +125,12 @@ func (TeamExternalGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamExternalGroupState)(nil)).Elem()
 }
 
+// TeamExternalGroupExists checks whether an existing TeamExternalGroup resource with the given ID exists.
+func TeamExternalGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamExternalGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:enterprise/teamExternalGroup:TeamExternalGroup", id, state, "", opts...)
+}
+
 type teamExternalGroupArgs struct {
 	// The team external groups list
 	Groups []string `pulumi:"groups"`

@@ -24,7 +24,7 @@ class StackServiceAccountRotatingTokenArgs:
                  seconds_to_live: pulumi.Input[_builtins.int],
                  service_account_id: pulumi.Input[_builtins.str],
                  stack_slug: pulumi.Input[_builtins.str],
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None):
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a StackServiceAccountRotatingToken resource.
 
@@ -101,31 +101,31 @@ class StackServiceAccountRotatingTokenArgs:
 
     @_builtins.property
     @pulumi.getter(name="deleteOnDestroy")
-    def delete_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
     @delete_on_destroy.setter
-    def delete_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_on_destroy", value)
 
 
 @pulumi.input_type
 class _StackServiceAccountRotatingTokenState:
     def __init__(__self__, *,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 early_rotation_window_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 expiration: Optional[pulumi.Input[_builtins.str]] = None,
-                 has_expired: Optional[pulumi.Input[_builtins.bool]] = None,
-                 key: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 ready_for_rotation: Optional[pulumi.Input[_builtins.bool]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None):
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 early_rotation_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 expiration: pulumi.Input[Optional[_builtins.str]] = None,
+                 has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering StackServiceAccountRotatingToken resources.
 
@@ -165,131 +165,131 @@ class _StackServiceAccountRotatingTokenState:
 
     @_builtins.property
     @pulumi.getter(name="deleteOnDestroy")
-    def delete_on_destroy(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
     @delete_on_destroy.setter
-    def delete_on_destroy(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def delete_on_destroy(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_on_destroy", value)
 
     @_builtins.property
     @pulumi.getter(name="earlyRotationWindowSeconds")
-    def early_rotation_window_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def early_rotation_window_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Duration of the time window before expiring where the token can be rotated, in seconds.
         """
         return pulumi.get(self, "early_rotation_window_seconds")
 
     @early_rotation_window_seconds.setter
-    def early_rotation_window_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def early_rotation_window_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "early_rotation_window_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def expiration(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def expiration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The expiration date of the service account token.
         """
         return pulumi.get(self, "expiration")
 
     @expiration.setter
-    def expiration(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def expiration(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "expiration", value)
 
     @_builtins.property
     @pulumi.getter(name="hasExpired")
-    def has_expired(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def has_expired(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         The status of the service account token.
         """
         return pulumi.get(self, "has_expired")
 
     @has_expired.setter
-    def has_expired(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def has_expired(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "has_expired", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The key of the service account token.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the service account token. It will start with `<name_prefix>-` and will have characters appended to it to make the name unique.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="namePrefix")
-    def name_prefix(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Prefix for the name of the service account tokens created by this resource. The actual name will be stored in the computed field `name`, which will be in the format `<name_prefix>-<additional_characters>`.
         """
         return pulumi.get(self, "name_prefix")
 
     @name_prefix.setter
-    def name_prefix(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_prefix", value)
 
     @_builtins.property
     @pulumi.getter(name="readyForRotation")
-    def ready_for_rotation(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def ready_for_rotation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Signals that the service account token is expired or within the period to be early rotated.
         """
         return pulumi.get(self, "ready_for_rotation")
 
     @ready_for_rotation.setter
-    def ready_for_rotation(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def ready_for_rotation(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ready_for_rotation", value)
 
     @_builtins.property
     @pulumi.getter(name="secondsToLive")
-    def seconds_to_live(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def seconds_to_live(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The token expiration in seconds.
         """
         return pulumi.get(self, "seconds_to_live")
 
     @seconds_to_live.setter
-    def seconds_to_live(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def seconds_to_live(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "seconds_to_live", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountId")
-    def service_account_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def service_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the service account to which the token belongs.
         """
         return pulumi.get(self, "service_account_id")
 
     @service_account_id.setter
-    def service_account_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def service_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_account_id", value)
 
     @_builtins.property
     @pulumi.getter(name="stackSlug")
-    def stack_slug(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def stack_slug(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "stack_slug")
 
     @stack_slug.setter
-    def stack_slug(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def stack_slug(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "stack_slug", value)
 
 
@@ -299,12 +299,12 @@ class StackServiceAccountRotatingToken(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 early_rotation_window_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 early_rotation_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages and rotates service account tokens of a Grafana Cloud stack using the Cloud API
@@ -399,12 +399,12 @@ class StackServiceAccountRotatingToken(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-                 early_rotation_window_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-                 name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-                 seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-                 service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 stack_slug: Optional[pulumi.Input[_builtins.str]] = None,
+                 delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 early_rotation_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -447,17 +447,17 @@ class StackServiceAccountRotatingToken(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            delete_on_destroy: Optional[pulumi.Input[_builtins.bool]] = None,
-            early_rotation_window_seconds: Optional[pulumi.Input[_builtins.int]] = None,
-            expiration: Optional[pulumi.Input[_builtins.str]] = None,
-            has_expired: Optional[pulumi.Input[_builtins.bool]] = None,
-            key: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            name_prefix: Optional[pulumi.Input[_builtins.str]] = None,
-            ready_for_rotation: Optional[pulumi.Input[_builtins.bool]] = None,
-            seconds_to_live: Optional[pulumi.Input[_builtins.int]] = None,
-            service_account_id: Optional[pulumi.Input[_builtins.str]] = None,
-            stack_slug: Optional[pulumi.Input[_builtins.str]] = None) -> 'StackServiceAccountRotatingToken':
+            delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            early_rotation_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            expiration: pulumi.Input[Optional[_builtins.str]] = None,
+            has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+            seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_slug: pulumi.Input[Optional[_builtins.str]] = None) -> 'StackServiceAccountRotatingToken':
         """
         Get an existing StackServiceAccountRotatingToken resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -492,6 +492,34 @@ class StackServiceAccountRotatingToken(pulumi.CustomResource):
         __props__.__dict__["service_account_id"] = service_account_id
         __props__.__dict__["stack_slug"] = stack_slug
         return StackServiceAccountRotatingToken(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            delete_on_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
+            early_rotation_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+            expiration: pulumi.Input[Optional[_builtins.str]] = None,
+            has_expired: pulumi.Input[Optional[_builtins.bool]] = None,
+            key: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ready_for_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
+            seconds_to_live: pulumi.Input[Optional[_builtins.int]] = None,
+            service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
+            stack_slug: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["deleteOnDestroy"] = delete_on_destroy
+        __props__["earlyRotationWindowSeconds"] = early_rotation_window_seconds
+        __props__["expiration"] = expiration
+        __props__["hasExpired"] = has_expired
+        __props__["key"] = key
+        __props__["name"] = name
+        __props__["namePrefix"] = name_prefix
+        __props__["readyForRotation"] = ready_for_rotation
+        __props__["secondsToLive"] = seconds_to_live
+        __props__["serviceAccountId"] = service_account_id
+        __props__["stackSlug"] = stack_slug
+        return pulumi.runtime.exists_resource(None, 'grafana:cloud/stackServiceAccountRotatingToken:StackServiceAccountRotatingToken', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="deleteOnDestroy")

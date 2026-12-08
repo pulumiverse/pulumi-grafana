@@ -236,6 +236,12 @@ func (TraceConfigState) ElementType() reflect.Type {
 	return reflect.TypeOf((*traceConfigState)(nil)).Elem()
 }
 
+// TraceConfigExists checks whether an existing TraceConfig resource with the given ID exists.
+func TraceConfigExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TraceConfigState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assert/traceConfig:TraceConfig", id, state, "", opts...)
+}
+
 type traceConfigArgs struct {
 	// DataSource to be queried (e.g., a Tempo instance).
 	DataSourceUid string `pulumi:"dataSourceUid"`

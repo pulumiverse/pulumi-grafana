@@ -70,20 +70,20 @@ __all__ = [
 ]
 
 class IntegrationDefaultRouteArgsDict(TypedDict):
-    escalation_chain_id: NotRequired[pulumi.Input[_builtins.str]]
+    escalation_chain_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ID of the escalation chain.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
-    msteams: NotRequired[pulumi.Input['IntegrationDefaultRouteMsteamsArgsDict']]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    msteams: NotRequired[pulumi.Input[Optional['IntegrationDefaultRouteMsteamsArgsDict']]]
     """
     MS teams-specific settings for a route.
     """
-    slack: NotRequired[pulumi.Input['IntegrationDefaultRouteSlackArgsDict']]
+    slack: NotRequired[pulumi.Input[Optional['IntegrationDefaultRouteSlackArgsDict']]]
     """
     Slack-specific settings for a route.
     """
-    telegram: NotRequired[pulumi.Input['IntegrationDefaultRouteTelegramArgsDict']]
+    telegram: NotRequired[pulumi.Input[Optional['IntegrationDefaultRouteTelegramArgsDict']]]
     """
     Telegram-specific settings for a route.
     """
@@ -91,11 +91,11 @@ class IntegrationDefaultRouteArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationDefaultRouteArgs:
     def __init__(__self__, *,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 id: Optional[pulumi.Input[_builtins.str]] = None,
-                 msteams: Optional[pulumi.Input['IntegrationDefaultRouteMsteamsArgs']] = None,
-                 slack: Optional[pulumi.Input['IntegrationDefaultRouteSlackArgs']] = None,
-                 telegram: Optional[pulumi.Input['IntegrationDefaultRouteTelegramArgs']] = None):
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 msteams: pulumi.Input[Optional['IntegrationDefaultRouteMsteamsArgs']] = None,
+                 slack: pulumi.Input[Optional['IntegrationDefaultRouteSlackArgs']] = None,
+                 telegram: pulumi.Input[Optional['IntegrationDefaultRouteTelegramArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain.
         :param pulumi.Input['IntegrationDefaultRouteMsteamsArgs'] msteams: MS teams-specific settings for a route.
@@ -115,68 +115,68 @@ class IntegrationDefaultRouteArgs:
 
     @_builtins.property
     @pulumi.getter(name="escalationChainId")
-    def escalation_chain_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def escalation_chain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the escalation chain.
         """
         return pulumi.get(self, "escalation_chain_id")
 
     @escalation_chain_id.setter
-    def escalation_chain_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def escalation_chain_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "escalation_chain_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def msteams(self) -> Optional[pulumi.Input['IntegrationDefaultRouteMsteamsArgs']]:
+    def msteams(self) -> pulumi.Input[Optional['IntegrationDefaultRouteMsteamsArgs']]:
         """
         MS teams-specific settings for a route.
         """
         return pulumi.get(self, "msteams")
 
     @msteams.setter
-    def msteams(self, value: Optional[pulumi.Input['IntegrationDefaultRouteMsteamsArgs']]):
+    def msteams(self, value: pulumi.Input[Optional['IntegrationDefaultRouteMsteamsArgs']]):
         pulumi.set(self, "msteams", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['IntegrationDefaultRouteSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['IntegrationDefaultRouteSlackArgs']]:
         """
         Slack-specific settings for a route.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['IntegrationDefaultRouteSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['IntegrationDefaultRouteSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegram(self) -> Optional[pulumi.Input['IntegrationDefaultRouteTelegramArgs']]:
+    def telegram(self) -> pulumi.Input[Optional['IntegrationDefaultRouteTelegramArgs']]:
         """
         Telegram-specific settings for a route.
         """
         return pulumi.get(self, "telegram")
 
     @telegram.setter
-    def telegram(self, value: Optional[pulumi.Input['IntegrationDefaultRouteTelegramArgs']]):
+    def telegram(self, value: pulumi.Input[Optional['IntegrationDefaultRouteTelegramArgs']]):
         pulumi.set(self, "telegram", value)
 
 
 class IntegrationDefaultRouteMsteamsArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in MS teams. Defaults to `true`.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
     """
@@ -184,8 +184,8 @@ class IntegrationDefaultRouteMsteamsArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationDefaultRouteMsteamsArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 id: Optional[pulumi.Input[_builtins.str]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in MS teams. Defaults to `true`.
         :param pulumi.Input[_builtins.str] id: MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
@@ -197,35 +197,35 @@ class IntegrationDefaultRouteMsteamsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in MS teams. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
 class IntegrationDefaultRouteSlackArgsDict(TypedDict):
-    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack channel id. Alerts will be directed to this channel in Slack.
     """
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in Slack. Defaults to `true`.
     """
@@ -233,8 +233,8 @@ class IntegrationDefaultRouteSlackArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationDefaultRouteSlackArgs:
     def __init__(__self__, *,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None):
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: Slack channel id. Alerts will be directed to this channel in Slack.
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in Slack. Defaults to `true`.
@@ -246,35 +246,35 @@ class IntegrationDefaultRouteSlackArgs:
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel id. Alerts will be directed to this channel in Slack.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in Slack. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
 class IntegrationDefaultRouteTelegramArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in Telegram. Defaults to `true`.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Telegram channel id. Alerts will be directed to this channel in Telegram.
     """
@@ -282,8 +282,8 @@ class IntegrationDefaultRouteTelegramArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationDefaultRouteTelegramArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 id: Optional[pulumi.Input[_builtins.str]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in Telegram. Defaults to `true`.
         :param pulumi.Input[_builtins.str] id: Telegram channel id. Alerts will be directed to this channel in Telegram.
@@ -295,75 +295,75 @@ class IntegrationDefaultRouteTelegramArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in Telegram. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Telegram channel id. Alerts will be directed to this channel in Telegram.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
 class IntegrationTemplatesArgsDict(TypedDict):
-    acknowledge_signal: NotRequired[pulumi.Input[_builtins.str]]
+    acknowledge_signal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for sending a signal to acknowledge the Incident.
     """
-    email: NotRequired[pulumi.Input['IntegrationTemplatesEmailArgsDict']]
+    email: NotRequired[pulumi.Input[Optional['IntegrationTemplatesEmailArgsDict']]]
     """
     Templates for Email.
     """
-    grouping_key: NotRequired[pulumi.Input[_builtins.str]]
+    grouping_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for the key by which alerts are grouped.
     """
-    microsoft_teams: NotRequired[pulumi.Input['IntegrationTemplatesMicrosoftTeamsArgsDict']]
+    microsoft_teams: NotRequired[pulumi.Input[Optional['IntegrationTemplatesMicrosoftTeamsArgsDict']]]
     """
     Templates for Microsoft Teams. **NOTE**: Microsoft Teams templates are only available on Grafana Cloud.
     """
-    mobile_app: NotRequired[pulumi.Input['IntegrationTemplatesMobileAppArgsDict']]
+    mobile_app: NotRequired[pulumi.Input[Optional['IntegrationTemplatesMobileAppArgsDict']]]
     """
     Templates for Mobile app push notifications.
     """
-    phone_call: NotRequired[pulumi.Input['IntegrationTemplatesPhoneCallArgsDict']]
+    phone_call: NotRequired[pulumi.Input[Optional['IntegrationTemplatesPhoneCallArgsDict']]]
     """
     Templates for Phone Call.
     """
-    resolve_signal: NotRequired[pulumi.Input[_builtins.str]]
+    resolve_signal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for sending a signal to resolve the Incident.
     """
-    slack: NotRequired[pulumi.Input['IntegrationTemplatesSlackArgsDict']]
+    slack: NotRequired[pulumi.Input[Optional['IntegrationTemplatesSlackArgsDict']]]
     """
     Templates for Slack.
     """
-    sms: NotRequired[pulumi.Input['IntegrationTemplatesSmsArgsDict']]
+    sms: NotRequired[pulumi.Input[Optional['IntegrationTemplatesSmsArgsDict']]]
     """
     Templates for SMS.
     """
-    source_link: NotRequired[pulumi.Input[_builtins.str]]
+    source_link: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for a source link.
     """
-    telegram: NotRequired[pulumi.Input['IntegrationTemplatesTelegramArgsDict']]
+    telegram: NotRequired[pulumi.Input[Optional['IntegrationTemplatesTelegramArgsDict']]]
     """
     Templates for Telegram.
     """
-    web: NotRequired[pulumi.Input['IntegrationTemplatesWebArgsDict']]
+    web: NotRequired[pulumi.Input[Optional['IntegrationTemplatesWebArgsDict']]]
     """
     Templates for Web.
     """
@@ -371,18 +371,18 @@ class IntegrationTemplatesArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesArgs:
     def __init__(__self__, *,
-                 acknowledge_signal: Optional[pulumi.Input[_builtins.str]] = None,
-                 email: Optional[pulumi.Input['IntegrationTemplatesEmailArgs']] = None,
-                 grouping_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 microsoft_teams: Optional[pulumi.Input['IntegrationTemplatesMicrosoftTeamsArgs']] = None,
-                 mobile_app: Optional[pulumi.Input['IntegrationTemplatesMobileAppArgs']] = None,
-                 phone_call: Optional[pulumi.Input['IntegrationTemplatesPhoneCallArgs']] = None,
-                 resolve_signal: Optional[pulumi.Input[_builtins.str]] = None,
-                 slack: Optional[pulumi.Input['IntegrationTemplatesSlackArgs']] = None,
-                 sms: Optional[pulumi.Input['IntegrationTemplatesSmsArgs']] = None,
-                 source_link: Optional[pulumi.Input[_builtins.str]] = None,
-                 telegram: Optional[pulumi.Input['IntegrationTemplatesTelegramArgs']] = None,
-                 web: Optional[pulumi.Input['IntegrationTemplatesWebArgs']] = None):
+                 acknowledge_signal: pulumi.Input[Optional[_builtins.str]] = None,
+                 email: pulumi.Input[Optional['IntegrationTemplatesEmailArgs']] = None,
+                 grouping_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 microsoft_teams: pulumi.Input[Optional['IntegrationTemplatesMicrosoftTeamsArgs']] = None,
+                 mobile_app: pulumi.Input[Optional['IntegrationTemplatesMobileAppArgs']] = None,
+                 phone_call: pulumi.Input[Optional['IntegrationTemplatesPhoneCallArgs']] = None,
+                 resolve_signal: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack: pulumi.Input[Optional['IntegrationTemplatesSlackArgs']] = None,
+                 sms: pulumi.Input[Optional['IntegrationTemplatesSmsArgs']] = None,
+                 source_link: pulumi.Input[Optional[_builtins.str]] = None,
+                 telegram: pulumi.Input[Optional['IntegrationTemplatesTelegramArgs']] = None,
+                 web: pulumi.Input[Optional['IntegrationTemplatesWebArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] acknowledge_signal: Template for sending a signal to acknowledge the Incident.
         :param pulumi.Input['IntegrationTemplatesEmailArgs'] email: Templates for Email.
@@ -424,155 +424,155 @@ class IntegrationTemplatesArgs:
 
     @_builtins.property
     @pulumi.getter(name="acknowledgeSignal")
-    def acknowledge_signal(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def acknowledge_signal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for sending a signal to acknowledge the Incident.
         """
         return pulumi.get(self, "acknowledge_signal")
 
     @acknowledge_signal.setter
-    def acknowledge_signal(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def acknowledge_signal(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "acknowledge_signal", value)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[pulumi.Input['IntegrationTemplatesEmailArgs']]:
+    def email(self) -> pulumi.Input[Optional['IntegrationTemplatesEmailArgs']]:
         """
         Templates for Email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[pulumi.Input['IntegrationTemplatesEmailArgs']]):
+    def email(self, value: pulumi.Input[Optional['IntegrationTemplatesEmailArgs']]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="groupingKey")
-    def grouping_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grouping_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for the key by which alerts are grouped.
         """
         return pulumi.get(self, "grouping_key")
 
     @grouping_key.setter
-    def grouping_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grouping_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grouping_key", value)
 
     @_builtins.property
     @pulumi.getter(name="microsoftTeams")
-    def microsoft_teams(self) -> Optional[pulumi.Input['IntegrationTemplatesMicrosoftTeamsArgs']]:
+    def microsoft_teams(self) -> pulumi.Input[Optional['IntegrationTemplatesMicrosoftTeamsArgs']]:
         """
         Templates for Microsoft Teams. **NOTE**: Microsoft Teams templates are only available on Grafana Cloud.
         """
         return pulumi.get(self, "microsoft_teams")
 
     @microsoft_teams.setter
-    def microsoft_teams(self, value: Optional[pulumi.Input['IntegrationTemplatesMicrosoftTeamsArgs']]):
+    def microsoft_teams(self, value: pulumi.Input[Optional['IntegrationTemplatesMicrosoftTeamsArgs']]):
         pulumi.set(self, "microsoft_teams", value)
 
     @_builtins.property
     @pulumi.getter(name="mobileApp")
-    def mobile_app(self) -> Optional[pulumi.Input['IntegrationTemplatesMobileAppArgs']]:
+    def mobile_app(self) -> pulumi.Input[Optional['IntegrationTemplatesMobileAppArgs']]:
         """
         Templates for Mobile app push notifications.
         """
         return pulumi.get(self, "mobile_app")
 
     @mobile_app.setter
-    def mobile_app(self, value: Optional[pulumi.Input['IntegrationTemplatesMobileAppArgs']]):
+    def mobile_app(self, value: pulumi.Input[Optional['IntegrationTemplatesMobileAppArgs']]):
         pulumi.set(self, "mobile_app", value)
 
     @_builtins.property
     @pulumi.getter(name="phoneCall")
-    def phone_call(self) -> Optional[pulumi.Input['IntegrationTemplatesPhoneCallArgs']]:
+    def phone_call(self) -> pulumi.Input[Optional['IntegrationTemplatesPhoneCallArgs']]:
         """
         Templates for Phone Call.
         """
         return pulumi.get(self, "phone_call")
 
     @phone_call.setter
-    def phone_call(self, value: Optional[pulumi.Input['IntegrationTemplatesPhoneCallArgs']]):
+    def phone_call(self, value: pulumi.Input[Optional['IntegrationTemplatesPhoneCallArgs']]):
         pulumi.set(self, "phone_call", value)
 
     @_builtins.property
     @pulumi.getter(name="resolveSignal")
-    def resolve_signal(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def resolve_signal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for sending a signal to resolve the Incident.
         """
         return pulumi.get(self, "resolve_signal")
 
     @resolve_signal.setter
-    def resolve_signal(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def resolve_signal(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resolve_signal", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['IntegrationTemplatesSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['IntegrationTemplatesSlackArgs']]:
         """
         Templates for Slack.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['IntegrationTemplatesSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['IntegrationTemplatesSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter
-    def sms(self) -> Optional[pulumi.Input['IntegrationTemplatesSmsArgs']]:
+    def sms(self) -> pulumi.Input[Optional['IntegrationTemplatesSmsArgs']]:
         """
         Templates for SMS.
         """
         return pulumi.get(self, "sms")
 
     @sms.setter
-    def sms(self, value: Optional[pulumi.Input['IntegrationTemplatesSmsArgs']]):
+    def sms(self, value: pulumi.Input[Optional['IntegrationTemplatesSmsArgs']]):
         pulumi.set(self, "sms", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceLink")
-    def source_link(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def source_link(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for a source link.
         """
         return pulumi.get(self, "source_link")
 
     @source_link.setter
-    def source_link(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def source_link(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_link", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegram(self) -> Optional[pulumi.Input['IntegrationTemplatesTelegramArgs']]:
+    def telegram(self) -> pulumi.Input[Optional['IntegrationTemplatesTelegramArgs']]:
         """
         Templates for Telegram.
         """
         return pulumi.get(self, "telegram")
 
     @telegram.setter
-    def telegram(self, value: Optional[pulumi.Input['IntegrationTemplatesTelegramArgs']]):
+    def telegram(self, value: pulumi.Input[Optional['IntegrationTemplatesTelegramArgs']]):
         pulumi.set(self, "telegram", value)
 
     @_builtins.property
     @pulumi.getter
-    def web(self) -> Optional[pulumi.Input['IntegrationTemplatesWebArgs']]:
+    def web(self) -> pulumi.Input[Optional['IntegrationTemplatesWebArgs']]:
         """
         Templates for Web.
         """
         return pulumi.get(self, "web")
 
     @web.setter
-    def web(self, value: Optional[pulumi.Input['IntegrationTemplatesWebArgs']]):
+    def web(self, value: pulumi.Input[Optional['IntegrationTemplatesWebArgs']]):
         pulumi.set(self, "web", value)
 
 
 class IntegrationTemplatesEmailArgsDict(TypedDict):
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -580,8 +580,8 @@ class IntegrationTemplatesEmailArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesEmailArgs:
     def __init__(__self__, *,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
         :param pulumi.Input[_builtins.str] title: Template for Alert title.
@@ -593,39 +593,39 @@ class IntegrationTemplatesEmailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesMicrosoftTeamsArgsDict(TypedDict):
-    image_url: NotRequired[pulumi.Input[_builtins.str]]
+    image_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert image url.
     """
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -633,9 +633,9 @@ class IntegrationTemplatesMicrosoftTeamsArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesMicrosoftTeamsArgs:
     def __init__(__self__, *,
-                 image_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 image_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] image_url: Template for Alert image url.
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
@@ -650,47 +650,47 @@ class IntegrationTemplatesMicrosoftTeamsArgs:
 
     @_builtins.property
     @pulumi.getter(name="imageUrl")
-    def image_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def image_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert image url.
         """
         return pulumi.get(self, "image_url")
 
     @image_url.setter
-    def image_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def image_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesMobileAppArgsDict(TypedDict):
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -698,8 +698,8 @@ class IntegrationTemplatesMobileAppArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesMobileAppArgs:
     def __init__(__self__, *,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
         :param pulumi.Input[_builtins.str] title: Template for Alert title.
@@ -711,31 +711,31 @@ class IntegrationTemplatesMobileAppArgs:
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesPhoneCallArgsDict(TypedDict):
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -743,7 +743,7 @@ class IntegrationTemplatesPhoneCallArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesPhoneCallArgs:
     def __init__(__self__, *,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] title: Template for Alert title.
         """
@@ -752,27 +752,27 @@ class IntegrationTemplatesPhoneCallArgs:
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesSlackArgsDict(TypedDict):
-    image_url: NotRequired[pulumi.Input[_builtins.str]]
+    image_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert image url.
     """
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -780,9 +780,9 @@ class IntegrationTemplatesSlackArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesSlackArgs:
     def __init__(__self__, *,
-                 image_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 image_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] image_url: Template for Alert image url.
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
@@ -797,43 +797,43 @@ class IntegrationTemplatesSlackArgs:
 
     @_builtins.property
     @pulumi.getter(name="imageUrl")
-    def image_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def image_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert image url.
         """
         return pulumi.get(self, "image_url")
 
     @image_url.setter
-    def image_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def image_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesSmsArgsDict(TypedDict):
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -841,7 +841,7 @@ class IntegrationTemplatesSmsArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesSmsArgs:
     def __init__(__self__, *,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] title: Template for Alert title.
         """
@@ -850,27 +850,27 @@ class IntegrationTemplatesSmsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesTelegramArgsDict(TypedDict):
-    image_url: NotRequired[pulumi.Input[_builtins.str]]
+    image_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert image url.
     """
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -878,9 +878,9 @@ class IntegrationTemplatesTelegramArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesTelegramArgs:
     def __init__(__self__, *,
-                 image_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 image_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] image_url: Template for Alert image url.
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
@@ -895,51 +895,51 @@ class IntegrationTemplatesTelegramArgs:
 
     @_builtins.property
     @pulumi.getter(name="imageUrl")
-    def image_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def image_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert image url.
         """
         return pulumi.get(self, "image_url")
 
     @image_url.setter
-    def image_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def image_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class IntegrationTemplatesWebArgsDict(TypedDict):
-    image_url: NotRequired[pulumi.Input[_builtins.str]]
+    image_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert image url.
     """
-    message: NotRequired[pulumi.Input[_builtins.str]]
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert message.
     """
-    title: NotRequired[pulumi.Input[_builtins.str]]
+    title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for Alert title.
     """
@@ -947,9 +947,9 @@ class IntegrationTemplatesWebArgsDict(TypedDict):
 @pulumi.input_type
 class IntegrationTemplatesWebArgs:
     def __init__(__self__, *,
-                 image_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None):
+                 image_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] image_url: Template for Alert image url.
         :param pulumi.Input[_builtins.str] message: Template for Alert message.
@@ -964,47 +964,47 @@ class IntegrationTemplatesWebArgs:
 
     @_builtins.property
     @pulumi.getter(name="imageUrl")
-    def image_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def image_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert image url.
         """
         return pulumi.get(self, "image_url")
 
     @image_url.setter
-    def image_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def image_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert message.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for Alert title.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
 
 class RouteMsteamsArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in MS teams. Defaults to `true`.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
     """
@@ -1012,8 +1012,8 @@ class RouteMsteamsArgsDict(TypedDict):
 @pulumi.input_type
 class RouteMsteamsArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 id: Optional[pulumi.Input[_builtins.str]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in MS teams. Defaults to `true`.
         :param pulumi.Input[_builtins.str] id: MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
@@ -1025,35 +1025,35 @@ class RouteMsteamsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in MS teams. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
 class RouteSlackArgsDict(TypedDict):
-    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack channel id. Alerts will be directed to this channel in Slack.
     """
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in Slack. Defaults to `true`.
     """
@@ -1061,8 +1061,8 @@ class RouteSlackArgsDict(TypedDict):
 @pulumi.input_type
 class RouteSlackArgs:
     def __init__(__self__, *,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None):
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: Slack channel id. Alerts will be directed to this channel in Slack.
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in Slack. Defaults to `true`.
@@ -1074,35 +1074,35 @@ class RouteSlackArgs:
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel id. Alerts will be directed to this channel in Slack.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in Slack. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
 
 class RouteTelegramArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Enable notification in Telegram. Defaults to `true`.
     """
-    id: NotRequired[pulumi.Input[_builtins.str]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Telegram channel id. Alerts will be directed to this channel in Telegram.
     """
@@ -1110,8 +1110,8 @@ class RouteTelegramArgsDict(TypedDict):
 @pulumi.input_type
 class RouteTelegramArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 id: Optional[pulumi.Input[_builtins.str]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Enable notification in Telegram. Defaults to `true`.
         :param pulumi.Input[_builtins.str] id: Telegram channel id. Alerts will be directed to this channel in Telegram.
@@ -1123,26 +1123,26 @@ class RouteTelegramArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Enable notification in Telegram. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Telegram channel id. Alerts will be directed to this channel in Telegram.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
 
@@ -1178,11 +1178,11 @@ class ScheduleLabelArgs:
 
 
 class ScheduleSlackArgsDict(TypedDict):
-    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
     """
-    user_group_id: NotRequired[pulumi.Input[_builtins.str]]
+    user_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack user group id. Members of user group will be updated when on-call users change.
     """
@@ -1190,8 +1190,8 @@ class ScheduleSlackArgsDict(TypedDict):
 @pulumi.input_type
 class ScheduleSlackArgs:
     def __init__(__self__, *,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_group_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
         :param pulumi.Input[_builtins.str] user_group_id: Slack user group id. Members of user group will be updated when on-call users change.
@@ -1203,26 +1203,26 @@ class ScheduleSlackArgs:
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userGroupId")
-    def user_group_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack user group id. Members of user group will be updated when on-call users change.
         """
         return pulumi.get(self, "user_group_id")
 
     @user_group_id.setter
-    def user_group_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_group_id", value)
 
 
@@ -1231,31 +1231,31 @@ class TeamHoursIntervalArgsDict(TypedDict):
     """
     Name of the interval, up to 100 characters.
     """
-    fridays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgsDict']]]]
+    fridays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalFridayArgsDict']]]]]
     """
     A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    mondays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgsDict']]]]
+    mondays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalMondayArgsDict']]]]]
     """
     A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    saturdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgsDict']]]]
+    saturdays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgsDict']]]]]
     """
     A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    sundays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgsDict']]]]
+    sundays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSundayArgsDict']]]]]
     """
     A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    thursdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgsDict']]]]
+    thursdays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgsDict']]]]]
     """
     A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    tuesdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgsDict']]]]
+    tuesdays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgsDict']]]]]
     """
     A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
-    wednesdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgsDict']]]]
+    wednesdays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgsDict']]]]]
     """
     A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
     """
@@ -1264,13 +1264,13 @@ class TeamHoursIntervalArgsDict(TypedDict):
 class TeamHoursIntervalArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
-                 fridays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]] = None,
-                 mondays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]] = None,
-                 saturdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]] = None,
-                 sundays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]] = None,
-                 thursdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]] = None,
-                 tuesdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]] = None,
-                 wednesdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]] = None):
+                 fridays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]] = None,
+                 mondays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]] = None,
+                 saturdays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]] = None,
+                 sundays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]] = None,
+                 thursdays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]] = None,
+                 tuesdays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]] = None,
+                 wednesdays: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]] = None):
         """
         :param pulumi.Input[_builtins.str] name: Name of the interval, up to 100 characters.
         :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]] fridays: A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
@@ -1311,86 +1311,86 @@ class TeamHoursIntervalArgs:
 
     @_builtins.property
     @pulumi.getter
-    def fridays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]:
+    def fridays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]:
         """
         A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "fridays")
 
     @fridays.setter
-    def fridays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]):
+    def fridays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]):
         pulumi.set(self, "fridays", value)
 
     @_builtins.property
     @pulumi.getter
-    def mondays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]:
+    def mondays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]:
         """
         A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "mondays")
 
     @mondays.setter
-    def mondays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]):
+    def mondays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]):
         pulumi.set(self, "mondays", value)
 
     @_builtins.property
     @pulumi.getter
-    def saturdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]:
+    def saturdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]:
         """
         A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "saturdays")
 
     @saturdays.setter
-    def saturdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]):
+    def saturdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]):
         pulumi.set(self, "saturdays", value)
 
     @_builtins.property
     @pulumi.getter
-    def sundays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]:
+    def sundays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]:
         """
         A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "sundays")
 
     @sundays.setter
-    def sundays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]):
+    def sundays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]):
         pulumi.set(self, "sundays", value)
 
     @_builtins.property
     @pulumi.getter
-    def thursdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]:
+    def thursdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]:
         """
         A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "thursdays")
 
     @thursdays.setter
-    def thursdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]):
+    def thursdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]):
         pulumi.set(self, "thursdays", value)
 
     @_builtins.property
     @pulumi.getter
-    def tuesdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]:
+    def tuesdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]:
         """
         A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "tuesdays")
 
     @tuesdays.setter
-    def tuesdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]):
+    def tuesdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]):
         pulumi.set(self, "tuesdays", value)
 
     @_builtins.property
     @pulumi.getter
-    def wednesdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]:
+    def wednesdays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]:
         """
         A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
         """
         return pulumi.get(self, "wednesdays")
 
     @wednesdays.setter
-    def wednesdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]):
+    def wednesdays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]):
         pulumi.set(self, "wednesdays", value)
 
 

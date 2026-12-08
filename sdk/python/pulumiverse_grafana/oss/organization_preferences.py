@@ -19,11 +19,11 @@ __all__ = ['OrganizationPreferencesArgs', 'OrganizationPreferences']
 @pulumi.input_type
 class OrganizationPreferencesArgs:
     def __init__(__self__, *,
-                 home_dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 theme: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None):
+                 home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 theme: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OrganizationPreferences resource.
 
@@ -46,73 +46,73 @@ class OrganizationPreferencesArgs:
 
     @_builtins.property
     @pulumi.getter(name="homeDashboardUid")
-    def home_dashboard_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def home_dashboard_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization home dashboard UID. This is only available in Grafana 9.0+.
         """
         return pulumi.get(self, "home_dashboard_uid")
 
     @home_dashboard_uid.setter
-    def home_dashboard_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def home_dashboard_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "home_dashboard_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def theme(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def theme(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         """
         return pulumi.get(self, "theme")
 
     @theme.setter
-    def theme(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def theme(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "theme", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
     @_builtins.property
     @pulumi.getter(name="weekStart")
-    def week_start(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         return pulumi.get(self, "week_start")
 
     @week_start.setter
-    def week_start(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def week_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "week_start", value)
 
 
 @pulumi.input_type
 class _OrganizationPreferencesState:
     def __init__(__self__, *,
-                 home_dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 theme: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None):
+                 home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 theme: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OrganizationPreferences resources.
 
@@ -135,62 +135,62 @@ class _OrganizationPreferencesState:
 
     @_builtins.property
     @pulumi.getter(name="homeDashboardUid")
-    def home_dashboard_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def home_dashboard_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization home dashboard UID. This is only available in Grafana 9.0+.
         """
         return pulumi.get(self, "home_dashboard_uid")
 
     @home_dashboard_uid.setter
-    def home_dashboard_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def home_dashboard_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "home_dashboard_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def theme(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def theme(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         """
         return pulumi.get(self, "theme")
 
     @theme.setter
-    def theme(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def theme(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "theme", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
     @_builtins.property
     @pulumi.getter(name="weekStart")
-    def week_start(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         return pulumi.get(self, "week_start")
 
     @week_start.setter
-    def week_start(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def week_start(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "week_start", value)
 
 
@@ -200,11 +200,11 @@ class OrganizationPreferences(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 home_dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 theme: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None,
+                 home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 theme: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
@@ -281,11 +281,11 @@ class OrganizationPreferences(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 home_dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 theme: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None,
-                 week_start: Optional[pulumi.Input[_builtins.str]] = None,
+                 home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 theme: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None,
+                 week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -312,11 +312,11 @@ class OrganizationPreferences(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            home_dashboard_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            theme: Optional[pulumi.Input[_builtins.str]] = None,
-            timezone: Optional[pulumi.Input[_builtins.str]] = None,
-            week_start: Optional[pulumi.Input[_builtins.str]] = None) -> 'OrganizationPreferences':
+            home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            theme: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            week_start: pulumi.Input[Optional[_builtins.str]] = None) -> 'OrganizationPreferences':
         """
         Get an existing OrganizationPreferences resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -340,6 +340,22 @@ class OrganizationPreferences(pulumi.CustomResource):
         __props__.__dict__["timezone"] = timezone
         __props__.__dict__["week_start"] = week_start
         return OrganizationPreferences(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            home_dashboard_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            theme: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone: pulumi.Input[Optional[_builtins.str]] = None,
+            week_start: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["homeDashboardUid"] = home_dashboard_uid
+        __props__["orgId"] = org_id
+        __props__["theme"] = theme
+        __props__["timezone"] = timezone
+        __props__["weekStart"] = week_start
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/organizationPreferences:OrganizationPreferences', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="homeDashboardUid")

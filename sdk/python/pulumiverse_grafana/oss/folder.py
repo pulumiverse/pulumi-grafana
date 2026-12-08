@@ -20,10 +20,10 @@ __all__ = ['FolderArgs', 'Folder']
 class FolderArgs:
     def __init__(__self__, *,
                  title: pulumi.Input[_builtins.str],
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 parent_folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 prevent_destroy_if_not_empty: Optional[pulumi.Input[_builtins.bool]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Folder resource.
 
@@ -57,62 +57,62 @@ class FolderArgs:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="parentFolderUid")
-    def parent_folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def parent_folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
         """
         return pulumi.get(self, "parent_folder_uid")
 
     @parent_folder_uid.setter
-    def parent_folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def parent_folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="preventDestroyIfNotEmpty")
-    def prevent_destroy_if_not_empty(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def prevent_destroy_if_not_empty(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
         """
         return pulumi.get(self, "prevent_destroy_if_not_empty")
 
     @prevent_destroy_if_not_empty.setter
-    def prevent_destroy_if_not_empty(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def prevent_destroy_if_not_empty(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "prevent_destroy_if_not_empty", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique identifier.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
 
 @pulumi.input_type
 class _FolderState:
     def __init__(__self__, *,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 parent_folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 prevent_destroy_if_not_empty: Optional[pulumi.Input[_builtins.bool]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Folder resources.
 
@@ -138,74 +138,74 @@ class _FolderState:
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter(name="parentFolderUid")
-    def parent_folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def parent_folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
         """
         return pulumi.get(self, "parent_folder_uid")
 
     @parent_folder_uid.setter
-    def parent_folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def parent_folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="preventDestroyIfNotEmpty")
-    def prevent_destroy_if_not_empty(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def prevent_destroy_if_not_empty(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
         """
         return pulumi.get(self, "prevent_destroy_if_not_empty")
 
     @prevent_destroy_if_not_empty.setter
-    def prevent_destroy_if_not_empty(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def prevent_destroy_if_not_empty(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "prevent_destroy_if_not_empty", value)
 
     @_builtins.property
     @pulumi.getter
-    def title(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The title of the folder.
         """
         return pulumi.get(self, "title")
 
     @title.setter
-    def title(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title", value)
 
     @_builtins.property
     @pulumi.getter
-    def uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Unique identifier.
         """
         return pulumi.get(self, "uid")
 
     @uid.setter
-    def uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uid", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the folder.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
@@ -215,11 +215,11 @@ class Folder(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 parent_folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 prevent_destroy_if_not_empty: Optional[pulumi.Input[_builtins.bool]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
@@ -312,11 +312,11 @@ class Folder(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 parent_folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 prevent_destroy_if_not_empty: Optional[pulumi.Input[_builtins.bool]] = None,
-                 title: Optional[pulumi.Input[_builtins.str]] = None,
-                 uid: Optional[pulumi.Input[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+                 title: pulumi.Input[Optional[_builtins.str]] = None,
+                 uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -346,12 +346,12 @@ class Folder(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            parent_folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            prevent_destroy_if_not_empty: Optional[pulumi.Input[_builtins.bool]] = None,
-            title: Optional[pulumi.Input[_builtins.str]] = None,
-            uid: Optional[pulumi.Input[_builtins.str]] = None,
-            url: Optional[pulumi.Input[_builtins.str]] = None) -> 'Folder':
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+            title: pulumi.Input[Optional[_builtins.str]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> 'Folder':
         """
         Get an existing Folder resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -377,6 +377,24 @@ class Folder(pulumi.CustomResource):
         __props__.__dict__["uid"] = uid
         __props__.__dict__["url"] = url
         return Folder(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            prevent_destroy_if_not_empty: pulumi.Input[Optional[_builtins.bool]] = None,
+            title: pulumi.Input[Optional[_builtins.str]] = None,
+            uid: pulumi.Input[Optional[_builtins.str]] = None,
+            url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["orgId"] = org_id
+        __props__["parentFolderUid"] = parent_folder_uid
+        __props__["preventDestroyIfNotEmpty"] = prevent_destroy_if_not_empty
+        __props__["title"] = title
+        __props__["uid"] = uid
+        __props__["url"] = url
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/folder:Folder', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="orgId")

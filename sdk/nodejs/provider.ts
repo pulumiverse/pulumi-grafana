@@ -174,119 +174,119 @@ export interface ProviderArgs {
     /**
      * API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
      */
-    auth?: pulumi.Input<string>;
+    auth?: pulumi.Input<string | undefined>;
     /**
      * Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
      */
-    caCert?: pulumi.Input<string>;
+    caCert?: pulumi.Input<string | undefined>;
     /**
      * Access Policy Token for Grafana Cloud. May alternatively be set via the `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` environment variable.
      */
-    cloudAccessPolicyToken?: pulumi.Input<string>;
+    cloudAccessPolicyToken?: pulumi.Input<string | undefined>;
     /**
      * Grafana Cloud's API URL. May alternatively be set via the `GRAFANA_CLOUD_API_URL` environment variable.
      */
-    cloudApiUrl?: pulumi.Input<string>;
+    cloudApiUrl?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Cloud Provider access token. May alternatively be set via the `GRAFANA_CLOUD_PROVIDER_ACCESS_TOKEN` environment variable.
      */
-    cloudProviderAccessToken?: pulumi.Input<string>;
+    cloudProviderAccessToken?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Cloud Provider backend address. May alternatively be set via the `GRAFANA_CLOUD_PROVIDER_URL` environment variable.
      */
-    cloudProviderUrl?: pulumi.Input<string>;
+    cloudProviderUrl?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Connections API access token. May alternatively be set via the `GRAFANA_CONNECTIONS_API_ACCESS_TOKEN` environment variable.
      */
-    connectionsApiAccessToken?: pulumi.Input<string>;
+    connectionsApiAccessToken?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Connections API address. May alternatively be set via the `GRAFANA_CONNECTIONS_API_URL` environment variable.
      */
-    connectionsApiUrl?: pulumi.Input<string>;
+    connectionsApiUrl?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Fleet Management basic auth in the `username:password` format. May alternatively be set via the `GRAFANA_FLEET_MANAGEMENT_AUTH` environment variable.
      */
-    fleetManagementAuth?: pulumi.Input<string>;
+    fleetManagementAuth?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Fleet Management API address. May alternatively be set via the `GRAFANA_FLEET_MANAGEMENT_URL` environment variable.
      */
-    fleetManagementUrl?: pulumi.Input<string>;
+    fleetManagementUrl?: pulumi.Input<string | undefined>;
     /**
      * A Grafana Frontend Observability API access token. May alternatively be set via the `GRAFANA_FRONTEND_O11Y_API_ACCESS_TOKEN` environment variable.
      */
-    frontendO11yApiAccessToken?: pulumi.Input<string>;
+    frontendO11yApiAccessToken?: pulumi.Input<string | undefined>;
     /**
      * The Grafana Frontend Observability API URL. This is optional, and should only be set to override the default API. May alternatively be set via the `GRAFANA_FRONTEND_O11Y_API_URL` environment variable.
      */
-    frontendO11yApiUrl?: pulumi.Input<string>;
+    frontendO11yApiUrl?: pulumi.Input<string | undefined>;
     /**
      * Optional. HTTP headers mapping keys to values used for accessing the Grafana and Grafana Cloud APIs. May alternatively be set via the `GRAFANA_HTTP_HEADERS` environment variable in JSON format.
      */
-    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Skip TLS certificate verification. May alternatively be set via the `GRAFANA_INSECURE_SKIP_VERIFY` environment variable.
      */
-    insecureSkipVerify?: pulumi.Input<boolean>;
+    insecureSkipVerify?: pulumi.Input<boolean | undefined>;
     /**
      * The k6 Cloud API token. May alternatively be set via the `GRAFANA_K6_ACCESS_TOKEN` environment variable.
      */
-    k6AccessToken?: pulumi.Input<string>;
+    k6AccessToken?: pulumi.Input<string | undefined>;
     /**
      * The k6 Cloud API url. May alternatively be set via the `GRAFANA_K6_URL` environment variable.
      */
-    k6Url?: pulumi.Input<string>;
+    k6Url?: pulumi.Input<string | undefined>;
     /**
      * A Grafana OnCall API token. May alternatively be set via the `GRAFANA_ONCALL_ACCESS_TOKEN` environment variable. A Grafana service account token set via `auth` and `url` is recommended instead. An OnCall API token is required for `grafana.onCall.UserNotificationRule`.
      */
-    oncallAccessToken?: pulumi.Input<string>;
+    oncallAccessToken?: pulumi.Input<string | undefined>;
     /**
      * A Grafana OnCall backend address. May alternatively be set via the `GRAFANA_ONCALL_URL` environment variable. When `url` and `auth` are set, the OnCall URL is derived automatically from the IRM plugin settings and this attribute is not needed. Set it when the derived URL is not reachable from where Terraform runs (for example, a cluster-internal address), or when `url` and `auth` are not set. When set, it is used instead of the derived URL.
      */
-    oncallUrl?: pulumi.Input<string>;
+    oncallUrl?: pulumi.Input<string | undefined>;
     /**
      * The Grafana org ID, if you are using a self-hosted OSS or enterprise Grafana instance. May alternatively be set via the `GRAFANA_ORG_ID` environment variable.
      */
-    orgId?: pulumi.Input<number>;
+    orgId?: pulumi.Input<number | undefined>;
     /**
      * The amount of retries to use for Grafana API and Grafana Cloud API calls. May alternatively be set via the `GRAFANA_RETRIES` environment variable.
      */
-    retries?: pulumi.Input<number>;
+    retries?: pulumi.Input<number | undefined>;
     /**
      * The status codes to retry on for Grafana API and Grafana Cloud API calls. Use `x` as a digit wildcard. Defaults to 429 and 5xx. May alternatively be set via the `GRAFANA_RETRY_STATUS_CODES` environment variable.
      */
-    retryStatusCodes?: pulumi.Input<pulumi.Input<string>[]>;
+    retryStatusCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The amount of time in seconds to wait between retries for Grafana API and Grafana Cloud API calls. May alternatively be set via the `GRAFANA_RETRY_WAIT` environment variable.
      */
-    retryWait?: pulumi.Input<number>;
+    retryWait?: pulumi.Input<number | undefined>;
     /**
      * A Synthetic Monitoring access token. May alternatively be set via the `GRAFANA_SM_ACCESS_TOKEN` environment variable.
      */
-    smAccessToken?: pulumi.Input<string>;
+    smAccessToken?: pulumi.Input<string | undefined>;
     /**
      * Synthetic monitoring backend address. May alternatively be set via the `GRAFANA_SM_URL` environment variable. The correct value for each service region is cited in the [Synthetic Monitoring documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/#probe-api-server-url). Note the `smUrl` value is optional, but it must correspond with the value specified as the `regionSlug` in the `grafana.cloud.Stack` resource. Also note that when a Terraform configuration contains multiple provider instances managing SM resources associated with the same Grafana stack, specifying an explicit `smUrl` set to the same value for each provider ensures all providers interact with the same SM API.
      */
-    smUrl?: pulumi.Input<string>;
+    smUrl?: pulumi.Input<string | undefined>;
     /**
      * The Grafana stack ID, if you are using a Grafana Cloud stack. May alternatively be set via the `GRAFANA_STACK_ID` environment variable.
      */
-    stackId?: pulumi.Input<number>;
+    stackId?: pulumi.Input<number | undefined>;
     /**
      * Set to true if you want to save only the sha256sum instead of complete dashboard model JSON in the tfstate.
      */
-    storeDashboardSha256?: pulumi.Input<boolean>;
+    storeDashboardSha256?: pulumi.Input<boolean | undefined>;
     /**
      * Client TLS certificate (file path or literal value) to use to authenticate to Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_TLS_CERT` environment variable.
      */
-    tlsCert?: pulumi.Input<string>;
+    tlsCert?: pulumi.Input<string | undefined>;
     /**
      * Client TLS key (file path or literal value) to use to authenticate to Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_TLS_KEY` environment variable.
      */
-    tlsKey?: pulumi.Input<string>;
+    tlsKey?: pulumi.Input<string | undefined>;
     /**
      * The root URL of a Grafana server. May alternatively be set via the `GRAFANA_URL` environment variable.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
 }
 
 export namespace Provider {

@@ -266,6 +266,17 @@ export class PromRuleFile extends pulumi.CustomResource {
         return new PromRuleFile(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing PromRuleFile resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: PromRuleFileState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/promRuleFile:PromRuleFile", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assert/promRuleFile:PromRuleFile';
 
@@ -330,15 +341,15 @@ export interface PromRuleFileState {
     /**
      * Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
      */
-    groups?: pulumi.Input<pulumi.Input<inputs.assert.PromRuleFileGroup>[]>;
+    groups?: pulumi.Input<pulumi.Input<inputs.assert.PromRuleFileGroup>[] | undefined>;
     /**
      * The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -348,7 +359,7 @@ export interface PromRuleFileArgs {
     /**
      * Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
      */
-    active?: pulumi.Input<boolean>;
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
      */
@@ -356,5 +367,5 @@ export interface PromRuleFileArgs {
     /**
      * The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
 }

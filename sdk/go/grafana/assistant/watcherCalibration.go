@@ -138,6 +138,12 @@ func (WatcherCalibrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*watcherCalibrationState)(nil)).Elem()
 }
 
+// WatcherCalibrationExists checks whether an existing WatcherCalibration resource with the given ID exists.
+func WatcherCalibrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WatcherCalibrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/watcherCalibration:WatcherCalibration", id, state, "", opts...)
+}
+
 type watcherCalibrationArgs struct {
 	// Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.
 	Started *bool `pulumi:"started"`

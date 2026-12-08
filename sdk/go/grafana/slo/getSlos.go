@@ -125,12 +125,8 @@ type GetSlosResult struct {
 }
 
 func GetSlosOutput(ctx *pulumi.Context, args GetSlosOutputArgs, opts ...pulumi.InvokeOption) GetSlosResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetSlosResultOutput, error) {
-			args := v.(GetSlosArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:slo/getSlos:getSlos", args, GetSlosResultOutput{}, options).(GetSlosResultOutput), nil
-		}).(GetSlosResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:slo/getSlos:getSlos", args, GetSlosResultOutput{}, options).(GetSlosResultOutput)
 }
 
 // A collection of arguments for invoking getSlos.

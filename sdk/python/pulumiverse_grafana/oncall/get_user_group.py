@@ -78,7 +78,7 @@ def get_user_group(slack_handle: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    example_user_group = grafana.onCall.get_user_group(slack_handle="example_slack_handle")
+    example_user_group = grafana.oncall.get_user_group(slack_handle="example_slack_handle")
     ```
     """
     __args__ = dict()
@@ -90,7 +90,7 @@ def get_user_group(slack_handle: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         slack_handle=pulumi.get(__ret__, 'slack_handle'),
         slack_id=pulumi.get(__ret__, 'slack_id'))
-def get_user_group_output(slack_handle: Optional[pulumi.Input[_builtins.str]] = None,
+def get_user_group_output(slack_handle: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserGroupResult]:
     """
     * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/user_groups/)
@@ -101,7 +101,7 @@ def get_user_group_output(slack_handle: Optional[pulumi.Input[_builtins.str]] = 
     import pulumi
     import pulumi_grafana as grafana
 
-    example_user_group = grafana.onCall.get_user_group(slack_handle="example_slack_handle")
+    example_user_group = grafana.oncall.get_user_group(slack_handle="example_slack_handle")
     ```
     """
     __args__ = dict()

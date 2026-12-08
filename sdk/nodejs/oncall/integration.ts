@@ -30,6 +30,17 @@ export class Integration extends pulumi.CustomResource {
         return new Integration(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Integration resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: IntegrationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/integration:Integration", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:onCall/integration:Integration';
 
@@ -44,6 +55,10 @@ export class Integration extends pulumi.CustomResource {
         return obj['__pulumiType'] === Integration.__pulumiType;
     }
 
+    /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    declare public readonly acknowledgeTimeout: pulumi.Output<number | undefined>;
     /**
      * The Default route for all alerts from the given integration
      */
@@ -94,6 +109,7 @@ export class Integration extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as IntegrationState | undefined;
+            resourceInputs["acknowledgeTimeout"] = state?.acknowledgeTimeout;
             resourceInputs["defaultRoute"] = state?.defaultRoute;
             resourceInputs["dynamicLabels"] = state?.dynamicLabels;
             resourceInputs["inboundEmail"] = state?.inboundEmail;
@@ -111,6 +127,7 @@ export class Integration extends pulumi.CustomResource {
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
+            resourceInputs["acknowledgeTimeout"] = args?.acknowledgeTimeout;
             resourceInputs["defaultRoute"] = args?.defaultRoute;
             resourceInputs["dynamicLabels"] = args?.dynamicLabels;
             resourceInputs["labels"] = args?.labels;
@@ -131,41 +148,45 @@ export class Integration extends pulumi.CustomResource {
  */
 export interface IntegrationState {
     /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    acknowledgeTimeout?: pulumi.Input<number | undefined>;
+    /**
      * The Default route for all alerts from the given integration
      */
-    defaultRoute?: pulumi.Input<inputs.onCall.IntegrationDefaultRoute>;
+    defaultRoute?: pulumi.Input<inputs.onCall.IntegrationDefaultRoute | undefined>;
     /**
      * A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `grafana.onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
      */
-    dynamicLabels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[]>;
+    dynamicLabels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**
      * The inbound email address for the integration. Only available for integration type `inboundEmail`.
      */
-    inboundEmail?: pulumi.Input<string>;
+    inboundEmail?: pulumi.Input<string | undefined>;
     /**
      * A list of string-to-string mappings for static labels. Each map must include one key named "key" and one key named "value" (using the `grafana.onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.
      */
-    labels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[]>;
+    labels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**
      * The link for using in an integrated tool.
      */
-    link?: pulumi.Input<string>;
+    link?: pulumi.Input<string | undefined>;
     /**
      * The name of the service integration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * Jinja2 templates for Alert payload. An empty templates block will be ignored.
      */
-    templates?: pulumi.Input<inputs.onCall.IntegrationTemplates>;
+    templates?: pulumi.Input<inputs.onCall.IntegrationTemplates | undefined>;
     /**
      * The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -173,29 +194,33 @@ export interface IntegrationState {
  */
 export interface IntegrationArgs {
     /**
+     * Seconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.
+     */
+    acknowledgeTimeout?: pulumi.Input<number | undefined>;
+    /**
      * The Default route for all alerts from the given integration
      */
     defaultRoute: pulumi.Input<inputs.onCall.IntegrationDefaultRoute>;
     /**
      * A list of string-to-string mappings for dynamic labels. Each map must include one key named "key" and one key named "value" (using the `grafana.onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.
      */
-    dynamicLabels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[]>;
+    dynamicLabels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**
      * A list of string-to-string mappings for static labels. Each map must include one key named "key" and one key named "value" (using the `grafana.onCall.getLabel` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.
      */
-    labels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[]>;
+    labels?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
     /**
      * The name of the service integration.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * Jinja2 templates for Alert payload. An empty templates block will be ignored.
      */
-    templates?: pulumi.Input<inputs.onCall.IntegrationTemplates>;
+    templates?: pulumi.Input<inputs.onCall.IntegrationTemplates | undefined>;
     /**
      * The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
      */

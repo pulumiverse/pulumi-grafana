@@ -17,26 +17,32 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// <summary>
         /// Deprecated. A list of time interval names to apply to alerts that match this policy.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.active_timings` instead.")]
         public readonly ImmutableArray<string> ActiveTimings;
         /// <summary>
         /// Deprecated. The contact point to route notifications that match this rule to.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.contact_point` instead.")]
         public readonly string? ContactPoint;
         /// <summary>
         /// Deprecated. A list of alert labels to group alerts into notifications by.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.group_by` instead.")]
         public readonly ImmutableArray<string> GroupBies;
         /// <summary>
         /// Deprecated. Minimum time interval between two notifications for the same group.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.group_interval` instead.")]
         public readonly string? GroupInterval;
         /// <summary>
         /// Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.group_wait` instead.")]
         public readonly string? GroupWait;
         /// <summary>
         /// Deprecated. A list of mute timing names to apply to alerts that match this policy.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.mute_timings` instead.")]
         public readonly ImmutableArray<string> MuteTimings;
         /// <summary>
         /// Route notifications to a specific routing tree.
@@ -45,6 +51,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// <summary>
         /// Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
         /// </summary>
+        [Obsolete(@"Use `simplified_routing.repeat_interval` instead.")]
         public readonly string? RepeatInterval;
         /// <summary>
         /// Simplified routing to a contact point with optional grouping and timing overrides.
@@ -71,14 +78,28 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
 
             Outputs.AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRouting? simplifiedRouting)
         {
+#pragma warning disable CS0618
             ActiveTimings = activeTimings;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ContactPoint = contactPoint;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             GroupBies = groupBies;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             GroupInterval = groupInterval;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             GroupWait = groupWait;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             MuteTimings = muteTimings;
+#pragma warning restore CS0618
             NamedRoutingTree = namedRoutingTree;
+#pragma warning disable CS0618
             RepeatInterval = repeatInterval;
+#pragma warning restore CS0618
             SimplifiedRouting = simplifiedRouting;
         }
     }

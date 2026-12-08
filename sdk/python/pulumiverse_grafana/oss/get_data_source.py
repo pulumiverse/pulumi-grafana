@@ -258,9 +258,9 @@ def get_data_source(name: Optional[_builtins.str] = None,
         uid=pulumi.get(__ret__, 'uid'),
         url=pulumi.get(__ret__, 'url'),
         username=pulumi.get(__ret__, 'username'))
-def get_data_source_output(name: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                           org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                           uid: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_data_source_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataSourceResult]:
     """
     Get details about a Grafana Datasource querying by either name, uid or ID

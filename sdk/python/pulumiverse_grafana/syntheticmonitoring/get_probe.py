@@ -168,7 +168,7 @@ def get_probe(name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    ohio = grafana.syntheticMonitoring.get_probe(name="Ohio")
+    ohio = grafana.syntheticmonitoring.get_probe(name="Ohio")
     ```
 
 
@@ -190,7 +190,7 @@ def get_probe(name: Optional[_builtins.str] = None,
         public=pulumi.get(__ret__, 'public'),
         region=pulumi.get(__ret__, 'region'),
         tenant_id=pulumi.get(__ret__, 'tenant_id'))
-def get_probe_output(name: Optional[pulumi.Input[_builtins.str]] = None,
+def get_probe_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProbeResult]:
     """
     Data source for retrieving a single probe by name.
@@ -201,7 +201,7 @@ def get_probe_output(name: Optional[pulumi.Input[_builtins.str]] = None,
     import pulumi
     import pulumi_grafana as grafana
 
-    ohio = grafana.syntheticMonitoring.get_probe(name="Ohio")
+    ohio = grafana.syntheticmonitoring.get_probe(name="Ohio")
     ```
 
 

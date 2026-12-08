@@ -52,6 +52,17 @@ export class DataSourceCacheConfig extends pulumi.CustomResource {
         return new DataSourceCacheConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing DataSourceCacheConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DataSourceCacheConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/dataSourceCacheConfig:DataSourceCacheConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/dataSourceCacheConfig:DataSourceCacheConfig';
 
@@ -134,27 +145,27 @@ export interface DataSourceCacheConfigState {
     /**
      * UID of the data source to configure.
      */
-    datasourceUid?: pulumi.Input<string>;
+    datasourceUid?: pulumi.Input<string | undefined>;
     /**
      * Whether caching is enabled for this data source.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
      */
-    ttlQueriesMs?: pulumi.Input<number>;
+    ttlQueriesMs?: pulumi.Input<number | undefined>;
     /**
      * TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
      */
-    ttlResourcesMs?: pulumi.Input<number>;
+    ttlResourcesMs?: pulumi.Input<number | undefined>;
     /**
      * If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
      */
-    useDefaultTtl?: pulumi.Input<boolean>;
+    useDefaultTtl?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -168,21 +179,21 @@ export interface DataSourceCacheConfigArgs {
     /**
      * Whether caching is enabled for this data source.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
      */
-    ttlQueriesMs?: pulumi.Input<number>;
+    ttlQueriesMs?: pulumi.Input<number | undefined>;
     /**
      * TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
      */
-    ttlResourcesMs?: pulumi.Input<number>;
+    ttlResourcesMs?: pulumi.Input<number | undefined>;
     /**
      * If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
      */
-    useDefaultTtl?: pulumi.Input<boolean>;
+    useDefaultTtl?: pulumi.Input<boolean | undefined>;
 }

@@ -23,7 +23,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const test = grafana.fleetManagement.getCollectors({});
+ * const test = grafana.fleetmanagement.getCollectors({});
  * ```
  */
 export function getCollectors(opts?: pulumi.InvokeOptions): Promise<GetCollectorsResult> {
@@ -40,10 +40,6 @@ export interface GetCollectorsResult {
      * List of collectors
      */
     readonly collectors: outputs.fleetManagement.GetCollectorsCollector[];
-    /**
-     * The provider-assigned unique ID for this managed resource.
-     */
-    readonly id: string;
 }
 /**
  * Represents a list of Grafana Fleet Management collectors.
@@ -62,7 +58,7 @@ export interface GetCollectorsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const test = grafana.fleetManagement.getCollectors({});
+ * const test = grafana.fleetmanagement.getCollectors({});
  * ```
  */
 export function getCollectorsOutput(opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCollectorsResult> {

@@ -251,6 +251,7 @@ namespace Pulumiverse.Grafana.Enterprise
         /// <summary>
         /// Version of the role. The server manages this automatically.
         /// </summary>
+        [Obsolete(@"This attribute is ignored. The server manages role versions automatically.")]
         public readonly int Version;
 
         [OutputConstructor]
@@ -287,7 +288,9 @@ namespace Pulumiverse.Grafana.Enterprise
             OrgId = orgId;
             Permissions = permissions;
             Uid = uid;
+#pragma warning disable CS0618
             Version = version;
+#pragma warning restore CS0618
         }
     }
 }

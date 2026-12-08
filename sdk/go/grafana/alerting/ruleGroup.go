@@ -82,7 +82,7 @@ import (
 //									To:   pulumi.Int(0),
 //								},
 //								DatasourceUid: pulumi.String("PD8C576611E62080A"),
-//								Model:         pulumi.String(pulumi.String(json0)),
+//								Model:         pulumi.String(json0),
 //							},
 //							&alerting.RuleGroupRuleDataArgs{
 //								RefId:     pulumi.String("B"),
@@ -242,6 +242,12 @@ type RuleGroupState struct {
 
 func (RuleGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ruleGroupState)(nil)).Elem()
+}
+
+// RuleGroupExists checks whether an existing RuleGroup resource with the given ID exists.
+func RuleGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RuleGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/ruleGroup:RuleGroup", id, state, "", opts...)
 }
 
 type ruleGroupArgs struct {

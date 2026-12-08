@@ -65,6 +65,17 @@ export class RuleAction extends pulumi.CustomResource {
         return new RuleAction(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing RuleAction resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RuleActionState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:agento11y/ruleAction:RuleAction", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:agento11y/ruleAction:RuleAction';
 
@@ -141,19 +152,19 @@ export interface RuleActionState {
     /**
      * IDs of the collections that matching conversations are added to. Must be non-empty.
      */
-    collectionIds?: pulumi.Input<pulumi.Input<string>[]>;
+    collectionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Aggregate verdict that triggers the action. One of `allEvaluatorsPass`, `allEvaluatorsFail`.
      */
-    condition?: pulumi.Input<string>;
+    condition?: pulumi.Input<string | undefined>;
     /**
      * Whether the action is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * ID of the evaluation rule this action is attached to. Changing this forces a new resource.
      */
-    ruleId?: pulumi.Input<string>;
+    ruleId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -171,7 +182,7 @@ export interface RuleActionArgs {
     /**
      * Whether the action is enabled. Defaults to `true`.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * ID of the evaluation rule this action is attached to. Changing this forces a new resource.
      */

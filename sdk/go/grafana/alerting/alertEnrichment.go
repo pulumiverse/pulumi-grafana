@@ -33,7 +33,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"datasource": map[string]interface{}{
+//				"datasource": map[string]string{
 //					"type": "prometheus",
 //					"uid":  "prometheus-uid-456",
 //				},
@@ -111,7 +111,7 @@ import (
 //								Timeout: pulumi.String("30s"),
 //								RawQuery: &alertingv1beta1.AlertEnrichmentSpecStepDataSourceRawQueryArgs{
 //									RefId:   pulumi.String("A"),
-//									Request: pulumi.String(pulumi.String(json0)),
+//									Request: pulumi.String(json0),
 //								},
 //							},
 //						},
@@ -245,6 +245,12 @@ type AlertEnrichmentState struct {
 
 func (AlertEnrichmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*alertEnrichmentState)(nil)).Elem()
+}
+
+// AlertEnrichmentExists checks whether an existing AlertEnrichment resource with the given ID exists.
+func AlertEnrichmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AlertEnrichmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/alertEnrichment:AlertEnrichment", id, state, "", opts...)
 }
 
 type alertEnrichmentArgs struct {

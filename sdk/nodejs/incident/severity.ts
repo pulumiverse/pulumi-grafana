@@ -50,6 +50,17 @@ export class Severity extends pulumi.CustomResource {
         return new Severity(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Severity resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: SeverityState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:incident/severity:Severity", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:incident/severity:Severity';
 
@@ -141,31 +152,31 @@ export interface SeverityState {
     /**
      * Whether the severity is archived. Archived severities cannot be assigned to new incidents, but remain on historical ones. The Pending severity cannot be archived. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * The color of the severity in dark mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
      */
-    darkColor?: pulumi.Input<string>;
+    darkColor?: pulumi.Input<string | undefined>;
     /**
      * A description of when the severity applies.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the icon shown for the severity in the UI and in Slack. One of `angle-double-down`, `angle-double-up`, `bolt`, `bug`, `exclamation`, `exclamation-triangle`, `fire`, `question-circle` or `shield`.
      */
-    icon?: pulumi.Input<string>;
+    icon?: pulumi.Input<string | undefined>;
     /**
      * The display label of the severity, for example `Critical`. Incidents reference the severity by this label. It must be unique within the organization, including archived severities.
      */
-    label?: pulumi.Input<string>;
+    label?: pulumi.Input<string | undefined>;
     /**
      * The level of the severity, from `1` to `5`; lower is more severe. It must be unique within the organization, including archived severities. Level `-1` belongs to the system-managed Pending severity, which can be imported but not created. Changing it forces a new severity to be created.
      */
-    level?: pulumi.Input<number>;
+    level?: pulumi.Input<number | undefined>;
     /**
      * The color of the severity in light mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
      */
-    lightColor?: pulumi.Input<string>;
+    lightColor?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -175,19 +186,19 @@ export interface SeverityArgs {
     /**
      * Whether the severity is archived. Archived severities cannot be assigned to new incidents, but remain on historical ones. The Pending severity cannot be archived. Defaults to `false`.
      */
-    archived?: pulumi.Input<boolean>;
+    archived?: pulumi.Input<boolean | undefined>;
     /**
      * The color of the severity in dark mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
      */
-    darkColor?: pulumi.Input<string>;
+    darkColor?: pulumi.Input<string | undefined>;
     /**
      * A description of when the severity applies.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * The name of the icon shown for the severity in the UI and in Slack. One of `angle-double-down`, `angle-double-up`, `bolt`, `bug`, `exclamation`, `exclamation-triangle`, `fire`, `question-circle` or `shield`.
      */
-    icon?: pulumi.Input<string>;
+    icon?: pulumi.Input<string | undefined>;
     /**
      * The display label of the severity, for example `Critical`. Incidents reference the severity by this label. It must be unique within the organization, including archived severities.
      */
@@ -199,5 +210,5 @@ export interface SeverityArgs {
     /**
      * The color of the severity in light mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
      */
-    lightColor?: pulumi.Input<string>;
+    lightColor?: pulumi.Input<string | undefined>;
 }

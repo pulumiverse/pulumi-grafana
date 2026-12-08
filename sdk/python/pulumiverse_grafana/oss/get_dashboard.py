@@ -222,9 +222,9 @@ def get_dashboard(dashboard_id: Optional[_builtins.int] = None,
         uid=pulumi.get(__ret__, 'uid'),
         url=pulumi.get(__ret__, 'url'),
         version=pulumi.get(__ret__, 'version'))
-def get_dashboard_output(dashboard_id: Optional[pulumi.Input[Optional[_builtins.int]]] = None,
-                         org_id: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                         uid: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_dashboard_output(dashboard_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                         org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardResult]:
     """
     * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)

@@ -84,9 +84,7 @@ import (
 //					},
 //					DependsOnRefs: cloudv1alpha1.ServiceModelComponentSpecDependsOnRefArray{
 //						&cloudv1alpha1.ServiceModelComponentSpecDependsOnRefArgs{
-//							Name: payments.Metadata.ApplyT(func(metadata cloudv1alpha1.ServiceModelComponentMetadata) (*string, error) {
-//								return &metadata.Uid, nil
-//							}).(pulumi.StringPtrOutput),
+//							Name: payments.Metadata.Uid(),
 //						},
 //					},
 //					Links: cloudv1alpha1.ServiceModelComponentSpecLinkArray{
@@ -175,6 +173,12 @@ type ServiceModelComponentState struct {
 
 func (ServiceModelComponentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*serviceModelComponentState)(nil)).Elem()
+}
+
+// ServiceModelComponentExists checks whether an existing ServiceModelComponent resource with the given ID exists.
+func ServiceModelComponentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServiceModelComponentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent", id, state, "", opts...)
 }
 
 type serviceModelComponentArgs struct {

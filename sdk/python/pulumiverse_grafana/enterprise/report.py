@@ -22,17 +22,17 @@ __all__ = ['ReportArgs', 'Report']
 class ReportArgs:
     def __init__(__self__, *,
                  recipients: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 dashboards: Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]] = None,
-                 formats: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 include_dashboard_link: Optional[pulumi.Input[_builtins.bool]] = None,
-                 include_table_csv: Optional[pulumi.Input[_builtins.bool]] = None,
-                 layout: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 orientation: Optional[pulumi.Input[_builtins.str]] = None,
-                 reply_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule: Optional[pulumi.Input['ReportScheduleArgs']] = None):
+                 dashboards: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]] = None,
+                 formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+                 include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+                 layout: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 orientation: pulumi.Input[Optional[_builtins.str]] = None,
+                 reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule: pulumi.Input[Optional['ReportScheduleArgs']] = None):
         """
         The set of arguments for constructing a Report resource.
 
@@ -87,152 +87,152 @@ class ReportArgs:
 
     @_builtins.property
     @pulumi.getter
-    def dashboards(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]]:
+    def dashboards(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]]:
         """
         List of dashboards to render into the report
         """
         return pulumi.get(self, "dashboards")
 
     @dashboards.setter
-    def dashboards(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]]):
+    def dashboards(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]]):
         pulumi.set(self, "dashboards", value)
 
     @_builtins.property
     @pulumi.getter
-    def formats(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def formats(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
         """
         return pulumi.get(self, "formats")
 
     @formats.setter
-    def formats(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def formats(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "formats", value)
 
     @_builtins.property
     @pulumi.getter(name="includeDashboardLink")
-    def include_dashboard_link(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_dashboard_link(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to include a link to the dashboard in the report.
         """
         return pulumi.get(self, "include_dashboard_link")
 
     @include_dashboard_link.setter
-    def include_dashboard_link(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_dashboard_link(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_dashboard_link", value)
 
     @_builtins.property
     @pulumi.getter(name="includeTableCsv")
-    def include_table_csv(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_table_csv(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to include a CSV file of table panel data.
         """
         return pulumi.get(self, "include_table_csv")
 
     @include_table_csv.setter
-    def include_table_csv(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_table_csv(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_table_csv", value)
 
     @_builtins.property
     @pulumi.getter
-    def layout(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def layout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Layout of the report. Allowed values: `simple`, `grid`.
         """
         return pulumi.get(self, "layout")
 
     @layout.setter
-    def layout(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def layout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "layout", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Message to be sent in the report.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the report.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def orientation(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def orientation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Orientation of the report. Allowed values: `landscape`, `portrait`.
         """
         return pulumi.get(self, "orientation")
 
     @orientation.setter
-    def orientation(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def orientation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "orientation", value)
 
     @_builtins.property
     @pulumi.getter(name="replyTo")
-    def reply_to(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def reply_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Reply-to email address of the report.
         """
         return pulumi.get(self, "reply_to")
 
     @reply_to.setter
-    def reply_to(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def reply_to(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reply_to", value)
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> Optional[pulumi.Input['ReportScheduleArgs']]:
+    def schedule(self) -> pulumi.Input[Optional['ReportScheduleArgs']]:
         """
         (Required) Schedule of the report.
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: Optional[pulumi.Input['ReportScheduleArgs']]):
+    def schedule(self, value: pulumi.Input[Optional['ReportScheduleArgs']]):
         pulumi.set(self, "schedule", value)
 
 
 @pulumi.input_type
 class _ReportState:
     def __init__(__self__, *,
-                 dashboards: Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]] = None,
-                 formats: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 include_dashboard_link: Optional[pulumi.Input[_builtins.bool]] = None,
-                 include_table_csv: Optional[pulumi.Input[_builtins.bool]] = None,
-                 layout: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 orientation: Optional[pulumi.Input[_builtins.str]] = None,
-                 recipients: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 reply_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule: Optional[pulumi.Input['ReportScheduleArgs']] = None):
+                 dashboards: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]] = None,
+                 formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+                 include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+                 layout: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 orientation: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule: pulumi.Input[Optional['ReportScheduleArgs']] = None):
         """
         Input properties used for looking up and filtering Report resources.
 
@@ -276,146 +276,146 @@ class _ReportState:
 
     @_builtins.property
     @pulumi.getter
-    def dashboards(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]]:
+    def dashboards(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]]:
         """
         List of dashboards to render into the report
         """
         return pulumi.get(self, "dashboards")
 
     @dashboards.setter
-    def dashboards(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ReportDashboardArgs']]]]):
+    def dashboards(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDashboardArgs']]]]):
         pulumi.set(self, "dashboards", value)
 
     @_builtins.property
     @pulumi.getter
-    def formats(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def formats(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
         """
         return pulumi.get(self, "formats")
 
     @formats.setter
-    def formats(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def formats(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "formats", value)
 
     @_builtins.property
     @pulumi.getter(name="includeDashboardLink")
-    def include_dashboard_link(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_dashboard_link(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to include a link to the dashboard in the report.
         """
         return pulumi.get(self, "include_dashboard_link")
 
     @include_dashboard_link.setter
-    def include_dashboard_link(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_dashboard_link(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_dashboard_link", value)
 
     @_builtins.property
     @pulumi.getter(name="includeTableCsv")
-    def include_table_csv(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def include_table_csv(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to include a CSV file of table panel data.
         """
         return pulumi.get(self, "include_table_csv")
 
     @include_table_csv.setter
-    def include_table_csv(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def include_table_csv(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_table_csv", value)
 
     @_builtins.property
     @pulumi.getter
-    def layout(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def layout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Layout of the report. Allowed values: `simple`, `grid`.
         """
         return pulumi.get(self, "layout")
 
     @layout.setter
-    def layout(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def layout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "layout", value)
 
     @_builtins.property
     @pulumi.getter
-    def message(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Message to be sent in the report.
         """
         return pulumi.get(self, "message")
 
     @message.setter
-    def message(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "message", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the report.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def orientation(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def orientation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Orientation of the report. Allowed values: `landscape`, `portrait`.
         """
         return pulumi.get(self, "orientation")
 
     @orientation.setter
-    def orientation(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def orientation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "orientation", value)
 
     @_builtins.property
     @pulumi.getter
-    def recipients(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of recipients of the report.
         """
         return pulumi.get(self, "recipients")
 
     @recipients.setter
-    def recipients(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "recipients", value)
 
     @_builtins.property
     @pulumi.getter(name="replyTo")
-    def reply_to(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def reply_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Reply-to email address of the report.
         """
         return pulumi.get(self, "reply_to")
 
     @reply_to.setter
-    def reply_to(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def reply_to(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reply_to", value)
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> Optional[pulumi.Input['ReportScheduleArgs']]:
+    def schedule(self) -> pulumi.Input[Optional['ReportScheduleArgs']]:
         """
         (Required) Schedule of the report.
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: Optional[pulumi.Input['ReportScheduleArgs']]):
+    def schedule(self, value: pulumi.Input[Optional['ReportScheduleArgs']]):
         pulumi.set(self, "schedule", value)
 
 
@@ -425,18 +425,18 @@ class Report(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dashboards: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict']]]]] = None,
-                 formats: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 include_dashboard_link: Optional[pulumi.Input[_builtins.bool]] = None,
-                 include_table_csv: Optional[pulumi.Input[_builtins.bool]] = None,
-                 layout: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 orientation: Optional[pulumi.Input[_builtins.str]] = None,
-                 recipients: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 reply_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule: Optional[pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict']]] = None,
+                 dashboards: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]]] = None,
+                 formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+                 include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+                 layout: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 orientation: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule: pulumi.Input[Optional[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']]] = None,
                  __props__=None):
         """
         **Note:** This resource is available only with Grafana Enterprise 7.+.
@@ -478,7 +478,7 @@ class Report(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict']]]] dashboards: List of dashboards to render into the report
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]] dashboards: List of dashboards to render into the report
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] formats: Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
         :param pulumi.Input[_builtins.bool] include_dashboard_link: Whether to include a link to the dashboard in the report.
         :param pulumi.Input[_builtins.bool] include_table_csv: Whether to include a CSV file of table panel data.
@@ -489,7 +489,7 @@ class Report(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] orientation: Orientation of the report. Allowed values: `landscape`, `portrait`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] recipients: List of recipients of the report.
         :param pulumi.Input[_builtins.str] reply_to: Reply-to email address of the report.
-        :param pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict']] schedule: (Required) Schedule of the report.
+        :param pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']] schedule: (Required) Schedule of the report.
         """
         ...
     @overload
@@ -550,18 +550,18 @@ class Report(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 dashboards: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict']]]]] = None,
-                 formats: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 include_dashboard_link: Optional[pulumi.Input[_builtins.bool]] = None,
-                 include_table_csv: Optional[pulumi.Input[_builtins.bool]] = None,
-                 layout: Optional[pulumi.Input[_builtins.str]] = None,
-                 message: Optional[pulumi.Input[_builtins.str]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 orientation: Optional[pulumi.Input[_builtins.str]] = None,
-                 recipients: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 reply_to: Optional[pulumi.Input[_builtins.str]] = None,
-                 schedule: Optional[pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict']]] = None,
+                 dashboards: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]]] = None,
+                 formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+                 include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+                 layout: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 orientation: pulumi.Input[Optional[_builtins.str]] = None,
+                 recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule: pulumi.Input[Optional[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -597,18 +597,18 @@ class Report(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            dashboards: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict']]]]] = None,
-            formats: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            include_dashboard_link: Optional[pulumi.Input[_builtins.bool]] = None,
-            include_table_csv: Optional[pulumi.Input[_builtins.bool]] = None,
-            layout: Optional[pulumi.Input[_builtins.str]] = None,
-            message: Optional[pulumi.Input[_builtins.str]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            orientation: Optional[pulumi.Input[_builtins.str]] = None,
-            recipients: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            reply_to: Optional[pulumi.Input[_builtins.str]] = None,
-            schedule: Optional[pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict']]] = None) -> 'Report':
+            dashboards: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]]] = None,
+            formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+            include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+            layout: pulumi.Input[Optional[_builtins.str]] = None,
+            message: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            orientation: pulumi.Input[Optional[_builtins.str]] = None,
+            recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule: pulumi.Input[Optional[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']]] = None) -> 'Report':
         """
         Get an existing Report resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -616,7 +616,7 @@ class Report(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict']]]] dashboards: List of dashboards to render into the report
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]] dashboards: List of dashboards to render into the report
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] formats: Specifies what kind of attachment to generate for the report. Allowed values: `pdf`, `csv`, `image`.
         :param pulumi.Input[_builtins.bool] include_dashboard_link: Whether to include a link to the dashboard in the report.
         :param pulumi.Input[_builtins.bool] include_table_csv: Whether to include a CSV file of table panel data.
@@ -627,7 +627,7 @@ class Report(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] orientation: Orientation of the report. Allowed values: `landscape`, `portrait`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] recipients: List of recipients of the report.
         :param pulumi.Input[_builtins.str] reply_to: Reply-to email address of the report.
-        :param pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict']] schedule: (Required) Schedule of the report.
+        :param pulumi.Input[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']] schedule: (Required) Schedule of the report.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -646,6 +646,36 @@ class Report(pulumi.CustomResource):
         __props__.__dict__["reply_to"] = reply_to
         __props__.__dict__["schedule"] = schedule
         return Report(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            dashboards: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDashboardArgs', 'ReportDashboardArgsDict', 'outputs.ReportDashboard']]]]] = None,
+            formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            include_dashboard_link: pulumi.Input[Optional[_builtins.bool]] = None,
+            include_table_csv: pulumi.Input[Optional[_builtins.bool]] = None,
+            layout: pulumi.Input[Optional[_builtins.str]] = None,
+            message: pulumi.Input[Optional[_builtins.str]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            orientation: pulumi.Input[Optional[_builtins.str]] = None,
+            recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            reply_to: pulumi.Input[Optional[_builtins.str]] = None,
+            schedule: pulumi.Input[Optional[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["dashboards"] = dashboards
+        __props__["formats"] = formats
+        __props__["includeDashboardLink"] = include_dashboard_link
+        __props__["includeTableCsv"] = include_table_csv
+        __props__["layout"] = layout
+        __props__["message"] = message
+        __props__["name"] = name
+        __props__["orgId"] = org_id
+        __props__["orientation"] = orientation
+        __props__["recipients"] = recipients
+        __props__["replyTo"] = reply_to
+        __props__["schedule"] = schedule
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/report:Report', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

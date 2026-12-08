@@ -49,6 +49,17 @@ export class MessageTemplate extends pulumi.CustomResource {
         return new MessageTemplate(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing MessageTemplate resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: MessageTemplateState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/messageTemplate:MessageTemplate", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/messageTemplate:MessageTemplate';
 
@@ -121,19 +132,19 @@ export interface MessageTemplateState {
     /**
      * Allow modifying the message template from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the notification template group.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The content of the notification template group.
      */
-    template?: pulumi.Input<string>;
+    template?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -143,15 +154,15 @@ export interface MessageTemplateArgs {
     /**
      * Allow modifying the message template from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the notification template group.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The content of the notification template group.
      */

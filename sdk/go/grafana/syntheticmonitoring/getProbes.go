@@ -63,12 +63,8 @@ type GetProbesResult struct {
 }
 
 func GetProbesOutput(ctx *pulumi.Context, args GetProbesOutputArgs, opts ...pulumi.InvokeOption) GetProbesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetProbesResultOutput, error) {
-			args := v.(GetProbesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:syntheticMonitoring/getProbes:getProbes", args, GetProbesResultOutput{}, options).(GetProbesResultOutput), nil
-		}).(GetProbesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:syntheticMonitoring/getProbes:getProbes", args, GetProbesResultOutput{}, options).(GetProbesResultOutput)
 }
 
 // A collection of arguments for invoking getProbes.

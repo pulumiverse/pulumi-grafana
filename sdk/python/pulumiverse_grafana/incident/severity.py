@@ -21,11 +21,11 @@ class SeverityArgs:
     def __init__(__self__, *,
                  label: pulumi.Input[_builtins.str],
                  level: pulumi.Input[_builtins.int],
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dark_color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 light_color: Optional[pulumi.Input[_builtins.str]] = None):
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 light_color: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Severity resource.
 
@@ -76,75 +76,75 @@ class SeverityArgs:
 
     @_builtins.property
     @pulumi.getter
-    def archived(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archived(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the severity is archived. Archived severities cannot be assigned to new incidents, but remain on historical ones. The Pending severity cannot be archived. Defaults to `false`.
         """
         return pulumi.get(self, "archived")
 
     @archived.setter
-    def archived(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archived(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archived", value)
 
     @_builtins.property
     @pulumi.getter(name="darkColor")
-    def dark_color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dark_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the severity in dark mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
         """
         return pulumi.get(self, "dark_color")
 
     @dark_color.setter
-    def dark_color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dark_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dark_color", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of when the severity applies.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def icon(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def icon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the icon shown for the severity in the UI and in Slack. One of `angle-double-down`, `angle-double-up`, `bolt`, `bug`, `exclamation`, `exclamation-triangle`, `fire`, `question-circle` or `shield`.
         """
         return pulumi.get(self, "icon")
 
     @icon.setter
-    def icon(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def icon(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "icon", value)
 
     @_builtins.property
     @pulumi.getter(name="lightColor")
-    def light_color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def light_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the severity in light mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
         """
         return pulumi.get(self, "light_color")
 
     @light_color.setter
-    def light_color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def light_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "light_color", value)
 
 
 @pulumi.input_type
 class _SeverityState:
     def __init__(__self__, *,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dark_color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 label: Optional[pulumi.Input[_builtins.str]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 light_color: Optional[pulumi.Input[_builtins.str]] = None):
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 light_color: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Severity resources.
 
@@ -173,86 +173,86 @@ class _SeverityState:
 
     @_builtins.property
     @pulumi.getter
-    def archived(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def archived(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the severity is archived. Archived severities cannot be assigned to new incidents, but remain on historical ones. The Pending severity cannot be archived. Defaults to `false`.
         """
         return pulumi.get(self, "archived")
 
     @archived.setter
-    def archived(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def archived(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "archived", value)
 
     @_builtins.property
     @pulumi.getter(name="darkColor")
-    def dark_color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def dark_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the severity in dark mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
         """
         return pulumi.get(self, "dark_color")
 
     @dark_color.setter
-    def dark_color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def dark_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "dark_color", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A description of when the severity applies.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def icon(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def icon(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the icon shown for the severity in the UI and in Slack. One of `angle-double-down`, `angle-double-up`, `bolt`, `bug`, `exclamation`, `exclamation-triangle`, `fire`, `question-circle` or `shield`.
         """
         return pulumi.get(self, "icon")
 
     @icon.setter
-    def icon(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def icon(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "icon", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display label of the severity, for example `Critical`. Incidents reference the severity by this label. It must be unique within the organization, including archived severities.
         """
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def level(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def level(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The level of the severity, from `1` to `5`; lower is more severe. It must be unique within the organization, including archived severities. Level `-1` belongs to the system-managed Pending severity, which can be imported but not created. Changing it forces a new severity to be created.
         """
         return pulumi.get(self, "level")
 
     @level.setter
-    def level(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def level(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "level", value)
 
     @_builtins.property
     @pulumi.getter(name="lightColor")
-    def light_color(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def light_color(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The color of the severity in light mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`.
         """
         return pulumi.get(self, "light_color")
 
     @light_color.setter
-    def light_color(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def light_color(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "light_color", value)
 
 
@@ -262,13 +262,13 @@ class Severity(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dark_color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 label: Optional[pulumi.Input[_builtins.str]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 light_color: Optional[pulumi.Input[_builtins.str]] = None,
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 light_color: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a Grafana Incident severity, which expresses the impact of an incident.
@@ -365,13 +365,13 @@ class Severity(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 archived: Optional[pulumi.Input[_builtins.bool]] = None,
-                 dark_color: Optional[pulumi.Input[_builtins.str]] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 icon: Optional[pulumi.Input[_builtins.str]] = None,
-                 label: Optional[pulumi.Input[_builtins.str]] = None,
-                 level: Optional[pulumi.Input[_builtins.int]] = None,
-                 light_color: Optional[pulumi.Input[_builtins.str]] = None,
+                 archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 icon: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.int]] = None,
+                 light_color: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -402,13 +402,13 @@ class Severity(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            archived: Optional[pulumi.Input[_builtins.bool]] = None,
-            dark_color: Optional[pulumi.Input[_builtins.str]] = None,
-            description: Optional[pulumi.Input[_builtins.str]] = None,
-            icon: Optional[pulumi.Input[_builtins.str]] = None,
-            label: Optional[pulumi.Input[_builtins.str]] = None,
-            level: Optional[pulumi.Input[_builtins.int]] = None,
-            light_color: Optional[pulumi.Input[_builtins.str]] = None) -> 'Severity':
+            archived: pulumi.Input[Optional[_builtins.bool]] = None,
+            dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            icon: pulumi.Input[Optional[_builtins.str]] = None,
+            label: pulumi.Input[Optional[_builtins.str]] = None,
+            level: pulumi.Input[Optional[_builtins.int]] = None,
+            light_color: pulumi.Input[Optional[_builtins.str]] = None) -> 'Severity':
         """
         Get an existing Severity resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -436,6 +436,26 @@ class Severity(pulumi.CustomResource):
         __props__.__dict__["level"] = level
         __props__.__dict__["light_color"] = light_color
         return Severity(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            archived: pulumi.Input[Optional[_builtins.bool]] = None,
+            dark_color: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            icon: pulumi.Input[Optional[_builtins.str]] = None,
+            label: pulumi.Input[Optional[_builtins.str]] = None,
+            level: pulumi.Input[Optional[_builtins.int]] = None,
+            light_color: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["archived"] = archived
+        __props__["darkColor"] = dark_color
+        __props__["description"] = description
+        __props__["icon"] = icon
+        __props__["label"] = label
+        __props__["level"] = level
+        __props__["lightColor"] = light_color
+        return pulumi.runtime.exists_resource(None, 'grafana:incident/severity:Severity', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

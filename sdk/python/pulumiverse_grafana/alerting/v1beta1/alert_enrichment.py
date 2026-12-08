@@ -21,9 +21,9 @@ __all__ = ['AlertEnrichmentArgs', 'AlertEnrichment']
 @pulumi.input_type
 class AlertEnrichmentArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AlertEnrichmentMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AlertEnrichmentOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AlertEnrichmentSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AlertEnrichmentMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AlertEnrichmentOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AlertEnrichmentSpecArgs']] = None):
         """
         The set of arguments for constructing a AlertEnrichment resource.
 
@@ -40,47 +40,47 @@ class AlertEnrichmentArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AlertEnrichmentMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AlertEnrichmentMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AlertEnrichmentMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AlertEnrichmentMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AlertEnrichmentOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AlertEnrichmentOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AlertEnrichmentOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AlertEnrichmentOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AlertEnrichmentSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AlertEnrichmentSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AlertEnrichmentSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AlertEnrichmentSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _AlertEnrichmentState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['AlertEnrichmentMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['AlertEnrichmentOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['AlertEnrichmentSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['AlertEnrichmentMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['AlertEnrichmentOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['AlertEnrichmentSpecArgs']] = None):
         """
         Input properties used for looking up and filtering AlertEnrichment resources.
 
@@ -97,38 +97,38 @@ class _AlertEnrichmentState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['AlertEnrichmentMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['AlertEnrichmentMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['AlertEnrichmentMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['AlertEnrichmentMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['AlertEnrichmentOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['AlertEnrichmentOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['AlertEnrichmentOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['AlertEnrichmentOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['AlertEnrichmentSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['AlertEnrichmentSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['AlertEnrichmentSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['AlertEnrichmentSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class AlertEnrichment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']]] = None,
                  __props__=None):
         """
         Manages [Grafana Cloud Alert Enrichment](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/configure-notifications/alert-enrichment/).
@@ -284,9 +284,9 @@ class AlertEnrichment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -449,9 +449,9 @@ class AlertEnrichment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -476,9 +476,9 @@ class AlertEnrichment(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict']]] = None) -> 'AlertEnrichment':
+            metadata: pulumi.Input[Optional[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']]] = None) -> 'AlertEnrichment':
         """
         Get an existing AlertEnrichment resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -486,9 +486,9 @@ class AlertEnrichment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -498,6 +498,18 @@ class AlertEnrichment(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return AlertEnrichment(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['AlertEnrichmentMetadataArgs', 'AlertEnrichmentMetadataArgsDict', 'outputs.AlertEnrichmentMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['AlertEnrichmentOptionsArgs', 'AlertEnrichmentOptionsArgsDict', 'outputs.AlertEnrichmentOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['AlertEnrichmentSpecArgs', 'AlertEnrichmentSpecArgsDict', 'outputs.AlertEnrichmentSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

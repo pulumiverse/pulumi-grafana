@@ -34,7 +34,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
     ///         {
     ///             1,
     ///         },
-    ///         Labels = null,
+    ///         Labels = new() { },
     ///         Settings = new Grafana.SyntheticMonitoring.Inputs.CheckSettingsArgs
     ///         {
     ///             Http = new Grafana.SyntheticMonitoring.Inputs.CheckSettingsHttpArgs
@@ -47,27 +47,27 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
     /// 
     ///     var mainCheckAlerts = new Grafana.SyntheticMonitoring.CheckAlerts("main", new()
     ///     {
-    ///         CheckId = main.Id,
+    ///         CheckId = main.Id.Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///         Alerts = new[]
     ///         {
     ///             new Grafana.SyntheticMonitoring.Inputs.CheckAlertsAlertArgs
     ///             {
     ///                 Name = "ProbeFailedExecutionsTooHigh",
-    ///                 Threshold = 1,
+    ///                 Threshold = 1.0,
     ///                 Period = "15m",
     ///                 RunbookUrl = "",
     ///             },
     ///             new Grafana.SyntheticMonitoring.Inputs.CheckAlertsAlertArgs
     ///             {
     ///                 Name = "TLSTargetCertificateCloseToExpiring",
-    ///                 Threshold = 14,
+    ///                 Threshold = 14.0,
     ///                 Period = "",
     ///                 RunbookUrl = "",
     ///             },
     ///             new Grafana.SyntheticMonitoring.Inputs.CheckAlertsAlertArgs
     ///             {
     ///                 Name = "HTTPRequestDurationTooHighAvg",
-    ///                 Threshold = 5000,
+    ///                 Threshold = 5000.0,
     ///                 Period = "10m",
     ///                 RunbookUrl = "https://wiki.company.com/runbooks/http-duration",
     ///             },

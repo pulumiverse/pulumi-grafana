@@ -83,9 +83,9 @@ export interface GetAccessPoliciesOutputArgs {
     /**
      * If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
      */
-    nameFilter?: pulumi.Input<string>;
+    nameFilter?: pulumi.Input<string | undefined>;
     /**
      * If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
      */
-    regionFilter?: pulumi.Input<string>;
+    regionFilter?: pulumi.Input<string | undefined>;
 }

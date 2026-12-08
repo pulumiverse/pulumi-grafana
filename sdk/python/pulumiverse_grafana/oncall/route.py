@@ -24,11 +24,11 @@ class RouteArgs:
                  integration_id: pulumi.Input[_builtins.str],
                  position: pulumi.Input[_builtins.int],
                  routing_regex: pulumi.Input[_builtins.str],
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 msteams: Optional[pulumi.Input['RouteMsteamsArgs']] = None,
-                 routing_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 slack: Optional[pulumi.Input['RouteSlackArgs']] = None,
-                 telegram: Optional[pulumi.Input['RouteTelegramArgs']] = None):
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 msteams: pulumi.Input[Optional['RouteMsteamsArgs']] = None,
+                 routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack: pulumi.Input[Optional['RouteSlackArgs']] = None,
+                 telegram: pulumi.Input[Optional['RouteTelegramArgs']] = None):
         """
         The set of arguments for constructing a Route resource.
 
@@ -93,76 +93,76 @@ class RouteArgs:
 
     @_builtins.property
     @pulumi.getter(name="escalationChainId")
-    def escalation_chain_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def escalation_chain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
         """
         return pulumi.get(self, "escalation_chain_id")
 
     @escalation_chain_id.setter
-    def escalation_chain_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def escalation_chain_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "escalation_chain_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def msteams(self) -> Optional[pulumi.Input['RouteMsteamsArgs']]:
+    def msteams(self) -> pulumi.Input[Optional['RouteMsteamsArgs']]:
         """
         MS teams-specific settings for a route.
         """
         return pulumi.get(self, "msteams")
 
     @msteams.setter
-    def msteams(self, value: Optional[pulumi.Input['RouteMsteamsArgs']]):
+    def msteams(self, value: pulumi.Input[Optional['RouteMsteamsArgs']]):
         pulumi.set(self, "msteams", value)
 
     @_builtins.property
     @pulumi.getter(name="routingType")
-    def routing_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def routing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of route. Can be jinja2, regex Defaults to `regex`.
         """
         return pulumi.get(self, "routing_type")
 
     @routing_type.setter
-    def routing_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def routing_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "routing_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['RouteSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['RouteSlackArgs']]:
         """
         Slack-specific settings for a route.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['RouteSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['RouteSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegram(self) -> Optional[pulumi.Input['RouteTelegramArgs']]:
+    def telegram(self) -> pulumi.Input[Optional['RouteTelegramArgs']]:
         """
         Telegram-specific settings for a route.
         """
         return pulumi.get(self, "telegram")
 
     @telegram.setter
-    def telegram(self, value: Optional[pulumi.Input['RouteTelegramArgs']]):
+    def telegram(self, value: pulumi.Input[Optional['RouteTelegramArgs']]):
         pulumi.set(self, "telegram", value)
 
 
 @pulumi.input_type
 class _RouteState:
     def __init__(__self__, *,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 msteams: Optional[pulumi.Input['RouteMsteamsArgs']] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 routing_regex: Optional[pulumi.Input[_builtins.str]] = None,
-                 routing_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 slack: Optional[pulumi.Input['RouteSlackArgs']] = None,
-                 telegram: Optional[pulumi.Input['RouteTelegramArgs']] = None):
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 msteams: pulumi.Input[Optional['RouteMsteamsArgs']] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 routing_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack: pulumi.Input[Optional['RouteSlackArgs']] = None,
+                 telegram: pulumi.Input[Optional['RouteTelegramArgs']] = None):
         """
         Input properties used for looking up and filtering Route resources.
 
@@ -194,98 +194,98 @@ class _RouteState:
 
     @_builtins.property
     @pulumi.getter(name="escalationChainId")
-    def escalation_chain_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def escalation_chain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
         """
         return pulumi.get(self, "escalation_chain_id")
 
     @escalation_chain_id.setter
-    def escalation_chain_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def escalation_chain_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "escalation_chain_id", value)
 
     @_builtins.property
     @pulumi.getter(name="integrationId")
-    def integration_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def integration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the integration.
         """
         return pulumi.get(self, "integration_id")
 
     @integration_id.setter
-    def integration_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def integration_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "integration_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def msteams(self) -> Optional[pulumi.Input['RouteMsteamsArgs']]:
+    def msteams(self) -> pulumi.Input[Optional['RouteMsteamsArgs']]:
         """
         MS teams-specific settings for a route.
         """
         return pulumi.get(self, "msteams")
 
     @msteams.setter
-    def msteams(self, value: Optional[pulumi.Input['RouteMsteamsArgs']]):
+    def msteams(self, value: pulumi.Input[Optional['RouteMsteamsArgs']]):
         pulumi.set(self, "msteams", value)
 
     @_builtins.property
     @pulumi.getter
-    def position(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def position(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The position of the route (starts from 0).
         """
         return pulumi.get(self, "position")
 
     @position.setter
-    def position(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def position(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "position", value)
 
     @_builtins.property
     @pulumi.getter(name="routingRegex")
-    def routing_regex(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def routing_regex(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
         """
         return pulumi.get(self, "routing_regex")
 
     @routing_regex.setter
-    def routing_regex(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def routing_regex(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "routing_regex", value)
 
     @_builtins.property
     @pulumi.getter(name="routingType")
-    def routing_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def routing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of route. Can be jinja2, regex Defaults to `regex`.
         """
         return pulumi.get(self, "routing_type")
 
     @routing_type.setter
-    def routing_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def routing_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "routing_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['RouteSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['RouteSlackArgs']]:
         """
         Slack-specific settings for a route.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['RouteSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['RouteSlackArgs']]):
         pulumi.set(self, "slack", value)
 
     @_builtins.property
     @pulumi.getter
-    def telegram(self) -> Optional[pulumi.Input['RouteTelegramArgs']]:
+    def telegram(self) -> pulumi.Input[Optional['RouteTelegramArgs']]:
         """
         Telegram-specific settings for a route.
         """
         return pulumi.get(self, "telegram")
 
     @telegram.setter
-    def telegram(self, value: Optional[pulumi.Input['RouteTelegramArgs']]):
+    def telegram(self, value: pulumi.Input[Optional['RouteTelegramArgs']]):
         pulumi.set(self, "telegram", value)
 
 
@@ -295,14 +295,14 @@ class Route(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 msteams: Optional[pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict']]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 routing_regex: Optional[pulumi.Input[_builtins.str]] = None,
-                 routing_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 slack: Optional[pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict']]] = None,
-                 telegram: Optional[pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict']]] = None,
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 msteams: pulumi.Input[Optional[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 routing_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack: pulumi.Input[Optional[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']]] = None,
+                 telegram: pulumi.Input[Optional[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']]] = None,
                  __props__=None):
         """
         * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
@@ -314,7 +314,7 @@ class Route(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        example_slack_channel = grafana.onCall.get_slack_channel(name="example_slack_channel")
+        example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
         default = grafana.oncall.EscalationChain("default", name="default")
         example_integration = grafana.oncall.Integration("example_integration",
             name="Grafana Integration",
@@ -350,12 +350,12 @@ class Route(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
         :param pulumi.Input[_builtins.str] integration_id: The ID of the integration.
-        :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict']] msteams: MS teams-specific settings for a route.
+        :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']] msteams: MS teams-specific settings for a route.
         :param pulumi.Input[_builtins.int] position: The position of the route (starts from 0).
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
         :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
-        :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict']] slack: Slack-specific settings for a route.
-        :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict']] telegram: Telegram-specific settings for a route.
+        :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']] slack: Slack-specific settings for a route.
+        :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']] telegram: Telegram-specific settings for a route.
         """
         ...
     @overload
@@ -373,7 +373,7 @@ class Route(pulumi.CustomResource):
         import pulumi_grafana as grafana
         import pulumiverse_grafana as grafana
 
-        example_slack_channel = grafana.onCall.get_slack_channel(name="example_slack_channel")
+        example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
         default = grafana.oncall.EscalationChain("default", name="default")
         example_integration = grafana.oncall.Integration("example_integration",
             name="Grafana Integration",
@@ -420,14 +420,14 @@ class Route(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 integration_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 msteams: Optional[pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict']]] = None,
-                 position: Optional[pulumi.Input[_builtins.int]] = None,
-                 routing_regex: Optional[pulumi.Input[_builtins.str]] = None,
-                 routing_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 slack: Optional[pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict']]] = None,
-                 telegram: Optional[pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict']]] = None,
+                 escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 msteams: pulumi.Input[Optional[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']]] = None,
+                 position: pulumi.Input[Optional[_builtins.int]] = None,
+                 routing_regex: pulumi.Input[Optional[_builtins.str]] = None,
+                 routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 slack: pulumi.Input[Optional[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']]] = None,
+                 telegram: pulumi.Input[Optional[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -461,14 +461,14 @@ class Route(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            escalation_chain_id: Optional[pulumi.Input[_builtins.str]] = None,
-            integration_id: Optional[pulumi.Input[_builtins.str]] = None,
-            msteams: Optional[pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict']]] = None,
-            position: Optional[pulumi.Input[_builtins.int]] = None,
-            routing_regex: Optional[pulumi.Input[_builtins.str]] = None,
-            routing_type: Optional[pulumi.Input[_builtins.str]] = None,
-            slack: Optional[pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict']]] = None,
-            telegram: Optional[pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict']]] = None) -> 'Route':
+            escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            msteams: pulumi.Input[Optional[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            routing_regex: pulumi.Input[Optional[_builtins.str]] = None,
+            routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+            slack: pulumi.Input[Optional[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']]] = None,
+            telegram: pulumi.Input[Optional[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']]] = None) -> 'Route':
         """
         Get an existing Route resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -478,12 +478,12 @@ class Route(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
         :param pulumi.Input[_builtins.str] integration_id: The ID of the integration.
-        :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict']] msteams: MS teams-specific settings for a route.
+        :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']] msteams: MS teams-specific settings for a route.
         :param pulumi.Input[_builtins.int] position: The position of the route (starts from 0).
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
         :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
-        :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict']] slack: Slack-specific settings for a route.
-        :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict']] telegram: Telegram-specific settings for a route.
+        :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']] slack: Slack-specific settings for a route.
+        :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']] telegram: Telegram-specific settings for a route.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -498,6 +498,28 @@ class Route(pulumi.CustomResource):
         __props__.__dict__["slack"] = slack
         __props__.__dict__["telegram"] = telegram
         return Route(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            escalation_chain_id: pulumi.Input[Optional[_builtins.str]] = None,
+            integration_id: pulumi.Input[Optional[_builtins.str]] = None,
+            msteams: pulumi.Input[Optional[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']]] = None,
+            position: pulumi.Input[Optional[_builtins.int]] = None,
+            routing_regex: pulumi.Input[Optional[_builtins.str]] = None,
+            routing_type: pulumi.Input[Optional[_builtins.str]] = None,
+            slack: pulumi.Input[Optional[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']]] = None,
+            telegram: pulumi.Input[Optional[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["escalationChainId"] = escalation_chain_id
+        __props__["integrationId"] = integration_id
+        __props__["msteams"] = msteams
+        __props__["position"] = position
+        __props__["routingRegex"] = routing_regex
+        __props__["routingType"] = routing_type
+        __props__["slack"] = slack
+        __props__["telegram"] = telegram
+        return pulumi.runtime.exists_resource(None, 'grafana:onCall/route:Route', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="escalationChainId")

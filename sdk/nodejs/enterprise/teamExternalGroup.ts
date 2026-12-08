@@ -44,6 +44,17 @@ export class TeamExternalGroup extends pulumi.CustomResource {
         return new TeamExternalGroup(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing TeamExternalGroup resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamExternalGroupState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:enterprise/teamExternalGroup:TeamExternalGroup", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:enterprise/teamExternalGroup:TeamExternalGroup';
 
@@ -107,11 +118,11 @@ export interface TeamExternalGroupState {
     /**
      * The team external groups list
      */
-    groups?: pulumi.Input<pulumi.Input<string>[]>;
+    groups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The Team ID
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
 }
 
 /**

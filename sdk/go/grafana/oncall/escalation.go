@@ -169,6 +169,12 @@ func (EscalationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*escalationState)(nil)).Elem()
 }
 
+// EscalationExists checks whether an existing Escalation resource with the given ID exists.
+func EscalationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EscalationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/escalation:Escalation", id, state, "", opts...)
+}
+
 type escalationArgs struct {
 	// The ID of an Action for triggerWebhook type step.
 	ActionToTrigger *string `pulumi:"actionToTrigger"`

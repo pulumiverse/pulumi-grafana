@@ -181,6 +181,12 @@ func (RouteState) ElementType() reflect.Type {
 	return reflect.TypeOf((*routeState)(nil)).Elem()
 }
 
+// RouteExists checks whether an existing Route resource with the given ID exists.
+func RouteExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RouteState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:onCall/route:Route", id, state, "", opts...)
+}
+
 type routeArgs struct {
 	// The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
 	EscalationChainId *string `pulumi:"escalationChainId"`

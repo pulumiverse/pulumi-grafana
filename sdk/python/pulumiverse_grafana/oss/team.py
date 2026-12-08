@@ -21,14 +21,14 @@ __all__ = ['TeamArgs', 'Team']
 @pulumi.input_type
 class TeamArgs:
     def __init__(__self__, *,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 email: Optional[pulumi.Input[_builtins.str]] = None,
-                 ignore_externally_synced_members: Optional[pulumi.Input[_builtins.bool]] = None,
-                 members: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 preferences: Optional[pulumi.Input['TeamPreferencesArgs']] = None,
-                 team_sync: Optional[pulumi.Input['TeamTeamSyncArgs']] = None):
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+                 members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferences: pulumi.Input[Optional['TeamPreferencesArgs']] = None,
+                 team_sync: pulumi.Input[Optional['TeamTeamSyncArgs']] = None):
         """
         The set of arguments for constructing a Team resource.
 
@@ -61,88 +61,88 @@ class TeamArgs:
 
     @_builtins.property
     @pulumi.getter
-    def admins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def admins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of email addresses corresponding to users who should be given administrator membership to the team. Note: users specified here must already exist in Grafana. When omitted after being set, users moved into `members` are demoted; administrators only present in state (for example from the UI) are preserved until `admins` is set explicitly, including to `[]`.
         """
         return pulumi.get(self, "admins")
 
     @admins.setter
-    def admins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def admins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "admins", value)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An email address for the team.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="ignoreExternallySyncedMembers")
-    def ignore_externally_synced_members(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def ignore_externally_synced_members(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Ignores team members that have been added to team by [Team Sync](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/). Team Sync can be provisioned using [enterprise.TeamExternalGroup resource](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/team_external_group).
         """
         return pulumi.get(self, "ignore_externally_synced_members")
 
     @ignore_externally_synced_members.setter
-    def ignore_externally_synced_members(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def ignore_externally_synced_members(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ignore_externally_synced_members", value)
 
     @_builtins.property
     @pulumi.getter
-    def members(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def members(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of email addresses corresponding to users who should be given ordinary membership to the team. Use `admins` to grant team administrator rights. Note: users specified here must already exist in Grafana.
         """
         return pulumi.get(self, "members")
 
     @members.setter
-    def members(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def members(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "members", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name for the Grafana team created.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def preferences(self) -> Optional[pulumi.Input['TeamPreferencesArgs']]:
+    def preferences(self) -> pulumi.Input[Optional['TeamPreferencesArgs']]:
         return pulumi.get(self, "preferences")
 
     @preferences.setter
-    def preferences(self, value: Optional[pulumi.Input['TeamPreferencesArgs']]):
+    def preferences(self, value: pulumi.Input[Optional['TeamPreferencesArgs']]):
         pulumi.set(self, "preferences", value)
 
     @_builtins.property
     @pulumi.getter(name="teamSync")
-    def team_sync(self) -> Optional[pulumi.Input['TeamTeamSyncArgs']]:
+    def team_sync(self) -> pulumi.Input[Optional['TeamTeamSyncArgs']]:
         """
         Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
         * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
@@ -151,23 +151,23 @@ class TeamArgs:
         return pulumi.get(self, "team_sync")
 
     @team_sync.setter
-    def team_sync(self, value: Optional[pulumi.Input['TeamTeamSyncArgs']]):
+    def team_sync(self, value: pulumi.Input[Optional['TeamTeamSyncArgs']]):
         pulumi.set(self, "team_sync", value)
 
 
 @pulumi.input_type
 class _TeamState:
     def __init__(__self__, *,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 email: Optional[pulumi.Input[_builtins.str]] = None,
-                 ignore_externally_synced_members: Optional[pulumi.Input[_builtins.bool]] = None,
-                 members: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 preferences: Optional[pulumi.Input['TeamPreferencesArgs']] = None,
-                 team_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 team_sync: Optional[pulumi.Input['TeamTeamSyncArgs']] = None,
-                 team_uid: Optional[pulumi.Input[_builtins.str]] = None):
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+                 members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferences: pulumi.Input[Optional['TeamPreferencesArgs']] = None,
+                 team_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 team_sync: pulumi.Input[Optional['TeamTeamSyncArgs']] = None,
+                 team_uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Team resources.
 
@@ -206,100 +206,100 @@ class _TeamState:
 
     @_builtins.property
     @pulumi.getter
-    def admins(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def admins(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of email addresses corresponding to users who should be given administrator membership to the team. Note: users specified here must already exist in Grafana. When omitted after being set, users moved into `members` are demoted; administrators only present in state (for example from the UI) are preserved until `admins` is set explicitly, including to `[]`.
         """
         return pulumi.get(self, "admins")
 
     @admins.setter
-    def admins(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def admins(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "admins", value)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         An email address for the team.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter(name="ignoreExternallySyncedMembers")
-    def ignore_externally_synced_members(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def ignore_externally_synced_members(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Ignores team members that have been added to team by [Team Sync](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/). Team Sync can be provisioned using [enterprise.TeamExternalGroup resource](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/team_external_group).
         """
         return pulumi.get(self, "ignore_externally_synced_members")
 
     @ignore_externally_synced_members.setter
-    def ignore_externally_synced_members(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def ignore_externally_synced_members(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "ignore_externally_synced_members", value)
 
     @_builtins.property
     @pulumi.getter
-    def members(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def members(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         A set of email addresses corresponding to users who should be given ordinary membership to the team. Use `admins` to grant team administrator rights. Note: users specified here must already exist in Grafana.
         """
         return pulumi.get(self, "members")
 
     @members.setter
-    def members(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def members(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "members", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The display name for the Grafana team created.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def preferences(self) -> Optional[pulumi.Input['TeamPreferencesArgs']]:
+    def preferences(self) -> pulumi.Input[Optional['TeamPreferencesArgs']]:
         return pulumi.get(self, "preferences")
 
     @preferences.setter
-    def preferences(self, value: Optional[pulumi.Input['TeamPreferencesArgs']]):
+    def preferences(self, value: pulumi.Input[Optional['TeamPreferencesArgs']]):
         pulumi.set(self, "preferences", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The team id assigned to this team by Grafana.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter(name="teamSync")
-    def team_sync(self) -> Optional[pulumi.Input['TeamTeamSyncArgs']]:
+    def team_sync(self) -> pulumi.Input[Optional['TeamTeamSyncArgs']]:
         """
         Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
         * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
@@ -308,19 +308,19 @@ class _TeamState:
         return pulumi.get(self, "team_sync")
 
     @team_sync.setter
-    def team_sync(self, value: Optional[pulumi.Input['TeamTeamSyncArgs']]):
+    def team_sync(self, value: pulumi.Input[Optional['TeamTeamSyncArgs']]):
         pulumi.set(self, "team_sync", value)
 
     @_builtins.property
     @pulumi.getter(name="teamUid")
-    def team_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The team uid assigned to this team by Grafana.
         """
         return pulumi.get(self, "team_uid")
 
     @team_uid.setter
-    def team_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_uid", value)
 
 
@@ -330,14 +330,14 @@ class Team(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 email: Optional[pulumi.Input[_builtins.str]] = None,
-                 ignore_externally_synced_members: Optional[pulumi.Input[_builtins.bool]] = None,
-                 members: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 preferences: Optional[pulumi.Input[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict']]] = None,
-                 team_sync: Optional[pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict']]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+                 members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferences: pulumi.Input[Optional[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict', 'outputs.TeamPreferences']]] = None,
+                 team_sync: pulumi.Input[Optional[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']]] = None,
                  __props__=None):
         """
         * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
@@ -382,7 +382,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] members: A set of email addresses corresponding to users who should be given ordinary membership to the team. Use `admins` to grant team administrator rights. Note: users specified here must already exist in Grafana.
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana team created.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-        :param pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict']] team_sync: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+        :param pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']] team_sync: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
                * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
                * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team_sync/)
         """
@@ -442,14 +442,14 @@ class Team(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 email: Optional[pulumi.Input[_builtins.str]] = None,
-                 ignore_externally_synced_members: Optional[pulumi.Input[_builtins.bool]] = None,
-                 members: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 preferences: Optional[pulumi.Input[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict']]] = None,
-                 team_sync: Optional[pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict']]] = None,
+                 admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+                 members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preferences: pulumi.Input[Optional[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict', 'outputs.TeamPreferences']]] = None,
+                 team_sync: pulumi.Input[Optional[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -481,16 +481,16 @@ class Team(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            admins: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            email: Optional[pulumi.Input[_builtins.str]] = None,
-            ignore_externally_synced_members: Optional[pulumi.Input[_builtins.bool]] = None,
-            members: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            preferences: Optional[pulumi.Input[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict']]] = None,
-            team_id: Optional[pulumi.Input[_builtins.int]] = None,
-            team_sync: Optional[pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict']]] = None,
-            team_uid: Optional[pulumi.Input[_builtins.str]] = None) -> 'Team':
+            admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            email: pulumi.Input[Optional[_builtins.str]] = None,
+            ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+            members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            preferences: pulumi.Input[Optional[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict', 'outputs.TeamPreferences']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.int]] = None,
+            team_sync: pulumi.Input[Optional[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']]] = None,
+            team_uid: pulumi.Input[Optional[_builtins.str]] = None) -> 'Team':
         """
         Get an existing Team resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -505,7 +505,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana team created.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
         :param pulumi.Input[_builtins.int] team_id: The team id assigned to this team by Grafana.
-        :param pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict']] team_sync: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+        :param pulumi.Input[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']] team_sync: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
                * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-team-sync/)
                * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team_sync/)
         :param pulumi.Input[_builtins.str] team_uid: The team uid assigned to this team by Grafana.
@@ -525,6 +525,32 @@ class Team(pulumi.CustomResource):
         __props__.__dict__["team_sync"] = team_sync
         __props__.__dict__["team_uid"] = team_uid
         return Team(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            admins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            email: pulumi.Input[Optional[_builtins.str]] = None,
+            ignore_externally_synced_members: pulumi.Input[Optional[_builtins.bool]] = None,
+            members: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            preferences: pulumi.Input[Optional[Union['TeamPreferencesArgs', 'TeamPreferencesArgsDict', 'outputs.TeamPreferences']]] = None,
+            team_id: pulumi.Input[Optional[_builtins.int]] = None,
+            team_sync: pulumi.Input[Optional[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']]] = None,
+            team_uid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["admins"] = admins
+        __props__["email"] = email
+        __props__["ignoreExternallySyncedMembers"] = ignore_externally_synced_members
+        __props__["members"] = members
+        __props__["name"] = name
+        __props__["orgId"] = org_id
+        __props__["preferences"] = preferences
+        __props__["teamId"] = team_id
+        __props__["teamSync"] = team_sync
+        __props__["teamUid"] = team_uid
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/team:Team', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

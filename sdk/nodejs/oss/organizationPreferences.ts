@@ -41,6 +41,17 @@ export class OrganizationPreferences extends pulumi.CustomResource {
         return new OrganizationPreferences(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing OrganizationPreferences resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OrganizationPreferencesState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/organizationPreferences:OrganizationPreferences", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/organizationPreferences:OrganizationPreferences';
 
@@ -116,23 +127,23 @@ export interface OrganizationPreferencesState {
     /**
      * The Organization home dashboard UID. This is only available in Grafana 9.0+.
      */
-    homeDashboardUid?: pulumi.Input<string>;
+    homeDashboardUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
      */
-    theme?: pulumi.Input<string>;
+    theme?: pulumi.Input<string | undefined>;
     /**
      * The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
      */
-    timezone?: pulumi.Input<string>;
+    timezone?: pulumi.Input<string | undefined>;
     /**
      * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
      */
-    weekStart?: pulumi.Input<string>;
+    weekStart?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -142,21 +153,21 @@ export interface OrganizationPreferencesArgs {
     /**
      * The Organization home dashboard UID. This is only available in Grafana 9.0+.
      */
-    homeDashboardUid?: pulumi.Input<string>;
+    homeDashboardUid?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
      */
-    theme?: pulumi.Input<string>;
+    theme?: pulumi.Input<string | undefined>;
     /**
      * The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
      */
-    timezone?: pulumi.Input<string>;
+    timezone?: pulumi.Input<string | undefined>;
     /**
      * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
      */
-    weekStart?: pulumi.Input<string>;
+    weekStart?: pulumi.Input<string | undefined>;
 }

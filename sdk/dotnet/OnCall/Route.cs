@@ -37,7 +37,7 @@ namespace Pulumiverse.Grafana.OnCall
     ///     {
     ///         Name = "Grafana Integration",
     ///         Type = "grafana",
-    ///         DefaultRoute = null,
+    ///         DefaultRoute = new() { },
     ///     });
     /// 
     ///     var exampleRoute = new Grafana.OnCall.Route("example_route", new()

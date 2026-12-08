@@ -184,6 +184,12 @@ func (AccessPolicyTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accessPolicyTokenState)(nil)).Elem()
 }
 
+// AccessPolicyTokenExists checks whether an existing AccessPolicyToken resource with the given ID exists.
+func AccessPolicyTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccessPolicyTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloud/accessPolicyToken:AccessPolicyToken", id, state, "", opts...)
+}
+
 type accessPolicyTokenArgs struct {
 	// ID of the access policy for which to create a token.
 	AccessPolicyId string `pulumi:"accessPolicyId"`

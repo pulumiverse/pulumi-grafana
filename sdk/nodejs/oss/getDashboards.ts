@@ -41,32 +41,32 @@ import * as utilities from "../utilities";
  *         tags: ["prod"],
  *     }),
  * });
- * const tags = pulumi.all([test.id, std.jsondecodeOutput({
- *     input: dataSourceDashboards1.configJson,
- * })]).apply(([id, invoke]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     tags: invoke.result?.tags,
- * }));
- * const folderUids = pulumi.all([test.id, dataSourceDashboards1.folder]).apply(([id, folder]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     folderUids: [folder],
- * }));
- * const folderUidsTags = pulumi.all([test.id, dataSourceDashboards1.folder, std.jsondecodeOutput({
- *     input: dataSourceDashboards1.configJson,
- * })]).apply(([id, folder, invoke]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     folderUids: [folder],
- *     tags: invoke.result?.tags,
- * }));
+ * const tags = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     tags: std.jsondecodeOutput({
+ *         input: dataSourceDashboards1.configJson,
+ *     }).apply(invoke => invoke.result?.tags),
+ * });
+ * const folderUids = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     folderUids: [dataSourceDashboards1.folder],
+ * });
+ * const folderUidsTags = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     folderUids: [dataSourceDashboards1.folder],
+ *     tags: std.jsondecodeOutput({
+ *         input: dataSourceDashboards1.configJson,
+ *     }).apply(invoke => invoke.result?.tags),
+ * });
  * // use depends_on to wait for dashboard resource to be created before searching
  * const all = grafana.oss.getDashboardsOutput({
  *     orgId: test.id,
  * });
  * // get only one result
- * const limitOne = test.id.apply(id => grafana.oss.getDashboardsOutput({
- *     orgId: id,
+ * const limitOne = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
  *     limit: 1,
- * }));
+ * });
  * // The dashboards are not in the default org so this should return an empty list
  * const wrongOrg = grafana.oss.getDashboards({});
  * ```
@@ -165,32 +165,32 @@ export interface GetDashboardsResult {
  *         tags: ["prod"],
  *     }),
  * });
- * const tags = pulumi.all([test.id, std.jsondecodeOutput({
- *     input: dataSourceDashboards1.configJson,
- * })]).apply(([id, invoke]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     tags: invoke.result?.tags,
- * }));
- * const folderUids = pulumi.all([test.id, dataSourceDashboards1.folder]).apply(([id, folder]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     folderUids: [folder],
- * }));
- * const folderUidsTags = pulumi.all([test.id, dataSourceDashboards1.folder, std.jsondecodeOutput({
- *     input: dataSourceDashboards1.configJson,
- * })]).apply(([id, folder, invoke]) => grafana.oss.getDashboardsOutput({
- *     orgId: id,
- *     folderUids: [folder],
- *     tags: invoke.result?.tags,
- * }));
+ * const tags = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     tags: std.jsondecodeOutput({
+ *         input: dataSourceDashboards1.configJson,
+ *     }).apply(invoke => invoke.result?.tags),
+ * });
+ * const folderUids = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     folderUids: [dataSourceDashboards1.folder],
+ * });
+ * const folderUidsTags = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
+ *     folderUids: [dataSourceDashboards1.folder],
+ *     tags: std.jsondecodeOutput({
+ *         input: dataSourceDashboards1.configJson,
+ *     }).apply(invoke => invoke.result?.tags),
+ * });
  * // use depends_on to wait for dashboard resource to be created before searching
  * const all = grafana.oss.getDashboardsOutput({
  *     orgId: test.id,
  * });
  * // get only one result
- * const limitOne = test.id.apply(id => grafana.oss.getDashboardsOutput({
- *     orgId: id,
+ * const limitOne = grafana.oss.getDashboardsOutput({
+ *     orgId: test.id,
  *     limit: 1,
- * }));
+ * });
  * // The dashboards are not in the default org so this should return an empty list
  * const wrongOrg = grafana.oss.getDashboards({});
  * ```
@@ -213,17 +213,17 @@ export interface GetDashboardsOutputArgs {
     /**
      * UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
      */
-    folderUids?: pulumi.Input<pulumi.Input<string>[]>;
+    folderUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Maximum number of dashboard search results to return. Defaults to `5000`.
      */
-    limit?: pulumi.Input<number>;
+    limit?: pulumi.Input<number | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
      */
-    tags?: pulumi.Input<pulumi.Input<string>[]>;
+    tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

@@ -34,7 +34,7 @@ namespace Pulumiverse.Grafana.FleetManagement
     /// {
     ///     var test = new Grafana.FleetManagement.Collector("test", new()
     ///     {
-    ///         Id = "my_collector",
+    ///         FleetManagementCollectorId = "my_collector",
     ///         RemoteAttributes = 
     ///         {
     ///             { "env", "PROD" },
@@ -68,6 +68,12 @@ namespace Pulumiverse.Grafana.FleetManagement
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
+        /// ID of the collector
+        /// </summary>
+        [Output("fleetManagementCollectorId")]
+        public Output<string> FleetManagementCollectorId { get; private set; } = null!;
+
+        /// <summary>
         /// Remote attributes for the collector
         /// </summary>
         [Output("remoteAttributes")]
@@ -81,7 +87,7 @@ namespace Pulumiverse.Grafana.FleetManagement
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public Collector(string name, CollectorArgs? args = null, CustomResourceOptions? options = null)
+        public Collector(string name, CollectorArgs args, CustomResourceOptions? options = null)
             : base("grafana:fleetManagement/collector:Collector", name, args ?? new CollectorArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -132,6 +138,12 @@ namespace Pulumiverse.Grafana.FleetManagement
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        /// <summary>
+        /// ID of the collector
+        /// </summary>
+        [Input("fleetManagementCollectorId", required: true)]
+        public Input<string> FleetManagementCollectorId { get; set; } = null!;
+
         [Input("remoteAttributes")]
         private InputMap<string>? _remoteAttributes;
 
@@ -163,6 +175,12 @@ namespace Pulumiverse.Grafana.FleetManagement
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
+
+        /// <summary>
+        /// ID of the collector
+        /// </summary>
+        [Input("fleetManagementCollectorId")]
+        public Input<string>? FleetManagementCollectorId { get; set; }
 
         [Input("remoteAttributes")]
         private InputMap<string>? _remoteAttributes;

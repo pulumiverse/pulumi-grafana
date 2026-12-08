@@ -38,15 +38,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			tmpJSON0, err := json.Marshal([]map[string]interface{}{
-//				map[string]interface{}{
+//			tmpJSON0, err := json.Marshal([]map[string]map[string]interface{}{
+//				map[string]map[string]interface{}{
 //					"node": map[string]interface{}{
 //						"id":   "prometheus-uid",
 //						"name": "Prometheus",
 //						"icon": "database",
 //						"data": map[string]interface{}{
 //							"type": "datasource",
-//							"data": map[string]interface{}{
+//							"data": map[string]string{
 //								"name": "Prometheus",
 //								"uid":  "prometheus-uid",
 //								"type": "prometheus",
@@ -62,8 +62,8 @@ import (
 //			json0 := string(tmpJSON0)
 //			// A quickstart with a context item pre-attached. `context_items` is a
 //			// JSON-encoded array of Assistant `ChatContextItem` objects. The example below
-//			// attaches a Prometheus data source so the Assistant starts the conversation
-//			// with that data source already in context.
+//			// attaches a Prometheus function so the Assistant starts the conversation
+//			// with that function already in context.
 //			//
 //			// This is an advanced, internal-format field. The most reliable way to obtain a
 //			// valid value is to create the quickstart with the desired context through the
@@ -72,7 +72,7 @@ import (
 //				Scope:        pulumi.String("tenant"),
 //				Title:        pulumi.String("Investigate Prometheus alerts"),
 //				Prompt:       pulumi.String("Which alerts are firing right now and why?"),
-//				ContextItems: pulumi.String(pulumi.String(json0)),
+//				ContextItems: pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -166,6 +166,12 @@ type QuickstartState struct {
 
 func (QuickstartState) ElementType() reflect.Type {
 	return reflect.TypeOf((*quickstartState)(nil)).Elem()
+}
+
+// QuickstartExists checks whether an existing Quickstart resource with the given ID exists.
+func QuickstartExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *QuickstartState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/quickstart:Quickstart", id, state, "", opts...)
 }
 
 type quickstartArgs struct {

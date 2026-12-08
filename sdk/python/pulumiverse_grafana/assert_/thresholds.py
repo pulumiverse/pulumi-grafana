@@ -21,9 +21,9 @@ __all__ = ['ThresholdsArgs', 'Thresholds']
 @pulumi.input_type
 class ThresholdsArgs:
     def __init__(__self__, *,
-                 health_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]] = None,
-                 request_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]] = None,
-                 resource_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]] = None):
+                 health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]] = None,
+                 request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]] = None,
+                 resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]] = None):
         """
         The set of arguments for constructing a Thresholds resource.
 
@@ -40,47 +40,47 @@ class ThresholdsArgs:
 
     @_builtins.property
     @pulumi.getter(name="healthThresholds")
-    def health_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]:
+    def health_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]:
         """
         List of health thresholds.
         """
         return pulumi.get(self, "health_thresholds")
 
     @health_thresholds.setter
-    def health_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]):
+    def health_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]):
         pulumi.set(self, "health_thresholds", value)
 
     @_builtins.property
     @pulumi.getter(name="requestThresholds")
-    def request_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]:
+    def request_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]:
         """
         List of request thresholds.
         """
         return pulumi.get(self, "request_thresholds")
 
     @request_thresholds.setter
-    def request_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]):
+    def request_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]):
         pulumi.set(self, "request_thresholds", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceThresholds")
-    def resource_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]:
+    def resource_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]:
         """
         List of resource thresholds.
         """
         return pulumi.get(self, "resource_thresholds")
 
     @resource_thresholds.setter
-    def resource_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]):
+    def resource_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]):
         pulumi.set(self, "resource_thresholds", value)
 
 
 @pulumi.input_type
 class _ThresholdsState:
     def __init__(__self__, *,
-                 health_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]] = None,
-                 request_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]] = None,
-                 resource_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]] = None):
+                 health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]] = None,
+                 request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]] = None,
+                 resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]] = None):
         """
         Input properties used for looking up and filtering Thresholds resources.
 
@@ -97,38 +97,38 @@ class _ThresholdsState:
 
     @_builtins.property
     @pulumi.getter(name="healthThresholds")
-    def health_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]:
+    def health_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]:
         """
         List of health thresholds.
         """
         return pulumi.get(self, "health_thresholds")
 
     @health_thresholds.setter
-    def health_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]):
+    def health_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsHealthThresholdArgs']]]]):
         pulumi.set(self, "health_thresholds", value)
 
     @_builtins.property
     @pulumi.getter(name="requestThresholds")
-    def request_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]:
+    def request_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]:
         """
         List of request thresholds.
         """
         return pulumi.get(self, "request_thresholds")
 
     @request_thresholds.setter
-    def request_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]):
+    def request_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsRequestThresholdArgs']]]]):
         pulumi.set(self, "request_thresholds", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceThresholds")
-    def resource_thresholds(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]:
+    def resource_thresholds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]:
         """
         List of resource thresholds.
         """
         return pulumi.get(self, "resource_thresholds")
 
     @resource_thresholds.setter
-    def resource_thresholds(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]):
+    def resource_thresholds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ThresholdsResourceThresholdArgs']]]]):
         pulumi.set(self, "resource_thresholds", value)
 
 
@@ -138,9 +138,9 @@ class Thresholds(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 health_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict']]]]] = None,
-                 request_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict']]]]] = None,
-                 resource_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict']]]]] = None,
+                 health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]]] = None,
+                 request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]]] = None,
+                 resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]]] = None,
                  __props__=None):
         """
         Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
@@ -165,7 +165,7 @@ class Thresholds(pulumi.CustomResource):
                 "container_name": "worker",
                 "source": "metrics",
                 "severity": "warning",
-                "value": 75,
+                "value": float(75),
             }],
             health_thresholds=[{
                 "assertion_name": "ServiceDown",
@@ -183,9 +183,9 @@ class Thresholds(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict']]]] health_thresholds: List of health thresholds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict']]]] request_thresholds: List of request thresholds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict']]]] resource_thresholds: List of resource thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]] health_thresholds: List of health thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]] request_thresholds: List of request thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]] resource_thresholds: List of resource thresholds.
         """
         ...
     @overload
@@ -216,7 +216,7 @@ class Thresholds(pulumi.CustomResource):
                 "container_name": "worker",
                 "source": "metrics",
                 "severity": "warning",
-                "value": 75,
+                "value": float(75),
             }],
             health_thresholds=[{
                 "assertion_name": "ServiceDown",
@@ -247,9 +247,9 @@ class Thresholds(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 health_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict']]]]] = None,
-                 request_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict']]]]] = None,
-                 resource_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict']]]]] = None,
+                 health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]]] = None,
+                 request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]]] = None,
+                 resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -272,9 +272,9 @@ class Thresholds(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            health_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict']]]]] = None,
-            request_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict']]]]] = None,
-            resource_thresholds: Optional[pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict']]]]] = None) -> 'Thresholds':
+            health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]]] = None,
+            request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]]] = None,
+            resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]]] = None) -> 'Thresholds':
         """
         Get an existing Thresholds resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -282,9 +282,9 @@ class Thresholds(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict']]]] health_thresholds: List of health thresholds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict']]]] request_thresholds: List of request thresholds.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict']]]] resource_thresholds: List of resource thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]] health_thresholds: List of health thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]] request_thresholds: List of request thresholds.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]] resource_thresholds: List of resource thresholds.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -294,6 +294,18 @@ class Thresholds(pulumi.CustomResource):
         __props__.__dict__["request_thresholds"] = request_thresholds
         __props__.__dict__["resource_thresholds"] = resource_thresholds
         return Thresholds(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            health_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsHealthThresholdArgs', 'ThresholdsHealthThresholdArgsDict', 'outputs.ThresholdsHealthThreshold']]]]] = None,
+            request_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsRequestThresholdArgs', 'ThresholdsRequestThresholdArgsDict', 'outputs.ThresholdsRequestThreshold']]]]] = None,
+            resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["healthThresholds"] = health_thresholds
+        __props__["requestThresholds"] = request_thresholds
+        __props__["resourceThresholds"] = resource_thresholds
+        return pulumi.runtime.exists_resource(None, 'grafana:assert/thresholds:Thresholds', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="healthThresholds")

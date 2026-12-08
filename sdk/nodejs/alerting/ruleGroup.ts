@@ -127,6 +127,17 @@ export class RuleGroup extends pulumi.CustomResource {
         return new RuleGroup(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing RuleGroup resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: RuleGroupState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/ruleGroup:RuleGroup", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/ruleGroup:RuleGroup';
 
@@ -217,27 +228,27 @@ export interface RuleGroupState {
     /**
      * Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The UID of the folder that the group belongs to.
      */
-    folderUid?: pulumi.Input<string>;
+    folderUid?: pulumi.Input<string | undefined>;
     /**
      * The interval, in seconds, at which all rules in the group are evaluated. If a group contains many rules, the rules are evaluated sequentially.
      */
-    intervalSeconds?: pulumi.Input<number>;
+    intervalSeconds?: pulumi.Input<number | undefined>;
     /**
      * The name of the rule group.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The rules within the group.
      */
-    rules?: pulumi.Input<pulumi.Input<inputs.alerting.RuleGroupRule>[]>;
+    rules?: pulumi.Input<pulumi.Input<inputs.alerting.RuleGroupRule>[] | undefined>;
 }
 
 /**
@@ -247,7 +258,7 @@ export interface RuleGroupArgs {
     /**
      * Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
-    disableProvenance?: pulumi.Input<boolean>;
+    disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
      * The UID of the folder that the group belongs to.
      */
@@ -259,11 +270,11 @@ export interface RuleGroupArgs {
     /**
      * The name of the rule group.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * The rules within the group.
      */

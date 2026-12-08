@@ -172,6 +172,12 @@ func (HookRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*hookRuleState)(nil)).Elem()
 }
 
+// HookRuleExists checks whether an existing HookRule resource with the given ID exists.
+func HookRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *HookRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:agento11y/hookRule:HookRule", id, state, "", opts...)
+}
+
 type hookRuleArgs struct {
 	// Action taken when the hook fails. One of `deny`, `warn`. Defaults to `deny`.
 	ActionOnFail *string `pulumi:"actionOnFail"`

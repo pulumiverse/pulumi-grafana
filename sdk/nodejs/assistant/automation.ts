@@ -101,6 +101,17 @@ export class Automation extends pulumi.CustomResource {
         return new Automation(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Automation resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AutomationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/automation:Automation", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assistant/automation:Automation';
 
@@ -231,59 +242,59 @@ export interface AutomationState {
     /**
      * Context items attached to the prompt, as a JSON array string.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the automation runs on its schedule. Disabled automations can still be run manually.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
      */
-    executionMode?: pulumi.Input<string>;
+    executionMode?: pulumi.Input<string | undefined>;
     /**
      * Operator labels. Omit or use an empty map to remove managed labels.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Human-friendly automation name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Read-only timestamp calculated by Grafana for the next scheduled run. Refreshed when Terraform reads the automation; absent when there is no enabled schedule or no occurrence before its deadline. This is scheduling information, not confirmation that a run executed.
      */
-    nextRunAt?: pulumi.Input<string>;
+    nextRunAt?: pulumi.Input<string | undefined>;
     /**
      * Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
      */
-    notifications?: pulumi.Input<inputs.assistant.AutomationNotifications>;
+    notifications?: pulumi.Input<inputs.assistant.AutomationNotifications | undefined>;
     /**
      * The prompt sent to Assistant on each run. Prefix with `/<skill-name>` to start from a skill.
      */
-    prompt?: pulumi.Input<string>;
+    prompt?: pulumi.Input<string | undefined>;
     /**
      * Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
      */
-    scheduleCron?: pulumi.Input<string>;
+    scheduleCron?: pulumi.Input<string | undefined>;
     /**
      * Inclusive schedule deadline in RFC3339 format with second precision. Requires scheduleCron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
      */
-    scheduleEndsAt?: pulumi.Input<string>;
+    scheduleEndsAt?: pulumi.Input<string | undefined>;
     /**
      * IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when scheduleCron is set; absent for manual-only automations.
      */
-    scheduleTimezone?: pulumi.Input<string>;
+    scheduleTimezone?: pulumi.Input<string | undefined>;
     /**
      * Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
      */
-    scope?: pulumi.Input<string>;
+    scope?: pulumi.Input<string | undefined>;
     /**
      * Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require serviceAccount execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
      */
-    triggers?: pulumi.Input<{[key: string]: pulumi.Input<inputs.assistant.AutomationTriggers>}>;
+    triggers?: pulumi.Input<{[key: string]: pulumi.Input<inputs.assistant.AutomationTriggers>} | undefined>;
 }
 
 /**
@@ -293,31 +304,31 @@ export interface AutomationArgs {
     /**
      * Context items attached to the prompt, as a JSON array string.
      */
-    contextItems?: pulumi.Input<string>;
+    contextItems?: pulumi.Input<string | undefined>;
     /**
      * Optional description.
      */
-    description?: pulumi.Input<string>;
+    description?: pulumi.Input<string | undefined>;
     /**
      * Whether the automation runs on its schedule. Disabled automations can still be run manually.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
      */
-    executionMode?: pulumi.Input<string>;
+    executionMode?: pulumi.Input<string | undefined>;
     /**
      * Operator labels. Omit or use an empty map to remove managed labels.
      */
-    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Human-friendly automation name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
      */
-    notifications?: pulumi.Input<inputs.assistant.AutomationNotifications>;
+    notifications?: pulumi.Input<inputs.assistant.AutomationNotifications | undefined>;
     /**
      * The prompt sent to Assistant on each run. Prefix with `/<skill-name>` to start from a skill.
      */
@@ -325,21 +336,21 @@ export interface AutomationArgs {
     /**
      * Standard 5-field cron expression, or multiple expressions separated by semicolons. For example `0 9 * * 1-5; 0 10 * * 0`. Omit for a manual-only automation. Combined firings must be at least 15 minutes apart.
      */
-    scheduleCron?: pulumi.Input<string>;
+    scheduleCron?: pulumi.Input<string | undefined>;
     /**
      * Inclusive schedule deadline in RFC3339 format with second precision. Requires scheduleCron and backend support for bounded schedules. Omit to remove the deadline. New or changed deadlines must be in the future.
      */
-    scheduleEndsAt?: pulumi.Input<string>;
+    scheduleEndsAt?: pulumi.Input<string | undefined>;
     /**
      * IANA timezone the schedule is interpreted in, for example `Europe/Paris`. Defaults to UTC when scheduleCron is set; absent for manual-only automations.
      */
-    scheduleTimezone?: pulumi.Input<string>;
+    scheduleTimezone?: pulumi.Input<string | undefined>;
     /**
      * Visibility. `user` keeps the automation private to its creator; `tenant` shares it with everybody in the org.
      */
-    scope?: pulumi.Input<string>;
+    scope?: pulumi.Input<string | undefined>;
     /**
      * Event triggers keyed by stable, lowercase UUIDs. Each value requires type (backend trigger type) and config (a JSON object string, normally jsonencode). Keep UUIDs unchanged when editing. Omit or use an empty map to remove all triggers. GitHub and Watcher triggers require serviceAccount execution; Slack triggers run as the mapped event author. Backend defaults and equivalent JSON formatting do not cause drift.
      */
-    triggers?: pulumi.Input<{[key: string]: pulumi.Input<inputs.assistant.AutomationTriggers>}>;
+    triggers?: pulumi.Input<{[key: string]: pulumi.Input<inputs.assistant.AutomationTriggers>} | undefined>;
 }

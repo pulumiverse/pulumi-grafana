@@ -222,6 +222,12 @@ func (SsoSettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ssoSettingsState)(nil)).Elem()
 }
 
+// SsoSettingsExists checks whether an existing SsoSettings resource with the given ID exists.
+func SsoSettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SsoSettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:oss/ssoSettings:SsoSettings", id, state, "", opts...)
+}
+
 type ssoSettingsArgs struct {
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings *SsoSettingsLdapSettings `pulumi:"ldapSettings"`

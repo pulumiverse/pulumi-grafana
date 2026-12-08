@@ -272,12 +272,8 @@ type LookupStackResult struct {
 }
 
 func LookupStackOutput(ctx *pulumi.Context, args LookupStackOutputArgs, opts ...pulumi.InvokeOption) LookupStackResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupStackResultOutput, error) {
-			args := v.(LookupStackArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:cloud/getStack:getStack", args, LookupStackResultOutput{}, options).(LookupStackResultOutput), nil
-		}).(LookupStackResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:cloud/getStack:getStack", args, LookupStackResultOutput{}, options).(LookupStackResultOutput)
 }
 
 // A collection of arguments for invoking getStack.

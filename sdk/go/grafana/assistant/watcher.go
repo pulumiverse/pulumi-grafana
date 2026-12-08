@@ -214,6 +214,12 @@ func (WatcherState) ElementType() reflect.Type {
 	return reflect.TypeOf((*watcherState)(nil)).Elem()
 }
 
+// WatcherExists checks whether an existing Watcher resource with the given ID exists.
+func WatcherExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WatcherState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:assistant/watcher:Watcher", id, state, "", opts...)
+}
+
 type watcherArgs struct {
 	// What the watcher does after a run that raises concern.
 	Actions *WatcherActions `pulumi:"actions"`

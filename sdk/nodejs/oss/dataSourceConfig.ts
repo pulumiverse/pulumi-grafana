@@ -88,6 +88,17 @@ export class DataSourceConfig extends pulumi.CustomResource {
         return new DataSourceConfig(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing DataSourceConfig resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: DataSourceConfigState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:oss/dataSourceConfig:DataSourceConfig", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:oss/dataSourceConfig:DataSourceConfig';
 
@@ -165,23 +176,23 @@ export interface DataSourceConfigState {
     /**
      * Custom HTTP headers
      */
-    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    jsonDataEncoded?: pulumi.Input<string>;
+    jsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    secureJsonDataEncoded?: pulumi.Input<string>;
+    secureJsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * Unique identifier. If unset, this will be automatically generated.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -191,21 +202,21 @@ export interface DataSourceConfigArgs {
     /**
      * Custom HTTP headers
      */
-    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    httpHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    jsonDataEncoded?: pulumi.Input<string>;
+    jsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * The Organization ID. If not set, the Org ID defined in the provider block will be used.
      */
-    orgId?: pulumi.Input<string>;
+    orgId?: pulumi.Input<string | undefined>;
     /**
      * Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
      */
-    secureJsonDataEncoded?: pulumi.Input<string>;
+    secureJsonDataEncoded?: pulumi.Input<string | undefined>;
     /**
      * Unique identifier. If unset, this will be automatically generated.
      */
-    uid?: pulumi.Input<string>;
+    uid?: pulumi.Input<string | undefined>;
 }

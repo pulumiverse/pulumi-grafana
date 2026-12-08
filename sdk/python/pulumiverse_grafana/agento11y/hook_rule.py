@@ -22,16 +22,16 @@ __all__ = ['HookRuleArgs', 'HookRule']
 class HookRuleArgs:
     def __init__(__self__, *,
                  rule_id: pulumi.Input[_builtins.str],
-                 action_on_fail: Optional[pulumi.Input[_builtins.str]] = None,
-                 blocked_tools: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 phase: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 redacts: Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
-                 short_circuit: Optional[pulumi.Input[_builtins.bool]] = None):
+                 action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+                 blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 redacts: pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 short_circuit: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a HookRule resource.
 
@@ -83,139 +83,139 @@ class HookRuleArgs:
 
     @_builtins.property
     @pulumi.getter(name="actionOnFail")
-    def action_on_fail(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def action_on_fail(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Action taken when the hook fails. One of `deny`, `warn`. Defaults to `deny`.
         """
         return pulumi.get(self, "action_on_fail")
 
     @action_on_fail.setter
-    def action_on_fail(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def action_on_fail(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action_on_fail", value)
 
     @_builtins.property
     @pulumi.getter(name="blockedTools")
-    def blocked_tools(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def blocked_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Glob patterns of tool call names to block (for example `["delete_*"]`).
         """
         return pulumi.get(self, "blocked_tools")
 
     @blocked_tools.setter
-    def blocked_tools(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def blocked_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "blocked_tools", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the hook rule is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluatorIds")
-    def evaluator_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def evaluator_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of the evaluators to run synchronously. Optional when `blocked_tools` or `redact` is set.
         """
         return pulumi.get(self, "evaluator_ids")
 
     @evaluator_ids.setter
-    def evaluator_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def evaluator_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "evaluator_ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         """
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def match(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Evaluation priority; lower priority rules run first. Defaults to `0`.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def redacts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]]:
+    def redacts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]]:
         """
         Ordered regex redaction patterns applied to request/response text.
         """
         return pulumi.get(self, "redacts")
 
     @redacts.setter
-    def redacts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]]):
+    def redacts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]]):
         pulumi.set(self, "redacts", value)
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Which generations the hook applies to. One of `all`, `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`. Defaults to `all`.
         """
         return pulumi.get(self, "selector")
 
     @selector.setter
-    def selector(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "selector", value)
 
     @_builtins.property
     @pulumi.getter(name="shortCircuit")
-    def short_circuit(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def short_circuit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
         """
         return pulumi.get(self, "short_circuit")
 
     @short_circuit.setter
-    def short_circuit(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def short_circuit(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "short_circuit", value)
 
 
 @pulumi.input_type
 class _HookRuleState:
     def __init__(__self__, *,
-                 action_on_fail: Optional[pulumi.Input[_builtins.str]] = None,
-                 blocked_tools: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 phase: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 redacts: Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
-                 short_circuit: Optional[pulumi.Input[_builtins.bool]] = None):
+                 action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+                 blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 redacts: pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 short_circuit: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Input properties used for looking up and filtering HookRule resources.
 
@@ -256,134 +256,134 @@ class _HookRuleState:
 
     @_builtins.property
     @pulumi.getter(name="actionOnFail")
-    def action_on_fail(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def action_on_fail(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Action taken when the hook fails. One of `deny`, `warn`. Defaults to `deny`.
         """
         return pulumi.get(self, "action_on_fail")
 
     @action_on_fail.setter
-    def action_on_fail(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def action_on_fail(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "action_on_fail", value)
 
     @_builtins.property
     @pulumi.getter(name="blockedTools")
-    def blocked_tools(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def blocked_tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Glob patterns of tool call names to block (for example `["delete_*"]`).
         """
         return pulumi.get(self, "blocked_tools")
 
     @blocked_tools.setter
-    def blocked_tools(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def blocked_tools(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "blocked_tools", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the hook rule is enabled. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluatorIds")
-    def evaluator_ids(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def evaluator_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         IDs of the evaluators to run synchronously. Optional when `blocked_tools` or `redact` is set.
         """
         return pulumi.get(self, "evaluator_ids")
 
     @evaluator_ids.setter
-    def evaluator_ids(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def evaluator_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "evaluator_ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def match(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         """
         return pulumi.get(self, "match")
 
     @match.setter
-    def match(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def match(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match", value)
 
     @_builtins.property
     @pulumi.getter
-    def phase(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def phase(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
         """
         return pulumi.get(self, "phase")
 
     @phase.setter
-    def phase(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def phase(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "phase", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Evaluation priority; lower priority rules run first. Defaults to `0`.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
     @_builtins.property
     @pulumi.getter
-    def redacts(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]]:
+    def redacts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]]:
         """
         Ordered regex redaction patterns applied to request/response text.
         """
         return pulumi.get(self, "redacts")
 
     @redacts.setter
-    def redacts(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['HookRuleRedactArgs']]]]):
+    def redacts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['HookRuleRedactArgs']]]]):
         pulumi.set(self, "redacts", value)
 
     @_builtins.property
     @pulumi.getter(name="ruleId")
-    def rule_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Tenant-unique identifier of the hook rule. Changing this forces a new resource.
         """
         return pulumi.get(self, "rule_id")
 
     @rule_id.setter
-    def rule_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def rule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "rule_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Which generations the hook applies to. One of `all`, `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`. Defaults to `all`.
         """
         return pulumi.get(self, "selector")
 
     @selector.setter
-    def selector(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "selector", value)
 
     @_builtins.property
     @pulumi.getter(name="shortCircuit")
-    def short_circuit(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def short_circuit(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
         """
         return pulumi.get(self, "short_circuit")
 
     @short_circuit.setter
-    def short_circuit(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def short_circuit(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "short_circuit", value)
 
 
@@ -393,17 +393,17 @@ class HookRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_on_fail: Optional[pulumi.Input[_builtins.str]] = None,
-                 blocked_tools: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 phase: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 redacts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict']]]]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
-                 short_circuit: Optional[pulumi.Input[_builtins.bool]] = None,
+                 action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+                 blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 redacts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 short_circuit: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
@@ -446,7 +446,7 @@ class HookRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] match: Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         :param pulumi.Input[_builtins.str] phase: When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
         :param pulumi.Input[_builtins.int] priority: Evaluation priority; lower priority rules run first. Defaults to `0`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict']]]] redacts: Ordered regex redaction patterns applied to request/response text.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]] redacts: Ordered regex redaction patterns applied to request/response text.
         :param pulumi.Input[_builtins.str] rule_id: Tenant-unique identifier of the hook rule. Changing this forces a new resource.
         :param pulumi.Input[_builtins.str] selector: Which generations the hook applies to. One of `all`, `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`. Defaults to `all`.
         :param pulumi.Input[_builtins.bool] short_circuit: When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
@@ -504,17 +504,17 @@ class HookRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 action_on_fail: Optional[pulumi.Input[_builtins.str]] = None,
-                 blocked_tools: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 match: Optional[pulumi.Input[_builtins.str]] = None,
-                 phase: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
-                 redacts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict']]]]] = None,
-                 rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 selector: Optional[pulumi.Input[_builtins.str]] = None,
-                 short_circuit: Optional[pulumi.Input[_builtins.bool]] = None,
+                 action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+                 blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 match: pulumi.Input[Optional[_builtins.str]] = None,
+                 phase: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
+                 redacts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 short_circuit: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -547,17 +547,17 @@ class HookRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            action_on_fail: Optional[pulumi.Input[_builtins.str]] = None,
-            blocked_tools: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            evaluator_ids: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            match: Optional[pulumi.Input[_builtins.str]] = None,
-            phase: Optional[pulumi.Input[_builtins.str]] = None,
-            priority: Optional[pulumi.Input[_builtins.int]] = None,
-            redacts: Optional[pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict']]]]] = None,
-            rule_id: Optional[pulumi.Input[_builtins.str]] = None,
-            selector: Optional[pulumi.Input[_builtins.str]] = None,
-            short_circuit: Optional[pulumi.Input[_builtins.bool]] = None) -> 'HookRule':
+            action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+            blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            match: pulumi.Input[Optional[_builtins.str]] = None,
+            phase: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
+            redacts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]]] = None,
+            rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            selector: pulumi.Input[Optional[_builtins.str]] = None,
+            short_circuit: pulumi.Input[Optional[_builtins.bool]] = None) -> 'HookRule':
         """
         Get an existing HookRule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -572,7 +572,7 @@ class HookRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] match: Optional JSON object of match filters (for example `{"agent_name":"checkout-*"}`). Omit to match everything.
         :param pulumi.Input[_builtins.str] phase: When the hook runs. One of `preflight`, `postflight`. Defaults to `preflight`.
         :param pulumi.Input[_builtins.int] priority: Evaluation priority; lower priority rules run first. Defaults to `0`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict']]]] redacts: Ordered regex redaction patterns applied to request/response text.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]] redacts: Ordered regex redaction patterns applied to request/response text.
         :param pulumi.Input[_builtins.str] rule_id: Tenant-unique identifier of the hook rule. Changing this forces a new resource.
         :param pulumi.Input[_builtins.str] selector: Which generations the hook applies to. One of `all`, `user_visible_turn`, `all_assistant_generations`, `tool_call_steps`, `errored_generations`. Defaults to `all`.
         :param pulumi.Input[_builtins.bool] short_circuit: When `true` (default), stop at the first failed rule. When `false`, run all evaluators and deny if any failed.
@@ -593,6 +593,34 @@ class HookRule(pulumi.CustomResource):
         __props__.__dict__["selector"] = selector
         __props__.__dict__["short_circuit"] = short_circuit
         return HookRule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            action_on_fail: pulumi.Input[Optional[_builtins.str]] = None,
+            blocked_tools: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            evaluator_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            match: pulumi.Input[Optional[_builtins.str]] = None,
+            phase: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None,
+            redacts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['HookRuleRedactArgs', 'HookRuleRedactArgsDict', 'outputs.HookRuleRedact']]]]] = None,
+            rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+            selector: pulumi.Input[Optional[_builtins.str]] = None,
+            short_circuit: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["actionOnFail"] = action_on_fail
+        __props__["blockedTools"] = blocked_tools
+        __props__["enabled"] = enabled
+        __props__["evaluatorIds"] = evaluator_ids
+        __props__["match"] = match
+        __props__["phase"] = phase
+        __props__["priority"] = priority
+        __props__["redacts"] = redacts
+        __props__["ruleId"] = rule_id
+        __props__["selector"] = selector
+        __props__["shortCircuit"] = short_circuit
+        return pulumi.runtime.exists_resource(None, 'grafana:agento11y/hookRule:HookRule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="actionOnFail")

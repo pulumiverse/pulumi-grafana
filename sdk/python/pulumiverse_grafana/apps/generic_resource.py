@@ -19,11 +19,11 @@ __all__ = ['GenericResourceArgs', 'GenericResource']
 @pulumi.input_type
 class GenericResourceArgs:
     def __init__(__self__, *,
-                 allow_ui_updates: Optional[pulumi.Input[_builtins.bool]] = None,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
+                 allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  manifest: Optional[Any] = None,
                  secure: Optional[Any] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None):
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a GenericResource resource.
 
@@ -47,26 +47,26 @@ class GenericResourceArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowUiUpdates")
-    def allow_ui_updates(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def allow_ui_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the resource can be edited from the Grafana UI. Defaults to `false` — Terraform-managed resources are locked from UI edits unless you opt in. Set to `true` to allow UI modifications; not supported by all resources.
         """
         return pulumi.get(self, "allow_ui_updates")
 
     @allow_ui_updates.setter
-    def allow_ui_updates(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def allow_ui_updates(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_ui_updates", value)
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
@@ -96,25 +96,25 @@ class GenericResourceArgs:
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it whenever you want Terraform to re-apply secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
 
 @pulumi.input_type
 class _GenericResourceState:
     def __init__(__self__, *,
-                 allow_ui_updates: Optional[pulumi.Input[_builtins.bool]] = None,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
+                 allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  manifest: Optional[Any] = None,
                  secure: Optional[Any] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None):
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering GenericResource resources.
 
@@ -138,26 +138,26 @@ class _GenericResourceState:
 
     @_builtins.property
     @pulumi.getter(name="allowUiUpdates")
-    def allow_ui_updates(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def allow_ui_updates(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the resource can be edited from the Grafana UI. Defaults to `false` — Terraform-managed resources are locked from UI edits unless you opt in. Set to `true` to allow UI modifications; not supported by all resources.
         """
         return pulumi.get(self, "allow_ui_updates")
 
     @allow_ui_updates.setter
-    def allow_ui_updates(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def allow_ui_updates(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "allow_ui_updates", value)
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
@@ -187,14 +187,14 @@ class _GenericResourceState:
 
     @_builtins.property
     @pulumi.getter(name="secureVersion")
-    def secure_version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def secure_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Set this to 1 when using `secure`, then increment it whenever you want Terraform to re-apply secure values.
         """
         return pulumi.get(self, "secure_version")
 
     @secure_version.setter
-    def secure_version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def secure_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "secure_version", value)
 
 
@@ -204,11 +204,11 @@ class GenericResource(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allow_ui_updates: Optional[pulumi.Input[_builtins.bool]] = None,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
+                 allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  manifest: Optional[Any] = None,
                  secure: Optional[Any] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages arbitrary Grafana App Platform resources when a typed Terraform resource is not yet available. The resource is still experimental; diffing semantics are subject to change - feedback welcome in https://github.com/grafana/terraform-provider-grafana/issues.
@@ -392,11 +392,11 @@ class GenericResource(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 allow_ui_updates: Optional[pulumi.Input[_builtins.bool]] = None,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
+                 allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  manifest: Optional[Any] = None,
                  secure: Optional[Any] = None,
-                 secure_version: Optional[pulumi.Input[_builtins.int]] = None,
+                 secure_version: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -423,11 +423,11 @@ class GenericResource(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            allow_ui_updates: Optional[pulumi.Input[_builtins.bool]] = None,
-            manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
+            allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+            manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
             manifest: Optional[Any] = None,
             secure: Optional[Any] = None,
-            secure_version: Optional[pulumi.Input[_builtins.int]] = None) -> 'GenericResource':
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None) -> 'GenericResource':
         """
         Get an existing GenericResource resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -452,6 +452,22 @@ class GenericResource(pulumi.CustomResource):
         __props__.__dict__["secure"] = secure
         __props__.__dict__["secure_version"] = secure_version
         return GenericResource(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            allow_ui_updates: pulumi.Input[Optional[_builtins.bool]] = None,
+            manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+            manifest: Optional[Any] = None,
+            secure: Optional[Any] = None,
+            secure_version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["allowUiUpdates"] = allow_ui_updates
+        __props__["managerIdentity"] = manager_identity
+        __props__["manifest"] = manifest
+        __props__["secure"] = secure
+        __props__["secureVersion"] = secure_version
+        return pulumi.runtime.exists_resource(None, 'grafana:apps/genericResource:GenericResource', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="allowUiUpdates")

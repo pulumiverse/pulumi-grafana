@@ -14,7 +14,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const schedule = grafana.onCall.getSchedule({
+ * const schedule = grafana.oncall.getSchedule({
  *     name: "example_schedule",
  * });
  * ```
@@ -63,7 +63,7 @@ export interface GetScheduleResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const schedule = grafana.onCall.getSchedule({
+ * const schedule = grafana.oncall.getSchedule({
  *     name: "example_schedule",
  * });
  * ```

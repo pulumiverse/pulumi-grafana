@@ -21,9 +21,9 @@ __all__ = ['QueryArgs', 'Query']
 @pulumi.input_type
 class QueryArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['QueryMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['QueryOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['QuerySpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['QueryMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['QueryOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['QuerySpecArgs']] = None):
         """
         The set of arguments for constructing a Query resource.
 
@@ -40,47 +40,47 @@ class QueryArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['QueryMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['QueryMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['QueryMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['QueryMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['QueryOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['QueryOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['QueryOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['QueryOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['QuerySpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['QuerySpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['QuerySpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['QuerySpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _QueryState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['QueryMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['QueryOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['QuerySpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['QueryMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['QueryOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['QuerySpecArgs']] = None):
         """
         Input properties used for looking up and filtering Query resources.
 
@@ -97,38 +97,38 @@ class _QueryState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['QueryMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['QueryMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['QueryMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['QueryMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['QueryOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['QueryOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['QueryOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['QueryOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['QuerySpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['QuerySpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['QuerySpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['QuerySpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class Query(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']]] = None,
                  __props__=None):
         """
         Manages Grafana Saved Queries, also known as the Query Library, using the Grafana App Platform API (`queries.grafana.app/v1`).
@@ -193,9 +193,9 @@ class Query(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -267,9 +267,9 @@ class Query(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -292,9 +292,9 @@ class Query(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict']]] = None) -> 'Query':
+            metadata: pulumi.Input[Optional[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']]] = None) -> 'Query':
         """
         Get an existing Query resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -302,9 +302,9 @@ class Query(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -314,6 +314,18 @@ class Query(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return Query(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['QueryMetadataArgs', 'QueryMetadataArgsDict', 'outputs.QueryMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['QueryOptionsArgs', 'QueryOptionsArgsDict', 'outputs.QueryOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:apps/v1/query:Query', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

@@ -22,8 +22,8 @@ __all__ = ['StackArgs', 'Stack']
 class StackArgs:
     def __init__(__self__, *,
                  cloud_access_policy_token: pulumi.Input[_builtins.str],
-                 datasets: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]] = None,
-                 grafana_token: Optional[pulumi.Input[_builtins.str]] = None):
+                 datasets: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]] = None,
+                 grafana_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Stack resource.
 
@@ -51,38 +51,38 @@ class StackArgs:
 
     @_builtins.property
     @pulumi.getter
-    def datasets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]]:
+    def datasets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]]:
         """
         Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
         """
         return pulumi.get(self, "datasets")
 
     @datasets.setter
-    def datasets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]]):
+    def datasets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]]):
         pulumi.set(self, "datasets", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanaToken")
-    def grafana_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafana_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `cloud.StackServiceAccountToken` resource.
         """
         return pulumi.get(self, "grafana_token")
 
     @grafana_token.setter
-    def grafana_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafana_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafana_token", value)
 
 
 @pulumi.input_type
 class _StackState:
     def __init__(__self__, *,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasets: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 grafana_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 status: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.int]] = None):
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasets: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering Stack resources.
 
@@ -108,74 +108,74 @@ class _StackState:
 
     @_builtins.property
     @pulumi.getter(name="cloudAccessPolicyToken")
-    def cloud_access_policy_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def cloud_access_policy_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
         """
         return pulumi.get(self, "cloud_access_policy_token")
 
     @cloud_access_policy_token.setter
-    def cloud_access_policy_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def cloud_access_policy_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cloud_access_policy_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def datasets(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]]:
+    def datasets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]]:
         """
         Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
         """
         return pulumi.get(self, "datasets")
 
     @datasets.setter
-    def datasets(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['StackDatasetArgs']]]]):
+    def datasets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['StackDatasetArgs']]]]):
         pulumi.set(self, "datasets", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the stack is currently enabled.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="grafanaToken")
-    def grafana_token(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def grafana_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `cloud.StackServiceAccountToken` resource.
         """
         return pulumi.get(self, "grafana_token")
 
     @grafana_token.setter
-    def grafana_token(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def grafana_token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "grafana_token", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Current onboarding status of the stack.
         """
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Configuration version number.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "version", value)
 
 
@@ -185,9 +185,9 @@ class Stack(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict']]]]] = None,
-                 grafana_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]]] = None,
+                 grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages the Asserts Stack configuration.
@@ -220,7 +220,7 @@ class Stack(pulumi.CustomResource):
         # Example: Asserts Stack with Cloud Access Policy Token
         #
         # This example shows how to configure the Asserts stack using existing
-        # Terraform resources to create the required tokens.
+        # Pulumi resources to create the required tokens.
         #
         # The resource performs the full onboarding flow:
         # 1. Provisions API tokens
@@ -247,7 +247,7 @@ class Stack(pulumi.CustomResource):
         stack_slug = config.require("stackSlug")
         # Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
         # Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
-        # datasources:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+        # functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
         # alert.notifications:write, alert.rules:read/create/delete
         asserts_stack_service_account = grafana.cloud.StackServiceAccount("asserts",
             stack_slug=stack_slug,
@@ -314,7 +314,7 @@ class Stack(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cloud_access_policy_token: A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict']]]] datasets: Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]] datasets: Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
         :param pulumi.Input[_builtins.str] grafana_token: A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `cloud.StackServiceAccountToken` resource.
         """
         ...
@@ -354,7 +354,7 @@ class Stack(pulumi.CustomResource):
         # Example: Asserts Stack with Cloud Access Policy Token
         #
         # This example shows how to configure the Asserts stack using existing
-        # Terraform resources to create the required tokens.
+        # Pulumi resources to create the required tokens.
         #
         # The resource performs the full onboarding flow:
         # 1. Provisions API tokens
@@ -381,7 +381,7 @@ class Stack(pulumi.CustomResource):
         stack_slug = config.require("stackSlug")
         # Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
         # Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
-        # datasources:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+        # functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
         # alert.notifications:write, alert.rules:read/create/delete
         asserts_stack_service_account = grafana.cloud.StackServiceAccount("asserts",
             stack_slug=stack_slug,
@@ -460,9 +460,9 @@ class Stack(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict']]]]] = None,
-                 grafana_token: Optional[pulumi.Input[_builtins.str]] = None,
+                 cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]]] = None,
+                 grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -492,12 +492,12 @@ class Stack(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            cloud_access_policy_token: Optional[pulumi.Input[_builtins.str]] = None,
-            datasets: Optional[pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict']]]]] = None,
-            enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-            grafana_token: Optional[pulumi.Input[_builtins.str]] = None,
-            status: Optional[pulumi.Input[_builtins.str]] = None,
-            version: Optional[pulumi.Input[_builtins.int]] = None) -> 'Stack':
+            cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+            datasets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> 'Stack':
         """
         Get an existing Stack resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -506,7 +506,7 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cloud_access_policy_token: A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict']]]] datasets: Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]] datasets: Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
         :param pulumi.Input[_builtins.bool] enabled: Whether the stack is currently enabled.
         :param pulumi.Input[_builtins.str] grafana_token: A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `cloud.StackServiceAccountToken` resource.
         :param pulumi.Input[_builtins.str] status: Current onboarding status of the stack.
@@ -523,6 +523,24 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["version"] = version
         return Stack(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
+            datasets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['StackDatasetArgs', 'StackDatasetArgsDict', 'outputs.StackDataset']]]]] = None,
+            enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[_builtins.str]] = None,
+            version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["cloudAccessPolicyToken"] = cloud_access_policy_token
+        __props__["datasets"] = datasets
+        __props__["enabled"] = enabled
+        __props__["grafanaToken"] = grafana_token
+        __props__["status"] = status
+        __props__["version"] = version
+        return pulumi.runtime.exists_resource(None, 'grafana:assert/stack:Stack', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="cloudAccessPolicyToken")

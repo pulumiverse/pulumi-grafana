@@ -37,7 +37,7 @@ import * as utilities from "../utilities";
  * // Example: Asserts Stack with Cloud Access Policy Token
  * //
  * // This example shows how to configure the Asserts stack using existing
- * // Terraform resources to create the required tokens.
+ * // Pulumi resources to create the required tokens.
  * //
  * // The resource performs the full onboarding flow:
  * // 1. Provisions API tokens
@@ -66,7 +66,7 @@ import * as utilities from "../utilities";
  * const stackSlug = config.require("stackSlug");
  * // Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
  * // Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
- * // datasources:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+ * // functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
  * // alert.notifications:write, alert.rules:read/create/delete
  * const assertsStackServiceAccount = new grafana.cloud.StackServiceAccount("asserts", {
  *     stackSlug: stackSlug,
@@ -145,6 +145,17 @@ export class Stack extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: StackState, opts?: pulumi.CustomResourceOptions): Stack {
         return new Stack(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing Stack resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: StackState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assert/stack:Stack", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -231,27 +242,27 @@ export interface StackState {
     /**
      * A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
      */
-    cloudAccessPolicyToken?: pulumi.Input<string>;
+    cloudAccessPolicyToken?: pulumi.Input<string | undefined>;
     /**
      * Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
      */
-    datasets?: pulumi.Input<pulumi.Input<inputs.assert.StackDataset>[]>;
+    datasets?: pulumi.Input<pulumi.Input<inputs.assert.StackDataset>[] | undefined>;
     /**
      * Whether the stack is currently enabled.
      */
-    enabled?: pulumi.Input<boolean>;
+    enabled?: pulumi.Input<boolean | undefined>;
     /**
      * A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `grafana.cloud.StackServiceAccountToken` resource.
      */
-    grafanaToken?: pulumi.Input<string>;
+    grafanaToken?: pulumi.Input<string | undefined>;
     /**
      * Current onboarding status of the stack.
      */
-    status?: pulumi.Input<string>;
+    status?: pulumi.Input<string | undefined>;
     /**
      * Configuration version number.
      */
-    version?: pulumi.Input<number>;
+    version?: pulumi.Input<number | undefined>;
 }
 
 /**
@@ -265,9 +276,9 @@ export interface StackArgs {
     /**
      * Manual dataset configuration. When specified, datasets are configured manually instead of using auto-detection. Use this when your metrics use non-standard label names (e.g., a custom environment label).
      */
-    datasets?: pulumi.Input<pulumi.Input<inputs.assert.StackDataset>[]>;
+    datasets?: pulumi.Input<pulumi.Input<inputs.assert.StackDataset>[] | undefined>;
     /**
      * A Grafana Service Account token for installing dashboards and Grafana Managed Alerts. Required permissions: `dashboards:create`, `dashboards:write`, `dashboards:read`, `folders:create`, `folders:write`, `folders:read`, `folders:delete`, `datasources:read`, `datasources:query`, `alert.provisioning:write`, `alert.notifications.provisioning:write`, `alert.notifications:write`, `alert.rules:read`, `alert.rules:create`, `alert.rules:delete`. Create using `grafana.cloud.StackServiceAccountToken` resource.
      */
-    grafanaToken?: pulumi.Input<string>;
+    grafanaToken?: pulumi.Input<string | undefined>;
 }

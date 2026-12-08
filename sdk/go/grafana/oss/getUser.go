@@ -48,11 +48,9 @@ import (
 //			_ = oss.LookupUserOutput(ctx, oss.GetUserOutputArgs{
 //				Email: test.Email,
 //			}, nil)
-//			_ = test.Login.ApplyT(func(login *string) (oss.GetUserResult, error) {
-//				return oss.GetUserResult(interface{}(oss.LookupUser(ctx, &oss.LookupUserArgs{
-//					Login: pulumi.StringRef(pulumi.StringRef(pulumi.String(login))),
-//				}, nil))), nil
-//			}).(oss.GetUserResultOutput)
+//			_ = oss.LookupUserOutput(ctx, oss.GetUserOutputArgs{
+//				Login: test.Login,
+//			}, nil)
 //			return nil
 //		})
 //	}
@@ -95,12 +93,8 @@ type LookupUserResult struct {
 }
 
 func LookupUserOutput(ctx *pulumi.Context, args LookupUserOutputArgs, opts ...pulumi.InvokeOption) LookupUserResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupUserResultOutput, error) {
-			args := v.(LookupUserArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getUser:getUser", args, LookupUserResultOutput{}, options).(LookupUserResultOutput), nil
-		}).(LookupUserResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getUser:getUser", args, LookupUserResultOutput{}, options).(LookupUserResultOutput)
 }
 
 // A collection of arguments for invoking getUser.

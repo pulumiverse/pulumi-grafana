@@ -15,7 +15,7 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as grafana from "@pulumiverse/grafana";
  *
- * const myUser = grafana.onCall.getUser({
+ * const myUser = grafana.oncall.getUser({
  *     username: "my_username",
  * });
  * const myUserStep1 = new grafana.oncall.UserNotificationRule("my_user_step_1", {
@@ -84,6 +84,17 @@ export class UserNotificationRule extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: UserNotificationRuleState, opts?: pulumi.CustomResourceOptions): UserNotificationRule {
         return new UserNotificationRule(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing UserNotificationRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: UserNotificationRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/userNotificationRule:UserNotificationRule", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -165,23 +176,23 @@ export interface UserNotificationRuleState {
     /**
      * A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
      */
-    duration?: pulumi.Input<number>;
+    duration?: pulumi.Input<number | undefined>;
     /**
      * Boolean value which indicates if a rule is “important”
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
      */
-    position?: pulumi.Input<number>;
+    position?: pulumi.Input<number | undefined>;
     /**
      * The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
     /**
      * User ID
      */
-    userId?: pulumi.Input<string>;
+    userId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -191,15 +202,15 @@ export interface UserNotificationRuleArgs {
     /**
      * A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
      */
-    duration?: pulumi.Input<number>;
+    duration?: pulumi.Input<number | undefined>;
     /**
      * Boolean value which indicates if a rule is “important”
      */
-    important?: pulumi.Input<boolean>;
+    important?: pulumi.Input<boolean | undefined>;
     /**
      * Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
      */
-    position?: pulumi.Input<number>;
+    position?: pulumi.Input<number | undefined>;
     /**
      * The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
      */

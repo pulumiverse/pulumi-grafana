@@ -111,8 +111,8 @@ def get_private_data_source_connect_networks(name_filter: Optional[_builtins.str
         name_filter=pulumi.get(__ret__, 'name_filter'),
         private_data_source_connect_networks=pulumi.get(__ret__, 'private_data_source_connect_networks'),
         region_filter=pulumi.get(__ret__, 'region_filter'))
-def get_private_data_source_connect_networks_output(name_filter: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
-                                                    region_filter: Optional[pulumi.Input[Optional[_builtins.str]]] = None,
+def get_private_data_source_connect_networks_output(name_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    region_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrivateDataSourceConnectNetworksResult]:
     """
     Fetches Private Data source Connect networks from Grafana Cloud.

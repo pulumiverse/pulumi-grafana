@@ -124,6 +124,12 @@ func (AwsResourceMetadataScrapeJobState) ElementType() reflect.Type {
 	return reflect.TypeOf((*awsResourceMetadataScrapeJobState)(nil)).Elem()
 }
 
+// AwsResourceMetadataScrapeJobExists checks whether an existing AwsResourceMetadataScrapeJob resource with the given ID exists.
+func AwsResourceMetadataScrapeJobExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AwsResourceMetadataScrapeJobState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:cloudProvider/awsResourceMetadataScrapeJob:AwsResourceMetadataScrapeJob", id, state, "", opts...)
+}
+
 type awsResourceMetadataScrapeJobArgs struct {
 	// The ID assigned by the Grafana Cloud Provider API to an AWS Account resource that should be associated with this Resource Metadata Scrape Job. This can be provided by the `resourceId` attribute of the `cloudProvider.AwsAccount` resource.
 	AwsAccountResourceId string `pulumi:"awsAccountResourceId"`

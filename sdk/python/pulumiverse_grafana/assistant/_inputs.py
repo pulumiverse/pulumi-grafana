@@ -42,11 +42,11 @@ __all__ = [
 ]
 
 class AutomationNotificationsArgsDict(TypedDict):
-    email: NotRequired[pulumi.Input['AutomationNotificationsEmailArgsDict']]
+    email: NotRequired[pulumi.Input[Optional['AutomationNotificationsEmailArgsDict']]]
     """
     Email delivery. Email notifications must be enabled for the stack.
     """
-    slack: NotRequired[pulumi.Input['AutomationNotificationsSlackArgsDict']]
+    slack: NotRequired[pulumi.Input[Optional['AutomationNotificationsSlackArgsDict']]]
     """
     Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
     """
@@ -54,8 +54,8 @@ class AutomationNotificationsArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationNotificationsArgs:
     def __init__(__self__, *,
-                 email: Optional[pulumi.Input['AutomationNotificationsEmailArgs']] = None,
-                 slack: Optional[pulumi.Input['AutomationNotificationsSlackArgs']] = None):
+                 email: pulumi.Input[Optional['AutomationNotificationsEmailArgs']] = None,
+                 slack: pulumi.Input[Optional['AutomationNotificationsSlackArgs']] = None):
         """
         :param pulumi.Input['AutomationNotificationsEmailArgs'] email: Email delivery. Email notifications must be enabled for the stack.
         :param pulumi.Input['AutomationNotificationsSlackArgs'] slack: Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
@@ -67,39 +67,39 @@ class AutomationNotificationsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[pulumi.Input['AutomationNotificationsEmailArgs']]:
+    def email(self) -> pulumi.Input[Optional['AutomationNotificationsEmailArgs']]:
         """
         Email delivery. Email notifications must be enabled for the stack.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[pulumi.Input['AutomationNotificationsEmailArgs']]):
+    def email(self, value: pulumi.Input[Optional['AutomationNotificationsEmailArgs']]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['AutomationNotificationsSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['AutomationNotificationsSlackArgs']]:
         """
         Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['AutomationNotificationsSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['AutomationNotificationsSlackArgs']]):
         pulumi.set(self, "slack", value)
 
 
 class AutomationNotificationsEmailArgsDict(TypedDict):
-    addresses: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Recipient email addresses, up to 25.
     """
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether email notifications are sent.
     """
-    notify_ons: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    notify_ons: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Run outcomes that trigger a notification. Defaults to ["completed", "failed"]. Any of `completed`, `failed`, `needs_approval`. Notifications still require enabled = true.
     """
@@ -107,9 +107,9 @@ class AutomationNotificationsEmailArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationNotificationsEmailArgs:
     def __init__(__self__, *,
-                 addresses: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_ons: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_ons: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: Recipient email addresses, up to 25.
         :param pulumi.Input[_builtins.bool] enabled: Whether email notifications are sent.
@@ -124,51 +124,51 @@ class AutomationNotificationsEmailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def addresses(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Recipient email addresses, up to 25.
         """
         return pulumi.get(self, "addresses")
 
     @addresses.setter
-    def addresses(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "addresses", value)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether email notifications are sent.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyOns")
-    def notify_ons(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def notify_ons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Run outcomes that trigger a notification. Defaults to ["completed", "failed"]. Any of `completed`, `failed`, `needs_approval`. Notifications still require enabled = true.
         """
         return pulumi.get(self, "notify_ons")
 
     @notify_ons.setter
-    def notify_ons(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def notify_ons(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "notify_ons", value)
 
 
 class AutomationNotificationsSlackArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether Slack notifications are sent.
     """
-    notify_ons: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    notify_ons: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Run outcomes that trigger a notification. Defaults to ["completed", "failed"]. Any of `completed`, `failed`, `needs_approval`. Notifications still require enabled = true.
     """
-    target: NotRequired[pulumi.Input['AutomationNotificationsSlackTargetArgsDict']]
+    target: NotRequired[pulumi.Input[Optional['AutomationNotificationsSlackTargetArgsDict']]]
     """
     Where the notification is posted.
     """
@@ -176,9 +176,9 @@ class AutomationNotificationsSlackArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationNotificationsSlackArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 notify_ons: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 target: Optional[pulumi.Input['AutomationNotificationsSlackTargetArgs']] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 notify_ons: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 target: pulumi.Input[Optional['AutomationNotificationsSlackTargetArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether Slack notifications are sent.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notify_ons: Run outcomes that trigger a notification. Defaults to ["completed", "failed"]. Any of `completed`, `failed`, `needs_approval`. Notifications still require enabled = true.
@@ -193,55 +193,55 @@ class AutomationNotificationsSlackArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether Slack notifications are sent.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="notifyOns")
-    def notify_ons(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def notify_ons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Run outcomes that trigger a notification. Defaults to ["completed", "failed"]. Any of `completed`, `failed`, `needs_approval`. Notifications still require enabled = true.
         """
         return pulumi.get(self, "notify_ons")
 
     @notify_ons.setter
-    def notify_ons(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def notify_ons(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "notify_ons", value)
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> Optional[pulumi.Input['AutomationNotificationsSlackTargetArgs']]:
+    def target(self) -> pulumi.Input[Optional['AutomationNotificationsSlackTargetArgs']]:
         """
         Where the notification is posted.
         """
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: Optional[pulumi.Input['AutomationNotificationsSlackTargetArgs']]):
+    def target(self, value: pulumi.Input[Optional['AutomationNotificationsSlackTargetArgs']]):
         pulumi.set(self, "target", value)
 
 
 class AutomationNotificationsSlackTargetArgsDict(TypedDict):
-    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack channel ID. Required for a `channel` target.
     """
-    team_id: NotRequired[pulumi.Input[_builtins.str]]
+    team_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack workspace (team) ID. Omit to let Assistant resolve it; automatically resolved IDs are not managed unless configured.
     """
-    type: NotRequired[pulumi.Input[_builtins.str]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Target type. One of `channel` or `dm`. Required when a `target` block is present.
     """
-    user_id: NotRequired[pulumi.Input[_builtins.str]]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack user ID for a `dm` target. Omit to use the creator’s verified Slack mapping.
     """
@@ -249,10 +249,10 @@ class AutomationNotificationsSlackTargetArgsDict(TypedDict):
 @pulumi.input_type
 class AutomationNotificationsSlackTargetArgs:
     def __init__(__self__, *,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: Slack channel ID. Required for a `channel` target.
         :param pulumi.Input[_builtins.str] team_id: Slack workspace (team) ID. Omit to let Assistant resolve it; automatically resolved IDs are not managed unless configured.
@@ -270,50 +270,50 @@ class AutomationNotificationsSlackTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel ID. Required for a `channel` target.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack workspace (team) ID. Omit to let Assistant resolve it; automatically resolved IDs are not managed unless configured.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target type. One of `channel` or `dm`. Required when a `target` block is present.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack user ID for a `dm` target. Omit to use the creator’s verified Slack mapping.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 
@@ -349,19 +349,19 @@ class AutomationTriggersArgs:
 
 
 class McpServerConfigurationArgsDict(TypedDict):
-    builtin_id: NotRequired[pulumi.Input[_builtins.str]]
+    builtin_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Built-in provider ID (e.g. cursor). When set, tools are provided locally.
     """
-    tool_approval_policies: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    tool_approval_policies: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Tool approval policies keyed by tool name (`auto_approve`, `always_ask`, or empty for default).
     """
-    tool_preferences: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    tool_preferences: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Tool preferences keyed by tool name (`enabled` or `disabled`).
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     MCP server URL.
     """
@@ -369,10 +369,10 @@ class McpServerConfigurationArgsDict(TypedDict):
 @pulumi.input_type
 class McpServerConfigurationArgs:
     def __init__(__self__, *,
-                 builtin_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 tool_approval_policies: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 tool_preferences: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 builtin_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 tool_approval_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 tool_preferences: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] builtin_id: Built-in provider ID (e.g. cursor). When set, tools are provided locally.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tool_approval_policies: Tool approval policies keyed by tool name (`auto_approve`, `always_ask`, or empty for default).
@@ -390,68 +390,68 @@ class McpServerConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter(name="builtinId")
-    def builtin_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def builtin_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Built-in provider ID (e.g. cursor). When set, tools are provided locally.
         """
         return pulumi.get(self, "builtin_id")
 
     @builtin_id.setter
-    def builtin_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def builtin_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "builtin_id", value)
 
     @_builtins.property
     @pulumi.getter(name="toolApprovalPolicies")
-    def tool_approval_policies(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tool_approval_policies(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Tool approval policies keyed by tool name (`auto_approve`, `always_ask`, or empty for default).
         """
         return pulumi.get(self, "tool_approval_policies")
 
     @tool_approval_policies.setter
-    def tool_approval_policies(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tool_approval_policies(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tool_approval_policies", value)
 
     @_builtins.property
     @pulumi.getter(name="toolPreferences")
-    def tool_preferences(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def tool_preferences(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Tool preferences keyed by tool name (`enabled` or `disabled`).
         """
         return pulumi.get(self, "tool_preferences")
 
     @tool_preferences.setter
-    def tool_preferences(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def tool_preferences(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tool_preferences", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         MCP server URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class McpServerGithubAppArgsDict(TypedDict):
-    app_id: NotRequired[pulumi.Input[_builtins.int]]
+    app_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The GitHub App ID.
     """
-    installation_id: NotRequired[pulumi.Input[_builtins.int]]
+    installation_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The ID of the GitHub App installation on your organization.
     """
-    private_key: NotRequired[pulumi.Input[_builtins.str]]
+    private_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     The GitHub App private key in PEM format. Terraform sends it to the API but never stores it in state.
     """
-    private_key_hash: NotRequired[pulumi.Input[_builtins.str]]
+    private_key_hash: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     SHA-256 hash of the private key Terraform last sent, used to detect key changes in configuration. A key changed outside Terraform is not detected, because the API never returns the key.
     """
@@ -459,10 +459,10 @@ class McpServerGithubAppArgsDict(TypedDict):
 @pulumi.input_type
 class McpServerGithubAppArgs:
     def __init__(__self__, *,
-                 app_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 installation_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 private_key: Optional[pulumi.Input[_builtins.str]] = None,
-                 private_key_hash: Optional[pulumi.Input[_builtins.str]] = None):
+                 app_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 installation_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 private_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 private_key_hash: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.int] app_id: The GitHub App ID.
         :param pulumi.Input[_builtins.int] installation_id: The ID of the GitHub App installation on your organization.
@@ -481,31 +481,31 @@ class McpServerGithubAppArgs:
 
     @_builtins.property
     @pulumi.getter(name="appId")
-    def app_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def app_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The GitHub App ID.
         """
         return pulumi.get(self, "app_id")
 
     @app_id.setter
-    def app_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def app_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "app_id", value)
 
     @_builtins.property
     @pulumi.getter(name="installationId")
-    def installation_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def installation_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The ID of the GitHub App installation on your organization.
         """
         return pulumi.get(self, "installation_id")
 
     @installation_id.setter
-    def installation_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def installation_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "installation_id", value)
 
     @_builtins.property
     @pulumi.getter(name="privateKey")
-    def private_key(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def private_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         The GitHub App private key in PEM format. Terraform sends it to the API but never stores it in state.
@@ -513,19 +513,19 @@ class McpServerGithubAppArgs:
         return pulumi.get(self, "private_key")
 
     @private_key.setter
-    def private_key(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def private_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_key", value)
 
     @_builtins.property
     @pulumi.getter(name="privateKeyHash")
-    def private_key_hash(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def private_key_hash(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SHA-256 hash of the private key Terraform last sent, used to detect key changes in configuration. A key changed outside Terraform is not detected, because the API never returns the key.
         """
         return pulumi.get(self, "private_key_hash")
 
     @private_key_hash.setter
-    def private_key_hash(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def private_key_hash(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "private_key_hash", value)
 
 
@@ -577,11 +577,11 @@ class SkillAllowedToolArgs:
 
 
 class WatcherActionsArgsDict(TypedDict):
-    investigation: NotRequired[pulumi.Input['WatcherActionsInvestigationArgsDict']]
+    investigation: NotRequired[pulumi.Input[Optional['WatcherActionsInvestigationArgsDict']]]
     """
     Assistant Investigation launched when the watcher escalates a critical finding.
     """
-    slack: NotRequired[pulumi.Input['WatcherActionsSlackArgsDict']]
+    slack: NotRequired[pulumi.Input[Optional['WatcherActionsSlackArgsDict']]]
     """
     Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
     """
@@ -589,8 +589,8 @@ class WatcherActionsArgsDict(TypedDict):
 @pulumi.input_type
 class WatcherActionsArgs:
     def __init__(__self__, *,
-                 investigation: Optional[pulumi.Input['WatcherActionsInvestigationArgs']] = None,
-                 slack: Optional[pulumi.Input['WatcherActionsSlackArgs']] = None):
+                 investigation: pulumi.Input[Optional['WatcherActionsInvestigationArgs']] = None,
+                 slack: pulumi.Input[Optional['WatcherActionsSlackArgs']] = None):
         """
         :param pulumi.Input['WatcherActionsInvestigationArgs'] investigation: Assistant Investigation launched when the watcher escalates a critical finding.
         :param pulumi.Input['WatcherActionsSlackArgs'] slack: Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
@@ -602,35 +602,35 @@ class WatcherActionsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def investigation(self) -> Optional[pulumi.Input['WatcherActionsInvestigationArgs']]:
+    def investigation(self) -> pulumi.Input[Optional['WatcherActionsInvestigationArgs']]:
         """
         Assistant Investigation launched when the watcher escalates a critical finding.
         """
         return pulumi.get(self, "investigation")
 
     @investigation.setter
-    def investigation(self, value: Optional[pulumi.Input['WatcherActionsInvestigationArgs']]):
+    def investigation(self, value: pulumi.Input[Optional['WatcherActionsInvestigationArgs']]):
         pulumi.set(self, "investigation", value)
 
     @_builtins.property
     @pulumi.getter
-    def slack(self) -> Optional[pulumi.Input['WatcherActionsSlackArgs']]:
+    def slack(self) -> pulumi.Input[Optional['WatcherActionsSlackArgs']]:
         """
         Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
         """
         return pulumi.get(self, "slack")
 
     @slack.setter
-    def slack(self, value: Optional[pulumi.Input['WatcherActionsSlackArgs']]):
+    def slack(self, value: pulumi.Input[Optional['WatcherActionsSlackArgs']]):
         pulumi.set(self, "slack", value)
 
 
 class WatcherActionsInvestigationArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the watcher may launch an investigation.
     """
-    team_names: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    team_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
     """
@@ -638,8 +638,8 @@ class WatcherActionsInvestigationArgsDict(TypedDict):
 @pulumi.input_type
 class WatcherActionsInvestigationArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 team_names: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 team_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether the watcher may launch an investigation.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] team_names: Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
@@ -651,35 +651,35 @@ class WatcherActionsInvestigationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the watcher may launch an investigation.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="teamNames")
-    def team_names(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def team_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
         """
         return pulumi.get(self, "team_names")
 
     @team_names.setter
-    def team_names(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def team_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "team_names", value)
 
 
 class WatcherActionsSlackArgsDict(TypedDict):
-    enabled: NotRequired[pulumi.Input[_builtins.bool]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the watcher may post to Slack.
     """
-    target: NotRequired[pulumi.Input['WatcherActionsSlackTargetArgsDict']]
+    target: NotRequired[pulumi.Input[Optional['WatcherActionsSlackTargetArgsDict']]]
     """
     Where the watcher posts.
     """
@@ -687,8 +687,8 @@ class WatcherActionsSlackArgsDict(TypedDict):
 @pulumi.input_type
 class WatcherActionsSlackArgs:
     def __init__(__self__, *,
-                 enabled: Optional[pulumi.Input[_builtins.bool]] = None,
-                 target: Optional[pulumi.Input['WatcherActionsSlackTargetArgs']] = None):
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 target: pulumi.Input[Optional['WatcherActionsSlackTargetArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether the watcher may post to Slack.
         :param pulumi.Input['WatcherActionsSlackTargetArgs'] target: Where the watcher posts.
@@ -700,43 +700,43 @@ class WatcherActionsSlackArgs:
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the watcher may post to Slack.
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> Optional[pulumi.Input['WatcherActionsSlackTargetArgs']]:
+    def target(self) -> pulumi.Input[Optional['WatcherActionsSlackTargetArgs']]:
         """
         Where the watcher posts.
         """
         return pulumi.get(self, "target")
 
     @target.setter
-    def target(self, value: Optional[pulumi.Input['WatcherActionsSlackTargetArgs']]):
+    def target(self, value: pulumi.Input[Optional['WatcherActionsSlackTargetArgs']]):
         pulumi.set(self, "target", value)
 
 
 class WatcherActionsSlackTargetArgsDict(TypedDict):
-    channel_id: NotRequired[pulumi.Input[_builtins.str]]
+    channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack channel ID. Required for a `channel` target.
     """
-    team_id: NotRequired[pulumi.Input[_builtins.str]]
+    team_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack workspace (team) ID.
     """
-    type: NotRequired[pulumi.Input[_builtins.str]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Target type. One of `channel` or `dm`. Required when a `target` block is present.
     """
-    user_id: NotRequired[pulumi.Input[_builtins.str]]
+    user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack user ID. Required for a `dm` target.
     """
@@ -744,10 +744,10 @@ class WatcherActionsSlackTargetArgsDict(TypedDict):
 @pulumi.input_type
 class WatcherActionsSlackTargetArgs:
     def __init__(__self__, *,
-                 channel_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 team_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 type: Optional[pulumi.Input[_builtins.str]] = None,
-                 user_id: Optional[pulumi.Input[_builtins.str]] = None):
+                 channel_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 team_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] channel_id: Slack channel ID. Required for a `channel` target.
         :param pulumi.Input[_builtins.str] team_id: Slack workspace (team) ID.
@@ -765,50 +765,50 @@ class WatcherActionsSlackTargetArgs:
 
     @_builtins.property
     @pulumi.getter(name="channelId")
-    def channel_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack channel ID. Required for a `channel` target.
         """
         return pulumi.get(self, "channel_id")
 
     @channel_id.setter
-    def channel_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "channel_id", value)
 
     @_builtins.property
     @pulumi.getter(name="teamId")
-    def team_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack workspace (team) ID.
         """
         return pulumi.get(self, "team_id")
 
     @team_id.setter
-    def team_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def team_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "team_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Target type. One of `channel` or `dm`. Required when a `target` block is present.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack user ID. Required for a `dm` target.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_id", value)
 
 

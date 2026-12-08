@@ -68,12 +68,8 @@ type LookupProjectAllowedLoadZonesResult struct {
 }
 
 func LookupProjectAllowedLoadZonesOutput(ctx *pulumi.Context, args LookupProjectAllowedLoadZonesOutputArgs, opts ...pulumi.InvokeOption) LookupProjectAllowedLoadZonesResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (LookupProjectAllowedLoadZonesResultOutput, error) {
-			args := v.(LookupProjectAllowedLoadZonesArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:k6/getProjectAllowedLoadZones:getProjectAllowedLoadZones", args, LookupProjectAllowedLoadZonesResultOutput{}, options).(LookupProjectAllowedLoadZonesResultOutput), nil
-		}).(LookupProjectAllowedLoadZonesResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:k6/getProjectAllowedLoadZones:getProjectAllowedLoadZones", args, LookupProjectAllowedLoadZonesResultOutput{}, options).(LookupProjectAllowedLoadZonesResultOutput)
 }
 
 // A collection of arguments for invoking getProjectAllowedLoadZones.

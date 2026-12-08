@@ -21,9 +21,9 @@ __all__ = ['SecretSecureValueArgs', 'SecretSecureValue']
 @pulumi.input_type
 class SecretSecureValueArgs:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretSecureValueMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['SecretSecureValueOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['SecretSecureValueSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretSecureValueMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['SecretSecureValueOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['SecretSecureValueSpecArgs']] = None):
         """
         The set of arguments for constructing a SecretSecureValue resource.
 
@@ -40,47 +40,47 @@ class SecretSecureValueArgs:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretSecureValueMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretSecureValueMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretSecureValueMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretSecureValueMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['SecretSecureValueOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['SecretSecureValueOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['SecretSecureValueOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['SecretSecureValueOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['SecretSecureValueSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['SecretSecureValueSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['SecretSecureValueSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['SecretSecureValueSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
 @pulumi.input_type
 class _SecretSecureValueState:
     def __init__(__self__, *,
-                 metadata: Optional[pulumi.Input['SecretSecureValueMetadataArgs']] = None,
-                 options: Optional[pulumi.Input['SecretSecureValueOptionsArgs']] = None,
-                 spec: Optional[pulumi.Input['SecretSecureValueSpecArgs']] = None):
+                 metadata: pulumi.Input[Optional['SecretSecureValueMetadataArgs']] = None,
+                 options: pulumi.Input[Optional['SecretSecureValueOptionsArgs']] = None,
+                 spec: pulumi.Input[Optional['SecretSecureValueSpecArgs']] = None):
         """
         Input properties used for looking up and filtering SecretSecureValue resources.
 
@@ -97,38 +97,38 @@ class _SecretSecureValueState:
 
     @_builtins.property
     @pulumi.getter
-    def metadata(self) -> Optional[pulumi.Input['SecretSecureValueMetadataArgs']]:
+    def metadata(self) -> pulumi.Input[Optional['SecretSecureValueMetadataArgs']]:
         """
         The metadata of the resource.
         """
         return pulumi.get(self, "metadata")
 
     @metadata.setter
-    def metadata(self, value: Optional[pulumi.Input['SecretSecureValueMetadataArgs']]):
+    def metadata(self, value: pulumi.Input[Optional['SecretSecureValueMetadataArgs']]):
         pulumi.set(self, "metadata", value)
 
     @_builtins.property
     @pulumi.getter
-    def options(self) -> Optional[pulumi.Input['SecretSecureValueOptionsArgs']]:
+    def options(self) -> pulumi.Input[Optional['SecretSecureValueOptionsArgs']]:
         """
         Options for applying the resource.
         """
         return pulumi.get(self, "options")
 
     @options.setter
-    def options(self, value: Optional[pulumi.Input['SecretSecureValueOptionsArgs']]):
+    def options(self, value: pulumi.Input[Optional['SecretSecureValueOptionsArgs']]):
         pulumi.set(self, "options", value)
 
     @_builtins.property
     @pulumi.getter
-    def spec(self) -> Optional[pulumi.Input['SecretSecureValueSpecArgs']]:
+    def spec(self) -> pulumi.Input[Optional['SecretSecureValueSpecArgs']]:
         """
         The spec of the resource.
         """
         return pulumi.get(self, "spec")
 
     @spec.setter
-    def spec(self, value: Optional[pulumi.Input['SecretSecureValueSpecArgs']]):
+    def spec(self, value: pulumi.Input[Optional['SecretSecureValueSpecArgs']]):
         pulumi.set(self, "spec", value)
 
 
@@ -138,9 +138,9 @@ class SecretSecureValue(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']]] = None,
                  __props__=None):
         """
         Manages a Secrets Management secure value.
@@ -148,9 +148,9 @@ class SecretSecureValue(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']] spec: The spec of the resource.
         """
         ...
     @overload
@@ -177,9 +177,9 @@ class SecretSecureValue(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 metadata: Optional[pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict']]] = None,
-                 options: Optional[pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict']]] = None,
-                 spec: Optional[pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict']]] = None,
+                 metadata: pulumi.Input[Optional[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']]] = None,
+                 options: pulumi.Input[Optional[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']]] = None,
+                 spec: pulumi.Input[Optional[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -202,9 +202,9 @@ class SecretSecureValue(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            metadata: Optional[pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict']]] = None,
-            options: Optional[pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict']]] = None,
-            spec: Optional[pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict']]] = None) -> 'SecretSecureValue':
+            metadata: pulumi.Input[Optional[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']]] = None) -> 'SecretSecureValue':
         """
         Get an existing SecretSecureValue resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -212,9 +212,9 @@ class SecretSecureValue(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict']] metadata: The metadata of the resource.
-        :param pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict']] options: Options for applying the resource.
-        :param pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict']] spec: The spec of the resource.
+        :param pulumi.Input[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']] metadata: The metadata of the resource.
+        :param pulumi.Input[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']] options: Options for applying the resource.
+        :param pulumi.Input[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']] spec: The spec of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -224,6 +224,18 @@ class SecretSecureValue(pulumi.CustomResource):
         __props__.__dict__["options"] = options
         __props__.__dict__["spec"] = spec
         return SecretSecureValue(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            metadata: pulumi.Input[Optional[Union['SecretSecureValueMetadataArgs', 'SecretSecureValueMetadataArgsDict', 'outputs.SecretSecureValueMetadata']]] = None,
+            options: pulumi.Input[Optional[Union['SecretSecureValueOptionsArgs', 'SecretSecureValueOptionsArgsDict', 'outputs.SecretSecureValueOptions']]] = None,
+            spec: pulumi.Input[Optional[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["metadata"] = metadata
+        __props__["options"] = options
+        __props__["spec"] = spec
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

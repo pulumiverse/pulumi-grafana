@@ -92,6 +92,17 @@ export class Schedule extends pulumi.CustomResource {
         return new Schedule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing Schedule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: ScheduleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:k6/schedule:Schedule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:k6/schedule:Schedule';
 
@@ -183,31 +194,31 @@ export interface ScheduleState {
     /**
      * The email of the user who created the schedule.
      */
-    createdBy?: pulumi.Input<string>;
+    createdBy?: pulumi.Input<string | undefined>;
     /**
      * The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrenceRule` and `cron` can be set.
      */
-    cron?: pulumi.Input<inputs.k6.ScheduleCron>;
+    cron?: pulumi.Input<inputs.k6.ScheduleCron | undefined>;
     /**
      * Whether the schedule is deactivated.
      */
-    deactivated?: pulumi.Input<boolean>;
+    deactivated?: pulumi.Input<boolean | undefined>;
     /**
      * The identifier of the load test to schedule.
      */
-    loadTestId?: pulumi.Input<string>;
+    loadTestId?: pulumi.Input<string | undefined>;
     /**
      * The next scheduled execution time.
      */
-    nextRun?: pulumi.Input<string>;
+    nextRun?: pulumi.Input<string | undefined>;
     /**
      * The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrenceRule` and `cron` can be set.
      */
-    recurrenceRule?: pulumi.Input<inputs.k6.ScheduleRecurrenceRule>;
+    recurrenceRule?: pulumi.Input<inputs.k6.ScheduleRecurrenceRule | undefined>;
     /**
      * The start time for the schedule (RFC3339 format).
      */
-    starts?: pulumi.Input<string>;
+    starts?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -217,7 +228,7 @@ export interface ScheduleArgs {
     /**
      * The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrenceRule` and `cron` can be set.
      */
-    cron?: pulumi.Input<inputs.k6.ScheduleCron>;
+    cron?: pulumi.Input<inputs.k6.ScheduleCron | undefined>;
     /**
      * The identifier of the load test to schedule.
      */
@@ -225,7 +236,7 @@ export interface ScheduleArgs {
     /**
      * The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrenceRule` and `cron` can be set.
      */
-    recurrenceRule?: pulumi.Input<inputs.k6.ScheduleRecurrenceRule>;
+    recurrenceRule?: pulumi.Input<inputs.k6.ScheduleRecurrenceRule | undefined>;
     /**
      * The start time for the schedule (RFC3339 format).
      */

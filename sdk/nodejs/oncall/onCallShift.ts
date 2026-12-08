@@ -14,13 +14,13 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  * import * as std from "@pulumi/std";
  *
- * const alex = grafana.onCall.getUser({
+ * const alex = grafana.oncall.getUser({
  *     username: "alex",
  * });
  * const myTeam = grafana.oss.getTeam({
  *     name: "my team",
  * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.onCall.getTeam({
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
  *     name: myTeam.name,
  * }));
  * const exampleShift = new grafana.oncall.OnCallShift("example_shift", {
@@ -42,8 +42,8 @@ import * as utilities from "../utilities";
  * ////////
  * // Advanced example: a rotation built from a list of emails
  * ////////
- * // Reads every OnCall user once, instead of one data source per person
- * const all = grafana.onCall.getUsers({});
+ * // Reads every OnCall user once, instead of one function per person
+ * const all = grafana.oncall.getUsers({});
  * // The people in the rotation, in order. Each person takes one turn.
  * const emeaRotation = [
  *     "alfa@example.com",
@@ -53,7 +53,7 @@ import * as utilities from "../utilities";
  * // To list people by Grafana login instead, key this map by user.username
  * const oncallUserIdsByEmail = Promise.all([all, std.lower({
  *     input: user.email,
- * })]).then(([all, invoke]) => .reduce((__obj, user) => ({ ...__obj, [invoke.result]: user.id })));
+ * })]).then(([all, invoke]) => .reduce((__obj, user) => ({ ...__obj, [invoke.result]: user.id }), {}));
  * const emeaMissingEmails = emeaRotation.filter(email => !_arg0_.result).map(email => (email));
  * // A 12 hour shift on week days with the on-call person rotating weekly.
  * const emeaWeekdayShift = new grafana.oncall.OnCallShift("emea_weekday_shift", {
@@ -98,6 +98,17 @@ export class OnCallShift extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: OnCallShiftState, opts?: pulumi.CustomResourceOptions): OnCallShift {
         return new OnCallShift(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing OnCallShift resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OnCallShiftState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/onCallShift:OnCallShift", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -254,71 +265,71 @@ export interface OnCallShiftState {
     /**
      * This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
      */
-    byDays?: pulumi.Input<pulumi.Input<string>[]>;
+    byDays?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * This parameter takes a list of days of the month.  Valid values are 1 to 31 or -31 to -1
      */
-    byMonthdays?: pulumi.Input<pulumi.Input<number>[]>;
+    byMonthdays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * This parameter takes a list of months. Valid values are 1 to 12
      */
-    byMonths?: pulumi.Input<pulumi.Input<number>[]>;
+    byMonths?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * The duration of the event.
      */
-    duration?: pulumi.Input<number>;
+    duration?: pulumi.Input<number | undefined>;
     /**
      * The frequency of the event. Can be hourly, daily, weekly, monthly
      */
-    frequency?: pulumi.Input<string>;
+    frequency?: pulumi.Input<string | undefined>;
     /**
      * The positive integer representing at which intervals the recurrence rule repeats.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The priority level. The higher the value, the higher the priority.
      */
-    level?: pulumi.Input<number>;
+    level?: pulumi.Input<number | undefined>;
     /**
      * The shift's name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of lists with on-call users (for rollingUsers event type)
      */
-    rollingUsers?: pulumi.Input<pulumi.Input<pulumi.Input<string>[]>[]>;
+    rollingUsers?: pulumi.Input<pulumi.Input<pulumi.Input<string>[]>[] | undefined>;
     /**
      * The start time of the on-call shift. This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
      */
-    start?: pulumi.Input<string>;
+    start?: pulumi.Input<string | undefined>;
     /**
      * The index of the list of users in rolling_users, from which on-call rotation starts.
      */
-    startRotationFromUserIndex?: pulumi.Input<number>;
+    startRotationFromUserIndex?: pulumi.Input<number | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The shift's timezone.  Overrides schedule's timezone.
      */
-    timeZone?: pulumi.Input<string>;
+    timeZone?: pulumi.Input<string | undefined>;
     /**
      * The shift's type. Can be rolling*users, recurrent*event, single_event
      */
-    type?: pulumi.Input<string>;
+    type?: pulumi.Input<string | undefined>;
     /**
      * The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
      */
-    until?: pulumi.Input<string>;
+    until?: pulumi.Input<string | undefined>;
     /**
      * The list of on-call users (for single*event and recurrent*event event type).
      */
-    users?: pulumi.Input<pulumi.Input<string>[]>;
+    users?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
      */
-    weekStart?: pulumi.Input<string>;
+    weekStart?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -328,15 +339,15 @@ export interface OnCallShiftArgs {
     /**
      * This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
      */
-    byDays?: pulumi.Input<pulumi.Input<string>[]>;
+    byDays?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * This parameter takes a list of days of the month.  Valid values are 1 to 31 or -31 to -1
      */
-    byMonthdays?: pulumi.Input<pulumi.Input<number>[]>;
+    byMonthdays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * This parameter takes a list of months. Valid values are 1 to 12
      */
-    byMonths?: pulumi.Input<pulumi.Input<number>[]>;
+    byMonths?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * The duration of the event.
      */
@@ -344,23 +355,23 @@ export interface OnCallShiftArgs {
     /**
      * The frequency of the event. Can be hourly, daily, weekly, monthly
      */
-    frequency?: pulumi.Input<string>;
+    frequency?: pulumi.Input<string | undefined>;
     /**
      * The positive integer representing at which intervals the recurrence rule repeats.
      */
-    interval?: pulumi.Input<number>;
+    interval?: pulumi.Input<number | undefined>;
     /**
      * The priority level. The higher the value, the higher the priority.
      */
-    level?: pulumi.Input<number>;
+    level?: pulumi.Input<number | undefined>;
     /**
      * The shift's name.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The list of lists with on-call users (for rollingUsers event type)
      */
-    rollingUsers?: pulumi.Input<pulumi.Input<pulumi.Input<string>[]>[]>;
+    rollingUsers?: pulumi.Input<pulumi.Input<pulumi.Input<string>[]>[] | undefined>;
     /**
      * The start time of the on-call shift. This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
      */
@@ -368,15 +379,15 @@ export interface OnCallShiftArgs {
     /**
      * The index of the list of users in rolling_users, from which on-call rotation starts.
      */
-    startRotationFromUserIndex?: pulumi.Input<number>;
+    startRotationFromUserIndex?: pulumi.Input<number | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The shift's timezone.  Overrides schedule's timezone.
      */
-    timeZone?: pulumi.Input<string>;
+    timeZone?: pulumi.Input<string | undefined>;
     /**
      * The shift's type. Can be rolling*users, recurrent*event, single_event
      */
@@ -384,13 +395,13 @@ export interface OnCallShiftArgs {
     /**
      * The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
      */
-    until?: pulumi.Input<string>;
+    until?: pulumi.Input<string | undefined>;
     /**
      * The list of on-call users (for single*event and recurrent*event event type).
      */
-    users?: pulumi.Input<pulumi.Input<string>[]>;
+    users?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
      */
-    weekStart?: pulumi.Input<string>;
+    weekStart?: pulumi.Input<string | undefined>;
 }

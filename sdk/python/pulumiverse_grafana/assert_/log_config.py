@@ -24,12 +24,12 @@ class LogConfigArgs:
                  data_source_uid: pulumi.Input[_builtins.str],
                  default_config: pulumi.Input[_builtins.bool],
                  priority: pulumi.Input[_builtins.int],
-                 entity_property_to_log_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 error_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 filter_by_span_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 filter_by_trace_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 error_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a LogConfig resource.
 
@@ -97,89 +97,89 @@ class LogConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="entityPropertyToLogLabelMapping")
-    def entity_property_to_log_label_mapping(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def entity_property_to_log_label_mapping(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Mapping of entity properties to log labels.
         """
         return pulumi.get(self, "entity_property_to_log_label_mapping")
 
     @entity_property_to_log_label_mapping.setter
-    def entity_property_to_log_label_mapping(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def entity_property_to_log_label_mapping(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_property_to_log_label_mapping", value)
 
     @_builtins.property
     @pulumi.getter(name="errorLabel")
-    def error_label(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def error_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Error label to filter logs.
         """
         return pulumi.get(self, "error_label")
 
     @error_label.setter
-    def error_label(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def error_label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "error_label", value)
 
     @_builtins.property
     @pulumi.getter(name="filterBySpanId")
-    def filter_by_span_id(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def filter_by_span_id(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter logs by span ID.
         """
         return pulumi.get(self, "filter_by_span_id")
 
     @filter_by_span_id.setter
-    def filter_by_span_id(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def filter_by_span_id(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "filter_by_span_id", value)
 
     @_builtins.property
     @pulumi.getter(name="filterByTraceId")
-    def filter_by_trace_id(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def filter_by_trace_id(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter logs by trace ID.
         """
         return pulumi.get(self, "filter_by_trace_id")
 
     @filter_by_trace_id.setter
-    def filter_by_trace_id(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def filter_by_trace_id(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "filter_by_trace_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def matches(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]]:
+    def matches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]]:
         """
         List of match rules for entity properties.
         """
         return pulumi.get(self, "matches")
 
     @matches.setter
-    def matches(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]]):
+    def matches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]]):
         pulumi.set(self, "matches", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the log configuration.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _LogConfigState:
     def __init__(__self__, *,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_log_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 error_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 filter_by_span_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 filter_by_trace_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None):
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 error_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering LogConfig resources.
 
@@ -214,110 +214,110 @@ class _LogConfigState:
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUid")
-    def data_source_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def data_source_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         DataSource to be queried (e.g., a Loki instance).
         """
         return pulumi.get(self, "data_source_uid")
 
     @data_source_uid.setter
-    def data_source_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def data_source_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "data_source_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="defaultConfig")
-    def default_config(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def default_config(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Is it the default config, therefore undeletable?
         """
         return pulumi.get(self, "default_config")
 
     @default_config.setter
-    def default_config(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def default_config(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "default_config", value)
 
     @_builtins.property
     @pulumi.getter(name="entityPropertyToLogLabelMapping")
-    def entity_property_to_log_label_mapping(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def entity_property_to_log_label_mapping(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Mapping of entity properties to log labels.
         """
         return pulumi.get(self, "entity_property_to_log_label_mapping")
 
     @entity_property_to_log_label_mapping.setter
-    def entity_property_to_log_label_mapping(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def entity_property_to_log_label_mapping(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_property_to_log_label_mapping", value)
 
     @_builtins.property
     @pulumi.getter(name="errorLabel")
-    def error_label(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def error_label(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Error label to filter logs.
         """
         return pulumi.get(self, "error_label")
 
     @error_label.setter
-    def error_label(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def error_label(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "error_label", value)
 
     @_builtins.property
     @pulumi.getter(name="filterBySpanId")
-    def filter_by_span_id(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def filter_by_span_id(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter logs by span ID.
         """
         return pulumi.get(self, "filter_by_span_id")
 
     @filter_by_span_id.setter
-    def filter_by_span_id(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def filter_by_span_id(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "filter_by_span_id", value)
 
     @_builtins.property
     @pulumi.getter(name="filterByTraceId")
-    def filter_by_trace_id(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def filter_by_trace_id(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Filter logs by trace ID.
         """
         return pulumi.get(self, "filter_by_trace_id")
 
     @filter_by_trace_id.setter
-    def filter_by_trace_id(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def filter_by_trace_id(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "filter_by_trace_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def matches(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]]:
+    def matches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]]:
         """
         List of match rules for entity properties.
         """
         return pulumi.get(self, "matches")
 
     @matches.setter
-    def matches(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['LogConfigMatchArgs']]]]):
+    def matches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LogConfigMatchArgs']]]]):
         pulumi.set(self, "matches", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the log configuration.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def priority(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Priority of the log configuration. A lower number means a higher priority.
         """
         return pulumi.get(self, "priority")
 
     @priority.setter
-    def priority(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
 
 
@@ -327,15 +327,15 @@ class LogConfig(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_log_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 error_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 filter_by_span_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 filter_by_trace_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 error_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
         Manages Knowledge Graph Log Configuration through Grafana API.
@@ -450,7 +450,7 @@ class LogConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] error_label: Error label to filter logs.
         :param pulumi.Input[_builtins.bool] filter_by_span_id: Filter logs by span ID.
         :param pulumi.Input[_builtins.bool] filter_by_trace_id: Filter logs by trace ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict']]]] matches: List of match rules for entity properties.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]] matches: List of match rules for entity properties.
         :param pulumi.Input[_builtins.str] name: The name of the log configuration.
         :param pulumi.Input[_builtins.int] priority: Priority of the log configuration. A lower number means a higher priority.
         """
@@ -580,15 +580,15 @@ class LogConfig(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-                 entity_property_to_log_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 error_label: Optional[pulumi.Input[_builtins.str]] = None,
-                 filter_by_span_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 filter_by_trace_id: Optional[pulumi.Input[_builtins.bool]] = None,
-                 matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict']]]]] = None,
-                 name: Optional[pulumi.Input[_builtins.str]] = None,
-                 priority: Optional[pulumi.Input[_builtins.int]] = None,
+                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+                 entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 error_label: pulumi.Input[Optional[_builtins.str]] = None,
+                 filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+                 matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 priority: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -623,15 +623,15 @@ class LogConfig(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            data_source_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            default_config: Optional[pulumi.Input[_builtins.bool]] = None,
-            entity_property_to_log_label_mapping: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            error_label: Optional[pulumi.Input[_builtins.str]] = None,
-            filter_by_span_id: Optional[pulumi.Input[_builtins.bool]] = None,
-            filter_by_trace_id: Optional[pulumi.Input[_builtins.bool]] = None,
-            matches: Optional[pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict']]]]] = None,
-            name: Optional[pulumi.Input[_builtins.str]] = None,
-            priority: Optional[pulumi.Input[_builtins.int]] = None) -> 'LogConfig':
+            data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+            entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            error_label: pulumi.Input[Optional[_builtins.str]] = None,
+            filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+            filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+            matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None) -> 'LogConfig':
         """
         Get an existing LogConfig resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -645,7 +645,7 @@ class LogConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] error_label: Error label to filter logs.
         :param pulumi.Input[_builtins.bool] filter_by_span_id: Filter logs by span ID.
         :param pulumi.Input[_builtins.bool] filter_by_trace_id: Filter logs by trace ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict']]]] matches: List of match rules for entity properties.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]] matches: List of match rules for entity properties.
         :param pulumi.Input[_builtins.str] name: The name of the log configuration.
         :param pulumi.Input[_builtins.int] priority: Priority of the log configuration. A lower number means a higher priority.
         """
@@ -663,6 +663,30 @@ class LogConfig(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["priority"] = priority
         return LogConfig(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            default_config: pulumi.Input[Optional[_builtins.bool]] = None,
+            entity_property_to_log_label_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            error_label: pulumi.Input[Optional[_builtins.str]] = None,
+            filter_by_span_id: pulumi.Input[Optional[_builtins.bool]] = None,
+            filter_by_trace_id: pulumi.Input[Optional[_builtins.bool]] = None,
+            matches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LogConfigMatchArgs', 'LogConfigMatchArgsDict', 'outputs.LogConfigMatch']]]]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            priority: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["dataSourceUid"] = data_source_uid
+        __props__["defaultConfig"] = default_config
+        __props__["entityPropertyToLogLabelMapping"] = entity_property_to_log_label_mapping
+        __props__["errorLabel"] = error_label
+        __props__["filterBySpanId"] = filter_by_span_id
+        __props__["filterByTraceId"] = filter_by_trace_id
+        __props__["matches"] = matches
+        __props__["name"] = name
+        __props__["priority"] = priority
+        return pulumi.runtime.exists_resource(None, 'grafana:assert/logConfig:LogConfig', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="dataSourceUid")

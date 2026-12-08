@@ -22,9 +22,9 @@ __all__ = ['DataSourcePermissionArgs', 'DataSourcePermission']
 class DataSourcePermissionArgs:
     def __init__(__self__, *,
                  datasource_uid: pulumi.Input[_builtins.str],
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]] = None):
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]] = None):
         """
         The set of arguments for constructing a DataSourcePermission resource.
 
@@ -55,48 +55,48 @@ class DataSourcePermissionArgs:
 
     @_builtins.property
     @pulumi.getter(name="datasourceType")
-    def datasource_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
         """
         return pulumi.get(self, "datasource_type")
 
     @datasource_type.setter
-    def datasource_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_type", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]:
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]:
         """
         The permission items to add/update. Items that are omitted from the list will be removed.
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]):
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]):
         pulumi.set(self, "permissions", value)
 
 
 @pulumi.input_type
 class _DataSourcePermissionState:
     def __init__(__self__, *,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]] = None):
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]] = None):
         """
         Input properties used for looking up and filtering DataSourcePermission resources.
 
@@ -116,50 +116,50 @@ class _DataSourcePermissionState:
 
     @_builtins.property
     @pulumi.getter(name="datasourceType")
-    def datasource_type(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
         """
         return pulumi.get(self, "datasource_type")
 
     @datasource_type.setter
-    def datasource_type(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_type", value)
 
     @_builtins.property
     @pulumi.getter(name="datasourceUid")
-    def datasource_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def datasource_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         UID of the datasource to apply permissions to.
         """
         return pulumi.get(self, "datasource_uid")
 
     @datasource_uid.setter
-    def datasource_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def datasource_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "datasource_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def permissions(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]:
+    def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]:
         """
         The permission items to add/update. Items that are omitted from the list will be removed.
         """
         return pulumi.get(self, "permissions")
 
     @permissions.setter
-    def permissions(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]):
+    def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DataSourcePermissionPermissionArgs']]]]):
         pulumi.set(self, "permissions", value)
 
 
@@ -169,10 +169,10 @@ class DataSourcePermission(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict']]]]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]]] = None,
                  __props__=None):
         """
         Manages the entire set of permissions for a datasource. Permissions that aren't specified when applying this resource will be removed.
@@ -240,7 +240,7 @@ class DataSourcePermission(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] datasource_type: The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the datasource to apply permissions to.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
         """
         ...
     @overload
@@ -324,10 +324,10 @@ class DataSourcePermission(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-                 datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict']]]]] = None,
+                 datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -355,10 +355,10 @@ class DataSourcePermission(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            datasource_type: Optional[pulumi.Input[_builtins.str]] = None,
-            datasource_uid: Optional[pulumi.Input[_builtins.str]] = None,
-            org_id: Optional[pulumi.Input[_builtins.str]] = None,
-            permissions: Optional[pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict']]]]] = None) -> 'DataSourcePermission':
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]]] = None) -> 'DataSourcePermission':
         """
         Get an existing DataSourcePermission resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -369,7 +369,7 @@ class DataSourcePermission(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] datasource_type: The plugin type of the datasource (e.g. "prometheus"). If set, skips the lookup of the datasource type from the API.
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the datasource to apply permissions to.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]] permissions: The permission items to add/update. Items that are omitted from the list will be removed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -380,6 +380,20 @@ class DataSourcePermission(pulumi.CustomResource):
         __props__.__dict__["org_id"] = org_id
         __props__.__dict__["permissions"] = permissions
         return DataSourcePermission(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            datasource_type: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource_uid: pulumi.Input[Optional[_builtins.str]] = None,
+            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["datasourceType"] = datasource_type
+        __props__["datasourceUid"] = datasource_uid
+        __props__["orgId"] = org_id
+        __props__["permissions"] = permissions
+        return pulumi.runtime.exists_resource(None, 'grafana:enterprise/dataSourcePermission:DataSourcePermission', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="datasourceType")

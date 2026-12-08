@@ -23,8 +23,8 @@ class ScheduleArgs:
     def __init__(__self__, *,
                  load_test_id: pulumi.Input[_builtins.str],
                  starts: pulumi.Input[_builtins.str],
-                 cron: Optional[pulumi.Input['ScheduleCronArgs']] = None,
-                 recurrence_rule: Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']] = None):
+                 cron: pulumi.Input[Optional['ScheduleCronArgs']] = None,
+                 recurrence_rule: pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']] = None):
         """
         The set of arguments for constructing a Schedule resource.
 
@@ -66,39 +66,39 @@ class ScheduleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def cron(self) -> Optional[pulumi.Input['ScheduleCronArgs']]:
+    def cron(self) -> pulumi.Input[Optional['ScheduleCronArgs']]:
         """
         The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         """
         return pulumi.get(self, "cron")
 
     @cron.setter
-    def cron(self, value: Optional[pulumi.Input['ScheduleCronArgs']]):
+    def cron(self, value: pulumi.Input[Optional['ScheduleCronArgs']]):
         pulumi.set(self, "cron", value)
 
     @_builtins.property
     @pulumi.getter(name="recurrenceRule")
-    def recurrence_rule(self) -> Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']]:
+    def recurrence_rule(self) -> pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']]:
         """
         The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         """
         return pulumi.get(self, "recurrence_rule")
 
     @recurrence_rule.setter
-    def recurrence_rule(self, value: Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']]):
+    def recurrence_rule(self, value: pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']]):
         pulumi.set(self, "recurrence_rule", value)
 
 
 @pulumi.input_type
 class _ScheduleState:
     def __init__(__self__, *,
-                 created_by: Optional[pulumi.Input[_builtins.str]] = None,
-                 cron: Optional[pulumi.Input['ScheduleCronArgs']] = None,
-                 deactivated: Optional[pulumi.Input[_builtins.bool]] = None,
-                 load_test_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 next_run: Optional[pulumi.Input[_builtins.str]] = None,
-                 recurrence_rule: Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']] = None,
-                 starts: Optional[pulumi.Input[_builtins.str]] = None):
+                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 cron: pulumi.Input[Optional['ScheduleCronArgs']] = None,
+                 deactivated: pulumi.Input[Optional[_builtins.bool]] = None,
+                 load_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 next_run: pulumi.Input[Optional[_builtins.str]] = None,
+                 recurrence_rule: pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']] = None,
+                 starts: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Schedule resources.
 
@@ -127,86 +127,86 @@ class _ScheduleState:
 
     @_builtins.property
     @pulumi.getter(name="createdBy")
-    def created_by(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The email of the user who created the schedule.
         """
         return pulumi.get(self, "created_by")
 
     @created_by.setter
-    def created_by(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def created_by(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_by", value)
 
     @_builtins.property
     @pulumi.getter
-    def cron(self) -> Optional[pulumi.Input['ScheduleCronArgs']]:
+    def cron(self) -> pulumi.Input[Optional['ScheduleCronArgs']]:
         """
         The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         """
         return pulumi.get(self, "cron")
 
     @cron.setter
-    def cron(self, value: Optional[pulumi.Input['ScheduleCronArgs']]):
+    def cron(self, value: pulumi.Input[Optional['ScheduleCronArgs']]):
         pulumi.set(self, "cron", value)
 
     @_builtins.property
     @pulumi.getter
-    def deactivated(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def deactivated(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the schedule is deactivated.
         """
         return pulumi.get(self, "deactivated")
 
     @deactivated.setter
-    def deactivated(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def deactivated(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deactivated", value)
 
     @_builtins.property
     @pulumi.getter(name="loadTestId")
-    def load_test_id(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def load_test_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The identifier of the load test to schedule.
         """
         return pulumi.get(self, "load_test_id")
 
     @load_test_id.setter
-    def load_test_id(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def load_test_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "load_test_id", value)
 
     @_builtins.property
     @pulumi.getter(name="nextRun")
-    def next_run(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def next_run(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The next scheduled execution time.
         """
         return pulumi.get(self, "next_run")
 
     @next_run.setter
-    def next_run(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def next_run(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "next_run", value)
 
     @_builtins.property
     @pulumi.getter(name="recurrenceRule")
-    def recurrence_rule(self) -> Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']]:
+    def recurrence_rule(self) -> pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']]:
         """
         The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         """
         return pulumi.get(self, "recurrence_rule")
 
     @recurrence_rule.setter
-    def recurrence_rule(self, value: Optional[pulumi.Input['ScheduleRecurrenceRuleArgs']]):
+    def recurrence_rule(self, value: pulumi.Input[Optional['ScheduleRecurrenceRuleArgs']]):
         pulumi.set(self, "recurrence_rule", value)
 
     @_builtins.property
     @pulumi.getter
-    def starts(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def starts(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The start time for the schedule (RFC3339 format).
         """
         return pulumi.get(self, "starts")
 
     @starts.setter
-    def starts(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def starts(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "starts", value)
 
 
@@ -216,10 +216,10 @@ class Schedule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cron: Optional[pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict']]] = None,
-                 load_test_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 recurrence_rule: Optional[pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict']]] = None,
-                 starts: Optional[pulumi.Input[_builtins.str]] = None,
+                 cron: pulumi.Input[Optional[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']]] = None,
+                 load_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 recurrence_rule: pulumi.Input[Optional[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']]] = None,
+                 starts: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Manages a k6 schedule for automated test execution.
@@ -289,9 +289,9 @@ class Schedule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict']] cron: The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
+        :param pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']] cron: The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         :param pulumi.Input[_builtins.str] load_test_id: The identifier of the load test to schedule.
-        :param pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict']] recurrence_rule: The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
+        :param pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']] recurrence_rule: The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         :param pulumi.Input[_builtins.str] starts: The start time for the schedule (RFC3339 format).
         """
         ...
@@ -381,10 +381,10 @@ class Schedule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 cron: Optional[pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict']]] = None,
-                 load_test_id: Optional[pulumi.Input[_builtins.str]] = None,
-                 recurrence_rule: Optional[pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict']]] = None,
-                 starts: Optional[pulumi.Input[_builtins.str]] = None,
+                 cron: pulumi.Input[Optional[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']]] = None,
+                 load_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 recurrence_rule: pulumi.Input[Optional[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']]] = None,
+                 starts: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -415,13 +415,13 @@ class Schedule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            created_by: Optional[pulumi.Input[_builtins.str]] = None,
-            cron: Optional[pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict']]] = None,
-            deactivated: Optional[pulumi.Input[_builtins.bool]] = None,
-            load_test_id: Optional[pulumi.Input[_builtins.str]] = None,
-            next_run: Optional[pulumi.Input[_builtins.str]] = None,
-            recurrence_rule: Optional[pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict']]] = None,
-            starts: Optional[pulumi.Input[_builtins.str]] = None) -> 'Schedule':
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
+            cron: pulumi.Input[Optional[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']]] = None,
+            deactivated: pulumi.Input[Optional[_builtins.bool]] = None,
+            load_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+            next_run: pulumi.Input[Optional[_builtins.str]] = None,
+            recurrence_rule: pulumi.Input[Optional[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']]] = None,
+            starts: pulumi.Input[Optional[_builtins.str]] = None) -> 'Schedule':
         """
         Get an existing Schedule resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -430,11 +430,11 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] created_by: The email of the user who created the schedule.
-        :param pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict']] cron: The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
+        :param pulumi.Input[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']] cron: The cron schedule to trigger the test periodically. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         :param pulumi.Input[_builtins.bool] deactivated: Whether the schedule is deactivated.
         :param pulumi.Input[_builtins.str] load_test_id: The identifier of the load test to schedule.
         :param pulumi.Input[_builtins.str] next_run: The next scheduled execution time.
-        :param pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict']] recurrence_rule: The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
+        :param pulumi.Input[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']] recurrence_rule: The schedule recurrence settings. If not specified, the test will run only once on the 'starts' date. Only one of `recurrence_rule` and `cron` can be set.
         :param pulumi.Input[_builtins.str] starts: The start time for the schedule (RFC3339 format).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -449,6 +449,26 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["recurrence_rule"] = recurrence_rule
         __props__.__dict__["starts"] = starts
         return Schedule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_by: pulumi.Input[Optional[_builtins.str]] = None,
+            cron: pulumi.Input[Optional[Union['ScheduleCronArgs', 'ScheduleCronArgsDict', 'outputs.ScheduleCron']]] = None,
+            deactivated: pulumi.Input[Optional[_builtins.bool]] = None,
+            load_test_id: pulumi.Input[Optional[_builtins.str]] = None,
+            next_run: pulumi.Input[Optional[_builtins.str]] = None,
+            recurrence_rule: pulumi.Input[Optional[Union['ScheduleRecurrenceRuleArgs', 'ScheduleRecurrenceRuleArgsDict', 'outputs.ScheduleRecurrenceRule']]] = None,
+            starts: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdBy"] = created_by
+        __props__["cron"] = cron
+        __props__["deactivated"] = deactivated
+        __props__["loadTestId"] = load_test_id
+        __props__["nextRun"] = next_run
+        __props__["recurrenceRule"] = recurrence_rule
+        __props__["starts"] = starts
+        return pulumi.runtime.exists_resource(None, 'grafana:k6/schedule:Schedule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="createdBy")

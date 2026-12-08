@@ -123,6 +123,12 @@ func (NotificationsInhibitionRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*notificationsInhibitionRuleState)(nil)).Elem()
 }
 
+// NotificationsInhibitionRuleExists checks whether an existing NotificationsInhibitionRule resource with the given ID exists.
+func NotificationsInhibitionRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *NotificationsInhibitionRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule", id, state, "", opts...)
+}
+
 type notificationsInhibitionRuleArgs struct {
 	// The metadata of the resource.
 	Metadata *NotificationsInhibitionRuleMetadata `pulumi:"metadata"`

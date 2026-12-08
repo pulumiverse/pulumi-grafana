@@ -125,6 +125,17 @@ export class AlertRule extends pulumi.CustomResource {
         return new AlertRule(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing AlertRule resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: AlertRuleState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:alerting/v1beta1/alertRule:AlertRule", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:alerting/v1beta1/alertRule:AlertRule';
 
@@ -188,15 +199,15 @@ export interface AlertRuleState {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleSpec | undefined>;
 }
 
 /**
@@ -206,13 +217,13 @@ export interface AlertRuleArgs {
     /**
      * The metadata of the resource.
      */
-    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleMetadata>;
+    metadata?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleMetadata | undefined>;
     /**
      * Options for applying the resource.
      */
-    options?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleOptions>;
+    options?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleOptions | undefined>;
     /**
      * The spec of the resource.
      */
-    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleSpec>;
+    spec?: pulumi.Input<inputs.alerting.v1beta1.AlertRuleSpec | undefined>;
 }

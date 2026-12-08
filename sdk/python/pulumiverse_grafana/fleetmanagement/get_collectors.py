@@ -27,13 +27,10 @@ class GetCollectorsResult:
     """
     A collection of values returned by getCollectors.
     """
-    def __init__(__self__, collectors=None, id=None):
+    def __init__(__self__, collectors=None):
         if collectors and not isinstance(collectors, list):
             raise TypeError("Expected argument 'collectors' to be a list")
         pulumi.set(__self__, "collectors", collectors)
-        if id and not isinstance(id, str):
-            raise TypeError("Expected argument 'id' to be a str")
-        pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter
@@ -43,14 +40,6 @@ class GetCollectorsResult:
         """
         return pulumi.get(self, "collectors")
 
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The provider-assigned unique ID for this managed resource.
-        """
-        return pulumi.get(self, "id")
-
 
 class AwaitableGetCollectorsResult(GetCollectorsResult):
     # pylint: disable=using-constant-test
@@ -58,8 +47,7 @@ class AwaitableGetCollectorsResult(GetCollectorsResult):
         if False:
             yield self
         return GetCollectorsResult(
-            collectors=self.collectors,
-            id=self.id)
+            collectors=self.collectors)
 
 
 def get_collectors(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCollectorsResult:
@@ -80,7 +68,7 @@ def get_collectors(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetC
     import pulumi
     import pulumi_grafana as grafana
 
-    test = grafana.fleetManagement.get_collectors()
+    test = grafana.fleetmanagement.get_collectors()
     ```
     """
     __args__ = dict()
@@ -88,8 +76,7 @@ def get_collectors(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetC
     __ret__ = pulumi.runtime.invoke('grafana:fleetManagement/getCollectors:getCollectors', __args__, opts=opts, typ=GetCollectorsResult).value
 
     return AwaitableGetCollectorsResult(
-        collectors=pulumi.get(__ret__, 'collectors'),
-        id=pulumi.get(__ret__, 'id'))
+        collectors=pulumi.get(__ret__, 'collectors'))
 def get_collectors_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCollectorsResult]:
     """
     Represents a list of Grafana Fleet Management collectors.
@@ -108,12 +95,11 @@ def get_collectors_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.Invo
     import pulumi
     import pulumi_grafana as grafana
 
-    test = grafana.fleetManagement.get_collectors()
+    test = grafana.fleetmanagement.get_collectors()
     ```
     """
     __args__ = dict()
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('grafana:fleetManagement/getCollectors:getCollectors', __args__, opts=opts, typ=GetCollectorsResult)
     return __ret__.apply(lambda __response__: GetCollectorsResult(
-        collectors=pulumi.get(__response__, 'collectors'),
-        id=pulumi.get(__response__, 'id')))
+        collectors=pulumi.get(__response__, 'collectors')))

@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  * const myTeam = grafana.oss.getTeam({
  *     name: "my team",
  * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.onCall.getTeam({
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
  *     name: myTeam.name,
  * }));
  * const test_acc_outgoingWebhook = new grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook", {
@@ -51,6 +51,17 @@ export class OutgoingWebhook extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: OutgoingWebhookState, opts?: pulumi.CustomResourceOptions): OutgoingWebhook {
         return new OutgoingWebhook(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing OutgoingWebhook resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: OutgoingWebhookState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/outgoingWebhook:OutgoingWebhook", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -188,63 +199,63 @@ export interface OutgoingWebhookState {
     /**
      * The auth data of the webhook. Used in Authorization header instead of user/password auth.
      */
-    authorizationHeader?: pulumi.Input<string>;
+    authorizationHeader?: pulumi.Input<string | undefined>;
     /**
      * The data of the webhook.
      */
-    data?: pulumi.Input<string>;
+    data?: pulumi.Input<string | undefined>;
     /**
      * Toggle to send the entire webhook payload instead of using the values in the Data field.
      */
-    forwardWholePayload?: pulumi.Input<boolean>;
+    forwardWholePayload?: pulumi.Input<boolean | undefined>;
     /**
      * Headers to add to the outgoing webhook request.
      */
-    headers?: pulumi.Input<string>;
+    headers?: pulumi.Input<string | undefined>;
     /**
      * The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
      */
-    httpMethod?: pulumi.Input<string>;
+    httpMethod?: pulumi.Input<string | undefined>;
     /**
      * Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
      */
-    integrationFilters?: pulumi.Input<pulumi.Input<string>[]>;
+    integrationFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
      */
-    isWebhookEnabled?: pulumi.Input<boolean>;
+    isWebhookEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the outgoing webhook.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The auth data of the webhook. Used for Basic authentication
      */
-    password?: pulumi.Input<string>;
+    password?: pulumi.Input<string | undefined>;
     /**
      * The preset of the outgoing webhook. Possible values are: `simpleWebhook`, `advancedWebhook`, `grafanaSift`, `grafanaAssistant`, `incidentWebhook`. If no preset is set, the default preset is `advancedWebhook`.
      */
-    preset?: pulumi.Input<string>;
+    preset?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * A template used to dynamically determine whether the webhook should execute based on the content of the payload.
      */
-    triggerTemplate?: pulumi.Input<string>;
+    triggerTemplate?: pulumi.Input<string | undefined>;
     /**
      * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
      */
-    triggerType?: pulumi.Input<string>;
+    triggerType?: pulumi.Input<string | undefined>;
     /**
      * The webhook URL. Required when not using a preset that controls this field.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * Username to use when making the outgoing webhook request.
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -254,61 +265,61 @@ export interface OutgoingWebhookArgs {
     /**
      * The auth data of the webhook. Used in Authorization header instead of user/password auth.
      */
-    authorizationHeader?: pulumi.Input<string>;
+    authorizationHeader?: pulumi.Input<string | undefined>;
     /**
      * The data of the webhook.
      */
-    data?: pulumi.Input<string>;
+    data?: pulumi.Input<string | undefined>;
     /**
      * Toggle to send the entire webhook payload instead of using the values in the Data field.
      */
-    forwardWholePayload?: pulumi.Input<boolean>;
+    forwardWholePayload?: pulumi.Input<boolean | undefined>;
     /**
      * Headers to add to the outgoing webhook request.
      */
-    headers?: pulumi.Input<string>;
+    headers?: pulumi.Input<string | undefined>;
     /**
      * The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
      */
-    httpMethod?: pulumi.Input<string>;
+    httpMethod?: pulumi.Input<string | undefined>;
     /**
      * Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
      */
-    integrationFilters?: pulumi.Input<pulumi.Input<string>[]>;
+    integrationFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
      */
-    isWebhookEnabled?: pulumi.Input<boolean>;
+    isWebhookEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the outgoing webhook.
      */
-    name?: pulumi.Input<string>;
+    name?: pulumi.Input<string | undefined>;
     /**
      * The auth data of the webhook. Used for Basic authentication
      */
-    password?: pulumi.Input<string>;
+    password?: pulumi.Input<string | undefined>;
     /**
      * The preset of the outgoing webhook. Possible values are: `simpleWebhook`, `advancedWebhook`, `grafanaSift`, `grafanaAssistant`, `incidentWebhook`. If no preset is set, the default preset is `advancedWebhook`.
      */
-    preset?: pulumi.Input<string>;
+    preset?: pulumi.Input<string | undefined>;
     /**
      * The ID of the OnCall team (using the `grafana.onCall.getTeam` datasource).
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * A template used to dynamically determine whether the webhook should execute based on the content of the payload.
      */
-    triggerTemplate?: pulumi.Input<string>;
+    triggerTemplate?: pulumi.Input<string | undefined>;
     /**
      * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
      */
-    triggerType?: pulumi.Input<string>;
+    triggerType?: pulumi.Input<string | undefined>;
     /**
      * The webhook URL. Required when not using a preset that controls this field.
      */
-    url?: pulumi.Input<string>;
+    url?: pulumi.Input<string | undefined>;
     /**
      * Username to use when making the outgoing webhook request.
      */
-    user?: pulumi.Input<string>;
+    user?: pulumi.Input<string | undefined>;
 }

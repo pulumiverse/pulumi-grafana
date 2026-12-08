@@ -45,6 +45,17 @@ export class WatcherCalibration extends pulumi.CustomResource {
         return new WatcherCalibration(name, <any>state, { ...opts, id: id });
     }
 
+    /**
+     * Check whether an existing WatcherCalibration resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: WatcherCalibrationState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:assistant/watcherCalibration:WatcherCalibration", id, <any>state || {}, { ...opts }, undefined);
+    }
+
     /** @internal */
     public static readonly __pulumiType = 'grafana:assistant/watcherCalibration:WatcherCalibration';
 
@@ -127,27 +138,27 @@ export interface WatcherCalibrationState {
     /**
      * Machine-readable calibration failure reason, when available.
      */
-    failureReason?: pulumi.Input<string>;
+    failureReason?: pulumi.Input<string | undefined>;
     /**
      * Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.
      */
-    started?: pulumi.Input<boolean>;
+    started?: pulumi.Input<boolean | undefined>;
     /**
      * Most recently observed calibration status.
      */
-    status?: pulumi.Input<string>;
+    status?: pulumi.Input<string | undefined>;
     /**
      * Requester-visible failure summary. May be empty when the agent did not produce a closing message.
      */
-    summary?: pulumi.Input<string>;
+    summary?: pulumi.Input<string | undefined>;
     /**
      * Maximum time to wait for initial calibration. A timeout leaves the Watcher and its attempt intact; reapply to resume observation.
      */
-    timeoutSeconds?: pulumi.Input<number>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
     /**
      * ID of the Watcher to calibrate. Import uses the same ID.
      */
-    watcherId?: pulumi.Input<string>;
+    watcherId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -157,11 +168,11 @@ export interface WatcherCalibrationArgs {
     /**
      * Explicit activation intent. Defaults to false. A false-to-true edit starts monitoring; a true-to-false edit pauses it. External pauses are respected: refresh and unrelated edits never resume monitoring. To resume intentionally, apply false then true.
      */
-    started?: pulumi.Input<boolean>;
+    started?: pulumi.Input<boolean | undefined>;
     /**
      * Maximum time to wait for initial calibration. A timeout leaves the Watcher and its attempt intact; reapply to resume observation.
      */
-    timeoutSeconds?: pulumi.Input<number>;
+    timeoutSeconds?: pulumi.Input<number | undefined>;
     /**
      * ID of the Watcher to calibrate. Import uses the same ID.
      */

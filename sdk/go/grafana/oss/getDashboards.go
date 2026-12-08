@@ -59,7 +59,7 @@ import (
 // dataSourceDashboards1, err := oss.NewDashboard(ctx, "data_source_dashboards1", &oss.DashboardArgs{
 // OrgId: test.ID(),
 // Folder: dataSourceDashboards.ID(),
-// ConfigJson: pulumi.String(pulumi.String(json0)),
+// ConfigJson: pulumi.String(json0),
 // })
 // if err != nil {
 // return err
@@ -77,56 +77,47 @@ import (
 // json1 := string(tmpJSON1)
 // _, err = oss.NewDashboard(ctx, "data_source_dashboards2", &oss.DashboardArgs{
 // OrgId: test.ID(),
-// ConfigJson: pulumi.String(pulumi.String(json1)),
+// ConfigJson: pulumi.String(json1),
 // })
 // if err != nil {
 // return err
 // }
-// _ = pulumi.All(test.ID(),std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
+// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
+// OrgId: test.ID(),
+// Tags: pulumi.StringArray(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
 // Input: dataSourceDashboards1.ConfigJson,
-// }, nil)).ApplyT(func(_args []interface{}) (oss.GetDashboardsResult, error) {
-// id := _args[0].(string)
-// invoke := _args[1].(std.JsondecodeResult)
-// return oss.GetDashboardsResult(interface{}(oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
-// OrgId: pulumi.StringRef(pulumi.StringRef(id)),
-// Tags: []string(invoke.Result.Tags),
-// }, nil))), nil
-// }).(oss.GetDashboardsResultOutput)
-// _ = pulumi.All(test.ID(),dataSourceDashboards1.Folder).ApplyT(func(_args []interface{}) (oss.GetDashboardsResult, error) {
-// id := _args[0].(string)
-// folder := _args[1].(*string)
-// return oss.GetDashboardsResult(interface{}(oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
-// OrgId: pulumi.StringRef(pulumi.StringRef(id)),
-// FolderUids: interface{}{
-// folder,
+// }, nil).ApplyT(func(invoke std.JsondecodeResult) (*interface{}, error) {
+// val := invoke.Result.Tags
+// return &val, nil
+// }).(pulumi.Interface{}PtrOutput)),
+// }, nil);
+// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
+// OrgId: test.ID(),
+// FolderUids: pulumi.StringArray{
+// dataSourceDashboards1.Folder,
 // },
-// }, nil))), nil
-// }).(oss.GetDashboardsResultOutput)
-// _ = pulumi.All(test.ID(),dataSourceDashboards1.Folder,std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
+// }, nil);
+// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
+// OrgId: test.ID(),
+// FolderUids: pulumi.StringArray{
+// dataSourceDashboards1.Folder,
+// },
+// Tags: pulumi.StringArray(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
 // Input: dataSourceDashboards1.ConfigJson,
-// }, nil)).ApplyT(func(_args []interface{}) (oss.GetDashboardsResult, error) {
-// id := _args[0].(string)
-// folder := _args[1].(*string)
-// invoke := _args[2].(std.JsondecodeResult)
-// return oss.GetDashboardsResult(interface{}(oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
-// OrgId: pulumi.StringRef(pulumi.StringRef(id)),
-// FolderUids: interface{}{
-// folder,
-// },
-// Tags: []string(invoke.Result.Tags),
-// }, nil))), nil
-// }).(oss.GetDashboardsResultOutput)
+// }, nil).ApplyT(func(invoke std.JsondecodeResult) (*interface{}, error) {
+// val := invoke.Result.Tags
+// return &val, nil
+// }).(pulumi.Interface{}PtrOutput)),
+// }, nil);
 // // use depends_on to wait for dashboard resource to be created before searching
 // _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
 // OrgId: test.ID(),
 // }, nil);
 // // get only one result
-// _ = test.ID().ApplyT(func(id string) (oss.GetDashboardsResult, error) {
-// return oss.GetDashboardsResult(interface{}(oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
-// OrgId: pulumi.StringRef(pulumi.StringRef(id)),
-// Limit: pulumi.IntRef(pulumi.IntRef(int(1))),
-// }, nil))), nil
-// }).(oss.GetDashboardsResultOutput)
+// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
+// OrgId: test.ID(),
+// Limit: pulumi.Int(1),
+// }, nil);
 // // The dashboards are not in the default org so this should return an empty list
 // _, err = oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
 // }, nil);
@@ -175,12 +166,8 @@ type GetDashboardsResult struct {
 }
 
 func GetDashboardsOutput(ctx *pulumi.Context, args GetDashboardsOutputArgs, opts ...pulumi.InvokeOption) GetDashboardsResultOutput {
-	return pulumi.ToOutputWithContext(ctx.Context(), args).
-		ApplyT(func(v interface{}) (GetDashboardsResultOutput, error) {
-			args := v.(GetDashboardsArgs)
-			options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-			return ctx.InvokeOutput("grafana:oss/getDashboards:getDashboards", args, GetDashboardsResultOutput{}, options).(GetDashboardsResultOutput), nil
-		}).(GetDashboardsResultOutput)
+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
+	return ctx.InvokeOutput("grafana:oss/getDashboards:getDashboards", args, GetDashboardsResultOutput{}, options).(GetDashboardsResultOutput)
 }
 
 // A collection of arguments for invoking getDashboards.

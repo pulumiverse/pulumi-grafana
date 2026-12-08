@@ -72,27 +72,27 @@ class PlaylistMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -101,12 +101,12 @@ class PlaylistMetadataArgsDict(TypedDict):
 class PlaylistMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -144,83 +144,83 @@ class PlaylistMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class PlaylistOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -228,8 +228,8 @@ class PlaylistOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class PlaylistOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -241,26 +241,26 @@ class PlaylistOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
@@ -273,7 +273,7 @@ class PlaylistSpecArgsDict(TypedDict):
     """
     The title of the playlist.
     """
-    interval: NotRequired[pulumi.Input[_builtins.str]]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The interval of the playlist.
     """
@@ -283,7 +283,7 @@ class PlaylistSpecArgs:
     def __init__(__self__, *,
                  items: pulumi.Input[Sequence[pulumi.Input['PlaylistSpecItemArgs']]],
                  title: pulumi.Input[_builtins.str],
-                 interval: Optional[pulumi.Input[_builtins.str]] = None):
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['PlaylistSpecItemArgs']]] items: The items of the playlist.
         :param pulumi.Input[_builtins.str] title: The title of the playlist.
@@ -320,14 +320,14 @@ class PlaylistSpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The interval of the playlist.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "interval", value)
 
 
@@ -367,27 +367,27 @@ class ProvisioningConnectionMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -396,12 +396,12 @@ class ProvisioningConnectionMetadataArgsDict(TypedDict):
 class ProvisioningConnectionMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -439,83 +439,83 @@ class ProvisioningConnectionMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class ProvisioningConnectionOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -523,8 +523,8 @@ class ProvisioningConnectionOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningConnectionOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -536,36 +536,36 @@ class ProvisioningConnectionOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
 class ProvisioningConnectionSecureArgsDict(TypedDict):
-    private_key: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    private_key: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     Private key for GitHub App authentication.
     """
-    token: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    token: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     Access token.
@@ -574,8 +574,8 @@ class ProvisioningConnectionSecureArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningConnectionSecureArgs:
     def __init__(__self__, *,
-                 private_key: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 token: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 private_key: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 token: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] private_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Private key for GitHub App authentication.
@@ -589,7 +589,7 @@ class ProvisioningConnectionSecureArgs:
 
     @_builtins.property
     @pulumi.getter(name="privateKey")
-    def private_key(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def private_key(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         Private key for GitHub App authentication.
@@ -597,12 +597,12 @@ class ProvisioningConnectionSecureArgs:
         return pulumi.get(self, "private_key")
 
     @private_key.setter
-    def private_key(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def private_key(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "private_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def token(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         Access token.
@@ -610,7 +610,7 @@ class ProvisioningConnectionSecureArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def token(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "token", value)
 
 
@@ -623,15 +623,15 @@ class ProvisioningConnectionSpecArgsDict(TypedDict):
     """
     Connection provider type.
     """
-    description: NotRequired[pulumi.Input[_builtins.str]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Connection description.
     """
-    github: NotRequired[pulumi.Input['ProvisioningConnectionSpecGithubArgsDict']]
+    github: NotRequired[pulumi.Input[Optional['ProvisioningConnectionSpecGithubArgsDict']]]
     """
     GitHub App configuration.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Provider URL.
     """
@@ -641,9 +641,9 @@ class ProvisioningConnectionSpecArgs:
     def __init__(__self__, *,
                  title: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 github: Optional[pulumi.Input['ProvisioningConnectionSpecGithubArgs']] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 github: pulumi.Input[Optional['ProvisioningConnectionSpecGithubArgs']] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] title: Display name shown in the UI.
         :param pulumi.Input[_builtins.str] type: Connection provider type.
@@ -686,38 +686,38 @@ class ProvisioningConnectionSpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Connection description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional[pulumi.Input['ProvisioningConnectionSpecGithubArgs']]:
+    def github(self) -> pulumi.Input[Optional['ProvisioningConnectionSpecGithubArgs']]:
         """
         GitHub App configuration.
         """
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional[pulumi.Input['ProvisioningConnectionSpecGithubArgs']]):
+    def github(self, value: pulumi.Input[Optional['ProvisioningConnectionSpecGithubArgs']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Provider URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
@@ -773,27 +773,27 @@ class ProvisioningRepositoryMetadataArgsDict(TypedDict):
     """
     The unique identifier of the resource.
     """
-    annotations: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations of the resource.
     """
-    folder_uid: NotRequired[pulumi.Input[_builtins.str]]
+    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
     """
-    org_id: NotRequired[pulumi.Input[_builtins.int]]
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full URL of the resource.
     """
-    uuid: NotRequired[pulumi.Input[_builtins.str]]
+    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The globally unique identifier of a resource, used by the API for tracking.
     """
-    version: NotRequired[pulumi.Input[_builtins.str]]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the resource.
     """
@@ -802,12 +802,12 @@ class ProvisioningRepositoryMetadataArgsDict(TypedDict):
 class ProvisioningRepositoryMetadataArgs:
     def __init__(__self__, *,
                  uid: pulumi.Input[_builtins.str],
-                 annotations: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: Optional[pulumi.Input[_builtins.str]] = None,
-                 org_id: Optional[pulumi.Input[_builtins.int]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None,
-                 uuid: Optional[pulumi.Input[_builtins.str]] = None,
-                 version: Optional[pulumi.Input[_builtins.str]] = None):
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
@@ -845,83 +845,83 @@ class ProvisioningRepositoryMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations of the resource.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
         """
         return pulumi.get(self, "folder_uid")
 
     @folder_uid.setter
-    def folder_uid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "folder_uid", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
-    def org_id(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
     @org_id.setter
-    def org_id(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full URL of the resource.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def uuid(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The globally unique identifier of a resource, used by the API for tracking.
         """
         return pulumi.get(self, "uuid")
 
     @uuid.setter
-    def uuid(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uuid", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The version of the resource.
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class ProvisioningRepositoryOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[_builtins.str]]
+    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
-    overwrite: NotRequired[pulumi.Input[_builtins.bool]]
+    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
     """
@@ -929,8 +929,8 @@ class ProvisioningRepositoryOptionsArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositoryOptionsArgs:
     def __init__(__self__, *,
-                 manager_identity: Optional[pulumi.Input[_builtins.str]] = None,
-                 overwrite: Optional[pulumi.Input[_builtins.bool]] = None):
+                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
+                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
@@ -942,41 +942,41 @@ class ProvisioningRepositoryOptionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
     @manager_identity.setter
-    def manager_identity(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "manager_identity", value)
 
     @_builtins.property
     @pulumi.getter
-    def overwrite(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         return pulumi.get(self, "overwrite")
 
     @overwrite.setter
-    def overwrite(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "overwrite", value)
 
 
 class ProvisioningRepositorySecureArgsDict(TypedDict):
-    commit_signing_key: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    commit_signing_key: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     Private key used to sign commits the repository writes back. The format is selected by `spec.commit.signing_method`.
     """
-    token: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    token: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     Token for repository authentication.
     """
-    webhook_secret: NotRequired[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]
+    webhook_secret: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
     Webhook secret.
@@ -985,9 +985,9 @@ class ProvisioningRepositorySecureArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySecureArgs:
     def __init__(__self__, *,
-                 commit_signing_key: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 token: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 webhook_secret: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 commit_signing_key: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 token: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 webhook_secret: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] commit_signing_key: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Private key used to sign commits the repository writes back. The format is selected by `spec.commit.signing_method`.
@@ -1005,7 +1005,7 @@ class ProvisioningRepositorySecureArgs:
 
     @_builtins.property
     @pulumi.getter(name="commitSigningKey")
-    def commit_signing_key(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def commit_signing_key(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         Private key used to sign commits the repository writes back. The format is selected by `spec.commit.signing_method`.
@@ -1013,12 +1013,12 @@ class ProvisioningRepositorySecureArgs:
         return pulumi.get(self, "commit_signing_key")
 
     @commit_signing_key.setter
-    def commit_signing_key(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def commit_signing_key(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "commit_signing_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def token(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         Token for repository authentication.
@@ -1026,12 +1026,12 @@ class ProvisioningRepositorySecureArgs:
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def token(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter(name="webhookSecret")
-    def webhook_secret(self) -> Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def webhook_secret(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
         Webhook secret.
@@ -1039,7 +1039,7 @@ class ProvisioningRepositorySecureArgs:
         return pulumi.get(self, "webhook_secret")
 
     @webhook_secret.setter
-    def webhook_secret(self, value: Optional[pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def webhook_secret(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "webhook_secret", value)
 
 
@@ -1052,59 +1052,59 @@ class ProvisioningRepositorySpecArgsDict(TypedDict):
     """
     Repository provider type: local, github, githubEnterprise, git, bitbucket, or gitlab.
     """
-    bitbucket: NotRequired[pulumi.Input['ProvisioningRepositorySpecBitbucketArgsDict']]
+    bitbucket: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecBitbucketArgsDict']]]
     """
     Bitbucket repository configuration.
     """
-    branch: NotRequired[pulumi.Input['ProvisioningRepositorySpecBranchArgsDict']]
+    branch: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecBranchArgsDict']]]
     """
     Branch naming options for the branch workflow.
     """
-    commit: NotRequired[pulumi.Input['ProvisioningRepositorySpecCommitArgsDict']]
+    commit: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecCommitArgsDict']]]
     """
     Commit message and signing options.
     """
-    connection: NotRequired[pulumi.Input['ProvisioningRepositorySpecConnectionArgsDict']]
+    connection: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecConnectionArgsDict']]]
     """
     Connection resource reference.
     """
-    description: NotRequired[pulumi.Input[_builtins.str]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository description.
     """
-    git: NotRequired[pulumi.Input['ProvisioningRepositorySpecGitArgsDict']]
+    git: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecGitArgsDict']]]
     """
     Generic git repository configuration.
     """
-    github: NotRequired[pulumi.Input['ProvisioningRepositorySpecGithubArgsDict']]
+    github: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecGithubArgsDict']]]
     """
     GitHub repository configuration.
     """
-    github_enterprise: NotRequired[pulumi.Input['ProvisioningRepositorySpecGithubEnterpriseArgsDict']]
+    github_enterprise: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecGithubEnterpriseArgsDict']]]
     """
     GitHub Enterprise Server repository configuration.
     """
-    gitlab: NotRequired[pulumi.Input['ProvisioningRepositorySpecGitlabArgsDict']]
+    gitlab: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecGitlabArgsDict']]]
     """
     GitLab repository configuration.
     """
-    local: NotRequired[pulumi.Input['ProvisioningRepositorySpecLocalArgsDict']]
+    local: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecLocalArgsDict']]]
     """
     Local filesystem repository configuration.
     """
-    pull_request: NotRequired[pulumi.Input['ProvisioningRepositorySpecPullRequestArgsDict']]
+    pull_request: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecPullRequestArgsDict']]]
     """
     Pull request options for the branch workflow.
     """
-    sync: NotRequired[pulumi.Input['ProvisioningRepositorySpecSyncArgsDict']]
+    sync: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecSyncArgsDict']]]
     """
     Sync configuration.
     """
-    webhook: NotRequired[pulumi.Input['ProvisioningRepositorySpecWebhookArgsDict']]
+    webhook: NotRequired[pulumi.Input[Optional['ProvisioningRepositorySpecWebhookArgsDict']]]
     """
     Webhook delivery configuration.
     """
-    workflows: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    workflows: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Allowed change workflows: write, branch.
     """
@@ -1114,20 +1114,20 @@ class ProvisioningRepositorySpecArgs:
     def __init__(__self__, *,
                  title: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 bitbucket: Optional[pulumi.Input['ProvisioningRepositorySpecBitbucketArgs']] = None,
-                 branch: Optional[pulumi.Input['ProvisioningRepositorySpecBranchArgs']] = None,
-                 commit: Optional[pulumi.Input['ProvisioningRepositorySpecCommitArgs']] = None,
-                 connection: Optional[pulumi.Input['ProvisioningRepositorySpecConnectionArgs']] = None,
-                 description: Optional[pulumi.Input[_builtins.str]] = None,
-                 git: Optional[pulumi.Input['ProvisioningRepositorySpecGitArgs']] = None,
-                 github: Optional[pulumi.Input['ProvisioningRepositorySpecGithubArgs']] = None,
-                 github_enterprise: Optional[pulumi.Input['ProvisioningRepositorySpecGithubEnterpriseArgs']] = None,
-                 gitlab: Optional[pulumi.Input['ProvisioningRepositorySpecGitlabArgs']] = None,
-                 local: Optional[pulumi.Input['ProvisioningRepositorySpecLocalArgs']] = None,
-                 pull_request: Optional[pulumi.Input['ProvisioningRepositorySpecPullRequestArgs']] = None,
-                 sync: Optional[pulumi.Input['ProvisioningRepositorySpecSyncArgs']] = None,
-                 webhook: Optional[pulumi.Input['ProvisioningRepositorySpecWebhookArgs']] = None,
-                 workflows: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 bitbucket: pulumi.Input[Optional['ProvisioningRepositorySpecBitbucketArgs']] = None,
+                 branch: pulumi.Input[Optional['ProvisioningRepositorySpecBranchArgs']] = None,
+                 commit: pulumi.Input[Optional['ProvisioningRepositorySpecCommitArgs']] = None,
+                 connection: pulumi.Input[Optional['ProvisioningRepositorySpecConnectionArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 git: pulumi.Input[Optional['ProvisioningRepositorySpecGitArgs']] = None,
+                 github: pulumi.Input[Optional['ProvisioningRepositorySpecGithubArgs']] = None,
+                 github_enterprise: pulumi.Input[Optional['ProvisioningRepositorySpecGithubEnterpriseArgs']] = None,
+                 gitlab: pulumi.Input[Optional['ProvisioningRepositorySpecGitlabArgs']] = None,
+                 local: pulumi.Input[Optional['ProvisioningRepositorySpecLocalArgs']] = None,
+                 pull_request: pulumi.Input[Optional['ProvisioningRepositorySpecPullRequestArgs']] = None,
+                 sync: pulumi.Input[Optional['ProvisioningRepositorySpecSyncArgs']] = None,
+                 webhook: pulumi.Input[Optional['ProvisioningRepositorySpecWebhookArgs']] = None,
+                 workflows: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] title: Display name shown in the UI.
         :param pulumi.Input[_builtins.str] type: Repository provider type: local, github, githubEnterprise, git, bitbucket, or gitlab.
@@ -1203,187 +1203,187 @@ class ProvisioningRepositorySpecArgs:
 
     @_builtins.property
     @pulumi.getter
-    def bitbucket(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecBitbucketArgs']]:
+    def bitbucket(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecBitbucketArgs']]:
         """
         Bitbucket repository configuration.
         """
         return pulumi.get(self, "bitbucket")
 
     @bitbucket.setter
-    def bitbucket(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecBitbucketArgs']]):
+    def bitbucket(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecBitbucketArgs']]):
         pulumi.set(self, "bitbucket", value)
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecBranchArgs']]:
+    def branch(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecBranchArgs']]:
         """
         Branch naming options for the branch workflow.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecBranchArgs']]):
+    def branch(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecBranchArgs']]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter
-    def commit(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecCommitArgs']]:
+    def commit(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecCommitArgs']]:
         """
         Commit message and signing options.
         """
         return pulumi.get(self, "commit")
 
     @commit.setter
-    def commit(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecCommitArgs']]):
+    def commit(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecCommitArgs']]):
         pulumi.set(self, "commit", value)
 
     @_builtins.property
     @pulumi.getter
-    def connection(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecConnectionArgs']]:
+    def connection(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecConnectionArgs']]:
         """
         Connection resource reference.
         """
         return pulumi.get(self, "connection")
 
     @connection.setter
-    def connection(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecConnectionArgs']]):
+    def connection(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecConnectionArgs']]):
         pulumi.set(self, "connection", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def git(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecGitArgs']]:
+    def git(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecGitArgs']]:
         """
         Generic git repository configuration.
         """
         return pulumi.get(self, "git")
 
     @git.setter
-    def git(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecGitArgs']]):
+    def git(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecGitArgs']]):
         pulumi.set(self, "git", value)
 
     @_builtins.property
     @pulumi.getter
-    def github(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecGithubArgs']]:
+    def github(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecGithubArgs']]:
         """
         GitHub repository configuration.
         """
         return pulumi.get(self, "github")
 
     @github.setter
-    def github(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecGithubArgs']]):
+    def github(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecGithubArgs']]):
         pulumi.set(self, "github", value)
 
     @_builtins.property
     @pulumi.getter(name="githubEnterprise")
-    def github_enterprise(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecGithubEnterpriseArgs']]:
+    def github_enterprise(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecGithubEnterpriseArgs']]:
         """
         GitHub Enterprise Server repository configuration.
         """
         return pulumi.get(self, "github_enterprise")
 
     @github_enterprise.setter
-    def github_enterprise(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecGithubEnterpriseArgs']]):
+    def github_enterprise(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecGithubEnterpriseArgs']]):
         pulumi.set(self, "github_enterprise", value)
 
     @_builtins.property
     @pulumi.getter
-    def gitlab(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecGitlabArgs']]:
+    def gitlab(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecGitlabArgs']]:
         """
         GitLab repository configuration.
         """
         return pulumi.get(self, "gitlab")
 
     @gitlab.setter
-    def gitlab(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecGitlabArgs']]):
+    def gitlab(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecGitlabArgs']]):
         pulumi.set(self, "gitlab", value)
 
     @_builtins.property
     @pulumi.getter
-    def local(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecLocalArgs']]:
+    def local(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecLocalArgs']]:
         """
         Local filesystem repository configuration.
         """
         return pulumi.get(self, "local")
 
     @local.setter
-    def local(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecLocalArgs']]):
+    def local(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecLocalArgs']]):
         pulumi.set(self, "local", value)
 
     @_builtins.property
     @pulumi.getter(name="pullRequest")
-    def pull_request(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecPullRequestArgs']]:
+    def pull_request(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecPullRequestArgs']]:
         """
         Pull request options for the branch workflow.
         """
         return pulumi.get(self, "pull_request")
 
     @pull_request.setter
-    def pull_request(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecPullRequestArgs']]):
+    def pull_request(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecPullRequestArgs']]):
         pulumi.set(self, "pull_request", value)
 
     @_builtins.property
     @pulumi.getter
-    def sync(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecSyncArgs']]:
+    def sync(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecSyncArgs']]:
         """
         Sync configuration.
         """
         return pulumi.get(self, "sync")
 
     @sync.setter
-    def sync(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecSyncArgs']]):
+    def sync(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecSyncArgs']]):
         pulumi.set(self, "sync", value)
 
     @_builtins.property
     @pulumi.getter
-    def webhook(self) -> Optional[pulumi.Input['ProvisioningRepositorySpecWebhookArgs']]:
+    def webhook(self) -> pulumi.Input[Optional['ProvisioningRepositorySpecWebhookArgs']]:
         """
         Webhook delivery configuration.
         """
         return pulumi.get(self, "webhook")
 
     @webhook.setter
-    def webhook(self, value: Optional[pulumi.Input['ProvisioningRepositorySpecWebhookArgs']]):
+    def webhook(self, value: pulumi.Input[Optional['ProvisioningRepositorySpecWebhookArgs']]):
         pulumi.set(self, "webhook", value)
 
     @_builtins.property
     @pulumi.getter
-    def workflows(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def workflows(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Allowed change workflows: write, branch.
         """
         return pulumi.get(self, "workflows")
 
     @workflows.setter
-    def workflows(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def workflows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "workflows", value)
 
 
 class ProvisioningRepositorySpecBitbucketArgsDict(TypedDict):
-    branch: NotRequired[pulumi.Input[_builtins.str]]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Branch to sync.
     """
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional subdirectory path.
     """
-    token_user: NotRequired[pulumi.Input[_builtins.str]]
+    token_user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username for PAT auth.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository URL.
     """
@@ -1391,10 +1391,10 @@ class ProvisioningRepositorySpecBitbucketArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecBitbucketArgs:
     def __init__(__self__, *,
-                 branch: Optional[pulumi.Input[_builtins.str]] = None,
-                 path: Optional[pulumi.Input[_builtins.str]] = None,
-                 token_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] branch: Branch to sync.
         :param pulumi.Input[_builtins.str] path: Optional subdirectory path.
@@ -1412,59 +1412,59 @@ class ProvisioningRepositorySpecBitbucketArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Branch to sync.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional subdirectory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenUser")
-    def token_user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for PAT auth.
         """
         return pulumi.get(self, "token_user")
 
     @token_user.setter
-    def token_user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token_user", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class ProvisioningRepositorySpecBranchArgsDict(TypedDict):
-    enforce_template: NotRequired[pulumi.Input[_builtins.bool]]
+    enforce_template: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, the branch name field in Save drawers is read-only.
     """
-    name_template: NotRequired[pulumi.Input[_builtins.str]]
+    name_template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for the branch name created in the branch workflow.
     """
@@ -1472,8 +1472,8 @@ class ProvisioningRepositorySpecBranchArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecBranchArgs:
     def __init__(__self__, *,
-                 enforce_template: Optional[pulumi.Input[_builtins.bool]] = None,
-                 name_template: Optional[pulumi.Input[_builtins.str]] = None):
+                 enforce_template: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name_template: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enforce_template: When true, the branch name field in Save drawers is read-only.
         :param pulumi.Input[_builtins.str] name_template: Template for the branch name created in the branch workflow.
@@ -1485,51 +1485,51 @@ class ProvisioningRepositorySpecBranchArgs:
 
     @_builtins.property
     @pulumi.getter(name="enforceTemplate")
-    def enforce_template(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enforce_template(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, the branch name field in Save drawers is read-only.
         """
         return pulumi.get(self, "enforce_template")
 
     @enforce_template.setter
-    def enforce_template(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enforce_template(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enforce_template", value)
 
     @_builtins.property
     @pulumi.getter(name="nameTemplate")
-    def name_template(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for the branch name created in the branch workflow.
         """
         return pulumi.get(self, "name_template")
 
     @name_template.setter
-    def name_template(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name_template", value)
 
 
 class ProvisioningRepositorySpecCommitArgsDict(TypedDict):
-    enforce_template: NotRequired[pulumi.Input[_builtins.bool]]
+    enforce_template: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, the commit message field in Save drawers is pre-filled from the template and rendered read-only.
     """
-    signer_email: NotRequired[pulumi.Input[_builtins.str]]
+    signer_email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Email used as the commit signer. Defaults to "noreply@grafana.com" when empty.
     """
-    signer_name: NotRequired[pulumi.Input[_builtins.str]]
+    signer_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name used as the commit signer. Defaults to "Grafana" when empty.
     """
-    signing_method: NotRequired[pulumi.Input[_builtins.str]]
+    signing_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Method used to sign commits with the key in `secure.commit_signing_key`: gpg, ssh, or smime. When empty, commits are not signed.
     """
-    single_resource_message_template: NotRequired[pulumi.Input[_builtins.str]]
+    single_resource_message_template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for commit messages produced by single-resource UI operations.
     """
-    smime_certificate: NotRequired[pulumi.Input[_builtins.str]]
+    smime_certificate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     PEM-encoded X.509 certificate paired with `secure.commit_signing_key` when `signing_method` is smime. This is public, not a secret.
     """
@@ -1537,12 +1537,12 @@ class ProvisioningRepositorySpecCommitArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecCommitArgs:
     def __init__(__self__, *,
-                 enforce_template: Optional[pulumi.Input[_builtins.bool]] = None,
-                 signer_email: Optional[pulumi.Input[_builtins.str]] = None,
-                 signer_name: Optional[pulumi.Input[_builtins.str]] = None,
-                 signing_method: Optional[pulumi.Input[_builtins.str]] = None,
-                 single_resource_message_template: Optional[pulumi.Input[_builtins.str]] = None,
-                 smime_certificate: Optional[pulumi.Input[_builtins.str]] = None):
+                 enforce_template: pulumi.Input[Optional[_builtins.bool]] = None,
+                 signer_email: pulumi.Input[Optional[_builtins.str]] = None,
+                 signer_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 signing_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 single_resource_message_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 smime_certificate: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enforce_template: When true, the commit message field in Save drawers is pre-filled from the template and rendered read-only.
         :param pulumi.Input[_builtins.str] signer_email: Email used as the commit signer. Defaults to "noreply@grafana.com" when empty.
@@ -1566,79 +1566,79 @@ class ProvisioningRepositorySpecCommitArgs:
 
     @_builtins.property
     @pulumi.getter(name="enforceTemplate")
-    def enforce_template(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enforce_template(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, the commit message field in Save drawers is pre-filled from the template and rendered read-only.
         """
         return pulumi.get(self, "enforce_template")
 
     @enforce_template.setter
-    def enforce_template(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enforce_template(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enforce_template", value)
 
     @_builtins.property
     @pulumi.getter(name="signerEmail")
-    def signer_email(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def signer_email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Email used as the commit signer. Defaults to "noreply@grafana.com" when empty.
         """
         return pulumi.get(self, "signer_email")
 
     @signer_email.setter
-    def signer_email(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def signer_email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "signer_email", value)
 
     @_builtins.property
     @pulumi.getter(name="signerName")
-    def signer_name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def signer_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name used as the commit signer. Defaults to "Grafana" when empty.
         """
         return pulumi.get(self, "signer_name")
 
     @signer_name.setter
-    def signer_name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def signer_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "signer_name", value)
 
     @_builtins.property
     @pulumi.getter(name="signingMethod")
-    def signing_method(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def signing_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Method used to sign commits with the key in `secure.commit_signing_key`: gpg, ssh, or smime. When empty, commits are not signed.
         """
         return pulumi.get(self, "signing_method")
 
     @signing_method.setter
-    def signing_method(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def signing_method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "signing_method", value)
 
     @_builtins.property
     @pulumi.getter(name="singleResourceMessageTemplate")
-    def single_resource_message_template(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def single_resource_message_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for commit messages produced by single-resource UI operations.
         """
         return pulumi.get(self, "single_resource_message_template")
 
     @single_resource_message_template.setter
-    def single_resource_message_template(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def single_resource_message_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "single_resource_message_template", value)
 
     @_builtins.property
     @pulumi.getter(name="smimeCertificate")
-    def smime_certificate(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def smime_certificate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         PEM-encoded X.509 certificate paired with `secure.commit_signing_key` when `signing_method` is smime. This is public, not a secret.
         """
         return pulumi.get(self, "smime_certificate")
 
     @smime_certificate.setter
-    def smime_certificate(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def smime_certificate(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "smime_certificate", value)
 
 
 class ProvisioningRepositorySpecConnectionArgsDict(TypedDict):
-    name: NotRequired[pulumi.Input[_builtins.str]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Connection resource name.
     """
@@ -1646,7 +1646,7 @@ class ProvisioningRepositorySpecConnectionArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecConnectionArgs:
     def __init__(__self__, *,
-                 name: Optional[pulumi.Input[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: Connection resource name.
         """
@@ -1655,31 +1655,31 @@ class ProvisioningRepositorySpecConnectionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Connection resource name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 class ProvisioningRepositorySpecGitArgsDict(TypedDict):
-    branch: NotRequired[pulumi.Input[_builtins.str]]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Branch to sync.
     """
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional subdirectory path.
     """
-    token_user: NotRequired[pulumi.Input[_builtins.str]]
+    token_user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username for PAT auth.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository URL.
     """
@@ -1687,10 +1687,10 @@ class ProvisioningRepositorySpecGitArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecGitArgs:
     def __init__(__self__, *,
-                 branch: Optional[pulumi.Input[_builtins.str]] = None,
-                 path: Optional[pulumi.Input[_builtins.str]] = None,
-                 token_user: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 token_user: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] branch: Branch to sync.
         :param pulumi.Input[_builtins.str] path: Optional subdirectory path.
@@ -1708,67 +1708,67 @@ class ProvisioningRepositorySpecGitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Branch to sync.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional subdirectory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="tokenUser")
-    def token_user(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def token_user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for PAT auth.
         """
         return pulumi.get(self, "token_user")
 
     @token_user.setter
-    def token_user(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def token_user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token_user", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class ProvisioningRepositorySpecGithubArgsDict(TypedDict):
-    branch: NotRequired[pulumi.Input[_builtins.str]]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Branch to sync.
     """
-    generate_dashboard_previews: NotRequired[pulumi.Input[_builtins.bool]]
+    generate_dashboard_previews: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to generate dashboard previews.
     """
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional subdirectory path.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository URL.
     """
@@ -1776,10 +1776,10 @@ class ProvisioningRepositorySpecGithubArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecGithubArgs:
     def __init__(__self__, *,
-                 branch: Optional[pulumi.Input[_builtins.str]] = None,
-                 generate_dashboard_previews: Optional[pulumi.Input[_builtins.bool]] = None,
-                 path: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_dashboard_previews: pulumi.Input[Optional[_builtins.bool]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] branch: Branch to sync.
         :param pulumi.Input[_builtins.bool] generate_dashboard_previews: Whether to generate dashboard previews.
@@ -1797,71 +1797,71 @@ class ProvisioningRepositorySpecGithubArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Branch to sync.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="generateDashboardPreviews")
-    def generate_dashboard_previews(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def generate_dashboard_previews(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to generate dashboard previews.
         """
         return pulumi.get(self, "generate_dashboard_previews")
 
     @generate_dashboard_previews.setter
-    def generate_dashboard_previews(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def generate_dashboard_previews(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "generate_dashboard_previews", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional subdirectory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class ProvisioningRepositorySpecGithubEnterpriseArgsDict(TypedDict):
-    branch: NotRequired[pulumi.Input[_builtins.str]]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Branch to sync.
     """
-    generate_dashboard_previews: NotRequired[pulumi.Input[_builtins.bool]]
+    generate_dashboard_previews: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to generate dashboard previews.
     """
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional subdirectory path.
     """
-    server_url: NotRequired[pulumi.Input[_builtins.str]]
+    server_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Base URL of the self-managed GitHub Enterprise Server instance.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository URL.
     """
@@ -1869,11 +1869,11 @@ class ProvisioningRepositorySpecGithubEnterpriseArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecGithubEnterpriseArgs:
     def __init__(__self__, *,
-                 branch: Optional[pulumi.Input[_builtins.str]] = None,
-                 generate_dashboard_previews: Optional[pulumi.Input[_builtins.bool]] = None,
-                 path: Optional[pulumi.Input[_builtins.str]] = None,
-                 server_url: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_dashboard_previews: pulumi.Input[Optional[_builtins.bool]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 server_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] branch: Branch to sync.
         :param pulumi.Input[_builtins.bool] generate_dashboard_previews: Whether to generate dashboard previews.
@@ -1894,75 +1894,75 @@ class ProvisioningRepositorySpecGithubEnterpriseArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Branch to sync.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="generateDashboardPreviews")
-    def generate_dashboard_previews(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def generate_dashboard_previews(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to generate dashboard previews.
         """
         return pulumi.get(self, "generate_dashboard_previews")
 
     @generate_dashboard_previews.setter
-    def generate_dashboard_previews(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def generate_dashboard_previews(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "generate_dashboard_previews", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional subdirectory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter(name="serverUrl")
-    def server_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def server_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base URL of the self-managed GitHub Enterprise Server instance.
         """
         return pulumi.get(self, "server_url")
 
     @server_url.setter
-    def server_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def server_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "server_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class ProvisioningRepositorySpecGitlabArgsDict(TypedDict):
-    branch: NotRequired[pulumi.Input[_builtins.str]]
+    branch: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Branch to sync.
     """
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional subdirectory path.
     """
-    url: NotRequired[pulumi.Input[_builtins.str]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repository URL.
     """
@@ -1970,9 +1970,9 @@ class ProvisioningRepositorySpecGitlabArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecGitlabArgs:
     def __init__(__self__, *,
-                 branch: Optional[pulumi.Input[_builtins.str]] = None,
-                 path: Optional[pulumi.Input[_builtins.str]] = None,
-                 url: Optional[pulumi.Input[_builtins.str]] = None):
+                 branch: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] branch: Branch to sync.
         :param pulumi.Input[_builtins.str] path: Optional subdirectory path.
@@ -1987,43 +1987,43 @@ class ProvisioningRepositorySpecGitlabArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def branch(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Branch to sync.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def branch(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional subdirectory path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repository URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class ProvisioningRepositorySpecLocalArgsDict(TypedDict):
-    path: NotRequired[pulumi.Input[_builtins.str]]
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filesystem path.
     """
@@ -2031,7 +2031,7 @@ class ProvisioningRepositorySpecLocalArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecLocalArgs:
     def __init__(__self__, *,
-                 path: Optional[pulumi.Input[_builtins.str]] = None):
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] path: Filesystem path.
         """
@@ -2040,23 +2040,23 @@ class ProvisioningRepositorySpecLocalArgs:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filesystem path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path", value)
 
 
 class ProvisioningRepositorySpecPullRequestArgsDict(TypedDict):
-    enforce_template: NotRequired[pulumi.Input[_builtins.bool]]
+    enforce_template: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, the pull request title field in Save drawers is read-only.
     """
-    title_template: NotRequired[pulumi.Input[_builtins.str]]
+    title_template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Template for pull request titles.
     """
@@ -2064,8 +2064,8 @@ class ProvisioningRepositorySpecPullRequestArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecPullRequestArgs:
     def __init__(__self__, *,
-                 enforce_template: Optional[pulumi.Input[_builtins.bool]] = None,
-                 title_template: Optional[pulumi.Input[_builtins.str]] = None):
+                 enforce_template: pulumi.Input[Optional[_builtins.bool]] = None,
+                 title_template: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.bool] enforce_template: When true, the pull request title field in Save drawers is read-only.
         :param pulumi.Input[_builtins.str] title_template: Template for pull request titles.
@@ -2077,26 +2077,26 @@ class ProvisioningRepositorySpecPullRequestArgs:
 
     @_builtins.property
     @pulumi.getter(name="enforceTemplate")
-    def enforce_template(self) -> Optional[pulumi.Input[_builtins.bool]]:
+    def enforce_template(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, the pull request title field in Save drawers is read-only.
         """
         return pulumi.get(self, "enforce_template")
 
     @enforce_template.setter
-    def enforce_template(self, value: Optional[pulumi.Input[_builtins.bool]]):
+    def enforce_template(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enforce_template", value)
 
     @_builtins.property
     @pulumi.getter(name="titleTemplate")
-    def title_template(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def title_template(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Template for pull request titles.
         """
         return pulumi.get(self, "title_template")
 
     @title_template.setter
-    def title_template(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def title_template(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "title_template", value)
 
 
@@ -2109,7 +2109,7 @@ class ProvisioningRepositorySpecSyncArgsDict(TypedDict):
     """
     Sync target: instance, folder, or folderless.
     """
-    interval_seconds: NotRequired[pulumi.Input[_builtins.int]]
+    interval_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Sync interval in seconds.
     """
@@ -2119,7 +2119,7 @@ class ProvisioningRepositorySpecSyncArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.bool],
                  target: pulumi.Input[_builtins.str],
-                 interval_seconds: Optional[pulumi.Input[_builtins.int]] = None):
+                 interval_seconds: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether sync is enabled.
         :param pulumi.Input[_builtins.str] target: Sync target: instance, folder, or folderless.
@@ -2156,19 +2156,19 @@ class ProvisioningRepositorySpecSyncArgs:
 
     @_builtins.property
     @pulumi.getter(name="intervalSeconds")
-    def interval_seconds(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Sync interval in seconds.
         """
         return pulumi.get(self, "interval_seconds")
 
     @interval_seconds.setter
-    def interval_seconds(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval_seconds", value)
 
 
 class ProvisioningRepositorySpecWebhookArgsDict(TypedDict):
-    base_url: NotRequired[pulumi.Input[_builtins.str]]
+    base_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional public webhook base URL override used when incoming webhook delivery must target a different host than the Grafana UI URL.
     """
@@ -2176,7 +2176,7 @@ class ProvisioningRepositorySpecWebhookArgsDict(TypedDict):
 @pulumi.input_type
 class ProvisioningRepositorySpecWebhookArgs:
     def __init__(__self__, *,
-                 base_url: Optional[pulumi.Input[_builtins.str]] = None):
+                 base_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] base_url: Optional public webhook base URL override used when incoming webhook delivery must target a different host than the Grafana UI URL.
         """
@@ -2185,14 +2185,14 @@ class ProvisioningRepositorySpecWebhookArgs:
 
     @_builtins.property
     @pulumi.getter(name="baseUrl")
-    def base_url(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def base_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional public webhook base URL override used when incoming webhook delivery must target a different host than the Grafana UI URL.
         """
         return pulumi.get(self, "base_url")
 
     @base_url.setter
-    def base_url(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def base_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "base_url", value)
 
 

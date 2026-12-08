@@ -130,5 +130,5 @@ export interface GetMetricsEndpointScrapeJobOutputArgs {
     /**
      * Extra labels to add to scraped series
      */
-    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    staticLabels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

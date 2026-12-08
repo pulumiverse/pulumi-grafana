@@ -22,13 +22,13 @@ import * as utilities from "../utilities";
  * import * as grafana from "@pulumiverse/grafana";
  *
  * const exampleTeam = new grafana.oss.Team("example", {name: "Example team"});
- * const example = grafana.onCall.getTeamOutput({
+ * const example = grafana.oncall.getTeamOutput({
  *     name: exampleTeam.name,
  * });
  * // Up to three named intervals. The team is in hours when the current time is in any range of any interval.
  * // Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
  * const exampleTeamHours = new grafana.oncall.TeamHours("example", {
- *     teamId: example.apply(example => example.id),
+ *     teamId: example.id,
  *     intervals: [
  *         {
  *             name: "Business hours",
@@ -73,7 +73,7 @@ import * as utilities from "../utilities";
  * const waitForTeamHours = new grafana.oncall.Escalation("wait_for_team_hours", {
  *     escalationChainId: exampleEscalationChain.id,
  *     type: "pause_until_team_hours",
- *     notifyToTeamMembers: example.apply(example => example.id),
+ *     notifyToTeamMembers: example.id,
  *     position: 0,
  * }, {
  *     dependsOn: [exampleTeamHours],
@@ -98,6 +98,17 @@ export class TeamHours extends pulumi.CustomResource {
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: TeamHoursState, opts?: pulumi.CustomResourceOptions): TeamHours {
         return new TeamHours(name, <any>state, { ...opts, id: id });
+    }
+
+    /**
+     * Check whether an existing TeamHours resource with the given ID exists.
+     *
+     * @param id The _unique_ provider ID of the resource to check.
+     * @param state Any extra arguments used during the lookup.
+     * @param opts Optional settings to control the behavior of the CustomResource.
+     */
+    public static exists(id: pulumi.Input<string>, state?: TeamHoursState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:onCall/teamHours:TeamHours", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
@@ -167,15 +178,15 @@ export interface TeamHoursState {
     /**
      * A named set of weekly hours. Up to three. Each needs at least one time range.
      */
-    intervals?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursInterval>[]>;
+    intervals?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursInterval>[] | undefined>;
     /**
      * The ID of the OnCall team, for example from the `grafana.onCall.getTeam` data source.
      */
-    teamId?: pulumi.Input<string>;
+    teamId?: pulumi.Input<string | undefined>;
     /**
      * The team's timezone, as set in IRM. Empty when unset, in which case UTC is used.
      */
-    timezone?: pulumi.Input<string>;
+    timezone?: pulumi.Input<string | undefined>;
 }
 
 /**

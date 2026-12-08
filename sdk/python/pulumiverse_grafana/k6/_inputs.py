@@ -26,11 +26,11 @@ __all__ = [
 ]
 
 class ScheduleCronArgsDict(TypedDict):
-    schedule: NotRequired[pulumi.Input[_builtins.str]]
+    schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A cron expression with exactly 5 entries, or an alias. The allowed aliases are: `@yearly`, `@annually`, `@monthly`, `@weekly`, `@daily`, `@hourly`.
     """
-    timezone: NotRequired[pulumi.Input[_builtins.str]]
+    timezone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The timezone of the cron expression. For example, `UTC` or `Europe/London`.
     """
@@ -38,8 +38,8 @@ class ScheduleCronArgsDict(TypedDict):
 @pulumi.input_type
 class ScheduleCronArgs:
     def __init__(__self__, *,
-                 schedule: Optional[pulumi.Input[_builtins.str]] = None,
-                 timezone: Optional[pulumi.Input[_builtins.str]] = None):
+                 schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] schedule: A cron expression with exactly 5 entries, or an alias. The allowed aliases are: `@yearly`, `@annually`, `@monthly`, `@weekly`, `@daily`, `@hourly`.
         :param pulumi.Input[_builtins.str] timezone: The timezone of the cron expression. For example, `UTC` or `Europe/London`.
@@ -51,47 +51,47 @@ class ScheduleCronArgs:
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A cron expression with exactly 5 entries, or an alias. The allowed aliases are: `@yearly`, `@annually`, `@monthly`, `@weekly`, `@daily`, `@hourly`.
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schedule", value)
 
     @_builtins.property
     @pulumi.getter
-    def timezone(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def timezone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The timezone of the cron expression. For example, `UTC` or `Europe/London`.
         """
         return pulumi.get(self, "timezone")
 
     @timezone.setter
-    def timezone(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def timezone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timezone", value)
 
 
 class ScheduleRecurrenceRuleArgsDict(TypedDict):
-    bydays: NotRequired[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]
+    bydays: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     The weekdays when the 'WEEKLY' recurrence will be applied (e.g., ['MO', 'WE', 'FR']). Cannot be set for other frequencies.
     """
-    count: NotRequired[pulumi.Input[_builtins.int]]
+    count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     How many times the recurrence will repeat.
     """
-    frequency: NotRequired[pulumi.Input[_builtins.str]]
+    frequency: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The frequency of the schedule (HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY).
     """
-    interval: NotRequired[pulumi.Input[_builtins.int]]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The interval between each frequency iteration (e.g., 2 = every 2 hours for HOURLY). Defaults to 1.
     """
-    until: NotRequired[pulumi.Input[_builtins.str]]
+    until: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The end time for the recurrence (RFC3339 format).
     """
@@ -99,11 +99,11 @@ class ScheduleRecurrenceRuleArgsDict(TypedDict):
 @pulumi.input_type
 class ScheduleRecurrenceRuleArgs:
     def __init__(__self__, *,
-                 bydays: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 count: Optional[pulumi.Input[_builtins.int]] = None,
-                 frequency: Optional[pulumi.Input[_builtins.str]] = None,
-                 interval: Optional[pulumi.Input[_builtins.int]] = None,
-                 until: Optional[pulumi.Input[_builtins.str]] = None):
+                 bydays: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 count: pulumi.Input[Optional[_builtins.int]] = None,
+                 frequency: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 until: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bydays: The weekdays when the 'WEEKLY' recurrence will be applied (e.g., ['MO', 'WE', 'FR']). Cannot be set for other frequencies.
         :param pulumi.Input[_builtins.int] count: How many times the recurrence will repeat.
@@ -124,62 +124,62 @@ class ScheduleRecurrenceRuleArgs:
 
     @_builtins.property
     @pulumi.getter
-    def bydays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]:
+    def bydays(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The weekdays when the 'WEEKLY' recurrence will be applied (e.g., ['MO', 'WE', 'FR']). Cannot be set for other frequencies.
         """
         return pulumi.get(self, "bydays")
 
     @bydays.setter
-    def bydays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]]):
+    def bydays(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "bydays", value)
 
     @_builtins.property
     @pulumi.getter
-    def count(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How many times the recurrence will repeat.
         """
         return pulumi.get(self, "count")
 
     @count.setter
-    def count(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "count", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def frequency(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The frequency of the schedule (HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY).
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def frequency(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "frequency", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[pulumi.Input[_builtins.int]]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The interval between each frequency iteration (e.g., 2 = every 2 hours for HOURLY). Defaults to 1.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[pulumi.Input[_builtins.int]]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def until(self) -> Optional[pulumi.Input[_builtins.str]]:
+    def until(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The end time for the recurrence (RFC3339 format).
         """
         return pulumi.get(self, "until")
 
     @until.setter
-    def until(self, value: Optional[pulumi.Input[_builtins.str]]):
+    def until(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "until", value)
 
 
