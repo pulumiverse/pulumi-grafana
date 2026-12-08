@@ -5,6 +5,10 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export const getBundle: typeof import("./getBundle").getBundle = null as any;
+export const getBundleOutput: typeof import("./getBundle").getBundleOutput = null as any;
+utilities.lazyLoad(exports, ["getBundle","getBundleOutput"], () => require("./getBundle"));
+
 export { GetLoadTestArgs, GetLoadTestResult, GetLoadTestOutputArgs } from "./getLoadTest";
 export const getLoadTest: typeof import("./getLoadTest").getLoadTest = null as any;
 export const getLoadTestOutput: typeof import("./getLoadTest").getLoadTestOutput = null as any;

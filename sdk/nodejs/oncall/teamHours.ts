@@ -28,10 +28,12 @@ import * as utilities from "../utilities";
  * // Up to three named intervals. The team is in hours when the current time is in any range of any interval.
  * // Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
  * const exampleTeamHours = new grafana.oncall.TeamHours("example", {
- *     teamId: example.id,
  *     intervals: [
  *         {
- *             name: "Business hours",
+ *             fridays: [{
+ *                 start: "09:00",
+ *                 end: "17:00",
+ *             }],
  *             mondays: [
  *                 {
  *                     start: "09:00",
@@ -42,6 +44,10 @@ import * as utilities from "../utilities";
  *                     end: "17:00",
  *                 },
  *             ],
+ *             thursdays: [{
+ *                 start: "09:00",
+ *                 end: "17:00",
+ *             }],
  *             tuesdays: [{
  *                 start: "09:00",
  *                 end: "17:00",
@@ -50,23 +56,17 @@ import * as utilities from "../utilities";
  *                 start: "09:00",
  *                 end: "17:00",
  *             }],
- *             thursdays: [{
- *                 start: "09:00",
- *                 end: "17:00",
- *             }],
- *             fridays: [{
- *                 start: "09:00",
- *                 end: "17:00",
- *             }],
+ *             name: "Business hours",
  *         },
  *         {
- *             name: "Weekend coverage",
  *             saturdays: [{
  *                 start: "10:00",
  *                 end: "14:00",
  *             }],
+ *             name: "Weekend coverage",
  *         },
  *     ],
+ *     teamId: example.id,
  * });
  * // Hold escalation until the team is in its hours
  * const exampleEscalationChain = new grafana.oncall.EscalationChain("example", {name: "Example chain"});

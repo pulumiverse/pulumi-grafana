@@ -30,7 +30,10 @@ import * as utilities from "../../utilities";
  *         uid: "operations",
  *     },
  *     spec: {
- *         title: "Operations",
+ *         emailV1s: [{
+ *             uid: "operations-email",
+ *             addresses: ["operations@example.com"],
+ *         }],
  *         slackV1s: [
  *             {
  *                 uid: "operations-slack-primary",
@@ -43,15 +46,7 @@ import * as utilities from "../../utilities";
  *                 disableResolveMessage: true,
  *             },
  *         ],
- *         emailV1s: [{
- *             uid: "operations-email",
- *             addresses: ["operations@example.com"],
- *         }],
  *         webhookV1s: [{
- *             uid: "operations-webhook",
- *             url: "https://example.com/hook",
- *             httpMethod: "POST",
- *             maxAlerts: 10,
  *             httpConfig: {
  *                 oauth2: {
  *                     clientId: "grafana",
@@ -59,7 +54,12 @@ import * as utilities from "../../utilities";
  *                     tokenUrl: "https://example.com/oauth/token",
  *                 },
  *             },
+ *             uid: "operations-webhook",
+ *             url: "https://example.com/hook",
+ *             httpMethod: "POST",
+ *             maxAlerts: 10,
  *         }],
+ *         title: "Operations",
  *     },
  * });
  * ```
@@ -125,7 +125,6 @@ import * as utilities from "../../utilities";
  *         uid: "existing-receiver-uid",
  *     },
  *     spec: {
- *         title: "Operations",
  *         slackV1s: [
  *             {
  *                 uid: "existing-primary-slack-uid",
@@ -138,6 +137,7 @@ import * as utilities from "../../utilities";
  *                 disableResolveMessage: true,
  *             },
  *         ],
+ *         title: "Operations",
  *     },
  * });
  * ```

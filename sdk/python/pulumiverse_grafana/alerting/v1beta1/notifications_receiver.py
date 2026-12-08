@@ -166,7 +166,10 @@ class NotificationsReceiver(pulumi.CustomResource):
                 "uid": "operations",
             },
             spec={
-                "title": "Operations",
+                "email_v1s": [{
+                    "uid": "operations-email",
+                    "addresses": ["operations@example.com"],
+                }],
                 "slack_v1s": [
                     {
                         "uid": "operations-slack-primary",
@@ -179,15 +182,7 @@ class NotificationsReceiver(pulumi.CustomResource):
                         "disable_resolve_message": True,
                     },
                 ],
-                "email_v1s": [{
-                    "uid": "operations-email",
-                    "addresses": ["operations@example.com"],
-                }],
                 "webhook_v1s": [{
-                    "uid": "operations-webhook",
-                    "url": "https://example.com/hook",
-                    "http_method": "POST",
-                    "max_alerts": 10,
                     "http_config": {
                         "oauth2": {
                             "client_id": "grafana",
@@ -195,7 +190,12 @@ class NotificationsReceiver(pulumi.CustomResource):
                             "token_url": "https://example.com/oauth/token",
                         },
                     },
+                    "uid": "operations-webhook",
+                    "url": "https://example.com/hook",
+                    "http_method": "POST",
+                    "max_alerts": 10,
                 }],
+                "title": "Operations",
             })
         ```
 
@@ -260,7 +260,6 @@ class NotificationsReceiver(pulumi.CustomResource):
                 "uid": "existing-receiver-uid",
             },
             spec={
-                "title": "Operations",
                 "slack_v1s": [
                     {
                         "uid": "existing-primary-slack-uid",
@@ -273,6 +272,7 @@ class NotificationsReceiver(pulumi.CustomResource):
                         "disable_resolve_message": True,
                     },
                 ],
+                "title": "Operations",
             })
         ```
 
@@ -411,7 +411,10 @@ class NotificationsReceiver(pulumi.CustomResource):
                 "uid": "operations",
             },
             spec={
-                "title": "Operations",
+                "email_v1s": [{
+                    "uid": "operations-email",
+                    "addresses": ["operations@example.com"],
+                }],
                 "slack_v1s": [
                     {
                         "uid": "operations-slack-primary",
@@ -424,15 +427,7 @@ class NotificationsReceiver(pulumi.CustomResource):
                         "disable_resolve_message": True,
                     },
                 ],
-                "email_v1s": [{
-                    "uid": "operations-email",
-                    "addresses": ["operations@example.com"],
-                }],
                 "webhook_v1s": [{
-                    "uid": "operations-webhook",
-                    "url": "https://example.com/hook",
-                    "http_method": "POST",
-                    "max_alerts": 10,
                     "http_config": {
                         "oauth2": {
                             "client_id": "grafana",
@@ -440,7 +435,12 @@ class NotificationsReceiver(pulumi.CustomResource):
                             "token_url": "https://example.com/oauth/token",
                         },
                     },
+                    "uid": "operations-webhook",
+                    "url": "https://example.com/hook",
+                    "http_method": "POST",
+                    "max_alerts": 10,
                 }],
+                "title": "Operations",
             })
         ```
 
@@ -505,7 +505,6 @@ class NotificationsReceiver(pulumi.CustomResource):
                 "uid": "existing-receiver-uid",
             },
             spec={
-                "title": "Operations",
                 "slack_v1s": [
                     {
                         "uid": "existing-primary-slack-uid",
@@ -518,6 +517,7 @@ class NotificationsReceiver(pulumi.CustomResource):
                         "disable_resolve_message": True,
                     },
                 ],
+                "title": "Operations",
             })
         ```
 

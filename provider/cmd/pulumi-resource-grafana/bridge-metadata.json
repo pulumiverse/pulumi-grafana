@@ -3393,7 +3393,7 @@
             "grafana:fleetManagement/getCollector:getCollector": 1,
             "grafana:fleetManagement/getCollectors:getCollectors": 1,
             "grafana:frontendObservability/getApp:getApp": 1,
-            "grafana:index/k6bundle:k6bundle": 1,
+            "grafana:k6/getBundle:getBundle": 1,
             "grafana:k6/getLoadTest:getLoadTest": 1,
             "grafana:k6/getLoadTests:getLoadTests": 1,
             "grafana:k6/getProject:getProject": 1,

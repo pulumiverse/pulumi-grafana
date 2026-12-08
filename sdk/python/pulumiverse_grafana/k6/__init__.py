@@ -6,6 +6,7 @@ import builtins as _builtins
 from .. import _utilities
 import typing
 # Export this package's modules as members:
+from .get_bundle import *
 from .get_load_test import *
 from .get_load_tests import *
 from .get_project import *
