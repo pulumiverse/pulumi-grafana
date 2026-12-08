@@ -13,6 +13,8 @@ namespace Pulumiverse.Grafana.Alerting
     /// <summary>
     /// Manages Grafana Alerting notification template groups, including notification templates.
     /// 
+    /// &gt; **Deprecated:** use `grafana.alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+    /// 
     /// * Official documentation
     /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
     /// 

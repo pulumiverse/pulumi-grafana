@@ -47,8 +47,26 @@ __all__ = [
     'RouteSlackArgsDict',
     'RouteTelegramArgs',
     'RouteTelegramArgsDict',
+    'ScheduleLabelArgs',
+    'ScheduleLabelArgsDict',
     'ScheduleSlackArgs',
     'ScheduleSlackArgsDict',
+    'TeamHoursIntervalArgs',
+    'TeamHoursIntervalArgsDict',
+    'TeamHoursIntervalFridayArgs',
+    'TeamHoursIntervalFridayArgsDict',
+    'TeamHoursIntervalMondayArgs',
+    'TeamHoursIntervalMondayArgsDict',
+    'TeamHoursIntervalSaturdayArgs',
+    'TeamHoursIntervalSaturdayArgsDict',
+    'TeamHoursIntervalSundayArgs',
+    'TeamHoursIntervalSundayArgsDict',
+    'TeamHoursIntervalThursdayArgs',
+    'TeamHoursIntervalThursdayArgsDict',
+    'TeamHoursIntervalTuesdayArgs',
+    'TeamHoursIntervalTuesdayArgsDict',
+    'TeamHoursIntervalWednesdayArgs',
+    'TeamHoursIntervalWednesdayArgsDict',
 ]
 
 class IntegrationDefaultRouteArgsDict(TypedDict):
@@ -1128,6 +1146,37 @@ class RouteTelegramArgs:
         pulumi.set(self, "id", value)
 
 
+class ScheduleLabelArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    value: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class ScheduleLabelArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
 class ScheduleSlackArgsDict(TypedDict):
     channel_id: NotRequired[pulumi.Input[_builtins.str]]
     """
@@ -1175,5 +1224,502 @@ class ScheduleSlackArgs:
     @user_group_id.setter
     def user_group_id(self, value: Optional[pulumi.Input[_builtins.str]]):
         pulumi.set(self, "user_group_id", value)
+
+
+class TeamHoursIntervalArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Name of the interval, up to 100 characters.
+    """
+    fridays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgsDict']]]]
+    """
+    A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    mondays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgsDict']]]]
+    """
+    A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    saturdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgsDict']]]]
+    """
+    A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    sundays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgsDict']]]]
+    """
+    A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    thursdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgsDict']]]]
+    """
+    A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    tuesdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgsDict']]]]
+    """
+    A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+    wednesdays: NotRequired[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgsDict']]]]
+    """
+    A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 fridays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]] = None,
+                 mondays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]] = None,
+                 saturdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]] = None,
+                 sundays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]] = None,
+                 thursdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]] = None,
+                 tuesdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]] = None,
+                 wednesdays: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the interval, up to 100 characters.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]] fridays: A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]] mondays: A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]] saturdays: A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]] sundays: A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]] thursdays: A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]] tuesdays: A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        :param pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]] wednesdays: A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        pulumi.set(__self__, "name", name)
+        if fridays is not None:
+            pulumi.set(__self__, "fridays", fridays)
+        if mondays is not None:
+            pulumi.set(__self__, "mondays", mondays)
+        if saturdays is not None:
+            pulumi.set(__self__, "saturdays", saturdays)
+        if sundays is not None:
+            pulumi.set(__self__, "sundays", sundays)
+        if thursdays is not None:
+            pulumi.set(__self__, "thursdays", thursdays)
+        if tuesdays is not None:
+            pulumi.set(__self__, "tuesdays", tuesdays)
+        if wednesdays is not None:
+            pulumi.set(__self__, "wednesdays", wednesdays)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the interval, up to 100 characters.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def fridays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]:
+        """
+        A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "fridays")
+
+    @fridays.setter
+    def fridays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalFridayArgs']]]]):
+        pulumi.set(self, "fridays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mondays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]:
+        """
+        A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "mondays")
+
+    @mondays.setter
+    def mondays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalMondayArgs']]]]):
+        pulumi.set(self, "mondays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def saturdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]:
+        """
+        A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "saturdays")
+
+    @saturdays.setter
+    def saturdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSaturdayArgs']]]]):
+        pulumi.set(self, "saturdays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def sundays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]:
+        """
+        A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "sundays")
+
+    @sundays.setter
+    def sundays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalSundayArgs']]]]):
+        pulumi.set(self, "sundays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def thursdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]:
+        """
+        A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "thursdays")
+
+    @thursdays.setter
+    def thursdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalThursdayArgs']]]]):
+        pulumi.set(self, "thursdays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tuesdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]:
+        """
+        A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "tuesdays")
+
+    @tuesdays.setter
+    def tuesdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalTuesdayArgs']]]]):
+        pulumi.set(self, "tuesdays", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def wednesdays(self) -> Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]:
+        """
+        A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+        """
+        return pulumi.get(self, "wednesdays")
+
+    @wednesdays.setter
+    def wednesdays(self, value: Optional[pulumi.Input[Sequence[pulumi.Input['TeamHoursIntervalWednesdayArgs']]]]):
+        pulumi.set(self, "wednesdays", value)
+
+
+class TeamHoursIntervalFridayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalFridayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalMondayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalMondayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalSaturdayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalSaturdayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalSundayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalSundayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalThursdayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalThursdayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalTuesdayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalTuesdayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
+
+
+class TeamHoursIntervalWednesdayArgsDict(TypedDict):
+    end: pulumi.Input[_builtins.str]
+    """
+    End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+    """
+    start: pulumi.Input[_builtins.str]
+    """
+    Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+    """
+
+@pulumi.input_type
+class TeamHoursIntervalWednesdayArgs:
+    def __init__(__self__, *,
+                 end: pulumi.Input[_builtins.str],
+                 start: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end: End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        :param pulumi.Input[_builtins.str] start: Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> pulumi.Input[_builtins.str]:
+        """
+        End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+        """
+        return pulumi.get(self, "end")
+
+    @end.setter
+    def end(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> pulumi.Input[_builtins.str]:
+        """
+        Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+        """
+        return pulumi.get(self, "start")
+
+    @start.setter
+    def start(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start", value)
 
 

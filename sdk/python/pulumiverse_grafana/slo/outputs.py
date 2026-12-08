@@ -781,6 +781,7 @@ class SLOQueryRatio(dict):
 @pulumi.output_type
 class GetSlosSloResult(dict):
     def __init__(__self__, *,
+                 custom_dashboard_uid: _builtins.str,
                  description: _builtins.str,
                  name: _builtins.str,
                  search_expression: _builtins.str,
@@ -791,6 +792,7 @@ class GetSlosSloResult(dict):
                  objectives: Optional[Sequence['outputs.GetSlosSloObjectiveResult']] = None,
                  queries: Optional[Sequence['outputs.GetSlosSloQueryResult']] = None):
         """
+        :param _builtins.str custom_dashboard_uid: UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
         :param _builtins.str description: Description of the SLO.
         :param _builtins.str name: Name of the SLO.
         :param _builtins.str search_expression: The Knowledge Graph search expression scoping this SLO to a set of entities. When set, the SLO links to the Asserts RCA workbench and its burn-rate alert rules carry a `workbench_troubleshoot_url` annotation.
@@ -801,6 +803,7 @@ class GetSlosSloResult(dict):
         :param Sequence['GetSlosSloObjectiveArgs'] objectives: Objectives for the SLO.
         :param Sequence['GetSlosSloQueryArgs'] queries: Query configuration for the SLO.
         """
+        pulumi.set(__self__, "custom_dashboard_uid", custom_dashboard_uid)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "search_expression", search_expression)
@@ -815,6 +818,14 @@ class GetSlosSloResult(dict):
             pulumi.set(__self__, "objectives", objectives)
         if queries is not None:
             pulumi.set(__self__, "queries", queries)
+
+    @_builtins.property
+    @pulumi.getter(name="customDashboardUid")
+    def custom_dashboard_uid(self) -> _builtins.str:
+        """
+        UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+        """
+        return pulumi.get(self, "custom_dashboard_uid")
 
     @_builtins.property
     @pulumi.getter

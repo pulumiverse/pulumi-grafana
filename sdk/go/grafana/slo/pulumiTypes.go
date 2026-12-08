@@ -2506,6 +2506,8 @@ func (o SLOQueryRatioPtrOutput) TotalMetric() pulumi.StringPtrOutput {
 type GetSlosSlo struct {
 	// Alerting configuration for the SLO.
 	Alertings []GetSlosSloAlerting `pulumi:"alertings"`
+	// UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+	CustomDashboardUid string `pulumi:"customDashboardUid"`
 	// Description of the SLO.
 	Description string `pulumi:"description"`
 	// Destination datasource configuration.
@@ -2538,6 +2540,8 @@ type GetSlosSloInput interface {
 type GetSlosSloArgs struct {
 	// Alerting configuration for the SLO.
 	Alertings GetSlosSloAlertingArrayInput `pulumi:"alertings"`
+	// UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+	CustomDashboardUid pulumi.StringInput `pulumi:"customDashboardUid"`
 	// Description of the SLO.
 	Description pulumi.StringInput `pulumi:"description"`
 	// Destination datasource configuration.
@@ -2610,6 +2614,11 @@ func (o GetSlosSloOutput) ToGetSlosSloOutputWithContext(ctx context.Context) Get
 // Alerting configuration for the SLO.
 func (o GetSlosSloOutput) Alertings() GetSlosSloAlertingArrayOutput {
 	return o.ApplyT(func(v GetSlosSlo) []GetSlosSloAlerting { return v.Alertings }).(GetSlosSloAlertingArrayOutput)
+}
+
+// UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+func (o GetSlosSloOutput) CustomDashboardUid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSlosSlo) string { return v.CustomDashboardUid }).(pulumi.StringOutput)
 }
 
 // Description of the SLO.

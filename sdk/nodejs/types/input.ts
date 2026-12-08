@@ -3539,6 +3539,1263 @@ export namespace alerting {
             value: pulumi.Input<string>;
         }
 
+        export interface NotificationsReceiverMetadata {
+            /**
+             * Annotations of the resource.
+             */
+            annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+             */
+            folderUid?: pulumi.Input<string>;
+            /**
+             * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+             */
+            orgId?: pulumi.Input<number>;
+            /**
+             * The unique identifier of the resource.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * The full URL of the resource.
+             */
+            url?: pulumi.Input<string>;
+            /**
+             * The globally unique identifier of a resource, used by the API for tracking.
+             */
+            uuid?: pulumi.Input<string>;
+            /**
+             * The version of the resource.
+             */
+            version?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverOptions {
+            /**
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             */
+            managerIdentity?: pulumi.Input<string>;
+            /**
+             * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+             */
+            overwrite?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsReceiverSpec {
+            /**
+             * A Alertmanager integration, using version `v1` of its settings.
+             */
+            alertmanagerV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecAlertmanagerV1>[]>;
+            /**
+             * A DingDing integration, using version `v1` of its settings.
+             */
+            dingdingV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecDingdingV1>[]>;
+            /**
+             * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+             */
+            disableProvenance?: pulumi.Input<boolean>;
+            /**
+             * A Discord integration, using version `v1` of its settings.
+             */
+            discordV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecDiscordV1>[]>;
+            /**
+             * A Email integration, using version `v1` of its settings.
+             */
+            emailV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecEmailV1>[]>;
+            /**
+             * A Google Chat integration, using version `v1` of its settings.
+             */
+            googlechatV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecGooglechatV1>[]>;
+            /**
+             * A Jira integration, using version `v1` of its settings.
+             */
+            jiraV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecJiraV1>[]>;
+            /**
+             * A Kafka REST Proxy integration, using version `v1` of its settings.
+             */
+            kafkaV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecKafkaV1>[]>;
+            /**
+             * A MQTT integration, using version `v1` of its settings.
+             */
+            mqttV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecMqttV1>[]>;
+            /**
+             * A Grafana IRM integration, using version `v1` of its settings.
+             */
+            oncallV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecOncallV1>[]>;
+            /**
+             * A OpsGenie integration, using version `v1` of its settings.
+             */
+            opsgenieV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecOpsgenieV1>[]>;
+            /**
+             * A PagerDuty integration, using version `v1` of its settings.
+             */
+            pagerdutyV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecPagerdutyV1>[]>;
+            /**
+             * A Pushover integration, using version `v1` of its settings.
+             */
+            pushoverV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecPushoverV1>[]>;
+            /**
+             * A Sensu Go integration, using version `v1` of its settings.
+             */
+            sensugoV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecSensugoV1>[]>;
+            /**
+             * A Slack integration, using version `v1` of its settings.
+             */
+            slackV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecSlackV1>[]>;
+            /**
+             * A AWS SNS integration, using version `v1` of its settings.
+             */
+            snsV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecSnsV1>[]>;
+            /**
+             * A Microsoft Teams integration, using version `v1` of its settings.
+             */
+            teamsV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecTeamsV1>[]>;
+            /**
+             * A Telegram integration, using version `v1` of its settings.
+             */
+            telegramV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecTelegramV1>[]>;
+            /**
+             * A Threema Gateway integration, using version `v1` of its settings.
+             */
+            threemaV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecThreemaV1>[]>;
+            /**
+             * The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+             */
+            title: pulumi.Input<string>;
+            /**
+             * A VictorOps integration, using version `v1` of its settings.
+             */
+            victoropsV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecVictoropsV1>[]>;
+            /**
+             * A Cisco Webex Teams integration, using version `v1` of its settings.
+             */
+            webexV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebexV1>[]>;
+            /**
+             * A Webhook integration, using version `v1` of its settings.
+             */
+            webhookV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1>[]>;
+            /**
+             * A WeCom integration, using version `v1` of its settings.
+             */
+            wecomV1s?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWecomV1>[]>;
+        }
+
+        export interface NotificationsReceiverSpecAlertmanagerV1 {
+            /**
+             * Basic Auth Password
+             */
+            basicAuthPassword?: pulumi.Input<string>;
+            /**
+             * Basic Auth User
+             */
+            basicAuthUser?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecDingdingV1 {
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Custom DingDing message. You can use template variables.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Message Type. Usual values are `link`, `actionCard`.
+             */
+            messageType?: pulumi.Input<string>;
+            /**
+             * Templated title of the message
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecDiscordV1 {
+            /**
+             * Avatar URL
+             */
+            avatarUrl?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Mention a group using @ or a user using <@ID> when notifying in a channel
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Templated title of the message
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Webhook URL
+             */
+            url: pulumi.Input<string>;
+            /**
+             * Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+             */
+            useDiscordUsername?: pulumi.Input<boolean>;
+            /**
+             * Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.
+             */
+            useEmbedDescription?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsReceiverSpecEmailV1 {
+            /**
+             * You can enter multiple email addresses using a ";", "\n" or  "," separator
+             */
+            addresses: pulumi.Input<pulumi.Input<string>[]>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Optional message. You can use templates to customize this field. Using a custom message will replace the default message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Send a single email to all recipients
+             */
+            singleEmail?: pulumi.Input<boolean>;
+            /**
+             * Optional subject. You can use templates to customize this field
+             */
+            subject?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecGooglechatV1 {
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Hide open URL button
+             */
+            hideOpenButton?: pulumi.Input<boolean>;
+            /**
+             * Hide version info
+             */
+            hideVersionInfo?: pulumi.Input<boolean>;
+            /**
+             * Message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Templated title of the message
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecJiraV1 {
+            /**
+             * Personal Access Token that is used as a bearer authorization header.
+             */
+            apiToken?: pulumi.Input<string>;
+            /**
+             * Supported v2 or v3 APIs
+             */
+            apiUrl: pulumi.Input<string>;
+            /**
+             * Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+             */
+            dedupKeyField?: pulumi.Input<string>;
+            /**
+             * The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+             */
+            description?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Custom field data to set on the Jira issue.
+             */
+            fields?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+             */
+            issueType: pulumi.Input<string>;
+            /**
+             * Labels to assign to the Jira issue. You can use templates to customize this field.
+             */
+            labels?: pulumi.Input<pulumi.Input<string>[]>;
+            /**
+             * Password to use for Jira authentication.
+             */
+            password?: pulumi.Input<string>;
+            /**
+             * The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+             */
+            priority?: pulumi.Input<string>;
+            /**
+             * The project key associated with the relevant Jira project
+             */
+            project: pulumi.Input<string>;
+            /**
+             * Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+             */
+            reopenDuration?: pulumi.Input<string>;
+            /**
+             * Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+             */
+            reopenTransition?: pulumi.Input<string>;
+            /**
+             * Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+             */
+            resolveTransition?: pulumi.Input<string>;
+            /**
+             * The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+             */
+            summary?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Username to use for Jira authentication.
+             */
+            user?: pulumi.Input<string>;
+            /**
+             * If reopen transition is defined, ignore issues with that resolution.
+             */
+            wontFixResolution?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecKafkaV1 {
+            /**
+             * The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+             */
+            apiVersion?: pulumi.Input<string>;
+            /**
+             * v3 APIs require a clusterID to be specified.
+             */
+            clusterId?: pulumi.Input<string>;
+            /**
+             * Templated description of the Kafka message
+             */
+            description?: pulumi.Input<string>;
+            /**
+             * Custom details to include with the message. You can use template variables.
+             */
+            details?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * The password to use when making a call to the Kafka REST Proxy
+             */
+            password?: pulumi.Input<string>;
+            /**
+             * Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka
+             */
+            restProxyUrl: pulumi.Input<string>;
+            /**
+             * Topic
+             */
+            topic: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Username
+             */
+            username?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecMqttV1 {
+            /**
+             * The URL of the MQTT broker.
+             */
+            brokerUrl: pulumi.Input<string>;
+            /**
+             * The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+             */
+            clientId?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * In 'json' Message format, sets the message field of the default JSON payload. In 'text' Message format, defines the entire payload.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+             */
+            messageFormat?: pulumi.Input<string>;
+            /**
+             * The password to use when connecting to the MQTT broker.
+             */
+            password?: pulumi.Input<string>;
+            /**
+             * The quality of service to use when sending the message.
+             */
+            qos?: pulumi.Input<string>;
+            /**
+             * If set to true, the message will be retained by the broker.
+             */
+            retain?: pulumi.Input<boolean>;
+            /**
+             * TLS configuration options
+             */
+            tlsConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecMqttV1TlsConfig>;
+            /**
+             * The topic to which the message will be sent.
+             */
+            topic: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * The username to use when connecting to the MQTT broker.
+             */
+            username?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecMqttV1TlsConfig {
+            /**
+             * Certificate in PEM format to use when verifying the broker's certificate chain.
+             */
+            caCertificate?: pulumi.Input<string>;
+            /**
+             * Client certificate in PEM format to use when connecting to the broker.
+             */
+            clientCertificate?: pulumi.Input<string>;
+            /**
+             * Client key in PEM format to use when connecting to the broker.
+             */
+            clientKey?: pulumi.Input<string>;
+            /**
+             * Do not verify the broker's certificate chain and host name.
+             */
+            insecureSkipVerify?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsReceiverSpecOncallV1 {
+            /**
+             * Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+             */
+            authorizationCredentials?: pulumi.Input<string>;
+            /**
+             * Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+             */
+            authorizationScheme?: pulumi.Input<string>;
+            /**
+             * HTTP Basic Authentication - Password
+             */
+            basicAuthPassword?: pulumi.Input<string>;
+            /**
+             * HTTP Basic Authentication - Username
+             */
+            basicAuthUser?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * HTTP Method
+             */
+            httpMethod?: pulumi.Input<string>;
+            /**
+             * Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+             */
+            maxAlerts?: pulumi.Input<number>;
+            /**
+             * Custom message. You can use template variables.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Templated title of the message.
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecOpsgenieV1 {
+            /**
+             * API Key
+             */
+            apiKey: pulumi.Input<string>;
+            /**
+             * Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to `true` when not set.
+             */
+            autoClose?: pulumi.Input<boolean>;
+            /**
+             * A description of the incident.
+             */
+            description?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Alert text limited to 130 characters.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Allow the alert priority to be set using the ogPriority label. Defaults to `true` when not set.
+             */
+            overridePriority?: pulumi.Input<boolean>;
+            /**
+             * If the API key belongs to a team, this field is ignored.
+             */
+            responders?: pulumi.Input<pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecOpsgenieV1Responder>[]>;
+            /**
+             * Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+             */
+            sendTagsAs?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Alert API URL
+             */
+            url?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecOpsgenieV1Responder {
+            /**
+             * ID of the responder. Must be specified if name and Username are empty.
+             */
+            id?: pulumi.Input<string>;
+            /**
+             * Name of the responder. Must be specified if ID and Username are empty or if the type is 'teams'.
+             */
+            name?: pulumi.Input<string>;
+            /**
+             * team, teams, user, escalation, schedule or a template
+             */
+            type: pulumi.Input<string>;
+            /**
+             * User name of the responder. Must be specified if ID and Name are empty.
+             */
+            username?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecPagerdutyV1 {
+            /**
+             * The class/type of the event, for example 'ping failure' or 'cpu load'
+             */
+            class?: pulumi.Input<string>;
+            /**
+             * The name of the monitoring client that is triggering this event. You can use templates
+             */
+            client?: pulumi.Input<string>;
+            /**
+             * The URL of the monitoring client that is triggering this event. You can use templates
+             */
+            clientUrl?: pulumi.Input<string>;
+            /**
+             * Component of the source machine that is responsible for the event, for example mysql or eth0
+             */
+            component?: pulumi.Input<string>;
+            /**
+             * A set of arbitrary key/value pairs that provide further detail about the incident.
+             */
+            details?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Logical grouping of components of a service, for example 'app-stack'
+             */
+            group?: pulumi.Input<string>;
+            /**
+             * Integration Key
+             */
+            integrationKey: pulumi.Input<string>;
+            /**
+             * Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+             */
+            severity?: pulumi.Input<string>;
+            /**
+             * The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+             */
+            source?: pulumi.Input<string>;
+            /**
+             * You can use templates for summary
+             */
+            summary?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * The URL to send API requests to
+             */
+            url?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecPushoverV1 {
+            /**
+             * API Token
+             */
+            apiToken: pulumi.Input<string>;
+            /**
+             * Device(s) (optional)
+             */
+            device?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * How many seconds the alerting or OK notification will continue to be retried.
+             */
+            expire?: pulumi.Input<number>;
+            /**
+             * Message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * OK priority
+             */
+            okPriority?: pulumi.Input<number>;
+            /**
+             * OK sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+             */
+            okSound?: pulumi.Input<string>;
+            /**
+             * Alerting priority
+             */
+            priority?: pulumi.Input<number>;
+            /**
+             * How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+             */
+            retry?: pulumi.Input<number>;
+            /**
+             * Alerting sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+             */
+            sound?: pulumi.Input<string>;
+            /**
+             * Title
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Upload an image with the notification. Defaults to `true` when not set.
+             */
+            uploadImage?: pulumi.Input<boolean>;
+            /**
+             * User key(s)
+             */
+            userKey: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecSensugoV1 {
+            /**
+             * API key to auth to Sensu Go backend
+             */
+            apiKey: pulumi.Input<string>;
+            /**
+             * Check name
+             */
+            check?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Proxy entity name
+             */
+            entity?: pulumi.Input<string>;
+            /**
+             * Handler
+             */
+            handler?: pulumi.Input<string>;
+            /**
+             * Message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Namespace
+             */
+            namespace?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Backend URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecSlackV1 {
+            /**
+             * Templated color of the slack message
+             */
+            color?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+             */
+            endpointUrl?: pulumi.Input<string>;
+            /**
+             * Templated footer of the slack message
+             */
+            footer?: pulumi.Input<string>;
+            /**
+             * Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+             */
+            iconEmoji?: pulumi.Input<string>;
+            /**
+             * Provide a URL to an image to use as the icon for the bot's message
+             */
+            iconUrl?: pulumi.Input<string>;
+            /**
+             * Mention whole channel or just active members when notifying
+             */
+            mentionChannel?: pulumi.Input<string>;
+            /**
+             * Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+             */
+            mentionGroups?: pulumi.Input<string>;
+            /**
+             * Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+             */
+            mentionUsers?: pulumi.Input<string>;
+            /**
+             * Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+             */
+            recipient?: pulumi.Input<string>;
+            /**
+             * Body of the slack message
+             */
+            text?: pulumi.Input<string>;
+            /**
+             * Templated title of the slack message
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+             */
+            token?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Optionally provide a Slack incoming webhook URL for sending messages, in this case the token isn't necessary
+             */
+            url?: pulumi.Input<string>;
+            /**
+             * Set the username for the bot's message
+             */
+            username?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecSnsV1 {
+            /**
+             * The Amazon SNS API URL
+             */
+            apiUrl?: pulumi.Input<string>;
+            /**
+             * SNS message attributes
+             */
+            attributes?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+             */
+            phoneNumber?: pulumi.Input<string>;
+            /**
+             * Configures AWS's Signature Verification 4 signing process to sign requests
+             */
+            sigv4?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecSnsV1Sigv4>;
+            /**
+             * Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
+             */
+            subject?: pulumi.Input<string>;
+            /**
+             * The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+             */
+            targetArn?: pulumi.Input<string>;
+            /**
+             * If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+             */
+            topicArn?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecSnsV1Sigv4 {
+            /**
+             * The AWS API access key.
+             */
+            accessKey?: pulumi.Input<string>;
+            /**
+             * Named AWS profile used to authenticate
+             */
+            profile?: pulumi.Input<string>;
+            /**
+             * The AWS region. If blank, the region from the default credentials chain is used.
+             */
+            region?: pulumi.Input<string>;
+            /**
+             * AWS Role ARN, an alternative to using AWS API keys
+             */
+            roleArn?: pulumi.Input<string>;
+            /**
+             * The AWS API secret key.
+             */
+            secretKey?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecTeamsV1 {
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Section title for the Teams message. Leave blank for none.
+             */
+            sectionTitle?: pulumi.Input<string>;
+            /**
+             * Templated title of the Teams message.
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecTelegramV1 {
+            /**
+             * Integer Telegram Chat Identifier
+             */
+            chatId: pulumi.Input<string>;
+            /**
+             * Sends the message silently. Users will receive a notification with no sound.
+             */
+            disableNotifications?: pulumi.Input<boolean>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Disables link previews for links in this message
+             */
+            disableWebPagePreview?: pulumi.Input<boolean>;
+            /**
+             * Message
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Integer Telegram Message Thread Identifier
+             */
+            messageThreadId?: pulumi.Input<string>;
+            /**
+             * Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+             */
+            parseMode?: pulumi.Input<string>;
+            /**
+             * Protects the contents of the sent message from forwarding and saving
+             */
+            protectContent?: pulumi.Input<boolean>;
+            /**
+             * BOT API Token
+             */
+            token: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecThreemaV1 {
+            /**
+             * Your Threema Gateway API secret.
+             */
+            apiSecret: pulumi.Input<string>;
+            /**
+             * Templated description of the message.
+             */
+            description?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Your 8 character Threema Gateway Basic ID (starting with a *).
+             */
+            gatewayId: pulumi.Input<string>;
+            /**
+             * The 8 character Threema ID that should receive the alerts.
+             */
+            recipientId: pulumi.Input<string>;
+            /**
+             * Templated title of the message.
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecVictoropsV1 {
+            /**
+             * Templated description of the message
+             */
+            description?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Message Type. Usual values are `CRITICAL`, `WARNING`.
+             */
+            messageType?: pulumi.Input<string>;
+            /**
+             * Templated title to display
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebexV1 {
+            /**
+             * API endpoint at which we'll send webhooks to.
+             */
+            apiUrl?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Notification template to use. Markdown is supported.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * The room ID to send messages to.
+             */
+            roomId: pulumi.Input<string>;
+            /**
+             * Non-expiring access token of the bot that will post messages on our behalf.
+             */
+            token: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1 {
+            /**
+             * Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+             */
+            authorizationCredentials?: pulumi.Input<string>;
+            /**
+             * Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+             */
+            authorizationScheme?: pulumi.Input<string>;
+            /**
+             * HTTP Basic Authentication - Password
+             */
+            basicAuthPassword?: pulumi.Input<string>;
+            /**
+             * HTTP Basic Authentication - Username
+             */
+            basicAuthUser?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Optionally provide extra headers to be used in the request.
+             */
+            headers?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * HMAC signature configuration options
+             */
+            hmacConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HmacConfig>;
+            /**
+             * Common HTTP client options.
+             */
+            httpConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HttpConfig>;
+            /**
+             * HTTP Method
+             */
+            httpMethod?: pulumi.Input<string>;
+            /**
+             * Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+             */
+            maxAlerts?: pulumi.Input<number>;
+            /**
+             * Templated message to be used in the payload's "message" field.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+             */
+            payload?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1Payload>;
+            /**
+             * Templated title of the message.
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * TLS configuration options
+             */
+            tlsConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1TlsConfig>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * URL
+             */
+            url: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1HmacConfig {
+            /**
+             * The header in which the HMAC signature will be included.
+             */
+            header?: pulumi.Input<string>;
+            /**
+             * Secret Required when the block is set.
+             */
+            secret?: pulumi.Input<string>;
+            /**
+             * If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+             */
+            timestampHeader?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1HttpConfig {
+            /**
+             * OAuth2 configuration options
+             */
+            oauth2?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
+            /**
+             * Client ID to use when authenticating. Required when the block is set.
+             */
+            clientId?: pulumi.Input<string>;
+            /**
+             * Client secret to use when authenticating. Required when the block is set.
+             */
+            clientSecret?: pulumi.Input<string>;
+            /**
+             * Optional parameters to append to the access token request.
+             */
+            endpointParams?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * Optional proxy configuration.
+             */
+            proxyConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig>;
+            /**
+             * Optional scopes to request when obtaining an access token.
+             */
+            scopes?: pulumi.Input<pulumi.Input<string>[]>;
+            /**
+             * Optional TLS configuration options for OAuth2 requests.
+             */
+            tlsConfig?: pulumi.Input<inputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig>;
+            /**
+             * URL for the access token endpoint. Required when the block is set.
+             */
+            tokenUrl?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
+            /**
+             * Comma-separated list of addresses that should not use a proxy.
+             */
+            noProxy?: pulumi.Input<string>;
+            /**
+             * Optional headers to send to proxies during CONNECT requests.
+             */
+            proxyConnectHeader?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+             */
+            proxyFromEnvironment?: pulumi.Input<boolean>;
+            /**
+             * HTTP proxy server to use to connect to the targets.
+             */
+            proxyUrl?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig {
+            /**
+             * Certificate in PEM format to use when verifying the server's certificate chain.
+             */
+            caCertificate?: pulumi.Input<string>;
+            /**
+             * Client certificate in PEM format to use when connecting to the server.
+             */
+            clientCertificate?: pulumi.Input<string>;
+            /**
+             * Client key in PEM format to use when connecting to the server.
+             */
+            clientKey?: pulumi.Input<string>;
+            /**
+             * Do not verify the server's certificate chain and host name.
+             */
+            insecureSkipVerify?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1Payload {
+            /**
+             * Custom payload template. Required when the block is set.
+             */
+            template?: pulumi.Input<string>;
+            /**
+             * Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+             */
+            vars?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        }
+
+        export interface NotificationsReceiverSpecWebhookV1TlsConfig {
+            /**
+             * Certificate in PEM format to use when verifying the server's certificate chain.
+             */
+            caCertificate?: pulumi.Input<string>;
+            /**
+             * Client certificate in PEM format to use when connecting to the server.
+             */
+            clientCertificate?: pulumi.Input<string>;
+            /**
+             * Client key in PEM format to use when connecting to the server.
+             */
+            clientKey?: pulumi.Input<string>;
+            /**
+             * Do not verify the server's certificate chain and host name.
+             */
+            insecureSkipVerify?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsReceiverSpecWecomV1 {
+            /**
+             * Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+             */
+            agentId?: pulumi.Input<string>;
+            /**
+             * Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+             */
+            corpId?: pulumi.Input<string>;
+            /**
+             * Whether to disable sending resolve messages. Defaults to `false`.
+             */
+            disableResolveMessage?: pulumi.Input<boolean>;
+            /**
+             * Override the default WeCom API endpoint
+             */
+            endpointUrl?: pulumi.Input<string>;
+            /**
+             * Custom WeCom message. You can use template variables.
+             */
+            message?: pulumi.Input<string>;
+            /**
+             * Message Type
+             */
+            msgType?: pulumi.Input<string>;
+            /**
+             * Required if using APIAPP
+             */
+            secret?: pulumi.Input<string>;
+            /**
+             * Templated title of the message
+             */
+            title?: pulumi.Input<string>;
+            /**
+             * To User
+             */
+            toUser?: pulumi.Input<string>;
+            /**
+             * The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * Required if using GroupRobot
+             */
+            url?: pulumi.Input<string>;
+        }
+
         export interface NotificationsRoutingTreeMetadata {
             /**
              * Annotations of the resource.
@@ -3905,6 +5162,63 @@ export namespace alerting {
             value: pulumi.Input<string>;
         }
 
+        export interface NotificationsTemplateGroupMetadata {
+            /**
+             * Annotations of the resource.
+             */
+            annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+            /**
+             * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+             */
+            folderUid?: pulumi.Input<string>;
+            /**
+             * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+             */
+            orgId?: pulumi.Input<number>;
+            /**
+             * The unique identifier of the resource.
+             */
+            uid: pulumi.Input<string>;
+            /**
+             * The full URL of the resource.
+             */
+            url?: pulumi.Input<string>;
+            /**
+             * The globally unique identifier of a resource, used by the API for tracking.
+             */
+            uuid?: pulumi.Input<string>;
+            /**
+             * The version of the resource.
+             */
+            version?: pulumi.Input<string>;
+        }
+
+        export interface NotificationsTemplateGroupOptions {
+            /**
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             */
+            managerIdentity?: pulumi.Input<string>;
+            /**
+             * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+             */
+            overwrite?: pulumi.Input<boolean>;
+        }
+
+        export interface NotificationsTemplateGroupSpec {
+            /**
+             * The notification template definitions, containing one or more Go template `define` blocks.
+             */
+            content: pulumi.Input<string>;
+            /**
+             * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+             */
+            disableProvenance?: pulumi.Input<boolean>;
+            /**
+             * The display name of the notification template group.
+             */
+            title: pulumi.Input<string>;
+        }
+
         export interface NotificationsTimeIntervalMetadata {
             /**
              * Annotations of the resource.
@@ -3948,6 +5262,10 @@ export namespace alerting {
         }
 
         export interface NotificationsTimeIntervalSpec {
+            /**
+             * Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+             */
+            disableProvenance?: pulumi.Input<boolean>;
             /**
              * The name of the time interval.
              */
@@ -5373,6 +6691,58 @@ export namespace assistant {
          * MCP tool name.
          */
         toolName: pulumi.Input<string>;
+    }
+
+    export interface WatcherActions {
+        /**
+         * Assistant Investigation launched when the watcher escalates a critical finding.
+         */
+        investigation?: pulumi.Input<inputs.assistant.WatcherActionsInvestigation>;
+        /**
+         * Slack delivery. Requires the Slack workspace to already be connected to the stack, which is a one-time manual step in Assistant settings.
+         */
+        slack?: pulumi.Input<inputs.assistant.WatcherActionsSlack>;
+    }
+
+    export interface WatcherActionsInvestigation {
+        /**
+         * Whether the watcher may launch an investigation.
+         */
+        enabled?: pulumi.Input<boolean>;
+        /**
+         * Grafana team names granted access to launched investigations. At least one nonblank name is required when enabled is true so service-account-created investigations are accessible to people. This does not assign the Watcher to a team.
+         */
+        teamNames?: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface WatcherActionsSlack {
+        /**
+         * Whether the watcher may post to Slack.
+         */
+        enabled?: pulumi.Input<boolean>;
+        /**
+         * Where the watcher posts.
+         */
+        target?: pulumi.Input<inputs.assistant.WatcherActionsSlackTarget>;
+    }
+
+    export interface WatcherActionsSlackTarget {
+        /**
+         * Slack channel ID. Required for a `channel` target.
+         */
+        channelId?: pulumi.Input<string>;
+        /**
+         * Slack workspace (team) ID.
+         */
+        teamId?: pulumi.Input<string>;
+        /**
+         * Target type. One of `channel` or `dm`. Required when a `target` block is present.
+         */
+        type?: pulumi.Input<string>;
+        /**
+         * Slack user ID. Required for a `dm` target.
+         */
+        userId?: pulumi.Input<string>;
     }
 }
 
@@ -7221,6 +8591,11 @@ export namespace onCall {
         id?: pulumi.Input<string>;
     }
 
+    export interface ScheduleLabel {
+        key: pulumi.Input<string>;
+        value: pulumi.Input<string>;
+    }
+
     export interface ScheduleSlack {
         /**
          * Slack channel id. Reminder about schedule shifts will be directed to this channel in Slack.
@@ -7230,6 +8605,118 @@ export namespace onCall {
          * Slack user group id. Members of user group will be updated when on-call users change.
          */
         userGroupId?: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursInterval {
+        /**
+         * A time range on Friday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        fridays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalFriday>[]>;
+        /**
+         * A time range on Monday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        mondays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalMonday>[]>;
+        /**
+         * Name of the interval, up to 100 characters.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * A time range on Saturday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        saturdays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalSaturday>[]>;
+        /**
+         * A time range on Sunday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        sundays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalSunday>[]>;
+        /**
+         * A time range on Thursday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        thursdays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalThursday>[]>;
+        /**
+         * A time range on Tuesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        tuesdays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalTuesday>[]>;
+        /**
+         * A time range on Wednesday. Up to three, in start-time order and not overlapping. Omit the block to make the day a day off.
+         */
+        wednesdays?: pulumi.Input<pulumi.Input<inputs.onCall.TeamHoursIntervalWednesday>[]>;
+    }
+
+    export interface TeamHoursIntervalFriday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalMonday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalSaturday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalSunday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalThursday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalTuesday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
+    }
+
+    export interface TeamHoursIntervalWednesday {
+        /**
+         * End time as `HH:MM`, in the team's timezone. Must be after `start`; to end at midnight use `23:59:59`.
+         */
+        end: pulumi.Input<string>;
+        /**
+         * Start time as `HH:MM`, in the team's timezone. Seconds are only accepted when non-zero, as `HH:MM:SS`.
+         */
+        start: pulumi.Input<string>;
     }
 }
 
@@ -7833,6 +9320,10 @@ export namespace slo {
          */
         alertings?: inputs.slo.GetSlosSloAlerting[];
         /**
+         * UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+         */
+        customDashboardUid?: string;
+        /**
          * Description of the SLO.
          */
         description?: string;
@@ -7871,6 +9362,10 @@ export namespace slo {
          * Alerting configuration for the SLO.
          */
         alertings?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloAlertingArgs>[]>;
+        /**
+         * UID of the existing Grafana dashboard used as this SLO's drill-down dashboard instead of the generated one, if set.
+         */
+        customDashboardUid?: pulumi.Input<string>;
         /**
          * Description of the SLO.
          */

@@ -41,6 +41,12 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> IcalUrlPrimary { get; private set; } = null!;
 
         /// <summary>
+        /// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        /// </summary>
+        [Output("labels")]
+        public Output<ImmutableArray<Outputs.ScheduleLabel>> Labels { get; private set; } = null!;
+
+        /// <summary>
         /// The schedule's name.
         /// </summary>
         [Output("name")]
@@ -141,6 +147,18 @@ namespace Pulumiverse.Grafana.OnCall
         [Input("icalUrlPrimary")]
         public Input<string>? IcalUrlPrimary { get; set; }
 
+        [Input("labels")]
+        private InputList<Inputs.ScheduleLabelArgs>? _labels;
+
+        /// <summary>
+        /// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        /// </summary>
+        public InputList<Inputs.ScheduleLabelArgs> Labels
+        {
+            get => _labels ?? (_labels = new InputList<Inputs.ScheduleLabelArgs>());
+            set => _labels = value;
+        }
+
         /// <summary>
         /// The schedule's name.
         /// </summary>
@@ -208,6 +226,18 @@ namespace Pulumiverse.Grafana.OnCall
         /// </summary>
         [Input("icalUrlPrimary")]
         public Input<string>? IcalUrlPrimary { get; set; }
+
+        [Input("labels")]
+        private InputList<Inputs.ScheduleLabelGetArgs>? _labels;
+
+        /// <summary>
+        /// Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        /// </summary>
+        public InputList<Inputs.ScheduleLabelGetArgs> Labels
+        {
+            get => _labels ?? (_labels = new InputList<Inputs.ScheduleLabelGetArgs>());
+            set => _labels = value;
+        }
 
         /// <summary>
         /// The schedule's name.

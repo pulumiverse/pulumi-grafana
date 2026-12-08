@@ -190,6 +190,118 @@
                     }
                 }
             },
+            "grafana_apps_notifications_receiver_v1beta1": {
+                "current": "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver",
+                "majorVersion": 2,
+                "fields": {
+                    "spec": {
+                        "fields": {
+                            "alertmanager_v1": {
+                                "maxItemsOne": false
+                            },
+                            "dingding_v1": {
+                                "maxItemsOne": false
+                            },
+                            "discord_v1": {
+                                "maxItemsOne": false
+                            },
+                            "email_v1": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "addresses": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "googlechat_v1": {
+                                "maxItemsOne": false
+                            },
+                            "jira_v1": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "labels": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "kafka_v1": {
+                                "maxItemsOne": false
+                            },
+                            "mqtt_v1": {
+                                "maxItemsOne": false
+                            },
+                            "oncall_v1": {
+                                "maxItemsOne": false
+                            },
+                            "opsgenie_v1": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "responders": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "pagerduty_v1": {
+                                "maxItemsOne": false
+                            },
+                            "pushover_v1": {
+                                "maxItemsOne": false
+                            },
+                            "sensugo_v1": {
+                                "maxItemsOne": false
+                            },
+                            "slack_v1": {
+                                "maxItemsOne": false
+                            },
+                            "sns_v1": {
+                                "maxItemsOne": false
+                            },
+                            "teams_v1": {
+                                "maxItemsOne": false
+                            },
+                            "telegram_v1": {
+                                "maxItemsOne": false
+                            },
+                            "threema_v1": {
+                                "maxItemsOne": false
+                            },
+                            "victorops_v1": {
+                                "maxItemsOne": false
+                            },
+                            "webex_v1": {
+                                "maxItemsOne": false
+                            },
+                            "webhook_v1": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "http_config": {
+                                            "fields": {
+                                                "oauth2": {
+                                                    "fields": {
+                                                        "scopes": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "wecom_v1": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
             "grafana_apps_notifications_routingtree_v1beta1": {
                 "current": "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree",
                 "majorVersion": 2,
@@ -301,6 +413,10 @@
                         }
                     }
                 }
+            },
+            "grafana_apps_notifications_templategroup_v1beta1": {
+                "current": "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup",
+                "majorVersion": 2
             },
             "grafana_apps_notifications_timeinterval_v1beta1": {
                 "current": "grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval",
@@ -812,6 +928,30 @@
             },
             "grafana_assistant_terms_acceptance": {
                 "current": "grafana:assistant/termsAcceptance:TermsAcceptance",
+                "majorVersion": 2
+            },
+            "grafana_assistant_watcher": {
+                "current": "grafana:assistant/watcher:Watcher",
+                "majorVersion": 2,
+                "fields": {
+                    "actions": {
+                        "fields": {
+                            "investigation": {
+                                "fields": {
+                                    "team_names": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "datasource_uids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "grafana_assistant_watcher_calibration": {
+                "current": "grafana:assistant/watcherCalibration:WatcherCalibration",
                 "majorVersion": 2
             },
             "grafana_cloud_access_policy": {
@@ -1673,6 +1813,9 @@
                 "current": "grafana:onCall/schedule:Schedule",
                 "majorVersion": 2,
                 "fields": {
+                    "labels": {
+                        "maxItemsOne": false
+                    },
                     "shifts": {
                         "maxItemsOne": false
                     },
@@ -1684,6 +1827,40 @@
             "grafana_oncall_team_access_management": {
                 "current": "grafana:onCall/teamAccessManagement:TeamAccessManagement",
                 "majorVersion": 2
+            },
+            "grafana_oncall_team_hours": {
+                "current": "grafana:onCall/teamHours:TeamHours",
+                "majorVersion": 2,
+                "fields": {
+                    "interval": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "friday": {
+                                    "maxItemsOne": false
+                                },
+                                "monday": {
+                                    "maxItemsOne": false
+                                },
+                                "saturday": {
+                                    "maxItemsOne": false
+                                },
+                                "sunday": {
+                                    "maxItemsOne": false
+                                },
+                                "thursday": {
+                                    "maxItemsOne": false
+                                },
+                                "tuesday": {
+                                    "maxItemsOne": false
+                                },
+                                "wednesday": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "grafana_oncall_user_notification_rule": {
                 "current": "grafana:onCall/userNotificationRule:UserNotificationRule",
@@ -2980,7 +3157,9 @@
             "grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment": 1,
             "grafana:alerting/v1beta1/alertRule:AlertRule": 1,
             "grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule": 1,
+            "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver": 1,
             "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree": 1,
+            "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup": 1,
             "grafana:alerting/v1beta1/notificationsTimeInterval:NotificationsTimeInterval": 1,
             "grafana:alerting/v1beta1/recordingRule:RecordingRule": 1,
             "grafana:alerting/v1beta1/ruleSequence:RuleSequence": 1,
@@ -3008,6 +3187,8 @@
             "grafana:assistant/rule:Rule": 1,
             "grafana:assistant/skill:Skill": 1,
             "grafana:assistant/termsAcceptance:TermsAcceptance": 1,
+            "grafana:assistant/watcher:Watcher": 1,
+            "grafana:assistant/watcherCalibration:WatcherCalibration": 1,
             "grafana:cloud/accessPolicy:AccessPolicy": 0,
             "grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken": 0,
             "grafana:cloud/accessPolicyToken:AccessPolicyToken": 0,
@@ -3070,6 +3251,7 @@
             "grafana:onCall/route:Route": 0,
             "grafana:onCall/schedule:Schedule": 0,
             "grafana:onCall/teamAccessManagement:TeamAccessManagement": 1,
+            "grafana:onCall/teamHours:TeamHours": 1,
             "grafana:onCall/userNotificationRule:UserNotificationRule": 1,
             "grafana:oss/annotation:Annotation": 1,
             "grafana:oss/dashboard:Dashboard": 0,

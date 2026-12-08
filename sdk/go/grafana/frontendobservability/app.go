@@ -30,7 +30,7 @@ type App struct {
 	ExtraLogAttributes pulumi.StringMapOutput `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 	Settings pulumi.StringMapOutput `pulumi:"settings"`
 	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 	StackId pulumi.IntOutput `pulumi:"stackId"`
@@ -86,7 +86,7 @@ type appState struct {
 	ExtraLogAttributes map[string]string `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
 	Name *string `pulumi:"name"`
-	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 	Settings map[string]string `pulumi:"settings"`
 	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 	StackId *int `pulumi:"stackId"`
@@ -101,7 +101,7 @@ type AppState struct {
 	ExtraLogAttributes pulumi.StringMapInput
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
 	Name pulumi.StringPtrInput
-	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 	Settings pulumi.StringMapInput
 	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 	StackId pulumi.IntPtrInput
@@ -118,7 +118,7 @@ type appArgs struct {
 	ExtraLogAttributes map[string]string `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
 	Name *string `pulumi:"name"`
-	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 	Settings map[string]string `pulumi:"settings"`
 	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 	StackId int `pulumi:"stackId"`
@@ -132,7 +132,7 @@ type AppArgs struct {
 	ExtraLogAttributes pulumi.StringMapInput
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
 	Name pulumi.StringPtrInput
-	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+	// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 	Settings pulumi.StringMapInput
 	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 	StackId pulumi.IntInput
@@ -245,7 +245,7 @@ func (o AppOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.level=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>}`
+// The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
 func (o AppOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *App) pulumi.StringMapOutput { return v.Settings }).(pulumi.StringMapOutput)
 }

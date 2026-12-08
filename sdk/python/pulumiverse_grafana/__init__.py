@@ -229,10 +229,26 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
+  "mod": "alerting/v1beta1/notificationsReceiver",
+  "fqn": "pulumiverse_grafana.alerting.v1beta1",
+  "classes": {
+   "grafana:alerting/v1beta1/notificationsReceiver:NotificationsReceiver": "NotificationsReceiver"
+  }
+ },
+ {
+  "pkg": "grafana",
   "mod": "alerting/v1beta1/notificationsRoutingTree",
   "fqn": "pulumiverse_grafana.alerting.v1beta1",
   "classes": {
    "grafana:alerting/v1beta1/notificationsRoutingTree:NotificationsRoutingTree": "NotificationsRoutingTree"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "alerting/v1beta1/notificationsTemplateGroup",
+  "fqn": "pulumiverse_grafana.alerting.v1beta1",
+  "classes": {
+   "grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup": "NotificationsTemplateGroup"
   }
  },
  {
@@ -449,6 +465,22 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.assistant",
   "classes": {
    "grafana:assistant/termsAcceptance:TermsAcceptance": "TermsAcceptance"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "assistant/watcher",
+  "fqn": "pulumiverse_grafana.assistant",
+  "classes": {
+   "grafana:assistant/watcher:Watcher": "Watcher"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "assistant/watcherCalibration",
+  "fqn": "pulumiverse_grafana.assistant",
+  "classes": {
+   "grafana:assistant/watcherCalibration:WatcherCalibration": "WatcherCalibration"
   }
  },
  {
@@ -945,6 +977,14 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.oncall",
   "classes": {
    "grafana:onCall/teamAccessManagement:TeamAccessManagement": "TeamAccessManagement"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "onCall/teamHours",
+  "fqn": "pulumiverse_grafana.oncall",
+  "classes": {
+   "grafana:onCall/teamHours:TeamHours": "TeamHours"
   }
  },
  {

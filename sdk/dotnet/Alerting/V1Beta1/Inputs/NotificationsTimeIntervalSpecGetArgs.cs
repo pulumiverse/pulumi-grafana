@@ -14,6 +14,12 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
     public sealed class NotificationsTimeIntervalSpecGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Set to `True` to allow editing this resource from other sources (UI, API). Defaults to `False`, which locks the resource to Terraform management only.
+        /// </summary>
+        [Input("disableProvenance")]
+        public Input<bool>? DisableProvenance { get; set; }
+
+        /// <summary>
         /// The name of the time interval.
         /// </summary>
         [Input("name", required: true)]

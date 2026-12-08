@@ -9188,6 +9188,6730 @@ func (o NotificationsInhibitionRuleSpecTargetMatcherArrayOutput) Index(i pulumi.
 	}).(NotificationsInhibitionRuleSpecTargetMatcherOutput)
 }
 
+type NotificationsReceiverMetadata struct {
+	// Annotations of the resource.
+	Annotations map[string]string `pulumi:"annotations"`
+	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+	FolderUid *string `pulumi:"folderUid"`
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	OrgId *int `pulumi:"orgId"`
+	// The unique identifier of the resource.
+	Uid string `pulumi:"uid"`
+	// The full URL of the resource.
+	Url *string `pulumi:"url"`
+	// The globally unique identifier of a resource, used by the API for tracking.
+	Uuid *string `pulumi:"uuid"`
+	// The version of the resource.
+	Version *string `pulumi:"version"`
+}
+
+// NotificationsReceiverMetadataInput is an input type that accepts NotificationsReceiverMetadataArgs and NotificationsReceiverMetadataOutput values.
+// You can construct a concrete instance of `NotificationsReceiverMetadataInput` via:
+//
+//	NotificationsReceiverMetadataArgs{...}
+type NotificationsReceiverMetadataInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverMetadataOutput() NotificationsReceiverMetadataOutput
+	ToNotificationsReceiverMetadataOutputWithContext(context.Context) NotificationsReceiverMetadataOutput
+}
+
+type NotificationsReceiverMetadataArgs struct {
+	// Annotations of the resource.
+	Annotations pulumi.StringMapInput `pulumi:"annotations"`
+	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+	FolderUid pulumi.StringPtrInput `pulumi:"folderUid"`
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	OrgId pulumi.IntPtrInput `pulumi:"orgId"`
+	// The unique identifier of the resource.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// The full URL of the resource.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// The globally unique identifier of a resource, used by the API for tracking.
+	Uuid pulumi.StringPtrInput `pulumi:"uuid"`
+	// The version of the resource.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (NotificationsReceiverMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverMetadata)(nil)).Elem()
+}
+
+func (i NotificationsReceiverMetadataArgs) ToNotificationsReceiverMetadataOutput() NotificationsReceiverMetadataOutput {
+	return i.ToNotificationsReceiverMetadataOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverMetadataArgs) ToNotificationsReceiverMetadataOutputWithContext(ctx context.Context) NotificationsReceiverMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverMetadataOutput)
+}
+
+func (i NotificationsReceiverMetadataArgs) ToNotificationsReceiverMetadataPtrOutput() NotificationsReceiverMetadataPtrOutput {
+	return i.ToNotificationsReceiverMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverMetadataArgs) ToNotificationsReceiverMetadataPtrOutputWithContext(ctx context.Context) NotificationsReceiverMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverMetadataOutput).ToNotificationsReceiverMetadataPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverMetadataPtrInput is an input type that accepts NotificationsReceiverMetadataArgs, NotificationsReceiverMetadataPtr and NotificationsReceiverMetadataPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverMetadataPtrInput` via:
+//
+//	        NotificationsReceiverMetadataArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverMetadataPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverMetadataPtrOutput() NotificationsReceiverMetadataPtrOutput
+	ToNotificationsReceiverMetadataPtrOutputWithContext(context.Context) NotificationsReceiverMetadataPtrOutput
+}
+
+type notificationsReceiverMetadataPtrType NotificationsReceiverMetadataArgs
+
+func NotificationsReceiverMetadataPtr(v *NotificationsReceiverMetadataArgs) NotificationsReceiverMetadataPtrInput {
+	return (*notificationsReceiverMetadataPtrType)(v)
+}
+
+func (*notificationsReceiverMetadataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverMetadata)(nil)).Elem()
+}
+
+func (i *notificationsReceiverMetadataPtrType) ToNotificationsReceiverMetadataPtrOutput() NotificationsReceiverMetadataPtrOutput {
+	return i.ToNotificationsReceiverMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverMetadataPtrType) ToNotificationsReceiverMetadataPtrOutputWithContext(ctx context.Context) NotificationsReceiverMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverMetadataPtrOutput)
+}
+
+type NotificationsReceiverMetadataOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverMetadata)(nil)).Elem()
+}
+
+func (o NotificationsReceiverMetadataOutput) ToNotificationsReceiverMetadataOutput() NotificationsReceiverMetadataOutput {
+	return o
+}
+
+func (o NotificationsReceiverMetadataOutput) ToNotificationsReceiverMetadataOutputWithContext(ctx context.Context) NotificationsReceiverMetadataOutput {
+	return o
+}
+
+func (o NotificationsReceiverMetadataOutput) ToNotificationsReceiverMetadataPtrOutput() NotificationsReceiverMetadataPtrOutput {
+	return o.ToNotificationsReceiverMetadataPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverMetadataOutput) ToNotificationsReceiverMetadataPtrOutputWithContext(ctx context.Context) NotificationsReceiverMetadataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverMetadata) *NotificationsReceiverMetadata {
+		return &v
+	}).(NotificationsReceiverMetadataPtrOutput)
+}
+
+// Annotations of the resource.
+func (o NotificationsReceiverMetadataOutput) Annotations() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) map[string]string { return v.Annotations }).(pulumi.StringMapOutput)
+}
+
+// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+func (o NotificationsReceiverMetadataOutput) FolderUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) *string { return v.FolderUid }).(pulumi.StringPtrOutput)
+}
+
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+func (o NotificationsReceiverMetadataOutput) OrgId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) *int { return v.OrgId }).(pulumi.IntPtrOutput)
+}
+
+// The unique identifier of the resource.
+func (o NotificationsReceiverMetadataOutput) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// The full URL of the resource.
+func (o NotificationsReceiverMetadataOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// The globally unique identifier of a resource, used by the API for tracking.
+func (o NotificationsReceiverMetadataOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) *string { return v.Uuid }).(pulumi.StringPtrOutput)
+}
+
+// The version of the resource.
+func (o NotificationsReceiverMetadataOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverMetadata) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverMetadataPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverMetadataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverMetadata)(nil)).Elem()
+}
+
+func (o NotificationsReceiverMetadataPtrOutput) ToNotificationsReceiverMetadataPtrOutput() NotificationsReceiverMetadataPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverMetadataPtrOutput) ToNotificationsReceiverMetadataPtrOutputWithContext(ctx context.Context) NotificationsReceiverMetadataPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverMetadataPtrOutput) Elem() NotificationsReceiverMetadataOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) NotificationsReceiverMetadata {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverMetadata
+		return ret
+	}).(NotificationsReceiverMetadataOutput)
+}
+
+// Annotations of the resource.
+func (o NotificationsReceiverMetadataPtrOutput) Annotations() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Annotations
+	}).(pulumi.StringMapOutput)
+}
+
+// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+func (o NotificationsReceiverMetadataPtrOutput) FolderUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FolderUid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+func (o NotificationsReceiverMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *int {
+		if v == nil {
+			return nil
+		}
+		return v.OrgId
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unique identifier of the resource.
+func (o NotificationsReceiverMetadataPtrOutput) Uid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Uid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The full URL of the resource.
+func (o NotificationsReceiverMetadataPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+// The globally unique identifier of a resource, used by the API for tracking.
+func (o NotificationsReceiverMetadataPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of the resource.
+func (o NotificationsReceiverMetadataPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverOptions struct {
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	ManagerIdentity *string `pulumi:"managerIdentity"`
+	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+	Overwrite *bool `pulumi:"overwrite"`
+}
+
+// NotificationsReceiverOptionsInput is an input type that accepts NotificationsReceiverOptionsArgs and NotificationsReceiverOptionsOutput values.
+// You can construct a concrete instance of `NotificationsReceiverOptionsInput` via:
+//
+//	NotificationsReceiverOptionsArgs{...}
+type NotificationsReceiverOptionsInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverOptionsOutput() NotificationsReceiverOptionsOutput
+	ToNotificationsReceiverOptionsOutputWithContext(context.Context) NotificationsReceiverOptionsOutput
+}
+
+type NotificationsReceiverOptionsArgs struct {
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
+	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
+}
+
+func (NotificationsReceiverOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverOptions)(nil)).Elem()
+}
+
+func (i NotificationsReceiverOptionsArgs) ToNotificationsReceiverOptionsOutput() NotificationsReceiverOptionsOutput {
+	return i.ToNotificationsReceiverOptionsOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverOptionsArgs) ToNotificationsReceiverOptionsOutputWithContext(ctx context.Context) NotificationsReceiverOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverOptionsOutput)
+}
+
+func (i NotificationsReceiverOptionsArgs) ToNotificationsReceiverOptionsPtrOutput() NotificationsReceiverOptionsPtrOutput {
+	return i.ToNotificationsReceiverOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverOptionsArgs) ToNotificationsReceiverOptionsPtrOutputWithContext(ctx context.Context) NotificationsReceiverOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverOptionsOutput).ToNotificationsReceiverOptionsPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverOptionsPtrInput is an input type that accepts NotificationsReceiverOptionsArgs, NotificationsReceiverOptionsPtr and NotificationsReceiverOptionsPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverOptionsPtrInput` via:
+//
+//	        NotificationsReceiverOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverOptionsPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverOptionsPtrOutput() NotificationsReceiverOptionsPtrOutput
+	ToNotificationsReceiverOptionsPtrOutputWithContext(context.Context) NotificationsReceiverOptionsPtrOutput
+}
+
+type notificationsReceiverOptionsPtrType NotificationsReceiverOptionsArgs
+
+func NotificationsReceiverOptionsPtr(v *NotificationsReceiverOptionsArgs) NotificationsReceiverOptionsPtrInput {
+	return (*notificationsReceiverOptionsPtrType)(v)
+}
+
+func (*notificationsReceiverOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverOptions)(nil)).Elem()
+}
+
+func (i *notificationsReceiverOptionsPtrType) ToNotificationsReceiverOptionsPtrOutput() NotificationsReceiverOptionsPtrOutput {
+	return i.ToNotificationsReceiverOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverOptionsPtrType) ToNotificationsReceiverOptionsPtrOutputWithContext(ctx context.Context) NotificationsReceiverOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverOptionsPtrOutput)
+}
+
+type NotificationsReceiverOptionsOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverOptions)(nil)).Elem()
+}
+
+func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsOutput() NotificationsReceiverOptionsOutput {
+	return o
+}
+
+func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsOutputWithContext(ctx context.Context) NotificationsReceiverOptionsOutput {
+	return o
+}
+
+func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsPtrOutput() NotificationsReceiverOptionsPtrOutput {
+	return o.ToNotificationsReceiverOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsPtrOutputWithContext(ctx context.Context) NotificationsReceiverOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverOptions) *NotificationsReceiverOptions {
+		return &v
+	}).(NotificationsReceiverOptionsPtrOutput)
+}
+
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+func (o NotificationsReceiverOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
+}
+
+// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+func (o NotificationsReceiverOptionsOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverOptions) *bool { return v.Overwrite }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverOptions)(nil)).Elem()
+}
+
+func (o NotificationsReceiverOptionsPtrOutput) ToNotificationsReceiverOptionsPtrOutput() NotificationsReceiverOptionsPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverOptionsPtrOutput) ToNotificationsReceiverOptionsPtrOutputWithContext(ctx context.Context) NotificationsReceiverOptionsPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverOptionsPtrOutput) Elem() NotificationsReceiverOptionsOutput {
+	return o.ApplyT(func(v *NotificationsReceiverOptions) NotificationsReceiverOptions {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverOptions
+		return ret
+	}).(NotificationsReceiverOptionsOutput)
+}
+
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+func (o NotificationsReceiverOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ManagerIdentity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+func (o NotificationsReceiverOptionsPtrOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Overwrite
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpec struct {
+	// A Alertmanager integration, using version `v1` of its settings.
+	AlertmanagerV1s []NotificationsReceiverSpecAlertmanagerV1 `pulumi:"alertmanagerV1s"`
+	// A DingDing integration, using version `v1` of its settings.
+	DingdingV1s []NotificationsReceiverSpecDingdingV1 `pulumi:"dingdingV1s"`
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance *bool `pulumi:"disableProvenance"`
+	// A Discord integration, using version `v1` of its settings.
+	DiscordV1s []NotificationsReceiverSpecDiscordV1 `pulumi:"discordV1s"`
+	// A Email integration, using version `v1` of its settings.
+	EmailV1s []NotificationsReceiverSpecEmailV1 `pulumi:"emailV1s"`
+	// A Google Chat integration, using version `v1` of its settings.
+	GooglechatV1s []NotificationsReceiverSpecGooglechatV1 `pulumi:"googlechatV1s"`
+	// A Jira integration, using version `v1` of its settings.
+	JiraV1s []NotificationsReceiverSpecJiraV1 `pulumi:"jiraV1s"`
+	// A Kafka REST Proxy integration, using version `v1` of its settings.
+	KafkaV1s []NotificationsReceiverSpecKafkaV1 `pulumi:"kafkaV1s"`
+	// A MQTT integration, using version `v1` of its settings.
+	MqttV1s []NotificationsReceiverSpecMqttV1 `pulumi:"mqttV1s"`
+	// A Grafana IRM integration, using version `v1` of its settings.
+	OncallV1s []NotificationsReceiverSpecOncallV1 `pulumi:"oncallV1s"`
+	// A OpsGenie integration, using version `v1` of its settings.
+	OpsgenieV1s []NotificationsReceiverSpecOpsgenieV1 `pulumi:"opsgenieV1s"`
+	// A PagerDuty integration, using version `v1` of its settings.
+	PagerdutyV1s []NotificationsReceiverSpecPagerdutyV1 `pulumi:"pagerdutyV1s"`
+	// A Pushover integration, using version `v1` of its settings.
+	PushoverV1s []NotificationsReceiverSpecPushoverV1 `pulumi:"pushoverV1s"`
+	// A Sensu Go integration, using version `v1` of its settings.
+	SensugoV1s []NotificationsReceiverSpecSensugoV1 `pulumi:"sensugoV1s"`
+	// A Slack integration, using version `v1` of its settings.
+	SlackV1s []NotificationsReceiverSpecSlackV1 `pulumi:"slackV1s"`
+	// A AWS SNS integration, using version `v1` of its settings.
+	SnsV1s []NotificationsReceiverSpecSnsV1 `pulumi:"snsV1s"`
+	// A Microsoft Teams integration, using version `v1` of its settings.
+	TeamsV1s []NotificationsReceiverSpecTeamsV1 `pulumi:"teamsV1s"`
+	// A Telegram integration, using version `v1` of its settings.
+	TelegramV1s []NotificationsReceiverSpecTelegramV1 `pulumi:"telegramV1s"`
+	// A Threema Gateway integration, using version `v1` of its settings.
+	ThreemaV1s []NotificationsReceiverSpecThreemaV1 `pulumi:"threemaV1s"`
+	// The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+	Title string `pulumi:"title"`
+	// A VictorOps integration, using version `v1` of its settings.
+	VictoropsV1s []NotificationsReceiverSpecVictoropsV1 `pulumi:"victoropsV1s"`
+	// A Cisco Webex Teams integration, using version `v1` of its settings.
+	WebexV1s []NotificationsReceiverSpecWebexV1 `pulumi:"webexV1s"`
+	// A Webhook integration, using version `v1` of its settings.
+	WebhookV1s []NotificationsReceiverSpecWebhookV1 `pulumi:"webhookV1s"`
+	// A WeCom integration, using version `v1` of its settings.
+	WecomV1s []NotificationsReceiverSpecWecomV1 `pulumi:"wecomV1s"`
+}
+
+// NotificationsReceiverSpecInput is an input type that accepts NotificationsReceiverSpecArgs and NotificationsReceiverSpecOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecInput` via:
+//
+//	NotificationsReceiverSpecArgs{...}
+type NotificationsReceiverSpecInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOutput() NotificationsReceiverSpecOutput
+	ToNotificationsReceiverSpecOutputWithContext(context.Context) NotificationsReceiverSpecOutput
+}
+
+type NotificationsReceiverSpecArgs struct {
+	// A Alertmanager integration, using version `v1` of its settings.
+	AlertmanagerV1s NotificationsReceiverSpecAlertmanagerV1ArrayInput `pulumi:"alertmanagerV1s"`
+	// A DingDing integration, using version `v1` of its settings.
+	DingdingV1s NotificationsReceiverSpecDingdingV1ArrayInput `pulumi:"dingdingV1s"`
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
+	// A Discord integration, using version `v1` of its settings.
+	DiscordV1s NotificationsReceiverSpecDiscordV1ArrayInput `pulumi:"discordV1s"`
+	// A Email integration, using version `v1` of its settings.
+	EmailV1s NotificationsReceiverSpecEmailV1ArrayInput `pulumi:"emailV1s"`
+	// A Google Chat integration, using version `v1` of its settings.
+	GooglechatV1s NotificationsReceiverSpecGooglechatV1ArrayInput `pulumi:"googlechatV1s"`
+	// A Jira integration, using version `v1` of its settings.
+	JiraV1s NotificationsReceiverSpecJiraV1ArrayInput `pulumi:"jiraV1s"`
+	// A Kafka REST Proxy integration, using version `v1` of its settings.
+	KafkaV1s NotificationsReceiverSpecKafkaV1ArrayInput `pulumi:"kafkaV1s"`
+	// A MQTT integration, using version `v1` of its settings.
+	MqttV1s NotificationsReceiverSpecMqttV1ArrayInput `pulumi:"mqttV1s"`
+	// A Grafana IRM integration, using version `v1` of its settings.
+	OncallV1s NotificationsReceiverSpecOncallV1ArrayInput `pulumi:"oncallV1s"`
+	// A OpsGenie integration, using version `v1` of its settings.
+	OpsgenieV1s NotificationsReceiverSpecOpsgenieV1ArrayInput `pulumi:"opsgenieV1s"`
+	// A PagerDuty integration, using version `v1` of its settings.
+	PagerdutyV1s NotificationsReceiverSpecPagerdutyV1ArrayInput `pulumi:"pagerdutyV1s"`
+	// A Pushover integration, using version `v1` of its settings.
+	PushoverV1s NotificationsReceiverSpecPushoverV1ArrayInput `pulumi:"pushoverV1s"`
+	// A Sensu Go integration, using version `v1` of its settings.
+	SensugoV1s NotificationsReceiverSpecSensugoV1ArrayInput `pulumi:"sensugoV1s"`
+	// A Slack integration, using version `v1` of its settings.
+	SlackV1s NotificationsReceiverSpecSlackV1ArrayInput `pulumi:"slackV1s"`
+	// A AWS SNS integration, using version `v1` of its settings.
+	SnsV1s NotificationsReceiverSpecSnsV1ArrayInput `pulumi:"snsV1s"`
+	// A Microsoft Teams integration, using version `v1` of its settings.
+	TeamsV1s NotificationsReceiverSpecTeamsV1ArrayInput `pulumi:"teamsV1s"`
+	// A Telegram integration, using version `v1` of its settings.
+	TelegramV1s NotificationsReceiverSpecTelegramV1ArrayInput `pulumi:"telegramV1s"`
+	// A Threema Gateway integration, using version `v1` of its settings.
+	ThreemaV1s NotificationsReceiverSpecThreemaV1ArrayInput `pulumi:"threemaV1s"`
+	// The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+	Title pulumi.StringInput `pulumi:"title"`
+	// A VictorOps integration, using version `v1` of its settings.
+	VictoropsV1s NotificationsReceiverSpecVictoropsV1ArrayInput `pulumi:"victoropsV1s"`
+	// A Cisco Webex Teams integration, using version `v1` of its settings.
+	WebexV1s NotificationsReceiverSpecWebexV1ArrayInput `pulumi:"webexV1s"`
+	// A Webhook integration, using version `v1` of its settings.
+	WebhookV1s NotificationsReceiverSpecWebhookV1ArrayInput `pulumi:"webhookV1s"`
+	// A WeCom integration, using version `v1` of its settings.
+	WecomV1s NotificationsReceiverSpecWecomV1ArrayInput `pulumi:"wecomV1s"`
+}
+
+func (NotificationsReceiverSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpec)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecArgs) ToNotificationsReceiverSpecOutput() NotificationsReceiverSpecOutput {
+	return i.ToNotificationsReceiverSpecOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecArgs) ToNotificationsReceiverSpecOutputWithContext(ctx context.Context) NotificationsReceiverSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOutput)
+}
+
+func (i NotificationsReceiverSpecArgs) ToNotificationsReceiverSpecPtrOutput() NotificationsReceiverSpecPtrOutput {
+	return i.ToNotificationsReceiverSpecPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecArgs) ToNotificationsReceiverSpecPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOutput).ToNotificationsReceiverSpecPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecPtrInput is an input type that accepts NotificationsReceiverSpecArgs, NotificationsReceiverSpecPtr and NotificationsReceiverSpecPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecPtrInput` via:
+//
+//	        NotificationsReceiverSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecPtrOutput() NotificationsReceiverSpecPtrOutput
+	ToNotificationsReceiverSpecPtrOutputWithContext(context.Context) NotificationsReceiverSpecPtrOutput
+}
+
+type notificationsReceiverSpecPtrType NotificationsReceiverSpecArgs
+
+func NotificationsReceiverSpecPtr(v *NotificationsReceiverSpecArgs) NotificationsReceiverSpecPtrInput {
+	return (*notificationsReceiverSpecPtrType)(v)
+}
+
+func (*notificationsReceiverSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpec)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecPtrType) ToNotificationsReceiverSpecPtrOutput() NotificationsReceiverSpecPtrOutput {
+	return i.ToNotificationsReceiverSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecPtrType) ToNotificationsReceiverSpecPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecPtrOutput)
+}
+
+type NotificationsReceiverSpecOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpec)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOutput) ToNotificationsReceiverSpecOutput() NotificationsReceiverSpecOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOutput) ToNotificationsReceiverSpecOutputWithContext(ctx context.Context) NotificationsReceiverSpecOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOutput) ToNotificationsReceiverSpecPtrOutput() NotificationsReceiverSpecPtrOutput {
+	return o.ToNotificationsReceiverSpecPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecOutput) ToNotificationsReceiverSpecPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpec) *NotificationsReceiverSpec {
+		return &v
+	}).(NotificationsReceiverSpecPtrOutput)
+}
+
+// A Alertmanager integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) AlertmanagerV1s() NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecAlertmanagerV1 { return v.AlertmanagerV1s }).(NotificationsReceiverSpecAlertmanagerV1ArrayOutput)
+}
+
+// A DingDing integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) DingdingV1s() NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecDingdingV1 { return v.DingdingV1s }).(NotificationsReceiverSpecDingdingV1ArrayOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsReceiverSpecOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
+}
+
+// A Discord integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) DiscordV1s() NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecDiscordV1 { return v.DiscordV1s }).(NotificationsReceiverSpecDiscordV1ArrayOutput)
+}
+
+// A Email integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) EmailV1s() NotificationsReceiverSpecEmailV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecEmailV1 { return v.EmailV1s }).(NotificationsReceiverSpecEmailV1ArrayOutput)
+}
+
+// A Google Chat integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) GooglechatV1s() NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecGooglechatV1 { return v.GooglechatV1s }).(NotificationsReceiverSpecGooglechatV1ArrayOutput)
+}
+
+// A Jira integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) JiraV1s() NotificationsReceiverSpecJiraV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecJiraV1 { return v.JiraV1s }).(NotificationsReceiverSpecJiraV1ArrayOutput)
+}
+
+// A Kafka REST Proxy integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) KafkaV1s() NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecKafkaV1 { return v.KafkaV1s }).(NotificationsReceiverSpecKafkaV1ArrayOutput)
+}
+
+// A MQTT integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) MqttV1s() NotificationsReceiverSpecMqttV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecMqttV1 { return v.MqttV1s }).(NotificationsReceiverSpecMqttV1ArrayOutput)
+}
+
+// A Grafana IRM integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) OncallV1s() NotificationsReceiverSpecOncallV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecOncallV1 { return v.OncallV1s }).(NotificationsReceiverSpecOncallV1ArrayOutput)
+}
+
+// A OpsGenie integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) OpsgenieV1s() NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecOpsgenieV1 { return v.OpsgenieV1s }).(NotificationsReceiverSpecOpsgenieV1ArrayOutput)
+}
+
+// A PagerDuty integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) PagerdutyV1s() NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecPagerdutyV1 { return v.PagerdutyV1s }).(NotificationsReceiverSpecPagerdutyV1ArrayOutput)
+}
+
+// A Pushover integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) PushoverV1s() NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecPushoverV1 { return v.PushoverV1s }).(NotificationsReceiverSpecPushoverV1ArrayOutput)
+}
+
+// A Sensu Go integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) SensugoV1s() NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecSensugoV1 { return v.SensugoV1s }).(NotificationsReceiverSpecSensugoV1ArrayOutput)
+}
+
+// A Slack integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) SlackV1s() NotificationsReceiverSpecSlackV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecSlackV1 { return v.SlackV1s }).(NotificationsReceiverSpecSlackV1ArrayOutput)
+}
+
+// A AWS SNS integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) SnsV1s() NotificationsReceiverSpecSnsV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecSnsV1 { return v.SnsV1s }).(NotificationsReceiverSpecSnsV1ArrayOutput)
+}
+
+// A Microsoft Teams integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) TeamsV1s() NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecTeamsV1 { return v.TeamsV1s }).(NotificationsReceiverSpecTeamsV1ArrayOutput)
+}
+
+// A Telegram integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) TelegramV1s() NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecTelegramV1 { return v.TelegramV1s }).(NotificationsReceiverSpecTelegramV1ArrayOutput)
+}
+
+// A Threema Gateway integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) ThreemaV1s() NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecThreemaV1 { return v.ThreemaV1s }).(NotificationsReceiverSpecThreemaV1ArrayOutput)
+}
+
+// The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+func (o NotificationsReceiverSpecOutput) Title() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) string { return v.Title }).(pulumi.StringOutput)
+}
+
+// A VictorOps integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) VictoropsV1s() NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecVictoropsV1 { return v.VictoropsV1s }).(NotificationsReceiverSpecVictoropsV1ArrayOutput)
+}
+
+// A Cisco Webex Teams integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) WebexV1s() NotificationsReceiverSpecWebexV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecWebexV1 { return v.WebexV1s }).(NotificationsReceiverSpecWebexV1ArrayOutput)
+}
+
+// A Webhook integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) WebhookV1s() NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecWebhookV1 { return v.WebhookV1s }).(NotificationsReceiverSpecWebhookV1ArrayOutput)
+}
+
+// A WeCom integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecOutput) WecomV1s() NotificationsReceiverSpecWecomV1ArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpec) []NotificationsReceiverSpecWecomV1 { return v.WecomV1s }).(NotificationsReceiverSpecWecomV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpec)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecPtrOutput) ToNotificationsReceiverSpecPtrOutput() NotificationsReceiverSpecPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPtrOutput) ToNotificationsReceiverSpecPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPtrOutput) Elem() NotificationsReceiverSpecOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) NotificationsReceiverSpec {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpec
+		return ret
+	}).(NotificationsReceiverSpecOutput)
+}
+
+// A Alertmanager integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) AlertmanagerV1s() NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecAlertmanagerV1 {
+		if v == nil {
+			return nil
+		}
+		return v.AlertmanagerV1s
+	}).(NotificationsReceiverSpecAlertmanagerV1ArrayOutput)
+}
+
+// A DingDing integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) DingdingV1s() NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecDingdingV1 {
+		if v == nil {
+			return nil
+		}
+		return v.DingdingV1s
+	}).(NotificationsReceiverSpecDingdingV1ArrayOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsReceiverSpecPtrOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableProvenance
+	}).(pulumi.BoolPtrOutput)
+}
+
+// A Discord integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) DiscordV1s() NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecDiscordV1 {
+		if v == nil {
+			return nil
+		}
+		return v.DiscordV1s
+	}).(NotificationsReceiverSpecDiscordV1ArrayOutput)
+}
+
+// A Email integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) EmailV1s() NotificationsReceiverSpecEmailV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecEmailV1 {
+		if v == nil {
+			return nil
+		}
+		return v.EmailV1s
+	}).(NotificationsReceiverSpecEmailV1ArrayOutput)
+}
+
+// A Google Chat integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) GooglechatV1s() NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecGooglechatV1 {
+		if v == nil {
+			return nil
+		}
+		return v.GooglechatV1s
+	}).(NotificationsReceiverSpecGooglechatV1ArrayOutput)
+}
+
+// A Jira integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) JiraV1s() NotificationsReceiverSpecJiraV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecJiraV1 {
+		if v == nil {
+			return nil
+		}
+		return v.JiraV1s
+	}).(NotificationsReceiverSpecJiraV1ArrayOutput)
+}
+
+// A Kafka REST Proxy integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) KafkaV1s() NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecKafkaV1 {
+		if v == nil {
+			return nil
+		}
+		return v.KafkaV1s
+	}).(NotificationsReceiverSpecKafkaV1ArrayOutput)
+}
+
+// A MQTT integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) MqttV1s() NotificationsReceiverSpecMqttV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecMqttV1 {
+		if v == nil {
+			return nil
+		}
+		return v.MqttV1s
+	}).(NotificationsReceiverSpecMqttV1ArrayOutput)
+}
+
+// A Grafana IRM integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) OncallV1s() NotificationsReceiverSpecOncallV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecOncallV1 {
+		if v == nil {
+			return nil
+		}
+		return v.OncallV1s
+	}).(NotificationsReceiverSpecOncallV1ArrayOutput)
+}
+
+// A OpsGenie integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) OpsgenieV1s() NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecOpsgenieV1 {
+		if v == nil {
+			return nil
+		}
+		return v.OpsgenieV1s
+	}).(NotificationsReceiverSpecOpsgenieV1ArrayOutput)
+}
+
+// A PagerDuty integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) PagerdutyV1s() NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecPagerdutyV1 {
+		if v == nil {
+			return nil
+		}
+		return v.PagerdutyV1s
+	}).(NotificationsReceiverSpecPagerdutyV1ArrayOutput)
+}
+
+// A Pushover integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) PushoverV1s() NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecPushoverV1 {
+		if v == nil {
+			return nil
+		}
+		return v.PushoverV1s
+	}).(NotificationsReceiverSpecPushoverV1ArrayOutput)
+}
+
+// A Sensu Go integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) SensugoV1s() NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecSensugoV1 {
+		if v == nil {
+			return nil
+		}
+		return v.SensugoV1s
+	}).(NotificationsReceiverSpecSensugoV1ArrayOutput)
+}
+
+// A Slack integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) SlackV1s() NotificationsReceiverSpecSlackV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecSlackV1 {
+		if v == nil {
+			return nil
+		}
+		return v.SlackV1s
+	}).(NotificationsReceiverSpecSlackV1ArrayOutput)
+}
+
+// A AWS SNS integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) SnsV1s() NotificationsReceiverSpecSnsV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecSnsV1 {
+		if v == nil {
+			return nil
+		}
+		return v.SnsV1s
+	}).(NotificationsReceiverSpecSnsV1ArrayOutput)
+}
+
+// A Microsoft Teams integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) TeamsV1s() NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecTeamsV1 {
+		if v == nil {
+			return nil
+		}
+		return v.TeamsV1s
+	}).(NotificationsReceiverSpecTeamsV1ArrayOutput)
+}
+
+// A Telegram integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) TelegramV1s() NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecTelegramV1 {
+		if v == nil {
+			return nil
+		}
+		return v.TelegramV1s
+	}).(NotificationsReceiverSpecTelegramV1ArrayOutput)
+}
+
+// A Threema Gateway integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) ThreemaV1s() NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecThreemaV1 {
+		if v == nil {
+			return nil
+		}
+		return v.ThreemaV1s
+	}).(NotificationsReceiverSpecThreemaV1ArrayOutput)
+}
+
+// The name of the receiver. It is the name routes and alert rules use to reference the receiver, and can be changed without recreating the receiver.
+func (o NotificationsReceiverSpecPtrOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Title
+	}).(pulumi.StringPtrOutput)
+}
+
+// A VictorOps integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) VictoropsV1s() NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecVictoropsV1 {
+		if v == nil {
+			return nil
+		}
+		return v.VictoropsV1s
+	}).(NotificationsReceiverSpecVictoropsV1ArrayOutput)
+}
+
+// A Cisco Webex Teams integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) WebexV1s() NotificationsReceiverSpecWebexV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecWebexV1 {
+		if v == nil {
+			return nil
+		}
+		return v.WebexV1s
+	}).(NotificationsReceiverSpecWebexV1ArrayOutput)
+}
+
+// A Webhook integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) WebhookV1s() NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecWebhookV1 {
+		if v == nil {
+			return nil
+		}
+		return v.WebhookV1s
+	}).(NotificationsReceiverSpecWebhookV1ArrayOutput)
+}
+
+// A WeCom integration, using version `v1` of its settings.
+func (o NotificationsReceiverSpecPtrOutput) WecomV1s() NotificationsReceiverSpecWecomV1ArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpec) []NotificationsReceiverSpecWecomV1 {
+		if v == nil {
+			return nil
+		}
+		return v.WecomV1s
+	}).(NotificationsReceiverSpecWecomV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecAlertmanagerV1 struct {
+	// Basic Auth Password
+	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	// Basic Auth User
+	BasicAuthUser *string `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecAlertmanagerV1Input is an input type that accepts NotificationsReceiverSpecAlertmanagerV1Args and NotificationsReceiverSpecAlertmanagerV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecAlertmanagerV1Input` via:
+//
+//	NotificationsReceiverSpecAlertmanagerV1Args{...}
+type NotificationsReceiverSpecAlertmanagerV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecAlertmanagerV1Output() NotificationsReceiverSpecAlertmanagerV1Output
+	ToNotificationsReceiverSpecAlertmanagerV1OutputWithContext(context.Context) NotificationsReceiverSpecAlertmanagerV1Output
+}
+
+type NotificationsReceiverSpecAlertmanagerV1Args struct {
+	// Basic Auth Password
+	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	// Basic Auth User
+	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecAlertmanagerV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecAlertmanagerV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecAlertmanagerV1Args) ToNotificationsReceiverSpecAlertmanagerV1Output() NotificationsReceiverSpecAlertmanagerV1Output {
+	return i.ToNotificationsReceiverSpecAlertmanagerV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecAlertmanagerV1Args) ToNotificationsReceiverSpecAlertmanagerV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecAlertmanagerV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecAlertmanagerV1Output)
+}
+
+// NotificationsReceiverSpecAlertmanagerV1ArrayInput is an input type that accepts NotificationsReceiverSpecAlertmanagerV1Array and NotificationsReceiverSpecAlertmanagerV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecAlertmanagerV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecAlertmanagerV1Array{ NotificationsReceiverSpecAlertmanagerV1Args{...} }
+type NotificationsReceiverSpecAlertmanagerV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecAlertmanagerV1ArrayOutput() NotificationsReceiverSpecAlertmanagerV1ArrayOutput
+	ToNotificationsReceiverSpecAlertmanagerV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecAlertmanagerV1ArrayOutput
+}
+
+type NotificationsReceiverSpecAlertmanagerV1Array []NotificationsReceiverSpecAlertmanagerV1Input
+
+func (NotificationsReceiverSpecAlertmanagerV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecAlertmanagerV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecAlertmanagerV1Array) ToNotificationsReceiverSpecAlertmanagerV1ArrayOutput() NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecAlertmanagerV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecAlertmanagerV1Array) ToNotificationsReceiverSpecAlertmanagerV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecAlertmanagerV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecAlertmanagerV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecAlertmanagerV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecAlertmanagerV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecAlertmanagerV1Output) ToNotificationsReceiverSpecAlertmanagerV1Output() NotificationsReceiverSpecAlertmanagerV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecAlertmanagerV1Output) ToNotificationsReceiverSpecAlertmanagerV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecAlertmanagerV1Output {
+	return o
+}
+
+// Basic Auth Password
+func (o NotificationsReceiverSpecAlertmanagerV1Output) BasicAuthPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecAlertmanagerV1) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+}
+
+// Basic Auth User
+func (o NotificationsReceiverSpecAlertmanagerV1Output) BasicAuthUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecAlertmanagerV1) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecAlertmanagerV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecAlertmanagerV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecAlertmanagerV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecAlertmanagerV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecAlertmanagerV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecAlertmanagerV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecAlertmanagerV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecAlertmanagerV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecAlertmanagerV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecAlertmanagerV1ArrayOutput) ToNotificationsReceiverSpecAlertmanagerV1ArrayOutput() NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecAlertmanagerV1ArrayOutput) ToNotificationsReceiverSpecAlertmanagerV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecAlertmanagerV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecAlertmanagerV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecAlertmanagerV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecAlertmanagerV1 {
+		return vs[0].([]NotificationsReceiverSpecAlertmanagerV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecAlertmanagerV1Output)
+}
+
+type NotificationsReceiverSpecDingdingV1 struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Custom DingDing message. You can use template variables.
+	Message *string `pulumi:"message"`
+	// Message Type. Usual values are `link`, `actionCard`.
+	MessageType *string `pulumi:"messageType"`
+	// Templated title of the message
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecDingdingV1Input is an input type that accepts NotificationsReceiverSpecDingdingV1Args and NotificationsReceiverSpecDingdingV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecDingdingV1Input` via:
+//
+//	NotificationsReceiverSpecDingdingV1Args{...}
+type NotificationsReceiverSpecDingdingV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecDingdingV1Output() NotificationsReceiverSpecDingdingV1Output
+	ToNotificationsReceiverSpecDingdingV1OutputWithContext(context.Context) NotificationsReceiverSpecDingdingV1Output
+}
+
+type NotificationsReceiverSpecDingdingV1Args struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Custom DingDing message. You can use template variables.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Message Type. Usual values are `link`, `actionCard`.
+	MessageType pulumi.StringPtrInput `pulumi:"messageType"`
+	// Templated title of the message
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecDingdingV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecDingdingV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecDingdingV1Args) ToNotificationsReceiverSpecDingdingV1Output() NotificationsReceiverSpecDingdingV1Output {
+	return i.ToNotificationsReceiverSpecDingdingV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecDingdingV1Args) ToNotificationsReceiverSpecDingdingV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecDingdingV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecDingdingV1Output)
+}
+
+// NotificationsReceiverSpecDingdingV1ArrayInput is an input type that accepts NotificationsReceiverSpecDingdingV1Array and NotificationsReceiverSpecDingdingV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecDingdingV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecDingdingV1Array{ NotificationsReceiverSpecDingdingV1Args{...} }
+type NotificationsReceiverSpecDingdingV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecDingdingV1ArrayOutput() NotificationsReceiverSpecDingdingV1ArrayOutput
+	ToNotificationsReceiverSpecDingdingV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecDingdingV1ArrayOutput
+}
+
+type NotificationsReceiverSpecDingdingV1Array []NotificationsReceiverSpecDingdingV1Input
+
+func (NotificationsReceiverSpecDingdingV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecDingdingV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecDingdingV1Array) ToNotificationsReceiverSpecDingdingV1ArrayOutput() NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecDingdingV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecDingdingV1Array) ToNotificationsReceiverSpecDingdingV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecDingdingV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecDingdingV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecDingdingV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecDingdingV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecDingdingV1Output) ToNotificationsReceiverSpecDingdingV1Output() NotificationsReceiverSpecDingdingV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecDingdingV1Output) ToNotificationsReceiverSpecDingdingV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecDingdingV1Output {
+	return o
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecDingdingV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Custom DingDing message. You can use template variables.
+func (o NotificationsReceiverSpecDingdingV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Message Type. Usual values are `link`, `actionCard`.
+func (o NotificationsReceiverSpecDingdingV1Output) MessageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) *string { return v.MessageType }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the message
+func (o NotificationsReceiverSpecDingdingV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecDingdingV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecDingdingV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDingdingV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecDingdingV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecDingdingV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecDingdingV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecDingdingV1ArrayOutput) ToNotificationsReceiverSpecDingdingV1ArrayOutput() NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecDingdingV1ArrayOutput) ToNotificationsReceiverSpecDingdingV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecDingdingV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecDingdingV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecDingdingV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecDingdingV1 {
+		return vs[0].([]NotificationsReceiverSpecDingdingV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecDingdingV1Output)
+}
+
+type NotificationsReceiverSpecDiscordV1 struct {
+	// Avatar URL
+	AvatarUrl *string `pulumi:"avatarUrl"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Mention a group using @ or a user using <@ID> when notifying in a channel
+	Message *string `pulumi:"message"`
+	// Templated title of the message
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Webhook URL
+	Url string `pulumi:"url"`
+	// Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+	UseDiscordUsername *bool `pulumi:"useDiscordUsername"`
+	// Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.
+	UseEmbedDescription *bool `pulumi:"useEmbedDescription"`
+}
+
+// NotificationsReceiverSpecDiscordV1Input is an input type that accepts NotificationsReceiverSpecDiscordV1Args and NotificationsReceiverSpecDiscordV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecDiscordV1Input` via:
+//
+//	NotificationsReceiverSpecDiscordV1Args{...}
+type NotificationsReceiverSpecDiscordV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecDiscordV1Output() NotificationsReceiverSpecDiscordV1Output
+	ToNotificationsReceiverSpecDiscordV1OutputWithContext(context.Context) NotificationsReceiverSpecDiscordV1Output
+}
+
+type NotificationsReceiverSpecDiscordV1Args struct {
+	// Avatar URL
+	AvatarUrl pulumi.StringPtrInput `pulumi:"avatarUrl"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Mention a group using @ or a user using <@ID> when notifying in a channel
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Templated title of the message
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Webhook URL
+	Url pulumi.StringInput `pulumi:"url"`
+	// Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+	UseDiscordUsername pulumi.BoolPtrInput `pulumi:"useDiscordUsername"`
+	// Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.
+	UseEmbedDescription pulumi.BoolPtrInput `pulumi:"useEmbedDescription"`
+}
+
+func (NotificationsReceiverSpecDiscordV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecDiscordV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecDiscordV1Args) ToNotificationsReceiverSpecDiscordV1Output() NotificationsReceiverSpecDiscordV1Output {
+	return i.ToNotificationsReceiverSpecDiscordV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecDiscordV1Args) ToNotificationsReceiverSpecDiscordV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecDiscordV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecDiscordV1Output)
+}
+
+// NotificationsReceiverSpecDiscordV1ArrayInput is an input type that accepts NotificationsReceiverSpecDiscordV1Array and NotificationsReceiverSpecDiscordV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecDiscordV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecDiscordV1Array{ NotificationsReceiverSpecDiscordV1Args{...} }
+type NotificationsReceiverSpecDiscordV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecDiscordV1ArrayOutput() NotificationsReceiverSpecDiscordV1ArrayOutput
+	ToNotificationsReceiverSpecDiscordV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecDiscordV1ArrayOutput
+}
+
+type NotificationsReceiverSpecDiscordV1Array []NotificationsReceiverSpecDiscordV1Input
+
+func (NotificationsReceiverSpecDiscordV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecDiscordV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecDiscordV1Array) ToNotificationsReceiverSpecDiscordV1ArrayOutput() NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecDiscordV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecDiscordV1Array) ToNotificationsReceiverSpecDiscordV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecDiscordV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecDiscordV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecDiscordV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecDiscordV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecDiscordV1Output) ToNotificationsReceiverSpecDiscordV1Output() NotificationsReceiverSpecDiscordV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecDiscordV1Output) ToNotificationsReceiverSpecDiscordV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecDiscordV1Output {
+	return o
+}
+
+// Avatar URL
+func (o NotificationsReceiverSpecDiscordV1Output) AvatarUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *string { return v.AvatarUrl }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecDiscordV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Mention a group using @ or a user using <@ID> when notifying in a channel
+func (o NotificationsReceiverSpecDiscordV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the message
+func (o NotificationsReceiverSpecDiscordV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecDiscordV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Webhook URL
+func (o NotificationsReceiverSpecDiscordV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+// Use the username configured in Discord's webhook settings. Otherwise, the username will be 'Grafana'
+func (o NotificationsReceiverSpecDiscordV1Output) UseDiscordUsername() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *bool { return v.UseDiscordUsername }).(pulumi.BoolPtrOutput)
+}
+
+// Show the message inside the embed instead of above it. Note: mentions (@ or <@ID>) in the message will not trigger Discord notifications when this is enabled, as Discord only pings for mentions in the main message content.
+func (o NotificationsReceiverSpecDiscordV1Output) UseEmbedDescription() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecDiscordV1) *bool { return v.UseEmbedDescription }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecDiscordV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecDiscordV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecDiscordV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecDiscordV1ArrayOutput) ToNotificationsReceiverSpecDiscordV1ArrayOutput() NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecDiscordV1ArrayOutput) ToNotificationsReceiverSpecDiscordV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecDiscordV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecDiscordV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecDiscordV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecDiscordV1 {
+		return vs[0].([]NotificationsReceiverSpecDiscordV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecDiscordV1Output)
+}
+
+type NotificationsReceiverSpecEmailV1 struct {
+	// You can enter multiple email addresses using a ";", "\n" or  "," separator
+	Addresses []string `pulumi:"addresses"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Optional message. You can use templates to customize this field. Using a custom message will replace the default message
+	Message *string `pulumi:"message"`
+	// Send a single email to all recipients
+	SingleEmail *bool `pulumi:"singleEmail"`
+	// Optional subject. You can use templates to customize this field
+	Subject *string `pulumi:"subject"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+}
+
+// NotificationsReceiverSpecEmailV1Input is an input type that accepts NotificationsReceiverSpecEmailV1Args and NotificationsReceiverSpecEmailV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecEmailV1Input` via:
+//
+//	NotificationsReceiverSpecEmailV1Args{...}
+type NotificationsReceiverSpecEmailV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecEmailV1Output() NotificationsReceiverSpecEmailV1Output
+	ToNotificationsReceiverSpecEmailV1OutputWithContext(context.Context) NotificationsReceiverSpecEmailV1Output
+}
+
+type NotificationsReceiverSpecEmailV1Args struct {
+	// You can enter multiple email addresses using a ";", "\n" or  "," separator
+	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Optional message. You can use templates to customize this field. Using a custom message will replace the default message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Send a single email to all recipients
+	SingleEmail pulumi.BoolPtrInput `pulumi:"singleEmail"`
+	// Optional subject. You can use templates to customize this field
+	Subject pulumi.StringPtrInput `pulumi:"subject"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (NotificationsReceiverSpecEmailV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecEmailV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecEmailV1Args) ToNotificationsReceiverSpecEmailV1Output() NotificationsReceiverSpecEmailV1Output {
+	return i.ToNotificationsReceiverSpecEmailV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecEmailV1Args) ToNotificationsReceiverSpecEmailV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecEmailV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecEmailV1Output)
+}
+
+// NotificationsReceiverSpecEmailV1ArrayInput is an input type that accepts NotificationsReceiverSpecEmailV1Array and NotificationsReceiverSpecEmailV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecEmailV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecEmailV1Array{ NotificationsReceiverSpecEmailV1Args{...} }
+type NotificationsReceiverSpecEmailV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecEmailV1ArrayOutput() NotificationsReceiverSpecEmailV1ArrayOutput
+	ToNotificationsReceiverSpecEmailV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecEmailV1ArrayOutput
+}
+
+type NotificationsReceiverSpecEmailV1Array []NotificationsReceiverSpecEmailV1Input
+
+func (NotificationsReceiverSpecEmailV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecEmailV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecEmailV1Array) ToNotificationsReceiverSpecEmailV1ArrayOutput() NotificationsReceiverSpecEmailV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecEmailV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecEmailV1Array) ToNotificationsReceiverSpecEmailV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecEmailV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecEmailV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecEmailV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecEmailV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecEmailV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecEmailV1Output) ToNotificationsReceiverSpecEmailV1Output() NotificationsReceiverSpecEmailV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecEmailV1Output) ToNotificationsReceiverSpecEmailV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecEmailV1Output {
+	return o
+}
+
+// You can enter multiple email addresses using a ";", "\n" or  "," separator
+func (o NotificationsReceiverSpecEmailV1Output) Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) []string { return v.Addresses }).(pulumi.StringArrayOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecEmailV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Optional message. You can use templates to customize this field. Using a custom message will replace the default message
+func (o NotificationsReceiverSpecEmailV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Send a single email to all recipients
+func (o NotificationsReceiverSpecEmailV1Output) SingleEmail() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) *bool { return v.SingleEmail }).(pulumi.BoolPtrOutput)
+}
+
+// Optional subject. You can use templates to customize this field
+func (o NotificationsReceiverSpecEmailV1Output) Subject() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) *string { return v.Subject }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecEmailV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecEmailV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecEmailV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecEmailV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecEmailV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecEmailV1ArrayOutput) ToNotificationsReceiverSpecEmailV1ArrayOutput() NotificationsReceiverSpecEmailV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecEmailV1ArrayOutput) ToNotificationsReceiverSpecEmailV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecEmailV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecEmailV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecEmailV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecEmailV1 {
+		return vs[0].([]NotificationsReceiverSpecEmailV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecEmailV1Output)
+}
+
+type NotificationsReceiverSpecGooglechatV1 struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Hide open URL button
+	HideOpenButton *bool `pulumi:"hideOpenButton"`
+	// Hide version info
+	HideVersionInfo *bool `pulumi:"hideVersionInfo"`
+	// Message
+	Message *string `pulumi:"message"`
+	// Templated title of the message
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecGooglechatV1Input is an input type that accepts NotificationsReceiverSpecGooglechatV1Args and NotificationsReceiverSpecGooglechatV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecGooglechatV1Input` via:
+//
+//	NotificationsReceiverSpecGooglechatV1Args{...}
+type NotificationsReceiverSpecGooglechatV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecGooglechatV1Output() NotificationsReceiverSpecGooglechatV1Output
+	ToNotificationsReceiverSpecGooglechatV1OutputWithContext(context.Context) NotificationsReceiverSpecGooglechatV1Output
+}
+
+type NotificationsReceiverSpecGooglechatV1Args struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Hide open URL button
+	HideOpenButton pulumi.BoolPtrInput `pulumi:"hideOpenButton"`
+	// Hide version info
+	HideVersionInfo pulumi.BoolPtrInput `pulumi:"hideVersionInfo"`
+	// Message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Templated title of the message
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecGooglechatV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecGooglechatV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecGooglechatV1Args) ToNotificationsReceiverSpecGooglechatV1Output() NotificationsReceiverSpecGooglechatV1Output {
+	return i.ToNotificationsReceiverSpecGooglechatV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecGooglechatV1Args) ToNotificationsReceiverSpecGooglechatV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecGooglechatV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecGooglechatV1Output)
+}
+
+// NotificationsReceiverSpecGooglechatV1ArrayInput is an input type that accepts NotificationsReceiverSpecGooglechatV1Array and NotificationsReceiverSpecGooglechatV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecGooglechatV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecGooglechatV1Array{ NotificationsReceiverSpecGooglechatV1Args{...} }
+type NotificationsReceiverSpecGooglechatV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecGooglechatV1ArrayOutput() NotificationsReceiverSpecGooglechatV1ArrayOutput
+	ToNotificationsReceiverSpecGooglechatV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecGooglechatV1ArrayOutput
+}
+
+type NotificationsReceiverSpecGooglechatV1Array []NotificationsReceiverSpecGooglechatV1Input
+
+func (NotificationsReceiverSpecGooglechatV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecGooglechatV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecGooglechatV1Array) ToNotificationsReceiverSpecGooglechatV1ArrayOutput() NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecGooglechatV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecGooglechatV1Array) ToNotificationsReceiverSpecGooglechatV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecGooglechatV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecGooglechatV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecGooglechatV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecGooglechatV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecGooglechatV1Output) ToNotificationsReceiverSpecGooglechatV1Output() NotificationsReceiverSpecGooglechatV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecGooglechatV1Output) ToNotificationsReceiverSpecGooglechatV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecGooglechatV1Output {
+	return o
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecGooglechatV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Hide open URL button
+func (o NotificationsReceiverSpecGooglechatV1Output) HideOpenButton() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) *bool { return v.HideOpenButton }).(pulumi.BoolPtrOutput)
+}
+
+// Hide version info
+func (o NotificationsReceiverSpecGooglechatV1Output) HideVersionInfo() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) *bool { return v.HideVersionInfo }).(pulumi.BoolPtrOutput)
+}
+
+// Message
+func (o NotificationsReceiverSpecGooglechatV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the message
+func (o NotificationsReceiverSpecGooglechatV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecGooglechatV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecGooglechatV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecGooglechatV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecGooglechatV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecGooglechatV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecGooglechatV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecGooglechatV1ArrayOutput) ToNotificationsReceiverSpecGooglechatV1ArrayOutput() NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecGooglechatV1ArrayOutput) ToNotificationsReceiverSpecGooglechatV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecGooglechatV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecGooglechatV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecGooglechatV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecGooglechatV1 {
+		return vs[0].([]NotificationsReceiverSpecGooglechatV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecGooglechatV1Output)
+}
+
+type NotificationsReceiverSpecJiraV1 struct {
+	// Personal Access Token that is used as a bearer authorization header.
+	ApiToken *string `pulumi:"apiToken"`
+	// Supported v2 or v3 APIs
+	ApiUrl string `pulumi:"apiUrl"`
+	// Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+	DedupKeyField *string `pulumi:"dedupKeyField"`
+	// The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+	Description *string `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Custom field data to set on the Jira issue.
+	Fields map[string]string `pulumi:"fields"`
+	// The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+	IssueType string `pulumi:"issueType"`
+	// Labels to assign to the Jira issue. You can use templates to customize this field.
+	Labels []string `pulumi:"labels"`
+	// Password to use for Jira authentication.
+	Password *string `pulumi:"password"`
+	// The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+	Priority *string `pulumi:"priority"`
+	// The project key associated with the relevant Jira project
+	Project string `pulumi:"project"`
+	// Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+	ReopenDuration *string `pulumi:"reopenDuration"`
+	// Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+	ReopenTransition *string `pulumi:"reopenTransition"`
+	// Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+	ResolveTransition *string `pulumi:"resolveTransition"`
+	// The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+	Summary *string `pulumi:"summary"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Username to use for Jira authentication.
+	User *string `pulumi:"user"`
+	// If reopen transition is defined, ignore issues with that resolution.
+	WontFixResolution *string `pulumi:"wontFixResolution"`
+}
+
+// NotificationsReceiverSpecJiraV1Input is an input type that accepts NotificationsReceiverSpecJiraV1Args and NotificationsReceiverSpecJiraV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecJiraV1Input` via:
+//
+//	NotificationsReceiverSpecJiraV1Args{...}
+type NotificationsReceiverSpecJiraV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecJiraV1Output() NotificationsReceiverSpecJiraV1Output
+	ToNotificationsReceiverSpecJiraV1OutputWithContext(context.Context) NotificationsReceiverSpecJiraV1Output
+}
+
+type NotificationsReceiverSpecJiraV1Args struct {
+	// Personal Access Token that is used as a bearer authorization header.
+	ApiToken pulumi.StringPtrInput `pulumi:"apiToken"`
+	// Supported v2 or v3 APIs
+	ApiUrl pulumi.StringInput `pulumi:"apiUrl"`
+	// Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+	DedupKeyField pulumi.StringPtrInput `pulumi:"dedupKeyField"`
+	// The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Custom field data to set on the Jira issue.
+	Fields pulumi.StringMapInput `pulumi:"fields"`
+	// The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+	IssueType pulumi.StringInput `pulumi:"issueType"`
+	// Labels to assign to the Jira issue. You can use templates to customize this field.
+	Labels pulumi.StringArrayInput `pulumi:"labels"`
+	// Password to use for Jira authentication.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+	Priority pulumi.StringPtrInput `pulumi:"priority"`
+	// The project key associated with the relevant Jira project
+	Project pulumi.StringInput `pulumi:"project"`
+	// Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+	ReopenDuration pulumi.StringPtrInput `pulumi:"reopenDuration"`
+	// Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+	ReopenTransition pulumi.StringPtrInput `pulumi:"reopenTransition"`
+	// Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+	ResolveTransition pulumi.StringPtrInput `pulumi:"resolveTransition"`
+	// The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+	Summary pulumi.StringPtrInput `pulumi:"summary"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Username to use for Jira authentication.
+	User pulumi.StringPtrInput `pulumi:"user"`
+	// If reopen transition is defined, ignore issues with that resolution.
+	WontFixResolution pulumi.StringPtrInput `pulumi:"wontFixResolution"`
+}
+
+func (NotificationsReceiverSpecJiraV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecJiraV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecJiraV1Args) ToNotificationsReceiverSpecJiraV1Output() NotificationsReceiverSpecJiraV1Output {
+	return i.ToNotificationsReceiverSpecJiraV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecJiraV1Args) ToNotificationsReceiverSpecJiraV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecJiraV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecJiraV1Output)
+}
+
+// NotificationsReceiverSpecJiraV1ArrayInput is an input type that accepts NotificationsReceiverSpecJiraV1Array and NotificationsReceiverSpecJiraV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecJiraV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecJiraV1Array{ NotificationsReceiverSpecJiraV1Args{...} }
+type NotificationsReceiverSpecJiraV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecJiraV1ArrayOutput() NotificationsReceiverSpecJiraV1ArrayOutput
+	ToNotificationsReceiverSpecJiraV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecJiraV1ArrayOutput
+}
+
+type NotificationsReceiverSpecJiraV1Array []NotificationsReceiverSpecJiraV1Input
+
+func (NotificationsReceiverSpecJiraV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecJiraV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecJiraV1Array) ToNotificationsReceiverSpecJiraV1ArrayOutput() NotificationsReceiverSpecJiraV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecJiraV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecJiraV1Array) ToNotificationsReceiverSpecJiraV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecJiraV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecJiraV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecJiraV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecJiraV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecJiraV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecJiraV1Output) ToNotificationsReceiverSpecJiraV1Output() NotificationsReceiverSpecJiraV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecJiraV1Output) ToNotificationsReceiverSpecJiraV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecJiraV1Output {
+	return o
+}
+
+// Personal Access Token that is used as a bearer authorization header.
+func (o NotificationsReceiverSpecJiraV1Output) ApiToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.ApiToken }).(pulumi.StringPtrOutput)
+}
+
+// Supported v2 or v3 APIs
+func (o NotificationsReceiverSpecJiraV1Output) ApiUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) string { return v.ApiUrl }).(pulumi.StringOutput)
+}
+
+// Id of the custom field where the deduplication key should be stored. Otherwise, it is added to labels in format 'ALERT($KEY).'
+func (o NotificationsReceiverSpecJiraV1Output) DedupKeyField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.DedupKeyField }).(pulumi.StringPtrOutput)
+}
+
+// The description of the Jira issue. You can use templates to customize this field. Maximum length is 32767 characters.
+func (o NotificationsReceiverSpecJiraV1Output) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecJiraV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Custom field data to set on the Jira issue.
+func (o NotificationsReceiverSpecJiraV1Output) Fields() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) map[string]string { return v.Fields }).(pulumi.StringMapOutput)
+}
+
+// The type of the Jira issue (e.g., Bug, Task, Story). You can use templates to customize this field.
+func (o NotificationsReceiverSpecJiraV1Output) IssueType() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) string { return v.IssueType }).(pulumi.StringOutput)
+}
+
+// Labels to assign to the Jira issue. You can use templates to customize this field.
+func (o NotificationsReceiverSpecJiraV1Output) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) []string { return v.Labels }).(pulumi.StringArrayOutput)
+}
+
+// Password to use for Jira authentication.
+func (o NotificationsReceiverSpecJiraV1Output) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The priority of the Jira issue (e.g., High, Medium, Low). You can use templates to customize this field.
+func (o NotificationsReceiverSpecJiraV1Output) Priority() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.Priority }).(pulumi.StringPtrOutput)
+}
+
+// The project key associated with the relevant Jira project
+func (o NotificationsReceiverSpecJiraV1Output) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// Reopen the issue when it is not older than this value in minutes. Otherwise, create a new issue.
+func (o NotificationsReceiverSpecJiraV1Output) ReopenDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.ReopenDuration }).(pulumi.StringPtrOutput)
+}
+
+// Name of the workflow transition to resolve an issue. The target status must not have the category "done". If not set, the issue will not be reopened.
+func (o NotificationsReceiverSpecJiraV1Output) ReopenTransition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.ReopenTransition }).(pulumi.StringPtrOutput)
+}
+
+// Name of the workflow transition to resolve an issue. The target status must have the category "done". If not set, the issue will not be resolved.
+func (o NotificationsReceiverSpecJiraV1Output) ResolveTransition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.ResolveTransition }).(pulumi.StringPtrOutput)
+}
+
+// The summary of the Jira issue. You can use templates to customize this field. Maximum length is 255 characters.
+func (o NotificationsReceiverSpecJiraV1Output) Summary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.Summary }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecJiraV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Username to use for Jira authentication.
+func (o NotificationsReceiverSpecJiraV1Output) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+// If reopen transition is defined, ignore issues with that resolution.
+func (o NotificationsReceiverSpecJiraV1Output) WontFixResolution() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecJiraV1) *string { return v.WontFixResolution }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecJiraV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecJiraV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecJiraV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecJiraV1ArrayOutput) ToNotificationsReceiverSpecJiraV1ArrayOutput() NotificationsReceiverSpecJiraV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecJiraV1ArrayOutput) ToNotificationsReceiverSpecJiraV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecJiraV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecJiraV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecJiraV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecJiraV1 {
+		return vs[0].([]NotificationsReceiverSpecJiraV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecJiraV1Output)
+}
+
+type NotificationsReceiverSpecKafkaV1 struct {
+	// The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+	ApiVersion *string `pulumi:"apiVersion"`
+	// v3 APIs require a clusterID to be specified.
+	ClusterId *string `pulumi:"clusterId"`
+	// Templated description of the Kafka message
+	Description *string `pulumi:"description"`
+	// Custom details to include with the message. You can use template variables.
+	Details *string `pulumi:"details"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// The password to use when making a call to the Kafka REST Proxy
+	Password *string `pulumi:"password"`
+	// Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka
+	RestProxyUrl string `pulumi:"restProxyUrl"`
+	// Topic
+	Topic string `pulumi:"topic"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Username
+	Username *string `pulumi:"username"`
+}
+
+// NotificationsReceiverSpecKafkaV1Input is an input type that accepts NotificationsReceiverSpecKafkaV1Args and NotificationsReceiverSpecKafkaV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecKafkaV1Input` via:
+//
+//	NotificationsReceiverSpecKafkaV1Args{...}
+type NotificationsReceiverSpecKafkaV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecKafkaV1Output() NotificationsReceiverSpecKafkaV1Output
+	ToNotificationsReceiverSpecKafkaV1OutputWithContext(context.Context) NotificationsReceiverSpecKafkaV1Output
+}
+
+type NotificationsReceiverSpecKafkaV1Args struct {
+	// The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
+	// v3 APIs require a clusterID to be specified.
+	ClusterId pulumi.StringPtrInput `pulumi:"clusterId"`
+	// Templated description of the Kafka message
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Custom details to include with the message. You can use template variables.
+	Details pulumi.StringPtrInput `pulumi:"details"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// The password to use when making a call to the Kafka REST Proxy
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka
+	RestProxyUrl pulumi.StringInput `pulumi:"restProxyUrl"`
+	// Topic
+	Topic pulumi.StringInput `pulumi:"topic"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Username
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (NotificationsReceiverSpecKafkaV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecKafkaV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecKafkaV1Args) ToNotificationsReceiverSpecKafkaV1Output() NotificationsReceiverSpecKafkaV1Output {
+	return i.ToNotificationsReceiverSpecKafkaV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecKafkaV1Args) ToNotificationsReceiverSpecKafkaV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecKafkaV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecKafkaV1Output)
+}
+
+// NotificationsReceiverSpecKafkaV1ArrayInput is an input type that accepts NotificationsReceiverSpecKafkaV1Array and NotificationsReceiverSpecKafkaV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecKafkaV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecKafkaV1Array{ NotificationsReceiverSpecKafkaV1Args{...} }
+type NotificationsReceiverSpecKafkaV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecKafkaV1ArrayOutput() NotificationsReceiverSpecKafkaV1ArrayOutput
+	ToNotificationsReceiverSpecKafkaV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecKafkaV1ArrayOutput
+}
+
+type NotificationsReceiverSpecKafkaV1Array []NotificationsReceiverSpecKafkaV1Input
+
+func (NotificationsReceiverSpecKafkaV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecKafkaV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecKafkaV1Array) ToNotificationsReceiverSpecKafkaV1ArrayOutput() NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecKafkaV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecKafkaV1Array) ToNotificationsReceiverSpecKafkaV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecKafkaV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecKafkaV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecKafkaV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecKafkaV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecKafkaV1Output) ToNotificationsReceiverSpecKafkaV1Output() NotificationsReceiverSpecKafkaV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecKafkaV1Output) ToNotificationsReceiverSpecKafkaV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecKafkaV1Output {
+	return o
+}
+
+// The API version to use when contacting the Kafka REST Server. By default v2 will be used.
+func (o NotificationsReceiverSpecKafkaV1Output) ApiVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
+}
+
+// v3 APIs require a clusterID to be specified.
+func (o NotificationsReceiverSpecKafkaV1Output) ClusterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.ClusterId }).(pulumi.StringPtrOutput)
+}
+
+// Templated description of the Kafka message
+func (o NotificationsReceiverSpecKafkaV1Output) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Custom details to include with the message. You can use template variables.
+func (o NotificationsReceiverSpecKafkaV1Output) Details() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.Details }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecKafkaV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// The password to use when making a call to the Kafka REST Proxy
+func (o NotificationsReceiverSpecKafkaV1Output) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Hint: If you are directly using v3 APIs hosted on a Confluent Kafka Server, you must append /kafka to the URL here. Example: https://localhost:8082/kafka
+func (o NotificationsReceiverSpecKafkaV1Output) RestProxyUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) string { return v.RestProxyUrl }).(pulumi.StringOutput)
+}
+
+// Topic
+func (o NotificationsReceiverSpecKafkaV1Output) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecKafkaV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Username
+func (o NotificationsReceiverSpecKafkaV1Output) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecKafkaV1) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecKafkaV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecKafkaV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecKafkaV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecKafkaV1ArrayOutput) ToNotificationsReceiverSpecKafkaV1ArrayOutput() NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecKafkaV1ArrayOutput) ToNotificationsReceiverSpecKafkaV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecKafkaV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecKafkaV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecKafkaV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecKafkaV1 {
+		return vs[0].([]NotificationsReceiverSpecKafkaV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecKafkaV1Output)
+}
+
+type NotificationsReceiverSpecMqttV1 struct {
+	// The URL of the MQTT broker.
+	BrokerUrl string `pulumi:"brokerUrl"`
+	// The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+	ClientId *string `pulumi:"clientId"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// In 'json' Message format, sets the message field of the default JSON payload. In 'text' Message format, defines the entire payload.
+	Message *string `pulumi:"message"`
+	// If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+	MessageFormat *string `pulumi:"messageFormat"`
+	// The password to use when connecting to the MQTT broker.
+	Password *string `pulumi:"password"`
+	// The quality of service to use when sending the message.
+	Qos *string `pulumi:"qos"`
+	// If set to true, the message will be retained by the broker.
+	Retain *bool `pulumi:"retain"`
+	// TLS configuration options
+	TlsConfig *NotificationsReceiverSpecMqttV1TlsConfig `pulumi:"tlsConfig"`
+	// The topic to which the message will be sent.
+	Topic string `pulumi:"topic"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// The username to use when connecting to the MQTT broker.
+	Username *string `pulumi:"username"`
+}
+
+// NotificationsReceiverSpecMqttV1Input is an input type that accepts NotificationsReceiverSpecMqttV1Args and NotificationsReceiverSpecMqttV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecMqttV1Input` via:
+//
+//	NotificationsReceiverSpecMqttV1Args{...}
+type NotificationsReceiverSpecMqttV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecMqttV1Output() NotificationsReceiverSpecMqttV1Output
+	ToNotificationsReceiverSpecMqttV1OutputWithContext(context.Context) NotificationsReceiverSpecMqttV1Output
+}
+
+type NotificationsReceiverSpecMqttV1Args struct {
+	// The URL of the MQTT broker.
+	BrokerUrl pulumi.StringInput `pulumi:"brokerUrl"`
+	// The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// In 'json' Message format, sets the message field of the default JSON payload. In 'text' Message format, defines the entire payload.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+	MessageFormat pulumi.StringPtrInput `pulumi:"messageFormat"`
+	// The password to use when connecting to the MQTT broker.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// The quality of service to use when sending the message.
+	Qos pulumi.StringPtrInput `pulumi:"qos"`
+	// If set to true, the message will be retained by the broker.
+	Retain pulumi.BoolPtrInput `pulumi:"retain"`
+	// TLS configuration options
+	TlsConfig NotificationsReceiverSpecMqttV1TlsConfigPtrInput `pulumi:"tlsConfig"`
+	// The topic to which the message will be sent.
+	Topic pulumi.StringInput `pulumi:"topic"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// The username to use when connecting to the MQTT broker.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (NotificationsReceiverSpecMqttV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecMqttV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecMqttV1Args) ToNotificationsReceiverSpecMqttV1Output() NotificationsReceiverSpecMqttV1Output {
+	return i.ToNotificationsReceiverSpecMqttV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecMqttV1Args) ToNotificationsReceiverSpecMqttV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecMqttV1Output)
+}
+
+// NotificationsReceiverSpecMqttV1ArrayInput is an input type that accepts NotificationsReceiverSpecMqttV1Array and NotificationsReceiverSpecMqttV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecMqttV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecMqttV1Array{ NotificationsReceiverSpecMqttV1Args{...} }
+type NotificationsReceiverSpecMqttV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecMqttV1ArrayOutput() NotificationsReceiverSpecMqttV1ArrayOutput
+	ToNotificationsReceiverSpecMqttV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecMqttV1ArrayOutput
+}
+
+type NotificationsReceiverSpecMqttV1Array []NotificationsReceiverSpecMqttV1Input
+
+func (NotificationsReceiverSpecMqttV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecMqttV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecMqttV1Array) ToNotificationsReceiverSpecMqttV1ArrayOutput() NotificationsReceiverSpecMqttV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecMqttV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecMqttV1Array) ToNotificationsReceiverSpecMqttV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecMqttV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecMqttV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecMqttV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecMqttV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecMqttV1Output) ToNotificationsReceiverSpecMqttV1Output() NotificationsReceiverSpecMqttV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1Output) ToNotificationsReceiverSpecMqttV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1Output {
+	return o
+}
+
+// The URL of the MQTT broker.
+func (o NotificationsReceiverSpecMqttV1Output) BrokerUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) string { return v.BrokerUrl }).(pulumi.StringOutput)
+}
+
+// The client ID to use when connecting to the MQTT broker. If blank, a random client ID is used.
+func (o NotificationsReceiverSpecMqttV1Output) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.ClientId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecMqttV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// In 'json' Message format, sets the message field of the default JSON payload. In 'text' Message format, defines the entire payload.
+func (o NotificationsReceiverSpecMqttV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// If set to 'json', the notification message is the default JSON payload, and the Message field sets only the message field in the payload. If set to 'text', the Message field defines the entire payload. The default is 'json'.
+func (o NotificationsReceiverSpecMqttV1Output) MessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.MessageFormat }).(pulumi.StringPtrOutput)
+}
+
+// The password to use when connecting to the MQTT broker.
+func (o NotificationsReceiverSpecMqttV1Output) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The quality of service to use when sending the message.
+func (o NotificationsReceiverSpecMqttV1Output) Qos() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.Qos }).(pulumi.StringPtrOutput)
+}
+
+// If set to true, the message will be retained by the broker.
+func (o NotificationsReceiverSpecMqttV1Output) Retain() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *bool { return v.Retain }).(pulumi.BoolPtrOutput)
+}
+
+// TLS configuration options
+func (o NotificationsReceiverSpecMqttV1Output) TlsConfig() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *NotificationsReceiverSpecMqttV1TlsConfig { return v.TlsConfig }).(NotificationsReceiverSpecMqttV1TlsConfigPtrOutput)
+}
+
+// The topic to which the message will be sent.
+func (o NotificationsReceiverSpecMqttV1Output) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecMqttV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// The username to use when connecting to the MQTT broker.
+func (o NotificationsReceiverSpecMqttV1Output) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecMqttV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecMqttV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecMqttV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecMqttV1ArrayOutput) ToNotificationsReceiverSpecMqttV1ArrayOutput() NotificationsReceiverSpecMqttV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1ArrayOutput) ToNotificationsReceiverSpecMqttV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecMqttV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecMqttV1 {
+		return vs[0].([]NotificationsReceiverSpecMqttV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecMqttV1Output)
+}
+
+type NotificationsReceiverSpecMqttV1TlsConfig struct {
+	// Certificate in PEM format to use when verifying the broker's certificate chain.
+	CaCertificate *string `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the broker.
+	ClientCertificate *string `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the broker.
+	ClientKey *string `pulumi:"clientKey"`
+	// Do not verify the broker's certificate chain and host name.
+	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
+}
+
+// NotificationsReceiverSpecMqttV1TlsConfigInput is an input type that accepts NotificationsReceiverSpecMqttV1TlsConfigArgs and NotificationsReceiverSpecMqttV1TlsConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecMqttV1TlsConfigInput` via:
+//
+//	NotificationsReceiverSpecMqttV1TlsConfigArgs{...}
+type NotificationsReceiverSpecMqttV1TlsConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecMqttV1TlsConfigOutput() NotificationsReceiverSpecMqttV1TlsConfigOutput
+	ToNotificationsReceiverSpecMqttV1TlsConfigOutputWithContext(context.Context) NotificationsReceiverSpecMqttV1TlsConfigOutput
+}
+
+type NotificationsReceiverSpecMqttV1TlsConfigArgs struct {
+	// Certificate in PEM format to use when verifying the broker's certificate chain.
+	CaCertificate pulumi.StringPtrInput `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the broker.
+	ClientCertificate pulumi.StringPtrInput `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the broker.
+	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
+	// Do not verify the broker's certificate chain and host name.
+	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
+}
+
+func (NotificationsReceiverSpecMqttV1TlsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecMqttV1TlsConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecMqttV1TlsConfigArgs) ToNotificationsReceiverSpecMqttV1TlsConfigOutput() NotificationsReceiverSpecMqttV1TlsConfigOutput {
+	return i.ToNotificationsReceiverSpecMqttV1TlsConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecMqttV1TlsConfigArgs) ToNotificationsReceiverSpecMqttV1TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecMqttV1TlsConfigOutput)
+}
+
+func (i NotificationsReceiverSpecMqttV1TlsConfigArgs) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutput() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecMqttV1TlsConfigArgs) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecMqttV1TlsConfigOutput).ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecMqttV1TlsConfigPtrInput is an input type that accepts NotificationsReceiverSpecMqttV1TlsConfigArgs, NotificationsReceiverSpecMqttV1TlsConfigPtr and NotificationsReceiverSpecMqttV1TlsConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecMqttV1TlsConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecMqttV1TlsConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecMqttV1TlsConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutput() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput
+	ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecMqttV1TlsConfigPtrOutput
+}
+
+type notificationsReceiverSpecMqttV1TlsConfigPtrType NotificationsReceiverSpecMqttV1TlsConfigArgs
+
+func NotificationsReceiverSpecMqttV1TlsConfigPtr(v *NotificationsReceiverSpecMqttV1TlsConfigArgs) NotificationsReceiverSpecMqttV1TlsConfigPtrInput {
+	return (*notificationsReceiverSpecMqttV1TlsConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecMqttV1TlsConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecMqttV1TlsConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecMqttV1TlsConfigPtrType) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutput() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecMqttV1TlsConfigPtrType) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecMqttV1TlsConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecMqttV1TlsConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecMqttV1TlsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecMqttV1TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ToNotificationsReceiverSpecMqttV1TlsConfigOutput() NotificationsReceiverSpecMqttV1TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ToNotificationsReceiverSpecMqttV1TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutput() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecMqttV1TlsConfig) *NotificationsReceiverSpecMqttV1TlsConfig {
+		return &v
+	}).(NotificationsReceiverSpecMqttV1TlsConfigPtrOutput)
+}
+
+// Certificate in PEM format to use when verifying the broker's certificate chain.
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1TlsConfig) *string { return v.CaCertificate }).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the broker.
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1TlsConfig) *string { return v.ClientCertificate }).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the broker.
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1TlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the broker's certificate chain and host name.
+func (o NotificationsReceiverSpecMqttV1TlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecMqttV1TlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecMqttV1TlsConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecMqttV1TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutput() NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) ToNotificationsReceiverSpecMqttV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecMqttV1TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) Elem() NotificationsReceiverSpecMqttV1TlsConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecMqttV1TlsConfig) NotificationsReceiverSpecMqttV1TlsConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecMqttV1TlsConfig
+		return ret
+	}).(NotificationsReceiverSpecMqttV1TlsConfigOutput)
+}
+
+// Certificate in PEM format to use when verifying the broker's certificate chain.
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecMqttV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CaCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the broker.
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecMqttV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the broker.
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecMqttV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the broker's certificate chain and host name.
+func (o NotificationsReceiverSpecMqttV1TlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecMqttV1TlsConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.InsecureSkipVerify
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecOncallV1 struct {
+	// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+	AuthorizationCredentials *string `pulumi:"authorizationCredentials"`
+	// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+	AuthorizationScheme *string `pulumi:"authorizationScheme"`
+	// HTTP Basic Authentication - Password
+	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	// HTTP Basic Authentication - Username
+	BasicAuthUser *string `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// HTTP Method
+	HttpMethod *string `pulumi:"httpMethod"`
+	// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+	MaxAlerts *int `pulumi:"maxAlerts"`
+	// Custom message. You can use template variables.
+	Message *string `pulumi:"message"`
+	// Templated title of the message.
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecOncallV1Input is an input type that accepts NotificationsReceiverSpecOncallV1Args and NotificationsReceiverSpecOncallV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOncallV1Input` via:
+//
+//	NotificationsReceiverSpecOncallV1Args{...}
+type NotificationsReceiverSpecOncallV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOncallV1Output() NotificationsReceiverSpecOncallV1Output
+	ToNotificationsReceiverSpecOncallV1OutputWithContext(context.Context) NotificationsReceiverSpecOncallV1Output
+}
+
+type NotificationsReceiverSpecOncallV1Args struct {
+	// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+	AuthorizationCredentials pulumi.StringPtrInput `pulumi:"authorizationCredentials"`
+	// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+	AuthorizationScheme pulumi.StringPtrInput `pulumi:"authorizationScheme"`
+	// HTTP Basic Authentication - Password
+	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	// HTTP Basic Authentication - Username
+	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// HTTP Method
+	HttpMethod pulumi.StringPtrInput `pulumi:"httpMethod"`
+	// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+	MaxAlerts pulumi.IntPtrInput `pulumi:"maxAlerts"`
+	// Custom message. You can use template variables.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Templated title of the message.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecOncallV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOncallV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOncallV1Args) ToNotificationsReceiverSpecOncallV1Output() NotificationsReceiverSpecOncallV1Output {
+	return i.ToNotificationsReceiverSpecOncallV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOncallV1Args) ToNotificationsReceiverSpecOncallV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecOncallV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOncallV1Output)
+}
+
+// NotificationsReceiverSpecOncallV1ArrayInput is an input type that accepts NotificationsReceiverSpecOncallV1Array and NotificationsReceiverSpecOncallV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOncallV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecOncallV1Array{ NotificationsReceiverSpecOncallV1Args{...} }
+type NotificationsReceiverSpecOncallV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOncallV1ArrayOutput() NotificationsReceiverSpecOncallV1ArrayOutput
+	ToNotificationsReceiverSpecOncallV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecOncallV1ArrayOutput
+}
+
+type NotificationsReceiverSpecOncallV1Array []NotificationsReceiverSpecOncallV1Input
+
+func (NotificationsReceiverSpecOncallV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOncallV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOncallV1Array) ToNotificationsReceiverSpecOncallV1ArrayOutput() NotificationsReceiverSpecOncallV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecOncallV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOncallV1Array) ToNotificationsReceiverSpecOncallV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOncallV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOncallV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecOncallV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOncallV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOncallV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOncallV1Output) ToNotificationsReceiverSpecOncallV1Output() NotificationsReceiverSpecOncallV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecOncallV1Output) ToNotificationsReceiverSpecOncallV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecOncallV1Output {
+	return o
+}
+
+// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+func (o NotificationsReceiverSpecOncallV1Output) AuthorizationCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.AuthorizationCredentials }).(pulumi.StringPtrOutput)
+}
+
+// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+func (o NotificationsReceiverSpecOncallV1Output) AuthorizationScheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.AuthorizationScheme }).(pulumi.StringPtrOutput)
+}
+
+// HTTP Basic Authentication - Password
+func (o NotificationsReceiverSpecOncallV1Output) BasicAuthPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+}
+
+// HTTP Basic Authentication - Username
+func (o NotificationsReceiverSpecOncallV1Output) BasicAuthUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecOncallV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// HTTP Method
+func (o NotificationsReceiverSpecOncallV1Output) HttpMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.HttpMethod }).(pulumi.StringPtrOutput)
+}
+
+// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+func (o NotificationsReceiverSpecOncallV1Output) MaxAlerts() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *int { return v.MaxAlerts }).(pulumi.IntPtrOutput)
+}
+
+// Custom message. You can use template variables.
+func (o NotificationsReceiverSpecOncallV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the message.
+func (o NotificationsReceiverSpecOncallV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecOncallV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecOncallV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOncallV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecOncallV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOncallV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOncallV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOncallV1ArrayOutput) ToNotificationsReceiverSpecOncallV1ArrayOutput() NotificationsReceiverSpecOncallV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOncallV1ArrayOutput) ToNotificationsReceiverSpecOncallV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOncallV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOncallV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecOncallV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecOncallV1 {
+		return vs[0].([]NotificationsReceiverSpecOncallV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecOncallV1Output)
+}
+
+type NotificationsReceiverSpecOpsgenieV1 struct {
+	// API Key
+	ApiKey string `pulumi:"apiKey"`
+	// Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to `true` when not set.
+	AutoClose *bool `pulumi:"autoClose"`
+	// A description of the incident.
+	Description *string `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Alert text limited to 130 characters.
+	Message *string `pulumi:"message"`
+	// Allow the alert priority to be set using the ogPriority label. Defaults to `true` when not set.
+	OverridePriority *bool `pulumi:"overridePriority"`
+	// If the API key belongs to a team, this field is ignored.
+	Responders []NotificationsReceiverSpecOpsgenieV1Responder `pulumi:"responders"`
+	// Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+	SendTagsAs *string `pulumi:"sendTagsAs"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Alert API URL
+	Url *string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecOpsgenieV1Input is an input type that accepts NotificationsReceiverSpecOpsgenieV1Args and NotificationsReceiverSpecOpsgenieV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOpsgenieV1Input` via:
+//
+//	NotificationsReceiverSpecOpsgenieV1Args{...}
+type NotificationsReceiverSpecOpsgenieV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOpsgenieV1Output() NotificationsReceiverSpecOpsgenieV1Output
+	ToNotificationsReceiverSpecOpsgenieV1OutputWithContext(context.Context) NotificationsReceiverSpecOpsgenieV1Output
+}
+
+type NotificationsReceiverSpecOpsgenieV1Args struct {
+	// API Key
+	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to `true` when not set.
+	AutoClose pulumi.BoolPtrInput `pulumi:"autoClose"`
+	// A description of the incident.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Alert text limited to 130 characters.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Allow the alert priority to be set using the ogPriority label. Defaults to `true` when not set.
+	OverridePriority pulumi.BoolPtrInput `pulumi:"overridePriority"`
+	// If the API key belongs to a team, this field is ignored.
+	Responders NotificationsReceiverSpecOpsgenieV1ResponderArrayInput `pulumi:"responders"`
+	// Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+	SendTagsAs pulumi.StringPtrInput `pulumi:"sendTagsAs"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Alert API URL
+	Url pulumi.StringPtrInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecOpsgenieV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1Args) ToNotificationsReceiverSpecOpsgenieV1Output() NotificationsReceiverSpecOpsgenieV1Output {
+	return i.ToNotificationsReceiverSpecOpsgenieV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1Args) ToNotificationsReceiverSpecOpsgenieV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOpsgenieV1Output)
+}
+
+// NotificationsReceiverSpecOpsgenieV1ArrayInput is an input type that accepts NotificationsReceiverSpecOpsgenieV1Array and NotificationsReceiverSpecOpsgenieV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOpsgenieV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecOpsgenieV1Array{ NotificationsReceiverSpecOpsgenieV1Args{...} }
+type NotificationsReceiverSpecOpsgenieV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOpsgenieV1ArrayOutput() NotificationsReceiverSpecOpsgenieV1ArrayOutput
+	ToNotificationsReceiverSpecOpsgenieV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecOpsgenieV1ArrayOutput
+}
+
+type NotificationsReceiverSpecOpsgenieV1Array []NotificationsReceiverSpecOpsgenieV1Input
+
+func (NotificationsReceiverSpecOpsgenieV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOpsgenieV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1Array) ToNotificationsReceiverSpecOpsgenieV1ArrayOutput() NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecOpsgenieV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1Array) ToNotificationsReceiverSpecOpsgenieV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOpsgenieV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecOpsgenieV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOpsgenieV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1Output) ToNotificationsReceiverSpecOpsgenieV1Output() NotificationsReceiverSpecOpsgenieV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1Output) ToNotificationsReceiverSpecOpsgenieV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1Output {
+	return o
+}
+
+// API Key
+func (o NotificationsReceiverSpecOpsgenieV1Output) ApiKey() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) string { return v.ApiKey }).(pulumi.StringOutput)
+}
+
+// Automatically close alerts in OpsGenie once the alert goes back to ok. Defaults to `true` when not set.
+func (o NotificationsReceiverSpecOpsgenieV1Output) AutoClose() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *bool { return v.AutoClose }).(pulumi.BoolPtrOutput)
+}
+
+// A description of the incident.
+func (o NotificationsReceiverSpecOpsgenieV1Output) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecOpsgenieV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Alert text limited to 130 characters.
+func (o NotificationsReceiverSpecOpsgenieV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Allow the alert priority to be set using the ogPriority label. Defaults to `true` when not set.
+func (o NotificationsReceiverSpecOpsgenieV1Output) OverridePriority() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *bool { return v.OverridePriority }).(pulumi.BoolPtrOutput)
+}
+
+// If the API key belongs to a team, this field is ignored.
+func (o NotificationsReceiverSpecOpsgenieV1Output) Responders() NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) []NotificationsReceiverSpecOpsgenieV1Responder {
+		return v.Responders
+	}).(NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput)
+}
+
+// Send the common annotations to Opsgenie as either Extra Properties, Tags or both
+func (o NotificationsReceiverSpecOpsgenieV1Output) SendTagsAs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *string { return v.SendTagsAs }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecOpsgenieV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Alert API URL
+func (o NotificationsReceiverSpecOpsgenieV1Output) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecOpsgenieV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOpsgenieV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOpsgenieV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ArrayOutput) ToNotificationsReceiverSpecOpsgenieV1ArrayOutput() NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ArrayOutput) ToNotificationsReceiverSpecOpsgenieV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecOpsgenieV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecOpsgenieV1 {
+		return vs[0].([]NotificationsReceiverSpecOpsgenieV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecOpsgenieV1Output)
+}
+
+type NotificationsReceiverSpecOpsgenieV1Responder struct {
+	// ID of the responder. Must be specified if name and Username are empty.
+	Id *string `pulumi:"id"`
+	// Name of the responder. Must be specified if ID and Username are empty or if the type is 'teams'.
+	Name *string `pulumi:"name"`
+	// team, teams, user, escalation, schedule or a template
+	Type string `pulumi:"type"`
+	// User name of the responder. Must be specified if ID and Name are empty.
+	Username *string `pulumi:"username"`
+}
+
+// NotificationsReceiverSpecOpsgenieV1ResponderInput is an input type that accepts NotificationsReceiverSpecOpsgenieV1ResponderArgs and NotificationsReceiverSpecOpsgenieV1ResponderOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOpsgenieV1ResponderInput` via:
+//
+//	NotificationsReceiverSpecOpsgenieV1ResponderArgs{...}
+type NotificationsReceiverSpecOpsgenieV1ResponderInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOpsgenieV1ResponderOutput() NotificationsReceiverSpecOpsgenieV1ResponderOutput
+	ToNotificationsReceiverSpecOpsgenieV1ResponderOutputWithContext(context.Context) NotificationsReceiverSpecOpsgenieV1ResponderOutput
+}
+
+type NotificationsReceiverSpecOpsgenieV1ResponderArgs struct {
+	// ID of the responder. Must be specified if name and Username are empty.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Name of the responder. Must be specified if ID and Username are empty or if the type is 'teams'.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// team, teams, user, escalation, schedule or a template
+	Type pulumi.StringInput `pulumi:"type"`
+	// User name of the responder. Must be specified if ID and Name are empty.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (NotificationsReceiverSpecOpsgenieV1ResponderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1Responder)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1ResponderArgs) ToNotificationsReceiverSpecOpsgenieV1ResponderOutput() NotificationsReceiverSpecOpsgenieV1ResponderOutput {
+	return i.ToNotificationsReceiverSpecOpsgenieV1ResponderOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1ResponderArgs) ToNotificationsReceiverSpecOpsgenieV1ResponderOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ResponderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOpsgenieV1ResponderOutput)
+}
+
+// NotificationsReceiverSpecOpsgenieV1ResponderArrayInput is an input type that accepts NotificationsReceiverSpecOpsgenieV1ResponderArray and NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecOpsgenieV1ResponderArrayInput` via:
+//
+//	NotificationsReceiverSpecOpsgenieV1ResponderArray{ NotificationsReceiverSpecOpsgenieV1ResponderArgs{...} }
+type NotificationsReceiverSpecOpsgenieV1ResponderArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutput() NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput
+	ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutputWithContext(context.Context) NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput
+}
+
+type NotificationsReceiverSpecOpsgenieV1ResponderArray []NotificationsReceiverSpecOpsgenieV1ResponderInput
+
+func (NotificationsReceiverSpecOpsgenieV1ResponderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOpsgenieV1Responder)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1ResponderArray) ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutput() NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput {
+	return i.ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecOpsgenieV1ResponderArray) ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput)
+}
+
+type NotificationsReceiverSpecOpsgenieV1ResponderOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOpsgenieV1ResponderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1Responder)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) ToNotificationsReceiverSpecOpsgenieV1ResponderOutput() NotificationsReceiverSpecOpsgenieV1ResponderOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) ToNotificationsReceiverSpecOpsgenieV1ResponderOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ResponderOutput {
+	return o
+}
+
+// ID of the responder. Must be specified if name and Username are empty.
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1Responder) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Name of the responder. Must be specified if ID and Username are empty or if the type is 'teams'.
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1Responder) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// team, teams, user, escalation, schedule or a template
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1Responder) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// User name of the responder. Must be specified if ID and Name are empty.
+func (o NotificationsReceiverSpecOpsgenieV1ResponderOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecOpsgenieV1Responder) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecOpsgenieV1Responder)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput) ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutput() NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput) ToNotificationsReceiverSpecOpsgenieV1ResponderArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecOpsgenieV1ResponderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecOpsgenieV1Responder {
+		return vs[0].([]NotificationsReceiverSpecOpsgenieV1Responder)[vs[1].(int)]
+	}).(NotificationsReceiverSpecOpsgenieV1ResponderOutput)
+}
+
+type NotificationsReceiverSpecPagerdutyV1 struct {
+	// The class/type of the event, for example 'ping failure' or 'cpu load'
+	Class *string `pulumi:"class"`
+	// The name of the monitoring client that is triggering this event. You can use templates
+	Client *string `pulumi:"client"`
+	// The URL of the monitoring client that is triggering this event. You can use templates
+	ClientUrl *string `pulumi:"clientUrl"`
+	// Component of the source machine that is responsible for the event, for example mysql or eth0
+	Component *string `pulumi:"component"`
+	// A set of arbitrary key/value pairs that provide further detail about the incident.
+	Details map[string]string `pulumi:"details"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Logical grouping of components of a service, for example 'app-stack'
+	Group *string `pulumi:"group"`
+	// Integration Key
+	IntegrationKey string `pulumi:"integrationKey"`
+	// Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+	Severity *string `pulumi:"severity"`
+	// The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+	Source *string `pulumi:"source"`
+	// You can use templates for summary
+	Summary *string `pulumi:"summary"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// The URL to send API requests to
+	Url *string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecPagerdutyV1Input is an input type that accepts NotificationsReceiverSpecPagerdutyV1Args and NotificationsReceiverSpecPagerdutyV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecPagerdutyV1Input` via:
+//
+//	NotificationsReceiverSpecPagerdutyV1Args{...}
+type NotificationsReceiverSpecPagerdutyV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecPagerdutyV1Output() NotificationsReceiverSpecPagerdutyV1Output
+	ToNotificationsReceiverSpecPagerdutyV1OutputWithContext(context.Context) NotificationsReceiverSpecPagerdutyV1Output
+}
+
+type NotificationsReceiverSpecPagerdutyV1Args struct {
+	// The class/type of the event, for example 'ping failure' or 'cpu load'
+	Class pulumi.StringPtrInput `pulumi:"class"`
+	// The name of the monitoring client that is triggering this event. You can use templates
+	Client pulumi.StringPtrInput `pulumi:"client"`
+	// The URL of the monitoring client that is triggering this event. You can use templates
+	ClientUrl pulumi.StringPtrInput `pulumi:"clientUrl"`
+	// Component of the source machine that is responsible for the event, for example mysql or eth0
+	Component pulumi.StringPtrInput `pulumi:"component"`
+	// A set of arbitrary key/value pairs that provide further detail about the incident.
+	Details pulumi.StringMapInput `pulumi:"details"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Logical grouping of components of a service, for example 'app-stack'
+	Group pulumi.StringPtrInput `pulumi:"group"`
+	// Integration Key
+	IntegrationKey pulumi.StringInput `pulumi:"integrationKey"`
+	// Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+	Severity pulumi.StringPtrInput `pulumi:"severity"`
+	// The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+	Source pulumi.StringPtrInput `pulumi:"source"`
+	// You can use templates for summary
+	Summary pulumi.StringPtrInput `pulumi:"summary"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// The URL to send API requests to
+	Url pulumi.StringPtrInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecPagerdutyV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecPagerdutyV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecPagerdutyV1Args) ToNotificationsReceiverSpecPagerdutyV1Output() NotificationsReceiverSpecPagerdutyV1Output {
+	return i.ToNotificationsReceiverSpecPagerdutyV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecPagerdutyV1Args) ToNotificationsReceiverSpecPagerdutyV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecPagerdutyV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecPagerdutyV1Output)
+}
+
+// NotificationsReceiverSpecPagerdutyV1ArrayInput is an input type that accepts NotificationsReceiverSpecPagerdutyV1Array and NotificationsReceiverSpecPagerdutyV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecPagerdutyV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecPagerdutyV1Array{ NotificationsReceiverSpecPagerdutyV1Args{...} }
+type NotificationsReceiverSpecPagerdutyV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecPagerdutyV1ArrayOutput() NotificationsReceiverSpecPagerdutyV1ArrayOutput
+	ToNotificationsReceiverSpecPagerdutyV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecPagerdutyV1ArrayOutput
+}
+
+type NotificationsReceiverSpecPagerdutyV1Array []NotificationsReceiverSpecPagerdutyV1Input
+
+func (NotificationsReceiverSpecPagerdutyV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecPagerdutyV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecPagerdutyV1Array) ToNotificationsReceiverSpecPagerdutyV1ArrayOutput() NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecPagerdutyV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecPagerdutyV1Array) ToNotificationsReceiverSpecPagerdutyV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecPagerdutyV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecPagerdutyV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecPagerdutyV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecPagerdutyV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecPagerdutyV1Output) ToNotificationsReceiverSpecPagerdutyV1Output() NotificationsReceiverSpecPagerdutyV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecPagerdutyV1Output) ToNotificationsReceiverSpecPagerdutyV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecPagerdutyV1Output {
+	return o
+}
+
+// The class/type of the event, for example 'ping failure' or 'cpu load'
+func (o NotificationsReceiverSpecPagerdutyV1Output) Class() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Class }).(pulumi.StringPtrOutput)
+}
+
+// The name of the monitoring client that is triggering this event. You can use templates
+func (o NotificationsReceiverSpecPagerdutyV1Output) Client() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Client }).(pulumi.StringPtrOutput)
+}
+
+// The URL of the monitoring client that is triggering this event. You can use templates
+func (o NotificationsReceiverSpecPagerdutyV1Output) ClientUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.ClientUrl }).(pulumi.StringPtrOutput)
+}
+
+// Component of the source machine that is responsible for the event, for example mysql or eth0
+func (o NotificationsReceiverSpecPagerdutyV1Output) Component() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Component }).(pulumi.StringPtrOutput)
+}
+
+// A set of arbitrary key/value pairs that provide further detail about the incident.
+func (o NotificationsReceiverSpecPagerdutyV1Output) Details() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) map[string]string { return v.Details }).(pulumi.StringMapOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecPagerdutyV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Logical grouping of components of a service, for example 'app-stack'
+func (o NotificationsReceiverSpecPagerdutyV1Output) Group() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Group }).(pulumi.StringPtrOutput)
+}
+
+// Integration Key
+func (o NotificationsReceiverSpecPagerdutyV1Output) IntegrationKey() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) string { return v.IntegrationKey }).(pulumi.StringOutput)
+}
+
+// Severity of the event. It must be critical, error, warning, info - otherwise, the default is set which is critical. You can use templates
+func (o NotificationsReceiverSpecPagerdutyV1Output) Severity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Severity }).(pulumi.StringPtrOutput)
+}
+
+// The unique location of the affected system, preferably a hostname or FQDN. You can use templates
+func (o NotificationsReceiverSpecPagerdutyV1Output) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+// You can use templates for summary
+func (o NotificationsReceiverSpecPagerdutyV1Output) Summary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Summary }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecPagerdutyV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// The URL to send API requests to
+func (o NotificationsReceiverSpecPagerdutyV1Output) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPagerdutyV1) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecPagerdutyV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecPagerdutyV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecPagerdutyV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecPagerdutyV1ArrayOutput) ToNotificationsReceiverSpecPagerdutyV1ArrayOutput() NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPagerdutyV1ArrayOutput) ToNotificationsReceiverSpecPagerdutyV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecPagerdutyV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPagerdutyV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecPagerdutyV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecPagerdutyV1 {
+		return vs[0].([]NotificationsReceiverSpecPagerdutyV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecPagerdutyV1Output)
+}
+
+type NotificationsReceiverSpecPushoverV1 struct {
+	// API Token
+	ApiToken string `pulumi:"apiToken"`
+	// Device(s) (optional)
+	Device *string `pulumi:"device"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// How many seconds the alerting or OK notification will continue to be retried.
+	Expire *int `pulumi:"expire"`
+	// Message
+	Message *string `pulumi:"message"`
+	// OK priority
+	OkPriority *int `pulumi:"okPriority"`
+	// OK sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+	OkSound *string `pulumi:"okSound"`
+	// Alerting priority
+	Priority *int `pulumi:"priority"`
+	// How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+	Retry *int `pulumi:"retry"`
+	// Alerting sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+	Sound *string `pulumi:"sound"`
+	// Title
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Upload an image with the notification. Defaults to `true` when not set.
+	UploadImage *bool `pulumi:"uploadImage"`
+	// User key(s)
+	UserKey string `pulumi:"userKey"`
+}
+
+// NotificationsReceiverSpecPushoverV1Input is an input type that accepts NotificationsReceiverSpecPushoverV1Args and NotificationsReceiverSpecPushoverV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecPushoverV1Input` via:
+//
+//	NotificationsReceiverSpecPushoverV1Args{...}
+type NotificationsReceiverSpecPushoverV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecPushoverV1Output() NotificationsReceiverSpecPushoverV1Output
+	ToNotificationsReceiverSpecPushoverV1OutputWithContext(context.Context) NotificationsReceiverSpecPushoverV1Output
+}
+
+type NotificationsReceiverSpecPushoverV1Args struct {
+	// API Token
+	ApiToken pulumi.StringInput `pulumi:"apiToken"`
+	// Device(s) (optional)
+	Device pulumi.StringPtrInput `pulumi:"device"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// How many seconds the alerting or OK notification will continue to be retried.
+	Expire pulumi.IntPtrInput `pulumi:"expire"`
+	// Message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// OK priority
+	OkPriority pulumi.IntPtrInput `pulumi:"okPriority"`
+	// OK sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+	OkSound pulumi.StringPtrInput `pulumi:"okSound"`
+	// Alerting priority
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+	Retry pulumi.IntPtrInput `pulumi:"retry"`
+	// Alerting sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+	Sound pulumi.StringPtrInput `pulumi:"sound"`
+	// Title
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Upload an image with the notification. Defaults to `true` when not set.
+	UploadImage pulumi.BoolPtrInput `pulumi:"uploadImage"`
+	// User key(s)
+	UserKey pulumi.StringInput `pulumi:"userKey"`
+}
+
+func (NotificationsReceiverSpecPushoverV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecPushoverV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecPushoverV1Args) ToNotificationsReceiverSpecPushoverV1Output() NotificationsReceiverSpecPushoverV1Output {
+	return i.ToNotificationsReceiverSpecPushoverV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecPushoverV1Args) ToNotificationsReceiverSpecPushoverV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecPushoverV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecPushoverV1Output)
+}
+
+// NotificationsReceiverSpecPushoverV1ArrayInput is an input type that accepts NotificationsReceiverSpecPushoverV1Array and NotificationsReceiverSpecPushoverV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecPushoverV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecPushoverV1Array{ NotificationsReceiverSpecPushoverV1Args{...} }
+type NotificationsReceiverSpecPushoverV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecPushoverV1ArrayOutput() NotificationsReceiverSpecPushoverV1ArrayOutput
+	ToNotificationsReceiverSpecPushoverV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecPushoverV1ArrayOutput
+}
+
+type NotificationsReceiverSpecPushoverV1Array []NotificationsReceiverSpecPushoverV1Input
+
+func (NotificationsReceiverSpecPushoverV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecPushoverV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecPushoverV1Array) ToNotificationsReceiverSpecPushoverV1ArrayOutput() NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecPushoverV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecPushoverV1Array) ToNotificationsReceiverSpecPushoverV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecPushoverV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecPushoverV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecPushoverV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecPushoverV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecPushoverV1Output) ToNotificationsReceiverSpecPushoverV1Output() NotificationsReceiverSpecPushoverV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecPushoverV1Output) ToNotificationsReceiverSpecPushoverV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecPushoverV1Output {
+	return o
+}
+
+// API Token
+func (o NotificationsReceiverSpecPushoverV1Output) ApiToken() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) string { return v.ApiToken }).(pulumi.StringOutput)
+}
+
+// Device(s) (optional)
+func (o NotificationsReceiverSpecPushoverV1Output) Device() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *string { return v.Device }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecPushoverV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// How many seconds the alerting or OK notification will continue to be retried.
+func (o NotificationsReceiverSpecPushoverV1Output) Expire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *int { return v.Expire }).(pulumi.IntPtrOutput)
+}
+
+// Message
+func (o NotificationsReceiverSpecPushoverV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// OK priority
+func (o NotificationsReceiverSpecPushoverV1Output) OkPriority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *int { return v.OkPriority }).(pulumi.IntPtrOutput)
+}
+
+// OK sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+func (o NotificationsReceiverSpecPushoverV1Output) OkSound() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *string { return v.OkSound }).(pulumi.StringPtrOutput)
+}
+
+// Alerting priority
+func (o NotificationsReceiverSpecPushoverV1Output) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// How often (in seconds) the Pushover servers will send the same alerting or OK notification to the user.
+func (o NotificationsReceiverSpecPushoverV1Output) Retry() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *int { return v.Retry }).(pulumi.IntPtrOutput)
+}
+
+// Alerting sound. Usual values are `default`, `pushover`, `bike`, `bugle`, `cashregister`, `classical`, `cosmic`, `falling`, `gamelan`, `incoming`, `intermission`, `magic`, `mechanical`, `pianobar`, `siren`, `spacealarm`, `tugboat`, `alien`, `climb`, `persistent`, `echo`, `updown`, `none`.
+func (o NotificationsReceiverSpecPushoverV1Output) Sound() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *string { return v.Sound }).(pulumi.StringPtrOutput)
+}
+
+// Title
+func (o NotificationsReceiverSpecPushoverV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecPushoverV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Upload an image with the notification. Defaults to `true` when not set.
+func (o NotificationsReceiverSpecPushoverV1Output) UploadImage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) *bool { return v.UploadImage }).(pulumi.BoolPtrOutput)
+}
+
+// User key(s)
+func (o NotificationsReceiverSpecPushoverV1Output) UserKey() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecPushoverV1) string { return v.UserKey }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecPushoverV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecPushoverV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecPushoverV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecPushoverV1ArrayOutput) ToNotificationsReceiverSpecPushoverV1ArrayOutput() NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPushoverV1ArrayOutput) ToNotificationsReceiverSpecPushoverV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecPushoverV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecPushoverV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecPushoverV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecPushoverV1 {
+		return vs[0].([]NotificationsReceiverSpecPushoverV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecPushoverV1Output)
+}
+
+type NotificationsReceiverSpecSensugoV1 struct {
+	// API key to auth to Sensu Go backend
+	ApiKey string `pulumi:"apiKey"`
+	// Check name
+	Check *string `pulumi:"check"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Proxy entity name
+	Entity *string `pulumi:"entity"`
+	// Handler
+	Handler *string `pulumi:"handler"`
+	// Message
+	Message *string `pulumi:"message"`
+	// Namespace
+	Namespace *string `pulumi:"namespace"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Backend URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecSensugoV1Input is an input type that accepts NotificationsReceiverSpecSensugoV1Args and NotificationsReceiverSpecSensugoV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSensugoV1Input` via:
+//
+//	NotificationsReceiverSpecSensugoV1Args{...}
+type NotificationsReceiverSpecSensugoV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSensugoV1Output() NotificationsReceiverSpecSensugoV1Output
+	ToNotificationsReceiverSpecSensugoV1OutputWithContext(context.Context) NotificationsReceiverSpecSensugoV1Output
+}
+
+type NotificationsReceiverSpecSensugoV1Args struct {
+	// API key to auth to Sensu Go backend
+	ApiKey pulumi.StringInput `pulumi:"apiKey"`
+	// Check name
+	Check pulumi.StringPtrInput `pulumi:"check"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Proxy entity name
+	Entity pulumi.StringPtrInput `pulumi:"entity"`
+	// Handler
+	Handler pulumi.StringPtrInput `pulumi:"handler"`
+	// Message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Namespace
+	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Backend URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecSensugoV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSensugoV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSensugoV1Args) ToNotificationsReceiverSpecSensugoV1Output() NotificationsReceiverSpecSensugoV1Output {
+	return i.ToNotificationsReceiverSpecSensugoV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSensugoV1Args) ToNotificationsReceiverSpecSensugoV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSensugoV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSensugoV1Output)
+}
+
+// NotificationsReceiverSpecSensugoV1ArrayInput is an input type that accepts NotificationsReceiverSpecSensugoV1Array and NotificationsReceiverSpecSensugoV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSensugoV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecSensugoV1Array{ NotificationsReceiverSpecSensugoV1Args{...} }
+type NotificationsReceiverSpecSensugoV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSensugoV1ArrayOutput() NotificationsReceiverSpecSensugoV1ArrayOutput
+	ToNotificationsReceiverSpecSensugoV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecSensugoV1ArrayOutput
+}
+
+type NotificationsReceiverSpecSensugoV1Array []NotificationsReceiverSpecSensugoV1Input
+
+func (NotificationsReceiverSpecSensugoV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSensugoV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSensugoV1Array) ToNotificationsReceiverSpecSensugoV1ArrayOutput() NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecSensugoV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSensugoV1Array) ToNotificationsReceiverSpecSensugoV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSensugoV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecSensugoV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSensugoV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSensugoV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSensugoV1Output) ToNotificationsReceiverSpecSensugoV1Output() NotificationsReceiverSpecSensugoV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecSensugoV1Output) ToNotificationsReceiverSpecSensugoV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSensugoV1Output {
+	return o
+}
+
+// API key to auth to Sensu Go backend
+func (o NotificationsReceiverSpecSensugoV1Output) ApiKey() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) string { return v.ApiKey }).(pulumi.StringOutput)
+}
+
+// Check name
+func (o NotificationsReceiverSpecSensugoV1Output) Check() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *string { return v.Check }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecSensugoV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Proxy entity name
+func (o NotificationsReceiverSpecSensugoV1Output) Entity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *string { return v.Entity }).(pulumi.StringPtrOutput)
+}
+
+// Handler
+func (o NotificationsReceiverSpecSensugoV1Output) Handler() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *string { return v.Handler }).(pulumi.StringPtrOutput)
+}
+
+// Message
+func (o NotificationsReceiverSpecSensugoV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Namespace
+func (o NotificationsReceiverSpecSensugoV1Output) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecSensugoV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Backend URL
+func (o NotificationsReceiverSpecSensugoV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSensugoV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecSensugoV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSensugoV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSensugoV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSensugoV1ArrayOutput) ToNotificationsReceiverSpecSensugoV1ArrayOutput() NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSensugoV1ArrayOutput) ToNotificationsReceiverSpecSensugoV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSensugoV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSensugoV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecSensugoV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecSensugoV1 {
+		return vs[0].([]NotificationsReceiverSpecSensugoV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecSensugoV1Output)
+}
+
+type NotificationsReceiverSpecSlackV1 struct {
+	// Templated color of the slack message
+	Color *string `pulumi:"color"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+	EndpointUrl *string `pulumi:"endpointUrl"`
+	// Templated footer of the slack message
+	Footer *string `pulumi:"footer"`
+	// Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+	IconEmoji *string `pulumi:"iconEmoji"`
+	// Provide a URL to an image to use as the icon for the bot's message
+	IconUrl *string `pulumi:"iconUrl"`
+	// Mention whole channel or just active members when notifying
+	MentionChannel *string `pulumi:"mentionChannel"`
+	// Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+	MentionGroups *string `pulumi:"mentionGroups"`
+	// Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+	MentionUsers *string `pulumi:"mentionUsers"`
+	// Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+	Recipient *string `pulumi:"recipient"`
+	// Body of the slack message
+	Text *string `pulumi:"text"`
+	// Templated title of the slack message
+	Title *string `pulumi:"title"`
+	// Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+	Token *string `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Optionally provide a Slack incoming webhook URL for sending messages, in this case the token isn't necessary
+	Url *string `pulumi:"url"`
+	// Set the username for the bot's message
+	Username *string `pulumi:"username"`
+}
+
+// NotificationsReceiverSpecSlackV1Input is an input type that accepts NotificationsReceiverSpecSlackV1Args and NotificationsReceiverSpecSlackV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSlackV1Input` via:
+//
+//	NotificationsReceiverSpecSlackV1Args{...}
+type NotificationsReceiverSpecSlackV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSlackV1Output() NotificationsReceiverSpecSlackV1Output
+	ToNotificationsReceiverSpecSlackV1OutputWithContext(context.Context) NotificationsReceiverSpecSlackV1Output
+}
+
+type NotificationsReceiverSpecSlackV1Args struct {
+	// Templated color of the slack message
+	Color pulumi.StringPtrInput `pulumi:"color"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+	EndpointUrl pulumi.StringPtrInput `pulumi:"endpointUrl"`
+	// Templated footer of the slack message
+	Footer pulumi.StringPtrInput `pulumi:"footer"`
+	// Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+	IconEmoji pulumi.StringPtrInput `pulumi:"iconEmoji"`
+	// Provide a URL to an image to use as the icon for the bot's message
+	IconUrl pulumi.StringPtrInput `pulumi:"iconUrl"`
+	// Mention whole channel or just active members when notifying
+	MentionChannel pulumi.StringPtrInput `pulumi:"mentionChannel"`
+	// Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+	MentionGroups pulumi.StringPtrInput `pulumi:"mentionGroups"`
+	// Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+	MentionUsers pulumi.StringPtrInput `pulumi:"mentionUsers"`
+	// Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+	Recipient pulumi.StringPtrInput `pulumi:"recipient"`
+	// Body of the slack message
+	Text pulumi.StringPtrInput `pulumi:"text"`
+	// Templated title of the slack message
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+	Token pulumi.StringPtrInput `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Optionally provide a Slack incoming webhook URL for sending messages, in this case the token isn't necessary
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// Set the username for the bot's message
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (NotificationsReceiverSpecSlackV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSlackV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSlackV1Args) ToNotificationsReceiverSpecSlackV1Output() NotificationsReceiverSpecSlackV1Output {
+	return i.ToNotificationsReceiverSpecSlackV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSlackV1Args) ToNotificationsReceiverSpecSlackV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSlackV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSlackV1Output)
+}
+
+// NotificationsReceiverSpecSlackV1ArrayInput is an input type that accepts NotificationsReceiverSpecSlackV1Array and NotificationsReceiverSpecSlackV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSlackV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecSlackV1Array{ NotificationsReceiverSpecSlackV1Args{...} }
+type NotificationsReceiverSpecSlackV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSlackV1ArrayOutput() NotificationsReceiverSpecSlackV1ArrayOutput
+	ToNotificationsReceiverSpecSlackV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecSlackV1ArrayOutput
+}
+
+type NotificationsReceiverSpecSlackV1Array []NotificationsReceiverSpecSlackV1Input
+
+func (NotificationsReceiverSpecSlackV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSlackV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSlackV1Array) ToNotificationsReceiverSpecSlackV1ArrayOutput() NotificationsReceiverSpecSlackV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecSlackV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSlackV1Array) ToNotificationsReceiverSpecSlackV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSlackV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSlackV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecSlackV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSlackV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSlackV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSlackV1Output) ToNotificationsReceiverSpecSlackV1Output() NotificationsReceiverSpecSlackV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecSlackV1Output) ToNotificationsReceiverSpecSlackV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSlackV1Output {
+	return o
+}
+
+// Templated color of the slack message
+func (o NotificationsReceiverSpecSlackV1Output) Color() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Color }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecSlackV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Optionally provide a custom Slack message API endpoint for non-webhook requests, default is https://slack.com/api/chat.postMessage
+func (o NotificationsReceiverSpecSlackV1Output) EndpointUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.EndpointUrl }).(pulumi.StringPtrOutput)
+}
+
+// Templated footer of the slack message
+func (o NotificationsReceiverSpecSlackV1Output) Footer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Footer }).(pulumi.StringPtrOutput)
+}
+
+// Provide an emoji to use as the icon for the bot's message. Overrides the icon URL.
+func (o NotificationsReceiverSpecSlackV1Output) IconEmoji() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.IconEmoji }).(pulumi.StringPtrOutput)
+}
+
+// Provide a URL to an image to use as the icon for the bot's message
+func (o NotificationsReceiverSpecSlackV1Output) IconUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.IconUrl }).(pulumi.StringPtrOutput)
+}
+
+// Mention whole channel or just active members when notifying
+func (o NotificationsReceiverSpecSlackV1Output) MentionChannel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.MentionChannel }).(pulumi.StringPtrOutput)
+}
+
+// Mention one or more groups (comma separated) when notifying in a channel (you can copy this from the group's Slack profile URL)
+func (o NotificationsReceiverSpecSlackV1Output) MentionGroups() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.MentionGroups }).(pulumi.StringPtrOutput)
+}
+
+// Mention one or more users (comma separated) when notifying in a channel, by ID (you can copy this from the user's Slack profile)
+func (o NotificationsReceiverSpecSlackV1Output) MentionUsers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.MentionUsers }).(pulumi.StringPtrOutput)
+}
+
+// Specify channel, private group, or IM channel (can be an encoded ID or a name) - required unless you provide a webhook
+func (o NotificationsReceiverSpecSlackV1Output) Recipient() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Recipient }).(pulumi.StringPtrOutput)
+}
+
+// Body of the slack message
+func (o NotificationsReceiverSpecSlackV1Output) Text() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Text }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the slack message
+func (o NotificationsReceiverSpecSlackV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// Provide a Slack API token (starts with "xoxb") - required unless you provide a webhook
+func (o NotificationsReceiverSpecSlackV1Output) Token() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Token }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecSlackV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Optionally provide a Slack incoming webhook URL for sending messages, in this case the token isn't necessary
+func (o NotificationsReceiverSpecSlackV1Output) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// Set the username for the bot's message
+func (o NotificationsReceiverSpecSlackV1Output) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSlackV1) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecSlackV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSlackV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSlackV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSlackV1ArrayOutput) ToNotificationsReceiverSpecSlackV1ArrayOutput() NotificationsReceiverSpecSlackV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSlackV1ArrayOutput) ToNotificationsReceiverSpecSlackV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSlackV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSlackV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecSlackV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecSlackV1 {
+		return vs[0].([]NotificationsReceiverSpecSlackV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecSlackV1Output)
+}
+
+type NotificationsReceiverSpecSnsV1 struct {
+	// The Amazon SNS API URL
+	ApiUrl *string `pulumi:"apiUrl"`
+	// SNS message attributes
+	Attributes map[string]string `pulumi:"attributes"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
+	Message *string `pulumi:"message"`
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+	PhoneNumber *string `pulumi:"phoneNumber"`
+	// Configures AWS's Signature Verification 4 signing process to sign requests
+	Sigv4 *NotificationsReceiverSpecSnsV1Sigv4 `pulumi:"sigv4"`
+	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
+	Subject *string `pulumi:"subject"`
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+	TargetArn *string `pulumi:"targetArn"`
+	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	TopicArn *string `pulumi:"topicArn"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+}
+
+// NotificationsReceiverSpecSnsV1Input is an input type that accepts NotificationsReceiverSpecSnsV1Args and NotificationsReceiverSpecSnsV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSnsV1Input` via:
+//
+//	NotificationsReceiverSpecSnsV1Args{...}
+type NotificationsReceiverSpecSnsV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSnsV1Output() NotificationsReceiverSpecSnsV1Output
+	ToNotificationsReceiverSpecSnsV1OutputWithContext(context.Context) NotificationsReceiverSpecSnsV1Output
+}
+
+type NotificationsReceiverSpecSnsV1Args struct {
+	// The Amazon SNS API URL
+	ApiUrl pulumi.StringPtrInput `pulumi:"apiUrl"`
+	// SNS message attributes
+	Attributes pulumi.StringMapInput `pulumi:"attributes"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+	PhoneNumber pulumi.StringPtrInput `pulumi:"phoneNumber"`
+	// Configures AWS's Signature Verification 4 signing process to sign requests
+	Sigv4 NotificationsReceiverSpecSnsV1Sigv4PtrInput `pulumi:"sigv4"`
+	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
+	Subject pulumi.StringPtrInput `pulumi:"subject"`
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+	TargetArn pulumi.StringPtrInput `pulumi:"targetArn"`
+	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	TopicArn pulumi.StringPtrInput `pulumi:"topicArn"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (NotificationsReceiverSpecSnsV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSnsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSnsV1Args) ToNotificationsReceiverSpecSnsV1Output() NotificationsReceiverSpecSnsV1Output {
+	return i.ToNotificationsReceiverSpecSnsV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSnsV1Args) ToNotificationsReceiverSpecSnsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSnsV1Output)
+}
+
+// NotificationsReceiverSpecSnsV1ArrayInput is an input type that accepts NotificationsReceiverSpecSnsV1Array and NotificationsReceiverSpecSnsV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSnsV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecSnsV1Array{ NotificationsReceiverSpecSnsV1Args{...} }
+type NotificationsReceiverSpecSnsV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSnsV1ArrayOutput() NotificationsReceiverSpecSnsV1ArrayOutput
+	ToNotificationsReceiverSpecSnsV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecSnsV1ArrayOutput
+}
+
+type NotificationsReceiverSpecSnsV1Array []NotificationsReceiverSpecSnsV1Input
+
+func (NotificationsReceiverSpecSnsV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSnsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSnsV1Array) ToNotificationsReceiverSpecSnsV1ArrayOutput() NotificationsReceiverSpecSnsV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecSnsV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSnsV1Array) ToNotificationsReceiverSpecSnsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSnsV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecSnsV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSnsV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSnsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSnsV1Output) ToNotificationsReceiverSpecSnsV1Output() NotificationsReceiverSpecSnsV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1Output) ToNotificationsReceiverSpecSnsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Output {
+	return o
+}
+
+// The Amazon SNS API URL
+func (o NotificationsReceiverSpecSnsV1Output) ApiUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.ApiUrl }).(pulumi.StringPtrOutput)
+}
+
+// SNS message attributes
+func (o NotificationsReceiverSpecSnsV1Output) Attributes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) map[string]string { return v.Attributes }).(pulumi.StringMapOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecSnsV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
+func (o NotificationsReceiverSpecSnsV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+func (o NotificationsReceiverSpecSnsV1Output) PhoneNumber() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.PhoneNumber }).(pulumi.StringPtrOutput)
+}
+
+// Configures AWS's Signature Verification 4 signing process to sign requests
+func (o NotificationsReceiverSpecSnsV1Output) Sigv4() NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *NotificationsReceiverSpecSnsV1Sigv4 { return v.Sigv4 }).(NotificationsReceiverSpecSnsV1Sigv4PtrOutput)
+}
+
+// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
+func (o NotificationsReceiverSpecSnsV1Output) Subject() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Subject }).(pulumi.StringPtrOutput)
+}
+
+// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+func (o NotificationsReceiverSpecSnsV1Output) TargetArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TargetArn }).(pulumi.StringPtrOutput)
+}
+
+// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+func (o NotificationsReceiverSpecSnsV1Output) TopicArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TopicArn }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecSnsV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecSnsV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSnsV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecSnsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSnsV1ArrayOutput) ToNotificationsReceiverSpecSnsV1ArrayOutput() NotificationsReceiverSpecSnsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1ArrayOutput) ToNotificationsReceiverSpecSnsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecSnsV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecSnsV1 {
+		return vs[0].([]NotificationsReceiverSpecSnsV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecSnsV1Output)
+}
+
+type NotificationsReceiverSpecSnsV1Sigv4 struct {
+	// The AWS API access key.
+	AccessKey *string `pulumi:"accessKey"`
+	// Named AWS profile used to authenticate
+	Profile *string `pulumi:"profile"`
+	// The AWS region. If blank, the region from the default credentials chain is used.
+	Region *string `pulumi:"region"`
+	// AWS Role ARN, an alternative to using AWS API keys
+	RoleArn *string `pulumi:"roleArn"`
+	// The AWS API secret key.
+	SecretKey *string `pulumi:"secretKey"`
+}
+
+// NotificationsReceiverSpecSnsV1Sigv4Input is an input type that accepts NotificationsReceiverSpecSnsV1Sigv4Args and NotificationsReceiverSpecSnsV1Sigv4Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSnsV1Sigv4Input` via:
+//
+//	NotificationsReceiverSpecSnsV1Sigv4Args{...}
+type NotificationsReceiverSpecSnsV1Sigv4Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSnsV1Sigv4Output() NotificationsReceiverSpecSnsV1Sigv4Output
+	ToNotificationsReceiverSpecSnsV1Sigv4OutputWithContext(context.Context) NotificationsReceiverSpecSnsV1Sigv4Output
+}
+
+type NotificationsReceiverSpecSnsV1Sigv4Args struct {
+	// The AWS API access key.
+	AccessKey pulumi.StringPtrInput `pulumi:"accessKey"`
+	// Named AWS profile used to authenticate
+	Profile pulumi.StringPtrInput `pulumi:"profile"`
+	// The AWS region. If blank, the region from the default credentials chain is used.
+	Region pulumi.StringPtrInput `pulumi:"region"`
+	// AWS Role ARN, an alternative to using AWS API keys
+	RoleArn pulumi.StringPtrInput `pulumi:"roleArn"`
+	// The AWS API secret key.
+	SecretKey pulumi.StringPtrInput `pulumi:"secretKey"`
+}
+
+func (NotificationsReceiverSpecSnsV1Sigv4Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSnsV1Sigv4)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecSnsV1Sigv4Args) ToNotificationsReceiverSpecSnsV1Sigv4Output() NotificationsReceiverSpecSnsV1Sigv4Output {
+	return i.ToNotificationsReceiverSpecSnsV1Sigv4OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSnsV1Sigv4Args) ToNotificationsReceiverSpecSnsV1Sigv4OutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSnsV1Sigv4Output)
+}
+
+func (i NotificationsReceiverSpecSnsV1Sigv4Args) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutput() NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return i.ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecSnsV1Sigv4Args) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSnsV1Sigv4Output).ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecSnsV1Sigv4PtrInput is an input type that accepts NotificationsReceiverSpecSnsV1Sigv4Args, NotificationsReceiverSpecSnsV1Sigv4Ptr and NotificationsReceiverSpecSnsV1Sigv4PtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecSnsV1Sigv4PtrInput` via:
+//
+//	        NotificationsReceiverSpecSnsV1Sigv4Args{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecSnsV1Sigv4PtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecSnsV1Sigv4PtrOutput() NotificationsReceiverSpecSnsV1Sigv4PtrOutput
+	ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(context.Context) NotificationsReceiverSpecSnsV1Sigv4PtrOutput
+}
+
+type notificationsReceiverSpecSnsV1Sigv4PtrType NotificationsReceiverSpecSnsV1Sigv4Args
+
+func NotificationsReceiverSpecSnsV1Sigv4Ptr(v *NotificationsReceiverSpecSnsV1Sigv4Args) NotificationsReceiverSpecSnsV1Sigv4PtrInput {
+	return (*notificationsReceiverSpecSnsV1Sigv4PtrType)(v)
+}
+
+func (*notificationsReceiverSpecSnsV1Sigv4PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecSnsV1Sigv4)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecSnsV1Sigv4PtrType) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutput() NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return i.ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecSnsV1Sigv4PtrType) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecSnsV1Sigv4PtrOutput)
+}
+
+type NotificationsReceiverSpecSnsV1Sigv4Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSnsV1Sigv4Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecSnsV1Sigv4)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) ToNotificationsReceiverSpecSnsV1Sigv4Output() NotificationsReceiverSpecSnsV1Sigv4Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) ToNotificationsReceiverSpecSnsV1Sigv4OutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutput() NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return o.ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecSnsV1Sigv4) *NotificationsReceiverSpecSnsV1Sigv4 {
+		return &v
+	}).(NotificationsReceiverSpecSnsV1Sigv4PtrOutput)
+}
+
+// The AWS API access key.
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) AccessKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1Sigv4) *string { return v.AccessKey }).(pulumi.StringPtrOutput)
+}
+
+// Named AWS profile used to authenticate
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) Profile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1Sigv4) *string { return v.Profile }).(pulumi.StringPtrOutput)
+}
+
+// The AWS region. If blank, the region from the default credentials chain is used.
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1Sigv4) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// AWS Role ARN, an alternative to using AWS API keys
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1Sigv4) *string { return v.RoleArn }).(pulumi.StringPtrOutput)
+}
+
+// The AWS API secret key.
+func (o NotificationsReceiverSpecSnsV1Sigv4Output) SecretKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1Sigv4) *string { return v.SecretKey }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecSnsV1Sigv4PtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecSnsV1Sigv4PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecSnsV1Sigv4)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutput() NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) ToNotificationsReceiverSpecSnsV1Sigv4PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecSnsV1Sigv4PtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) Elem() NotificationsReceiverSpecSnsV1Sigv4Output {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) NotificationsReceiverSpecSnsV1Sigv4 {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecSnsV1Sigv4
+		return ret
+	}).(NotificationsReceiverSpecSnsV1Sigv4Output)
+}
+
+// The AWS API access key.
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) AccessKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccessKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Named AWS profile used to authenticate
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) Profile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Profile
+	}).(pulumi.StringPtrOutput)
+}
+
+// The AWS region. If blank, the region from the default credentials chain is used.
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// AWS Role ARN, an alternative to using AWS API keys
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RoleArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The AWS API secret key.
+func (o NotificationsReceiverSpecSnsV1Sigv4PtrOutput) SecretKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecSnsV1Sigv4) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretKey
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecTeamsV1 struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Message
+	Message *string `pulumi:"message"`
+	// Section title for the Teams message. Leave blank for none.
+	SectionTitle *string `pulumi:"sectionTitle"`
+	// Templated title of the Teams message.
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecTeamsV1Input is an input type that accepts NotificationsReceiverSpecTeamsV1Args and NotificationsReceiverSpecTeamsV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecTeamsV1Input` via:
+//
+//	NotificationsReceiverSpecTeamsV1Args{...}
+type NotificationsReceiverSpecTeamsV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecTeamsV1Output() NotificationsReceiverSpecTeamsV1Output
+	ToNotificationsReceiverSpecTeamsV1OutputWithContext(context.Context) NotificationsReceiverSpecTeamsV1Output
+}
+
+type NotificationsReceiverSpecTeamsV1Args struct {
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Section title for the Teams message. Leave blank for none.
+	SectionTitle pulumi.StringPtrInput `pulumi:"sectionTitle"`
+	// Templated title of the Teams message.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecTeamsV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecTeamsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecTeamsV1Args) ToNotificationsReceiverSpecTeamsV1Output() NotificationsReceiverSpecTeamsV1Output {
+	return i.ToNotificationsReceiverSpecTeamsV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecTeamsV1Args) ToNotificationsReceiverSpecTeamsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecTeamsV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecTeamsV1Output)
+}
+
+// NotificationsReceiverSpecTeamsV1ArrayInput is an input type that accepts NotificationsReceiverSpecTeamsV1Array and NotificationsReceiverSpecTeamsV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecTeamsV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecTeamsV1Array{ NotificationsReceiverSpecTeamsV1Args{...} }
+type NotificationsReceiverSpecTeamsV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecTeamsV1ArrayOutput() NotificationsReceiverSpecTeamsV1ArrayOutput
+	ToNotificationsReceiverSpecTeamsV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecTeamsV1ArrayOutput
+}
+
+type NotificationsReceiverSpecTeamsV1Array []NotificationsReceiverSpecTeamsV1Input
+
+func (NotificationsReceiverSpecTeamsV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecTeamsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecTeamsV1Array) ToNotificationsReceiverSpecTeamsV1ArrayOutput() NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecTeamsV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecTeamsV1Array) ToNotificationsReceiverSpecTeamsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecTeamsV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecTeamsV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecTeamsV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecTeamsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecTeamsV1Output) ToNotificationsReceiverSpecTeamsV1Output() NotificationsReceiverSpecTeamsV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecTeamsV1Output) ToNotificationsReceiverSpecTeamsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecTeamsV1Output {
+	return o
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecTeamsV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Message
+func (o NotificationsReceiverSpecTeamsV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Section title for the Teams message. Leave blank for none.
+func (o NotificationsReceiverSpecTeamsV1Output) SectionTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) *string { return v.SectionTitle }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the Teams message.
+func (o NotificationsReceiverSpecTeamsV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecTeamsV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecTeamsV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTeamsV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecTeamsV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecTeamsV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecTeamsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecTeamsV1ArrayOutput) ToNotificationsReceiverSpecTeamsV1ArrayOutput() NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecTeamsV1ArrayOutput) ToNotificationsReceiverSpecTeamsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecTeamsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecTeamsV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecTeamsV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecTeamsV1 {
+		return vs[0].([]NotificationsReceiverSpecTeamsV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecTeamsV1Output)
+}
+
+type NotificationsReceiverSpecTelegramV1 struct {
+	// Integer Telegram Chat Identifier
+	ChatId string `pulumi:"chatId"`
+	// Sends the message silently. Users will receive a notification with no sound.
+	DisableNotifications *bool `pulumi:"disableNotifications"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Disables link previews for links in this message
+	DisableWebPagePreview *bool `pulumi:"disableWebPagePreview"`
+	// Message
+	Message *string `pulumi:"message"`
+	// Integer Telegram Message Thread Identifier
+	MessageThreadId *string `pulumi:"messageThreadId"`
+	// Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+	ParseMode *string `pulumi:"parseMode"`
+	// Protects the contents of the sent message from forwarding and saving
+	ProtectContent *bool `pulumi:"protectContent"`
+	// BOT API Token
+	Token string `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+}
+
+// NotificationsReceiverSpecTelegramV1Input is an input type that accepts NotificationsReceiverSpecTelegramV1Args and NotificationsReceiverSpecTelegramV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecTelegramV1Input` via:
+//
+//	NotificationsReceiverSpecTelegramV1Args{...}
+type NotificationsReceiverSpecTelegramV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecTelegramV1Output() NotificationsReceiverSpecTelegramV1Output
+	ToNotificationsReceiverSpecTelegramV1OutputWithContext(context.Context) NotificationsReceiverSpecTelegramV1Output
+}
+
+type NotificationsReceiverSpecTelegramV1Args struct {
+	// Integer Telegram Chat Identifier
+	ChatId pulumi.StringInput `pulumi:"chatId"`
+	// Sends the message silently. Users will receive a notification with no sound.
+	DisableNotifications pulumi.BoolPtrInput `pulumi:"disableNotifications"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Disables link previews for links in this message
+	DisableWebPagePreview pulumi.BoolPtrInput `pulumi:"disableWebPagePreview"`
+	// Message
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Integer Telegram Message Thread Identifier
+	MessageThreadId pulumi.StringPtrInput `pulumi:"messageThreadId"`
+	// Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+	ParseMode pulumi.StringPtrInput `pulumi:"parseMode"`
+	// Protects the contents of the sent message from forwarding and saving
+	ProtectContent pulumi.BoolPtrInput `pulumi:"protectContent"`
+	// BOT API Token
+	Token pulumi.StringInput `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (NotificationsReceiverSpecTelegramV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecTelegramV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecTelegramV1Args) ToNotificationsReceiverSpecTelegramV1Output() NotificationsReceiverSpecTelegramV1Output {
+	return i.ToNotificationsReceiverSpecTelegramV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecTelegramV1Args) ToNotificationsReceiverSpecTelegramV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecTelegramV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecTelegramV1Output)
+}
+
+// NotificationsReceiverSpecTelegramV1ArrayInput is an input type that accepts NotificationsReceiverSpecTelegramV1Array and NotificationsReceiverSpecTelegramV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecTelegramV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecTelegramV1Array{ NotificationsReceiverSpecTelegramV1Args{...} }
+type NotificationsReceiverSpecTelegramV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecTelegramV1ArrayOutput() NotificationsReceiverSpecTelegramV1ArrayOutput
+	ToNotificationsReceiverSpecTelegramV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecTelegramV1ArrayOutput
+}
+
+type NotificationsReceiverSpecTelegramV1Array []NotificationsReceiverSpecTelegramV1Input
+
+func (NotificationsReceiverSpecTelegramV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecTelegramV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecTelegramV1Array) ToNotificationsReceiverSpecTelegramV1ArrayOutput() NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecTelegramV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecTelegramV1Array) ToNotificationsReceiverSpecTelegramV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecTelegramV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecTelegramV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecTelegramV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecTelegramV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecTelegramV1Output) ToNotificationsReceiverSpecTelegramV1Output() NotificationsReceiverSpecTelegramV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecTelegramV1Output) ToNotificationsReceiverSpecTelegramV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecTelegramV1Output {
+	return o
+}
+
+// Integer Telegram Chat Identifier
+func (o NotificationsReceiverSpecTelegramV1Output) ChatId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) string { return v.ChatId }).(pulumi.StringOutput)
+}
+
+// Sends the message silently. Users will receive a notification with no sound.
+func (o NotificationsReceiverSpecTelegramV1Output) DisableNotifications() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *bool { return v.DisableNotifications }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecTelegramV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Disables link previews for links in this message
+func (o NotificationsReceiverSpecTelegramV1Output) DisableWebPagePreview() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *bool { return v.DisableWebPagePreview }).(pulumi.BoolPtrOutput)
+}
+
+// Message
+func (o NotificationsReceiverSpecTelegramV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Integer Telegram Message Thread Identifier
+func (o NotificationsReceiverSpecTelegramV1Output) MessageThreadId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *string { return v.MessageThreadId }).(pulumi.StringPtrOutput)
+}
+
+// Mode for parsing entities in the message text. Default is 'HTML'. Grafana ignores the case of the value.
+func (o NotificationsReceiverSpecTelegramV1Output) ParseMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *string { return v.ParseMode }).(pulumi.StringPtrOutput)
+}
+
+// Protects the contents of the sent message from forwarding and saving
+func (o NotificationsReceiverSpecTelegramV1Output) ProtectContent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) *bool { return v.ProtectContent }).(pulumi.BoolPtrOutput)
+}
+
+// BOT API Token
+func (o NotificationsReceiverSpecTelegramV1Output) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) string { return v.Token }).(pulumi.StringOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecTelegramV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecTelegramV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecTelegramV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecTelegramV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecTelegramV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecTelegramV1ArrayOutput) ToNotificationsReceiverSpecTelegramV1ArrayOutput() NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecTelegramV1ArrayOutput) ToNotificationsReceiverSpecTelegramV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecTelegramV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecTelegramV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecTelegramV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecTelegramV1 {
+		return vs[0].([]NotificationsReceiverSpecTelegramV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecTelegramV1Output)
+}
+
+type NotificationsReceiverSpecThreemaV1 struct {
+	// Your Threema Gateway API secret.
+	ApiSecret string `pulumi:"apiSecret"`
+	// Templated description of the message.
+	Description *string `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Your 8 character Threema Gateway Basic ID (starting with a *).
+	GatewayId string `pulumi:"gatewayId"`
+	// The 8 character Threema ID that should receive the alerts.
+	RecipientId string `pulumi:"recipientId"`
+	// Templated title of the message.
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+}
+
+// NotificationsReceiverSpecThreemaV1Input is an input type that accepts NotificationsReceiverSpecThreemaV1Args and NotificationsReceiverSpecThreemaV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecThreemaV1Input` via:
+//
+//	NotificationsReceiverSpecThreemaV1Args{...}
+type NotificationsReceiverSpecThreemaV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecThreemaV1Output() NotificationsReceiverSpecThreemaV1Output
+	ToNotificationsReceiverSpecThreemaV1OutputWithContext(context.Context) NotificationsReceiverSpecThreemaV1Output
+}
+
+type NotificationsReceiverSpecThreemaV1Args struct {
+	// Your Threema Gateway API secret.
+	ApiSecret pulumi.StringInput `pulumi:"apiSecret"`
+	// Templated description of the message.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Your 8 character Threema Gateway Basic ID (starting with a *).
+	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
+	// The 8 character Threema ID that should receive the alerts.
+	RecipientId pulumi.StringInput `pulumi:"recipientId"`
+	// Templated title of the message.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (NotificationsReceiverSpecThreemaV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecThreemaV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecThreemaV1Args) ToNotificationsReceiverSpecThreemaV1Output() NotificationsReceiverSpecThreemaV1Output {
+	return i.ToNotificationsReceiverSpecThreemaV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecThreemaV1Args) ToNotificationsReceiverSpecThreemaV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecThreemaV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecThreemaV1Output)
+}
+
+// NotificationsReceiverSpecThreemaV1ArrayInput is an input type that accepts NotificationsReceiverSpecThreemaV1Array and NotificationsReceiverSpecThreemaV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecThreemaV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecThreemaV1Array{ NotificationsReceiverSpecThreemaV1Args{...} }
+type NotificationsReceiverSpecThreemaV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecThreemaV1ArrayOutput() NotificationsReceiverSpecThreemaV1ArrayOutput
+	ToNotificationsReceiverSpecThreemaV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecThreemaV1ArrayOutput
+}
+
+type NotificationsReceiverSpecThreemaV1Array []NotificationsReceiverSpecThreemaV1Input
+
+func (NotificationsReceiverSpecThreemaV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecThreemaV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecThreemaV1Array) ToNotificationsReceiverSpecThreemaV1ArrayOutput() NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecThreemaV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecThreemaV1Array) ToNotificationsReceiverSpecThreemaV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecThreemaV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecThreemaV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecThreemaV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecThreemaV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecThreemaV1Output) ToNotificationsReceiverSpecThreemaV1Output() NotificationsReceiverSpecThreemaV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecThreemaV1Output) ToNotificationsReceiverSpecThreemaV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecThreemaV1Output {
+	return o
+}
+
+// Your Threema Gateway API secret.
+func (o NotificationsReceiverSpecThreemaV1Output) ApiSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) string { return v.ApiSecret }).(pulumi.StringOutput)
+}
+
+// Templated description of the message.
+func (o NotificationsReceiverSpecThreemaV1Output) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecThreemaV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Your 8 character Threema Gateway Basic ID (starting with a *).
+func (o NotificationsReceiverSpecThreemaV1Output) GatewayId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) string { return v.GatewayId }).(pulumi.StringOutput)
+}
+
+// The 8 character Threema ID that should receive the alerts.
+func (o NotificationsReceiverSpecThreemaV1Output) RecipientId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) string { return v.RecipientId }).(pulumi.StringOutput)
+}
+
+// Templated title of the message.
+func (o NotificationsReceiverSpecThreemaV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecThreemaV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecThreemaV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecThreemaV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecThreemaV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecThreemaV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecThreemaV1ArrayOutput) ToNotificationsReceiverSpecThreemaV1ArrayOutput() NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecThreemaV1ArrayOutput) ToNotificationsReceiverSpecThreemaV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecThreemaV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecThreemaV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecThreemaV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecThreemaV1 {
+		return vs[0].([]NotificationsReceiverSpecThreemaV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecThreemaV1Output)
+}
+
+type NotificationsReceiverSpecVictoropsV1 struct {
+	// Templated description of the message
+	Description *string `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Message Type. Usual values are `CRITICAL`, `WARNING`.
+	MessageType *string `pulumi:"messageType"`
+	// Templated title to display
+	Title *string `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecVictoropsV1Input is an input type that accepts NotificationsReceiverSpecVictoropsV1Args and NotificationsReceiverSpecVictoropsV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecVictoropsV1Input` via:
+//
+//	NotificationsReceiverSpecVictoropsV1Args{...}
+type NotificationsReceiverSpecVictoropsV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecVictoropsV1Output() NotificationsReceiverSpecVictoropsV1Output
+	ToNotificationsReceiverSpecVictoropsV1OutputWithContext(context.Context) NotificationsReceiverSpecVictoropsV1Output
+}
+
+type NotificationsReceiverSpecVictoropsV1Args struct {
+	// Templated description of the message
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Message Type. Usual values are `CRITICAL`, `WARNING`.
+	MessageType pulumi.StringPtrInput `pulumi:"messageType"`
+	// Templated title to display
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecVictoropsV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecVictoropsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecVictoropsV1Args) ToNotificationsReceiverSpecVictoropsV1Output() NotificationsReceiverSpecVictoropsV1Output {
+	return i.ToNotificationsReceiverSpecVictoropsV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecVictoropsV1Args) ToNotificationsReceiverSpecVictoropsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecVictoropsV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecVictoropsV1Output)
+}
+
+// NotificationsReceiverSpecVictoropsV1ArrayInput is an input type that accepts NotificationsReceiverSpecVictoropsV1Array and NotificationsReceiverSpecVictoropsV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecVictoropsV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecVictoropsV1Array{ NotificationsReceiverSpecVictoropsV1Args{...} }
+type NotificationsReceiverSpecVictoropsV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecVictoropsV1ArrayOutput() NotificationsReceiverSpecVictoropsV1ArrayOutput
+	ToNotificationsReceiverSpecVictoropsV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecVictoropsV1ArrayOutput
+}
+
+type NotificationsReceiverSpecVictoropsV1Array []NotificationsReceiverSpecVictoropsV1Input
+
+func (NotificationsReceiverSpecVictoropsV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecVictoropsV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecVictoropsV1Array) ToNotificationsReceiverSpecVictoropsV1ArrayOutput() NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecVictoropsV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecVictoropsV1Array) ToNotificationsReceiverSpecVictoropsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecVictoropsV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecVictoropsV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecVictoropsV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecVictoropsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecVictoropsV1Output) ToNotificationsReceiverSpecVictoropsV1Output() NotificationsReceiverSpecVictoropsV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecVictoropsV1Output) ToNotificationsReceiverSpecVictoropsV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecVictoropsV1Output {
+	return o
+}
+
+// Templated description of the message
+func (o NotificationsReceiverSpecVictoropsV1Output) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecVictoropsV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Message Type. Usual values are `CRITICAL`, `WARNING`.
+func (o NotificationsReceiverSpecVictoropsV1Output) MessageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) *string { return v.MessageType }).(pulumi.StringPtrOutput)
+}
+
+// Templated title to display
+func (o NotificationsReceiverSpecVictoropsV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecVictoropsV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecVictoropsV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecVictoropsV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecVictoropsV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecVictoropsV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecVictoropsV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecVictoropsV1ArrayOutput) ToNotificationsReceiverSpecVictoropsV1ArrayOutput() NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecVictoropsV1ArrayOutput) ToNotificationsReceiverSpecVictoropsV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecVictoropsV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecVictoropsV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecVictoropsV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecVictoropsV1 {
+		return vs[0].([]NotificationsReceiverSpecVictoropsV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecVictoropsV1Output)
+}
+
+type NotificationsReceiverSpecWebexV1 struct {
+	// API endpoint at which we'll send webhooks to.
+	ApiUrl *string `pulumi:"apiUrl"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Notification template to use. Markdown is supported.
+	Message *string `pulumi:"message"`
+	// The room ID to send messages to.
+	RoomId string `pulumi:"roomId"`
+	// Non-expiring access token of the bot that will post messages on our behalf.
+	Token string `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+}
+
+// NotificationsReceiverSpecWebexV1Input is an input type that accepts NotificationsReceiverSpecWebexV1Args and NotificationsReceiverSpecWebexV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebexV1Input` via:
+//
+//	NotificationsReceiverSpecWebexV1Args{...}
+type NotificationsReceiverSpecWebexV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebexV1Output() NotificationsReceiverSpecWebexV1Output
+	ToNotificationsReceiverSpecWebexV1OutputWithContext(context.Context) NotificationsReceiverSpecWebexV1Output
+}
+
+type NotificationsReceiverSpecWebexV1Args struct {
+	// API endpoint at which we'll send webhooks to.
+	ApiUrl pulumi.StringPtrInput `pulumi:"apiUrl"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Notification template to use. Markdown is supported.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// The room ID to send messages to.
+	RoomId pulumi.StringInput `pulumi:"roomId"`
+	// Non-expiring access token of the bot that will post messages on our behalf.
+	Token pulumi.StringInput `pulumi:"token"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+}
+
+func (NotificationsReceiverSpecWebexV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebexV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebexV1Args) ToNotificationsReceiverSpecWebexV1Output() NotificationsReceiverSpecWebexV1Output {
+	return i.ToNotificationsReceiverSpecWebexV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebexV1Args) ToNotificationsReceiverSpecWebexV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebexV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebexV1Output)
+}
+
+// NotificationsReceiverSpecWebexV1ArrayInput is an input type that accepts NotificationsReceiverSpecWebexV1Array and NotificationsReceiverSpecWebexV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebexV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecWebexV1Array{ NotificationsReceiverSpecWebexV1Args{...} }
+type NotificationsReceiverSpecWebexV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebexV1ArrayOutput() NotificationsReceiverSpecWebexV1ArrayOutput
+	ToNotificationsReceiverSpecWebexV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecWebexV1ArrayOutput
+}
+
+type NotificationsReceiverSpecWebexV1Array []NotificationsReceiverSpecWebexV1Input
+
+func (NotificationsReceiverSpecWebexV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWebexV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebexV1Array) ToNotificationsReceiverSpecWebexV1ArrayOutput() NotificationsReceiverSpecWebexV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecWebexV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebexV1Array) ToNotificationsReceiverSpecWebexV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebexV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebexV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecWebexV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebexV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebexV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebexV1Output) ToNotificationsReceiverSpecWebexV1Output() NotificationsReceiverSpecWebexV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebexV1Output) ToNotificationsReceiverSpecWebexV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebexV1Output {
+	return o
+}
+
+// API endpoint at which we'll send webhooks to.
+func (o NotificationsReceiverSpecWebexV1Output) ApiUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) *string { return v.ApiUrl }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecWebexV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Notification template to use. Markdown is supported.
+func (o NotificationsReceiverSpecWebexV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// The room ID to send messages to.
+func (o NotificationsReceiverSpecWebexV1Output) RoomId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) string { return v.RoomId }).(pulumi.StringOutput)
+}
+
+// Non-expiring access token of the bot that will post messages on our behalf.
+func (o NotificationsReceiverSpecWebexV1Output) Token() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) string { return v.Token }).(pulumi.StringOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecWebexV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebexV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecWebexV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebexV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWebexV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebexV1ArrayOutput) ToNotificationsReceiverSpecWebexV1ArrayOutput() NotificationsReceiverSpecWebexV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebexV1ArrayOutput) ToNotificationsReceiverSpecWebexV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebexV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebexV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecWebexV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecWebexV1 {
+		return vs[0].([]NotificationsReceiverSpecWebexV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecWebexV1Output)
+}
+
+type NotificationsReceiverSpecWebhookV1 struct {
+	// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+	AuthorizationCredentials *string `pulumi:"authorizationCredentials"`
+	// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+	AuthorizationScheme *string `pulumi:"authorizationScheme"`
+	// HTTP Basic Authentication - Password
+	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	// HTTP Basic Authentication - Username
+	BasicAuthUser *string `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Optionally provide extra headers to be used in the request.
+	Headers map[string]string `pulumi:"headers"`
+	// HMAC signature configuration options
+	HmacConfig *NotificationsReceiverSpecWebhookV1HmacConfig `pulumi:"hmacConfig"`
+	// Common HTTP client options.
+	HttpConfig *NotificationsReceiverSpecWebhookV1HttpConfig `pulumi:"httpConfig"`
+	// HTTP Method
+	HttpMethod *string `pulumi:"httpMethod"`
+	// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+	MaxAlerts *int `pulumi:"maxAlerts"`
+	// Templated message to be used in the payload's "message" field.
+	Message *string `pulumi:"message"`
+	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+	Payload *NotificationsReceiverSpecWebhookV1Payload `pulumi:"payload"`
+	// Templated title of the message.
+	Title *string `pulumi:"title"`
+	// TLS configuration options
+	TlsConfig *NotificationsReceiverSpecWebhookV1TlsConfig `pulumi:"tlsConfig"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// URL
+	Url string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecWebhookV1Input is an input type that accepts NotificationsReceiverSpecWebhookV1Args and NotificationsReceiverSpecWebhookV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1Input` via:
+//
+//	NotificationsReceiverSpecWebhookV1Args{...}
+type NotificationsReceiverSpecWebhookV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1Output() NotificationsReceiverSpecWebhookV1Output
+	ToNotificationsReceiverSpecWebhookV1OutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1Output
+}
+
+type NotificationsReceiverSpecWebhookV1Args struct {
+	// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+	AuthorizationCredentials pulumi.StringPtrInput `pulumi:"authorizationCredentials"`
+	// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+	AuthorizationScheme pulumi.StringPtrInput `pulumi:"authorizationScheme"`
+	// HTTP Basic Authentication - Password
+	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	// HTTP Basic Authentication - Username
+	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Optionally provide extra headers to be used in the request.
+	Headers pulumi.StringMapInput `pulumi:"headers"`
+	// HMAC signature configuration options
+	HmacConfig NotificationsReceiverSpecWebhookV1HmacConfigPtrInput `pulumi:"hmacConfig"`
+	// Common HTTP client options.
+	HttpConfig NotificationsReceiverSpecWebhookV1HttpConfigPtrInput `pulumi:"httpConfig"`
+	// HTTP Method
+	HttpMethod pulumi.StringPtrInput `pulumi:"httpMethod"`
+	// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+	MaxAlerts pulumi.IntPtrInput `pulumi:"maxAlerts"`
+	// Templated message to be used in the payload's "message" field.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+	Payload NotificationsReceiverSpecWebhookV1PayloadPtrInput `pulumi:"payload"`
+	// Templated title of the message.
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// TLS configuration options
+	TlsConfig NotificationsReceiverSpecWebhookV1TlsConfigPtrInput `pulumi:"tlsConfig"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecWebhookV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1Args) ToNotificationsReceiverSpecWebhookV1Output() NotificationsReceiverSpecWebhookV1Output {
+	return i.ToNotificationsReceiverSpecWebhookV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1Args) ToNotificationsReceiverSpecWebhookV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1Output)
+}
+
+// NotificationsReceiverSpecWebhookV1ArrayInput is an input type that accepts NotificationsReceiverSpecWebhookV1Array and NotificationsReceiverSpecWebhookV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1Array{ NotificationsReceiverSpecWebhookV1Args{...} }
+type NotificationsReceiverSpecWebhookV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1ArrayOutput() NotificationsReceiverSpecWebhookV1ArrayOutput
+	ToNotificationsReceiverSpecWebhookV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1ArrayOutput
+}
+
+type NotificationsReceiverSpecWebhookV1Array []NotificationsReceiverSpecWebhookV1Input
+
+func (NotificationsReceiverSpecWebhookV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWebhookV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1Array) ToNotificationsReceiverSpecWebhookV1ArrayOutput() NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1Array) ToNotificationsReceiverSpecWebhookV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1Output) ToNotificationsReceiverSpecWebhookV1Output() NotificationsReceiverSpecWebhookV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1Output) ToNotificationsReceiverSpecWebhookV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1Output {
+	return o
+}
+
+// Credentials for the Authorization Request header. Only one of HTTP Basic Authentication or Authorization Request Header can be set.
+func (o NotificationsReceiverSpecWebhookV1Output) AuthorizationCredentials() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.AuthorizationCredentials }).(pulumi.StringPtrOutput)
+}
+
+// Optionally provide a scheme for the Authorization Request Header. Default is Bearer.
+func (o NotificationsReceiverSpecWebhookV1Output) AuthorizationScheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.AuthorizationScheme }).(pulumi.StringPtrOutput)
+}
+
+// HTTP Basic Authentication - Password
+func (o NotificationsReceiverSpecWebhookV1Output) BasicAuthPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+}
+
+// HTTP Basic Authentication - Username
+func (o NotificationsReceiverSpecWebhookV1Output) BasicAuthUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecWebhookV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Optionally provide extra headers to be used in the request.
+func (o NotificationsReceiverSpecWebhookV1Output) Headers() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) map[string]string { return v.Headers }).(pulumi.StringMapOutput)
+}
+
+// HMAC signature configuration options
+func (o NotificationsReceiverSpecWebhookV1Output) HmacConfig() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *NotificationsReceiverSpecWebhookV1HmacConfig {
+		return v.HmacConfig
+	}).(NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput)
+}
+
+// Common HTTP client options.
+func (o NotificationsReceiverSpecWebhookV1Output) HttpConfig() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *NotificationsReceiverSpecWebhookV1HttpConfig {
+		return v.HttpConfig
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput)
+}
+
+// HTTP Method
+func (o NotificationsReceiverSpecWebhookV1Output) HttpMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.HttpMethod }).(pulumi.StringPtrOutput)
+}
+
+// Max alerts to include in a notification. Remaining alerts in the same batch will be ignored above this number. 0 means no limit.
+func (o NotificationsReceiverSpecWebhookV1Output) MaxAlerts() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *int { return v.MaxAlerts }).(pulumi.IntPtrOutput)
+}
+
+// Templated message to be used in the payload's "message" field.
+func (o NotificationsReceiverSpecWebhookV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
+func (o NotificationsReceiverSpecWebhookV1Output) Payload() NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *NotificationsReceiverSpecWebhookV1Payload {
+		return v.Payload
+	}).(NotificationsReceiverSpecWebhookV1PayloadPtrOutput)
+}
+
+// Templated title of the message.
+func (o NotificationsReceiverSpecWebhookV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// TLS configuration options
+func (o NotificationsReceiverSpecWebhookV1Output) TlsConfig() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) *NotificationsReceiverSpecWebhookV1TlsConfig {
+		return v.TlsConfig
+	}).(NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecWebhookV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// URL
+func (o NotificationsReceiverSpecWebhookV1Output) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWebhookV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1ArrayOutput) ToNotificationsReceiverSpecWebhookV1ArrayOutput() NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1ArrayOutput) ToNotificationsReceiverSpecWebhookV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecWebhookV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecWebhookV1 {
+		return vs[0].([]NotificationsReceiverSpecWebhookV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecWebhookV1Output)
+}
+
+type NotificationsReceiverSpecWebhookV1HmacConfig struct {
+	// The header in which the HMAC signature will be included.
+	Header *string `pulumi:"header"`
+	// Secret Required when the block is set.
+	Secret *string `pulumi:"secret"`
+	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	TimestampHeader *string `pulumi:"timestampHeader"`
+}
+
+// NotificationsReceiverSpecWebhookV1HmacConfigInput is an input type that accepts NotificationsReceiverSpecWebhookV1HmacConfigArgs and NotificationsReceiverSpecWebhookV1HmacConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HmacConfigInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1HmacConfigArgs{...}
+type NotificationsReceiverSpecWebhookV1HmacConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HmacConfigOutput() NotificationsReceiverSpecWebhookV1HmacConfigOutput
+	ToNotificationsReceiverSpecWebhookV1HmacConfigOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HmacConfigOutput
+}
+
+type NotificationsReceiverSpecWebhookV1HmacConfigArgs struct {
+	// The header in which the HMAC signature will be included.
+	Header pulumi.StringPtrInput `pulumi:"header"`
+	// Secret Required when the block is set.
+	Secret pulumi.StringPtrInput `pulumi:"secret"`
+	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+	TimestampHeader pulumi.StringPtrInput `pulumi:"timestampHeader"`
+}
+
+func (NotificationsReceiverSpecWebhookV1HmacConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HmacConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1HmacConfigArgs) ToNotificationsReceiverSpecWebhookV1HmacConfigOutput() NotificationsReceiverSpecWebhookV1HmacConfigOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HmacConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HmacConfigArgs) ToNotificationsReceiverSpecWebhookV1HmacConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HmacConfigOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1HmacConfigArgs) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutput() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HmacConfigArgs) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HmacConfigOutput).ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1HmacConfigPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1HmacConfigArgs, NotificationsReceiverSpecWebhookV1HmacConfigPtr and NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HmacConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1HmacConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1HmacConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutput() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput
+	ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1HmacConfigPtrType NotificationsReceiverSpecWebhookV1HmacConfigArgs
+
+func NotificationsReceiverSpecWebhookV1HmacConfigPtr(v *NotificationsReceiverSpecWebhookV1HmacConfigArgs) NotificationsReceiverSpecWebhookV1HmacConfigPtrInput {
+	return (*notificationsReceiverSpecWebhookV1HmacConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1HmacConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HmacConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1HmacConfigPtrType) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutput() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1HmacConfigPtrType) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HmacConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HmacConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HmacConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigOutput() NotificationsReceiverSpecWebhookV1HmacConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutput() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1HmacConfig) *NotificationsReceiverSpecWebhookV1HmacConfig {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput)
+}
+
+// The header in which the HMAC signature will be included.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) Header() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) *string { return v.Header }).(pulumi.StringPtrOutput)
+}
+
+// Secret Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) Secret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) *string { return v.Secret }).(pulumi.StringPtrOutput)
+}
+
+// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) TimestampHeader() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) *string { return v.TimestampHeader }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HmacConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutput() NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HmacConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) Elem() NotificationsReceiverSpecWebhookV1HmacConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HmacConfig) NotificationsReceiverSpecWebhookV1HmacConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1HmacConfig
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1HmacConfigOutput)
+}
+
+// The header in which the HMAC signature will be included.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) Header() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HmacConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Header
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) Secret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HmacConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Secret
+	}).(pulumi.StringPtrOutput)
+}
+
+// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
+func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) TimestampHeader() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HmacConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimestampHeader
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfig struct {
+	// OAuth2 configuration options
+	Oauth2 *NotificationsReceiverSpecWebhookV1HttpConfigOauth2 `pulumi:"oauth2"`
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigArgs and NotificationsReceiverSpecWebhookV1HttpConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1HttpConfigArgs{...}
+type NotificationsReceiverSpecWebhookV1HttpConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOutput
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigArgs struct {
+	// OAuth2 configuration options
+	Oauth2 NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput `pulumi:"oauth2"`
+}
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOutput).ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigArgs, NotificationsReceiverSpecWebhookV1HttpConfigPtr and NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1HttpConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1HttpConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1HttpConfigPtrType NotificationsReceiverSpecWebhookV1HttpConfigArgs
+
+func NotificationsReceiverSpecWebhookV1HttpConfigPtr(v *NotificationsReceiverSpecWebhookV1HttpConfigArgs) NotificationsReceiverSpecWebhookV1HttpConfigPtrInput {
+	return (*notificationsReceiverSpecWebhookV1HttpConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1HttpConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1HttpConfig) *NotificationsReceiverSpecWebhookV1HttpConfig {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput)
+}
+
+// OAuth2 configuration options
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOutput) Oauth2() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfig) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
+		return v.Oauth2
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) Elem() NotificationsReceiverSpecWebhookV1HttpConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfig) NotificationsReceiverSpecWebhookV1HttpConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1HttpConfig
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOutput)
+}
+
+// OAuth2 configuration options
+func (o NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) Oauth2() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfig) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
+		if v == nil {
+			return nil
+		}
+		return v.Oauth2
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2 struct {
+	// Client ID to use when authenticating. Required when the block is set.
+	ClientId *string `pulumi:"clientId"`
+	// Client secret to use when authenticating. Required when the block is set.
+	ClientSecret *string `pulumi:"clientSecret"`
+	// Optional parameters to append to the access token request.
+	EndpointParams map[string]string `pulumi:"endpointParams"`
+	// Optional proxy configuration.
+	ProxyConfig *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig `pulumi:"proxyConfig"`
+	// Optional scopes to request when obtaining an access token.
+	Scopes []string `pulumi:"scopes"`
+	// Optional TLS configuration options for OAuth2 requests.
+	TlsConfig *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig `pulumi:"tlsConfig"`
+	// URL for the access token endpoint. Required when the block is set.
+	TokenUrl *string `pulumi:"tokenUrl"`
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args and NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input` via:
+//
+//	NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{...}
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2Output() NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2OutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args struct {
+	// Client ID to use when authenticating. Required when the block is set.
+	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
+	// Client secret to use when authenticating. Required when the block is set.
+	ClientSecret pulumi.StringPtrInput `pulumi:"clientSecret"`
+	// Optional parameters to append to the access token request.
+	EndpointParams pulumi.StringMapInput `pulumi:"endpointParams"`
+	// Optional proxy configuration.
+	ProxyConfig NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput `pulumi:"proxyConfig"`
+	// Optional scopes to request when obtaining an access token.
+	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
+	// Optional TLS configuration options for OAuth2 requests.
+	TlsConfig NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput `pulumi:"tlsConfig"`
+	// URL for the access token endpoint. Required when the block is set.
+	TokenUrl pulumi.StringPtrInput `pulumi:"tokenUrl"`
+}
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2Output() NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output)
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output).ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args, NotificationsReceiverSpecWebhookV1HttpConfigOauth2Ptr and NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1HttpConfigOauth2PtrType NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args
+
+func NotificationsReceiverSpecWebhookV1HttpConfigOauth2Ptr(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput {
+	return (*notificationsReceiverSpecWebhookV1HttpConfigOauth2PtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1HttpConfigOauth2PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2PtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2PtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2Output() NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2OutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput)
+}
+
+// Client ID to use when authenticating. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.ClientId }).(pulumi.StringPtrOutput)
+}
+
+// Client secret to use when authenticating. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional parameters to append to the access token request.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) EndpointParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) map[string]string { return v.EndpointParams }).(pulumi.StringMapOutput)
+}
+
+// Optional proxy configuration.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ProxyConfig() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
+		return v.ProxyConfig
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput)
+}
+
+// Optional scopes to request when obtaining an access token.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) []string { return v.Scopes }).(pulumi.StringArrayOutput)
+}
+
+// Optional TLS configuration options for OAuth2 requests.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) TlsConfig() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig {
+		return v.TlsConfig
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
+}
+
+// URL for the access token endpoint. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) TokenUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.TokenUrl }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) Elem() NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1HttpConfigOauth2
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output)
+}
+
+// Client ID to use when authenticating. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client secret to use when authenticating. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional parameters to append to the access token request.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) EndpointParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.EndpointParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Optional proxy configuration.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ProxyConfig() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
+		if v == nil {
+			return nil
+		}
+		return v.ProxyConfig
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput)
+}
+
+// Optional scopes to request when obtaining an access token.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Scopes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Optional TLS configuration options for OAuth2 requests.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) TlsConfig() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig {
+		if v == nil {
+			return nil
+		}
+		return v.TlsConfig
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
+}
+
+// URL for the access token endpoint. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) TokenUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TokenUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig struct {
+	// Comma-separated list of addresses that should not use a proxy.
+	NoProxy *string `pulumi:"noProxy"`
+	// Optional headers to send to proxies during CONNECT requests.
+	ProxyConnectHeader map[string]string `pulumi:"proxyConnectHeader"`
+	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+	ProxyFromEnvironment *bool `pulumi:"proxyFromEnvironment"`
+	// HTTP proxy server to use to connect to the targets.
+	ProxyUrl *string `pulumi:"proxyUrl"`
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs and NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs{...}
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs struct {
+	// Comma-separated list of addresses that should not use a proxy.
+	NoProxy pulumi.StringPtrInput `pulumi:"noProxy"`
+	// Optional headers to send to proxies during CONNECT requests.
+	ProxyConnectHeader pulumi.StringMapInput `pulumi:"proxyConnectHeader"`
+	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+	ProxyFromEnvironment pulumi.BoolPtrInput `pulumi:"proxyFromEnvironment"`
+	// HTTP proxy server to use to connect to the targets.
+	ProxyUrl pulumi.StringPtrInput `pulumi:"proxyUrl"`
+}
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput).ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs, NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtr and NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrType NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs
+
+func NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtr(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput {
+	return (*notificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput)
+}
+
+// Comma-separated list of addresses that should not use a proxy.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) NoProxy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *string { return v.NoProxy }).(pulumi.StringPtrOutput)
+}
+
+// Optional headers to send to proxies during CONNECT requests.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ProxyConnectHeader() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) map[string]string {
+		return v.ProxyConnectHeader
+	}).(pulumi.StringMapOutput)
+}
+
+// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
+		return v.ProxyFromEnvironment
+	}).(pulumi.BoolPtrOutput)
+}
+
+// HTTP proxy server to use to connect to the targets.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ProxyUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *string { return v.ProxyUrl }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) Elem() NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput)
+}
+
+// Comma-separated list of addresses that should not use a proxy.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) NoProxy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NoProxy
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional headers to send to proxies during CONNECT requests.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ProxyConnectHeader() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.ProxyConnectHeader
+	}).(pulumi.StringMapOutput)
+}
+
+// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ProxyFromEnvironment
+	}).(pulumi.BoolPtrOutput)
+}
+
+// HTTP proxy server to use to connect to the targets.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ProxyUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProxyUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig struct {
+	// Certificate in PEM format to use when verifying the server's certificate chain.
+	CaCertificate *string `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the server.
+	ClientCertificate *string `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the server.
+	ClientKey *string `pulumi:"clientKey"`
+	// Do not verify the server's certificate chain and host name.
+	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs and NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs{...}
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs struct {
+	// Certificate in PEM format to use when verifying the server's certificate chain.
+	CaCertificate pulumi.StringPtrInput `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the server.
+	ClientCertificate pulumi.StringPtrInput `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the server.
+	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
+	// Do not verify the server's certificate chain and host name.
+	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
+}
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput).ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs, NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtr and NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput
+	ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrType NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs
+
+func NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtr(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput {
+	return (*notificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrType) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
+}
+
+// Certificate in PEM format to use when verifying the server's certificate chain.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string { return v.CaCertificate }).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string {
+		return v.ClientCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the server's certificate chain and host name.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) Elem() NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput)
+}
+
+// Certificate in PEM format to use when verifying the server's certificate chain.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CaCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the server's certificate chain and host name.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.InsecureSkipVerify
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1Payload struct {
+	// Custom payload template. Required when the block is set.
+	Template *string `pulumi:"template"`
+	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+	Vars map[string]string `pulumi:"vars"`
+}
+
+// NotificationsReceiverSpecWebhookV1PayloadInput is an input type that accepts NotificationsReceiverSpecWebhookV1PayloadArgs and NotificationsReceiverSpecWebhookV1PayloadOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1PayloadInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1PayloadArgs{...}
+type NotificationsReceiverSpecWebhookV1PayloadInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1PayloadOutput() NotificationsReceiverSpecWebhookV1PayloadOutput
+	ToNotificationsReceiverSpecWebhookV1PayloadOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1PayloadOutput
+}
+
+type NotificationsReceiverSpecWebhookV1PayloadArgs struct {
+	// Custom payload template. Required when the block is set.
+	Template pulumi.StringPtrInput `pulumi:"template"`
+	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+	Vars pulumi.StringMapInput `pulumi:"vars"`
+}
+
+func (NotificationsReceiverSpecWebhookV1PayloadArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1Payload)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1PayloadArgs) ToNotificationsReceiverSpecWebhookV1PayloadOutput() NotificationsReceiverSpecWebhookV1PayloadOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1PayloadOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1PayloadArgs) ToNotificationsReceiverSpecWebhookV1PayloadOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1PayloadOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1PayloadArgs) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutput() NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1PayloadArgs) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1PayloadOutput).ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1PayloadPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1PayloadArgs, NotificationsReceiverSpecWebhookV1PayloadPtr and NotificationsReceiverSpecWebhookV1PayloadPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1PayloadPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1PayloadArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1PayloadPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1PayloadPtrOutput() NotificationsReceiverSpecWebhookV1PayloadPtrOutput
+	ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1PayloadPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1PayloadPtrType NotificationsReceiverSpecWebhookV1PayloadArgs
+
+func NotificationsReceiverSpecWebhookV1PayloadPtr(v *NotificationsReceiverSpecWebhookV1PayloadArgs) NotificationsReceiverSpecWebhookV1PayloadPtrInput {
+	return (*notificationsReceiverSpecWebhookV1PayloadPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1PayloadPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1Payload)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1PayloadPtrType) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutput() NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1PayloadPtrType) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1PayloadPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1PayloadOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1PayloadOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1Payload)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) ToNotificationsReceiverSpecWebhookV1PayloadOutput() NotificationsReceiverSpecWebhookV1PayloadOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) ToNotificationsReceiverSpecWebhookV1PayloadOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutput() NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1Payload) *NotificationsReceiverSpecWebhookV1Payload {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1PayloadPtrOutput)
+}
+
+// Custom payload template. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1Payload) *string { return v.Template }).(pulumi.StringPtrOutput)
+}
+
+// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) Vars() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1Payload) map[string]string { return v.Vars }).(pulumi.StringMapOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1PayloadPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1PayloadPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1Payload)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutput() NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) ToNotificationsReceiverSpecWebhookV1PayloadPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1PayloadPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) Elem() NotificationsReceiverSpecWebhookV1PayloadOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1Payload) NotificationsReceiverSpecWebhookV1Payload {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1Payload
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1PayloadOutput)
+}
+
+// Custom payload template. Required when the block is set.
+func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1Payload) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Template
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
+func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) Vars() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1Payload) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Vars
+	}).(pulumi.StringMapOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1TlsConfig struct {
+	// Certificate in PEM format to use when verifying the server's certificate chain.
+	CaCertificate *string `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the server.
+	ClientCertificate *string `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the server.
+	ClientKey *string `pulumi:"clientKey"`
+	// Do not verify the server's certificate chain and host name.
+	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
+}
+
+// NotificationsReceiverSpecWebhookV1TlsConfigInput is an input type that accepts NotificationsReceiverSpecWebhookV1TlsConfigArgs and NotificationsReceiverSpecWebhookV1TlsConfigOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1TlsConfigInput` via:
+//
+//	NotificationsReceiverSpecWebhookV1TlsConfigArgs{...}
+type NotificationsReceiverSpecWebhookV1TlsConfigInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1TlsConfigOutput() NotificationsReceiverSpecWebhookV1TlsConfigOutput
+	ToNotificationsReceiverSpecWebhookV1TlsConfigOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1TlsConfigOutput
+}
+
+type NotificationsReceiverSpecWebhookV1TlsConfigArgs struct {
+	// Certificate in PEM format to use when verifying the server's certificate chain.
+	CaCertificate pulumi.StringPtrInput `pulumi:"caCertificate"`
+	// Client certificate in PEM format to use when connecting to the server.
+	ClientCertificate pulumi.StringPtrInput `pulumi:"clientCertificate"`
+	// Client key in PEM format to use when connecting to the server.
+	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
+	// Do not verify the server's certificate chain and host name.
+	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
+}
+
+func (NotificationsReceiverSpecWebhookV1TlsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1TlsConfig)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWebhookV1TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1TlsConfigOutput() NotificationsReceiverSpecWebhookV1TlsConfigOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1TlsConfigOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1TlsConfigOutput)
+}
+
+func (i NotificationsReceiverSpecWebhookV1TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWebhookV1TlsConfigArgs) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1TlsConfigOutput).ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(ctx)
+}
+
+// NotificationsReceiverSpecWebhookV1TlsConfigPtrInput is an input type that accepts NotificationsReceiverSpecWebhookV1TlsConfigArgs, NotificationsReceiverSpecWebhookV1TlsConfigPtr and NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWebhookV1TlsConfigPtrInput` via:
+//
+//	        NotificationsReceiverSpecWebhookV1TlsConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsReceiverSpecWebhookV1TlsConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput
+	ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(context.Context) NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput
+}
+
+type notificationsReceiverSpecWebhookV1TlsConfigPtrType NotificationsReceiverSpecWebhookV1TlsConfigArgs
+
+func NotificationsReceiverSpecWebhookV1TlsConfigPtr(v *NotificationsReceiverSpecWebhookV1TlsConfigArgs) NotificationsReceiverSpecWebhookV1TlsConfigPtrInput {
+	return (*notificationsReceiverSpecWebhookV1TlsConfigPtrType)(v)
+}
+
+func (*notificationsReceiverSpecWebhookV1TlsConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1TlsConfig)(nil)).Elem()
+}
+
+func (i *notificationsReceiverSpecWebhookV1TlsConfigPtrType) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return i.ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsReceiverSpecWebhookV1TlsConfigPtrType) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1TlsConfigOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1TlsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWebhookV1TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigOutput() NotificationsReceiverSpecWebhookV1TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return o.ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsReceiverSpecWebhookV1TlsConfig) *NotificationsReceiverSpecWebhookV1TlsConfig {
+		return &v
+	}).(NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput)
+}
+
+// Certificate in PEM format to use when verifying the server's certificate chain.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1TlsConfig) *string { return v.CaCertificate }).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1TlsConfig) *string { return v.ClientCertificate }).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1TlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the server's certificate chain and host name.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1TlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsReceiverSpecWebhookV1TlsConfig)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutput() NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) ToNotificationsReceiverSpecWebhookV1TlsConfigPtrOutputWithContext(ctx context.Context) NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) Elem() NotificationsReceiverSpecWebhookV1TlsConfigOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1TlsConfig) NotificationsReceiverSpecWebhookV1TlsConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsReceiverSpecWebhookV1TlsConfig
+		return ret
+	}).(NotificationsReceiverSpecWebhookV1TlsConfigOutput)
+}
+
+// Certificate in PEM format to use when verifying the server's certificate chain.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) CaCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CaCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client certificate in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) ClientCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client key in PEM format to use when connecting to the server.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1TlsConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Do not verify the server's certificate chain and host name.
+func (o NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1TlsConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.InsecureSkipVerify
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsReceiverSpecWecomV1 struct {
+	// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+	AgentId *string `pulumi:"agentId"`
+	// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+	CorpId *string `pulumi:"corpId"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
+	// Override the default WeCom API endpoint
+	EndpointUrl *string `pulumi:"endpointUrl"`
+	// Custom WeCom message. You can use template variables.
+	Message *string `pulumi:"message"`
+	// Message Type
+	MsgType *string `pulumi:"msgType"`
+	// Required if using APIAPP
+	Secret *string `pulumi:"secret"`
+	// Templated title of the message
+	Title *string `pulumi:"title"`
+	// To User
+	ToUser *string `pulumi:"toUser"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid string `pulumi:"uid"`
+	// Required if using GroupRobot
+	Url *string `pulumi:"url"`
+}
+
+// NotificationsReceiverSpecWecomV1Input is an input type that accepts NotificationsReceiverSpecWecomV1Args and NotificationsReceiverSpecWecomV1Output values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWecomV1Input` via:
+//
+//	NotificationsReceiverSpecWecomV1Args{...}
+type NotificationsReceiverSpecWecomV1Input interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWecomV1Output() NotificationsReceiverSpecWecomV1Output
+	ToNotificationsReceiverSpecWecomV1OutputWithContext(context.Context) NotificationsReceiverSpecWecomV1Output
+}
+
+type NotificationsReceiverSpecWecomV1Args struct {
+	// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+	AgentId pulumi.StringPtrInput `pulumi:"agentId"`
+	// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+	CorpId pulumi.StringPtrInput `pulumi:"corpId"`
+	// Whether to disable sending resolve messages. Defaults to `false`.
+	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
+	// Override the default WeCom API endpoint
+	EndpointUrl pulumi.StringPtrInput `pulumi:"endpointUrl"`
+	// Custom WeCom message. You can use template variables.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Message Type
+	MsgType pulumi.StringPtrInput `pulumi:"msgType"`
+	// Required if using APIAPP
+	Secret pulumi.StringPtrInput `pulumi:"secret"`
+	// Templated title of the message
+	Title pulumi.StringPtrInput `pulumi:"title"`
+	// To User
+	ToUser pulumi.StringPtrInput `pulumi:"toUser"`
+	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// Required if using GroupRobot
+	Url pulumi.StringPtrInput `pulumi:"url"`
+}
+
+func (NotificationsReceiverSpecWecomV1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWecomV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWecomV1Args) ToNotificationsReceiverSpecWecomV1Output() NotificationsReceiverSpecWecomV1Output {
+	return i.ToNotificationsReceiverSpecWecomV1OutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWecomV1Args) ToNotificationsReceiverSpecWecomV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWecomV1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWecomV1Output)
+}
+
+// NotificationsReceiverSpecWecomV1ArrayInput is an input type that accepts NotificationsReceiverSpecWecomV1Array and NotificationsReceiverSpecWecomV1ArrayOutput values.
+// You can construct a concrete instance of `NotificationsReceiverSpecWecomV1ArrayInput` via:
+//
+//	NotificationsReceiverSpecWecomV1Array{ NotificationsReceiverSpecWecomV1Args{...} }
+type NotificationsReceiverSpecWecomV1ArrayInput interface {
+	pulumi.Input
+
+	ToNotificationsReceiverSpecWecomV1ArrayOutput() NotificationsReceiverSpecWecomV1ArrayOutput
+	ToNotificationsReceiverSpecWecomV1ArrayOutputWithContext(context.Context) NotificationsReceiverSpecWecomV1ArrayOutput
+}
+
+type NotificationsReceiverSpecWecomV1Array []NotificationsReceiverSpecWecomV1Input
+
+func (NotificationsReceiverSpecWecomV1Array) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWecomV1)(nil)).Elem()
+}
+
+func (i NotificationsReceiverSpecWecomV1Array) ToNotificationsReceiverSpecWecomV1ArrayOutput() NotificationsReceiverSpecWecomV1ArrayOutput {
+	return i.ToNotificationsReceiverSpecWecomV1ArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationsReceiverSpecWecomV1Array) ToNotificationsReceiverSpecWecomV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWecomV1ArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsReceiverSpecWecomV1ArrayOutput)
+}
+
+type NotificationsReceiverSpecWecomV1Output struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWecomV1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsReceiverSpecWecomV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWecomV1Output) ToNotificationsReceiverSpecWecomV1Output() NotificationsReceiverSpecWecomV1Output {
+	return o
+}
+
+func (o NotificationsReceiverSpecWecomV1Output) ToNotificationsReceiverSpecWecomV1OutputWithContext(ctx context.Context) NotificationsReceiverSpecWecomV1Output {
+	return o
+}
+
+// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#apps create ApiApp
+func (o NotificationsReceiverSpecWecomV1Output) AgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.AgentId }).(pulumi.StringPtrOutput)
+}
+
+// Required if using APIAPP, see https://work.weixin.qq.com/wework_admin/frame#profile
+func (o NotificationsReceiverSpecWecomV1Output) CorpId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.CorpId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to disable sending resolve messages. Defaults to `false`.
+func (o NotificationsReceiverSpecWecomV1Output) DisableResolveMessage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
+}
+
+// Override the default WeCom API endpoint
+func (o NotificationsReceiverSpecWecomV1Output) EndpointUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.EndpointUrl }).(pulumi.StringPtrOutput)
+}
+
+// Custom WeCom message. You can use template variables.
+func (o NotificationsReceiverSpecWecomV1Output) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Message Type
+func (o NotificationsReceiverSpecWecomV1Output) MsgType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.MsgType }).(pulumi.StringPtrOutput)
+}
+
+// Required if using APIAPP
+func (o NotificationsReceiverSpecWecomV1Output) Secret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.Secret }).(pulumi.StringPtrOutput)
+}
+
+// Templated title of the message
+func (o NotificationsReceiverSpecWecomV1Output) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.Title }).(pulumi.StringPtrOutput)
+}
+
+// To User
+func (o NotificationsReceiverSpecWecomV1Output) ToUser() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.ToUser }).(pulumi.StringPtrOutput)
+}
+
+// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
+func (o NotificationsReceiverSpecWecomV1Output) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// Required if using GroupRobot
+func (o NotificationsReceiverSpecWecomV1Output) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWecomV1) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsReceiverSpecWecomV1ArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationsReceiverSpecWecomV1ArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationsReceiverSpecWecomV1)(nil)).Elem()
+}
+
+func (o NotificationsReceiverSpecWecomV1ArrayOutput) ToNotificationsReceiverSpecWecomV1ArrayOutput() NotificationsReceiverSpecWecomV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWecomV1ArrayOutput) ToNotificationsReceiverSpecWecomV1ArrayOutputWithContext(ctx context.Context) NotificationsReceiverSpecWecomV1ArrayOutput {
+	return o
+}
+
+func (o NotificationsReceiverSpecWecomV1ArrayOutput) Index(i pulumi.IntInput) NotificationsReceiverSpecWecomV1Output {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationsReceiverSpecWecomV1 {
+		return vs[0].([]NotificationsReceiverSpecWecomV1)[vs[1].(int)]
+	}).(NotificationsReceiverSpecWecomV1Output)
+}
+
 type NotificationsRoutingTreeMetadata struct {
 	// Annotations of the resource.
 	Annotations map[string]string `pulumi:"annotations"`
@@ -11455,6 +18179,588 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArrayOutput)
 	}).(NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput)
 }
 
+type NotificationsTemplateGroupMetadata struct {
+	// Annotations of the resource.
+	Annotations map[string]string `pulumi:"annotations"`
+	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+	FolderUid *string `pulumi:"folderUid"`
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	OrgId *int `pulumi:"orgId"`
+	// The unique identifier of the resource.
+	Uid string `pulumi:"uid"`
+	// The full URL of the resource.
+	Url *string `pulumi:"url"`
+	// The globally unique identifier of a resource, used by the API for tracking.
+	Uuid *string `pulumi:"uuid"`
+	// The version of the resource.
+	Version *string `pulumi:"version"`
+}
+
+// NotificationsTemplateGroupMetadataInput is an input type that accepts NotificationsTemplateGroupMetadataArgs and NotificationsTemplateGroupMetadataOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupMetadataInput` via:
+//
+//	NotificationsTemplateGroupMetadataArgs{...}
+type NotificationsTemplateGroupMetadataInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupMetadataOutput() NotificationsTemplateGroupMetadataOutput
+	ToNotificationsTemplateGroupMetadataOutputWithContext(context.Context) NotificationsTemplateGroupMetadataOutput
+}
+
+type NotificationsTemplateGroupMetadataArgs struct {
+	// Annotations of the resource.
+	Annotations pulumi.StringMapInput `pulumi:"annotations"`
+	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+	FolderUid pulumi.StringPtrInput `pulumi:"folderUid"`
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	OrgId pulumi.IntPtrInput `pulumi:"orgId"`
+	// The unique identifier of the resource.
+	Uid pulumi.StringInput `pulumi:"uid"`
+	// The full URL of the resource.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// The globally unique identifier of a resource, used by the API for tracking.
+	Uuid pulumi.StringPtrInput `pulumi:"uuid"`
+	// The version of the resource.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (NotificationsTemplateGroupMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupMetadata)(nil)).Elem()
+}
+
+func (i NotificationsTemplateGroupMetadataArgs) ToNotificationsTemplateGroupMetadataOutput() NotificationsTemplateGroupMetadataOutput {
+	return i.ToNotificationsTemplateGroupMetadataOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupMetadataArgs) ToNotificationsTemplateGroupMetadataOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupMetadataOutput)
+}
+
+func (i NotificationsTemplateGroupMetadataArgs) ToNotificationsTemplateGroupMetadataPtrOutput() NotificationsTemplateGroupMetadataPtrOutput {
+	return i.ToNotificationsTemplateGroupMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupMetadataArgs) ToNotificationsTemplateGroupMetadataPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupMetadataOutput).ToNotificationsTemplateGroupMetadataPtrOutputWithContext(ctx)
+}
+
+// NotificationsTemplateGroupMetadataPtrInput is an input type that accepts NotificationsTemplateGroupMetadataArgs, NotificationsTemplateGroupMetadataPtr and NotificationsTemplateGroupMetadataPtrOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupMetadataPtrInput` via:
+//
+//	        NotificationsTemplateGroupMetadataArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsTemplateGroupMetadataPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupMetadataPtrOutput() NotificationsTemplateGroupMetadataPtrOutput
+	ToNotificationsTemplateGroupMetadataPtrOutputWithContext(context.Context) NotificationsTemplateGroupMetadataPtrOutput
+}
+
+type notificationsTemplateGroupMetadataPtrType NotificationsTemplateGroupMetadataArgs
+
+func NotificationsTemplateGroupMetadataPtr(v *NotificationsTemplateGroupMetadataArgs) NotificationsTemplateGroupMetadataPtrInput {
+	return (*notificationsTemplateGroupMetadataPtrType)(v)
+}
+
+func (*notificationsTemplateGroupMetadataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupMetadata)(nil)).Elem()
+}
+
+func (i *notificationsTemplateGroupMetadataPtrType) ToNotificationsTemplateGroupMetadataPtrOutput() NotificationsTemplateGroupMetadataPtrOutput {
+	return i.ToNotificationsTemplateGroupMetadataPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsTemplateGroupMetadataPtrType) ToNotificationsTemplateGroupMetadataPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupMetadataPtrOutput)
+}
+
+type NotificationsTemplateGroupMetadataOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupMetadata)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupMetadataOutput) ToNotificationsTemplateGroupMetadataOutput() NotificationsTemplateGroupMetadataOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupMetadataOutput) ToNotificationsTemplateGroupMetadataOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupMetadataOutput) ToNotificationsTemplateGroupMetadataPtrOutput() NotificationsTemplateGroupMetadataPtrOutput {
+	return o.ToNotificationsTemplateGroupMetadataPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsTemplateGroupMetadataOutput) ToNotificationsTemplateGroupMetadataPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsTemplateGroupMetadata) *NotificationsTemplateGroupMetadata {
+		return &v
+	}).(NotificationsTemplateGroupMetadataPtrOutput)
+}
+
+// Annotations of the resource.
+func (o NotificationsTemplateGroupMetadataOutput) Annotations() pulumi.StringMapOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) map[string]string { return v.Annotations }).(pulumi.StringMapOutput)
+}
+
+// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+func (o NotificationsTemplateGroupMetadataOutput) FolderUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) *string { return v.FolderUid }).(pulumi.StringPtrOutput)
+}
+
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+func (o NotificationsTemplateGroupMetadataOutput) OrgId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) *int { return v.OrgId }).(pulumi.IntPtrOutput)
+}
+
+// The unique identifier of the resource.
+func (o NotificationsTemplateGroupMetadataOutput) Uid() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) string { return v.Uid }).(pulumi.StringOutput)
+}
+
+// The full URL of the resource.
+func (o NotificationsTemplateGroupMetadataOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// The globally unique identifier of a resource, used by the API for tracking.
+func (o NotificationsTemplateGroupMetadataOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) *string { return v.Uuid }).(pulumi.StringPtrOutput)
+}
+
+// The version of the resource.
+func (o NotificationsTemplateGroupMetadataOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupMetadata) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type NotificationsTemplateGroupMetadataPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupMetadataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupMetadata)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupMetadataPtrOutput) ToNotificationsTemplateGroupMetadataPtrOutput() NotificationsTemplateGroupMetadataPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupMetadataPtrOutput) ToNotificationsTemplateGroupMetadataPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupMetadataPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupMetadataPtrOutput) Elem() NotificationsTemplateGroupMetadataOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) NotificationsTemplateGroupMetadata {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsTemplateGroupMetadata
+		return ret
+	}).(NotificationsTemplateGroupMetadataOutput)
+}
+
+// Annotations of the resource.
+func (o NotificationsTemplateGroupMetadataPtrOutput) Annotations() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Annotations
+	}).(pulumi.StringMapOutput)
+}
+
+// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
+func (o NotificationsTemplateGroupMetadataPtrOutput) FolderUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FolderUid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+func (o NotificationsTemplateGroupMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *int {
+		if v == nil {
+			return nil
+		}
+		return v.OrgId
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unique identifier of the resource.
+func (o NotificationsTemplateGroupMetadataPtrOutput) Uid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Uid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The full URL of the resource.
+func (o NotificationsTemplateGroupMetadataPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+// The globally unique identifier of a resource, used by the API for tracking.
+func (o NotificationsTemplateGroupMetadataPtrOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Uuid
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of the resource.
+func (o NotificationsTemplateGroupMetadataPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupMetadata) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationsTemplateGroupOptions struct {
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	ManagerIdentity *string `pulumi:"managerIdentity"`
+	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+	Overwrite *bool `pulumi:"overwrite"`
+}
+
+// NotificationsTemplateGroupOptionsInput is an input type that accepts NotificationsTemplateGroupOptionsArgs and NotificationsTemplateGroupOptionsOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupOptionsInput` via:
+//
+//	NotificationsTemplateGroupOptionsArgs{...}
+type NotificationsTemplateGroupOptionsInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupOptionsOutput() NotificationsTemplateGroupOptionsOutput
+	ToNotificationsTemplateGroupOptionsOutputWithContext(context.Context) NotificationsTemplateGroupOptionsOutput
+}
+
+type NotificationsTemplateGroupOptionsArgs struct {
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
+	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
+}
+
+func (NotificationsTemplateGroupOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupOptions)(nil)).Elem()
+}
+
+func (i NotificationsTemplateGroupOptionsArgs) ToNotificationsTemplateGroupOptionsOutput() NotificationsTemplateGroupOptionsOutput {
+	return i.ToNotificationsTemplateGroupOptionsOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupOptionsArgs) ToNotificationsTemplateGroupOptionsOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupOptionsOutput)
+}
+
+func (i NotificationsTemplateGroupOptionsArgs) ToNotificationsTemplateGroupOptionsPtrOutput() NotificationsTemplateGroupOptionsPtrOutput {
+	return i.ToNotificationsTemplateGroupOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupOptionsArgs) ToNotificationsTemplateGroupOptionsPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupOptionsOutput).ToNotificationsTemplateGroupOptionsPtrOutputWithContext(ctx)
+}
+
+// NotificationsTemplateGroupOptionsPtrInput is an input type that accepts NotificationsTemplateGroupOptionsArgs, NotificationsTemplateGroupOptionsPtr and NotificationsTemplateGroupOptionsPtrOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupOptionsPtrInput` via:
+//
+//	        NotificationsTemplateGroupOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsTemplateGroupOptionsPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupOptionsPtrOutput() NotificationsTemplateGroupOptionsPtrOutput
+	ToNotificationsTemplateGroupOptionsPtrOutputWithContext(context.Context) NotificationsTemplateGroupOptionsPtrOutput
+}
+
+type notificationsTemplateGroupOptionsPtrType NotificationsTemplateGroupOptionsArgs
+
+func NotificationsTemplateGroupOptionsPtr(v *NotificationsTemplateGroupOptionsArgs) NotificationsTemplateGroupOptionsPtrInput {
+	return (*notificationsTemplateGroupOptionsPtrType)(v)
+}
+
+func (*notificationsTemplateGroupOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupOptions)(nil)).Elem()
+}
+
+func (i *notificationsTemplateGroupOptionsPtrType) ToNotificationsTemplateGroupOptionsPtrOutput() NotificationsTemplateGroupOptionsPtrOutput {
+	return i.ToNotificationsTemplateGroupOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsTemplateGroupOptionsPtrType) ToNotificationsTemplateGroupOptionsPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupOptionsPtrOutput)
+}
+
+type NotificationsTemplateGroupOptionsOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupOptions)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOptionsOutput() NotificationsTemplateGroupOptionsOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOptionsOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOptionsPtrOutput() NotificationsTemplateGroupOptionsPtrOutput {
+	return o.ToNotificationsTemplateGroupOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOptionsPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsTemplateGroupOptions) *NotificationsTemplateGroupOptions {
+		return &v
+	}).(NotificationsTemplateGroupOptionsPtrOutput)
+}
+
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+func (o NotificationsTemplateGroupOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
+}
+
+// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+func (o NotificationsTemplateGroupOptionsOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupOptions) *bool { return v.Overwrite }).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsTemplateGroupOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupOptions)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupOptionsPtrOutput) ToNotificationsTemplateGroupOptionsPtrOutput() NotificationsTemplateGroupOptionsPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupOptionsPtrOutput) ToNotificationsTemplateGroupOptionsPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupOptionsPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupOptionsPtrOutput) Elem() NotificationsTemplateGroupOptionsOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupOptions) NotificationsTemplateGroupOptions {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsTemplateGroupOptions
+		return ret
+	}).(NotificationsTemplateGroupOptionsOutput)
+}
+
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+func (o NotificationsTemplateGroupOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ManagerIdentity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
+func (o NotificationsTemplateGroupOptionsPtrOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Overwrite
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationsTemplateGroupSpec struct {
+	// The notification template definitions, containing one or more Go template `define` blocks.
+	Content string `pulumi:"content"`
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance *bool `pulumi:"disableProvenance"`
+	// The display name of the notification template group.
+	Title string `pulumi:"title"`
+}
+
+// NotificationsTemplateGroupSpecInput is an input type that accepts NotificationsTemplateGroupSpecArgs and NotificationsTemplateGroupSpecOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupSpecInput` via:
+//
+//	NotificationsTemplateGroupSpecArgs{...}
+type NotificationsTemplateGroupSpecInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupSpecOutput() NotificationsTemplateGroupSpecOutput
+	ToNotificationsTemplateGroupSpecOutputWithContext(context.Context) NotificationsTemplateGroupSpecOutput
+}
+
+type NotificationsTemplateGroupSpecArgs struct {
+	// The notification template definitions, containing one or more Go template `define` blocks.
+	Content pulumi.StringInput `pulumi:"content"`
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
+	// The display name of the notification template group.
+	Title pulumi.StringInput `pulumi:"title"`
+}
+
+func (NotificationsTemplateGroupSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupSpec)(nil)).Elem()
+}
+
+func (i NotificationsTemplateGroupSpecArgs) ToNotificationsTemplateGroupSpecOutput() NotificationsTemplateGroupSpecOutput {
+	return i.ToNotificationsTemplateGroupSpecOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupSpecArgs) ToNotificationsTemplateGroupSpecOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupSpecOutput)
+}
+
+func (i NotificationsTemplateGroupSpecArgs) ToNotificationsTemplateGroupSpecPtrOutput() NotificationsTemplateGroupSpecPtrOutput {
+	return i.ToNotificationsTemplateGroupSpecPtrOutputWithContext(context.Background())
+}
+
+func (i NotificationsTemplateGroupSpecArgs) ToNotificationsTemplateGroupSpecPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupSpecOutput).ToNotificationsTemplateGroupSpecPtrOutputWithContext(ctx)
+}
+
+// NotificationsTemplateGroupSpecPtrInput is an input type that accepts NotificationsTemplateGroupSpecArgs, NotificationsTemplateGroupSpecPtr and NotificationsTemplateGroupSpecPtrOutput values.
+// You can construct a concrete instance of `NotificationsTemplateGroupSpecPtrInput` via:
+//
+//	        NotificationsTemplateGroupSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotificationsTemplateGroupSpecPtrInput interface {
+	pulumi.Input
+
+	ToNotificationsTemplateGroupSpecPtrOutput() NotificationsTemplateGroupSpecPtrOutput
+	ToNotificationsTemplateGroupSpecPtrOutputWithContext(context.Context) NotificationsTemplateGroupSpecPtrOutput
+}
+
+type notificationsTemplateGroupSpecPtrType NotificationsTemplateGroupSpecArgs
+
+func NotificationsTemplateGroupSpecPtr(v *NotificationsTemplateGroupSpecArgs) NotificationsTemplateGroupSpecPtrInput {
+	return (*notificationsTemplateGroupSpecPtrType)(v)
+}
+
+func (*notificationsTemplateGroupSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupSpec)(nil)).Elem()
+}
+
+func (i *notificationsTemplateGroupSpecPtrType) ToNotificationsTemplateGroupSpecPtrOutput() NotificationsTemplateGroupSpecPtrOutput {
+	return i.ToNotificationsTemplateGroupSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *notificationsTemplateGroupSpecPtrType) ToNotificationsTemplateGroupSpecPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationsTemplateGroupSpecPtrOutput)
+}
+
+type NotificationsTemplateGroupSpecOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationsTemplateGroupSpec)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupSpecOutput) ToNotificationsTemplateGroupSpecOutput() NotificationsTemplateGroupSpecOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupSpecOutput) ToNotificationsTemplateGroupSpecOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupSpecOutput) ToNotificationsTemplateGroupSpecPtrOutput() NotificationsTemplateGroupSpecPtrOutput {
+	return o.ToNotificationsTemplateGroupSpecPtrOutputWithContext(context.Background())
+}
+
+func (o NotificationsTemplateGroupSpecOutput) ToNotificationsTemplateGroupSpecPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotificationsTemplateGroupSpec) *NotificationsTemplateGroupSpec {
+		return &v
+	}).(NotificationsTemplateGroupSpecPtrOutput)
+}
+
+// The notification template definitions, containing one or more Go template `define` blocks.
+func (o NotificationsTemplateGroupSpecOutput) Content() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupSpec) string { return v.Content }).(pulumi.StringOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTemplateGroupSpecOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
+}
+
+// The display name of the notification template group.
+func (o NotificationsTemplateGroupSpecOutput) Title() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsTemplateGroupSpec) string { return v.Title }).(pulumi.StringOutput)
+}
+
+type NotificationsTemplateGroupSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (NotificationsTemplateGroupSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotificationsTemplateGroupSpec)(nil)).Elem()
+}
+
+func (o NotificationsTemplateGroupSpecPtrOutput) ToNotificationsTemplateGroupSpecPtrOutput() NotificationsTemplateGroupSpecPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupSpecPtrOutput) ToNotificationsTemplateGroupSpecPtrOutputWithContext(ctx context.Context) NotificationsTemplateGroupSpecPtrOutput {
+	return o
+}
+
+func (o NotificationsTemplateGroupSpecPtrOutput) Elem() NotificationsTemplateGroupSpecOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupSpec) NotificationsTemplateGroupSpec {
+		if v != nil {
+			return *v
+		}
+		var ret NotificationsTemplateGroupSpec
+		return ret
+	}).(NotificationsTemplateGroupSpecOutput)
+}
+
+// The notification template definitions, containing one or more Go template `define` blocks.
+func (o NotificationsTemplateGroupSpecPtrOutput) Content() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Content
+	}).(pulumi.StringPtrOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTemplateGroupSpecPtrOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableProvenance
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The display name of the notification template group.
+func (o NotificationsTemplateGroupSpecPtrOutput) Title() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotificationsTemplateGroupSpec) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Title
+	}).(pulumi.StringPtrOutput)
+}
+
 type NotificationsTimeIntervalMetadata struct {
 	// Annotations of the resource.
 	Annotations map[string]string `pulumi:"annotations"`
@@ -11863,6 +19169,8 @@ func (o NotificationsTimeIntervalOptionsPtrOutput) Overwrite() pulumi.BoolPtrOut
 }
 
 type NotificationsTimeIntervalSpec struct {
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The name of the time interval.
 	Name string `pulumi:"name"`
 	// A list of time interval definitions.
@@ -11881,6 +19189,8 @@ type NotificationsTimeIntervalSpecInput interface {
 }
 
 type NotificationsTimeIntervalSpecArgs struct {
+	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
 	// The name of the time interval.
 	Name pulumi.StringInput `pulumi:"name"`
 	// A list of time interval definitions.
@@ -11964,6 +19274,11 @@ func (o NotificationsTimeIntervalSpecOutput) ToNotificationsTimeIntervalSpecPtrO
 	}).(NotificationsTimeIntervalSpecPtrOutput)
 }
 
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTimeIntervalSpecOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationsTimeIntervalSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
+}
+
 // The name of the time interval.
 func (o NotificationsTimeIntervalSpecOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsTimeIntervalSpec) string { return v.Name }).(pulumi.StringOutput)
@@ -11998,6 +19313,16 @@ func (o NotificationsTimeIntervalSpecPtrOutput) Elem() NotificationsTimeInterval
 		var ret NotificationsTimeIntervalSpec
 		return ret
 	}).(NotificationsTimeIntervalSpecOutput)
+}
+
+// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
+func (o NotificationsTimeIntervalSpecPtrOutput) DisableProvenance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotificationsTimeIntervalSpec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableProvenance
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The name of the time interval.
@@ -14255,6 +21580,76 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsInhibitionRuleSpecSourceMatcherArrayInput)(nil)).Elem(), NotificationsInhibitionRuleSpecSourceMatcherArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsInhibitionRuleSpecTargetMatcherInput)(nil)).Elem(), NotificationsInhibitionRuleSpecTargetMatcherArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsInhibitionRuleSpecTargetMatcherArrayInput)(nil)).Elem(), NotificationsInhibitionRuleSpecTargetMatcherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverMetadataInput)(nil)).Elem(), NotificationsReceiverMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverMetadataPtrInput)(nil)).Elem(), NotificationsReceiverMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverOptionsInput)(nil)).Elem(), NotificationsReceiverOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverOptionsPtrInput)(nil)).Elem(), NotificationsReceiverOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecInput)(nil)).Elem(), NotificationsReceiverSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecPtrInput)(nil)).Elem(), NotificationsReceiverSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecAlertmanagerV1Input)(nil)).Elem(), NotificationsReceiverSpecAlertmanagerV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecAlertmanagerV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecAlertmanagerV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecDingdingV1Input)(nil)).Elem(), NotificationsReceiverSpecDingdingV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecDingdingV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecDingdingV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecDiscordV1Input)(nil)).Elem(), NotificationsReceiverSpecDiscordV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecDiscordV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecDiscordV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecEmailV1Input)(nil)).Elem(), NotificationsReceiverSpecEmailV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecEmailV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecEmailV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecGooglechatV1Input)(nil)).Elem(), NotificationsReceiverSpecGooglechatV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecGooglechatV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecGooglechatV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecJiraV1Input)(nil)).Elem(), NotificationsReceiverSpecJiraV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecJiraV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecJiraV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecKafkaV1Input)(nil)).Elem(), NotificationsReceiverSpecKafkaV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecKafkaV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecKafkaV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecMqttV1Input)(nil)).Elem(), NotificationsReceiverSpecMqttV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecMqttV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecMqttV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecMqttV1TlsConfigInput)(nil)).Elem(), NotificationsReceiverSpecMqttV1TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecMqttV1TlsConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecMqttV1TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOncallV1Input)(nil)).Elem(), NotificationsReceiverSpecOncallV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOncallV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecOncallV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1Input)(nil)).Elem(), NotificationsReceiverSpecOpsgenieV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecOpsgenieV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1ResponderInput)(nil)).Elem(), NotificationsReceiverSpecOpsgenieV1ResponderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecOpsgenieV1ResponderArrayInput)(nil)).Elem(), NotificationsReceiverSpecOpsgenieV1ResponderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecPagerdutyV1Input)(nil)).Elem(), NotificationsReceiverSpecPagerdutyV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecPagerdutyV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecPagerdutyV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecPushoverV1Input)(nil)).Elem(), NotificationsReceiverSpecPushoverV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecPushoverV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecPushoverV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSensugoV1Input)(nil)).Elem(), NotificationsReceiverSpecSensugoV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSensugoV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecSensugoV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSlackV1Input)(nil)).Elem(), NotificationsReceiverSpecSlackV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSlackV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecSlackV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSnsV1Input)(nil)).Elem(), NotificationsReceiverSpecSnsV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSnsV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecSnsV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSnsV1Sigv4Input)(nil)).Elem(), NotificationsReceiverSpecSnsV1Sigv4Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecSnsV1Sigv4PtrInput)(nil)).Elem(), NotificationsReceiverSpecSnsV1Sigv4Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecTeamsV1Input)(nil)).Elem(), NotificationsReceiverSpecTeamsV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecTeamsV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecTeamsV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecTelegramV1Input)(nil)).Elem(), NotificationsReceiverSpecTelegramV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecTelegramV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecTelegramV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecThreemaV1Input)(nil)).Elem(), NotificationsReceiverSpecThreemaV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecThreemaV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecThreemaV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecVictoropsV1Input)(nil)).Elem(), NotificationsReceiverSpecVictoropsV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecVictoropsV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecVictoropsV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebexV1Input)(nil)).Elem(), NotificationsReceiverSpecWebexV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebexV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecWebexV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1Input)(nil)).Elem(), NotificationsReceiverSpecWebhookV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1Array{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HmacConfigInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HmacConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HmacConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HmacConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1PayloadInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1PayloadArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1PayloadPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1PayloadArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1TlsConfigInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWebhookV1TlsConfigPtrInput)(nil)).Elem(), NotificationsReceiverSpecWebhookV1TlsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWecomV1Input)(nil)).Elem(), NotificationsReceiverSpecWecomV1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsReceiverSpecWecomV1ArrayInput)(nil)).Elem(), NotificationsReceiverSpecWecomV1Array{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeMetadataInput)(nil)).Elem(), NotificationsRoutingTreeMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeMetadataPtrInput)(nil)).Elem(), NotificationsRoutingTreeMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeOptionsInput)(nil)).Elem(), NotificationsRoutingTreeOptionsArgs{})
@@ -14283,6 +21678,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArrayInput)(nil)).Elem(), NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherInput)(nil)).Elem(), NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArrayInput)(nil)).Elem(), NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupMetadataInput)(nil)).Elem(), NotificationsTemplateGroupMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupMetadataPtrInput)(nil)).Elem(), NotificationsTemplateGroupMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupOptionsInput)(nil)).Elem(), NotificationsTemplateGroupOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupOptionsPtrInput)(nil)).Elem(), NotificationsTemplateGroupOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupSpecInput)(nil)).Elem(), NotificationsTemplateGroupSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTemplateGroupSpecPtrInput)(nil)).Elem(), NotificationsTemplateGroupSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTimeIntervalMetadataInput)(nil)).Elem(), NotificationsTimeIntervalMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTimeIntervalMetadataPtrInput)(nil)).Elem(), NotificationsTimeIntervalMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotificationsTimeIntervalOptionsInput)(nil)).Elem(), NotificationsTimeIntervalOptionsArgs{})
@@ -14429,6 +21830,76 @@ func init() {
 	pulumi.RegisterOutputType(NotificationsInhibitionRuleSpecSourceMatcherArrayOutput{})
 	pulumi.RegisterOutputType(NotificationsInhibitionRuleSpecTargetMatcherOutput{})
 	pulumi.RegisterOutputType(NotificationsInhibitionRuleSpecTargetMatcherArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverMetadataOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverMetadataPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverOptionsOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverOptionsPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecAlertmanagerV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecAlertmanagerV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecDingdingV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecDingdingV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecDiscordV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecDiscordV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecEmailV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecEmailV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecGooglechatV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecGooglechatV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecJiraV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecJiraV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecKafkaV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecKafkaV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecMqttV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecMqttV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecMqttV1TlsConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecMqttV1TlsConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOncallV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOncallV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOpsgenieV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOpsgenieV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOpsgenieV1ResponderOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecOpsgenieV1ResponderArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecPagerdutyV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecPagerdutyV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecPushoverV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecPushoverV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSensugoV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSensugoV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSlackV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSlackV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSnsV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSnsV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSnsV1Sigv4Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecSnsV1Sigv4PtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecTeamsV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecTeamsV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecTelegramV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecTelegramV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecThreemaV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecThreemaV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecVictoropsV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecVictoropsV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebexV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebexV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1ArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HmacConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1PayloadOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1PayloadPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1TlsConfigOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWebhookV1TlsConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWecomV1Output{})
+	pulumi.RegisterOutputType(NotificationsReceiverSpecWecomV1ArrayOutput{})
 	pulumi.RegisterOutputType(NotificationsRoutingTreeMetadataOutput{})
 	pulumi.RegisterOutputType(NotificationsRoutingTreeMetadataPtrOutput{})
 	pulumi.RegisterOutputType(NotificationsRoutingTreeOptionsOutput{})
@@ -14457,6 +21928,12 @@ func init() {
 	pulumi.RegisterOutputType(NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArrayOutput{})
 	pulumi.RegisterOutputType(NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput{})
 	pulumi.RegisterOutputType(NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArrayOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupMetadataOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupMetadataPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupOptionsOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupOptionsPtrOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupSpecOutput{})
+	pulumi.RegisterOutputType(NotificationsTemplateGroupSpecPtrOutput{})
 	pulumi.RegisterOutputType(NotificationsTimeIntervalMetadataOutput{})
 	pulumi.RegisterOutputType(NotificationsTimeIntervalMetadataPtrOutput{})
 	pulumi.RegisterOutputType(NotificationsTimeIntervalOptionsOutput{})

@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * Manages Grafana Alerting contact points.
  *
+ * > **Deprecated:** use `grafana.alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+ *
  * * Official documentation
  * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
  *

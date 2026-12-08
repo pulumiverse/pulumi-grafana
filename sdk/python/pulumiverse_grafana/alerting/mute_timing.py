@@ -178,6 +178,8 @@ class MuteTiming(pulumi.CustomResource):
         """
         Manages Grafana Alerting mute timings.
 
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
 
@@ -239,6 +241,8 @@ class MuteTiming(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Manages Grafana Alerting mute timings.
+
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
 
         * Official documentation
         * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
