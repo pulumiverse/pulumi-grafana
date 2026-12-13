@@ -9,69 +9,19 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana dashboards.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-// * [HTTP API (legacy API, recommended for Grafana 12 or earlier)](https://grafana.com/docs/grafana/v11.6/developers/http_api/dashboard/)
-// * [HTTP API (new Kubernetes-style API, recommended for Grafana 13 and later)](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := oss.NewFolder(ctx, "test", &oss.FolderArgs{
-//				Title: pulumi.String("My Folder"),
-//				Uid:   pulumi.String("my-folder-uid"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON0, err := json.Marshal(map[string]string{
-//				"title": "My Dashboard",
-//				"uid":   "my-dashboard-uid",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = oss.NewDashboard(ctx, "test", &oss.DashboardArgs{
-//				Folder:     test.Uid,
-//				ConfigJson: pulumi.String(json0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_dashboard.name "{{ uid }}"
-// terraform import grafana_dashboard.name "{{ orgID }}:{{ uid }}"
-// ```
 type Dashboard struct {
 	pulumi.CustomResourceState
 
 	// The complete dashboard model JSON.
+	//
+	// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+	//
+	// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+	// - In Grafana v12, provide the "spec" field of the dashboard definition.
+	// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 	ConfigJson pulumi.StringOutput `pulumi:"configJson"`
 	// The numeric ID of the dashboard computed by Grafana.
 	DashboardId pulumi.IntOutput `pulumi:"dashboardId"`
@@ -131,6 +81,12 @@ func GetDashboard(ctx *pulumi.Context,
 // Input properties used for looking up and filtering Dashboard resources.
 type dashboardState struct {
 	// The complete dashboard model JSON.
+	//
+	// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+	//
+	// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+	// - In Grafana v12, provide the "spec" field of the dashboard definition.
+	// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 	ConfigJson *string `pulumi:"configJson"`
 	// The numeric ID of the dashboard computed by Grafana.
 	DashboardId *int `pulumi:"dashboardId"`
@@ -152,6 +108,12 @@ type dashboardState struct {
 
 type DashboardState struct {
 	// The complete dashboard model JSON.
+	//
+	// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+	//
+	// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+	// - In Grafana v12, provide the "spec" field of the dashboard definition.
+	// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 	ConfigJson pulumi.StringPtrInput
 	// The numeric ID of the dashboard computed by Grafana.
 	DashboardId pulumi.IntPtrInput
@@ -183,6 +145,12 @@ func DashboardExists(ctx *pulumi.Context,
 
 type dashboardArgs struct {
 	// The complete dashboard model JSON.
+	//
+	// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+	//
+	// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+	// - In Grafana v12, provide the "spec" field of the dashboard definition.
+	// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 	ConfigJson string `pulumi:"configJson"`
 	// The id or UID of the folder to save the dashboard in.
 	Folder *string `pulumi:"folder"`
@@ -197,6 +165,12 @@ type dashboardArgs struct {
 // The set of arguments for constructing a Dashboard resource.
 type DashboardArgs struct {
 	// The complete dashboard model JSON.
+	//
+	// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+	//
+	// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+	// - In Grafana v12, provide the "spec" field of the dashboard definition.
+	// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 	ConfigJson pulumi.StringInput
 	// The id or UID of the folder to save the dashboard in.
 	Folder pulumi.StringPtrInput
@@ -296,6 +270,12 @@ func (o DashboardOutput) ToDashboardOutputWithContext(ctx context.Context) Dashb
 }
 
 // The complete dashboard model JSON.
+//
+// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+//
+// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+// - In Grafana v12, provide the "spec" field of the dashboard definition.
+// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
 func (o DashboardOutput) ConfigJson() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dashboard) pulumi.StringOutput { return v.ConfigJson }).(pulumi.StringOutput)
 }

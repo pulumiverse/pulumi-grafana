@@ -12,99 +12,12 @@ namespace Pulumiverse.Grafana.FleetManagement
 {
     public static class GetCollector
     {
-        /// <summary>
-        /// Represents a Grafana Fleet Management collector.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-        /// * Step-by-step guide
-        /// 
-        /// Required access policy scopes:
-        /// 
-        /// * fleet-management:read
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.FleetManagement.GetCollector.Invoke(new()
-        ///     {
-        ///         Id = "my_collector",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetCollectorResult> InvokeAsync(GetCollectorArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCollectorResult>("grafana:fleetManagement/getCollector:getCollector", args ?? new GetCollectorArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Represents a Grafana Fleet Management collector.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-        /// * Step-by-step guide
-        /// 
-        /// Required access policy scopes:
-        /// 
-        /// * fleet-management:read
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.FleetManagement.GetCollector.Invoke(new()
-        ///     {
-        ///         Id = "my_collector",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetCollectorResult> Invoke(GetCollectorInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollectorResult>("grafana:fleetManagement/getCollector:getCollector", args ?? new GetCollectorInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Represents a Grafana Fleet Management collector.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-        /// * Step-by-step guide
-        /// 
-        /// Required access policy scopes:
-        /// 
-        /// * fleet-management:read
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.FleetManagement.GetCollector.Invoke(new()
-        ///     {
-        ///         Id = "my_collector",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetCollectorResult> Invoke(GetCollectorInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollectorResult>("grafana:fleetManagement/getCollector:getCollector", args ?? new GetCollectorInvokeArgs(), options.WithDefaults());
     }
@@ -112,9 +25,6 @@ namespace Pulumiverse.Grafana.FleetManagement
 
     public sealed class GetCollectorArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// ID of the collector
-        /// </summary>
         [Input("id", required: true)]
         public string Id { get; set; } = null!;
 
@@ -126,9 +36,6 @@ namespace Pulumiverse.Grafana.FleetManagement
 
     public sealed class GetCollectorInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// ID of the collector
-        /// </summary>
         [Input("id", required: true)]
         public Input<string> Id { get; set; } = null!;
 
@@ -142,25 +49,10 @@ namespace Pulumiverse.Grafana.FleetManagement
     [OutputType]
     public sealed class GetCollectorResult
     {
-        /// <summary>
-        /// Type of the collector (ALLOY or OTEL)
-        /// </summary>
         public readonly string CollectorType;
-        /// <summary>
-        /// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
-        /// </summary>
         public readonly bool Enabled;
-        /// <summary>
-        /// ID of the collector
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// Local attributes for the collector
-        /// </summary>
         public readonly ImmutableDictionary<string, string> LocalAttributes;
-        /// <summary>
-        /// Remote attributes for the collector
-        /// </summary>
         public readonly ImmutableDictionary<string, string> RemoteAttributes;
 
         [OutputConstructor]

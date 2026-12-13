@@ -4,31 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * **Note:** This resource is available only with Grafana 9.1+.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.ServiceAccount("test", {
- *     name: "test-service-account",
- *     role: "Viewer",
- * });
- * const foo = new grafana.oss.ServiceAccountRotatingToken("foo", {
- *     namePrefix: "key_foo",
- *     serviceAccountId: test.id,
- *     secondsToLive: 7776000,
- *     earlyRotationWindowSeconds: 604800,
- * });
- * export const serviceAccountTokenFooKey = foo.key;
- * ```
- */
 export class ServiceAccountRotatingToken extends pulumi.CustomResource {
     /**
      * Get an existing ServiceAccountRotatingToken resource's state with the given name, ID, and optional extra
@@ -69,7 +44,7 @@ export class ServiceAccountRotatingToken extends pulumi.CustomResource {
     }
 
     /**
-     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
      */
     declare public readonly deleteOnDestroy: pulumi.Output<boolean | undefined>;
     /**
@@ -169,7 +144,7 @@ export class ServiceAccountRotatingToken extends pulumi.CustomResource {
  */
 export interface ServiceAccountRotatingTokenState {
     /**
-     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
      */
     deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**
@@ -215,7 +190,7 @@ export interface ServiceAccountRotatingTokenState {
  */
 export interface ServiceAccountRotatingTokenArgs {
     /**
-     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+     * Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
      */
     deleteOnDestroy?: pulumi.Input<boolean | undefined>;
     /**

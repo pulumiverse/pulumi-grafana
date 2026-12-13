@@ -10,49 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
-    /// <summary>
-    /// Manages service account tokens of a Grafana Cloud stack using the Cloud API
-    /// This can be used to bootstrap a management service account token for a new stack
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-    /// 
-    /// Required access policy scopes:
-    /// 
-    /// * stack-service-accounts:write
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var cloudSa = new Grafana.Cloud.StackServiceAccount("cloud_sa", new()
-    ///     {
-    ///         StackSlug = "&lt;your stack slug&gt;",
-    ///         Name = "cloud service account",
-    ///         Role = "Admin",
-    ///         IsDisabled = false,
-    ///     });
-    /// 
-    ///     var foo = new Grafana.Cloud.StackServiceAccountToken("foo", new()
-    ///     {
-    ///         StackSlug = "&lt;your stack slug&gt;",
-    ///         Name = "key_foo",
-    ///         ServiceAccountId = cloudSa.Id,
-    ///     });
-    /// 
-    ///     return new Dictionary&lt;string, object?&gt;
-    ///     {
-    ///         ["serviceAccountTokenFooKey"] = foo.Key,
-    ///     };
-    /// });
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/stackServiceAccountToken:StackServiceAccountToken")]
     public partial class StackServiceAccountToken : global::Pulumi.CustomResource
     {

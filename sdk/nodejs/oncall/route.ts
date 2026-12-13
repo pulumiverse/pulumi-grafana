@@ -6,50 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const exampleSlackChannel = grafana.oncall.getSlackChannel({
- *     name: "example_slack_channel",
- * });
- * const _default = new grafana.oncall.EscalationChain("default", {name: "default"});
- * const exampleIntegration = new grafana.oncall.Integration("example_integration", {
- *     defaultRoute: {},
- *     name: "Grafana Integration",
- *     type: "grafana",
- * });
- * const exampleRoute = new grafana.oncall.Route("example_route", {
- *     slack: {
- *         channelId: exampleSlackChannel.then(exampleSlackChannel => exampleSlackChannel.slackId),
- *         enabled: true,
- *     },
- *     telegram: {
- *         id: "ONCALLTELEGRAMID",
- *         enabled: true,
- *     },
- *     msteams: {
- *         id: "ONCALLMSTEAMSID",
- *         enabled: false,
- *     },
- *     integrationId: exampleIntegration.id,
- *     escalationChainId: _default.id,
- *     routingRegex: "us-(east|west)",
- *     position: 0,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_oncall_route.name "{{ id }}"
- * ```
- */
 export class Route extends pulumi.CustomResource {
     /**
      * Get an existing Route resource's state with the given name, ID, and optional extra
@@ -110,7 +66,7 @@ export class Route extends pulumi.CustomResource {
      */
     declare public readonly routingRegex: pulumi.Output<string>;
     /**
-     * The type of route. Can be jinja2, regex Defaults to `regex`.
+     * The type of route. Can be jinja2, regex
      */
     declare public readonly routingType: pulumi.Output<string | undefined>;
     /**
@@ -193,7 +149,7 @@ export interface RouteState {
      */
     routingRegex?: pulumi.Input<string | undefined>;
     /**
-     * The type of route. Can be jinja2, regex Defaults to `regex`.
+     * The type of route. Can be jinja2, regex
      */
     routingType?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +187,7 @@ export interface RouteArgs {
      */
     routingRegex: pulumi.Input<string>;
     /**
-     * The type of route. Can be jinja2, regex Defaults to `regex`.
+     * The type of route. Can be jinja2, regex
      */
     routingType?: pulumi.Input<string | undefined>;
     /**

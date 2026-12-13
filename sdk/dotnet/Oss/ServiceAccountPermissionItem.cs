@@ -10,63 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages a single permission item for a service account. Conflicts with the "grafana.oss.ServiceAccountPermission" resource which manages the entire set of permissions for a service account.
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.ServiceAccount("test", new()
-    ///     {
-    ///         Name = "terraform-sa",
-    ///         Role = "Editor",
-    ///         IsDisabled = false,
-    ///     });
-    /// 
-    ///     var team = new Grafana.Oss.Team("team", new()
-    ///     {
-    ///         Name = "Team Name",
-    ///     });
-    /// 
-    ///     var user = new Grafana.Oss.User("user", new()
-    ///     {
-    ///         Email = "user.name@example.com",
-    ///         Login = "user.name",
-    ///         Password = "my-password",
-    ///     });
-    /// 
-    ///     var onTeam = new Grafana.Oss.ServiceAccountPermissionItem("on_team", new()
-    ///     {
-    ///         ServiceAccountId = test.Id,
-    ///         Team = team.Id,
-    ///         Permission = "Admin",
-    ///     });
-    /// 
-    ///     var onUser = new Grafana.Oss.ServiceAccountPermissionItem("on_user", new()
-    ///     {
-    ///         ServiceAccountId = test.Id,
-    ///         User = user.Id,
-    ///         Permission = "Admin",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_service_account_permission_item.name "{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
-    /// terraform import grafana_service_account_permission_item.name "{{ orgID }}:{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/serviceAccountPermissionItem:ServiceAccountPermissionItem")]
     public partial class ServiceAccountPermissionItem : global::Pulumi.CustomResource
     {

@@ -188,30 +188,7 @@ class WatcherCalibration(pulumi.CustomResource):
                  watcher_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        alerts = grafana.assistant.Watcher("alerts",
-            name="Managed alerts",
-            prompt="Monitor Grafana-managed firing alerts. An empty result is an acceptable baseline.")
-        # Setup is separate so a timeout cannot taint or replace the Watcher itself.
-        alerts_watcher_calibration = grafana.assistant.WatcherCalibration("alerts",
-            watcher_id=alerts.id,
-            started=False,
-            timeout_seconds=1200)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_watcher_calibration.name "{{ id }}"
-        ```
-
+        Create a WatcherCalibration resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -226,30 +203,7 @@ class WatcherCalibration(pulumi.CustomResource):
                  args: WatcherCalibrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        alerts = grafana.assistant.Watcher("alerts",
-            name="Managed alerts",
-            prompt="Monitor Grafana-managed firing alerts. An empty result is an acceptable baseline.")
-        # Setup is separate so a timeout cannot taint or replace the Watcher itself.
-        alerts_watcher_calibration = grafana.assistant.WatcherCalibration("alerts",
-            watcher_id=alerts.id,
-            started=False,
-            timeout_seconds=1200)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_watcher_calibration.name "{{ id }}"
-        ```
-
+        Create a WatcherCalibration resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param WatcherCalibrationArgs args: The arguments to use to populate this resource's properties.

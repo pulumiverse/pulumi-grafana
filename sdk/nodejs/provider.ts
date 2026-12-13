@@ -248,7 +248,7 @@ export interface ProviderArgs {
      */
     orgId?: pulumi.Input<number | undefined>;
     /**
-     * The amount of retries to use for Grafana API and Grafana Cloud API calls. May alternatively be set via the `GRAFANA_RETRIES` environment variable.
+     * The amount of retries to use for Grafana API, Grafana Cloud API and OnCall API calls. May alternatively be set via the `GRAFANA_RETRIES` environment variable.
      */
     retries?: pulumi.Input<number | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface ProviderArgs {
      */
     retryStatusCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The amount of time in seconds to wait between retries for Grafana API and Grafana Cloud API calls. May alternatively be set via the `GRAFANA_RETRY_WAIT` environment variable.
+     * The amount of time in seconds to wait between retries for Grafana API, Grafana Cloud API and OnCall API calls. May alternatively be set via the `GRAFANA_RETRY_WAIT` environment variable.
      */
     retryWait?: pulumi.Input<number | undefined>;
     /**

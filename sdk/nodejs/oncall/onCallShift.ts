@@ -4,88 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- * import * as std from "@pulumi/std";
- *
- * const alex = grafana.oncall.getUser({
- *     username: "alex",
- * });
- * const myTeam = grafana.oss.getTeam({
- *     name: "my team",
- * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
- *     name: myTeam.name,
- * }));
- * const exampleShift = new grafana.oncall.OnCallShift("example_shift", {
- *     name: "Example Shift",
- *     type: "recurrent_event",
- *     start: "2020-09-07T14:00:00",
- *     duration: 60 * 30,
- *     frequency: "weekly",
- *     interval: 2,
- *     byDays: [
- *         "MO",
- *         "FR",
- *     ],
- *     weekStart: "MO",
- *     users: [alex.then(alex => alex.id)],
- *     timeZone: "UTC",
- *     teamId: myTeamGetTeam.then(myTeamGetTeam => myTeamGetTeam.id),
- * });
- * ////////
- * // Advanced example: a rotation built from a list of emails
- * ////////
- * // Reads every OnCall user once, instead of one function per person
- * const all = grafana.oncall.getUsers({});
- * // The people in the rotation, in order. Each person takes one turn.
- * const emeaRotation = [
- *     "alfa@example.com",
- *     "bravo@example.com",
- *     "charlie@example.com",
- * ];
- * // To list people by Grafana login instead, key this map by user.username
- * const oncallUserIdsByEmail = Promise.all([all, std.lower({
- *     input: user.email,
- * })]).then(([all, invoke]) => .reduce((__obj, user) => ({ ...__obj, [invoke.result]: user.id }), {}));
- * const emeaMissingEmails = emeaRotation.filter(email => !_arg0_.result).map(email => (email));
- * // A 12 hour shift on week days with the on-call person rotating weekly.
- * const emeaWeekdayShift = new grafana.oncall.OnCallShift("emea_weekday_shift", {
- *     name: "EMEA Weekday Shift",
- *     type: "rolling_users",
- *     start: "2022-02-28T03:00:00",
- *     duration: 60 * 60 * 12,
- *     frequency: "weekly",
- *     interval: 1,
- *     byDays: [
- *         "MO",
- *         "TU",
- *         "WE",
- *         "TH",
- *         "FR",
- *     ],
- *     weekStart: "MO",
- *     timeZone: "UTC",
- *     rollingUsers: emeaRotation.map(email => ([std.lower({
- *         input: email,
- *     }).then(invoke => oncallUserIdsByEmail[invoke.result])])),
- *     startRotationFromUserIndex: 0,
- *     teamId: myTeamGetTeam.then(myTeamGetTeam => myTeamGetTeam.id),
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_oncall_on_call_shift.name "{{ id }}"
- * ```
- */
 export class OnCallShift extends pulumi.CustomResource {
     /**
      * Get an existing OnCallShift resource's state with the given name, ID, and optional extra
@@ -178,7 +96,7 @@ export class OnCallShift extends pulumi.CustomResource {
      */
     declare public readonly timeZone: pulumi.Output<string | undefined>;
     /**
-     * The shift's type. Can be rolling*users, recurrent*event, single_event
+     * The shift's type. Can be rolling_users, recurrent_event, single_event
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -186,7 +104,7 @@ export class OnCallShift extends pulumi.CustomResource {
      */
     declare public readonly until: pulumi.Output<string | undefined>;
     /**
-     * The list of on-call users (for single*event and recurrent*event event type).
+     * The list of on-call users (for singleEvent and recurrentEvent event type).
      */
     declare public readonly users: pulumi.Output<string[] | undefined>;
     /**
@@ -315,7 +233,7 @@ export interface OnCallShiftState {
      */
     timeZone?: pulumi.Input<string | undefined>;
     /**
-     * The shift's type. Can be rolling*users, recurrent*event, single_event
+     * The shift's type. Can be rolling_users, recurrent_event, single_event
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -323,7 +241,7 @@ export interface OnCallShiftState {
      */
     until?: pulumi.Input<string | undefined>;
     /**
-     * The list of on-call users (for single*event and recurrent*event event type).
+     * The list of on-call users (for singleEvent and recurrentEvent event type).
      */
     users?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -389,7 +307,7 @@ export interface OnCallShiftArgs {
      */
     timeZone?: pulumi.Input<string | undefined>;
     /**
-     * The shift's type. Can be rolling*users, recurrent*event, single_event
+     * The shift's type. Can be rolling_users, recurrent_event, single_event
      */
     type: pulumi.Input<string>;
     /**
@@ -397,7 +315,7 @@ export interface OnCallShiftArgs {
      */
     until?: pulumi.Input<string | undefined>;
     /**
-     * The list of on-call users (for single*event and recurrent*event event type).
+     * The list of on-call users (for singleEvent and recurrentEvent event type).
      */
     users?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

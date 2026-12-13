@@ -9,68 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a Grafana Agent Observability evaluator definition. Evaluators score agent generations or conversations (LLM judge, JSON schema, regex, or heuristic).
-//
-// Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/agento11y"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]string{
-//				"pattern": "(?i)(api[_-]?key|password|secret)",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal([]map[string]string{
-//				{
-//					"key":  "clean",
-//					"type": "bool",
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
-//			_, err = agento11y.NewEvaluator(ctx, "example", &agento11y.EvaluatorArgs{
-//				EvaluatorId: pulumi.String("no_secrets"),
-//				Version:     pulumi.String("1"),
-//				Kind:        pulumi.String("regex"),
-//				Description: pulumi.String("Flags assistant responses that leak secrets."),
-//				Config:      pulumi.String(json0),
-//				OutputKeys:  pulumi.String(json1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_agento11y_evaluator.name "{{ evaluator_id }}"
-// ```
 type Evaluator struct {
 	pulumi.CustomResourceState
 

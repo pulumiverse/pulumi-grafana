@@ -9,114 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
-//
-// **Note**: you must be running Grafana OnCall >= v1.8.0 to use this resource.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oncall"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			myUser, err := oncall.GetUser(ctx, &oncall.GetUserArgs{
-//				Username: "my_username",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_1", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(myUser.Id),
-//				Position: pulumi.Int(0),
-//				Type:     pulumi.String("notify_by_mobile_app"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_2", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(myUser.Id),
-//				Position: pulumi.Int(1),
-//				Duration: pulumi.Int(600),
-//				Type:     pulumi.String("wait"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_3", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(myUser.Id),
-//				Position: pulumi.Int(2),
-//				Type:     pulumi.String("notify_by_phone_call"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_4", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(myUser.Id),
-//				Position: pulumi.Int(3),
-//				Duration: pulumi.Int(300),
-//				Type:     pulumi.String("wait"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_step_5", &oncall.UserNotificationRuleArgs{
-//				UserId:   pulumi.String(myUser.Id),
-//				Position: pulumi.Int(4),
-//				Type:     pulumi.String("notify_by_slack"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_1", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(myUser.Id),
-//				Important: pulumi.Bool(true),
-//				Position:  pulumi.Int(0),
-//				Type:      pulumi.String("notify_by_mobile_app_critical"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_2", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(myUser.Id),
-//				Important: pulumi.Bool(true),
-//				Position:  pulumi.Int(1),
-//				Duration:  pulumi.Int(300),
-//				Type:      pulumi.String("wait"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewUserNotificationRule(ctx, "my_user_important_step_3", &oncall.UserNotificationRuleArgs{
-//				UserId:    pulumi.String(myUser.Id),
-//				Important: pulumi.Bool(true),
-//				Position:  pulumi.Int(2),
-//				Type:      pulumi.String("notify_by_mobile_app_critical"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_oncall_user_notification_rule.name "{{ id }}"
-// ```
 type UserNotificationRule struct {
 	pulumi.CustomResourceState
 
@@ -126,7 +21,7 @@ type UserNotificationRule struct {
 	Important pulumi.BoolOutput `pulumi:"important"`
 	// Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
 	Position pulumi.IntOutput `pulumi:"position"`
-	// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+	// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// User ID
 	UserId pulumi.StringOutput `pulumi:"userId"`
@@ -174,7 +69,7 @@ type userNotificationRuleState struct {
 	Important *bool `pulumi:"important"`
 	// Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
 	Position *int `pulumi:"position"`
-	// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+	// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 	Type *string `pulumi:"type"`
 	// User ID
 	UserId *string `pulumi:"userId"`
@@ -187,7 +82,7 @@ type UserNotificationRuleState struct {
 	Important pulumi.BoolPtrInput
 	// Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
 	Position pulumi.IntPtrInput
-	// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+	// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 	Type pulumi.StringPtrInput
 	// User ID
 	UserId pulumi.StringPtrInput
@@ -210,7 +105,7 @@ type userNotificationRuleArgs struct {
 	Important *bool `pulumi:"important"`
 	// Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
 	Position *int `pulumi:"position"`
-	// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+	// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 	Type string `pulumi:"type"`
 	// User ID
 	UserId string `pulumi:"userId"`
@@ -224,7 +119,7 @@ type UserNotificationRuleArgs struct {
 	Important pulumi.BoolPtrInput
 	// Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
 	Position pulumi.IntPtrInput
-	// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+	// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 	Type pulumi.StringInput
 	// User ID
 	UserId pulumi.StringInput
@@ -332,7 +227,7 @@ func (o UserNotificationRuleOutput) Position() pulumi.IntOutput {
 	return o.ApplyT(func(v *UserNotificationRule) pulumi.IntOutput { return v.Position }).(pulumi.IntOutput)
 }
 
-// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
 func (o UserNotificationRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserNotificationRule) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

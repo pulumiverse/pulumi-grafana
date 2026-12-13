@@ -143,33 +143,7 @@ class Dashboard(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['DashboardSpecArgs', 'DashboardSpecArgsDict', 'outputs.DashboardSpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana dashboards using the new Grafana APIs.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.apps.v1beta1.Dashboard("example",
-            metadata={
-                "uid": "example-dashboard",
-            },
-            spec={
-                "title": "Example Dashboard",
-                "json": json.dumps({
-                    "title": "Example Dashboard",
-                    "uid": "example-dashboard",
-                    "panels": [],
-                    "schemaVersion": 42,
-                }),
-            })
-        ```
-
+        Create a Dashboard resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -184,33 +158,7 @@ class Dashboard(pulumi.CustomResource):
                  args: Optional[DashboardArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana dashboards using the new Grafana APIs.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.apps.v1beta1.Dashboard("example",
-            metadata={
-                "uid": "example-dashboard",
-            },
-            spec={
-                "title": "Example Dashboard",
-                "json": json.dumps({
-                    "title": "Example Dashboard",
-                    "uid": "example-dashboard",
-                    "panels": [],
-                    "schemaVersion": 42,
-                }),
-            })
-        ```
-
+        Create a Dashboard resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param DashboardArgs args: The arguments to use to populate this resource's properties.

@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.OnCall.Inputs
     public sealed class RouteMsteamsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable notification in MS teams. Defaults to `True`.
+        /// Enable notification in MS teams.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

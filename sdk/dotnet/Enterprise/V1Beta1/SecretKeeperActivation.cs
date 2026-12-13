@@ -10,9 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise.V1Beta1
 {
-    /// <summary>
-    /// Sets the active keeper for a namespace. Only one keeper can be active at a time.
-    /// </summary>
     [GrafanaResourceType("grafana:enterprise/v1beta1/secretKeeperActivation:SecretKeeperActivation")]
     public partial class SecretKeeperActivation : global::Pulumi.CustomResource
     {

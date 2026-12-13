@@ -10,46 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.SyntheticMonitoring
 {
-    /// <summary>
-    /// Besides the public probes run by Grafana Labs, you can also install your
-    /// own private probes. These are only accessible to you and only write data to
-    /// your Grafana Cloud account. Private probes are instances of the open source
-    /// Grafana Synthetic Monitoring Agent.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var main = new Grafana.SyntheticMonitoring.Probe("main", new()
-    ///     {
-    ///         Name = "Mount Everest",
-    ///         Latitude = 27.98606,
-    ///         Longitude = 86.92262,
-    ///         Region = "APAC",
-    ///         Labels = 
-    ///         {
-    ///             { "type", "mountain" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_synthetic_monitoring_probe.name "{{ id }}"
-    /// terraform import grafana_synthetic_monitoring_probe.name "{{ id }}:{{ authToken }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:syntheticMonitoring/probe:Probe")]
     public partial class Probe : global::Pulumi.CustomResource
     {
@@ -60,13 +20,13 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
         public Output<string> AuthToken { get; private set; } = null!;
 
         /// <summary>
-        /// Disables browser checks for this probe. Defaults to `False`.
+        /// Disables browser checks for this probe.
         /// </summary>
         [Output("disableBrowserChecks")]
         public Output<bool?> DisableBrowserChecks { get; private set; } = null!;
 
         /// <summary>
-        /// Disables scripted checks for this probe. Defaults to `False`.
+        /// Disables scripted checks for this probe.
         /// </summary>
         [Output("disableScriptedChecks")]
         public Output<bool?> DisableScriptedChecks { get; private set; } = null!;
@@ -96,7 +56,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`. Defaults to `False`.
+        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`.
         /// </summary>
         [Output("public")]
         public Output<bool?> Public { get; private set; } = null!;
@@ -165,13 +125,13 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
     public sealed class ProbeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Disables browser checks for this probe. Defaults to `False`.
+        /// Disables browser checks for this probe.
         /// </summary>
         [Input("disableBrowserChecks")]
         public Input<bool>? DisableBrowserChecks { get; set; }
 
         /// <summary>
-        /// Disables scripted checks for this probe. Defaults to `False`.
+        /// Disables scripted checks for this probe.
         /// </summary>
         [Input("disableScriptedChecks")]
         public Input<bool>? DisableScriptedChecks { get; set; }
@@ -207,7 +167,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`. Defaults to `False`.
+        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`.
         /// </summary>
         [Input("public")]
         public Input<bool>? Public { get; set; }
@@ -243,13 +203,13 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
         }
 
         /// <summary>
-        /// Disables browser checks for this probe. Defaults to `False`.
+        /// Disables browser checks for this probe.
         /// </summary>
         [Input("disableBrowserChecks")]
         public Input<bool>? DisableBrowserChecks { get; set; }
 
         /// <summary>
-        /// Disables scripted checks for this probe. Defaults to `False`.
+        /// Disables scripted checks for this probe.
         /// </summary>
         [Input("disableScriptedChecks")]
         public Input<bool>? DisableScriptedChecks { get; set; }
@@ -285,7 +245,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`. Defaults to `False`.
+        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`.
         /// </summary>
         [Input("public")]
         public Input<bool>? Public { get; set; }

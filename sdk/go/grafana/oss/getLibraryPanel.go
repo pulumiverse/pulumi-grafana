@@ -8,125 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Data source for retrieving a single library panel by name or uid.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi-std/sdk/v2/go/std"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"title":   "test name",
-//				"type":    "text",
-//				"version": 0,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			// create a minimal library panel inside the General folder
-//			test, err := oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
-//				Name:      pulumi.String("test name"),
-//				ModelJson: pulumi.String(json0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-//				Name: test.Name,
-//			}, nil)
-//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-//				Uid: test.Uid,
-//			}, nil)
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
-//				"gridPos": map[string]int{
-//					"x": 0,
-//					"y": 0,
-//					"h": 10,
-//					"w": 10,
-//				},
-//				"title":   "panel",
-//				"type":    "text",
-//				"version": 0,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
-//			// create library panels to be added to a dashboard
-//			dashboard, err := oss.NewLibraryPanel(ctx, "dashboard", &oss.LibraryPanelArgs{
-//				Name:      pulumi.String("panel"),
-//				ModelJson: pulumi.String(json1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// create a dashboard using the library panel
-//			// `merge()` will add `libraryPanel` attribute to each library panel JSON
-//			// Grafana will then connect any library panels found in dashboard JSON
-//			_, err = oss.NewDashboard(ctx, "with_library_panel", &oss.DashboardArgs{
-//				ConfigJson: std.MergeOutput(ctx, std.MergeOutputArgs{
-//					Input: pulumi.MapArray{
-//						pulumi.AnyMap(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
-//							Input: dashboard.ModelJson,
-//						}, nil).Result()),
-//						pulumi.Map{
-//							"libraryPanel": pulumi.Any(map[string]interface{}{
-//								"name": dashboard.Name,
-//								"uid":  dashboard.Uid,
-//							}),
-//						},
-//					},
-//				}, nil).ApplyT(func(invoke std.MergeResult) (pulumi.String, error) {
-//					var _zero pulumi.String
-//					tmpJSON2, err := json.Marshal(map[string]interface{}{
-//						"id": 12345,
-//						"panels": []map[string]interface{}{
-//							invoke.Result,
-//						},
-//						"title": "Production Overview",
-//						"tags": []string{
-//							"templated",
-//						},
-//						"timezone":      "browser",
-//						"schemaVersion": 16,
-//						"version":       0,
-//						"refresh":       "25s",
-//					})
-//					if err != nil {
-//						return _zero, err
-//					}
-//					json2 := string(tmpJSON2)
-//					return pulumi.String(json2), nil
-//				}).(pulumi.StringOutput),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// dashboard_ids list attribute should contain dashboard id 12345
-//			_ = oss.LookupLibraryPanelOutput(ctx, oss.GetLibraryPanelOutputArgs{
-//				Uid: dashboard.Uid,
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupLibraryPanel(ctx *pulumi.Context, args *LookupLibraryPanelArgs, opts ...pulumi.InvokeOption) (*LookupLibraryPanelResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupLibraryPanelResult
@@ -139,44 +23,28 @@ func LookupLibraryPanel(ctx *pulumi.Context, args *LookupLibraryPanelArgs, opts 
 
 // A collection of arguments for invoking getLibraryPanel.
 type LookupLibraryPanelArgs struct {
-	// Name of the library panel.
-	Name *string `pulumi:"name"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
+	Name  *string `pulumi:"name"`
 	OrgId *string `pulumi:"orgId"`
-	// The unique identifier (UID) of the library panel.
-	Uid *string `pulumi:"uid"`
+	Uid   *string `pulumi:"uid"`
 }
 
 // A collection of values returned by getLibraryPanel.
 type LookupLibraryPanelResult struct {
-	// Timestamp when the library panel was created.
-	Created string `pulumi:"created"`
-	// Numerical IDs of Grafana dashboards containing the library panel.
-	DashboardIds []int `pulumi:"dashboardIds"`
-	// Description of the library panel.
-	Description string `pulumi:"description"`
-	// Name of the folder containing the library panel.
-	FolderName string `pulumi:"folderName"`
-	// Unique ID (UID) of the folder containing the library panel.
-	FolderUid string `pulumi:"folderUid"`
+	Created      string `pulumi:"created"`
+	DashboardIds []int  `pulumi:"dashboardIds"`
+	Description  string `pulumi:"description"`
+	FolderName   string `pulumi:"folderName"`
+	FolderUid    string `pulumi:"folderUid"`
 	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
-	// The JSON model for the library panel.
-	ModelJson string `pulumi:"modelJson"`
-	// Name of the library panel.
-	Name *string `pulumi:"name"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-	OrgId *string `pulumi:"orgId"`
-	// The numeric ID of the library panel computed by Grafana.
-	PanelId int `pulumi:"panelId"`
-	// Type of the library panel (eg. text).
-	Type string `pulumi:"type"`
-	// The unique identifier (UID) of the library panel.
-	Uid *string `pulumi:"uid"`
-	// Timestamp when the library panel was last modified.
-	Updated string `pulumi:"updated"`
-	// Version of the library panel.
-	Version int `pulumi:"version"`
+	Id        string  `pulumi:"id"`
+	ModelJson string  `pulumi:"modelJson"`
+	Name      *string `pulumi:"name"`
+	OrgId     *string `pulumi:"orgId"`
+	PanelId   int     `pulumi:"panelId"`
+	Type      string  `pulumi:"type"`
+	Uid       *string `pulumi:"uid"`
+	Updated   string  `pulumi:"updated"`
+	Version   int     `pulumi:"version"`
 }
 
 func LookupLibraryPanelOutput(ctx *pulumi.Context, args LookupLibraryPanelOutputArgs, opts ...pulumi.InvokeOption) LookupLibraryPanelResultOutput {
@@ -186,12 +54,9 @@ func LookupLibraryPanelOutput(ctx *pulumi.Context, args LookupLibraryPanelOutput
 
 // A collection of arguments for invoking getLibraryPanel.
 type LookupLibraryPanelOutputArgs struct {
-	// Name of the library panel.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
+	Name  pulumi.StringPtrInput `pulumi:"name"`
 	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
-	// The unique identifier (UID) of the library panel.
-	Uid pulumi.StringPtrInput `pulumi:"uid"`
+	Uid   pulumi.StringPtrInput `pulumi:"uid"`
 }
 
 func (LookupLibraryPanelOutputArgs) ElementType() reflect.Type {
@@ -213,27 +78,22 @@ func (o LookupLibraryPanelResultOutput) ToLookupLibraryPanelResultOutputWithCont
 	return o
 }
 
-// Timestamp when the library panel was created.
 func (o LookupLibraryPanelResultOutput) Created() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.Created }).(pulumi.StringOutput)
 }
 
-// Numerical IDs of Grafana dashboards containing the library panel.
 func (o LookupLibraryPanelResultOutput) DashboardIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) []int { return v.DashboardIds }).(pulumi.IntArrayOutput)
 }
 
-// Description of the library panel.
 func (o LookupLibraryPanelResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Name of the folder containing the library panel.
 func (o LookupLibraryPanelResultOutput) FolderName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.FolderName }).(pulumi.StringOutput)
 }
 
-// Unique ID (UID) of the folder containing the library panel.
 func (o LookupLibraryPanelResultOutput) FolderUid() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.FolderUid }).(pulumi.StringOutput)
 }
@@ -243,42 +103,34 @@ func (o LookupLibraryPanelResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The JSON model for the library panel.
 func (o LookupLibraryPanelResultOutput) ModelJson() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.ModelJson }).(pulumi.StringOutput)
 }
 
-// Name of the library panel.
 func (o LookupLibraryPanelResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 func (o LookupLibraryPanelResultOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) *string { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
-// The numeric ID of the library panel computed by Grafana.
 func (o LookupLibraryPanelResultOutput) PanelId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) int { return v.PanelId }).(pulumi.IntOutput)
 }
 
-// Type of the library panel (eg. text).
 func (o LookupLibraryPanelResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The unique identifier (UID) of the library panel.
 func (o LookupLibraryPanelResultOutput) Uid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) *string { return v.Uid }).(pulumi.StringPtrOutput)
 }
 
-// Timestamp when the library panel was last modified.
 func (o LookupLibraryPanelResultOutput) Updated() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) string { return v.Updated }).(pulumi.StringOutput)
 }
 
-// Version of the library panel.
 func (o LookupLibraryPanelResultOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupLibraryPanelResult) int { return v.Version }).(pulumi.IntOutput)
 }

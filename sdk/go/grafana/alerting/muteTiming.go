@@ -8,81 +8,13 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Alerting mute timings.
-//
-// > **Deprecated:** use `alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
-//
-// * Official documentation
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
-//
-// This resource requires Grafana 9.1.0 or later.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := alerting.NewMuteTiming(ctx, "my_mute_timing", &alerting.MuteTimingArgs{
-//				Intervals: alerting.MuteTimingIntervalArray{
-//					&alerting.MuteTimingIntervalArgs{
-//						Times: alerting.MuteTimingIntervalTimeArray{
-//							&alerting.MuteTimingIntervalTimeArgs{
-//								Start: pulumi.String("04:56"),
-//								End:   pulumi.String("14:17"),
-//							},
-//						},
-//						Weekdays: pulumi.StringArray{
-//							pulumi.String("monday"),
-//							pulumi.String("tuesday:thursday"),
-//						},
-//						DaysOfMonths: pulumi.StringArray{
-//							pulumi.String("1:7"),
-//							pulumi.String("-1"),
-//						},
-//						Months: pulumi.StringArray{
-//							pulumi.String("1:3"),
-//							pulumi.String("december"),
-//						},
-//						Years: pulumi.StringArray{
-//							pulumi.String("2030"),
-//							pulumi.String("2025:2026"),
-//						},
-//						Location: pulumi.String("America/New_York"),
-//					},
-//				},
-//				Name: pulumi.String("My Mute Timing"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_mute_timing.name "{{ name }}"
-// terraform import grafana_mute_timing.name "{{ orgID }}:{{ name }}"
-// ```
 type MuteTiming struct {
 	pulumi.CustomResourceState
 
-	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrOutput `pulumi:"disableProvenance"`
 	// The time intervals at which to mute notifications. Use an empty block to mute all the time.
 	Intervals MuteTimingIntervalArrayOutput `pulumi:"intervals"`
@@ -128,7 +60,7 @@ func GetMuteTiming(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MuteTiming resources.
 type muteTimingState struct {
-	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The time intervals at which to mute notifications. Use an empty block to mute all the time.
 	Intervals []MuteTimingInterval `pulumi:"intervals"`
@@ -139,7 +71,7 @@ type muteTimingState struct {
 }
 
 type MuteTimingState struct {
-	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// The time intervals at which to mute notifications. Use an empty block to mute all the time.
 	Intervals MuteTimingIntervalArrayInput
@@ -160,7 +92,7 @@ func MuteTimingExists(ctx *pulumi.Context,
 }
 
 type muteTimingArgs struct {
-	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The time intervals at which to mute notifications. Use an empty block to mute all the time.
 	Intervals []MuteTimingInterval `pulumi:"intervals"`
@@ -172,7 +104,7 @@ type muteTimingArgs struct {
 
 // The set of arguments for constructing a MuteTiming resource.
 type MuteTimingArgs struct {
-	// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// The time intervals at which to mute notifications. Use an empty block to mute all the time.
 	Intervals MuteTimingIntervalArrayInput
@@ -269,7 +201,7 @@ func (o MuteTimingOutput) ToMuteTimingOutputWithContext(ctx context.Context) Mut
 	return o
 }
 
-// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
+// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
 func (o MuteTimingOutput) DisableProvenance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *MuteTiming) pulumi.BoolPtrOutput { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }

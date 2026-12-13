@@ -10,51 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var testFolder = new Grafana.Oss.Folder("test_folder", new()
-    ///     {
-    ///         Title = "Terraform Test Folder",
-    ///     });
-    /// 
-    ///     var testFolderDashboard = new Grafana.Oss.Dashboard("test_folder", new()
-    ///     {
-    ///         Folder = testFolder.Id,
-    ///         ConfigJson = @"{
-    ///   \""title\"": \""Dashboard in folder\"",
-    ///   \""uid\"": \""dashboard-in-folder\""
-    /// }
-    /// ",
-    ///     });
-    /// 
-    ///     var testFolderWithUid = new Grafana.Oss.Folder("test_folder_with_uid", new()
-    ///     {
-    ///         Uid = "test-folder-uid",
-    ///         Title = "Terraform Test Folder With UID",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_folder.name "{{ uid }}"
-    /// terraform import grafana_folder.name "{{ orgID }}:{{ uid }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/folder:Folder")]
     public partial class Folder : global::Pulumi.CustomResource
     {
@@ -71,7 +26,7 @@ namespace Pulumiverse.Grafana.Oss
         public Output<string?> ParentFolderUid { get; private set; } = null!;
 
         /// <summary>
-        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `False`.
+        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
         /// </summary>
         [Output("preventDestroyIfNotEmpty")]
         public Output<bool?> PreventDestroyIfNotEmpty { get; private set; } = null!;
@@ -158,7 +113,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? ParentFolderUid { get; set; }
 
         /// <summary>
-        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `False`.
+        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
         /// </summary>
         [Input("preventDestroyIfNotEmpty")]
         public Input<bool>? PreventDestroyIfNotEmpty { get; set; }
@@ -196,7 +151,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? ParentFolderUid { get; set; }
 
         /// <summary>
-        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `False`.
+        /// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
         /// </summary>
         [Input("preventDestroyIfNotEmpty")]
         public Input<bool>? PreventDestroyIfNotEmpty { get; set; }

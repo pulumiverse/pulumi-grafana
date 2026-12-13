@@ -14,23 +14,38 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     [OutputType]
     public sealed class AlertRuleSpecExpressions
     {
-        public readonly string DatasourceUid;
+        /// <summary>
+        /// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+        /// </summary>
+        public readonly string? DatasourceUid;
+        /// <summary>
+        /// The query or expression model as a JSON object string, for example from `Jsonencode`.
+        /// </summary>
         public readonly string Model;
-        public readonly string QueryType;
-        public readonly Outputs.AlertRuleSpecExpressionsRelativeTimeRange RelativeTimeRange;
-        public readonly bool Source;
+        /// <summary>
+        /// The query type, if the datasource needs one.
+        /// </summary>
+        public readonly string? QueryType;
+        /// <summary>
+        /// The time range to query, relative to the evaluation time.
+        /// </summary>
+        public readonly Outputs.AlertRuleSpecExpressionsRelativeTimeRange? RelativeTimeRange;
+        /// <summary>
+        /// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+        /// </summary>
+        public readonly bool? Source;
 
         [OutputConstructor]
         private AlertRuleSpecExpressions(
-            string datasourceUid,
+            string? datasourceUid,
 
             string model,
 
-            string queryType,
+            string? queryType,
 
-            Outputs.AlertRuleSpecExpressionsRelativeTimeRange relativeTimeRange,
+            Outputs.AlertRuleSpecExpressionsRelativeTimeRange? relativeTimeRange,
 
-            bool source)
+            bool? source)
         {
             DatasourceUid = datasourceUid;
             Model = model;

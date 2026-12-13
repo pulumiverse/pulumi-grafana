@@ -4,37 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana Alerting notification template groups, including notification templates.
- *
- * > **Deprecated:** use `grafana.alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
- *
- * * Official documentation
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
- *
- * This resource requires Grafana 9.1.0 or later.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const myTemplate = new grafana.alerting.MessageTemplate("my_template", {
- *     name: "My Notification Template Group",
- *     template: `{{define "custom.message" }}
- *  template content
- * {{ end }}`,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_message_template.name "{{ name }}"
- * terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
- * ```
- */
 export class MessageTemplate extends pulumi.CustomResource {
     /**
      * Get an existing MessageTemplate resource's state with the given name, ID, and optional extra

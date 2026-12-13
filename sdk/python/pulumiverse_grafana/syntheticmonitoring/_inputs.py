@@ -433,23 +433,23 @@ class CheckSettingsBrowserArgs:
 class CheckSettingsDnsArgsDict(TypedDict):
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Port to target. Defaults to `53`.
+    Port to target.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    `TCP` or `UDP`. Defaults to `UDP`.
+    `TCP` or `UDP`.
     """
     record_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
+    One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
     """
     server: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    DNS server address to target. Defaults to `8.8.8.8`.
+    DNS server address to target.
     """
     source_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -486,11 +486,11 @@ class CheckSettingsDnsArgs:
                  validate_answer_rrs: pulumi.Input[Optional['CheckSettingsDnsValidateAnswerRrsArgs']] = None,
                  validate_authority_rrs: pulumi.Input[Optional['CheckSettingsDnsValidateAuthorityRrsArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
-        :param pulumi.Input[_builtins.int] port: Port to target. Defaults to `53`.
-        :param pulumi.Input[_builtins.str] protocol: `TCP` or `UDP`. Defaults to `UDP`.
-        :param pulumi.Input[_builtins.str] record_type: One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
-        :param pulumi.Input[_builtins.str] server: DNS server address to target. Defaults to `8.8.8.8`.
+        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+        :param pulumi.Input[_builtins.int] port: Port to target.
+        :param pulumi.Input[_builtins.str] protocol: `TCP` or `UDP`.
+        :param pulumi.Input[_builtins.str] record_type: One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
+        :param pulumi.Input[_builtins.str] server: DNS server address to target.
         :param pulumi.Input[_builtins.str] source_ip_address: Source IP address.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_r_codes: List of valid response codes. Options include `NOERROR`, `BADALG`, `BADMODE`, `BADKEY`, `BADCOOKIE`, `BADNAME`, `BADSIG`, `BADTIME`, `BADTRUNC`, `BADVERS`, `FORMERR`, `NOTIMP`, `NOTAUTH`, `NOTZONE`, `NXDOMAIN`, `NXRRSET`, `REFUSED`, `SERVFAIL`, `YXDOMAIN`, `YXRRSET`.
         :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsDnsValidateAdditionalRrArgs']]] validate_additional_rrs: Validate additional matches.
@@ -522,7 +522,7 @@ class CheckSettingsDnsArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         """
         return pulumi.get(self, "ip_version")
 
@@ -534,7 +534,7 @@ class CheckSettingsDnsArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Port to target. Defaults to `53`.
+        Port to target.
         """
         return pulumi.get(self, "port")
 
@@ -546,7 +546,7 @@ class CheckSettingsDnsArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `TCP` or `UDP`. Defaults to `UDP`.
+        `TCP` or `UDP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -558,7 +558,7 @@ class CheckSettingsDnsArgs:
     @pulumi.getter(name="recordType")
     def record_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
+        One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
         """
         return pulumi.get(self, "record_type")
 
@@ -570,7 +570,7 @@ class CheckSettingsDnsArgs:
     @pulumi.getter
     def server(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        DNS server address to target. Defaults to `8.8.8.8`.
+        DNS server address to target.
         """
         return pulumi.get(self, "server")
 
@@ -789,7 +789,7 @@ class CheckSettingsDnsValidateAuthorityRrsArgs:
 class CheckSettingsGrpcArgsDict(TypedDict):
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
     """
     service: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -797,7 +797,7 @@ class CheckSettingsGrpcArgsDict(TypedDict):
     """
     tls: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+    Whether or not TLS is used when the connection is initiated.
     """
     tls_config: NotRequired[pulumi.Input[Optional['CheckSettingsGrpcTlsConfigArgsDict']]]
     """
@@ -812,9 +812,9 @@ class CheckSettingsGrpcArgs:
                  tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  tls_config: pulumi.Input[Optional['CheckSettingsGrpcTlsConfigArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         :param pulumi.Input[_builtins.str] service: gRPC service.
-        :param pulumi.Input[_builtins.bool] tls: Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] tls: Whether or not TLS is used when the connection is initiated.
         :param pulumi.Input['CheckSettingsGrpcTlsConfigArgs'] tls_config: TLS config.
         """
         if ip_version is not None:
@@ -830,7 +830,7 @@ class CheckSettingsGrpcArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         """
         return pulumi.get(self, "ip_version")
 
@@ -854,7 +854,7 @@ class CheckSettingsGrpcArgs:
     @pulumi.getter
     def tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+        Whether or not TLS is used when the connection is initiated.
         """
         return pulumi.get(self, "tls")
 
@@ -890,7 +890,7 @@ class CheckSettingsGrpcTlsConfigArgsDict(TypedDict):
     """
     insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Disable target certificate validation. Defaults to `false`.
+    Disable target certificate validation.
     """
     server_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -909,7 +909,7 @@ class CheckSettingsGrpcTlsConfigArgs:
         :param pulumi.Input[_builtins.str] ca_cert: CA certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_cert: Client certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_key: Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
-        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation.
         :param pulumi.Input[_builtins.str] server_name: Used to verify the hostname for the targets.
         """
         if ca_cert is not None:
@@ -963,7 +963,7 @@ class CheckSettingsGrpcTlsConfigArgs:
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disable target certificate validation. Defaults to `false`.
+        Disable target certificate validation.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
@@ -1023,11 +1023,11 @@ class CheckSettingsHttpArgsDict(TypedDict):
     """
     fail_if_not_ssl: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Fail if SSL is not present. Defaults to `false`.
+    Fail if SSL is not present.
     """
     fail_if_ssl: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Fail if SSL is present. Defaults to `false`.
+    Fail if SSL is present.
     """
     headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -1035,15 +1035,15 @@ class CheckSettingsHttpArgsDict(TypedDict):
     """
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
     """
     method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
+    Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
     """
     no_follow_redirects: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Do not follow redirects. Defaults to `false`.
+    Do not follow redirects.
     """
     proxy_connect_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -1055,7 +1055,7 @@ class CheckSettingsHttpArgsDict(TypedDict):
     """
     secret_manager_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
+    The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
     """
     tls_config: NotRequired[pulumi.Input[Optional['CheckSettingsHttpTlsConfigArgsDict']]]
     """
@@ -1104,15 +1104,15 @@ class CheckSettingsHttpArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fail_if_body_not_matches_regexps: List of regexes. If any do not match the response body, the check will fail.
         :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsHttpFailIfHeaderMatchesRegexpArgs']]] fail_if_header_matches_regexps: Check fails if headers match.
         :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgs']]] fail_if_header_not_matches_regexps: Check fails if headers do not match.
-        :param pulumi.Input[_builtins.bool] fail_if_not_ssl: Fail if SSL is not present. Defaults to `false`.
-        :param pulumi.Input[_builtins.bool] fail_if_ssl: Fail if SSL is present. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] fail_if_not_ssl: Fail if SSL is not present.
+        :param pulumi.Input[_builtins.bool] fail_if_ssl: Fail if SSL is present.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] headers: The HTTP headers set for the probe.
-        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
-        :param pulumi.Input[_builtins.str] method: Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
-        :param pulumi.Input[_builtins.bool] no_follow_redirects: Do not follow redirects. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+        :param pulumi.Input[_builtins.str] method: Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+        :param pulumi.Input[_builtins.bool] no_follow_redirects: Do not follow redirects.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] proxy_connect_headers: The HTTP headers sent to the proxy URL
         :param pulumi.Input[_builtins.str] proxy_url: Proxy URL.
-        :param pulumi.Input[_builtins.bool] secret_manager_enabled: The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] secret_manager_enabled: The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
         :param pulumi.Input['CheckSettingsHttpTlsConfigArgs'] tls_config: TLS config.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valid_http_versions: List of valid HTTP versions. Options include `HTTP/1.0`, `HTTP/1.1`, `HTTP/2.0`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] valid_status_codes: Accepted status codes. If unset, defaults to 2xx.
@@ -1275,7 +1275,7 @@ class CheckSettingsHttpArgs:
     @pulumi.getter(name="failIfNotSsl")
     def fail_if_not_ssl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Fail if SSL is not present. Defaults to `false`.
+        Fail if SSL is not present.
         """
         return pulumi.get(self, "fail_if_not_ssl")
 
@@ -1287,7 +1287,7 @@ class CheckSettingsHttpArgs:
     @pulumi.getter(name="failIfSsl")
     def fail_if_ssl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Fail if SSL is present. Defaults to `false`.
+        Fail if SSL is present.
         """
         return pulumi.get(self, "fail_if_ssl")
 
@@ -1311,7 +1311,7 @@ class CheckSettingsHttpArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         """
         return pulumi.get(self, "ip_version")
 
@@ -1323,7 +1323,7 @@ class CheckSettingsHttpArgs:
     @pulumi.getter
     def method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
+        Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
         """
         return pulumi.get(self, "method")
 
@@ -1335,7 +1335,7 @@ class CheckSettingsHttpArgs:
     @pulumi.getter(name="noFollowRedirects")
     def no_follow_redirects(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Do not follow redirects. Defaults to `false`.
+        Do not follow redirects.
         """
         return pulumi.get(self, "no_follow_redirects")
 
@@ -1372,7 +1372,7 @@ class CheckSettingsHttpArgs:
     @_utilities.deprecated("""`secret_manager_enabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secret_manager_enabled` from your configuration.""")
     def secret_manager_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
+        The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
         """
         return pulumi.get(self, "secret_manager_enabled")
 
@@ -1475,7 +1475,7 @@ class CheckSettingsHttpFailIfHeaderMatchesRegexpArgsDict(TypedDict):
     """
     allow_missing: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Allow header to be missing from responses. Defaults to `false`.
+    Allow header to be missing from responses.
     """
 
 @pulumi.input_type
@@ -1487,7 +1487,7 @@ class CheckSettingsHttpFailIfHeaderMatchesRegexpArgs:
         """
         :param pulumi.Input[_builtins.str] header: Header name.
         :param pulumi.Input[_builtins.str] regexp: Regex that header value should match.
-        :param pulumi.Input[_builtins.bool] allow_missing: Allow header to be missing from responses. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] allow_missing: Allow header to be missing from responses.
         """
         pulumi.set(__self__, "header", header)
         pulumi.set(__self__, "regexp", regexp)
@@ -1522,7 +1522,7 @@ class CheckSettingsHttpFailIfHeaderMatchesRegexpArgs:
     @pulumi.getter(name="allowMissing")
     def allow_missing(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow header to be missing from responses. Defaults to `false`.
+        Allow header to be missing from responses.
         """
         return pulumi.get(self, "allow_missing")
 
@@ -1542,7 +1542,7 @@ class CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgsDict(TypedDict):
     """
     allow_missing: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Allow header to be missing from responses. Defaults to `false`.
+    Allow header to be missing from responses.
     """
 
 @pulumi.input_type
@@ -1554,7 +1554,7 @@ class CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgs:
         """
         :param pulumi.Input[_builtins.str] header: Header name.
         :param pulumi.Input[_builtins.str] regexp: Regex that header value should match.
-        :param pulumi.Input[_builtins.bool] allow_missing: Allow header to be missing from responses. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] allow_missing: Allow header to be missing from responses.
         """
         pulumi.set(__self__, "header", header)
         pulumi.set(__self__, "regexp", regexp)
@@ -1589,7 +1589,7 @@ class CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgs:
     @pulumi.getter(name="allowMissing")
     def allow_missing(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow header to be missing from responses. Defaults to `false`.
+        Allow header to be missing from responses.
         """
         return pulumi.get(self, "allow_missing")
 
@@ -1613,7 +1613,7 @@ class CheckSettingsHttpTlsConfigArgsDict(TypedDict):
     """
     insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Disable target certificate validation. Defaults to `false`.
+    Disable target certificate validation.
     """
     server_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1632,7 +1632,7 @@ class CheckSettingsHttpTlsConfigArgs:
         :param pulumi.Input[_builtins.str] ca_cert: CA certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_cert: Client certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_key: Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
-        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation.
         :param pulumi.Input[_builtins.str] server_name: Used to verify the hostname for the targets.
         """
         if ca_cert is not None:
@@ -1686,7 +1686,7 @@ class CheckSettingsHttpTlsConfigArgs:
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disable target certificate validation. Defaults to `false`.
+        Disable target certificate validation.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
@@ -1799,11 +1799,11 @@ class CheckSettingsMultihttpEntryArgs:
 class CheckSettingsMultihttpEntryAssertionArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
-    The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
+    The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
     """
     condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
+    The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
     """
     expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1811,7 +1811,7 @@ class CheckSettingsMultihttpEntryAssertionArgsDict(TypedDict):
     """
     subject: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
+    The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1827,10 +1827,10 @@ class CheckSettingsMultihttpEntryAssertionArgs:
                  subject: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
-        :param pulumi.Input[_builtins.str] condition: The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
+        :param pulumi.Input[_builtins.str] type: The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
+        :param pulumi.Input[_builtins.str] condition: The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
         :param pulumi.Input[_builtins.str] expression: The expression of the assertion. Should start with $.
-        :param pulumi.Input[_builtins.str] subject: The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
+        :param pulumi.Input[_builtins.str] subject: The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
         :param pulumi.Input[_builtins.str] value: The value of the assertion
         """
         pulumi.set(__self__, "type", type)
@@ -1847,7 +1847,7 @@ class CheckSettingsMultihttpEntryAssertionArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
+        The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
         """
         return pulumi.get(self, "type")
 
@@ -1859,7 +1859,7 @@ class CheckSettingsMultihttpEntryAssertionArgs:
     @pulumi.getter
     def condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
+        The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
         """
         return pulumi.get(self, "condition")
 
@@ -1883,7 +1883,7 @@ class CheckSettingsMultihttpEntryAssertionArgs:
     @pulumi.getter
     def subject(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
+        The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
         """
         return pulumi.get(self, "subject")
 
@@ -2177,7 +2177,7 @@ class CheckSettingsMultihttpEntryRequestQueryFieldArgs:
 class CheckSettingsMultihttpEntryVariableArgsDict(TypedDict):
     type: pulumi.Input[_builtins.str]
     """
-    The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
+    The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
     """
     attribute: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2200,7 +2200,7 @@ class CheckSettingsMultihttpEntryVariableArgs:
                  expression: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
+        :param pulumi.Input[_builtins.str] type: The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
         :param pulumi.Input[_builtins.str] attribute: The attribute to use when finding the variable value. Only used when type is CSS_SELECTOR
         :param pulumi.Input[_builtins.str] expression: The expression to when finding the variable. Should start with $. Only use when type is JSON_PATH or REGEX
         :param pulumi.Input[_builtins.str] name: The name of the variable to extract
@@ -2217,7 +2217,7 @@ class CheckSettingsMultihttpEntryVariableArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
+        The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
         """
         return pulumi.get(self, "type")
 
@@ -2265,15 +2265,15 @@ class CheckSettingsMultihttpEntryVariableArgs:
 class CheckSettingsPingArgsDict(TypedDict):
     dont_fragment: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
+    Set the DF-bit in the IP-header. Only works with ipV4.
     """
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
     """
     payload_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Payload size. Defaults to `0`.
+    Payload size.
     """
     source_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2288,9 +2288,9 @@ class CheckSettingsPingArgs:
                  payload_size: pulumi.Input[Optional[_builtins.int]] = None,
                  source_ip_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] dont_fragment: Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
-        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
-        :param pulumi.Input[_builtins.int] payload_size: Payload size. Defaults to `0`.
+        :param pulumi.Input[_builtins.bool] dont_fragment: Set the DF-bit in the IP-header. Only works with ipV4.
+        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+        :param pulumi.Input[_builtins.int] payload_size: Payload size.
         :param pulumi.Input[_builtins.str] source_ip_address: Source IP address.
         """
         if dont_fragment is not None:
@@ -2306,7 +2306,7 @@ class CheckSettingsPingArgs:
     @pulumi.getter(name="dontFragment")
     def dont_fragment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
+        Set the DF-bit in the IP-header. Only works with ipV4.
         """
         return pulumi.get(self, "dont_fragment")
 
@@ -2318,7 +2318,7 @@ class CheckSettingsPingArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         """
         return pulumi.get(self, "ip_version")
 
@@ -2330,7 +2330,7 @@ class CheckSettingsPingArgs:
     @pulumi.getter(name="payloadSize")
     def payload_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Payload size. Defaults to `0`.
+        Payload size.
         """
         return pulumi.get(self, "payload_size")
 
@@ -2373,7 +2373,7 @@ class CheckSettingsScriptedArgs:
 class CheckSettingsTcpArgsDict(TypedDict):
     ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+    Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
     """
     query_responses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgsDict']]]]]
     """
@@ -2385,7 +2385,7 @@ class CheckSettingsTcpArgsDict(TypedDict):
     """
     tls: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+    Whether or not TLS is used when the connection is initiated.
     """
     tls_config: NotRequired[pulumi.Input[Optional['CheckSettingsTcpTlsConfigArgsDict']]]
     """
@@ -2401,10 +2401,10 @@ class CheckSettingsTcpArgs:
                  tls: pulumi.Input[Optional[_builtins.bool]] = None,
                  tls_config: pulumi.Input[Optional['CheckSettingsTcpTlsConfigArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgs']]] query_responses: The query sent in the TCP probe and the expected associated response.
         :param pulumi.Input[_builtins.str] source_ip_address: Source IP address.
-        :param pulumi.Input[_builtins.bool] tls: Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] tls: Whether or not TLS is used when the connection is initiated.
         :param pulumi.Input['CheckSettingsTcpTlsConfigArgs'] tls_config: TLS config.
         """
         if ip_version is not None:
@@ -2422,7 +2422,7 @@ class CheckSettingsTcpArgs:
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+        Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
         """
         return pulumi.get(self, "ip_version")
 
@@ -2458,7 +2458,7 @@ class CheckSettingsTcpArgs:
     @pulumi.getter
     def tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+        Whether or not TLS is used when the connection is initiated.
         """
         return pulumi.get(self, "tls")
 
@@ -2490,7 +2490,7 @@ class CheckSettingsTcpQueryResponseArgsDict(TypedDict):
     """
     start_tls: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Upgrade TCP connection to TLS. Defaults to `false`.
+    Upgrade TCP connection to TLS.
     """
 
 @pulumi.input_type
@@ -2502,7 +2502,7 @@ class CheckSettingsTcpQueryResponseArgs:
         """
         :param pulumi.Input[_builtins.str] expect: Response to expect.
         :param pulumi.Input[_builtins.str] send: Data to send.
-        :param pulumi.Input[_builtins.bool] start_tls: Upgrade TCP connection to TLS. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] start_tls: Upgrade TCP connection to TLS.
         """
         pulumi.set(__self__, "expect", expect)
         pulumi.set(__self__, "send", send)
@@ -2537,7 +2537,7 @@ class CheckSettingsTcpQueryResponseArgs:
     @pulumi.getter(name="startTls")
     def start_tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Upgrade TCP connection to TLS. Defaults to `false`.
+        Upgrade TCP connection to TLS.
         """
         return pulumi.get(self, "start_tls")
 
@@ -2561,7 +2561,7 @@ class CheckSettingsTcpTlsConfigArgsDict(TypedDict):
     """
     insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Disable target certificate validation. Defaults to `false`.
+    Disable target certificate validation.
     """
     server_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2580,7 +2580,7 @@ class CheckSettingsTcpTlsConfigArgs:
         :param pulumi.Input[_builtins.str] ca_cert: CA certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_cert: Client certificate in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
         :param pulumi.Input[_builtins.str] client_key: Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
-        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Disable target certificate validation.
         :param pulumi.Input[_builtins.str] server_name: Used to verify the hostname for the targets.
         """
         if ca_cert is not None:
@@ -2634,7 +2634,7 @@ class CheckSettingsTcpTlsConfigArgs:
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disable target certificate validation. Defaults to `false`.
+        Disable target certificate validation.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
@@ -2658,15 +2658,15 @@ class CheckSettingsTcpTlsConfigArgs:
 class CheckSettingsTracerouteArgsDict(TypedDict):
     max_hops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum TTL for the trace Defaults to `64`.
+    Maximum TTL for the trace
     """
     max_unknown_hops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum number of hosts to travers that give no response Defaults to `15`.
+    Maximum number of hosts to travers that give no response
     """
     ptr_lookup: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Reverse lookup hostnames from IP addresses Defaults to `true`.
+    Reverse lookup hostnames from IP addresses
     """
 
 @pulumi.input_type
@@ -2676,9 +2676,9 @@ class CheckSettingsTracerouteArgs:
                  max_unknown_hops: pulumi.Input[Optional[_builtins.int]] = None,
                  ptr_lookup: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.int] max_hops: Maximum TTL for the trace Defaults to `64`.
-        :param pulumi.Input[_builtins.int] max_unknown_hops: Maximum number of hosts to travers that give no response Defaults to `15`.
-        :param pulumi.Input[_builtins.bool] ptr_lookup: Reverse lookup hostnames from IP addresses Defaults to `true`.
+        :param pulumi.Input[_builtins.int] max_hops: Maximum TTL for the trace
+        :param pulumi.Input[_builtins.int] max_unknown_hops: Maximum number of hosts to travers that give no response
+        :param pulumi.Input[_builtins.bool] ptr_lookup: Reverse lookup hostnames from IP addresses
         """
         if max_hops is not None:
             pulumi.set(__self__, "max_hops", max_hops)
@@ -2691,7 +2691,7 @@ class CheckSettingsTracerouteArgs:
     @pulumi.getter(name="maxHops")
     def max_hops(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum TTL for the trace Defaults to `64`.
+        Maximum TTL for the trace
         """
         return pulumi.get(self, "max_hops")
 
@@ -2703,7 +2703,7 @@ class CheckSettingsTracerouteArgs:
     @pulumi.getter(name="maxUnknownHops")
     def max_unknown_hops(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of hosts to travers that give no response Defaults to `15`.
+        Maximum number of hosts to travers that give no response
         """
         return pulumi.get(self, "max_unknown_hops")
 
@@ -2715,7 +2715,7 @@ class CheckSettingsTracerouteArgs:
     @pulumi.getter(name="ptrLookup")
     def ptr_lookup(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Reverse lookup hostnames from IP addresses Defaults to `true`.
+        Reverse lookup hostnames from IP addresses
         """
         return pulumi.get(self, "ptr_lookup")
 

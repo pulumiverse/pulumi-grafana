@@ -4,21 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const schedule = grafana.oncall.getSchedule({
- *     name: "example_schedule",
- * });
- * ```
- */
 export function getSchedule(args: GetScheduleArgs, opts?: pulumi.InvokeOptions): Promise<GetScheduleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getSchedule:getSchedule", {
@@ -30,9 +15,6 @@ export function getSchedule(args: GetScheduleArgs, opts?: pulumi.InvokeOptions):
  * A collection of arguments for invoking getSchedule.
  */
 export interface GetScheduleArgs {
-    /**
-     * The schedule name.
-     */
     name: string;
 }
 
@@ -44,30 +26,9 @@ export interface GetScheduleResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
-    /**
-     * The schedule name.
-     */
     readonly name: string;
-    /**
-     * The schedule type.
-     */
     readonly type: string;
 }
-/**
- * * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const schedule = grafana.oncall.getSchedule({
- *     name: "example_schedule",
- * });
- * ```
- */
 export function getScheduleOutput(args: GetScheduleOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetScheduleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getSchedule:getSchedule", {
@@ -79,8 +40,5 @@ export function getScheduleOutput(args: GetScheduleOutputArgs, opts?: pulumi.Inv
  * A collection of arguments for invoking getSchedule.
  */
 export interface GetScheduleOutputArgs {
-    /**
-     * The schedule name.
-     */
     name: pulumi.Input<string>;
 }

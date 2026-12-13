@@ -9,56 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
-//
-// At least one of `evaluatorIds`, `blockedTools`, or `redact` must be set. Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/agento11y"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := agento11y.NewHookRule(ctx, "example", &agento11y.HookRuleArgs{
-//				Redacts: agento11y.HookRuleRedactArray{
-//					&agento11y.HookRuleRedactArgs{
-//						Id:    pulumi.String("emails"),
-//						Regex: pulumi.String("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+"),
-//					},
-//				},
-//				RuleId:       pulumi.String("block_destructive_tools"),
-//				Phase:        pulumi.String("preflight"),
-//				ActionOnFail: pulumi.String("deny"),
-//				BlockedTools: pulumi.StringArray{
-//					pulumi.String("delete_*"),
-//					pulumi.String("drop_*"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_agento11y_hook_rule.name "{{ rule_id }}"
-// ```
 type HookRule struct {
 	pulumi.CustomResourceState
 

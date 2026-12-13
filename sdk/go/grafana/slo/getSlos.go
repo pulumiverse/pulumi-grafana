@@ -8,98 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Data source for retrieving all SLOs.
-//
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
-// * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := slo.NewSLO(ctx, "test", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Alerting: &slo.SLOAlertingArgs{
-//					Fastburn: &slo.SLOAlertingFastburnArgs{
-//						Annotations: slo.SLOAlertingFastburnAnnotationArray{
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("Critical - SLO Burn Rate Alert"),
-//							},
-//						},
-//						Labels: slo.SLOAlertingFastburnLabelArray{
-//							&slo.SLOAlertingFastburnLabelArgs{
-//								Key:   pulumi.String("type"),
-//								Value: pulumi.String("slo"),
-//							},
-//						},
-//					},
-//					Slowburn: &slo.SLOAlertingSlowburnArgs{
-//						Annotations: slo.SLOAlertingSlowburnAnnotationArray{
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("Warning - SLO Burn Rate Alert"),
-//							},
-//						},
-//						Labels: slo.SLOAlertingSlowburnLabelArray{
-//							&slo.SLOAlertingSlowburnLabelArgs{
-//								Key:   pulumi.String("type"),
-//								Value: pulumi.String("slo"),
-//							},
-//						},
-//					},
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("custom"),
-//						Value: pulumi.String("value"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Name:        pulumi.String("Terraform Testing"),
-//				Description: pulumi.String("Terraform Description"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = slo.GetSlos(ctx, &slo.GetSlosArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetSlos(ctx *pulumi.Context, args *GetSlosArgs, opts ...pulumi.InvokeOption) (*GetSlosResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSlosResult
@@ -112,15 +23,12 @@ func GetSlos(ctx *pulumi.Context, args *GetSlosArgs, opts ...pulumi.InvokeOption
 
 // A collection of arguments for invoking getSlos.
 type GetSlosArgs struct {
-	// List of all SLOs.
 	Slos []GetSlosSlo `pulumi:"slos"`
 }
 
 // A collection of values returned by getSlos.
 type GetSlosResult struct {
-	// The ID of this datasource. This is a constant value.
-	Id string `pulumi:"id"`
-	// List of all SLOs.
+	Id   string       `pulumi:"id"`
 	Slos []GetSlosSlo `pulumi:"slos"`
 }
 
@@ -131,7 +39,6 @@ func GetSlosOutput(ctx *pulumi.Context, args GetSlosOutputArgs, opts ...pulumi.I
 
 // A collection of arguments for invoking getSlos.
 type GetSlosOutputArgs struct {
-	// List of all SLOs.
 	Slos GetSlosSloArrayInput `pulumi:"slos"`
 }
 
@@ -154,12 +61,10 @@ func (o GetSlosResultOutput) ToGetSlosResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The ID of this datasource. This is a constant value.
 func (o GetSlosResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlosResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// List of all SLOs.
 func (o GetSlosResultOutput) Slos() GetSlosSloArrayOutput {
 	return o.ApplyT(func(v GetSlosResult) []GetSlosSlo { return v.Slos }).(GetSlosSloArrayOutput)
 }

@@ -8,97 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// This data source allows you to look up an existing Grafana Cloud Azure Credential resource in your stack.
-//
-// Refer to Configure authentication for the Grafana Provider
-// for information on authentication and required access policy scopes.
-//
-// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/azure/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloudprovider"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			testAzureCredential, err := cloudprovider.NewAzureCredential(ctx, "test", &cloudprovider.AzureCredentialArgs{
-//				AutoDiscoveryConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationArray{
-//					&cloudprovider.AzureCredentialAutoDiscoveryConfigurationArgs{
-//						ResourceTypeConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArray{
-//							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
-//								MetricConfiguration: []map[string]string{
-//									{
-//										"name": "TotalCoresQuotaUsed",
-//									},
-//								},
-//								ResourceTypeName: pulumi.String("Microsoft.App/containerApps"),
-//							},
-//							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
-//								MetricConfiguration: []map[string]interface{}{
-//									map[string]interface{}{
-//										"name": "Availability",
-//										"dimensions": []string{
-//											"GeoType",
-//											"ApiName",
-//										},
-//										"aggregations": []string{
-//											"Average",
-//										},
-//									},
-//								},
-//								ResourceTypeName: pulumi.String("Microsoft.Storage/storageAccounts/tableServices"),
-//							},
-//						},
-//						SubscriptionId: pulumi.String("my-subscription_id"),
-//					},
-//				},
-//				ResourceDiscoveryTagFilters: cloudprovider.AzureCredentialResourceDiscoveryTagFilterArray{
-//					&cloudprovider.AzureCredentialResourceDiscoveryTagFilterArgs{
-//						Key:   pulumi.String("key-1"),
-//						Value: pulumi.String("value-1"),
-//					},
-//					&cloudprovider.AzureCredentialResourceDiscoveryTagFilterArgs{
-//						Key:   pulumi.String("key-2"),
-//						Value: pulumi.String("value-2"),
-//					},
-//				},
-//				StackId:      pulumi.String("1"),
-//				Name:         pulumi.String("test-name"),
-//				ClientId:     pulumi.String("my-client-id"),
-//				ClientSecret: pulumi.String("my-client-secret"),
-//				TenantId:     pulumi.String("my-tenant-id"),
-//				ResourceTagsToAddToMetrics: pulumi.StringArray{
-//					pulumi.String("tag1"),
-//					pulumi.String("tag2"),
-//				},
-//				StaticLabels: pulumi.StringMap{
-//					"label1": pulumi.String("value1"),
-//					"label2": pulumi.String("value2"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_ = cloudprovider.GetAzureCredentialOutput(ctx, cloudprovider.GetAzureCredentialOutputArgs{
-//				StackId:    testAzureCredential.StackId,
-//				ResourceId: testAzureCredential.ResourceId,
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupAzureCredential(ctx *pulumi.Context, args *LookupAzureCredentialArgs, opts ...pulumi.InvokeOption) (*LookupAzureCredentialResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAzureCredentialResult
@@ -111,42 +23,26 @@ func LookupAzureCredential(ctx *pulumi.Context, args *LookupAzureCredentialArgs,
 
 // A collection of arguments for invoking getAzureCredential.
 type LookupAzureCredentialArgs struct {
-	// The list of auto discovery configurations.
 	AutoDiscoveryConfigurations []GetAzureCredentialAutoDiscoveryConfiguration `pulumi:"autoDiscoveryConfigurations"`
-	// The list of tag filters to apply to resources.
 	ResourceDiscoveryTagFilters []GetAzureCredentialResourceDiscoveryTagFilter `pulumi:"resourceDiscoveryTagFilters"`
-	// The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
-	ResourceId string `pulumi:"resourceId"`
-	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
+	ResourceId                  string                                         `pulumi:"resourceId"`
+	StackId                     string                                         `pulumi:"stackId"`
 }
 
 // A collection of values returned by getAzureCredential.
 type LookupAzureCredentialResult struct {
-	// The list of auto discovery configurations.
 	AutoDiscoveryConfigurations []GetAzureCredentialAutoDiscoveryConfiguration `pulumi:"autoDiscoveryConfigurations"`
-	// The client ID of the Azure Credential.
-	ClientId string `pulumi:"clientId"`
-	// The client secret of the Azure Credential.
-	ClientSecret string `pulumi:"clientSecret"`
-	// Whether the Azure Credential is enabled or not.
-	Enabled bool `pulumi:"enabled"`
-	// The Terraform Resource ID. This has the format "{{ stack*id }}:{{ resource*id }}".
-	Id string `pulumi:"id"`
-	// The name of the Azure Credential.
-	Name string `pulumi:"name"`
-	// The list of tag filters to apply to resources.
+	ClientId                    string                                         `pulumi:"clientId"`
+	ClientSecret                string                                         `pulumi:"clientSecret"`
+	Enabled                     bool                                           `pulumi:"enabled"`
+	Id                          string                                         `pulumi:"id"`
+	Name                        string                                         `pulumi:"name"`
 	ResourceDiscoveryTagFilters []GetAzureCredentialResourceDiscoveryTagFilter `pulumi:"resourceDiscoveryTagFilters"`
-	// The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
-	ResourceId string `pulumi:"resourceId"`
-	// The list of resource tags to add to metrics.
-	ResourceTagsToAddToMetrics []string `pulumi:"resourceTagsToAddToMetrics"`
-	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
-	// A set of static labels to add to all metrics exported using this credential.
-	StaticLabels map[string]string `pulumi:"staticLabels"`
-	// The tenant ID of the Azure Credential.
-	TenantId string `pulumi:"tenantId"`
+	ResourceId                  string                                         `pulumi:"resourceId"`
+	ResourceTagsToAddToMetrics  []string                                       `pulumi:"resourceTagsToAddToMetrics"`
+	StackId                     string                                         `pulumi:"stackId"`
+	StaticLabels                map[string]string                              `pulumi:"staticLabels"`
+	TenantId                    string                                         `pulumi:"tenantId"`
 }
 
 func LookupAzureCredentialOutput(ctx *pulumi.Context, args LookupAzureCredentialOutputArgs, opts ...pulumi.InvokeOption) LookupAzureCredentialResultOutput {
@@ -156,14 +52,10 @@ func LookupAzureCredentialOutput(ctx *pulumi.Context, args LookupAzureCredential
 
 // A collection of arguments for invoking getAzureCredential.
 type LookupAzureCredentialOutputArgs struct {
-	// The list of auto discovery configurations.
 	AutoDiscoveryConfigurations GetAzureCredentialAutoDiscoveryConfigurationArrayInput `pulumi:"autoDiscoveryConfigurations"`
-	// The list of tag filters to apply to resources.
 	ResourceDiscoveryTagFilters GetAzureCredentialResourceDiscoveryTagFilterArrayInput `pulumi:"resourceDiscoveryTagFilters"`
-	// The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
-	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId pulumi.StringInput `pulumi:"stackId"`
+	ResourceId                  pulumi.StringInput                                     `pulumi:"resourceId"`
+	StackId                     pulumi.StringInput                                     `pulumi:"stackId"`
 }
 
 func (LookupAzureCredentialOutputArgs) ElementType() reflect.Type {
@@ -185,66 +77,54 @@ func (o LookupAzureCredentialResultOutput) ToLookupAzureCredentialResultOutputWi
 	return o
 }
 
-// The list of auto discovery configurations.
 func (o LookupAzureCredentialResultOutput) AutoDiscoveryConfigurations() GetAzureCredentialAutoDiscoveryConfigurationArrayOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) []GetAzureCredentialAutoDiscoveryConfiguration {
 		return v.AutoDiscoveryConfigurations
 	}).(GetAzureCredentialAutoDiscoveryConfigurationArrayOutput)
 }
 
-// The client ID of the Azure Credential.
 func (o LookupAzureCredentialResultOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.ClientId }).(pulumi.StringOutput)
 }
 
-// The client secret of the Azure Credential.
 func (o LookupAzureCredentialResultOutput) ClientSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.ClientSecret }).(pulumi.StringOutput)
 }
 
-// Whether the Azure Credential is enabled or not.
 func (o LookupAzureCredentialResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Terraform Resource ID. This has the format "{{ stack*id }}:{{ resource*id }}".
 func (o LookupAzureCredentialResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Azure Credential.
 func (o LookupAzureCredentialResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The list of tag filters to apply to resources.
 func (o LookupAzureCredentialResultOutput) ResourceDiscoveryTagFilters() GetAzureCredentialResourceDiscoveryTagFilterArrayOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) []GetAzureCredentialResourceDiscoveryTagFilter {
 		return v.ResourceDiscoveryTagFilters
 	}).(GetAzureCredentialResourceDiscoveryTagFilterArrayOutput)
 }
 
-// The ID given by the Grafana Cloud Provider API to this Azure Credential resource.
 func (o LookupAzureCredentialResultOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The list of resource tags to add to metrics.
 func (o LookupAzureCredentialResultOutput) ResourceTagsToAddToMetrics() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) []string { return v.ResourceTagsToAddToMetrics }).(pulumi.StringArrayOutput)
 }
 
-// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 func (o LookupAzureCredentialResultOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// A set of static labels to add to all metrics exported using this credential.
 func (o LookupAzureCredentialResultOutput) StaticLabels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) map[string]string { return v.StaticLabels }).(pulumi.StringMapOutput)
 }
 
-// The tenant ID of the Azure Credential.
 func (o LookupAzureCredentialResultOutput) TenantId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureCredentialResult) string { return v.TenantId }).(pulumi.StringOutput)
 }

@@ -143,36 +143,7 @@ class ProductActivationDbO11yConfig(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['ProductActivationDbO11yConfigSpecArgs', 'ProductActivationDbO11yConfigSpecArgsDict', 'outputs.ProductActivationDbO11yConfigSpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana Database Observability configurations using the Grafana APIs.
-
-        This resource allows you to enable or disable database observability features.
-
-        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.cloud.v1alpha1.ProductActivationDbO11yConfig("example",
-            metadata={
-                "uid": "global",
-            },
-            spec={
-                "enabled": True,
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing database observability config by its UID
-
-        ```sh
-        $ pulumi import grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig example my-db-o11y-config
-        ```
-
+        Create a ProductActivationDbO11yConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -187,36 +158,7 @@ class ProductActivationDbO11yConfig(pulumi.CustomResource):
                  args: Optional[ProductActivationDbO11yConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Database Observability configurations using the Grafana APIs.
-
-        This resource allows you to enable or disable database observability features.
-
-        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.cloud.v1alpha1.ProductActivationDbO11yConfig("example",
-            metadata={
-                "uid": "global",
-            },
-            spec={
-                "enabled": True,
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing database observability config by its UID
-
-        ```sh
-        $ pulumi import grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig example my-db-o11y-config
-        ```
-
+        Create a ProductActivationDbO11yConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProductActivationDbO11yConfigArgs args: The arguments to use to populate this resource's properties.

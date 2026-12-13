@@ -9,7 +9,7 @@ import (
 	// The linter requires unnamed imports to have a doc comment
 	_ "embed"
 
-	grafana "github.com/grafana/terraform-provider-grafana/v4/pkg/provider"
+	grafana "github.com/grafana/terraform-provider-grafana/v5/pkg/provider"
 
 	pfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
@@ -20,7 +20,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 
-	"github.com/pulumiverse/pulumi-grafana/provider/v2/pkg/version"
+	"github.com/pulumiverse/pulumi-grafana/provider/v3/pkg/version"
 )
 
 // all of the token components used below.

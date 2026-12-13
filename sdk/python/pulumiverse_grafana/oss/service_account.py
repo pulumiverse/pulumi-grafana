@@ -173,30 +173,7 @@ class ServiceAccount(pulumi.CustomResource):
                  role: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        admin = grafana.oss.ServiceAccount("admin",
-            name="admin sa",
-            role="Admin",
-            is_disabled=False)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_service_account.name "{{ id }}"
-        terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a ServiceAccount resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -212,30 +189,7 @@ class ServiceAccount(pulumi.CustomResource):
                  args: ServiceAccountArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        admin = grafana.oss.ServiceAccount("admin",
-            name="admin sa",
-            role="Admin",
-            is_disabled=False)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_service_account.name "{{ id }}"
-        terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a ServiceAccount resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountArgs args: The arguments to use to populate this resource's properties.

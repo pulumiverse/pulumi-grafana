@@ -17,7 +17,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         private InputMap<string>? _annotations;
 
         /// <summary>
-        /// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `Summary` or `RunbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+        /// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `Summary` or `RunbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
         /// </summary>
         public InputMap<string> Annotations
         {
@@ -50,13 +50,13 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         public Input<string>? ExecErrState { get; set; }
 
         /// <summary>
-        /// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+        /// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
         /// </summary>
         [Input("for")]
         public Input<string>? For { get; set; }
 
         /// <summary>
-        /// Sets whether the alert should be paused or not. Defaults to `False`.
+        /// Sets whether the alert should be paused or not.
         /// </summary>
         [Input("isPaused")]
         public Input<bool>? IsPaused { get; set; }
@@ -71,7 +71,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+        /// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         /// </summary>
         public InputMap<string> Labels
         {

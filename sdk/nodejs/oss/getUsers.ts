@@ -6,29 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
- *
- * This data source uses Grafana's admin APIs for reading users which
- * does not currently work with API Tokens. You must use basic auth.
- * This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const testAllUsers = new grafana.oss.User("test_all_users", {
- *     email: "all_users@example.com",
- *     name: "Testing grafana_users",
- *     login: "test-grafana-users",
- *     password: "my-password",
- * });
- * const allUsers = grafana.oss.getUsers({});
- * ```
- */
 export function getUsers(opts?: pulumi.InvokeOptions): Promise<GetUsersResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:oss/getUsers:getUsers", {
@@ -43,34 +20,8 @@ export interface GetUsersResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
-    /**
-     * The Grafana instance's users.
-     */
     readonly users: outputs.oss.GetUsersUser[];
 }
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
- *
- * This data source uses Grafana's admin APIs for reading users which
- * does not currently work with API Tokens. You must use basic auth.
- * This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const testAllUsers = new grafana.oss.User("test_all_users", {
- *     email: "all_users@example.com",
- *     name: "Testing grafana_users",
- *     login: "test-grafana-users",
- *     password: "my-password",
- * });
- * const allUsers = grafana.oss.getUsers({});
- * ```
- */
 export function getUsersOutput(opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUsersResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:oss/getUsers:getUsers", {

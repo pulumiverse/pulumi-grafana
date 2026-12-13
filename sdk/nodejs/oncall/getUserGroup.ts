@@ -4,20 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/user_groups/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const exampleUserGroup = grafana.oncall.getUserGroup({
- *     slackHandle: "example_slack_handle",
- * });
- * ```
- */
 export function getUserGroup(args: GetUserGroupArgs, opts?: pulumi.InvokeOptions): Promise<GetUserGroupResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getUserGroup:getUserGroup", {
@@ -43,20 +29,6 @@ export interface GetUserGroupResult {
     readonly slackHandle: string;
     readonly slackId: string;
 }
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/user_groups/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const exampleUserGroup = grafana.oncall.getUserGroup({
- *     slackHandle: "example_slack_handle",
- * });
- * ```
- */
 export function getUserGroupOutput(args: GetUserGroupOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUserGroupResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getUserGroup:getUserGroup", {

@@ -15,7 +15,7 @@ namespace Pulumiverse.Grafana.OnCall.Outputs
     public sealed class IntegrationDefaultRouteTelegram
     {
         /// <summary>
-        /// Enable notification in Telegram. Defaults to `True`.
+        /// Enable notification in Telegram.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>

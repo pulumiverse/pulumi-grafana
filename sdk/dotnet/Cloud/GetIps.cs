@@ -12,72 +12,12 @@ namespace Pulumiverse.Grafana.Cloud
 {
     public static class GetIps
     {
-        /// <summary>
-        /// Data source for retrieving sets of cloud IPs.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.Cloud.GetIps.Invoke();
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetIpsResult> InvokeAsync(InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetIpsResult>("grafana:cloud/getIps:getIps", InvokeArgs.Empty, options.WithDefaults());
 
-        /// <summary>
-        /// Data source for retrieving sets of cloud IPs.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.Cloud.GetIps.Invoke();
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetIpsResult> Invoke(InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetIpsResult>("grafana:cloud/getIps:getIps", InvokeArgs.Empty, options.WithDefaults());
 
-        /// <summary>
-        /// Data source for retrieving sets of cloud IPs.
-        /// 
-        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = Grafana.Cloud.GetIps.Invoke();
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetIpsResult> Invoke(InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetIpsResult>("grafana:cloud/getIps:getIps", InvokeArgs.Empty, options.WithDefaults());
     }
@@ -86,37 +26,13 @@ namespace Pulumiverse.Grafana.Cloud
     [OutputType]
     public sealed class GetIpsResult
     {
-        /// <summary>
-        /// Set of IP addresses that are used for hosted alerts.
-        /// </summary>
         public readonly ImmutableArray<string> HostedAlerts;
-        /// <summary>
-        /// Set of IP addresses that are used for hosted Grafana.
-        /// </summary>
         public readonly ImmutableArray<string> HostedGrafanas;
-        /// <summary>
-        /// Set of IP addresses that are used for hosted logs.
-        /// </summary>
         public readonly ImmutableArray<string> HostedLogs;
-        /// <summary>
-        /// Set of IP addresses that are used for hosted metrics.
-        /// </summary>
         public readonly ImmutableArray<string> HostedMetrics;
-        /// <summary>
-        /// Set of IP addresses that are used for the OTLP Gateway.
-        /// </summary>
         public readonly ImmutableArray<string> HostedOtlps;
-        /// <summary>
-        /// Set of IP addresses that are used for hosted profiles.
-        /// </summary>
         public readonly ImmutableArray<string> HostedProfiles;
-        /// <summary>
-        /// Set of IP addresses that are used for hosted traces.
-        /// </summary>
         public readonly ImmutableArray<string> HostedTraces;
-        /// <summary>
-        /// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
-        /// </summary>
         public readonly string Id;
 
         [OutputConstructor]

@@ -4,30 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.User("test", {
- *     email: "test.datasource@example.com",
- *     name: "Testing Datasource",
- *     login: "test-datasource",
- *     password: "my-password",
- * });
- * const fromEmail = grafana.oss.getOrganizationUserOutput({
- *     email: test.email,
- * });
- * const fromLogin = grafana.oss.getOrganizationUserOutput({
- *     login: test.login,
- * });
- * ```
- */
 export function getOrganizationUser(args?: GetOrganizationUserArgs, opts?: pulumi.InvokeOptions): Promise<GetOrganizationUserResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -42,17 +18,8 @@ export function getOrganizationUser(args?: GetOrganizationUserArgs, opts?: pulum
  * A collection of arguments for invoking getOrganizationUser.
  */
 export interface GetOrganizationUserArgs {
-    /**
-     * The email address of the Grafana user. Defaults to ``.
-     */
     email?: string;
-    /**
-     * The username of the Grafana user. Defaults to ``.
-     */
     login?: string;
-    /**
-     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
-     */
     orgId?: string;
 }
 
@@ -60,51 +27,15 @@ export interface GetOrganizationUserArgs {
  * A collection of values returned by getOrganizationUser.
  */
 export interface GetOrganizationUserResult {
-    /**
-     * The email address of the Grafana user. Defaults to ``.
-     */
     readonly email?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
-    /**
-     * The username of the Grafana user. Defaults to ``.
-     */
     readonly login?: string;
-    /**
-     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
-     */
     readonly orgId?: string;
-    /**
-     * The numerical ID of the Grafana user.
-     */
     readonly userId: number;
 }
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.User("test", {
- *     email: "test.datasource@example.com",
- *     name: "Testing Datasource",
- *     login: "test-datasource",
- *     password: "my-password",
- * });
- * const fromEmail = grafana.oss.getOrganizationUserOutput({
- *     email: test.email,
- * });
- * const fromLogin = grafana.oss.getOrganizationUserOutput({
- *     login: test.login,
- * });
- * ```
- */
 export function getOrganizationUserOutput(args?: GetOrganizationUserOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetOrganizationUserResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -119,16 +50,7 @@ export function getOrganizationUserOutput(args?: GetOrganizationUserOutputArgs, 
  * A collection of arguments for invoking getOrganizationUser.
  */
 export interface GetOrganizationUserOutputArgs {
-    /**
-     * The email address of the Grafana user. Defaults to ``.
-     */
     email?: pulumi.Input<string | undefined>;
-    /**
-     * The username of the Grafana user. Defaults to ``.
-     */
     login?: pulumi.Input<string | undefined>;
-    /**
-     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
-     */
     orgId?: pulumi.Input<string | undefined>;
 }

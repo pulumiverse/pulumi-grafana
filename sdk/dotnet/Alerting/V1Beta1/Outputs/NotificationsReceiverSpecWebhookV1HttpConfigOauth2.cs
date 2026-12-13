@@ -15,13 +15,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     public sealed class NotificationsReceiverSpecWebhookV1HttpConfigOauth2
     {
         /// <summary>
-        /// Client ID to use when authenticating. Required when the block is set.
+        /// Client ID to use when authenticating.
         /// </summary>
-        public readonly string? ClientId;
+        public readonly string ClientId;
         /// <summary>
-        /// Client secret to use when authenticating. Required when the block is set.
+        /// Client secret to use when authenticating.
         /// </summary>
-        public readonly string? ClientSecret;
+        public readonly string ClientSecret;
         /// <summary>
         /// Optional parameters to append to the access token request.
         /// </summary>
@@ -39,15 +39,15 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly Outputs.NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig? TlsConfig;
         /// <summary>
-        /// URL for the access token endpoint. Required when the block is set.
+        /// URL for the access token endpoint.
         /// </summary>
-        public readonly string? TokenUrl;
+        public readonly string TokenUrl;
 
         [OutputConstructor]
         private NotificationsReceiverSpecWebhookV1HttpConfigOauth2(
-            string? clientId,
+            string clientId,
 
-            string? clientSecret,
+            string clientSecret,
 
             ImmutableDictionary<string, string>? endpointParams,
 
@@ -57,7 +57,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
 
             Outputs.NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig? tlsConfig,
 
-            string? tokenUrl)
+            string tokenUrl)
         {
             ClientId = clientId;
             ClientSecret = clientSecret;

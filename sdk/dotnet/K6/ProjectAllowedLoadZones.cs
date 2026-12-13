@@ -10,43 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.K6
 {
-    /// <summary>
-    /// Manages allowed private load zones for a k6 project.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var testProjectAllowedLoadZones = new Grafana.K6.Project("test_project_allowed_load_zones", new()
-    ///     {
-    ///         Name = "Terraform Project Test Allowed Load Zones",
-    ///     });
-    /// 
-    ///     var testAllowedZones = new Grafana.K6.ProjectAllowedLoadZones("test_allowed_zones", new()
-    ///     {
-    ///         ProjectId = testProjectAllowedLoadZones.Id,
-    ///         AllowedLoadZones = new[]
-    ///         {
-    ///             "my-load-zone-1",
-    ///             "other-load-zone",
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_k6_project_allowed_load_zones.name "{{ project_id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:k6/projectAllowedLoadZones:ProjectAllowedLoadZones")]
     public partial class ProjectAllowedLoadZones : global::Pulumi.CustomResource
     {

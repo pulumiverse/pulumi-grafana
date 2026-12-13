@@ -10,42 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
-    /// <summary>
-    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
-    /// 
-    /// Required access policy scopes:
-    /// 
-    /// * stacks:read
-    /// * stacks:write
-    /// * stacks:delete
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Cloud.Stack("test", new()
-    ///     {
-    ///         Name = "gcloudstacktest",
-    ///         Slug = "gcloudstacktest",
-    ///         RegionSlug = "eu",
-    ///         Description = "Test Grafana Cloud Stack",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/stack:Stack")]
     public partial class Stack : global::Pulumi.CustomResource
     {
@@ -110,7 +74,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> ConnectionsApiUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion.
         /// </summary>
         [Output("deleteProtection")]
         public Output<bool?> DeleteProtection { get; private set; } = null!;
@@ -146,6 +110,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> FleetManagementPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+        /// </summary>
+        [Output("fleetManagementPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> FleetManagementPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("fleetManagementPrivateConnectivityInfoPrivateDns")]
@@ -156,6 +126,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("fleetManagementPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> FleetManagementPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("fleetManagementPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> FleetManagementPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
@@ -221,6 +197,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> GraphitePrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+        /// </summary>
+        [Output("graphitePrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> GraphitePrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("graphitePrivateConnectivityInfoPrivateDns")]
@@ -231,6 +213,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("graphitePrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> GraphitePrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("graphitePrivateConnectivityInfoServiceAttachment")]
+        public Output<string> GraphitePrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
@@ -254,7 +242,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> InfluxUrl { get; private set; } = null!;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         [Output("labels")]
         public Output<ImmutableDictionary<string, string>?> Labels { get; private set; } = null!;
@@ -287,6 +275,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> LogsPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+        /// </summary>
+        [Output("logsPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> LogsPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("logsPrivateConnectivityInfoPrivateDns")]
@@ -297,6 +291,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("logsPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> LogsPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("logsPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> LogsPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
@@ -356,6 +356,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> OtlpPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+        /// </summary>
+        [Output("otlpPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> OtlpPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("otlpPrivateConnectivityInfoPrivateDns")]
@@ -366,6 +372,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("otlpPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> OtlpPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("otlpPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> OtlpPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
@@ -392,6 +404,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> PdcApiPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+        /// </summary>
+        [Output("pdcApiPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> PdcApiPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("pdcApiPrivateConnectivityInfoPrivateDns")]
@@ -402,6 +420,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("pdcApiPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> PdcApiPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("pdcApiPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> PdcApiPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
@@ -422,6 +446,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> PdcGatewayPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+        /// </summary>
+        [Output("pdcGatewayPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> PdcGatewayPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("pdcGatewayPrivateConnectivityInfoPrivateDns")]
@@ -432,6 +462,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("pdcGatewayPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> PdcGatewayPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("pdcGatewayPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> PdcGatewayPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
@@ -467,6 +503,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> ProfilesPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+        /// </summary>
+        [Output("profilesPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> ProfilesPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("profilesPrivateConnectivityInfoPrivateDns")]
@@ -477,6 +519,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("profilesPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> ProfilesPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("profilesPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> ProfilesPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
@@ -524,6 +572,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> PrometheusPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+        /// </summary>
+        [Output("prometheusPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> PrometheusPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("prometheusPrivateConnectivityInfoPrivateDns")]
@@ -534,6 +588,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("prometheusPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> PrometheusPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("prometheusPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> PrometheusPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
@@ -623,6 +683,12 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<ImmutableArray<string>> TracesPrivateConnectivityInfoAvailabilityZones { get; private set; } = null!;
 
         /// <summary>
+        /// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+        /// </summary>
+        [Output("tracesPrivateConnectivityInfoDomainNames")]
+        public Output<ImmutableArray<string>> TracesPrivateConnectivityInfoDomainNames { get; private set; } = null!;
+
+        /// <summary>
         /// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
         [Output("tracesPrivateConnectivityInfoPrivateDns")]
@@ -633,6 +699,12 @@ namespace Pulumiverse.Grafana.Cloud
         /// </summary>
         [Output("tracesPrivateConnectivityInfoRegions")]
         public Output<ImmutableArray<string>> TracesPrivateConnectivityInfoRegions { get; private set; } = null!;
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Output("tracesPrivateConnectivityInfoServiceAttachment")]
+        public Output<string> TracesPrivateConnectivityInfoServiceAttachment { get; private set; } = null!;
 
         /// <summary>
         /// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
@@ -659,13 +731,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         /// </summary>
         [Output("waitForReadiness")]
         public Output<bool?> WaitForReadiness { get; private set; } = null!;
 
         /// <summary>
-        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        /// How long to wait for readiness (if enabled).
         /// </summary>
         [Output("waitForReadinessTimeout")]
         public Output<string?> WaitForReadinessTimeout { get; private set; } = null!;
@@ -718,7 +790,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion.
         /// </summary>
         [Input("deleteProtection")]
         public Input<bool>? DeleteProtection { get; set; }
@@ -733,7 +805,7 @@ namespace Pulumiverse.Grafana.Cloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -766,13 +838,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         /// </summary>
         [Input("waitForReadiness")]
         public Input<bool>? WaitForReadiness { get; set; }
 
         /// <summary>
-        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        /// How long to wait for readiness (if enabled).
         /// </summary>
         [Input("waitForReadinessTimeout")]
         public Input<string>? WaitForReadinessTimeout { get; set; }
@@ -846,7 +918,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? ConnectionsApiUrl { get; set; }
 
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion.
         /// </summary>
         [Input("deleteProtection")]
         public Input<bool>? DeleteProtection { get; set; }
@@ -893,6 +965,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _fleetManagementPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("fleetManagementPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _fleetManagementPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+        /// </summary>
+        public InputList<string> FleetManagementPrivateConnectivityInfoDomainNames
+        {
+            get => _fleetManagementPrivateConnectivityInfoDomainNames ?? (_fleetManagementPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _fleetManagementPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -910,6 +994,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _fleetManagementPrivateConnectivityInfoRegions ?? (_fleetManagementPrivateConnectivityInfoRegions = new InputList<string>());
             set => _fleetManagementPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("fleetManagementPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? FleetManagementPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
@@ -986,6 +1076,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _graphitePrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("graphitePrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _graphitePrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+        /// </summary>
+        public InputList<string> GraphitePrivateConnectivityInfoDomainNames
+        {
+            get => _graphitePrivateConnectivityInfoDomainNames ?? (_graphitePrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _graphitePrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1003,6 +1105,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _graphitePrivateConnectivityInfoRegions ?? (_graphitePrivateConnectivityInfoRegions = new InputList<string>());
             set => _graphitePrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("graphitePrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? GraphitePrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
@@ -1029,7 +1137,7 @@ namespace Pulumiverse.Grafana.Cloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -1076,6 +1184,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _logsPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("logsPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _logsPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+        /// </summary>
+        public InputList<string> LogsPrivateConnectivityInfoDomainNames
+        {
+            get => _logsPrivateConnectivityInfoDomainNames ?? (_logsPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _logsPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1093,6 +1213,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _logsPrivateConnectivityInfoRegions ?? (_logsPrivateConnectivityInfoRegions = new InputList<string>());
             set => _logsPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("logsPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? LogsPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
@@ -1163,6 +1289,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _otlpPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("otlpPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _otlpPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+        /// </summary>
+        public InputList<string> OtlpPrivateConnectivityInfoDomainNames
+        {
+            get => _otlpPrivateConnectivityInfoDomainNames ?? (_otlpPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _otlpPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1180,6 +1318,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _otlpPrivateConnectivityInfoRegions ?? (_otlpPrivateConnectivityInfoRegions = new InputList<string>());
             set => _otlpPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("otlpPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? OtlpPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
@@ -1217,6 +1361,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _pdcApiPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("pdcApiPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _pdcApiPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+        /// </summary>
+        public InputList<string> PdcApiPrivateConnectivityInfoDomainNames
+        {
+            get => _pdcApiPrivateConnectivityInfoDomainNames ?? (_pdcApiPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _pdcApiPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1234,6 +1390,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _pdcApiPrivateConnectivityInfoRegions ?? (_pdcApiPrivateConnectivityInfoRegions = new InputList<string>());
             set => _pdcApiPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("pdcApiPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? PdcApiPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
@@ -1265,6 +1427,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _pdcGatewayPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("pdcGatewayPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _pdcGatewayPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+        /// </summary>
+        public InputList<string> PdcGatewayPrivateConnectivityInfoDomainNames
+        {
+            get => _pdcGatewayPrivateConnectivityInfoDomainNames ?? (_pdcGatewayPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _pdcGatewayPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1282,6 +1456,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _pdcGatewayPrivateConnectivityInfoRegions ?? (_pdcGatewayPrivateConnectivityInfoRegions = new InputList<string>());
             set => _pdcGatewayPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("pdcGatewayPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? PdcGatewayPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
@@ -1328,6 +1508,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _profilesPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("profilesPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _profilesPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+        /// </summary>
+        public InputList<string> ProfilesPrivateConnectivityInfoDomainNames
+        {
+            get => _profilesPrivateConnectivityInfoDomainNames ?? (_profilesPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _profilesPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1345,6 +1537,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _profilesPrivateConnectivityInfoRegions ?? (_profilesPrivateConnectivityInfoRegions = new InputList<string>());
             set => _profilesPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("profilesPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? ProfilesPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
@@ -1403,6 +1601,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _prometheusPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("prometheusPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _prometheusPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+        /// </summary>
+        public InputList<string> PrometheusPrivateConnectivityInfoDomainNames
+        {
+            get => _prometheusPrivateConnectivityInfoDomainNames ?? (_prometheusPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _prometheusPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1420,6 +1630,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _prometheusPrivateConnectivityInfoRegions ?? (_prometheusPrivateConnectivityInfoRegions = new InputList<string>());
             set => _prometheusPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("prometheusPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? PrometheusPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
@@ -1520,6 +1736,18 @@ namespace Pulumiverse.Grafana.Cloud
             set => _tracesPrivateConnectivityInfoAvailabilityZones = value;
         }
 
+        [Input("tracesPrivateConnectivityInfoDomainNames")]
+        private InputList<string>? _tracesPrivateConnectivityInfoDomainNames;
+
+        /// <summary>
+        /// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+        /// </summary>
+        public InputList<string> TracesPrivateConnectivityInfoDomainNames
+        {
+            get => _tracesPrivateConnectivityInfoDomainNames ?? (_tracesPrivateConnectivityInfoDomainNames = new InputList<string>());
+            set => _tracesPrivateConnectivityInfoDomainNames = value;
+        }
+
         /// <summary>
         /// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
         /// </summary>
@@ -1537,6 +1765,12 @@ namespace Pulumiverse.Grafana.Cloud
             get => _tracesPrivateConnectivityInfoRegions ?? (_tracesPrivateConnectivityInfoRegions = new InputList<string>());
             set => _tracesPrivateConnectivityInfoRegions = value;
         }
+
+        /// <summary>
+        /// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+        /// </summary>
+        [Input("tracesPrivateConnectivityInfoServiceAttachment")]
+        public Input<string>? TracesPrivateConnectivityInfoServiceAttachment { get; set; }
 
         /// <summary>
         /// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
@@ -1563,13 +1797,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         /// </summary>
         [Input("waitForReadiness")]
         public Input<bool>? WaitForReadiness { get; set; }
 
         /// <summary>
-        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        /// How long to wait for readiness (if enabled).
         /// </summary>
         [Input("waitForReadinessTimeout")]
         public Input<string>? WaitForReadinessTimeout { get; set; }

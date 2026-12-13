@@ -4,35 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
- *
- * Required access policy scopes:
- *
- * * stacks:read
- * * stacks:write
- * * stacks:delete
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.cloud.Stack("test", {
- *     name: "gcloudstacktest",
- *     slug: "gcloudstacktest",
- *     regionSlug: "eu",
- *     description: "Test Grafana Cloud Stack",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
- * ```
- */
 export class Stack extends pulumi.CustomResource {
     /**
      * Get an existing Stack resource's state with the given name, ID, and optional extra
@@ -113,7 +84,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly connectionsApiUrl: pulumi.Output<string>;
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+     * Whether to enable delete protection for the stack, preventing accidental deletion.
      */
     declare public readonly deleteProtection: pulumi.Output<boolean | undefined>;
     /**
@@ -137,6 +108,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly fleetManagementPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+     */
+    declare public /*out*/ readonly fleetManagementPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly fleetManagementPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -144,6 +119,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly fleetManagementPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly fleetManagementPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
@@ -186,6 +165,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly graphitePrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+     */
+    declare public /*out*/ readonly graphitePrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly graphitePrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -193,6 +176,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly graphitePrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly graphitePrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
@@ -205,7 +192,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly influxUrl: pulumi.Output<string>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
      */
     declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -226,6 +213,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly logsPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Logs (only for GCP stacks).
+     */
+    declare public /*out*/ readonly logsPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly logsPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -233,6 +224,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Logs when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly logsPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly logsPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
      */
@@ -269,6 +264,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly otlpPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+     */
+    declare public /*out*/ readonly otlpPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly otlpPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -276,6 +275,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly otlpPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly otlpPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
@@ -293,6 +296,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly pdcApiPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+     */
+    declare public /*out*/ readonly pdcApiPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly pdcApiPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -300,6 +307,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly pdcApiPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly pdcApiPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
@@ -313,6 +324,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly pdcGatewayPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+     */
+    declare public /*out*/ readonly pdcGatewayPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly pdcGatewayPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -320,6 +335,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly pdcGatewayPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly pdcGatewayPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
@@ -342,6 +361,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly profilesPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+     */
+    declare public /*out*/ readonly profilesPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly profilesPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -349,6 +372,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly profilesPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly profilesPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
@@ -377,6 +404,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly prometheusPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+     */
+    declare public /*out*/ readonly prometheusPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly prometheusPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -384,6 +415,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly prometheusPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly prometheusPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
@@ -442,6 +477,10 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly tracesPrivateConnectivityInfoAvailabilityZones: pulumi.Output<string[]>;
     /**
+     * GCP Private Service Connect domain names for Traces (only for GCP stacks).
+     */
+    declare public /*out*/ readonly tracesPrivateConnectivityInfoDomainNames: pulumi.Output<string[]>;
+    /**
      * Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly tracesPrivateConnectivityInfoPrivateDns: pulumi.Output<string>;
@@ -449,6 +488,10 @@ export class Stack extends pulumi.CustomResource {
      * Regions for Traces when using AWS PrivateLink (only for AWS stacks)
      */
     declare public /*out*/ readonly tracesPrivateConnectivityInfoRegions: pulumi.Output<string[]>;
+    /**
+     * GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    declare public /*out*/ readonly tracesPrivateConnectivityInfoServiceAttachment: pulumi.Output<string>;
     /**
      * Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
      */
@@ -464,11 +507,11 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public readonly url: pulumi.Output<string>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
      */
     declare public readonly waitForReadiness: pulumi.Output<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
+     * How long to wait for readiness (if enabled).
      */
     declare public readonly waitForReadinessTimeout: pulumi.Output<string | undefined>;
 
@@ -501,8 +544,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["fleetManagementName"] = state?.fleetManagementName;
             resourceInputs["fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"] = state?.fleetManagementPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["fleetManagementPrivateConnectivityInfoAvailabilityZones"] = state?.fleetManagementPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["fleetManagementPrivateConnectivityInfoDomainNames"] = state?.fleetManagementPrivateConnectivityInfoDomainNames;
             resourceInputs["fleetManagementPrivateConnectivityInfoPrivateDns"] = state?.fleetManagementPrivateConnectivityInfoPrivateDns;
             resourceInputs["fleetManagementPrivateConnectivityInfoRegions"] = state?.fleetManagementPrivateConnectivityInfoRegions;
+            resourceInputs["fleetManagementPrivateConnectivityInfoServiceAttachment"] = state?.fleetManagementPrivateConnectivityInfoServiceAttachment;
             resourceInputs["fleetManagementPrivateConnectivityInfoServiceName"] = state?.fleetManagementPrivateConnectivityInfoServiceName;
             resourceInputs["fleetManagementStatus"] = state?.fleetManagementStatus;
             resourceInputs["fleetManagementUrl"] = state?.fleetManagementUrl;
@@ -514,8 +559,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["graphiteName"] = state?.graphiteName;
             resourceInputs["graphitePrivateConnectivityInfoAvailabilityZoneIds"] = state?.graphitePrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["graphitePrivateConnectivityInfoAvailabilityZones"] = state?.graphitePrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["graphitePrivateConnectivityInfoDomainNames"] = state?.graphitePrivateConnectivityInfoDomainNames;
             resourceInputs["graphitePrivateConnectivityInfoPrivateDns"] = state?.graphitePrivateConnectivityInfoPrivateDns;
             resourceInputs["graphitePrivateConnectivityInfoRegions"] = state?.graphitePrivateConnectivityInfoRegions;
+            resourceInputs["graphitePrivateConnectivityInfoServiceAttachment"] = state?.graphitePrivateConnectivityInfoServiceAttachment;
             resourceInputs["graphitePrivateConnectivityInfoServiceName"] = state?.graphitePrivateConnectivityInfoServiceName;
             resourceInputs["graphiteStatus"] = state?.graphiteStatus;
             resourceInputs["graphiteUrl"] = state?.graphiteUrl;
@@ -527,8 +574,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["logsName"] = state?.logsName;
             resourceInputs["logsPrivateConnectivityInfoAvailabilityZoneIds"] = state?.logsPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["logsPrivateConnectivityInfoAvailabilityZones"] = state?.logsPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["logsPrivateConnectivityInfoDomainNames"] = state?.logsPrivateConnectivityInfoDomainNames;
             resourceInputs["logsPrivateConnectivityInfoPrivateDns"] = state?.logsPrivateConnectivityInfoPrivateDns;
             resourceInputs["logsPrivateConnectivityInfoRegions"] = state?.logsPrivateConnectivityInfoRegions;
+            resourceInputs["logsPrivateConnectivityInfoServiceAttachment"] = state?.logsPrivateConnectivityInfoServiceAttachment;
             resourceInputs["logsPrivateConnectivityInfoServiceName"] = state?.logsPrivateConnectivityInfoServiceName;
             resourceInputs["logsStatus"] = state?.logsStatus;
             resourceInputs["logsUrl"] = state?.logsUrl;
@@ -540,27 +589,35 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["orgSlug"] = state?.orgSlug;
             resourceInputs["otlpPrivateConnectivityInfoAvailabilityZoneIds"] = state?.otlpPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["otlpPrivateConnectivityInfoAvailabilityZones"] = state?.otlpPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["otlpPrivateConnectivityInfoDomainNames"] = state?.otlpPrivateConnectivityInfoDomainNames;
             resourceInputs["otlpPrivateConnectivityInfoPrivateDns"] = state?.otlpPrivateConnectivityInfoPrivateDns;
             resourceInputs["otlpPrivateConnectivityInfoRegions"] = state?.otlpPrivateConnectivityInfoRegions;
+            resourceInputs["otlpPrivateConnectivityInfoServiceAttachment"] = state?.otlpPrivateConnectivityInfoServiceAttachment;
             resourceInputs["otlpPrivateConnectivityInfoServiceName"] = state?.otlpPrivateConnectivityInfoServiceName;
             resourceInputs["otlpUrl"] = state?.otlpUrl;
             resourceInputs["pdcApiPrivateConnectivityInfoAvailabilityZoneIds"] = state?.pdcApiPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["pdcApiPrivateConnectivityInfoAvailabilityZones"] = state?.pdcApiPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["pdcApiPrivateConnectivityInfoDomainNames"] = state?.pdcApiPrivateConnectivityInfoDomainNames;
             resourceInputs["pdcApiPrivateConnectivityInfoPrivateDns"] = state?.pdcApiPrivateConnectivityInfoPrivateDns;
             resourceInputs["pdcApiPrivateConnectivityInfoRegions"] = state?.pdcApiPrivateConnectivityInfoRegions;
+            resourceInputs["pdcApiPrivateConnectivityInfoServiceAttachment"] = state?.pdcApiPrivateConnectivityInfoServiceAttachment;
             resourceInputs["pdcApiPrivateConnectivityInfoServiceName"] = state?.pdcApiPrivateConnectivityInfoServiceName;
             resourceInputs["pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"] = state?.pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["pdcGatewayPrivateConnectivityInfoAvailabilityZones"] = state?.pdcGatewayPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["pdcGatewayPrivateConnectivityInfoDomainNames"] = state?.pdcGatewayPrivateConnectivityInfoDomainNames;
             resourceInputs["pdcGatewayPrivateConnectivityInfoPrivateDns"] = state?.pdcGatewayPrivateConnectivityInfoPrivateDns;
             resourceInputs["pdcGatewayPrivateConnectivityInfoRegions"] = state?.pdcGatewayPrivateConnectivityInfoRegions;
+            resourceInputs["pdcGatewayPrivateConnectivityInfoServiceAttachment"] = state?.pdcGatewayPrivateConnectivityInfoServiceAttachment;
             resourceInputs["pdcGatewayPrivateConnectivityInfoServiceName"] = state?.pdcGatewayPrivateConnectivityInfoServiceName;
             resourceInputs["profilesAllowlistUrl"] = state?.profilesAllowlistUrl;
             resourceInputs["profilesIpAllowListCname"] = state?.profilesIpAllowListCname;
             resourceInputs["profilesName"] = state?.profilesName;
             resourceInputs["profilesPrivateConnectivityInfoAvailabilityZoneIds"] = state?.profilesPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["profilesPrivateConnectivityInfoAvailabilityZones"] = state?.profilesPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["profilesPrivateConnectivityInfoDomainNames"] = state?.profilesPrivateConnectivityInfoDomainNames;
             resourceInputs["profilesPrivateConnectivityInfoPrivateDns"] = state?.profilesPrivateConnectivityInfoPrivateDns;
             resourceInputs["profilesPrivateConnectivityInfoRegions"] = state?.profilesPrivateConnectivityInfoRegions;
+            resourceInputs["profilesPrivateConnectivityInfoServiceAttachment"] = state?.profilesPrivateConnectivityInfoServiceAttachment;
             resourceInputs["profilesPrivateConnectivityInfoServiceName"] = state?.profilesPrivateConnectivityInfoServiceName;
             resourceInputs["profilesStatus"] = state?.profilesStatus;
             resourceInputs["profilesUrl"] = state?.profilesUrl;
@@ -570,8 +627,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["prometheusName"] = state?.prometheusName;
             resourceInputs["prometheusPrivateConnectivityInfoAvailabilityZoneIds"] = state?.prometheusPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["prometheusPrivateConnectivityInfoAvailabilityZones"] = state?.prometheusPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["prometheusPrivateConnectivityInfoDomainNames"] = state?.prometheusPrivateConnectivityInfoDomainNames;
             resourceInputs["prometheusPrivateConnectivityInfoPrivateDns"] = state?.prometheusPrivateConnectivityInfoPrivateDns;
             resourceInputs["prometheusPrivateConnectivityInfoRegions"] = state?.prometheusPrivateConnectivityInfoRegions;
+            resourceInputs["prometheusPrivateConnectivityInfoServiceAttachment"] = state?.prometheusPrivateConnectivityInfoServiceAttachment;
             resourceInputs["prometheusPrivateConnectivityInfoServiceName"] = state?.prometheusPrivateConnectivityInfoServiceName;
             resourceInputs["prometheusRemoteEndpoint"] = state?.prometheusRemoteEndpoint;
             resourceInputs["prometheusRemoteWriteEndpoint"] = state?.prometheusRemoteWriteEndpoint;
@@ -587,8 +646,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["tracesName"] = state?.tracesName;
             resourceInputs["tracesPrivateConnectivityInfoAvailabilityZoneIds"] = state?.tracesPrivateConnectivityInfoAvailabilityZoneIds;
             resourceInputs["tracesPrivateConnectivityInfoAvailabilityZones"] = state?.tracesPrivateConnectivityInfoAvailabilityZones;
+            resourceInputs["tracesPrivateConnectivityInfoDomainNames"] = state?.tracesPrivateConnectivityInfoDomainNames;
             resourceInputs["tracesPrivateConnectivityInfoPrivateDns"] = state?.tracesPrivateConnectivityInfoPrivateDns;
             resourceInputs["tracesPrivateConnectivityInfoRegions"] = state?.tracesPrivateConnectivityInfoRegions;
+            resourceInputs["tracesPrivateConnectivityInfoServiceAttachment"] = state?.tracesPrivateConnectivityInfoServiceAttachment;
             resourceInputs["tracesPrivateConnectivityInfoServiceName"] = state?.tracesPrivateConnectivityInfoServiceName;
             resourceInputs["tracesStatus"] = state?.tracesStatus;
             resourceInputs["tracesUrl"] = state?.tracesUrl;
@@ -624,8 +685,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["fleetManagementName"] = undefined /*out*/;
             resourceInputs["fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["fleetManagementPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["fleetManagementPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["fleetManagementPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["fleetManagementPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["fleetManagementPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["fleetManagementPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["fleetManagementStatus"] = undefined /*out*/;
             resourceInputs["fleetManagementUrl"] = undefined /*out*/;
@@ -637,8 +700,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["graphiteName"] = undefined /*out*/;
             resourceInputs["graphitePrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["graphitePrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["graphitePrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["graphitePrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["graphitePrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["graphitePrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["graphitePrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["graphiteStatus"] = undefined /*out*/;
             resourceInputs["graphiteUrl"] = undefined /*out*/;
@@ -649,8 +714,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["logsName"] = undefined /*out*/;
             resourceInputs["logsPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["logsPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["logsPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["logsPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["logsPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["logsPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["logsPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["logsStatus"] = undefined /*out*/;
             resourceInputs["logsUrl"] = undefined /*out*/;
@@ -661,27 +728,35 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["orgSlug"] = undefined /*out*/;
             resourceInputs["otlpPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["otlpPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["otlpPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["otlpPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["otlpPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["otlpPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["otlpPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["otlpUrl"] = undefined /*out*/;
             resourceInputs["pdcApiPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["pdcApiPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["pdcApiPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["pdcApiPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["pdcApiPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["pdcApiPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["pdcApiPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["pdcGatewayPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["pdcGatewayPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["pdcGatewayPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["pdcGatewayPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["pdcGatewayPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["pdcGatewayPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["profilesAllowlistUrl"] = undefined /*out*/;
             resourceInputs["profilesIpAllowListCname"] = undefined /*out*/;
             resourceInputs["profilesName"] = undefined /*out*/;
             resourceInputs["profilesPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["profilesPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["profilesPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["profilesPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["profilesPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["profilesPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["profilesPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["profilesStatus"] = undefined /*out*/;
             resourceInputs["profilesUrl"] = undefined /*out*/;
@@ -691,8 +766,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["prometheusName"] = undefined /*out*/;
             resourceInputs["prometheusPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["prometheusPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["prometheusPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["prometheusPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["prometheusPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["prometheusPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["prometheusPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["prometheusRemoteEndpoint"] = undefined /*out*/;
             resourceInputs["prometheusRemoteWriteEndpoint"] = undefined /*out*/;
@@ -706,8 +783,10 @@ export class Stack extends pulumi.CustomResource {
             resourceInputs["tracesName"] = undefined /*out*/;
             resourceInputs["tracesPrivateConnectivityInfoAvailabilityZoneIds"] = undefined /*out*/;
             resourceInputs["tracesPrivateConnectivityInfoAvailabilityZones"] = undefined /*out*/;
+            resourceInputs["tracesPrivateConnectivityInfoDomainNames"] = undefined /*out*/;
             resourceInputs["tracesPrivateConnectivityInfoPrivateDns"] = undefined /*out*/;
             resourceInputs["tracesPrivateConnectivityInfoRegions"] = undefined /*out*/;
+            resourceInputs["tracesPrivateConnectivityInfoServiceAttachment"] = undefined /*out*/;
             resourceInputs["tracesPrivateConnectivityInfoServiceName"] = undefined /*out*/;
             resourceInputs["tracesStatus"] = undefined /*out*/;
             resourceInputs["tracesUrl"] = undefined /*out*/;
@@ -763,7 +842,7 @@ export interface StackState {
      */
     connectionsApiUrl?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+     * Whether to enable delete protection for the stack, preventing accidental deletion.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -787,6 +866,10 @@ export interface StackState {
      */
     fleetManagementPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+     */
+    fleetManagementPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
     fleetManagementPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -794,6 +877,10 @@ export interface StackState {
      * Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
     fleetManagementPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    fleetManagementPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
      */
@@ -836,6 +923,10 @@ export interface StackState {
      */
     graphitePrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+     */
+    graphitePrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
     graphitePrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -843,6 +934,10 @@ export interface StackState {
      * Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
     graphitePrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    graphitePrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
      */
@@ -855,7 +950,7 @@ export interface StackState {
      */
     influxUrl?: pulumi.Input<string | undefined>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -876,6 +971,10 @@ export interface StackState {
      */
     logsPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Logs (only for GCP stacks).
+     */
+    logsPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
      */
     logsPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -883,6 +982,10 @@ export interface StackState {
      * Regions for Logs when using AWS PrivateLink (only for AWS stacks)
      */
     logsPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    logsPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
      */
@@ -919,6 +1022,10 @@ export interface StackState {
      */
     otlpPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+     */
+    otlpPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
     otlpPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -926,6 +1033,10 @@ export interface StackState {
      * Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
     otlpPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    otlpPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
      */
@@ -943,6 +1054,10 @@ export interface StackState {
      */
     pdcApiPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+     */
+    pdcApiPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
     pdcApiPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -950,6 +1065,10 @@ export interface StackState {
      * Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
     pdcApiPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    pdcApiPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
      */
@@ -963,6 +1082,10 @@ export interface StackState {
      */
     pdcGatewayPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+     */
+    pdcGatewayPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
     pdcGatewayPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -970,6 +1093,10 @@ export interface StackState {
      * Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
     pdcGatewayPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    pdcGatewayPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
      */
@@ -992,6 +1119,10 @@ export interface StackState {
      */
     profilesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+     */
+    profilesPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
     profilesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -999,6 +1130,10 @@ export interface StackState {
      * Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
     profilesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    profilesPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
      */
@@ -1027,6 +1162,10 @@ export interface StackState {
      */
     prometheusPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+     */
+    prometheusPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
     prometheusPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -1034,6 +1173,10 @@ export interface StackState {
      * Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
     prometheusPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    prometheusPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
      */
@@ -1092,6 +1235,10 @@ export interface StackState {
      */
     tracesPrivateConnectivityInfoAvailabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
+     * GCP Private Service Connect domain names for Traces (only for GCP stacks).
+     */
+    tracesPrivateConnectivityInfoDomainNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
      */
     tracesPrivateConnectivityInfoPrivateDns?: pulumi.Input<string | undefined>;
@@ -1099,6 +1246,10 @@ export interface StackState {
      * Regions for Traces when using AWS PrivateLink (only for AWS stacks)
      */
     tracesPrivateConnectivityInfoRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+     */
+    tracesPrivateConnectivityInfoServiceAttachment?: pulumi.Input<string | undefined>;
     /**
      * Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
      */
@@ -1114,11 +1265,11 @@ export interface StackState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
      */
     waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
+     * How long to wait for readiness (if enabled).
      */
     waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }
@@ -1128,7 +1279,7 @@ export interface StackState {
  */
 export interface StackArgs {
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+     * Whether to enable delete protection for the stack, preventing accidental deletion.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -1136,7 +1287,7 @@ export interface StackArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -1156,11 +1307,11 @@ export interface StackArgs {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
      */
     waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
+     * How long to wait for readiness (if enabled).
      */
     waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }

@@ -8,36 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Data source for retrieving sets of cloud IPs.
-//
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloud.GetIps(ctx, map[string]interface{}{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetIps(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetIpsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetIpsResult
@@ -50,22 +23,14 @@ func GetIps(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetIpsResult, er
 
 // A collection of values returned by getIps.
 type GetIpsResult struct {
-	// Set of IP addresses that are used for hosted alerts.
-	HostedAlerts []string `pulumi:"hostedAlerts"`
-	// Set of IP addresses that are used for hosted Grafana.
+	HostedAlerts   []string `pulumi:"hostedAlerts"`
 	HostedGrafanas []string `pulumi:"hostedGrafanas"`
-	// Set of IP addresses that are used for hosted logs.
-	HostedLogs []string `pulumi:"hostedLogs"`
-	// Set of IP addresses that are used for hosted metrics.
-	HostedMetrics []string `pulumi:"hostedMetrics"`
-	// Set of IP addresses that are used for the OTLP Gateway.
-	HostedOtlps []string `pulumi:"hostedOtlps"`
-	// Set of IP addresses that are used for hosted profiles.
+	HostedLogs     []string `pulumi:"hostedLogs"`
+	HostedMetrics  []string `pulumi:"hostedMetrics"`
+	HostedOtlps    []string `pulumi:"hostedOtlps"`
 	HostedProfiles []string `pulumi:"hostedProfiles"`
-	// Set of IP addresses that are used for hosted traces.
-	HostedTraces []string `pulumi:"hostedTraces"`
-	// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
-	Id string `pulumi:"id"`
+	HostedTraces   []string `pulumi:"hostedTraces"`
+	Id             string   `pulumi:"id"`
 }
 
 func GetIpsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetIpsResultOutput {
@@ -88,42 +53,34 @@ func (o GetIpsResultOutput) ToGetIpsResultOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Set of IP addresses that are used for hosted alerts.
 func (o GetIpsResultOutput) HostedAlerts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedAlerts }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for hosted Grafana.
 func (o GetIpsResultOutput) HostedGrafanas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedGrafanas }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for hosted logs.
 func (o GetIpsResultOutput) HostedLogs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedLogs }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for hosted metrics.
 func (o GetIpsResultOutput) HostedMetrics() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedMetrics }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for the OTLP Gateway.
 func (o GetIpsResultOutput) HostedOtlps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedOtlps }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for hosted profiles.
 func (o GetIpsResultOutput) HostedProfiles() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedProfiles }).(pulumi.StringArrayOutput)
 }
 
-// Set of IP addresses that are used for hosted traces.
 func (o GetIpsResultOutput) HostedTraces() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpsResult) []string { return v.HostedTraces }).(pulumi.StringArrayOutput)
 }
 
-// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
 func (o GetIpsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsResult) string { return v.Id }).(pulumi.StringOutput)
 }

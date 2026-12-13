@@ -10,142 +10,11 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting
 {
-    /// <summary>
-    /// Manages Grafana Alerting rule groups.
-    /// 
-    /// * Official documentation
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#alert-rules)
-    /// 
-    /// This resource requires Grafana 9.1.0 or later.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using System.Text.Json;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var ruleFolder = new Grafana.Oss.Folder("rule_folder", new()
-    ///     {
-    ///         Title = "My Alert Rule Folder",
-    ///     });
-    /// 
-    ///     var myAlertRule = new Grafana.Alerting.RuleGroup("my_alert_rule", new()
-    ///     {
-    ///         Rules = new[]
-    ///         {
-    ///             new Grafana.Alerting.Inputs.RuleGroupRuleArgs
-    ///             {
-    ///                 Datas = new[]
-    ///                 {
-    ///                     new Grafana.Alerting.Inputs.RuleGroupRuleDataArgs
-    ///                     {
-    ///                         RelativeTimeRange = new Grafana.Alerting.Inputs.RuleGroupRuleDataRelativeTimeRangeArgs
-    ///                         {
-    ///                             From = 600,
-    ///                             To = 0,
-    ///                         },
-    ///                         RefId = "A",
-    ///                         QueryType = "",
-    ///                         DatasourceUid = "PD8C576611E62080A",
-    ///                         Model = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
-    ///                         {
-    ///                             ["hide"] = false,
-    ///                             ["intervalMs"] = 1000,
-    ///                             ["maxDataPoints"] = 43200,
-    ///                             ["refId"] = "A",
-    ///                         }),
-    ///                     },
-    ///                     new Grafana.Alerting.Inputs.RuleGroupRuleDataArgs
-    ///                     {
-    ///                         RelativeTimeRange = new Grafana.Alerting.Inputs.RuleGroupRuleDataRelativeTimeRangeArgs
-    ///                         {
-    ///                             From = 0,
-    ///                             To = 0,
-    ///                         },
-    ///                         RefId = "B",
-    ///                         QueryType = "",
-    ///                         DatasourceUid = "-100",
-    ///                         Model = @"{
-    ///     \""conditions\"": [
-    ///         {
-    ///         \""evaluator\"": {
-    ///             \""params\"": [
-    ///             3
-    ///             ],
-    ///             \""type\"": \""gt\""
-    ///         },
-    ///         \""operator\"": {
-    ///             \""type\"": \""and\""
-    ///         },
-    ///         \""query\"": {
-    ///             \""params\"": [
-    ///             \""A\""
-    ///             ]
-    ///         },
-    ///         \""reducer\"": {
-    ///             \""params\"": [],
-    ///             \""type\"": \""last\""
-    ///         },
-    ///         \""type\"": \""query\""
-    ///         }
-    ///     ],
-    ///     \""datasource\"": {
-    ///         \""type\"": \""__expr__\"",
-    ///         \""uid\"": \""-100\""
-    ///     },
-    ///     \""hide\"": false,
-    ///     \""intervalMs\"": 1000,
-    ///     \""maxDataPoints\"": 43200,
-    ///     \""refId\"": \""B\"",
-    ///     \""type\"": \""classic_conditions\""
-    /// }
-    /// ",
-    ///                     },
-    ///                 },
-    ///                 Name = "My Alert Rule 1",
-    ///                 For = "2m",
-    ///                 Condition = "B",
-    ///                 NoDataState = "NoData",
-    ///                 ExecErrState = "Alerting",
-    ///                 Annotations = 
-    ///                 {
-    ///                     { "a", "b" },
-    ///                     { "c", "d" },
-    ///                 },
-    ///                 Labels = 
-    ///                 {
-    ///                     { "e", "f" },
-    ///                     { "g", "h" },
-    ///                 },
-    ///                 IsPaused = false,
-    ///             },
-    ///         },
-    ///         Name = "My Rule Group",
-    ///         FolderUid = ruleFolder.Uid,
-    ///         IntervalSeconds = 240,
-    ///         OrgId = "1",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_rule_group.name "{{ folderUID }}:{{ title }}"
-    /// terraform import grafana_rule_group.name "{{ orgID }}:{{ folderUID }}:{{ title }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:alerting/ruleGroup:RuleGroup")]
     public partial class RuleGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the rule group from other sources than Terraform or the Grafana API.
         /// </summary>
         [Output("disableProvenance")]
         public Output<bool?> DisableProvenance { get; private set; } = null!;
@@ -232,7 +101,7 @@ namespace Pulumiverse.Grafana.Alerting
     public sealed class RuleGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the rule group from other sources than Terraform or the Grafana API.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }
@@ -282,7 +151,7 @@ namespace Pulumiverse.Grafana.Alerting
     public sealed class RuleGroupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the rule group from other sources than Terraform or the Grafana API.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }

@@ -8,51 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana playlists using the new Grafana APIs.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := apps.NewPlaylist(ctx, "example", &apps.PlaylistArgs{
-//				Metadata: &v1.PlaylistMetadataArgs{
-//					Uid: pulumi.String("example-playlist"),
-//				},
-//				Spec: &v1.PlaylistSpecArgs{
-//					Title:    pulumi.String("Example Playlist"),
-//					Interval: pulumi.String("5m"),
-//					Items: v1.PlaylistSpecItemArray{
-//						&v1.PlaylistSpecItemArgs{
-//							Type:  pulumi.String("dashboard_by_uid"),
-//							Value: pulumi.String("example-dashboard"),
-//						},
-//					},
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 type Playlist struct {
 	pulumi.CustomResourceState
 

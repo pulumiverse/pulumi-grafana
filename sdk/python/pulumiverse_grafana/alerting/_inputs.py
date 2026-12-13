@@ -15,104 +15,6 @@ else:
 from .. import _utilities
 
 __all__ = [
-    'AlertEnrichmentMetadataArgs',
-    'AlertEnrichmentMetadataArgsDict',
-    'AlertEnrichmentOptionsArgs',
-    'AlertEnrichmentOptionsArgsDict',
-    'AlertEnrichmentSpecArgs',
-    'AlertEnrichmentSpecArgsDict',
-    'AlertEnrichmentSpecAnnotationMatcherArgs',
-    'AlertEnrichmentSpecAnnotationMatcherArgsDict',
-    'AlertEnrichmentSpecLabelMatcherArgs',
-    'AlertEnrichmentSpecLabelMatcherArgsDict',
-    'AlertEnrichmentSpecStepArgs',
-    'AlertEnrichmentSpecStepArgsDict',
-    'AlertEnrichmentSpecStepAssertsArgs',
-    'AlertEnrichmentSpecStepAssertsArgsDict',
-    'AlertEnrichmentSpecStepAssignArgs',
-    'AlertEnrichmentSpecStepAssignArgsDict',
-    'AlertEnrichmentSpecStepAssistantInvestigationsArgs',
-    'AlertEnrichmentSpecStepAssistantInvestigationsArgsDict',
-    'AlertEnrichmentSpecStepConditionalArgs',
-    'AlertEnrichmentSpecStepConditionalArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseArgs',
-    'AlertEnrichmentSpecStepConditionalElseArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepAssertsArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepAssertsArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepAssignArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepAssignArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepExplainArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepExplainArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepExternalArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepExternalArgsDict',
-    'AlertEnrichmentSpecStepConditionalElseStepSiftArgs',
-    'AlertEnrichmentSpecStepConditionalElseStepSiftArgsDict',
-    'AlertEnrichmentSpecStepConditionalIfArgs',
-    'AlertEnrichmentSpecStepConditionalIfArgsDict',
-    'AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs',
-    'AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgsDict',
-    'AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs',
-    'AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgsDict',
-    'AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs',
-    'AlertEnrichmentSpecStepConditionalIfLabelMatcherArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenArgs',
-    'AlertEnrichmentSpecStepConditionalThenArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepAssertsArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepAssertsArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepAssignArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepAssignArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepExplainArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepExplainArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepExternalArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepExternalArgsDict',
-    'AlertEnrichmentSpecStepConditionalThenStepSiftArgs',
-    'AlertEnrichmentSpecStepConditionalThenStepSiftArgsDict',
-    'AlertEnrichmentSpecStepDataSourceArgs',
-    'AlertEnrichmentSpecStepDataSourceArgsDict',
-    'AlertEnrichmentSpecStepDataSourceLogsQueryArgs',
-    'AlertEnrichmentSpecStepDataSourceLogsQueryArgsDict',
-    'AlertEnrichmentSpecStepDataSourceRawQueryArgs',
-    'AlertEnrichmentSpecStepDataSourceRawQueryArgsDict',
-    'AlertEnrichmentSpecStepExplainArgs',
-    'AlertEnrichmentSpecStepExplainArgsDict',
-    'AlertEnrichmentSpecStepExternalArgs',
-    'AlertEnrichmentSpecStepExternalArgsDict',
-    'AlertEnrichmentSpecStepSiftArgs',
-    'AlertEnrichmentSpecStepSiftArgsDict',
-    'AlertRuleV0Alpha1MetadataArgs',
-    'AlertRuleV0Alpha1MetadataArgsDict',
-    'AlertRuleV0Alpha1OptionsArgs',
-    'AlertRuleV0Alpha1OptionsArgsDict',
-    'AlertRuleV0Alpha1SpecArgs',
-    'AlertRuleV0Alpha1SpecArgsDict',
-    'AlertRuleV0Alpha1SpecNotificationSettingsArgs',
-    'AlertRuleV0Alpha1SpecNotificationSettingsArgsDict',
-    'AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs',
-    'AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgsDict',
-    'AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs',
-    'AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgsDict',
-    'AlertRuleV0Alpha1SpecTriggerArgs',
-    'AlertRuleV0Alpha1SpecTriggerArgsDict',
     'ContactPointAlertmanagerArgs',
     'ContactPointAlertmanagerArgsDict',
     'ContactPointDingdingArgs',
@@ -195,14 +97,6 @@ __all__ = [
     'NotificationPolicyPolicyPolicyPolicyPolicyPolicyArgsDict',
     'NotificationPolicyPolicyPolicyPolicyPolicyPolicyMatcherArgs',
     'NotificationPolicyPolicyPolicyPolicyPolicyPolicyMatcherArgsDict',
-    'RecordingRuleV0Alpha1MetadataArgs',
-    'RecordingRuleV0Alpha1MetadataArgsDict',
-    'RecordingRuleV0Alpha1OptionsArgs',
-    'RecordingRuleV0Alpha1OptionsArgsDict',
-    'RecordingRuleV0Alpha1SpecArgs',
-    'RecordingRuleV0Alpha1SpecArgsDict',
-    'RecordingRuleV0Alpha1SpecTriggerArgs',
-    'RecordingRuleV0Alpha1SpecTriggerArgsDict',
     'RuleGroupRuleArgs',
     'RuleGroupRuleArgsDict',
     'RuleGroupRuleDataArgs',
@@ -214,3445 +108,6 @@ __all__ = [
     'RuleGroupRuleRecordArgs',
     'RuleGroupRuleRecordArgsDict',
 ]
-
-class AlertEnrichmentMetadataArgsDict(TypedDict):
-    uid: pulumi.Input[_builtins.str]
-    """
-    The unique identifier of the resource.
-    """
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Annotations of the resource.
-    """
-    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-    """
-    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The full URL of the resource.
-    """
-    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The globally unique identifier of a resource, used by the API for tracking.
-    """
-    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The version of the resource.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentMetadataArgs:
-    def __init__(__self__, *,
-                 uid: pulumi.Input[_builtins.str],
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None,
-                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                 version: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
-        :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        :param pulumi.Input[_builtins.int] org_id: The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        :param pulumi.Input[_builtins.str] url: The full URL of the resource.
-        :param pulumi.Input[_builtins.str] uuid: The globally unique identifier of a resource, used by the API for tracking.
-        :param pulumi.Input[_builtins.str] version: The version of the resource.
-        """
-        pulumi.set(__self__, "uid", uid)
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if folder_uid is not None:
-            pulumi.set(__self__, "folder_uid", folder_uid)
-        if org_id is not None:
-            pulumi.set(__self__, "org_id", org_id)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-        if uuid is not None:
-            pulumi.set(__self__, "uuid", uuid)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter
-    def uid(self) -> pulumi.Input[_builtins.str]:
-        """
-        The unique identifier of the resource.
-        """
-        return pulumi.get(self, "uid")
-
-    @uid.setter
-    def uid(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Annotations of the resource.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        """
-        return pulumi.get(self, "folder_uid")
-
-    @folder_uid.setter
-    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "folder_uid", value)
-
-    @_builtins.property
-    @pulumi.getter(name="orgId")
-    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        """
-        return pulumi.get(self, "org_id")
-
-    @org_id.setter
-    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "org_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The full URL of the resource.
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The globally unique identifier of a resource, used by the API for tracking.
-        """
-        return pulumi.get(self, "uuid")
-
-    @uuid.setter
-    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "uuid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The version of the resource.
-        """
-        return pulumi.get(self, "version")
-
-    @version.setter
-    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "version", value)
-
-
-class AlertEnrichmentOptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-    """
-    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentOptionsArgs:
-    def __init__(__self__, *,
-                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
-                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
-        """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        if manager_identity is not None:
-            pulumi.set(__self__, "manager_identity", manager_identity)
-        if overwrite is not None:
-            pulumi.set(__self__, "overwrite", overwrite)
-
-    @_builtins.property
-    @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        """
-        return pulumi.get(self, "manager_identity")
-
-    @manager_identity.setter
-    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "manager_identity", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        return pulumi.get(self, "overwrite")
-
-    @overwrite.setter
-    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "overwrite", value)
-
-
-class AlertEnrichmentSpecArgsDict(TypedDict):
-    title: pulumi.Input[_builtins.str]
-    """
-    The title of the alert enrichment.
-    """
-    alert_rule_uids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    UIDs of alert rules this enrichment applies to. If empty, applies to all alert rules.
-    """
-    annotation_matchers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecAnnotationMatcherArgsDict']]]]]
-    """
-    Annotation matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, annotation key to match), 'value' (string, annotation value to compare against, supports regex for =~/!~ operators).
-    """
-    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Description of the alert enrichment.
-    """
-    disable_provenance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Allow modifying alert enrichment outside of Terraform
-    """
-    label_matchers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecLabelMatcherArgsDict']]]]]
-    """
-    Label matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, label key to match), 'value' (string, label value to compare against, supports regex for =~/!~ operators).
-    """
-    receivers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    Receiver names to match. If empty, applies to all receivers.
-    """
-    steps: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepArgsDict']]]]]
-    """
-    Enrichment step. Can be repeated multiple times to define a sequence of steps. Each step must contain exactly one enrichment block.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecArgs:
-    def __init__(__self__, *,
-                 title: pulumi.Input[_builtins.str],
-                 alert_rule_uids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 annotation_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecAnnotationMatcherArgs']]]] = None,
-                 description: pulumi.Input[Optional[_builtins.str]] = None,
-                 disable_provenance: pulumi.Input[Optional[_builtins.bool]] = None,
-                 label_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecLabelMatcherArgs']]]] = None,
-                 receivers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 steps: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepArgs']]]] = None):
-        """
-        :param pulumi.Input[_builtins.str] title: The title of the alert enrichment.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alert_rule_uids: UIDs of alert rules this enrichment applies to. If empty, applies to all alert rules.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertEnrichmentSpecAnnotationMatcherArgs']]] annotation_matchers: Annotation matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, annotation key to match), 'value' (string, annotation value to compare against, supports regex for =~/!~ operators).
-        :param pulumi.Input[_builtins.str] description: Description of the alert enrichment.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying alert enrichment outside of Terraform
-        :param pulumi.Input[Sequence[pulumi.Input['AlertEnrichmentSpecLabelMatcherArgs']]] label_matchers: Label matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, label key to match), 'value' (string, label value to compare against, supports regex for =~/!~ operators).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] receivers: Receiver names to match. If empty, applies to all receivers.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertEnrichmentSpecStepArgs']]] steps: Enrichment step. Can be repeated multiple times to define a sequence of steps. Each step must contain exactly one enrichment block.
-        """
-        pulumi.set(__self__, "title", title)
-        if alert_rule_uids is not None:
-            pulumi.set(__self__, "alert_rule_uids", alert_rule_uids)
-        if annotation_matchers is not None:
-            pulumi.set(__self__, "annotation_matchers", annotation_matchers)
-        if description is not None:
-            pulumi.set(__self__, "description", description)
-        if disable_provenance is not None:
-            pulumi.set(__self__, "disable_provenance", disable_provenance)
-        if label_matchers is not None:
-            pulumi.set(__self__, "label_matchers", label_matchers)
-        if receivers is not None:
-            pulumi.set(__self__, "receivers", receivers)
-        if steps is not None:
-            pulumi.set(__self__, "steps", steps)
-
-    @_builtins.property
-    @pulumi.getter
-    def title(self) -> pulumi.Input[_builtins.str]:
-        """
-        The title of the alert enrichment.
-        """
-        return pulumi.get(self, "title")
-
-    @title.setter
-    def title(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "title", value)
-
-    @_builtins.property
-    @pulumi.getter(name="alertRuleUids")
-    def alert_rule_uids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        UIDs of alert rules this enrichment applies to. If empty, applies to all alert rules.
-        """
-        return pulumi.get(self, "alert_rule_uids")
-
-    @alert_rule_uids.setter
-    def alert_rule_uids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "alert_rule_uids", value)
-
-    @_builtins.property
-    @pulumi.getter(name="annotationMatchers")
-    def annotation_matchers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecAnnotationMatcherArgs']]]]:
-        """
-        Annotation matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, annotation key to match), 'value' (string, annotation value to compare against, supports regex for =~/!~ operators).
-        """
-        return pulumi.get(self, "annotation_matchers")
-
-    @annotation_matchers.setter
-    def annotation_matchers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecAnnotationMatcherArgs']]]]):
-        pulumi.set(self, "annotation_matchers", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Description of the alert enrichment.
-        """
-        return pulumi.get(self, "description")
-
-    @description.setter
-    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "description", value)
-
-    @_builtins.property
-    @pulumi.getter(name="disableProvenance")
-    def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Allow modifying alert enrichment outside of Terraform
-        """
-        return pulumi.get(self, "disable_provenance")
-
-    @disable_provenance.setter
-    def disable_provenance(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "disable_provenance", value)
-
-    @_builtins.property
-    @pulumi.getter(name="labelMatchers")
-    def label_matchers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecLabelMatcherArgs']]]]:
-        """
-        Label matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, label key to match), 'value' (string, label value to compare against, supports regex for =~/!~ operators).
-        """
-        return pulumi.get(self, "label_matchers")
-
-    @label_matchers.setter
-    def label_matchers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecLabelMatcherArgs']]]]):
-        pulumi.set(self, "label_matchers", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def receivers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Receiver names to match. If empty, applies to all receivers.
-        """
-        return pulumi.get(self, "receivers")
-
-    @receivers.setter
-    def receivers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "receivers", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def steps(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepArgs']]]]:
-        """
-        Enrichment step. Can be repeated multiple times to define a sequence of steps. Each step must contain exactly one enrichment block.
-        """
-        return pulumi.get(self, "steps")
-
-    @steps.setter
-    def steps(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepArgs']]]]):
-        pulumi.set(self, "steps", value)
-
-
-class AlertEnrichmentSpecAnnotationMatcherArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    type: pulumi.Input[_builtins.str]
-    value: pulumi.Input[_builtins.str]
-
-@pulumi.input_type
-class AlertEnrichmentSpecAnnotationMatcherArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "type")
-
-    @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "type", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "value")
-
-    @value.setter
-    def value(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "value", value)
-
-
-class AlertEnrichmentSpecLabelMatcherArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    type: pulumi.Input[_builtins.str]
-    value: pulumi.Input[_builtins.str]
-
-@pulumi.input_type
-class AlertEnrichmentSpecLabelMatcherArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "type")
-
-    @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "type", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "value")
-
-    @value.setter
-    def value(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "value", value)
-
-
-class AlertEnrichmentSpecStepArgsDict(TypedDict):
-    asserts: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepAssertsArgsDict']]]
-    """
-    Integrate with Grafana Asserts for enrichment.
-    """
-    assign: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepAssignArgsDict']]]
-    """
-    Assign annotations to an alert.
-    """
-    assistant_investigations: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepAssistantInvestigationsArgsDict']]]
-    """
-    Use AI assistant to investigate alerts and add insights.
-    """
-    conditional: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalArgsDict']]]
-    """
-    Conditional step with if/then/else.
-    """
-    data_source: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceArgsDict']]]
-    """
-    Query Grafana data sources and add results to alerts.
-    """
-    explain: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepExplainArgsDict']]]
-    """
-    Generate AI explanation and store in an annotation.
-    """
-    external: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepExternalArgsDict']]]
-    """
-    Call an external HTTP service for enrichment.
-    """
-    sift: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepSiftArgsDict']]]
-    """
-    Analyze alerts for patterns and insights.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepArgs:
-    def __init__(__self__, *,
-                 asserts: pulumi.Input[Optional['AlertEnrichmentSpecStepAssertsArgs']] = None,
-                 assign: pulumi.Input[Optional['AlertEnrichmentSpecStepAssignArgs']] = None,
-                 assistant_investigations: pulumi.Input[Optional['AlertEnrichmentSpecStepAssistantInvestigationsArgs']] = None,
-                 conditional: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalArgs']] = None,
-                 data_source: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceArgs']] = None,
-                 explain: pulumi.Input[Optional['AlertEnrichmentSpecStepExplainArgs']] = None,
-                 external: pulumi.Input[Optional['AlertEnrichmentSpecStepExternalArgs']] = None,
-                 sift: pulumi.Input[Optional['AlertEnrichmentSpecStepSiftArgs']] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepAssertsArgs'] asserts: Integrate with Grafana Asserts for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepAssignArgs'] assign: Assign annotations to an alert.
-        :param pulumi.Input['AlertEnrichmentSpecStepAssistantInvestigationsArgs'] assistant_investigations: Use AI assistant to investigate alerts and add insights.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalArgs'] conditional: Conditional step with if/then/else.
-        :param pulumi.Input['AlertEnrichmentSpecStepDataSourceArgs'] data_source: Query Grafana data sources and add results to alerts.
-        :param pulumi.Input['AlertEnrichmentSpecStepExplainArgs'] explain: Generate AI explanation and store in an annotation.
-        :param pulumi.Input['AlertEnrichmentSpecStepExternalArgs'] external: Call an external HTTP service for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepSiftArgs'] sift: Analyze alerts for patterns and insights.
-        """
-        if asserts is not None:
-            pulumi.set(__self__, "asserts", asserts)
-        if assign is not None:
-            pulumi.set(__self__, "assign", assign)
-        if assistant_investigations is not None:
-            pulumi.set(__self__, "assistant_investigations", assistant_investigations)
-        if conditional is not None:
-            pulumi.set(__self__, "conditional", conditional)
-        if data_source is not None:
-            pulumi.set(__self__, "data_source", data_source)
-        if explain is not None:
-            pulumi.set(__self__, "explain", explain)
-        if external is not None:
-            pulumi.set(__self__, "external", external)
-        if sift is not None:
-            pulumi.set(__self__, "sift", sift)
-
-    @_builtins.property
-    @pulumi.getter
-    def asserts(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepAssertsArgs']]:
-        """
-        Integrate with Grafana Asserts for enrichment.
-        """
-        return pulumi.get(self, "asserts")
-
-    @asserts.setter
-    def asserts(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepAssertsArgs']]):
-        pulumi.set(self, "asserts", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def assign(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepAssignArgs']]:
-        """
-        Assign annotations to an alert.
-        """
-        return pulumi.get(self, "assign")
-
-    @assign.setter
-    def assign(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepAssignArgs']]):
-        pulumi.set(self, "assign", value)
-
-    @_builtins.property
-    @pulumi.getter(name="assistantInvestigations")
-    def assistant_investigations(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepAssistantInvestigationsArgs']]:
-        """
-        Use AI assistant to investigate alerts and add insights.
-        """
-        return pulumi.get(self, "assistant_investigations")
-
-    @assistant_investigations.setter
-    def assistant_investigations(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepAssistantInvestigationsArgs']]):
-        pulumi.set(self, "assistant_investigations", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def conditional(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalArgs']]:
-        """
-        Conditional step with if/then/else.
-        """
-        return pulumi.get(self, "conditional")
-
-    @conditional.setter
-    def conditional(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalArgs']]):
-        pulumi.set(self, "conditional", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSource")
-    def data_source(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceArgs']]:
-        """
-        Query Grafana data sources and add results to alerts.
-        """
-        return pulumi.get(self, "data_source")
-
-    @data_source.setter
-    def data_source(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceArgs']]):
-        pulumi.set(self, "data_source", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def explain(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepExplainArgs']]:
-        """
-        Generate AI explanation and store in an annotation.
-        """
-        return pulumi.get(self, "explain")
-
-    @explain.setter
-    def explain(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepExplainArgs']]):
-        pulumi.set(self, "explain", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def external(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepExternalArgs']]:
-        """
-        Call an external HTTP service for enrichment.
-        """
-        return pulumi.get(self, "external")
-
-    @external.setter
-    def external(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepExternalArgs']]):
-        pulumi.set(self, "external", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def sift(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepSiftArgs']]:
-        """
-        Analyze alerts for patterns and insights.
-        """
-        return pulumi.get(self, "sift")
-
-    @sift.setter
-    def sift(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepSiftArgs']]):
-        pulumi.set(self, "sift", value)
-
-
-class AlertEnrichmentSpecStepAssertsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepAssertsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepAssignArgsDict(TypedDict):
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Map of annotation names to values to set on matching alerts.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepAssignArgs:
-    def __init__(__self__, *,
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Map of annotation names to values to set on matching alerts.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Map of annotation names to values to set on matching alerts.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepAssistantInvestigationsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepAssistantInvestigationsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalArgsDict(TypedDict):
-    else_: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseArgsDict']]]
-    """
-    Steps when condition is false.
-    """
-    if_: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfArgsDict']]]
-    """
-    Condition to evaluate.
-    """
-    then: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenArgsDict']]]
-    """
-    Steps when condition is true.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalArgs:
-    def __init__(__self__, *,
-                 else_: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseArgs']] = None,
-                 if_: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfArgs']] = None,
-                 then: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenArgs']] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseArgs'] else_: Steps when condition is false.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalIfArgs'] if_: Condition to evaluate.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenArgs'] then: Steps when condition is true.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if else_ is not None:
-            pulumi.set(__self__, "else_", else_)
-        if if_ is not None:
-            pulumi.set(__self__, "if_", if_)
-        if then is not None:
-            pulumi.set(__self__, "then", then)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter(name="else")
-    def else_(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseArgs']]:
-        """
-        Steps when condition is false.
-        """
-        return pulumi.get(self, "else_")
-
-    @else_.setter
-    def else_(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseArgs']]):
-        pulumi.set(self, "else_", value)
-
-    @_builtins.property
-    @pulumi.getter(name="if")
-    def if_(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfArgs']]:
-        """
-        Condition to evaluate.
-        """
-        return pulumi.get(self, "if_")
-
-    @if_.setter
-    def if_(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfArgs']]):
-        pulumi.set(self, "if_", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def then(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenArgs']]:
-        """
-        Steps when condition is true.
-        """
-        return pulumi.get(self, "then")
-
-    @then.setter
-    def then(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenArgs']]):
-        pulumi.set(self, "then", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseArgsDict(TypedDict):
-    steps: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepArgsDict']]]]]
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseArgs:
-    def __init__(__self__, *,
-                 steps: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepArgs']]]] = None):
-        if steps is not None:
-            pulumi.set(__self__, "steps", steps)
-
-    @_builtins.property
-    @pulumi.getter
-    def steps(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepArgs']]]]:
-        return pulumi.get(self, "steps")
-
-    @steps.setter
-    def steps(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepArgs']]]]):
-        pulumi.set(self, "steps", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepArgsDict(TypedDict):
-    asserts: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssertsArgsDict']]]
-    """
-    Integrate with Grafana Asserts for enrichment.
-    """
-    assign: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssignArgsDict']]]
-    """
-    Assign annotations to an alert.
-    """
-    assistant_investigations: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgsDict']]]
-    """
-    Use AI assistant to investigate alerts and add insights.
-    """
-    data_source: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceArgsDict']]]
-    """
-    Query Grafana data sources and add results to alerts.
-    """
-    explain: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExplainArgsDict']]]
-    """
-    Generate AI explanation and store in an annotation.
-    """
-    external: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExternalArgsDict']]]
-    """
-    Call an external HTTP service for enrichment.
-    """
-    sift: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepSiftArgsDict']]]
-    """
-    Analyze alerts for patterns and insights.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepArgs:
-    def __init__(__self__, *,
-                 asserts: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssertsArgs']] = None,
-                 assign: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssignArgs']] = None,
-                 assistant_investigations: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs']] = None,
-                 data_source: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs']] = None,
-                 explain: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExplainArgs']] = None,
-                 external: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExternalArgs']] = None,
-                 sift: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepSiftArgs']] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepAssertsArgs'] asserts: Integrate with Grafana Asserts for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepAssignArgs'] assign: Assign annotations to an alert.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs'] assistant_investigations: Use AI assistant to investigate alerts and add insights.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs'] data_source: Query Grafana data sources and add results to alerts.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepExplainArgs'] explain: Generate AI explanation and store in an annotation.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepExternalArgs'] external: Call an external HTTP service for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepSiftArgs'] sift: Analyze alerts for patterns and insights.
-        """
-        if asserts is not None:
-            pulumi.set(__self__, "asserts", asserts)
-        if assign is not None:
-            pulumi.set(__self__, "assign", assign)
-        if assistant_investigations is not None:
-            pulumi.set(__self__, "assistant_investigations", assistant_investigations)
-        if data_source is not None:
-            pulumi.set(__self__, "data_source", data_source)
-        if explain is not None:
-            pulumi.set(__self__, "explain", explain)
-        if external is not None:
-            pulumi.set(__self__, "external", external)
-        if sift is not None:
-            pulumi.set(__self__, "sift", sift)
-
-    @_builtins.property
-    @pulumi.getter
-    def asserts(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssertsArgs']]:
-        """
-        Integrate with Grafana Asserts for enrichment.
-        """
-        return pulumi.get(self, "asserts")
-
-    @asserts.setter
-    def asserts(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssertsArgs']]):
-        pulumi.set(self, "asserts", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def assign(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssignArgs']]:
-        """
-        Assign annotations to an alert.
-        """
-        return pulumi.get(self, "assign")
-
-    @assign.setter
-    def assign(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssignArgs']]):
-        pulumi.set(self, "assign", value)
-
-    @_builtins.property
-    @pulumi.getter(name="assistantInvestigations")
-    def assistant_investigations(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs']]:
-        """
-        Use AI assistant to investigate alerts and add insights.
-        """
-        return pulumi.get(self, "assistant_investigations")
-
-    @assistant_investigations.setter
-    def assistant_investigations(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs']]):
-        pulumi.set(self, "assistant_investigations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSource")
-    def data_source(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs']]:
-        """
-        Query Grafana data sources and add results to alerts.
-        """
-        return pulumi.get(self, "data_source")
-
-    @data_source.setter
-    def data_source(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs']]):
-        pulumi.set(self, "data_source", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def explain(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExplainArgs']]:
-        """
-        Generate AI explanation and store in an annotation.
-        """
-        return pulumi.get(self, "explain")
-
-    @explain.setter
-    def explain(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExplainArgs']]):
-        pulumi.set(self, "explain", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def external(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExternalArgs']]:
-        """
-        Call an external HTTP service for enrichment.
-        """
-        return pulumi.get(self, "external")
-
-    @external.setter
-    def external(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepExternalArgs']]):
-        pulumi.set(self, "external", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def sift(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepSiftArgs']]:
-        """
-        Analyze alerts for patterns and insights.
-        """
-        return pulumi.get(self, "sift")
-
-    @sift.setter
-    def sift(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepSiftArgs']]):
-        pulumi.set(self, "sift", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepAssertsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepAssertsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepAssignArgsDict(TypedDict):
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Map of annotation names to values to set on matching alerts.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepAssignArgs:
-    def __init__(__self__, *,
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Map of annotation names to values to set on matching alerts.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Map of annotation names to values to set on matching alerts.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigationsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceArgsDict(TypedDict):
-    logs_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgsDict']]]
-    """
-    Logs query configuration for querying log data sources.
-    """
-    raw_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgsDict']]]
-    """
-    Raw query configuration for advanced data source queries.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceArgs:
-    def __init__(__self__, *,
-                 logs_query: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs']] = None,
-                 raw_query: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs']] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs'] logs_query: Logs query configuration for querying log data sources.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs'] raw_query: Raw query configuration for advanced data source queries.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if logs_query is not None:
-            pulumi.set(__self__, "logs_query", logs_query)
-        if raw_query is not None:
-            pulumi.set(__self__, "raw_query", raw_query)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter(name="logsQuery")
-    def logs_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs']]:
-        """
-        Logs query configuration for querying log data sources.
-        """
-        return pulumi.get(self, "logs_query")
-
-    @logs_query.setter
-    def logs_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs']]):
-        pulumi.set(self, "logs_query", value)
-
-    @_builtins.property
-    @pulumi.getter(name="rawQuery")
-    def raw_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs']]:
-        """
-        Raw query configuration for advanced data source queries.
-        """
-        return pulumi.get(self, "raw_query")
-
-    @raw_query.setter
-    def raw_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs']]):
-        pulumi.set(self, "raw_query", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgsDict(TypedDict):
-    data_source_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Data source type (e.g., 'loki').
-    """
-    data_source_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    UID of the data source to query.
-    """
-    expr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Log query expression to execute.
-    """
-    max_lines: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    Maximum number of log lines to include. Defaults to 3.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQueryArgs:
-    def __init__(__self__, *,
-                 data_source_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 expr: pulumi.Input[Optional[_builtins.str]] = None,
-                 max_lines: pulumi.Input[Optional[_builtins.int]] = None):
-        """
-        :param pulumi.Input[_builtins.str] data_source_type: Data source type (e.g., 'loki').
-        :param pulumi.Input[_builtins.str] data_source_uid: UID of the data source to query.
-        :param pulumi.Input[_builtins.str] expr: Log query expression to execute.
-        :param pulumi.Input[_builtins.int] max_lines: Maximum number of log lines to include. Defaults to 3.
-        """
-        if data_source_type is not None:
-            pulumi.set(__self__, "data_source_type", data_source_type)
-        if data_source_uid is not None:
-            pulumi.set(__self__, "data_source_uid", data_source_uid)
-        if expr is not None:
-            pulumi.set(__self__, "expr", expr)
-        if max_lines is not None:
-            pulumi.set(__self__, "max_lines", max_lines)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceType")
-    def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Data source type (e.g., 'loki').
-        """
-        return pulumi.get(self, "data_source_type")
-
-    @data_source_type.setter
-    def data_source_type(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_type", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceUid")
-    def data_source_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        UID of the data source to query.
-        """
-        return pulumi.get(self, "data_source_uid")
-
-    @data_source_uid.setter
-    def data_source_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def expr(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Log query expression to execute.
-        """
-        return pulumi.get(self, "expr")
-
-    @expr.setter
-    def expr(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "expr", value)
-
-    @_builtins.property
-    @pulumi.getter(name="maxLines")
-    def max_lines(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Maximum number of log lines to include. Defaults to 3.
-        """
-        return pulumi.get(self, "max_lines")
-
-    @max_lines.setter
-    def max_lines(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "max_lines", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgsDict(TypedDict):
-    ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Reference ID for correlating queries.
-    """
-    request: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Raw request payload for the data source query.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQueryArgs:
-    def __init__(__self__, *,
-                 ref_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 request: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] ref_id: Reference ID for correlating queries.
-        :param pulumi.Input[_builtins.str] request: Raw request payload for the data source query.
-        """
-        if ref_id is not None:
-            pulumi.set(__self__, "ref_id", ref_id)
-        if request is not None:
-            pulumi.set(__self__, "request", request)
-
-    @_builtins.property
-    @pulumi.getter(name="refId")
-    def ref_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Reference ID for correlating queries.
-        """
-        return pulumi.get(self, "ref_id")
-
-    @ref_id.setter
-    def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "ref_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def request(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Raw request payload for the data source query.
-        """
-        return pulumi.get(self, "request")
-
-    @request.setter
-    def request(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "request", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepExplainArgsDict(TypedDict):
-    annotation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepExplainArgs:
-    def __init__(__self__, *,
-                 annotation: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] annotation: Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotation is not None:
-            pulumi.set(__self__, "annotation", annotation)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotation(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        """
-        return pulumi.get(self, "annotation")
-
-    @annotation.setter
-    def annotation(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "annotation", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepExternalArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    HTTP endpoint URL to call for enrichment
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepExternalArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        :param pulumi.Input[_builtins.str] url: HTTP endpoint URL to call for enrichment
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        HTTP endpoint URL to call for enrichment
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-
-class AlertEnrichmentSpecStepConditionalElseStepSiftArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalElseStepSiftArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalIfArgsDict(TypedDict):
-    annotation_matchers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgsDict']]]]]
-    """
-    Annotation matchers for the condition.
-    """
-    data_source_condition: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgsDict']]]
-    """
-    Data source condition.
-    """
-    label_matchers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfLabelMatcherArgsDict']]]]]
-    """
-    Label matchers for the condition.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalIfArgs:
-    def __init__(__self__, *,
-                 annotation_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs']]]] = None,
-                 data_source_condition: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs']] = None,
-                 label_matchers: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs']]]] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs']]] annotation_matchers: Annotation matchers for the condition.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs'] data_source_condition: Data source condition.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs']]] label_matchers: Label matchers for the condition.
-        """
-        if annotation_matchers is not None:
-            pulumi.set(__self__, "annotation_matchers", annotation_matchers)
-        if data_source_condition is not None:
-            pulumi.set(__self__, "data_source_condition", data_source_condition)
-        if label_matchers is not None:
-            pulumi.set(__self__, "label_matchers", label_matchers)
-
-    @_builtins.property
-    @pulumi.getter(name="annotationMatchers")
-    def annotation_matchers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs']]]]:
-        """
-        Annotation matchers for the condition.
-        """
-        return pulumi.get(self, "annotation_matchers")
-
-    @annotation_matchers.setter
-    def annotation_matchers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs']]]]):
-        pulumi.set(self, "annotation_matchers", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceCondition")
-    def data_source_condition(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs']]:
-        """
-        Data source condition.
-        """
-        return pulumi.get(self, "data_source_condition")
-
-    @data_source_condition.setter
-    def data_source_condition(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs']]):
-        pulumi.set(self, "data_source_condition", value)
-
-    @_builtins.property
-    @pulumi.getter(name="labelMatchers")
-    def label_matchers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs']]]]:
-        """
-        Label matchers for the condition.
-        """
-        return pulumi.get(self, "label_matchers")
-
-    @label_matchers.setter
-    def label_matchers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs']]]]):
-        pulumi.set(self, "label_matchers", value)
-
-
-class AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    type: pulumi.Input[_builtins.str]
-    value: pulumi.Input[_builtins.str]
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalIfAnnotationMatcherArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "type")
-
-    @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "type", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "value")
-
-    @value.setter
-    def value(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "value", value)
-
-
-class AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgsDict(TypedDict):
-    request: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Data source request payload.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalIfDataSourceConditionArgs:
-    def __init__(__self__, *,
-                 request: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] request: Data source request payload.
-        """
-        if request is not None:
-            pulumi.set(__self__, "request", request)
-
-    @_builtins.property
-    @pulumi.getter
-    def request(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Data source request payload.
-        """
-        return pulumi.get(self, "request")
-
-    @request.setter
-    def request(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "request", value)
-
-
-class AlertEnrichmentSpecStepConditionalIfLabelMatcherArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    type: pulumi.Input[_builtins.str]
-    value: pulumi.Input[_builtins.str]
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 type: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[_builtins.str]):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "type", type)
-        pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def type(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "type")
-
-    @type.setter
-    def type(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "type", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "value")
-
-    @value.setter
-    def value(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "value", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenArgsDict(TypedDict):
-    steps: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepArgsDict']]]]]
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenArgs:
-    def __init__(__self__, *,
-                 steps: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepArgs']]]] = None):
-        if steps is not None:
-            pulumi.set(__self__, "steps", steps)
-
-    @_builtins.property
-    @pulumi.getter
-    def steps(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepArgs']]]]:
-        return pulumi.get(self, "steps")
-
-    @steps.setter
-    def steps(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepArgs']]]]):
-        pulumi.set(self, "steps", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepArgsDict(TypedDict):
-    asserts: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssertsArgsDict']]]
-    """
-    Integrate with Grafana Asserts for enrichment.
-    """
-    assign: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssignArgsDict']]]
-    """
-    Assign annotations to an alert.
-    """
-    assistant_investigations: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgsDict']]]
-    """
-    Use AI assistant to investigate alerts and add insights.
-    """
-    data_source: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceArgsDict']]]
-    """
-    Query Grafana data sources and add results to alerts.
-    """
-    explain: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExplainArgsDict']]]
-    """
-    Generate AI explanation and store in an annotation.
-    """
-    external: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExternalArgsDict']]]
-    """
-    Call an external HTTP service for enrichment.
-    """
-    sift: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepSiftArgsDict']]]
-    """
-    Analyze alerts for patterns and insights.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepArgs:
-    def __init__(__self__, *,
-                 asserts: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssertsArgs']] = None,
-                 assign: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssignArgs']] = None,
-                 assistant_investigations: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs']] = None,
-                 data_source: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs']] = None,
-                 explain: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExplainArgs']] = None,
-                 external: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExternalArgs']] = None,
-                 sift: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepSiftArgs']] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepAssertsArgs'] asserts: Integrate with Grafana Asserts for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepAssignArgs'] assign: Assign annotations to an alert.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs'] assistant_investigations: Use AI assistant to investigate alerts and add insights.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs'] data_source: Query Grafana data sources and add results to alerts.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepExplainArgs'] explain: Generate AI explanation and store in an annotation.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepExternalArgs'] external: Call an external HTTP service for enrichment.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepSiftArgs'] sift: Analyze alerts for patterns and insights.
-        """
-        if asserts is not None:
-            pulumi.set(__self__, "asserts", asserts)
-        if assign is not None:
-            pulumi.set(__self__, "assign", assign)
-        if assistant_investigations is not None:
-            pulumi.set(__self__, "assistant_investigations", assistant_investigations)
-        if data_source is not None:
-            pulumi.set(__self__, "data_source", data_source)
-        if explain is not None:
-            pulumi.set(__self__, "explain", explain)
-        if external is not None:
-            pulumi.set(__self__, "external", external)
-        if sift is not None:
-            pulumi.set(__self__, "sift", sift)
-
-    @_builtins.property
-    @pulumi.getter
-    def asserts(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssertsArgs']]:
-        """
-        Integrate with Grafana Asserts for enrichment.
-        """
-        return pulumi.get(self, "asserts")
-
-    @asserts.setter
-    def asserts(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssertsArgs']]):
-        pulumi.set(self, "asserts", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def assign(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssignArgs']]:
-        """
-        Assign annotations to an alert.
-        """
-        return pulumi.get(self, "assign")
-
-    @assign.setter
-    def assign(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssignArgs']]):
-        pulumi.set(self, "assign", value)
-
-    @_builtins.property
-    @pulumi.getter(name="assistantInvestigations")
-    def assistant_investigations(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs']]:
-        """
-        Use AI assistant to investigate alerts and add insights.
-        """
-        return pulumi.get(self, "assistant_investigations")
-
-    @assistant_investigations.setter
-    def assistant_investigations(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs']]):
-        pulumi.set(self, "assistant_investigations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSource")
-    def data_source(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs']]:
-        """
-        Query Grafana data sources and add results to alerts.
-        """
-        return pulumi.get(self, "data_source")
-
-    @data_source.setter
-    def data_source(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs']]):
-        pulumi.set(self, "data_source", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def explain(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExplainArgs']]:
-        """
-        Generate AI explanation and store in an annotation.
-        """
-        return pulumi.get(self, "explain")
-
-    @explain.setter
-    def explain(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExplainArgs']]):
-        pulumi.set(self, "explain", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def external(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExternalArgs']]:
-        """
-        Call an external HTTP service for enrichment.
-        """
-        return pulumi.get(self, "external")
-
-    @external.setter
-    def external(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepExternalArgs']]):
-        pulumi.set(self, "external", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def sift(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepSiftArgs']]:
-        """
-        Analyze alerts for patterns and insights.
-        """
-        return pulumi.get(self, "sift")
-
-    @sift.setter
-    def sift(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepSiftArgs']]):
-        pulumi.set(self, "sift", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepAssertsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepAssertsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepAssignArgsDict(TypedDict):
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Map of annotation names to values to set on matching alerts.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepAssignArgs:
-    def __init__(__self__, *,
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Map of annotation names to values to set on matching alerts.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Map of annotation names to values to set on matching alerts.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigationsArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceArgsDict(TypedDict):
-    logs_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgsDict']]]
-    """
-    Logs query configuration for querying log data sources.
-    """
-    raw_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgsDict']]]
-    """
-    Raw query configuration for advanced data source queries.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceArgs:
-    def __init__(__self__, *,
-                 logs_query: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs']] = None,
-                 raw_query: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs']] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs'] logs_query: Logs query configuration for querying log data sources.
-        :param pulumi.Input['AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs'] raw_query: Raw query configuration for advanced data source queries.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if logs_query is not None:
-            pulumi.set(__self__, "logs_query", logs_query)
-        if raw_query is not None:
-            pulumi.set(__self__, "raw_query", raw_query)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter(name="logsQuery")
-    def logs_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs']]:
-        """
-        Logs query configuration for querying log data sources.
-        """
-        return pulumi.get(self, "logs_query")
-
-    @logs_query.setter
-    def logs_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs']]):
-        pulumi.set(self, "logs_query", value)
-
-    @_builtins.property
-    @pulumi.getter(name="rawQuery")
-    def raw_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs']]:
-        """
-        Raw query configuration for advanced data source queries.
-        """
-        return pulumi.get(self, "raw_query")
-
-    @raw_query.setter
-    def raw_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs']]):
-        pulumi.set(self, "raw_query", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgsDict(TypedDict):
-    data_source_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Data source type (e.g., 'loki').
-    """
-    data_source_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    UID of the data source to query.
-    """
-    expr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Log query expression to execute.
-    """
-    max_lines: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    Maximum number of log lines to include. Defaults to 3.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQueryArgs:
-    def __init__(__self__, *,
-                 data_source_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 expr: pulumi.Input[Optional[_builtins.str]] = None,
-                 max_lines: pulumi.Input[Optional[_builtins.int]] = None):
-        """
-        :param pulumi.Input[_builtins.str] data_source_type: Data source type (e.g., 'loki').
-        :param pulumi.Input[_builtins.str] data_source_uid: UID of the data source to query.
-        :param pulumi.Input[_builtins.str] expr: Log query expression to execute.
-        :param pulumi.Input[_builtins.int] max_lines: Maximum number of log lines to include. Defaults to 3.
-        """
-        if data_source_type is not None:
-            pulumi.set(__self__, "data_source_type", data_source_type)
-        if data_source_uid is not None:
-            pulumi.set(__self__, "data_source_uid", data_source_uid)
-        if expr is not None:
-            pulumi.set(__self__, "expr", expr)
-        if max_lines is not None:
-            pulumi.set(__self__, "max_lines", max_lines)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceType")
-    def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Data source type (e.g., 'loki').
-        """
-        return pulumi.get(self, "data_source_type")
-
-    @data_source_type.setter
-    def data_source_type(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_type", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceUid")
-    def data_source_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        UID of the data source to query.
-        """
-        return pulumi.get(self, "data_source_uid")
-
-    @data_source_uid.setter
-    def data_source_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def expr(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Log query expression to execute.
-        """
-        return pulumi.get(self, "expr")
-
-    @expr.setter
-    def expr(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "expr", value)
-
-    @_builtins.property
-    @pulumi.getter(name="maxLines")
-    def max_lines(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Maximum number of log lines to include. Defaults to 3.
-        """
-        return pulumi.get(self, "max_lines")
-
-    @max_lines.setter
-    def max_lines(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "max_lines", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgsDict(TypedDict):
-    ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Reference ID for correlating queries.
-    """
-    request: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Raw request payload for the data source query.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQueryArgs:
-    def __init__(__self__, *,
-                 ref_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 request: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] ref_id: Reference ID for correlating queries.
-        :param pulumi.Input[_builtins.str] request: Raw request payload for the data source query.
-        """
-        if ref_id is not None:
-            pulumi.set(__self__, "ref_id", ref_id)
-        if request is not None:
-            pulumi.set(__self__, "request", request)
-
-    @_builtins.property
-    @pulumi.getter(name="refId")
-    def ref_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Reference ID for correlating queries.
-        """
-        return pulumi.get(self, "ref_id")
-
-    @ref_id.setter
-    def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "ref_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def request(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Raw request payload for the data source query.
-        """
-        return pulumi.get(self, "request")
-
-    @request.setter
-    def request(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "request", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepExplainArgsDict(TypedDict):
-    annotation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepExplainArgs:
-    def __init__(__self__, *,
-                 annotation: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] annotation: Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotation is not None:
-            pulumi.set(__self__, "annotation", annotation)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotation(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        """
-        return pulumi.get(self, "annotation")
-
-    @annotation.setter
-    def annotation(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "annotation", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepExternalArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    HTTP endpoint URL to call for enrichment
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepExternalArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        :param pulumi.Input[_builtins.str] url: HTTP endpoint URL to call for enrichment
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        HTTP endpoint URL to call for enrichment
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-
-class AlertEnrichmentSpecStepConditionalThenStepSiftArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepConditionalThenStepSiftArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepDataSourceArgsDict(TypedDict):
-    logs_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceLogsQueryArgsDict']]]
-    """
-    Logs query configuration for querying log data sources.
-    """
-    raw_query: NotRequired[pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceRawQueryArgsDict']]]
-    """
-    Raw query configuration for advanced data source queries.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepDataSourceArgs:
-    def __init__(__self__, *,
-                 logs_query: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceLogsQueryArgs']] = None,
-                 raw_query: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceRawQueryArgs']] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input['AlertEnrichmentSpecStepDataSourceLogsQueryArgs'] logs_query: Logs query configuration for querying log data sources.
-        :param pulumi.Input['AlertEnrichmentSpecStepDataSourceRawQueryArgs'] raw_query: Raw query configuration for advanced data source queries.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if logs_query is not None:
-            pulumi.set(__self__, "logs_query", logs_query)
-        if raw_query is not None:
-            pulumi.set(__self__, "raw_query", raw_query)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter(name="logsQuery")
-    def logs_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceLogsQueryArgs']]:
-        """
-        Logs query configuration for querying log data sources.
-        """
-        return pulumi.get(self, "logs_query")
-
-    @logs_query.setter
-    def logs_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceLogsQueryArgs']]):
-        pulumi.set(self, "logs_query", value)
-
-    @_builtins.property
-    @pulumi.getter(name="rawQuery")
-    def raw_query(self) -> pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceRawQueryArgs']]:
-        """
-        Raw query configuration for advanced data source queries.
-        """
-        return pulumi.get(self, "raw_query")
-
-    @raw_query.setter
-    def raw_query(self, value: pulumi.Input[Optional['AlertEnrichmentSpecStepDataSourceRawQueryArgs']]):
-        pulumi.set(self, "raw_query", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepDataSourceLogsQueryArgsDict(TypedDict):
-    data_source_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Data source type (e.g., 'loki').
-    """
-    data_source_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    UID of the data source to query.
-    """
-    expr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Log query expression to execute.
-    """
-    max_lines: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    Maximum number of log lines to include. Defaults to 3.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepDataSourceLogsQueryArgs:
-    def __init__(__self__, *,
-                 data_source_type: pulumi.Input[Optional[_builtins.str]] = None,
-                 data_source_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 expr: pulumi.Input[Optional[_builtins.str]] = None,
-                 max_lines: pulumi.Input[Optional[_builtins.int]] = None):
-        """
-        :param pulumi.Input[_builtins.str] data_source_type: Data source type (e.g., 'loki').
-        :param pulumi.Input[_builtins.str] data_source_uid: UID of the data source to query.
-        :param pulumi.Input[_builtins.str] expr: Log query expression to execute.
-        :param pulumi.Input[_builtins.int] max_lines: Maximum number of log lines to include. Defaults to 3.
-        """
-        if data_source_type is not None:
-            pulumi.set(__self__, "data_source_type", data_source_type)
-        if data_source_uid is not None:
-            pulumi.set(__self__, "data_source_uid", data_source_uid)
-        if expr is not None:
-            pulumi.set(__self__, "expr", expr)
-        if max_lines is not None:
-            pulumi.set(__self__, "max_lines", max_lines)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceType")
-    def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Data source type (e.g., 'loki').
-        """
-        return pulumi.get(self, "data_source_type")
-
-    @data_source_type.setter
-    def data_source_type(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_type", value)
-
-    @_builtins.property
-    @pulumi.getter(name="dataSourceUid")
-    def data_source_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        UID of the data source to query.
-        """
-        return pulumi.get(self, "data_source_uid")
-
-    @data_source_uid.setter
-    def data_source_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "data_source_uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def expr(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Log query expression to execute.
-        """
-        return pulumi.get(self, "expr")
-
-    @expr.setter
-    def expr(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "expr", value)
-
-    @_builtins.property
-    @pulumi.getter(name="maxLines")
-    def max_lines(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Maximum number of log lines to include. Defaults to 3.
-        """
-        return pulumi.get(self, "max_lines")
-
-    @max_lines.setter
-    def max_lines(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "max_lines", value)
-
-
-class AlertEnrichmentSpecStepDataSourceRawQueryArgsDict(TypedDict):
-    ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Reference ID for correlating queries.
-    """
-    request: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Raw request payload for the data source query.
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepDataSourceRawQueryArgs:
-    def __init__(__self__, *,
-                 ref_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 request: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] ref_id: Reference ID for correlating queries.
-        :param pulumi.Input[_builtins.str] request: Raw request payload for the data source query.
-        """
-        if ref_id is not None:
-            pulumi.set(__self__, "ref_id", ref_id)
-        if request is not None:
-            pulumi.set(__self__, "request", request)
-
-    @_builtins.property
-    @pulumi.getter(name="refId")
-    def ref_id(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Reference ID for correlating queries.
-        """
-        return pulumi.get(self, "ref_id")
-
-    @ref_id.setter
-    def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "ref_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def request(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Raw request payload for the data source query.
-        """
-        return pulumi.get(self, "request")
-
-    @request.setter
-    def request(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "request", value)
-
-
-class AlertEnrichmentSpecStepExplainArgsDict(TypedDict):
-    annotation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-    """
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepExplainArgs:
-    def __init__(__self__, *,
-                 annotation: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] annotation: Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if annotation is not None:
-            pulumi.set(__self__, "annotation", annotation)
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotation(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-        """
-        return pulumi.get(self, "annotation")
-
-    @annotation.setter
-    def annotation(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "annotation", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertEnrichmentSpecStepExternalArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    HTTP endpoint URL to call for enrichment
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepExternalArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        :param pulumi.Input[_builtins.str] url: HTTP endpoint URL to call for enrichment
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        HTTP endpoint URL to call for enrichment
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-
-class AlertEnrichmentSpecStepSiftArgsDict(TypedDict):
-    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Maximum execution time (e.g., '30s', '1m')
-    """
-
-@pulumi.input_type
-class AlertEnrichmentSpecStepSiftArgs:
-    def __init__(__self__, *,
-                 timeout: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] timeout: Maximum execution time (e.g., '30s', '1m')
-        """
-        if timeout is not None:
-            pulumi.set(__self__, "timeout", timeout)
-
-    @_builtins.property
-    @pulumi.getter
-    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Maximum execution time (e.g., '30s', '1m')
-        """
-        return pulumi.get(self, "timeout")
-
-    @timeout.setter
-    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "timeout", value)
-
-
-class AlertRuleV0Alpha1MetadataArgsDict(TypedDict):
-    uid: pulumi.Input[_builtins.str]
-    """
-    The unique identifier of the resource.
-    """
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Annotations of the resource.
-    """
-    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-    """
-    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The full URL of the resource.
-    """
-    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The globally unique identifier of a resource, used by the API for tracking.
-    """
-    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The version of the resource.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1MetadataArgs:
-    def __init__(__self__, *,
-                 uid: pulumi.Input[_builtins.str],
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None,
-                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                 version: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
-        :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        :param pulumi.Input[_builtins.int] org_id: The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        :param pulumi.Input[_builtins.str] url: The full URL of the resource.
-        :param pulumi.Input[_builtins.str] uuid: The globally unique identifier of a resource, used by the API for tracking.
-        :param pulumi.Input[_builtins.str] version: The version of the resource.
-        """
-        pulumi.set(__self__, "uid", uid)
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if folder_uid is not None:
-            pulumi.set(__self__, "folder_uid", folder_uid)
-        if org_id is not None:
-            pulumi.set(__self__, "org_id", org_id)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-        if uuid is not None:
-            pulumi.set(__self__, "uuid", uuid)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter
-    def uid(self) -> pulumi.Input[_builtins.str]:
-        """
-        The unique identifier of the resource.
-        """
-        return pulumi.get(self, "uid")
-
-    @uid.setter
-    def uid(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Annotations of the resource.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        """
-        return pulumi.get(self, "folder_uid")
-
-    @folder_uid.setter
-    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "folder_uid", value)
-
-    @_builtins.property
-    @pulumi.getter(name="orgId")
-    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        """
-        return pulumi.get(self, "org_id")
-
-    @org_id.setter
-    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "org_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The full URL of the resource.
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The globally unique identifier of a resource, used by the API for tracking.
-        """
-        return pulumi.get(self, "uuid")
-
-    @uuid.setter
-    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "uuid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The version of the resource.
-        """
-        return pulumi.get(self, "version")
-
-    @version.setter
-    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "version", value)
-
-
-class AlertRuleV0Alpha1OptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-    """
-    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1OptionsArgs:
-    def __init__(__self__, *,
-                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
-                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
-        """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        if manager_identity is not None:
-            pulumi.set(__self__, "manager_identity", manager_identity)
-        if overwrite is not None:
-            pulumi.set(__self__, "overwrite", overwrite)
-
-    @_builtins.property
-    @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        """
-        return pulumi.get(self, "manager_identity")
-
-    @manager_identity.setter
-    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "manager_identity", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        return pulumi.get(self, "overwrite")
-
-    @overwrite.setter
-    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "overwrite", value)
-
-
-class AlertRuleV0Alpha1SpecArgsDict(TypedDict):
-    exec_err_state: pulumi.Input[_builtins.str]
-    """
-    Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
-    """
-    expressions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
-    """
-    A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-    """
-    no_data_state: pulumi.Input[_builtins.str]
-    """
-    Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
-    """
-    title: pulumi.Input[_builtins.str]
-    """
-    The title of the alert rule.
-    """
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts.
-    """
-    for_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
-    """
-    keep_firing_for: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-    """
-    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
-    """
-    missing_series_evals_to_resolve: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    The number of missing series evaluations that must occur before the rule is considered to be resolved.
-    """
-    notification_settings: NotRequired[pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsArgsDict']]]
-    """
-    Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
-    """
-    panel_ref: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
-    """
-    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Sets whether the rule should be paused or not.
-    """
-    trigger: NotRequired[pulumi.Input[Optional['AlertRuleV0Alpha1SpecTriggerArgsDict']]]
-    """
-    The trigger configuration for the alert rule.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1SpecArgs:
-    def __init__(__self__, *,
-                 exec_err_state: pulumi.Input[_builtins.str],
-                 expressions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
-                 no_data_state: pulumi.Input[_builtins.str],
-                 title: pulumi.Input[_builtins.str],
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 for_: pulumi.Input[Optional[_builtins.str]] = None,
-                 keep_firing_for: pulumi.Input[Optional[_builtins.str]] = None,
-                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 missing_series_evals_to_resolve: pulumi.Input[Optional[_builtins.int]] = None,
-                 notification_settings: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsArgs']] = None,
-                 panel_ref: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
-                 trigger: pulumi.Input[Optional['AlertRuleV0Alpha1SpecTriggerArgs']] = None):
-        """
-        :param pulumi.Input[_builtins.str] exec_err_state: Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] expressions: A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-        :param pulumi.Input[_builtins.str] no_data_state: Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
-        :param pulumi.Input[_builtins.str] title: The title of the alert rule.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts.
-        :param pulumi.Input[_builtins.str] for_: The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
-        :param pulumi.Input[_builtins.str] keep_firing_for: The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
-        :param pulumi.Input[_builtins.int] missing_series_evals_to_resolve: The number of missing series evaluations that must occur before the rule is considered to be resolved.
-        :param pulumi.Input['AlertRuleV0Alpha1SpecNotificationSettingsArgs'] notification_settings: Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] panel_ref: Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
-        :param pulumi.Input[_builtins.bool] paused: Sets whether the rule should be paused or not.
-        :param pulumi.Input['AlertRuleV0Alpha1SpecTriggerArgs'] trigger: The trigger configuration for the alert rule.
-        """
-        pulumi.set(__self__, "exec_err_state", exec_err_state)
-        pulumi.set(__self__, "expressions", expressions)
-        pulumi.set(__self__, "no_data_state", no_data_state)
-        pulumi.set(__self__, "title", title)
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if for_ is not None:
-            pulumi.set(__self__, "for_", for_)
-        if keep_firing_for is not None:
-            pulumi.set(__self__, "keep_firing_for", keep_firing_for)
-        if labels is not None:
-            pulumi.set(__self__, "labels", labels)
-        if missing_series_evals_to_resolve is not None:
-            pulumi.set(__self__, "missing_series_evals_to_resolve", missing_series_evals_to_resolve)
-        if notification_settings is not None:
-            pulumi.set(__self__, "notification_settings", notification_settings)
-        if panel_ref is not None:
-            pulumi.set(__self__, "panel_ref", panel_ref)
-        if paused is not None:
-            pulumi.set(__self__, "paused", paused)
-        if trigger is not None:
-            pulumi.set(__self__, "trigger", trigger)
-
-    @_builtins.property
-    @pulumi.getter(name="execErrState")
-    def exec_err_state(self) -> pulumi.Input[_builtins.str]:
-        """
-        Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
-        """
-        return pulumi.get(self, "exec_err_state")
-
-    @exec_err_state.setter
-    def exec_err_state(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "exec_err_state", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def expressions(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
-        """
-        A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-        """
-        return pulumi.get(self, "expressions")
-
-    @expressions.setter
-    def expressions(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "expressions", value)
-
-    @_builtins.property
-    @pulumi.getter(name="noDataState")
-    def no_data_state(self) -> pulumi.Input[_builtins.str]:
-        """
-        Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
-        """
-        return pulumi.get(self, "no_data_state")
-
-    @no_data_state.setter
-    def no_data_state(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "no_data_state", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def title(self) -> pulumi.Input[_builtins.str]:
-        """
-        The title of the alert rule.
-        """
-        return pulumi.get(self, "title")
-
-    @title.setter
-    def title(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "title", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="for")
-    def for_(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
-        """
-        return pulumi.get(self, "for_")
-
-    @for_.setter
-    def for_(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "for_", value)
-
-    @_builtins.property
-    @pulumi.getter(name="keepFiringFor")
-    def keep_firing_for(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-        """
-        return pulumi.get(self, "keep_firing_for")
-
-    @keep_firing_for.setter
-    def keep_firing_for(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "keep_firing_for", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
-        """
-        return pulumi.get(self, "labels")
-
-    @labels.setter
-    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "labels", value)
-
-    @_builtins.property
-    @pulumi.getter(name="missingSeriesEvalsToResolve")
-    def missing_series_evals_to_resolve(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        The number of missing series evaluations that must occur before the rule is considered to be resolved.
-        """
-        return pulumi.get(self, "missing_series_evals_to_resolve")
-
-    @missing_series_evals_to_resolve.setter
-    def missing_series_evals_to_resolve(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "missing_series_evals_to_resolve", value)
-
-    @_builtins.property
-    @pulumi.getter(name="notificationSettings")
-    def notification_settings(self) -> pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsArgs']]:
-        """
-        Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
-        """
-        return pulumi.get(self, "notification_settings")
-
-    @notification_settings.setter
-    def notification_settings(self, value: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsArgs']]):
-        pulumi.set(self, "notification_settings", value)
-
-    @_builtins.property
-    @pulumi.getter(name="panelRef")
-    def panel_ref(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
-        """
-        return pulumi.get(self, "panel_ref")
-
-    @panel_ref.setter
-    def panel_ref(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "panel_ref", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Sets whether the rule should be paused or not.
-        """
-        return pulumi.get(self, "paused")
-
-    @paused.setter
-    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "paused", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def trigger(self) -> pulumi.Input[Optional['AlertRuleV0Alpha1SpecTriggerArgs']]:
-        """
-        The trigger configuration for the alert rule.
-        """
-        return pulumi.get(self, "trigger")
-
-    @trigger.setter
-    def trigger(self, value: pulumi.Input[Optional['AlertRuleV0Alpha1SpecTriggerArgs']]):
-        pulumi.set(self, "trigger", value)
-
-
-class AlertRuleV0Alpha1SpecNotificationSettingsArgsDict(TypedDict):
-    active_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    Deprecated. A list of time interval names to apply to alerts that match this policy.
-    """
-    contact_point: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Deprecated. The contact point to route notifications that match this rule to.
-    """
-    group_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    Deprecated. A list of alert labels to group alerts into notifications by.
-    """
-    group_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Deprecated. Minimum time interval between two notifications for the same group.
-    """
-    group_wait: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
-    """
-    mute_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    Deprecated. A list of mute timing names to apply to alerts that match this policy.
-    """
-    named_routing_tree: NotRequired[pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgsDict']]]
-    """
-    Route notifications to a specific routing tree.
-    """
-    repeat_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
-    """
-    simplified_routing: NotRequired[pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgsDict']]]
-    """
-    Simplified routing to a contact point with optional grouping and timing overrides.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1SpecNotificationSettingsArgs:
-    def __init__(__self__, *,
-                 active_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
-                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
-                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
-                 mute_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 named_routing_tree: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs']] = None,
-                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None,
-                 simplified_routing: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs']] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] active_timings: Deprecated. A list of time interval names to apply to alerts that match this policy.
-        :param pulumi.Input[_builtins.str] contact_point: Deprecated. The contact point to route notifications that match this rule to.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: Deprecated. A list of alert labels to group alerts into notifications by.
-        :param pulumi.Input[_builtins.str] group_interval: Deprecated. Minimum time interval between two notifications for the same group.
-        :param pulumi.Input[_builtins.str] group_wait: Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mute_timings: Deprecated. A list of mute timing names to apply to alerts that match this policy.
-        :param pulumi.Input['AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs'] named_routing_tree: Route notifications to a specific routing tree.
-        :param pulumi.Input[_builtins.str] repeat_interval: Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
-        :param pulumi.Input['AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs'] simplified_routing: Simplified routing to a contact point with optional grouping and timing overrides.
-        """
-        if active_timings is not None:
-            warnings.warn("""Use `simplified_routing.active_timings` instead.""", DeprecationWarning)
-            pulumi.log.warn("""active_timings is deprecated: Use `simplified_routing.active_timings` instead.""")
-        if active_timings is not None:
-            pulumi.set(__self__, "active_timings", active_timings)
-        if contact_point is not None:
-            warnings.warn("""Use `simplified_routing.contact_point` instead.""", DeprecationWarning)
-            pulumi.log.warn("""contact_point is deprecated: Use `simplified_routing.contact_point` instead.""")
-        if contact_point is not None:
-            pulumi.set(__self__, "contact_point", contact_point)
-        if group_bies is not None:
-            warnings.warn("""Use `simplified_routing.group_by` instead.""", DeprecationWarning)
-            pulumi.log.warn("""group_bies is deprecated: Use `simplified_routing.group_by` instead.""")
-        if group_bies is not None:
-            pulumi.set(__self__, "group_bies", group_bies)
-        if group_interval is not None:
-            warnings.warn("""Use `simplified_routing.group_interval` instead.""", DeprecationWarning)
-            pulumi.log.warn("""group_interval is deprecated: Use `simplified_routing.group_interval` instead.""")
-        if group_interval is not None:
-            pulumi.set(__self__, "group_interval", group_interval)
-        if group_wait is not None:
-            warnings.warn("""Use `simplified_routing.group_wait` instead.""", DeprecationWarning)
-            pulumi.log.warn("""group_wait is deprecated: Use `simplified_routing.group_wait` instead.""")
-        if group_wait is not None:
-            pulumi.set(__self__, "group_wait", group_wait)
-        if mute_timings is not None:
-            warnings.warn("""Use `simplified_routing.mute_timings` instead.""", DeprecationWarning)
-            pulumi.log.warn("""mute_timings is deprecated: Use `simplified_routing.mute_timings` instead.""")
-        if mute_timings is not None:
-            pulumi.set(__self__, "mute_timings", mute_timings)
-        if named_routing_tree is not None:
-            pulumi.set(__self__, "named_routing_tree", named_routing_tree)
-        if repeat_interval is not None:
-            warnings.warn("""Use `simplified_routing.repeat_interval` instead.""", DeprecationWarning)
-            pulumi.log.warn("""repeat_interval is deprecated: Use `simplified_routing.repeat_interval` instead.""")
-        if repeat_interval is not None:
-            pulumi.set(__self__, "repeat_interval", repeat_interval)
-        if simplified_routing is not None:
-            pulumi.set(__self__, "simplified_routing", simplified_routing)
-
-    @_builtins.property
-    @pulumi.getter(name="activeTimings")
-    @_utilities.deprecated("""Use `simplified_routing.active_timings` instead.""")
-    def active_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Deprecated. A list of time interval names to apply to alerts that match this policy.
-        """
-        return pulumi.get(self, "active_timings")
-
-    @active_timings.setter
-    def active_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "active_timings", value)
-
-    @_builtins.property
-    @pulumi.getter(name="contactPoint")
-    @_utilities.deprecated("""Use `simplified_routing.contact_point` instead.""")
-    def contact_point(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Deprecated. The contact point to route notifications that match this rule to.
-        """
-        return pulumi.get(self, "contact_point")
-
-    @contact_point.setter
-    def contact_point(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "contact_point", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupBies")
-    @_utilities.deprecated("""Use `simplified_routing.group_by` instead.""")
-    def group_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Deprecated. A list of alert labels to group alerts into notifications by.
-        """
-        return pulumi.get(self, "group_bies")
-
-    @group_bies.setter
-    def group_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "group_bies", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupInterval")
-    @_utilities.deprecated("""Use `simplified_routing.group_interval` instead.""")
-    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Deprecated. Minimum time interval between two notifications for the same group.
-        """
-        return pulumi.get(self, "group_interval")
-
-    @group_interval.setter
-    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "group_interval", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupWait")
-    @_utilities.deprecated("""Use `simplified_routing.group_wait` instead.""")
-    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
-        """
-        return pulumi.get(self, "group_wait")
-
-    @group_wait.setter
-    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "group_wait", value)
-
-    @_builtins.property
-    @pulumi.getter(name="muteTimings")
-    @_utilities.deprecated("""Use `simplified_routing.mute_timings` instead.""")
-    def mute_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Deprecated. A list of mute timing names to apply to alerts that match this policy.
-        """
-        return pulumi.get(self, "mute_timings")
-
-    @mute_timings.setter
-    def mute_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "mute_timings", value)
-
-    @_builtins.property
-    @pulumi.getter(name="namedRoutingTree")
-    def named_routing_tree(self) -> pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs']]:
-        """
-        Route notifications to a specific routing tree.
-        """
-        return pulumi.get(self, "named_routing_tree")
-
-    @named_routing_tree.setter
-    def named_routing_tree(self, value: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs']]):
-        pulumi.set(self, "named_routing_tree", value)
-
-    @_builtins.property
-    @pulumi.getter(name="repeatInterval")
-    @_utilities.deprecated("""Use `simplified_routing.repeat_interval` instead.""")
-    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
-        """
-        return pulumi.get(self, "repeat_interval")
-
-    @repeat_interval.setter
-    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "repeat_interval", value)
-
-    @_builtins.property
-    @pulumi.getter(name="simplifiedRouting")
-    def simplified_routing(self) -> pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs']]:
-        """
-        Simplified routing to a contact point with optional grouping and timing overrides.
-        """
-        return pulumi.get(self, "simplified_routing")
-
-    @simplified_routing.setter
-    def simplified_routing(self, value: pulumi.Input[Optional['AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs']]):
-        pulumi.set(self, "simplified_routing", value)
-
-
-class AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgsDict(TypedDict):
-    routing_tree: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The name of the routing tree to use.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTreeArgs:
-    def __init__(__self__, *,
-                 routing_tree: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] routing_tree: The name of the routing tree to use.
-        """
-        if routing_tree is not None:
-            pulumi.set(__self__, "routing_tree", routing_tree)
-
-    @_builtins.property
-    @pulumi.getter(name="routingTree")
-    def routing_tree(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The name of the routing tree to use.
-        """
-        return pulumi.get(self, "routing_tree")
-
-    @routing_tree.setter
-    def routing_tree(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "routing_tree", value)
-
-
-class AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgsDict(TypedDict):
-    active_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
-    """
-    contact_point: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The contact point to route notifications that match this rule to.
-    """
-    group_bies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    A list of alert labels to group alerts into notifications by.
-    """
-    group_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Minimum time interval between two notifications for the same group.
-    """
-    group_wait: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Time to wait to buffer alerts of the same group before sending a notification.
-    """
-    mute_timings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    A list of mute timing names to apply to alerts that match this policy.
-    """
-    repeat_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Minimum time interval for re-sending a notification if an alert is still firing.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRoutingArgs:
-    def __init__(__self__, *,
-                 active_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 contact_point: pulumi.Input[Optional[_builtins.str]] = None,
-                 group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 group_interval: pulumi.Input[Optional[_builtins.str]] = None,
-                 group_wait: pulumi.Input[Optional[_builtins.str]] = None,
-                 mute_timings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 repeat_interval: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] active_timings: A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
-        :param pulumi.Input[_builtins.str] contact_point: The contact point to route notifications that match this rule to.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: A list of alert labels to group alerts into notifications by.
-        :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group.
-        :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mute_timings: A list of mute timing names to apply to alerts that match this policy.
-        :param pulumi.Input[_builtins.str] repeat_interval: Minimum time interval for re-sending a notification if an alert is still firing.
-        """
-        if active_timings is not None:
-            pulumi.set(__self__, "active_timings", active_timings)
-        if contact_point is not None:
-            pulumi.set(__self__, "contact_point", contact_point)
-        if group_bies is not None:
-            pulumi.set(__self__, "group_bies", group_bies)
-        if group_interval is not None:
-            pulumi.set(__self__, "group_interval", group_interval)
-        if group_wait is not None:
-            pulumi.set(__self__, "group_wait", group_wait)
-        if mute_timings is not None:
-            pulumi.set(__self__, "mute_timings", mute_timings)
-        if repeat_interval is not None:
-            pulumi.set(__self__, "repeat_interval", repeat_interval)
-
-    @_builtins.property
-    @pulumi.getter(name="activeTimings")
-    def active_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
-        """
-        return pulumi.get(self, "active_timings")
-
-    @active_timings.setter
-    def active_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "active_timings", value)
-
-    @_builtins.property
-    @pulumi.getter(name="contactPoint")
-    def contact_point(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The contact point to route notifications that match this rule to.
-        """
-        return pulumi.get(self, "contact_point")
-
-    @contact_point.setter
-    def contact_point(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "contact_point", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupBies")
-    def group_bies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        A list of alert labels to group alerts into notifications by.
-        """
-        return pulumi.get(self, "group_bies")
-
-    @group_bies.setter
-    def group_bies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "group_bies", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupInterval")
-    def group_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Minimum time interval between two notifications for the same group.
-        """
-        return pulumi.get(self, "group_interval")
-
-    @group_interval.setter
-    def group_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "group_interval", value)
-
-    @_builtins.property
-    @pulumi.getter(name="groupWait")
-    def group_wait(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Time to wait to buffer alerts of the same group before sending a notification.
-        """
-        return pulumi.get(self, "group_wait")
-
-    @group_wait.setter
-    def group_wait(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "group_wait", value)
-
-    @_builtins.property
-    @pulumi.getter(name="muteTimings")
-    def mute_timings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        A list of mute timing names to apply to alerts that match this policy.
-        """
-        return pulumi.get(self, "mute_timings")
-
-    @mute_timings.setter
-    def mute_timings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "mute_timings", value)
-
-    @_builtins.property
-    @pulumi.getter(name="repeatInterval")
-    def repeat_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Minimum time interval for re-sending a notification if an alert is still firing.
-        """
-        return pulumi.get(self, "repeat_interval")
-
-    @repeat_interval.setter
-    def repeat_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "repeat_interval", value)
-
-
-class AlertRuleV0Alpha1SpecTriggerArgsDict(TypedDict):
-    interval: pulumi.Input[_builtins.str]
-    """
-    The interval at which the alert rule should be evaluated.
-    """
-
-@pulumi.input_type
-class AlertRuleV0Alpha1SpecTriggerArgs:
-    def __init__(__self__, *,
-                 interval: pulumi.Input[_builtins.str]):
-        """
-        :param pulumi.Input[_builtins.str] interval: The interval at which the alert rule should be evaluated.
-        """
-        pulumi.set(__self__, "interval", interval)
-
-    @_builtins.property
-    @pulumi.getter
-    def interval(self) -> pulumi.Input[_builtins.str]:
-        """
-        The interval at which the alert rule should be evaluated.
-        """
-        return pulumi.get(self, "interval")
-
-    @interval.setter
-    def interval(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "interval", value)
-
 
 class ContactPointAlertmanagerArgsDict(TypedDict):
     url: pulumi.Input[_builtins.str]
@@ -3669,11 +124,11 @@ class ContactPointAlertmanagerArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3693,8 +148,8 @@ class ContactPointAlertmanagerArgs:
         :param pulumi.Input[_builtins.str] url: The URL of the Alertmanager instance.
         :param pulumi.Input[_builtins.str] basic_auth_password: The password component of the basic auth credentials to use.
         :param pulumi.Input[_builtins.str] basic_auth_user: The username component of the basic auth credentials to use.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "url", url)
@@ -3749,7 +204,7 @@ class ContactPointAlertmanagerArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -3761,7 +216,7 @@ class ContactPointAlertmanagerArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -3789,7 +244,7 @@ class ContactPointDingdingArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3801,7 +256,7 @@ class ContactPointDingdingArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3824,10 +279,10 @@ class ContactPointDingdingArgs:
                  uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] url: The DingDing webhook URL.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message: The templated content of the message.
         :param pulumi.Input[_builtins.str] message_type: The format of message to send - either 'link' or 'actionCard'
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -3861,7 +316,7 @@ class ContactPointDingdingArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -3897,7 +352,7 @@ class ContactPointDingdingArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -3937,19 +392,19 @@ class ContactPointDiscordArgsDict(TypedDict):
     """
     avatar_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The URL of a custom avatar image to use. Defaults to ``.
+    The URL of a custom avatar image to use.
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The templated content of the message. Defaults to ``.
+    The templated content of the message.
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3961,7 +416,7 @@ class ContactPointDiscordArgsDict(TypedDict):
     """
     use_discord_username: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+    Whether to use the bot account's plain username instead of "Grafana."
     """
 
 @pulumi.input_type
@@ -3977,13 +432,13 @@ class ContactPointDiscordArgs:
                  use_discord_username: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[_builtins.str] url: The discord webhook URL.
-        :param pulumi.Input[_builtins.str] avatar_url: The URL of a custom avatar image to use. Defaults to ``.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param pulumi.Input[_builtins.str] message: The templated content of the message. Defaults to ``.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[_builtins.str] avatar_url: The URL of a custom avatar image to use.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
+        :param pulumi.Input[_builtins.str] message: The templated content of the message.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated content of the title.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
-        :param pulumi.Input[_builtins.bool] use_discord_username: Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] use_discord_username: Whether to use the bot account's plain username instead of "Grafana."
         """
         pulumi.set(__self__, "url", url)
         if avatar_url is not None:
@@ -4017,7 +472,7 @@ class ContactPointDiscordArgs:
     @pulumi.getter(name="avatarUrl")
     def avatar_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL of a custom avatar image to use. Defaults to ``.
+        The URL of a custom avatar image to use.
         """
         return pulumi.get(self, "avatar_url")
 
@@ -4029,7 +484,7 @@ class ContactPointDiscordArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -4041,7 +496,7 @@ class ContactPointDiscordArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The templated content of the message. Defaults to ``.
+        The templated content of the message.
         """
         return pulumi.get(self, "message")
 
@@ -4053,7 +508,7 @@ class ContactPointDiscordArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -4089,7 +544,7 @@ class ContactPointDiscordArgs:
     @pulumi.getter(name="useDiscordUsername")
     def use_discord_username(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+        Whether to use the bot account's plain username instead of "Grafana."
         """
         return pulumi.get(self, "use_discord_username")
 
@@ -4105,23 +560,23 @@ class ContactPointEmailArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The templated content of the email. Defaults to ``.
+    The templated content of the email.
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     single_email: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+    Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
     """
     subject: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The templated subject line of the email. Defaults to ``.
+    The templated subject line of the email.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4140,11 +595,11 @@ class ContactPointEmailArgs:
                  uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] addresses: The addresses to send emails to.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param pulumi.Input[_builtins.str] message: The templated content of the email. Defaults to ``.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
-        :param pulumi.Input[_builtins.bool] single_email: Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
-        :param pulumi.Input[_builtins.str] subject: The templated subject line of the email. Defaults to ``.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
+        :param pulumi.Input[_builtins.str] message: The templated content of the email.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
+        :param pulumi.Input[_builtins.bool] single_email: Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
+        :param pulumi.Input[_builtins.str] subject: The templated subject line of the email.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "addresses", addresses)
@@ -4177,7 +632,7 @@ class ContactPointEmailArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -4189,7 +644,7 @@ class ContactPointEmailArgs:
     @pulumi.getter
     def message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The templated content of the email. Defaults to ``.
+        The templated content of the email.
         """
         return pulumi.get(self, "message")
 
@@ -4201,7 +656,7 @@ class ContactPointEmailArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -4213,7 +668,7 @@ class ContactPointEmailArgs:
     @pulumi.getter(name="singleEmail")
     def single_email(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+        Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
         """
         return pulumi.get(self, "single_email")
 
@@ -4225,7 +680,7 @@ class ContactPointEmailArgs:
     @pulumi.getter
     def subject(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The templated subject line of the email. Defaults to ``.
+        The templated subject line of the email.
         """
         return pulumi.get(self, "subject")
 
@@ -4253,7 +708,7 @@ class ContactPointGooglechatArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     hide_open_button: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -4261,7 +716,7 @@ class ContactPointGooglechatArgsDict(TypedDict):
     """
     hide_version_info: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+    Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4269,7 +724,7 @@ class ContactPointGooglechatArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4293,11 +748,11 @@ class ContactPointGooglechatArgs:
                  uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] url: The Google Chat webhook URL.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.bool] hide_open_button: Whether to hide the Open URL button in the message. This feature requires Grafana 12.4.0 or later.
-        :param pulumi.Input[_builtins.bool] hide_version_info: Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] hide_version_info: Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
         :param pulumi.Input[_builtins.str] message: The templated content of the message.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated content of the title.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -4333,7 +788,7 @@ class ContactPointGooglechatArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -4357,7 +812,7 @@ class ContactPointGooglechatArgs:
     @pulumi.getter(name="hideVersionInfo")
     def hide_version_info(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+        Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
         """
         return pulumi.get(self, "hide_version_info")
 
@@ -4381,7 +836,7 @@ class ContactPointGooglechatArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -4441,7 +896,7 @@ class ContactPointJiraArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     fields: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -4473,7 +928,7 @@ class ContactPointJiraArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     summary: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4521,7 +976,7 @@ class ContactPointJiraArgs:
         :param pulumi.Input[_builtins.str] api_token: Personal Access Token that is used as a bearer authorization header.
         :param pulumi.Input[_builtins.str] dedup_key_field: Custom field ID for storing deduplication keys. Must be numeric.
         :param pulumi.Input[_builtins.str] description: The templated description of the Jira issue. Maximum length is 32767 characters.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] fields: Custom Jira issue fields.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] labels: Labels to assign to the Jira issue.
         :param pulumi.Input[_builtins.str] password: Password to use for Jira authentication.
@@ -4529,7 +984,7 @@ class ContactPointJiraArgs:
         :param pulumi.Input[_builtins.str] reopen_duration: Duration to consider reopening issues (e.g., '10m').
         :param pulumi.Input[_builtins.str] reopen_transition: The name of the workflow transition to reopen an issue.
         :param pulumi.Input[_builtins.str] resolve_transition: The name of the workflow transition to resolve an issue.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] summary: The templated summary of the Jira issue. Maximum length is 255 characters.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         :param pulumi.Input[_builtins.str] user: Username to use for Jira authentication.
@@ -4647,7 +1102,7 @@ class ContactPointJiraArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -4743,7 +1198,7 @@ class ContactPointJiraArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -4811,7 +1266,7 @@ class ContactPointKafkaArgsDict(TypedDict):
     """
     api_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+    The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
     """
     cluster_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4827,7 +1282,7 @@ class ContactPointKafkaArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4835,7 +1290,7 @@ class ContactPointKafkaArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4863,13 +1318,13 @@ class ContactPointKafkaArgs:
         """
         :param pulumi.Input[_builtins.str] rest_proxy_url: The URL of the Kafka REST proxy to send requests to.
         :param pulumi.Input[_builtins.str] topic: The name of the Kafka topic to publish to.
-        :param pulumi.Input[_builtins.str] api_version: The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+        :param pulumi.Input[_builtins.str] api_version: The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
         :param pulumi.Input[_builtins.str] cluster_id: The Id of cluster to use when contacting the Kafka REST Server. Required api_version to be 'v3'
         :param pulumi.Input[_builtins.str] description: The templated description of the Kafka message.
         :param pulumi.Input[_builtins.str] details: The templated details to include with the message.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] password: The password to use when making a call to the Kafka REST Proxy
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         :param pulumi.Input[_builtins.str] username: The user name to use when making a call to the Kafka REST Proxy
         """
@@ -4922,7 +1377,7 @@ class ContactPointKafkaArgs:
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+        The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
         """
         return pulumi.get(self, "api_version")
 
@@ -4970,7 +1425,7 @@ class ContactPointKafkaArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -4994,7 +1449,7 @@ class ContactPointKafkaArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -5038,11 +1493,11 @@ class ContactPointLineArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5065,8 +1520,8 @@ class ContactPointLineArgs:
         """
         :param pulumi.Input[_builtins.str] token: The bearer token used to authorize the client.
         :param pulumi.Input[_builtins.str] description: The templated description of the message.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -5110,7 +1565,7 @@ class ContactPointLineArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -5122,7 +1577,7 @@ class ContactPointLineArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -5178,7 +1633,7 @@ class ContactPointOncallArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     http_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5194,7 +1649,7 @@ class ContactPointOncallArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5226,11 +1681,11 @@ class ContactPointOncallArgs:
         :param pulumi.Input[_builtins.str] authorization_scheme: Allows a custom authorization scheme - attaches an auth header with this name. Do not use in conjunction with basic auth parameters.
         :param pulumi.Input[_builtins.str] basic_auth_password: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
         :param pulumi.Input[_builtins.str] basic_auth_user: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] http_method: The HTTP method to use in the request. Defaults to `POST`.
         :param pulumi.Input[_builtins.int] max_alerts: The maximum number of alerts to send in a single request. This can be helpful in limiting the size of the request body. The default is 0, which indicates no limit.
         :param pulumi.Input[_builtins.str] message: Custom message. You can use template variables.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: Templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -5322,7 +1777,7 @@ class ContactPointOncallArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -5370,7 +1825,7 @@ class ContactPointOncallArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -5418,7 +1873,7 @@ class ContactPointOpsgenyArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5438,7 +1893,7 @@ class ContactPointOpsgenyArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5467,12 +1922,12 @@ class ContactPointOpsgenyArgs:
         :param pulumi.Input[_builtins.str] api_key: The OpsGenie API key to use.
         :param pulumi.Input[_builtins.bool] auto_close: Whether to auto-close alerts in OpsGenie when they resolve in the Alertmanager.
         :param pulumi.Input[_builtins.str] description: A templated high-level description to use for the alert.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message: The templated content of the message.
         :param pulumi.Input[_builtins.bool] override_priority: Whether to allow the alert priority to be configured via the value of the `og_priority` annotation on the alert.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointOpsgenyResponderArgs']]] responders: Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+.
         :param pulumi.Input[_builtins.str] send_tags_as: Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         :param pulumi.Input[_builtins.str] url: Allows customization of the OpsGenie API URL.
         """
@@ -5538,7 +1993,7 @@ class ContactPointOpsgenyArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -5598,7 +2053,7 @@ class ContactPointOpsgenyArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -5746,7 +2201,7 @@ class ContactPointPagerdutyArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5754,7 +2209,7 @@ class ContactPointPagerdutyArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     severity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5801,9 +2256,9 @@ class ContactPointPagerdutyArgs:
         :param pulumi.Input[_builtins.str] client_url: The URL of the monitoring client that is triggering this event.
         :param pulumi.Input[_builtins.str] component: The component being affected by the event.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] details: A set of arbitrary key/value pairs that provide further detail about the incident.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] group: The group to which the provided component belongs to.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] severity: The PagerDuty event severity level. Default is `critical`.
         :param pulumi.Input[_builtins.str] source: The unique location of the affected system.
         :param pulumi.Input[_builtins.str] summary: The templated summary message of the event.
@@ -5914,7 +2369,7 @@ class ContactPointPagerdutyArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -5938,7 +2393,7 @@ class ContactPointPagerdutyArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -6022,7 +2477,7 @@ class ContactPointPushoverArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     expire: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -6050,7 +2505,7 @@ class ContactPointPushoverArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     sound: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6091,14 +2546,14 @@ class ContactPointPushoverArgs:
         :param pulumi.Input[_builtins.str] api_token: The Pushover API token.
         :param pulumi.Input[_builtins.str] user_key: The Pushover user key.
         :param pulumi.Input[_builtins.str] device: Comma-separated list of devices to which the event is associated.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.int] expire: How many seconds for which the notification will continue to be retried by Pushover.
         :param pulumi.Input[_builtins.str] message: The templated notification message content.
         :param pulumi.Input[_builtins.int] ok_priority: The priority level of the resolved event.
         :param pulumi.Input[_builtins.str] ok_sound: The sound associated with the resolved notification.
         :param pulumi.Input[_builtins.int] priority: The priority level of the event.
         :param pulumi.Input[_builtins.int] retry: How often, in seconds, the Pushover servers will send the same notification to the user.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] sound: The sound associated with the notification.
         :param pulumi.Input[_builtins.str] title: The templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
@@ -6173,7 +2628,7 @@ class ContactPointPushoverArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -6257,7 +2712,7 @@ class ContactPointPushoverArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -6329,7 +2784,7 @@ class ContactPointSensugoArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     entity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6349,7 +2804,7 @@ class ContactPointSensugoArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6373,12 +2828,12 @@ class ContactPointSensugoArgs:
         :param pulumi.Input[_builtins.str] api_key: The SensuGo API key.
         :param pulumi.Input[_builtins.str] url: The SensuGo URL to send requests to.
         :param pulumi.Input[_builtins.str] check: The SensuGo check to which the event should be routed.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] entity: The entity being monitored.
         :param pulumi.Input[_builtins.str] handler: A custom handler to execute in addition to the check.
         :param pulumi.Input[_builtins.str] message: Templated message content describing the alert.
         :param pulumi.Input[_builtins.str] namespace: The namespace in which the check resides.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "api_key", api_key)
@@ -6440,7 +2895,7 @@ class ContactPointSensugoArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -6500,7 +2955,7 @@ class ContactPointSensugoArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -6528,7 +2983,7 @@ class ContactPointSlackArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     endpoint_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6560,7 +3015,7 @@ class ContactPointSlackArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     text: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6608,7 +3063,7 @@ class ContactPointSlackArgs:
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] color: Templated color of the slack message.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] endpoint_url: Use this to override the Slack API endpoint URL to send requests to.
         :param pulumi.Input[_builtins.str] icon_emoji: The name of a Slack workspace emoji to use as the bot icon.
         :param pulumi.Input[_builtins.str] icon_url: A URL of an image to use as the bot icon.
@@ -6616,7 +3071,7 @@ class ContactPointSlackArgs:
         :param pulumi.Input[_builtins.str] mention_groups: Comma-separated list of groups to mention in the message.
         :param pulumi.Input[_builtins.str] mention_users: Comma-separated list of users to mention in the message.
         :param pulumi.Input[_builtins.str] recipient: Channel, private group, or IM channel (can be an encoded ID or a name) to send messages to.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] text: Templated content of the message.
         :param pulumi.Input[_builtins.str] title: Templated title of the message.
         :param pulumi.Input[_builtins.str] token: A Slack API token,for sending messages directly without the webhook method.
@@ -6673,7 +3128,7 @@ class ContactPointSlackArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -6769,7 +3224,7 @@ class ContactPointSlackArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -6865,12 +3320,12 @@ class ContactPointSnArgsDict(TypedDict):
     """
     auth_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+    The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
     """
     body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6878,7 +3333,7 @@ class ContactPointSnArgsDict(TypedDict):
     """
     message_format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+    The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
     """
     secret_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6886,7 +3341,7 @@ class ContactPointSnArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     subject: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -6913,12 +3368,12 @@ class ContactPointSnArgs:
         :param pulumi.Input[_builtins.str] topic: The Amazon SNS topic to send notifications to.
         :param pulumi.Input[_builtins.str] access_key: AWS access key ID used to authenticate with Amazon SNS.
         :param pulumi.Input[_builtins.str] assume_role_arn: The Amazon Resource Name (ARN) of the role to assume to send notifications to Amazon SNS.
-        :param pulumi.Input[_builtins.str] auth_provider: The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] auth_provider: The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] external_id: The external ID to use when assuming the role.
-        :param pulumi.Input[_builtins.str] message_format: The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+        :param pulumi.Input[_builtins.str] message_format: The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
         :param pulumi.Input[_builtins.str] secret_key: AWS secret access key used to authenticate with Amazon SNS.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "topic", topic)
@@ -6985,7 +3440,7 @@ class ContactPointSnArgs:
     @pulumi.getter(name="authProvider")
     def auth_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+        The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
         """
         return pulumi.get(self, "auth_provider")
 
@@ -7006,7 +3461,7 @@ class ContactPointSnArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7030,7 +3485,7 @@ class ContactPointSnArgs:
     @pulumi.getter(name="messageFormat")
     def message_format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+        The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
         """
         return pulumi.get(self, "message_format")
 
@@ -7054,7 +3509,7 @@ class ContactPointSnArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7091,7 +3546,7 @@ class ContactPointTeamArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7103,7 +3558,7 @@ class ContactPointTeamArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7126,10 +3581,10 @@ class ContactPointTeamArgs:
                  uid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] url: A Teams webhook URL.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message: The templated message content to send.
         :param pulumi.Input[_builtins.str] section_title: The templated subtitle for each message section.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -7163,7 +3618,7 @@ class ContactPointTeamArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7199,7 +3654,7 @@ class ContactPointTeamArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7247,7 +3702,7 @@ class ContactPointTelegramArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     disable_web_page_preview: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -7271,7 +3726,7 @@ class ContactPointTelegramArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7296,13 +3751,13 @@ class ContactPointTelegramArgs:
         :param pulumi.Input[_builtins.str] chat_id: The chat ID to send messages to.
         :param pulumi.Input[_builtins.str] token: The Telegram bot token.
         :param pulumi.Input[_builtins.bool] disable_notifications: When set users will receive a notification with no sound.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.bool] disable_web_page_preview: When set it disables link previews for links in the message.
         :param pulumi.Input[_builtins.str] message: The templated content of the message.
         :param pulumi.Input[_builtins.str] message_thread_id: The ID of the message thread to send the message to.
         :param pulumi.Input[_builtins.str] parse_mode: Mode for parsing entities in the message text. Supported: None, Markdown, MarkdownV2, and HTML. HTML is the default.
         :param pulumi.Input[_builtins.bool] protect_content: When set it protects the contents of the message from forwarding and saving.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "chat_id", chat_id)
@@ -7366,7 +3821,7 @@ class ContactPointTelegramArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7438,7 +3893,7 @@ class ContactPointTelegramArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7478,11 +3933,11 @@ class ContactPointThreemaArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7509,8 +3964,8 @@ class ContactPointThreemaArgs:
         :param pulumi.Input[_builtins.str] gateway_id: The Threema gateway ID.
         :param pulumi.Input[_builtins.str] recipient_id: The ID of the recipient of the message.
         :param pulumi.Input[_builtins.str] description: The templated description of the message.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated title of the message.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -7580,7 +4035,7 @@ class ContactPointThreemaArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7592,7 +4047,7 @@ class ContactPointThreemaArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7636,7 +4091,7 @@ class ContactPointVictoropArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7644,7 +4099,7 @@ class ContactPointVictoropArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7668,9 +4123,9 @@ class ContactPointVictoropArgs:
         """
         :param pulumi.Input[_builtins.str] url: The VictorOps webhook URL.
         :param pulumi.Input[_builtins.str] description: Templated description of the message.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message_type: The VictorOps alert state - typically either `CRITICAL` or `RECOVERY`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: Templated title to display.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
@@ -7716,7 +4171,7 @@ class ContactPointVictoropArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7740,7 +4195,7 @@ class ContactPointVictoropArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7788,7 +4243,7 @@ class ContactPointWebexArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7796,7 +4251,7 @@ class ContactPointWebexArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7817,9 +4272,9 @@ class ContactPointWebexArgs:
         :param pulumi.Input[_builtins.str] room_id: ID of the Webex Teams room where to send the messages.
         :param pulumi.Input[_builtins.str] token: The bearer token used to authorize the client.
         :param pulumi.Input[_builtins.str] api_url: The URL to send webhook requests to.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message: The templated title of the message to send.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
         """
         pulumi.set(__self__, "room_id", room_id)
@@ -7875,7 +4330,7 @@ class ContactPointWebexArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -7899,7 +4354,7 @@ class ContactPointWebexArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -7943,7 +4398,7 @@ class ContactPointWebhookArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -7975,7 +4430,7 @@ class ContactPointWebhookArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -8016,7 +4471,7 @@ class ContactPointWebhookArgs:
         :param pulumi.Input[_builtins.str] authorization_scheme: Allows a custom authorization scheme - attaches an auth header with this name. Do not use in conjunction with basic auth parameters.
         :param pulumi.Input[_builtins.str] basic_auth_password: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
         :param pulumi.Input[_builtins.str] basic_auth_user: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: Custom headers to attach to the request.
         :param pulumi.Input['ContactPointWebhookHmacConfigArgs'] hmac_config: HMAC signature configuration options.
         :param pulumi.Input['ContactPointWebhookHttpConfigArgs'] http_config: Common HTTP client options.
@@ -8024,7 +4479,7 @@ class ContactPointWebhookArgs:
         :param pulumi.Input[_builtins.int] max_alerts: The maximum number of alerts to send in a single request. This can be helpful in limiting the size of the request body. The default is 0, which indicates no limit.
         :param pulumi.Input[_builtins.str] message: Custom message. You can use template variables.
         :param pulumi.Input['ContactPointWebhookPayloadArgs'] payload: Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: Templated title of the message.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tls_config: Allows configuring TLS for the webhook notifier.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
@@ -8127,7 +4582,7 @@ class ContactPointWebhookArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -8223,7 +4678,7 @@ class ContactPointWebhookArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -8522,7 +4977,7 @@ class ContactPointWebhookHttpConfigOauth2ProxyConfigArgsDict(TypedDict):
     """
     proxy_from_environment: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+    Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
     """
     proxy_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -8539,7 +4994,7 @@ class ContactPointWebhookHttpConfigOauth2ProxyConfigArgs:
         """
         :param pulumi.Input[_builtins.str] no_proxy: Comma-separated list of addresses that should not use a proxy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] proxy_connect_header: Optional headers to send to proxies during CONNECT requests.
-        :param pulumi.Input[_builtins.bool] proxy_from_environment: Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] proxy_from_environment: Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
         :param pulumi.Input[_builtins.str] proxy_url: HTTP proxy server to use to connect to the targets.
         """
         if no_proxy is not None:
@@ -8579,7 +5034,7 @@ class ContactPointWebhookHttpConfigOauth2ProxyConfigArgs:
     @pulumi.getter(name="proxyFromEnvironment")
     def proxy_from_environment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+        Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
         """
         return pulumi.get(self, "proxy_from_environment")
 
@@ -8615,7 +5070,7 @@ class ContactPointWebhookHttpConfigOauth2TlsConfigArgsDict(TypedDict):
     """
     insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Do not verify the server's certificate chain and host name. Defaults to `false`.
+    Do not verify the server's certificate chain and host name.
     """
 
 @pulumi.input_type
@@ -8629,7 +5084,7 @@ class ContactPointWebhookHttpConfigOauth2TlsConfigArgs:
         :param pulumi.Input[_builtins.str] ca_certificate: Certificate in PEM format to use when verifying the server's certificate chain.
         :param pulumi.Input[_builtins.str] client_certificate: Client certificate in PEM format to use when connecting to the server.
         :param pulumi.Input[_builtins.str] client_key: Client key in PEM format to use when connecting to the server.
-        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Do not verify the server's certificate chain and host name. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Do not verify the server's certificate chain and host name.
         """
         if ca_certificate is not None:
             pulumi.set(__self__, "ca_certificate", ca_certificate)
@@ -8680,7 +5135,7 @@ class ContactPointWebhookHttpConfigOauth2TlsConfigArgs:
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Do not verify the server's certificate chain and host name. Defaults to `false`.
+        Do not verify the server's certificate chain and host name.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
@@ -8748,7 +5203,7 @@ class ContactPointWecomArgsDict(TypedDict):
     """
     disable_resolve_message: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to disable sending resolve messages. Defaults to `false`.
+    Whether to disable sending resolve messages.
     """
     message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -8764,7 +5219,7 @@ class ContactPointWecomArgsDict(TypedDict):
     """
     settings: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Additional custom properties to attach to the notifier. Defaults to `map[]`.
+    Additional custom properties to attach to the notifier.
     """
     title: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -8800,11 +5255,11 @@ class ContactPointWecomArgs:
         """
         :param pulumi.Input[_builtins.str] agent_id: Agent ID added to the request payload when using APIAPP.
         :param pulumi.Input[_builtins.str] corp_id: Corp ID used to get token when using APIAPP.
-        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages.
         :param pulumi.Input[_builtins.str] message: The templated content of the message to send.
         :param pulumi.Input[_builtins.str] msg_type: The type of them message. Supported: markdown, text. Default: text.
         :param pulumi.Input[_builtins.str] secret: The secret key required to obtain access token when using APIAPP. See https://work.weixin.qq.com/wework_admin/frame#apps to create APIAPP.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: Additional custom properties to attach to the notifier.
         :param pulumi.Input[_builtins.str] title: The templated title of the message to send.
         :param pulumi.Input[_builtins.str] to_user: The ID of user that should receive the message. Multiple entries should be separated by '|'. Default: @all.
         :param pulumi.Input[_builtins.str] uid: The UID of the contact point.
@@ -8861,7 +5316,7 @@ class ContactPointWecomArgs:
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -8909,7 +5364,7 @@ class ContactPointWecomArgs:
     @pulumi.getter
     def settings(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -10496,376 +6951,6 @@ class NotificationPolicyPolicyPolicyPolicyPolicyPolicyMatcherArgs:
         pulumi.set(self, "value", value)
 
 
-class RecordingRuleV0Alpha1MetadataArgsDict(TypedDict):
-    uid: pulumi.Input[_builtins.str]
-    """
-    The unique identifier of the resource.
-    """
-    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Annotations of the resource.
-    """
-    folder_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-    """
-    org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-    """
-    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The full URL of the resource.
-    """
-    uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The globally unique identifier of a resource, used by the API for tracking.
-    """
-    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The version of the resource.
-    """
-
-@pulumi.input_type
-class RecordingRuleV0Alpha1MetadataArgs:
-    def __init__(__self__, *,
-                 uid: pulumi.Input[_builtins.str],
-                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 folder_uid: pulumi.Input[Optional[_builtins.str]] = None,
-                 org_id: pulumi.Input[Optional[_builtins.int]] = None,
-                 url: pulumi.Input[Optional[_builtins.str]] = None,
-                 uuid: pulumi.Input[Optional[_builtins.str]] = None,
-                 version: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
-        :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        :param pulumi.Input[_builtins.int] org_id: The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        :param pulumi.Input[_builtins.str] url: The full URL of the resource.
-        :param pulumi.Input[_builtins.str] uuid: The globally unique identifier of a resource, used by the API for tracking.
-        :param pulumi.Input[_builtins.str] version: The version of the resource.
-        """
-        pulumi.set(__self__, "uid", uid)
-        if annotations is not None:
-            pulumi.set(__self__, "annotations", annotations)
-        if folder_uid is not None:
-            pulumi.set(__self__, "folder_uid", folder_uid)
-        if org_id is not None:
-            pulumi.set(__self__, "org_id", org_id)
-        if url is not None:
-            pulumi.set(__self__, "url", url)
-        if uuid is not None:
-            pulumi.set(__self__, "uuid", uuid)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter
-    def uid(self) -> pulumi.Input[_builtins.str]:
-        """
-        The unique identifier of the resource.
-        """
-        return pulumi.get(self, "uid")
-
-    @uid.setter
-    def uid(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Annotations of the resource.
-        """
-        return pulumi.get(self, "annotations")
-
-    @annotations.setter
-    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "annotations", value)
-
-    @_builtins.property
-    @pulumi.getter(name="folderUid")
-    def folder_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        """
-        return pulumi.get(self, "folder_uid")
-
-    @folder_uid.setter
-    def folder_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "folder_uid", value)
-
-    @_builtins.property
-    @pulumi.getter(name="orgId")
-    def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
-        """
-        return pulumi.get(self, "org_id")
-
-    @org_id.setter
-    def org_id(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "org_id", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The full URL of the resource.
-        """
-        return pulumi.get(self, "url")
-
-    @url.setter
-    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "url", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The globally unique identifier of a resource, used by the API for tracking.
-        """
-        return pulumi.get(self, "uuid")
-
-    @uuid.setter
-    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "uuid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The version of the resource.
-        """
-        return pulumi.get(self, "version")
-
-    @version.setter
-    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "version", value)
-
-
-class RecordingRuleV0Alpha1OptionsArgsDict(TypedDict):
-    manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-    """
-    overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-    """
-
-@pulumi.input_type
-class RecordingRuleV0Alpha1OptionsArgs:
-    def __init__(__self__, *,
-                 manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
-                 overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
-        """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        if manager_identity is not None:
-            pulumi.set(__self__, "manager_identity", manager_identity)
-        if overwrite is not None:
-            pulumi.set(__self__, "overwrite", overwrite)
-
-    @_builtins.property
-    @pulumi.getter(name="managerIdentity")
-    def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-        """
-        return pulumi.get(self, "manager_identity")
-
-    @manager_identity.setter
-    def manager_identity(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "manager_identity", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def overwrite(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-        """
-        return pulumi.get(self, "overwrite")
-
-    @overwrite.setter
-    def overwrite(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "overwrite", value)
-
-
-class RecordingRuleV0Alpha1SpecArgsDict(TypedDict):
-    expressions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
-    """
-    A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-    """
-    metric: pulumi.Input[_builtins.str]
-    """
-    The name of the metric to write to.
-    """
-    target_datasource_uid: pulumi.Input[_builtins.str]
-    """
-    The UID of the datasource to write the metric to.
-    """
-    title: pulumi.Input[_builtins.str]
-    """
-    The title of the recording rule.
-    """
-    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Key-value pairs to attach to the recorded metric.
-    """
-    paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Sets whether the recording rule should be paused or not.
-    """
-    trigger: NotRequired[pulumi.Input[Optional['RecordingRuleV0Alpha1SpecTriggerArgsDict']]]
-    """
-    The trigger configuration for the recording rule.
-    """
-
-@pulumi.input_type
-class RecordingRuleV0Alpha1SpecArgs:
-    def __init__(__self__, *,
-                 expressions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
-                 metric: pulumi.Input[_builtins.str],
-                 target_datasource_uid: pulumi.Input[_builtins.str],
-                 title: pulumi.Input[_builtins.str],
-                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 paused: pulumi.Input[Optional[_builtins.bool]] = None,
-                 trigger: pulumi.Input[Optional['RecordingRuleV0Alpha1SpecTriggerArgs']] = None):
-        """
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] expressions: A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-        :param pulumi.Input[_builtins.str] metric: The name of the metric to write to.
-        :param pulumi.Input[_builtins.str] target_datasource_uid: The UID of the datasource to write the metric to.
-        :param pulumi.Input[_builtins.str] title: The title of the recording rule.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Key-value pairs to attach to the recorded metric.
-        :param pulumi.Input[_builtins.bool] paused: Sets whether the recording rule should be paused or not.
-        :param pulumi.Input['RecordingRuleV0Alpha1SpecTriggerArgs'] trigger: The trigger configuration for the recording rule.
-        """
-        pulumi.set(__self__, "expressions", expressions)
-        pulumi.set(__self__, "metric", metric)
-        pulumi.set(__self__, "target_datasource_uid", target_datasource_uid)
-        pulumi.set(__self__, "title", title)
-        if labels is not None:
-            pulumi.set(__self__, "labels", labels)
-        if paused is not None:
-            pulumi.set(__self__, "paused", paused)
-        if trigger is not None:
-            pulumi.set(__self__, "trigger", trigger)
-
-    @_builtins.property
-    @pulumi.getter
-    def expressions(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
-        """
-        A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-        """
-        return pulumi.get(self, "expressions")
-
-    @expressions.setter
-    def expressions(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "expressions", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def metric(self) -> pulumi.Input[_builtins.str]:
-        """
-        The name of the metric to write to.
-        """
-        return pulumi.get(self, "metric")
-
-    @metric.setter
-    def metric(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "metric", value)
-
-    @_builtins.property
-    @pulumi.getter(name="targetDatasourceUid")
-    def target_datasource_uid(self) -> pulumi.Input[_builtins.str]:
-        """
-        The UID of the datasource to write the metric to.
-        """
-        return pulumi.get(self, "target_datasource_uid")
-
-    @target_datasource_uid.setter
-    def target_datasource_uid(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "target_datasource_uid", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def title(self) -> pulumi.Input[_builtins.str]:
-        """
-        The title of the recording rule.
-        """
-        return pulumi.get(self, "title")
-
-    @title.setter
-    def title(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "title", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Key-value pairs to attach to the recorded metric.
-        """
-        return pulumi.get(self, "labels")
-
-    @labels.setter
-    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "labels", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Sets whether the recording rule should be paused or not.
-        """
-        return pulumi.get(self, "paused")
-
-    @paused.setter
-    def paused(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "paused", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def trigger(self) -> pulumi.Input[Optional['RecordingRuleV0Alpha1SpecTriggerArgs']]:
-        """
-        The trigger configuration for the recording rule.
-        """
-        return pulumi.get(self, "trigger")
-
-    @trigger.setter
-    def trigger(self, value: pulumi.Input[Optional['RecordingRuleV0Alpha1SpecTriggerArgs']]):
-        pulumi.set(self, "trigger", value)
-
-
-class RecordingRuleV0Alpha1SpecTriggerArgsDict(TypedDict):
-    interval: pulumi.Input[_builtins.str]
-    """
-    The interval at which the recording rule should be evaluated.
-    """
-
-@pulumi.input_type
-class RecordingRuleV0Alpha1SpecTriggerArgs:
-    def __init__(__self__, *,
-                 interval: pulumi.Input[_builtins.str]):
-        """
-        :param pulumi.Input[_builtins.str] interval: The interval at which the recording rule should be evaluated.
-        """
-        pulumi.set(__self__, "interval", interval)
-
-    @_builtins.property
-    @pulumi.getter
-    def interval(self) -> pulumi.Input[_builtins.str]:
-        """
-        The interval at which the recording rule should be evaluated.
-        """
-        return pulumi.get(self, "interval")
-
-    @interval.setter
-    def interval(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "interval", value)
-
-
 class RuleGroupRuleArgsDict(TypedDict):
     datas: pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleDataArgsDict']]]
     """
@@ -10877,7 +6962,7 @@ class RuleGroupRuleArgsDict(TypedDict):
     """
     annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+    Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
     """
     condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10889,11 +6974,11 @@ class RuleGroupRuleArgsDict(TypedDict):
     """
     for_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+    The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
     """
     is_paused: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Sets whether the alert should be paused or not. Defaults to `false`.
+    Sets whether the alert should be paused or not.
     """
     keep_firing_for: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10901,7 +6986,7 @@ class RuleGroupRuleArgsDict(TypedDict):
     """
     labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+    Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
     """
     missing_series_evals_to_resolve: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -10944,13 +7029,13 @@ class RuleGroupRuleArgs:
         """
         :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleDataArgs']]] datas: A sequence of stages that describe the contents of the rule.
         :param pulumi.Input[_builtins.str] name: The name of the alert rule.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
         :param pulumi.Input[_builtins.str] condition: The `ref_id` of the query node in the `data` field to use as the alert condition.
         :param pulumi.Input[_builtins.str] exec_err_state: Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.  Defaults to Alerting if not set.
-        :param pulumi.Input[_builtins.str] for_: The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
-        :param pulumi.Input[_builtins.bool] is_paused: Sets whether the alert should be paused or not. Defaults to `false`.
+        :param pulumi.Input[_builtins.str] for_: The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
+        :param pulumi.Input[_builtins.bool] is_paused: Sets whether the alert should be paused or not.
         :param pulumi.Input[_builtins.str] keep_firing_for: The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         :param pulumi.Input[_builtins.int] missing_series_evals_to_resolve: The number of missing series evaluations that must occur before the rule is considered to be resolved.
         :param pulumi.Input[_builtins.str] no_data_state: Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting. Defaults to NoData if not set.
         :param pulumi.Input['RuleGroupRuleNotificationSettingsArgs'] notification_settings: Notification settings for the rule. If specified, it overrides the notification policies. Available since Grafana 10.4, requires feature flag 'alertingSimplifiedRouting' to be enabled.
@@ -11012,7 +7097,7 @@ class RuleGroupRuleArgs:
     @pulumi.getter
     def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+        Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
         """
         return pulumi.get(self, "annotations")
 
@@ -11048,7 +7133,7 @@ class RuleGroupRuleArgs:
     @pulumi.getter(name="for")
     def for_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+        The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
         """
         return pulumi.get(self, "for_")
 
@@ -11060,7 +7145,7 @@ class RuleGroupRuleArgs:
     @pulumi.getter(name="isPaused")
     def is_paused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Sets whether the alert should be paused or not. Defaults to `false`.
+        Sets whether the alert should be paused or not.
         """
         return pulumi.get(self, "is_paused")
 
@@ -11084,7 +7169,7 @@ class RuleGroupRuleArgs:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+        Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         """
         return pulumi.get(self, "labels")
 
@@ -11172,7 +7257,7 @@ class RuleGroupRuleDataArgsDict(TypedDict):
     """
     query_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    An optional identifier for the type of query being executed. Defaults to ``.
+    An optional identifier for the type of query being executed.
     """
 
 @pulumi.input_type
@@ -11188,7 +7273,7 @@ class RuleGroupRuleDataArgs:
         :param pulumi.Input[_builtins.str] model: Custom JSON data to send to the specified datasource when querying.
         :param pulumi.Input[_builtins.str] ref_id: A unique string to identify this query stage within a rule.
         :param pulumi.Input['RuleGroupRuleDataRelativeTimeRangeArgs'] relative_time_range: The time range, relative to when the query is executed, across which to query.
-        :param pulumi.Input[_builtins.str] query_type: An optional identifier for the type of query being executed. Defaults to ``.
+        :param pulumi.Input[_builtins.str] query_type: An optional identifier for the type of query being executed.
         """
         pulumi.set(__self__, "datasource_uid", datasource_uid)
         pulumi.set(__self__, "model", model)
@@ -11249,7 +7334,7 @@ class RuleGroupRuleDataArgs:
     @pulumi.getter(name="queryType")
     def query_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        An optional identifier for the type of query being executed. Defaults to ``.
+        An optional identifier for the type of query being executed.
         """
         return pulumi.get(self, "query_type")
 

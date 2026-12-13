@@ -8,7 +8,7 @@ import (
 
 	"github.com/blang/semver"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 type module struct {
@@ -21,10 +21,6 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "grafana:alerting/alertEnrichment:AlertEnrichment":
-		r = &AlertEnrichment{}
-	case "grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1":
-		r = &AlertRuleV0Alpha1{}
 	case "grafana:alerting/contactPoint:ContactPoint":
 		r = &ContactPoint{}
 	case "grafana:alerting/messageTemplate:MessageTemplate":
@@ -33,8 +29,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MuteTiming{}
 	case "grafana:alerting/notificationPolicy:NotificationPolicy":
 		r = &NotificationPolicy{}
-	case "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1":
-		r = &RecordingRuleV0Alpha1{}
 	case "grafana:alerting/ruleGroup:RuleGroup":
 		r = &RuleGroup{}
 	default:
@@ -50,16 +44,6 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
-	pulumi.RegisterResourceModule(
-		"grafana",
-		"alerting/alertEnrichment",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"grafana",
-		"alerting/alertRuleV0Alpha1",
-		&module{version},
-	)
 	pulumi.RegisterResourceModule(
 		"grafana",
 		"alerting/contactPoint",
@@ -78,11 +62,6 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"grafana",
 		"alerting/notificationPolicy",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"grafana",
-		"alerting/recordingRuleV0Alpha1",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

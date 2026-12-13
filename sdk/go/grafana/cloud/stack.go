@@ -9,51 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
-//
-// Required access policy scopes:
-//
-// * stacks:read
-// * stacks:write
-// * stacks:delete
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloud.NewStack(ctx, "test", &cloud.StackArgs{
-//				Name:        pulumi.String("gcloudstacktest"),
-//				Slug:        pulumi.String("gcloudstacktest"),
-//				RegionSlug:  pulumi.String("eu"),
-//				Description: pulumi.String("Test Grafana Cloud Stack"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
-// ```
 type Stack struct {
 	pulumi.CustomResourceState
 
@@ -77,7 +35,7 @@ type Stack struct {
 	ClusterSlug pulumi.StringOutput `pulumi:"clusterSlug"`
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl pulumi.StringOutput `pulumi:"connectionsApiUrl"`
-	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
 	DeleteProtection pulumi.BoolPtrOutput `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -89,10 +47,14 @@ type Stack struct {
 	FleetManagementPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+	FleetManagementPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"fleetManagementPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"fleetManagementPrivateConnectivityInfoPrivateDns"`
 	// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"fleetManagementPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+	FleetManagementPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"fleetManagementPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"fleetManagementPrivateConnectivityInfoServiceName"`
 	// Status of the Fleet Management instance configured for this stack.
@@ -114,10 +76,14 @@ type Stack struct {
 	GraphitePrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"graphitePrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"graphitePrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+	GraphitePrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"graphitePrivateConnectivityInfoDomainNames"`
 	// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"graphitePrivateConnectivityInfoPrivateDns"`
 	// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"graphitePrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+	GraphitePrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"graphitePrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"graphitePrivateConnectivityInfoServiceName"`
 	GraphiteStatus                             pulumi.StringOutput `pulumi:"graphiteStatus"`
@@ -125,7 +91,7 @@ type Stack struct {
 	GraphiteUserId                             pulumi.IntOutput    `pulumi:"graphiteUserId"`
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl pulumi.StringOutput `pulumi:"influxUrl"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl pulumi.StringOutput `pulumi:"logsAllowlistUrl"`
@@ -136,10 +102,14 @@ type Stack struct {
 	LogsPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"logsPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"logsPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+	LogsPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"logsPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"logsPrivateConnectivityInfoPrivateDns"`
 	// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"logsPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+	LogsPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"logsPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"logsPrivateConnectivityInfoServiceName"`
 	LogsStatus                             pulumi.StringOutput `pulumi:"logsStatus"`
@@ -159,10 +129,14 @@ type Stack struct {
 	OtlpPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"otlpPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"otlpPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+	OtlpPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"otlpPrivateConnectivityInfoDomainNames"`
 	// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"otlpPrivateConnectivityInfoPrivateDns"`
 	// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"otlpPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+	OtlpPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"otlpPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"otlpPrivateConnectivityInfoServiceName"`
 	// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
@@ -171,20 +145,28 @@ type Stack struct {
 	PdcApiPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+	PdcApiPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"pdcApiPrivateConnectivityInfoDomainNames"`
 	// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"pdcApiPrivateConnectivityInfoPrivateDns"`
 	// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"pdcApiPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+	PdcApiPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"pdcApiPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"pdcApiPrivateConnectivityInfoServiceName"`
 	// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+	PdcGatewayPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"pdcGatewayPrivateConnectivityInfoDomainNames"`
 	// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"pdcGatewayPrivateConnectivityInfoPrivateDns"`
 	// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"pdcGatewayPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+	PdcGatewayPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"pdcGatewayPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"pdcGatewayPrivateConnectivityInfoServiceName"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
@@ -196,10 +178,14 @@ type Stack struct {
 	ProfilesPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"profilesPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"profilesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+	ProfilesPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"profilesPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"profilesPrivateConnectivityInfoPrivateDns"`
 	// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"profilesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+	ProfilesPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"profilesPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"profilesPrivateConnectivityInfoServiceName"`
 	ProfilesStatus                             pulumi.StringOutput `pulumi:"profilesStatus"`
@@ -215,10 +201,14 @@ type Stack struct {
 	PrometheusPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+	PrometheusPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"prometheusPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"prometheusPrivateConnectivityInfoPrivateDns"`
 	// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"prometheusPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+	PrometheusPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"prometheusPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"prometheusPrivateConnectivityInfoServiceName"`
 	// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
@@ -248,10 +238,14 @@ type Stack struct {
 	TracesPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayOutput `pulumi:"tracesPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayOutput `pulumi:"tracesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+	TracesPrivateConnectivityInfoDomainNames pulumi.StringArrayOutput `pulumi:"tracesPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoPrivateDns pulumi.StringOutput `pulumi:"tracesPrivateConnectivityInfoPrivateDns"`
 	// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoRegions pulumi.StringArrayOutput `pulumi:"tracesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+	TracesPrivateConnectivityInfoServiceAttachment pulumi.StringOutput `pulumi:"tracesPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoServiceName pulumi.StringOutput `pulumi:"tracesPrivateConnectivityInfoServiceName"`
 	TracesStatus                             pulumi.StringOutput `pulumi:"tracesStatus"`
@@ -260,9 +254,9 @@ type Stack struct {
 	TracesUserId pulumi.IntOutput    `pulumi:"tracesUserId"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringOutput `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 	WaitForReadiness pulumi.BoolPtrOutput `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+	// How long to wait for readiness (if enabled).
 	WaitForReadinessTimeout pulumi.StringPtrOutput `pulumi:"waitForReadinessTimeout"`
 }
 
@@ -319,7 +313,7 @@ type stackState struct {
 	ClusterSlug *string `pulumi:"clusterSlug"`
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl *string `pulumi:"connectionsApiUrl"`
-	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description *string `pulumi:"description"`
@@ -331,10 +325,14 @@ type stackState struct {
 	FleetManagementPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoAvailabilityZones []string `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+	FleetManagementPrivateConnectivityInfoDomainNames []string `pulumi:"fleetManagementPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoPrivateDns *string `pulumi:"fleetManagementPrivateConnectivityInfoPrivateDns"`
 	// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoRegions []string `pulumi:"fleetManagementPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+	FleetManagementPrivateConnectivityInfoServiceAttachment *string `pulumi:"fleetManagementPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoServiceName *string `pulumi:"fleetManagementPrivateConnectivityInfoServiceName"`
 	// Status of the Fleet Management instance configured for this stack.
@@ -356,10 +354,14 @@ type stackState struct {
 	GraphitePrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"graphitePrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoAvailabilityZones []string `pulumi:"graphitePrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+	GraphitePrivateConnectivityInfoDomainNames []string `pulumi:"graphitePrivateConnectivityInfoDomainNames"`
 	// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoPrivateDns *string `pulumi:"graphitePrivateConnectivityInfoPrivateDns"`
 	// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoRegions []string `pulumi:"graphitePrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+	GraphitePrivateConnectivityInfoServiceAttachment *string `pulumi:"graphitePrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoServiceName *string `pulumi:"graphitePrivateConnectivityInfoServiceName"`
 	GraphiteStatus                             *string `pulumi:"graphiteStatus"`
@@ -367,7 +369,7 @@ type stackState struct {
 	GraphiteUserId                             *int    `pulumi:"graphiteUserId"`
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl *string `pulumi:"influxUrl"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 	Labels map[string]string `pulumi:"labels"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl *string `pulumi:"logsAllowlistUrl"`
@@ -378,10 +380,14 @@ type stackState struct {
 	LogsPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"logsPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoAvailabilityZones []string `pulumi:"logsPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+	LogsPrivateConnectivityInfoDomainNames []string `pulumi:"logsPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoPrivateDns *string `pulumi:"logsPrivateConnectivityInfoPrivateDns"`
 	// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoRegions []string `pulumi:"logsPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+	LogsPrivateConnectivityInfoServiceAttachment *string `pulumi:"logsPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoServiceName *string `pulumi:"logsPrivateConnectivityInfoServiceName"`
 	LogsStatus                             *string `pulumi:"logsStatus"`
@@ -401,10 +407,14 @@ type stackState struct {
 	OtlpPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"otlpPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoAvailabilityZones []string `pulumi:"otlpPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+	OtlpPrivateConnectivityInfoDomainNames []string `pulumi:"otlpPrivateConnectivityInfoDomainNames"`
 	// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoPrivateDns *string `pulumi:"otlpPrivateConnectivityInfoPrivateDns"`
 	// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoRegions []string `pulumi:"otlpPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+	OtlpPrivateConnectivityInfoServiceAttachment *string `pulumi:"otlpPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoServiceName *string `pulumi:"otlpPrivateConnectivityInfoServiceName"`
 	// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
@@ -413,20 +423,28 @@ type stackState struct {
 	PdcApiPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoAvailabilityZones []string `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+	PdcApiPrivateConnectivityInfoDomainNames []string `pulumi:"pdcApiPrivateConnectivityInfoDomainNames"`
 	// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoPrivateDns *string `pulumi:"pdcApiPrivateConnectivityInfoPrivateDns"`
 	// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoRegions []string `pulumi:"pdcApiPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+	PdcApiPrivateConnectivityInfoServiceAttachment *string `pulumi:"pdcApiPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoServiceName *string `pulumi:"pdcApiPrivateConnectivityInfoServiceName"`
 	// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZones []string `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+	PdcGatewayPrivateConnectivityInfoDomainNames []string `pulumi:"pdcGatewayPrivateConnectivityInfoDomainNames"`
 	// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoPrivateDns *string `pulumi:"pdcGatewayPrivateConnectivityInfoPrivateDns"`
 	// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoRegions []string `pulumi:"pdcGatewayPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+	PdcGatewayPrivateConnectivityInfoServiceAttachment *string `pulumi:"pdcGatewayPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoServiceName *string `pulumi:"pdcGatewayPrivateConnectivityInfoServiceName"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
@@ -438,10 +456,14 @@ type stackState struct {
 	ProfilesPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"profilesPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoAvailabilityZones []string `pulumi:"profilesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+	ProfilesPrivateConnectivityInfoDomainNames []string `pulumi:"profilesPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoPrivateDns *string `pulumi:"profilesPrivateConnectivityInfoPrivateDns"`
 	// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoRegions []string `pulumi:"profilesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+	ProfilesPrivateConnectivityInfoServiceAttachment *string `pulumi:"profilesPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoServiceName *string `pulumi:"profilesPrivateConnectivityInfoServiceName"`
 	ProfilesStatus                             *string `pulumi:"profilesStatus"`
@@ -457,10 +479,14 @@ type stackState struct {
 	PrometheusPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoAvailabilityZones []string `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+	PrometheusPrivateConnectivityInfoDomainNames []string `pulumi:"prometheusPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoPrivateDns *string `pulumi:"prometheusPrivateConnectivityInfoPrivateDns"`
 	// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoRegions []string `pulumi:"prometheusPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+	PrometheusPrivateConnectivityInfoServiceAttachment *string `pulumi:"prometheusPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoServiceName *string `pulumi:"prometheusPrivateConnectivityInfoServiceName"`
 	// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
@@ -490,10 +516,14 @@ type stackState struct {
 	TracesPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"tracesPrivateConnectivityInfoAvailabilityZoneIds"`
 	// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoAvailabilityZones []string `pulumi:"tracesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+	TracesPrivateConnectivityInfoDomainNames []string `pulumi:"tracesPrivateConnectivityInfoDomainNames"`
 	// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoPrivateDns *string `pulumi:"tracesPrivateConnectivityInfoPrivateDns"`
 	// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoRegions []string `pulumi:"tracesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+	TracesPrivateConnectivityInfoServiceAttachment *string `pulumi:"tracesPrivateConnectivityInfoServiceAttachment"`
 	// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoServiceName *string `pulumi:"tracesPrivateConnectivityInfoServiceName"`
 	TracesStatus                             *string `pulumi:"tracesStatus"`
@@ -502,9 +532,9 @@ type stackState struct {
 	TracesUserId *int    `pulumi:"tracesUserId"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url *string `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 	WaitForReadiness *bool `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+	// How long to wait for readiness (if enabled).
 	WaitForReadinessTimeout *string `pulumi:"waitForReadinessTimeout"`
 }
 
@@ -529,7 +559,7 @@ type StackState struct {
 	ClusterSlug pulumi.StringPtrInput
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl pulumi.StringPtrInput
-	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of stack.
 	Description pulumi.StringPtrInput
@@ -541,10 +571,14 @@ type StackState struct {
 	FleetManagementPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+	FleetManagementPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+	FleetManagementPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 	FleetManagementPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	// Status of the Fleet Management instance configured for this stack.
@@ -566,10 +600,14 @@ type StackState struct {
 	GraphitePrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+	GraphitePrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+	GraphitePrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
 	GraphitePrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	GraphiteStatus                             pulumi.StringPtrInput
@@ -577,7 +615,7 @@ type StackState struct {
 	GraphiteUserId                             pulumi.IntPtrInput
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl pulumi.StringPtrInput
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapInput
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl pulumi.StringPtrInput
@@ -588,10 +626,14 @@ type StackState struct {
 	LogsPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+	LogsPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+	LogsPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
 	LogsPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	LogsStatus                             pulumi.StringPtrInput
@@ -611,10 +653,14 @@ type StackState struct {
 	OtlpPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+	OtlpPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+	OtlpPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
 	OtlpPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
@@ -623,20 +669,28 @@ type StackState struct {
 	PdcApiPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+	PdcApiPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+	PdcApiPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
 	PdcApiPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+	PdcGatewayPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+	PdcGatewayPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 	PdcGatewayPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
@@ -648,10 +702,14 @@ type StackState struct {
 	ProfilesPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+	ProfilesPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+	ProfilesPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
 	ProfilesPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	ProfilesStatus                             pulumi.StringPtrInput
@@ -667,10 +725,14 @@ type StackState struct {
 	PrometheusPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+	PrometheusPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+	PrometheusPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
 	PrometheusPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
@@ -700,10 +762,14 @@ type StackState struct {
 	TracesPrivateConnectivityInfoAvailabilityZoneIds pulumi.StringArrayInput
 	// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoAvailabilityZones pulumi.StringArrayInput
+	// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+	TracesPrivateConnectivityInfoDomainNames pulumi.StringArrayInput
 	// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoPrivateDns pulumi.StringPtrInput
 	// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoRegions pulumi.StringArrayInput
+	// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+	TracesPrivateConnectivityInfoServiceAttachment pulumi.StringPtrInput
 	// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
 	TracesPrivateConnectivityInfoServiceName pulumi.StringPtrInput
 	TracesStatus                             pulumi.StringPtrInput
@@ -712,9 +778,9 @@ type StackState struct {
 	TracesUserId pulumi.IntPtrInput
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringPtrInput
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 	WaitForReadiness pulumi.BoolPtrInput
-	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+	// How long to wait for readiness (if enabled).
 	WaitForReadinessTimeout pulumi.StringPtrInput
 }
 
@@ -729,11 +795,11 @@ func StackExists(ctx *pulumi.Context,
 }
 
 type stackArgs struct {
-	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description *string `pulumi:"description"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
 	Name *string `pulumi:"name"`
@@ -743,19 +809,19 @@ type stackArgs struct {
 	Slug string `pulumi:"slug"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url *string `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 	WaitForReadiness *bool `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+	// How long to wait for readiness (if enabled).
 	WaitForReadinessTimeout *string `pulumi:"waitForReadinessTimeout"`
 }
 
 // The set of arguments for constructing a Stack resource.
 type StackArgs struct {
-	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of stack.
 	Description pulumi.StringPtrInput
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapInput
 	// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
 	Name pulumi.StringPtrInput
@@ -765,9 +831,9 @@ type StackArgs struct {
 	Slug pulumi.StringInput
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringPtrInput
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 	WaitForReadiness pulumi.BoolPtrInput
-	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+	// How long to wait for readiness (if enabled).
 	WaitForReadinessTimeout pulumi.StringPtrInput
 }
 
@@ -908,7 +974,7 @@ func (o StackOutput) ConnectionsApiUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.ConnectionsApiUrl }).(pulumi.StringOutput)
 }
 
-// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+// Whether to enable delete protection for the stack, preventing accidental deletion.
 func (o StackOutput) DeleteProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.BoolPtrOutput { return v.DeleteProtection }).(pulumi.BoolPtrOutput)
 }
@@ -942,6 +1008,11 @@ func (o StackOutput) FleetManagementPrivateConnectivityInfoAvailabilityZones() p
 	}).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+func (o StackOutput) FleetManagementPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.FleetManagementPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) FleetManagementPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.FleetManagementPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -950,6 +1021,11 @@ func (o StackOutput) FleetManagementPrivateConnectivityInfoPrivateDns() pulumi.S
 // Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) FleetManagementPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.FleetManagementPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) FleetManagementPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.FleetManagementPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
@@ -1006,6 +1082,11 @@ func (o StackOutput) GraphitePrivateConnectivityInfoAvailabilityZones() pulumi.S
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.GraphitePrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+func (o StackOutput) GraphitePrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.GraphitePrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) GraphitePrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.GraphitePrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1014,6 +1095,11 @@ func (o StackOutput) GraphitePrivateConnectivityInfoPrivateDns() pulumi.StringOu
 // Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) GraphitePrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.GraphitePrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) GraphitePrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.GraphitePrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
@@ -1038,7 +1124,7 @@ func (o StackOutput) InfluxUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.InfluxUrl }).(pulumi.StringOutput)
 }
 
-// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
 func (o StackOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -1067,6 +1153,11 @@ func (o StackOutput) LogsPrivateConnectivityInfoAvailabilityZones() pulumi.Strin
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.LogsPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+func (o StackOutput) LogsPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.LogsPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) LogsPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.LogsPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1075,6 +1166,11 @@ func (o StackOutput) LogsPrivateConnectivityInfoPrivateDns() pulumi.StringOutput
 // Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) LogsPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.LogsPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) LogsPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.LogsPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
@@ -1129,6 +1225,11 @@ func (o StackOutput) OtlpPrivateConnectivityInfoAvailabilityZones() pulumi.Strin
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.OtlpPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+func (o StackOutput) OtlpPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.OtlpPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) OtlpPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.OtlpPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1137,6 +1238,11 @@ func (o StackOutput) OtlpPrivateConnectivityInfoPrivateDns() pulumi.StringOutput
 // Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) OtlpPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.OtlpPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) OtlpPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.OtlpPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
@@ -1159,6 +1265,11 @@ func (o StackOutput) PdcApiPrivateConnectivityInfoAvailabilityZones() pulumi.Str
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcApiPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+func (o StackOutput) PdcApiPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcApiPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PdcApiPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PdcApiPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1167,6 +1278,11 @@ func (o StackOutput) PdcApiPrivateConnectivityInfoPrivateDns() pulumi.StringOutp
 // Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PdcApiPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcApiPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) PdcApiPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PdcApiPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
@@ -1184,6 +1300,11 @@ func (o StackOutput) PdcGatewayPrivateConnectivityInfoAvailabilityZones() pulumi
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcGatewayPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+func (o StackOutput) PdcGatewayPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcGatewayPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PdcGatewayPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PdcGatewayPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1192,6 +1313,11 @@ func (o StackOutput) PdcGatewayPrivateConnectivityInfoPrivateDns() pulumi.String
 // Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PdcGatewayPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PdcGatewayPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) PdcGatewayPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PdcGatewayPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
@@ -1223,6 +1349,11 @@ func (o StackOutput) ProfilesPrivateConnectivityInfoAvailabilityZones() pulumi.S
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.ProfilesPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+func (o StackOutput) ProfilesPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.ProfilesPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) ProfilesPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.ProfilesPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1231,6 +1362,11 @@ func (o StackOutput) ProfilesPrivateConnectivityInfoPrivateDns() pulumi.StringOu
 // Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) ProfilesPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.ProfilesPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) ProfilesPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.ProfilesPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
@@ -1275,6 +1411,11 @@ func (o StackOutput) PrometheusPrivateConnectivityInfoAvailabilityZones() pulumi
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PrometheusPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+func (o StackOutput) PrometheusPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PrometheusPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PrometheusPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PrometheusPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1283,6 +1424,11 @@ func (o StackOutput) PrometheusPrivateConnectivityInfoPrivateDns() pulumi.String
 // Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) PrometheusPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.PrometheusPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) PrometheusPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.PrometheusPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
@@ -1359,6 +1505,11 @@ func (o StackOutput) TracesPrivateConnectivityInfoAvailabilityZones() pulumi.Str
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.TracesPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+func (o StackOutput) TracesPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.TracesPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
+}
+
 // Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) TracesPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.TracesPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
@@ -1367,6 +1518,11 @@ func (o StackOutput) TracesPrivateConnectivityInfoPrivateDns() pulumi.StringOutp
 // Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o StackOutput) TracesPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringArrayOutput { return v.TracesPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
+}
+
+// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+func (o StackOutput) TracesPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
+	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.TracesPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
 // Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
@@ -1392,12 +1548,12 @@ func (o StackOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }
 
-// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
 func (o StackOutput) WaitForReadiness() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.BoolPtrOutput { return v.WaitForReadiness }).(pulumi.BoolPtrOutput)
 }
 
-// How long to wait for readiness (if enabled). Defaults to `10m0s`.
+// How long to wait for readiness (if enabled).
 func (o StackOutput) WaitForReadinessTimeout() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringPtrOutput { return v.WaitForReadinessTimeout }).(pulumi.StringPtrOutput)
 }

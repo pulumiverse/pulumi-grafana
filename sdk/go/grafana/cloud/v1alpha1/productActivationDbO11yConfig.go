@@ -8,55 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Database Observability configurations using the Grafana APIs.
-//
-// This resource allows you to enable or disable database observability features.
-//
-// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//	cloudv1alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud/v1alpha1"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloud.NewProductActivationDbO11yConfig(ctx, "example", &cloud.ProductActivationDbO11yConfigArgs{
-//				Metadata: &cloudv1alpha1.ProductActivationDbO11yConfigMetadataArgs{
-//					Uid: pulumi.String("global"),
-//				},
-//				Spec: &cloudv1alpha1.ProductActivationDbO11yConfigSpecArgs{
-//					Enabled: pulumi.Bool(true),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// !/bin/bash
-// Import an existing database observability config by its UID
-//
-// ```sh
-// $ pulumi import grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig example my-db-o11y-config
-// ```
 type ProductActivationDbO11yConfig struct {
 	pulumi.CustomResourceState
 

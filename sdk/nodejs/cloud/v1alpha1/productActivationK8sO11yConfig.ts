@@ -6,38 +6,6 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
-/**
- * Manages Grafana Kubernetes Observability configurations using the Grafana APIs.
- *
- * This resource allows you to enable or disable Kubernetes observability features.
- *
- * **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.cloud.v1alpha1.ProductActivationK8sO11yConfig("example", {
- *     metadata: {
- *         uid: "global",
- *     },
- *     spec: {
- *         enabled: true,
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * !/bin/bash
- * Import an existing Kubernetes observability config by its UID
- *
- * ```sh
- * $ pulumi import grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig example my-k8s-o11y-config
- * ```
- */
 export class ProductActivationK8sO11yConfig extends pulumi.CustomResource {
     /**
      * Get an existing ProductActivationK8sO11yConfig resource's state with the given name, ID, and optional extra

@@ -4,95 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages Knowledge Graph Alert Configurations through Grafana API.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * // Basic alert configuration with silencing
- * const prometheusRemoteStorageFailures = new grafana.assert.NotificationAlertsConfig("prometheus_remote_storage_failures", {
- *     name: "PrometheusRemoteStorageFailures",
- *     matchLabels: {
- *         alertname: "PrometheusRemoteStorageFailures",
- *         alertgroup: "prometheus.alerts",
- *         asserts_env: "prod",
- *     },
- *     silenced: true,
- * });
- * // High severity alert with specific job and context matching
- * const errorBuildupNotify = new grafana.assert.NotificationAlertsConfig("error_buildup_notify", {
- *     name: "ErrorBuildupNotify",
- *     matchLabels: {
- *         alertname: "ErrorBuildup",
- *         job: "acai",
- *         asserts_request_type: "inbound",
- *         asserts_request_context: "/auth",
- *     },
- *     silenced: false,
- * });
- * // Alert with additional labels and custom duration
- * const paymentTestAlert = new grafana.assert.NotificationAlertsConfig("payment_test_alert", {
- *     name: "PaymentTestAlert",
- *     matchLabels: {
- *         alertname: "PaymentTestAlert",
- *         additional_labels: "asserts_severity=~\"critical\"",
- *         alertgroup: "alex-k8s-integration-test.alerts",
- *     },
- *     alertLabels: {
- *         testing: "onetwothree",
- *     },
- *     duration: "5m",
- *     silenced: false,
- * });
- * // Latency alert for shipping service
- * const highShippingLatency = new grafana.assert.NotificationAlertsConfig("high_shipping_latency", {
- *     name: "high shipping latency",
- *     matchLabels: {
- *         alertname: "LatencyP99ErrorBuildup",
- *         job: "shipping",
- *         asserts_request_type: "inbound",
- *     },
- *     silenced: false,
- * });
- * // CPU throttling alert with warning severity
- * const cpuThrottlingSustained = new grafana.assert.NotificationAlertsConfig("cpu_throttling_sustained", {
- *     name: "CPUThrottlingSustained",
- *     matchLabels: {
- *         alertname: "CPUThrottlingSustained",
- *         additional_labels: "asserts_severity=~\"warning\"",
- *     },
- *     silenced: true,
- * });
- * // Ingress error rate alert
- * const ingressError = new grafana.assert.NotificationAlertsConfig("ingress_error", {
- *     name: "ingress error",
- *     matchLabels: {
- *         alertname: "ErrorRatioBreach",
- *         job: "ingress-nginx-controller-metrics",
- *         asserts_request_type: "inbound",
- *     },
- *     silenced: false,
- * });
- * // MySQL Galera cluster alert
- * const mysqlGaleraNotReady = new grafana.assert.NotificationAlertsConfig("mysql_galera_not_ready", {
- *     name: "MySQLGaleraNotReady",
- *     matchLabels: {
- *         alertname: "MySQLGaleraNotReady",
- *     },
- *     silenced: false,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_asserts_notification_alerts_config.name "{{ name }}"
- * ```
- */
 export class NotificationAlertsConfig extends pulumi.CustomResource {
     /**
      * Get an existing NotificationAlertsConfig resource's state with the given name, ID, and optional extra
@@ -149,7 +60,7 @@ export class NotificationAlertsConfig extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Whether this alert configuration is silenced. Defaults to `false`.
+     * Whether this alert configuration is silenced.
      */
     declare public readonly silenced: pulumi.Output<boolean | undefined>;
 
@@ -205,7 +116,7 @@ export interface NotificationAlertsConfigState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether this alert configuration is silenced. Defaults to `false`.
+     * Whether this alert configuration is silenced.
      */
     silenced?: pulumi.Input<boolean | undefined>;
 }
@@ -231,7 +142,7 @@ export interface NotificationAlertsConfigArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Whether this alert configuration is silenced. Defaults to `false`.
+     * Whether this alert configuration is silenced.
      */
     silenced?: pulumi.Input<boolean | undefined>;
 }

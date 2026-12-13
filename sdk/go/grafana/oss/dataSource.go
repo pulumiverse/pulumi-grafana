@@ -9,200 +9,23 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/data_source/)
-//
-// The required arguments for this resource vary depending on the type of data
-// source selected (via the 'type' argument).
-//
-// This resource should generally not be used for Grafana Cloud provisioned data sources since the configuration in these
-// data sources is bound to work inside the Grafana Cloud platform only.  Use the cloud.Stack
-// resource fields instead.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]string{
-//				"tokenUri":           "https://oauth2.googleapis.com/token",
-//				"authenticationType": "jwt",
-//				"defaultProject":     "default-project",
-//				"clientEmail":        "client-email@default-project.iam.gserviceaccount.com",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal(map[string]string{
-//				"privateKey": "-----BEGIN PRIVATE KEY-----\nprivate-key\n-----END PRIVATE KEY-----\n",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
-//			_, err = oss.NewDataSource(ctx, "arbitrary-data", &oss.DataSourceArgs{
-//				Type:                  pulumi.String("stackdriver"),
-//				Name:                  pulumi.String("sd-arbitrary-data"),
-//				JsonDataEncoded:       pulumi.String(json0),
-//				SecureJsonDataEncoded: pulumi.String(json1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON2, err := json.Marshal(map[string]string{
-//				"authType":          "default",
-//				"basicAuthPassword": "mypassword",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json2 := string(tmpJSON2)
-//			_, err = oss.NewDataSource(ctx, "influxdb", &oss.DataSourceArgs{
-//				Type:              pulumi.String("influxdb"),
-//				Name:              pulumi.String("myapp-metrics"),
-//				Url:               pulumi.String("http://influxdb.example.net:8086/"),
-//				BasicAuthEnabled:  pulumi.Bool(true),
-//				BasicAuthUsername: pulumi.String("username"),
-//				DatabaseName:      pulumi.String("dbname"),
-//				JsonDataEncoded:   pulumi.String(json2),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON3, err := json.Marshal(map[string]string{
-//				"defaultRegion": "us-east-1",
-//				"authType":      "keys",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json3 := string(tmpJSON3)
-//			tmpJSON4, err := json.Marshal(map[string]string{
-//				"accessKey": "123",
-//				"secretKey": "456",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json4 := string(tmpJSON4)
-//			_, err = oss.NewDataSource(ctx, "cloudwatch", &oss.DataSourceArgs{
-//				Type:                  pulumi.String("cloudwatch"),
-//				Name:                  pulumi.String("cw-example"),
-//				JsonDataEncoded:       pulumi.String(json3),
-//				SecureJsonDataEncoded: pulumi.String(json4),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON5, err := json.Marshal(map[string]string{
-//				"defaultRegion": "us-east-1",
-//				"authType":      "grafana_assume_role",
-//				"assumeRoleArn": "arn:aws:iam::123456789012:root",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json5 := string(tmpJSON5)
-//			_, err = oss.NewDataSource(ctx, "cloudwatch_assumeARN", &oss.DataSourceArgs{
-//				Type:            pulumi.String("cloudwatch"),
-//				Name:            pulumi.String("cw-assumeARN-example"),
-//				JsonDataEncoded: pulumi.String(json5),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON6, err := json.Marshal(map[string]string{
-//				"httpMethod":        "POST",
-//				"prometheusType":    "Mimir",
-//				"prometheusVersion": "2.4.0",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json6 := string(tmpJSON6)
-//			tmpJSON7, err := json.Marshal(map[string]string{
-//				"basicAuthPassword": "password",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json7 := string(tmpJSON7)
-//			_, err = oss.NewDataSource(ctx, "prometheus", &oss.DataSourceArgs{
-//				Type:                  pulumi.String("prometheus"),
-//				Name:                  pulumi.String("mimir"),
-//				Url:                   pulumi.String("https://my-instances.com"),
-//				BasicAuthEnabled:      pulumi.Bool(true),
-//				BasicAuthUsername:     pulumi.String("username"),
-//				JsonDataEncoded:       pulumi.String(json6),
-//				SecureJsonDataEncoded: pulumi.String(json7),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON8, err := json.Marshal(map[string]string{
-//				"httpMethod":    "POST",
-//				"authType":      "default",
-//				"defaultRegion": "us-east-1",
-//				"assumeRoleArn": "arn:aws:iam::123456789012:role/my-grafana-role",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json8 := string(tmpJSON8)
-//			// Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
-//			// Use the grafana-amazonprometheus-function type with assumeRoleArn.
-//			// Note: the core 'prometheus' type does not support IAM role assumption
-//			// ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
-//			_, err = oss.NewDataSource(ctx, "amp", &oss.DataSourceArgs{
-//				Type:            pulumi.String("grafana-amazonprometheus-datasource"),
-//				Name:            pulumi.String("amp"),
-//				Url:             pulumi.String("https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-example"),
-//				JsonDataEncoded: pulumi.String(json8),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_data_source.name "{{ uid }}"
-// terraform import grafana_data_source.name "{{ orgID }}:{{ uid }}"
-// ```
 type DataSource struct {
 	pulumi.CustomResourceState
 
-	// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+	// The method by which Grafana will access the data source: `proxy` or `direct`.
 	AccessMode pulumi.StringPtrOutput `pulumi:"accessMode"`
-	// Whether to enable basic auth for the data source. Defaults to `false`.
+	// Whether to enable basic auth for the data source.
 	BasicAuthEnabled pulumi.BoolPtrOutput `pulumi:"basicAuthEnabled"`
-	// Basic auth username. Defaults to ``.
+	// Basic auth username.
 	BasicAuthUsername pulumi.StringPtrOutput `pulumi:"basicAuthUsername"`
-	// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
+	// (Required by some data source types) The name of the database to use on the selected data source server.
 	DatabaseName pulumi.StringPtrOutput `pulumi:"databaseName"`
 	// Custom HTTP headers
 	HttpHeaders pulumi.StringMapOutput `pulumi:"httpHeaders"`
-	// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+	// Whether to set the data source as default. This should only be `true` to a single data source.
 	IsDefault pulumi.BoolPtrOutput `pulumi:"isDefault"`
 	// Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	JsonDataEncoded pulumi.StringPtrOutput `pulumi:"jsonDataEncoded"`
@@ -210,7 +33,7 @@ type DataSource struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrOutput `pulumi:"orgId"`
-	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
+	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 	PrivateDataSourceConnectNetworkId pulumi.StringPtrOutput `pulumi:"privateDataSourceConnectNetworkId"`
 	// Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	SecureJsonDataEncoded pulumi.StringPtrOutput `pulumi:"secureJsonDataEncoded"`
@@ -218,9 +41,9 @@ type DataSource struct {
 	Type pulumi.StringOutput `pulumi:"type"`
 	// Unique identifier. If unset, this will be automatically generated.
 	Uid pulumi.StringOutput `pulumi:"uid"`
-	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
-	// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
+	// (Required by some data source types) The username to use to authenticate to the data source.
 	Username pulumi.StringPtrOutput `pulumi:"username"`
 }
 
@@ -274,17 +97,17 @@ func GetDataSource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DataSource resources.
 type dataSourceState struct {
-	// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+	// The method by which Grafana will access the data source: `proxy` or `direct`.
 	AccessMode *string `pulumi:"accessMode"`
-	// Whether to enable basic auth for the data source. Defaults to `false`.
+	// Whether to enable basic auth for the data source.
 	BasicAuthEnabled *bool `pulumi:"basicAuthEnabled"`
-	// Basic auth username. Defaults to ``.
+	// Basic auth username.
 	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
-	// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
+	// (Required by some data source types) The name of the database to use on the selected data source server.
 	DatabaseName *string `pulumi:"databaseName"`
 	// Custom HTTP headers
 	HttpHeaders map[string]string `pulumi:"httpHeaders"`
-	// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+	// Whether to set the data source as default. This should only be `true` to a single data source.
 	IsDefault *bool `pulumi:"isDefault"`
 	// Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	JsonDataEncoded *string `pulumi:"jsonDataEncoded"`
@@ -292,7 +115,7 @@ type dataSourceState struct {
 	Name *string `pulumi:"name"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
-	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
+	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 	PrivateDataSourceConnectNetworkId *string `pulumi:"privateDataSourceConnectNetworkId"`
 	// Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	SecureJsonDataEncoded *string `pulumi:"secureJsonDataEncoded"`
@@ -300,24 +123,24 @@ type dataSourceState struct {
 	Type *string `pulumi:"type"`
 	// Unique identifier. If unset, this will be automatically generated.
 	Uid *string `pulumi:"uid"`
-	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 	Url *string `pulumi:"url"`
-	// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
+	// (Required by some data source types) The username to use to authenticate to the data source.
 	Username *string `pulumi:"username"`
 }
 
 type DataSourceState struct {
-	// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+	// The method by which Grafana will access the data source: `proxy` or `direct`.
 	AccessMode pulumi.StringPtrInput
-	// Whether to enable basic auth for the data source. Defaults to `false`.
+	// Whether to enable basic auth for the data source.
 	BasicAuthEnabled pulumi.BoolPtrInput
-	// Basic auth username. Defaults to ``.
+	// Basic auth username.
 	BasicAuthUsername pulumi.StringPtrInput
-	// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
+	// (Required by some data source types) The name of the database to use on the selected data source server.
 	DatabaseName pulumi.StringPtrInput
 	// Custom HTTP headers
 	HttpHeaders pulumi.StringMapInput
-	// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+	// Whether to set the data source as default. This should only be `true` to a single data source.
 	IsDefault pulumi.BoolPtrInput
 	// Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	JsonDataEncoded pulumi.StringPtrInput
@@ -325,7 +148,7 @@ type DataSourceState struct {
 	Name pulumi.StringPtrInput
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput
-	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
+	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 	PrivateDataSourceConnectNetworkId pulumi.StringPtrInput
 	// Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	SecureJsonDataEncoded pulumi.StringPtrInput
@@ -333,9 +156,9 @@ type DataSourceState struct {
 	Type pulumi.StringPtrInput
 	// Unique identifier. If unset, this will be automatically generated.
 	Uid pulumi.StringPtrInput
-	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 	Url pulumi.StringPtrInput
-	// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
+	// (Required by some data source types) The username to use to authenticate to the data source.
 	Username pulumi.StringPtrInput
 }
 
@@ -350,17 +173,17 @@ func DataSourceExists(ctx *pulumi.Context,
 }
 
 type dataSourceArgs struct {
-	// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+	// The method by which Grafana will access the data source: `proxy` or `direct`.
 	AccessMode *string `pulumi:"accessMode"`
-	// Whether to enable basic auth for the data source. Defaults to `false`.
+	// Whether to enable basic auth for the data source.
 	BasicAuthEnabled *bool `pulumi:"basicAuthEnabled"`
-	// Basic auth username. Defaults to ``.
+	// Basic auth username.
 	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
-	// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
+	// (Required by some data source types) The name of the database to use on the selected data source server.
 	DatabaseName *string `pulumi:"databaseName"`
 	// Custom HTTP headers
 	HttpHeaders map[string]string `pulumi:"httpHeaders"`
-	// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+	// Whether to set the data source as default. This should only be `true` to a single data source.
 	IsDefault *bool `pulumi:"isDefault"`
 	// Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	JsonDataEncoded *string `pulumi:"jsonDataEncoded"`
@@ -368,7 +191,7 @@ type dataSourceArgs struct {
 	Name *string `pulumi:"name"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
-	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
+	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 	PrivateDataSourceConnectNetworkId *string `pulumi:"privateDataSourceConnectNetworkId"`
 	// Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	SecureJsonDataEncoded *string `pulumi:"secureJsonDataEncoded"`
@@ -376,25 +199,25 @@ type dataSourceArgs struct {
 	Type string `pulumi:"type"`
 	// Unique identifier. If unset, this will be automatically generated.
 	Uid *string `pulumi:"uid"`
-	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 	Url *string `pulumi:"url"`
-	// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
+	// (Required by some data source types) The username to use to authenticate to the data source.
 	Username *string `pulumi:"username"`
 }
 
 // The set of arguments for constructing a DataSource resource.
 type DataSourceArgs struct {
-	// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+	// The method by which Grafana will access the data source: `proxy` or `direct`.
 	AccessMode pulumi.StringPtrInput
-	// Whether to enable basic auth for the data source. Defaults to `false`.
+	// Whether to enable basic auth for the data source.
 	BasicAuthEnabled pulumi.BoolPtrInput
-	// Basic auth username. Defaults to ``.
+	// Basic auth username.
 	BasicAuthUsername pulumi.StringPtrInput
-	// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
+	// (Required by some data source types) The name of the database to use on the selected data source server.
 	DatabaseName pulumi.StringPtrInput
 	// Custom HTTP headers
 	HttpHeaders pulumi.StringMapInput
-	// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+	// Whether to set the data source as default. This should only be `true` to a single data source.
 	IsDefault pulumi.BoolPtrInput
 	// Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	JsonDataEncoded pulumi.StringPtrInput
@@ -402,7 +225,7 @@ type DataSourceArgs struct {
 	Name pulumi.StringPtrInput
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput
-	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
+	// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 	PrivateDataSourceConnectNetworkId pulumi.StringPtrInput
 	// Serialized JSON string containing the secure json data. This attribute can be used to pass secure configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
 	SecureJsonDataEncoded pulumi.StringPtrInput
@@ -410,9 +233,9 @@ type DataSourceArgs struct {
 	Type pulumi.StringInput
 	// Unique identifier. If unset, this will be automatically generated.
 	Uid pulumi.StringPtrInput
-	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+	// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 	Url pulumi.StringPtrInput
-	// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
+	// (Required by some data source types) The username to use to authenticate to the data source.
 	Username pulumi.StringPtrInput
 }
 
@@ -503,22 +326,22 @@ func (o DataSourceOutput) ToDataSourceOutputWithContext(ctx context.Context) Dat
 	return o
 }
 
-// The method by which Grafana will access the data source: `proxy` or `direct`. Defaults to `proxy`.
+// The method by which Grafana will access the data source: `proxy` or `direct`.
 func (o DataSourceOutput) AccessMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.AccessMode }).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable basic auth for the data source. Defaults to `false`.
+// Whether to enable basic auth for the data source.
 func (o DataSourceOutput) BasicAuthEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.BoolPtrOutput { return v.BasicAuthEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Basic auth username. Defaults to “.
+// Basic auth username.
 func (o DataSourceOutput) BasicAuthUsername() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.BasicAuthUsername }).(pulumi.StringPtrOutput)
 }
 
-// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to “.
+// (Required by some data source types) The name of the database to use on the selected data source server.
 func (o DataSourceOutput) DatabaseName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.DatabaseName }).(pulumi.StringPtrOutput)
 }
@@ -528,7 +351,7 @@ func (o DataSourceOutput) HttpHeaders() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringMapOutput { return v.HttpHeaders }).(pulumi.StringMapOutput)
 }
 
-// Whether to set the data source as default. This should only be `true` to a single data source. Defaults to `false`.
+// Whether to set the data source as default. This should only be `true` to a single data source.
 func (o DataSourceOutput) IsDefault() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.BoolPtrOutput { return v.IsDefault }).(pulumi.BoolPtrOutput)
 }
@@ -548,7 +371,7 @@ func (o DataSourceOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
-// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to “.
+// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
 func (o DataSourceOutput) PrivateDataSourceConnectNetworkId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.PrivateDataSourceConnectNetworkId }).(pulumi.StringPtrOutput)
 }
@@ -568,12 +391,12 @@ func (o DataSourceOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringOutput { return v.Uid }).(pulumi.StringOutput)
 }
 
-// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
+// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the cloud.Stack resource in this case.
 func (o DataSourceOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.Url }).(pulumi.StringPtrOutput)
 }
 
-// (Required by some data source types) The username to use to authenticate to the data source. Defaults to “.
+// (Required by some data source types) The username to use to authenticate to the data source.
 func (o DataSourceOutput) Username() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSource) pulumi.StringPtrOutput { return v.Username }).(pulumi.StringPtrOutput)
 }

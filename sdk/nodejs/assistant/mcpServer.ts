@@ -6,53 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Assistant MCP server integration.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const config = new pulumi.Config();
- * const mcpToken = config.require("mcpToken");
- * const example = new grafana.assistant.McpServer("example", {
- *     configuration: {
- *         url: "https://example.com/mcp/",
- *     },
- *     name: "Example MCP server",
- *     scope: "tenant",
- *     applications: ["assistant"],
- *     customHeaders: {
- *         Authorization: `Bearer ${mcpToken}`,
- *     },
- * });
- * const githubAppPrivateKey = config.require("githubAppPrivateKey");
- * // Authenticate a GitHub MCP server with a GitHub App installation instead of a personal access token.
- * const github = new grafana.assistant.McpServer("github", {
- *     configuration: {
- *         url: "https://api.githubcopilot.com/mcp/",
- *     },
- *     githubApp: {
- *         appId: 123456,
- *         installationId: 12345678,
- *         privateKey: githubAppPrivateKey,
- *     },
- *     name: "GitHub",
- *     scope: "tenant",
- *     applications: ["assistant"],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_assistant_mcp_server.name "{{ id }}"
- * ```
- *
- * After importing a server that uses `githubApp`, the first plan shows an update to `github_app.private_key_hash`, because the write-only private key isn't stored in state. Applying it resends the key, which the Assistant treats as a credential change: it rebuilds the MCP client and clears the server's cached tool list.
- */
 export class McpServer extends pulumi.CustomResource {
     /**
      * Get an existing McpServer resource's state with the given name, ID, and optional extra

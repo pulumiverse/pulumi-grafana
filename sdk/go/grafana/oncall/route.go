@@ -9,77 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oncall"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleSlackChannel, err := oncall.GetSlackChannel(ctx, &oncall.GetSlackChannelArgs{
-//				Name: "example_slack_channel",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_default, err := oncall.NewEscalationChain(ctx, "default", &oncall.EscalationChainArgs{
-//				Name: pulumi.String("default"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleIntegration, err := oncall.NewIntegration(ctx, "example_integration", &oncall.IntegrationArgs{
-//				DefaultRoute: &oncall.IntegrationDefaultRouteArgs{},
-//				Name:         pulumi.String("Grafana Integration"),
-//				Type:         pulumi.String("grafana"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewRoute(ctx, "example_route", &oncall.RouteArgs{
-//				Slack: &oncall.RouteSlackArgs{
-//					ChannelId: pulumi.String(exampleSlackChannel.SlackId),
-//					Enabled:   pulumi.Bool(true),
-//				},
-//				Telegram: &oncall.RouteTelegramArgs{
-//					Id:      pulumi.String("ONCALLTELEGRAMID"),
-//					Enabled: pulumi.Bool(true),
-//				},
-//				Msteams: &oncall.RouteMsteamsArgs{
-//					Id:      pulumi.String("ONCALLMSTEAMSID"),
-//					Enabled: pulumi.Bool(false),
-//				},
-//				IntegrationId:     exampleIntegration.ID(),
-//				EscalationChainId: _default.ID(),
-//				RoutingRegex:      pulumi.String("us-(east|west)"),
-//				Position:          pulumi.Int(0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_oncall_route.name "{{ id }}"
-// ```
 type Route struct {
 	pulumi.CustomResourceState
 
@@ -93,7 +25,7 @@ type Route struct {
 	Position pulumi.IntOutput `pulumi:"position"`
 	// Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
 	RoutingRegex pulumi.StringOutput `pulumi:"routingRegex"`
-	// The type of route. Can be jinja2, regex Defaults to `regex`.
+	// The type of route. Can be jinja2, regex
 	RoutingType pulumi.StringPtrOutput `pulumi:"routingType"`
 	// Slack-specific settings for a route.
 	Slack RouteSlackPtrOutput `pulumi:"slack"`
@@ -150,7 +82,7 @@ type routeState struct {
 	Position *int `pulumi:"position"`
 	// Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
 	RoutingRegex *string `pulumi:"routingRegex"`
-	// The type of route. Can be jinja2, regex Defaults to `regex`.
+	// The type of route. Can be jinja2, regex
 	RoutingType *string `pulumi:"routingType"`
 	// Slack-specific settings for a route.
 	Slack *RouteSlack `pulumi:"slack"`
@@ -169,7 +101,7 @@ type RouteState struct {
 	Position pulumi.IntPtrInput
 	// Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
 	RoutingRegex pulumi.StringPtrInput
-	// The type of route. Can be jinja2, regex Defaults to `regex`.
+	// The type of route. Can be jinja2, regex
 	RoutingType pulumi.StringPtrInput
 	// Slack-specific settings for a route.
 	Slack RouteSlackPtrInput
@@ -198,7 +130,7 @@ type routeArgs struct {
 	Position int `pulumi:"position"`
 	// Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
 	RoutingRegex string `pulumi:"routingRegex"`
-	// The type of route. Can be jinja2, regex Defaults to `regex`.
+	// The type of route. Can be jinja2, regex
 	RoutingType *string `pulumi:"routingType"`
 	// Slack-specific settings for a route.
 	Slack *RouteSlack `pulumi:"slack"`
@@ -218,7 +150,7 @@ type RouteArgs struct {
 	Position pulumi.IntInput
 	// Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
 	RoutingRegex pulumi.StringInput
-	// The type of route. Can be jinja2, regex Defaults to `regex`.
+	// The type of route. Can be jinja2, regex
 	RoutingType pulumi.StringPtrInput
 	// Slack-specific settings for a route.
 	Slack RouteSlackPtrInput
@@ -338,7 +270,7 @@ func (o RouteOutput) RoutingRegex() pulumi.StringOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringOutput { return v.RoutingRegex }).(pulumi.StringOutput)
 }
 
-// The type of route. Can be jinja2, regex Defaults to `regex`.
+// The type of route. Can be jinja2, regex
 func (o RouteOutput) RoutingType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Route) pulumi.StringPtrOutput { return v.RoutingType }).(pulumi.StringPtrOutput)
 }

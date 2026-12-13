@@ -143,36 +143,7 @@ class ProductActivationK8sO11yConfig(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['ProductActivationK8sO11yConfigSpecArgs', 'ProductActivationK8sO11yConfigSpecArgsDict', 'outputs.ProductActivationK8sO11yConfigSpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana Kubernetes Observability configurations using the Grafana APIs.
-
-        This resource allows you to enable or disable Kubernetes observability features.
-
-        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.cloud.v1alpha1.ProductActivationK8sO11yConfig("example",
-            metadata={
-                "uid": "global",
-            },
-            spec={
-                "enabled": True,
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing Kubernetes observability config by its UID
-
-        ```sh
-        $ pulumi import grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig example my-k8s-o11y-config
-        ```
-
+        Create a ProductActivationK8sO11yConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -187,36 +158,7 @@ class ProductActivationK8sO11yConfig(pulumi.CustomResource):
                  args: Optional[ProductActivationK8sO11yConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Kubernetes Observability configurations using the Grafana APIs.
-
-        This resource allows you to enable or disable Kubernetes observability features.
-
-        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.cloud.v1alpha1.ProductActivationK8sO11yConfig("example",
-            metadata={
-                "uid": "global",
-            },
-            spec={
-                "enabled": True,
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing Kubernetes observability config by its UID
-
-        ```sh
-        $ pulumi import grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig example my-k8s-o11y-config
-        ```
-
+        Create a ProductActivationK8sO11yConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProductActivationK8sO11yConfigArgs args: The arguments to use to populate this resource's properties.

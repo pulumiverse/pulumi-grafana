@@ -9,52 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages allowed private load zones for a k6 project.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			testProjectAllowedLoadZones, err := k6.NewProject(ctx, "test_project_allowed_load_zones", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Project Test Allowed Load Zones"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewProjectAllowedLoadZones(ctx, "test_allowed_zones", &k6.ProjectAllowedLoadZonesArgs{
-//				ProjectId: testProjectAllowedLoadZones.ID(),
-//				AllowedLoadZones: pulumi.StringArray{
-//					pulumi.String("my-load-zone-1"),
-//					pulumi.String("other-load-zone"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_k6_project_allowed_load_zones.name "{{ project_id }}"
-// ```
 type ProjectAllowedLoadZones struct {
 	pulumi.CustomResourceState
 

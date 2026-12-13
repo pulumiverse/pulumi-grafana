@@ -8,42 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/frontendobservability"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			teststack, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
-//				Name: "gcloudstacktest",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = frontendobservability.GetApp(ctx, &frontendobservability.GetAppArgs{
-//				StackId: teststack.Id,
-//				Name:    "test-app",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupApp(ctx *pulumi.Context, args *LookupAppArgs, opts ...pulumi.InvokeOption) (*LookupAppResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAppResult
@@ -56,28 +23,20 @@ func LookupApp(ctx *pulumi.Context, args *LookupAppArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getApp.
 type LookupAppArgs struct {
-	// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-	Name string `pulumi:"name"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId int `pulumi:"stackId"`
+	Name    string `pulumi:"name"`
+	StackId int    `pulumi:"stackId"`
 }
 
 // A collection of values returned by getApp.
 type LookupAppResult struct {
-	// A list of allowed origins for CORS.
-	AllowedOrigins []string `pulumi:"allowedOrigins"`
-	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
-	CollectorEndpoint string `pulumi:"collectorEndpoint"`
-	// The extra attributes to append in each signal.
+	AllowedOrigins     []string          `pulumi:"allowedOrigins"`
+	CollectorEndpoint  string            `pulumi:"collectorEndpoint"`
+	Datasource         string            `pulumi:"datasource"`
 	ExtraLogAttributes map[string]string `pulumi:"extraLogAttributes"`
-	// The Terraform Resource ID. This auto-generated from Frontend Observability API.
-	Id int `pulumi:"id"`
-	// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-	Name string `pulumi:"name"`
-	// The settings of the Frontend Observability App.
-	Settings map[string]string `pulumi:"settings"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId int `pulumi:"stackId"`
+	Id                 int               `pulumi:"id"`
+	Name               string            `pulumi:"name"`
+	Settings           map[string]string `pulumi:"settings"`
+	StackId            int               `pulumi:"stackId"`
 }
 
 func LookupAppOutput(ctx *pulumi.Context, args LookupAppOutputArgs, opts ...pulumi.InvokeOption) LookupAppResultOutput {
@@ -87,10 +46,8 @@ func LookupAppOutput(ctx *pulumi.Context, args LookupAppOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getApp.
 type LookupAppOutputArgs struct {
-	// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId pulumi.IntInput `pulumi:"stackId"`
+	Name    pulumi.StringInput `pulumi:"name"`
+	StackId pulumi.IntInput    `pulumi:"stackId"`
 }
 
 func (LookupAppOutputArgs) ElementType() reflect.Type {
@@ -112,37 +69,34 @@ func (o LookupAppResultOutput) ToLookupAppResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of allowed origins for CORS.
 func (o LookupAppResultOutput) AllowedOrigins() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupAppResult) []string { return v.AllowedOrigins }).(pulumi.StringArrayOutput)
 }
 
-// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 func (o LookupAppResultOutput) CollectorEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppResult) string { return v.CollectorEndpoint }).(pulumi.StringOutput)
 }
 
-// The extra attributes to append in each signal.
+func (o LookupAppResultOutput) Datasource() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAppResult) string { return v.Datasource }).(pulumi.StringOutput)
+}
+
 func (o LookupAppResultOutput) ExtraLogAttributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupAppResult) map[string]string { return v.ExtraLogAttributes }).(pulumi.StringMapOutput)
 }
 
-// The Terraform Resource ID. This auto-generated from Frontend Observability API.
 func (o LookupAppResultOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupAppResult) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The name of the Frontend Observability App. Part of the Terraform Resource ID.
 func (o LookupAppResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAppResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The settings of the Frontend Observability App.
 func (o LookupAppResultOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupAppResult) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
 
-// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 func (o LookupAppResultOutput) StackId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupAppResult) int { return v.StackId }).(pulumi.IntOutput)
 }

@@ -8,90 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Recording Rules.
-//
-// > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.RecordingRule` instead.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v0alpha1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			recordingruleFolder, err := oss.NewFolder(ctx, "recordingrule_folder", &oss.FolderArgs{
-//				Title: pulumi.String("Alert Rule Folder"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"model": map[string]interface{}{
-//					"editorMode":    "code",
-//					"expr":          "count(up{})",
-//					"instant":       true,
-//					"intervalMs":    1000,
-//					"legendFormat":  "__auto",
-//					"maxDataPoints": 43200,
-//					"range":         false,
-//					"refId":         "A",
-//				},
-//				"datasource_uid": "ds_uid",
-//				"relative_time_range": map[string]string{
-//					"from": "600s",
-//					"to":   "0s",
-//				},
-//				"query_type": "",
-//				"source":     true,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = alerting.NewRecordingRule(ctx, "example", &alerting.RecordingRuleArgs{
-//				Metadata: &alertingv0alpha1.RecordingRuleMetadataArgs{
-//					Uid:       pulumi.String("example-recording-rule"),
-//					FolderUid: recordingruleFolder.Uid,
-//				},
-//				Spec: &alertingv0alpha1.RecordingRuleSpecArgs{
-//					Trigger: &alertingv0alpha1.RecordingRuleSpecTriggerArgs{
-//						Interval: pulumi.String("1m"),
-//					},
-//					Title:  pulumi.String("Example Recording Rule"),
-//					Paused: pulumi.Bool(true),
-//					Expressions: pulumi.StringMap{
-//						"A": pulumi.String(json0),
-//					},
-//					TargetDatasourceUid: pulumi.String("target_ds_uid"),
-//					Metric:              pulumi.String("tf-metric"),
-//					Labels: pulumi.StringMap{
-//						"foo": pulumi.String("bar"),
-//					},
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
 // Deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead
 type RecordingRule struct {
 	pulumi.CustomResourceState

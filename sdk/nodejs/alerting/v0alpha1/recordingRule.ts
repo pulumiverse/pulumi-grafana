@@ -7,58 +7,6 @@ import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
 /**
- * Manages Grafana Recording Rules.
- *
- * > **Deprecated:** This resource uses the `v0alpha1` API. Use `grafana.alerting/v1beta1.RecordingRule` instead.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const recordingruleFolder = new grafana.oss.Folder("recordingrule_folder", {title: "Alert Rule Folder"});
- * const example = new grafana.alerting.v0alpha1.RecordingRule("example", {
- *     metadata: {
- *         uid: "example-recording-rule",
- *         folderUid: recordingruleFolder.uid,
- *     },
- *     spec: {
- *         trigger: {
- *             interval: "1m",
- *         },
- *         title: "Example Recording Rule",
- *         paused: true,
- *         expressions: {
- *             A: JSON.stringify({
- *                 model: {
- *                     editorMode: "code",
- *                     expr: "count(up{})",
- *                     instant: true,
- *                     intervalMs: 1000,
- *                     legendFormat: "__auto",
- *                     maxDataPoints: 43200,
- *                     range: false,
- *                     refId: "A",
- *                 },
- *                 datasource_uid: "ds_uid",
- *                 relative_time_range: {
- *                     from: "600s",
- *                     to: "0s",
- *                 },
- *                 query_type: "",
- *                 source: true,
- *             }),
- *         },
- *         targetDatasourceUid: "target_ds_uid",
- *         metric: "tf-metric",
- *         labels: {
- *             foo: "bar",
- *         },
- *     },
- * });
- * ```
- *
  * @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead
  */
 export class RecordingRule extends pulumi.CustomResource {

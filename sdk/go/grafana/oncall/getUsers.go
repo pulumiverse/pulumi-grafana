@@ -8,18 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Lists Grafana OnCall users. Without `teamId`, every plan reads the full user list from the API and stores it in state, so in organizations with many users every plan makes more API requests. To look up a single user, use `onCall.getUser`.
-//
-// Each user's `username` is their Grafana login, which can differ from their email address. To refer to users by email, build a map from `email` to `id`, as shown in the example.
-//
-// Team membership is synced from Grafana and the sync is not immediate, so a user added to a team moments earlier can be missing from the first plan.
-//
-// Users are returned in OnCall's own order, not by name. A rotation built from team membership therefore re-orders when the team changes: keep the order in the configuration and use membership to add and remove people, as shown in the example.
-//
-// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
 func GetUsers(ctx *pulumi.Context, args *GetUsersArgs, opts ...pulumi.InvokeOption) (*GetUsersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetUsersResult
@@ -32,18 +23,14 @@ func GetUsers(ctx *pulumi.Context, args *GetUsersArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getUsers.
 type GetUsersArgs struct {
-	// Return only the members of this team, using the ID from the `onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
 	TeamId *string `pulumi:"teamId"`
 }
 
 // A collection of values returned by getUsers.
 type GetUsersResult struct {
-	// The ID of this resource.
-	Id string `pulumi:"id"`
-	// Return only the members of this team, using the ID from the `onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
-	TeamId *string `pulumi:"teamId"`
-	// Every matching OnCall user, with their ID, username (the Grafana login), email, and role. `teams` holds the IDs of the teams the user belongs to, which are the IDs the `onCall.getTeam` data source returns.
-	Users []GetUsersUser `pulumi:"users"`
+	Id     string         `pulumi:"id"`
+	TeamId *string        `pulumi:"teamId"`
+	Users  []GetUsersUser `pulumi:"users"`
 }
 
 func GetUsersOutput(ctx *pulumi.Context, args GetUsersOutputArgs, opts ...pulumi.InvokeOption) GetUsersResultOutput {
@@ -53,7 +40,6 @@ func GetUsersOutput(ctx *pulumi.Context, args GetUsersOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getUsers.
 type GetUsersOutputArgs struct {
-	// Return only the members of this team, using the ID from the `onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
 	TeamId pulumi.StringPtrInput `pulumi:"teamId"`
 }
 
@@ -76,17 +62,14 @@ func (o GetUsersResultOutput) ToGetUsersResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of this resource.
 func (o GetUsersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUsersResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Return only the members of this team, using the ID from the `onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
 func (o GetUsersResultOutput) TeamId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUsersResult) *string { return v.TeamId }).(pulumi.StringPtrOutput)
 }
 
-// Every matching OnCall user, with their ID, username (the Grafana login), email, and role. `teams` holds the IDs of the teams the user belongs to, which are the IDs the `onCall.getTeam` data source returns.
 func (o GetUsersResultOutput) Users() GetUsersUserArrayOutput {
 	return o.ApplyT(func(v GetUsersResult) []GetUsersUser { return v.Users }).(GetUsersUserArrayOutput)
 }

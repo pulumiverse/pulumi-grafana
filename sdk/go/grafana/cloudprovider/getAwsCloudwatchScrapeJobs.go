@@ -8,48 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
-//
-// Refer to Configure authentication for the Grafana Provider
-// for information on authentication and required access policy scopes.
-//
-// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloudprovider"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
-//				Slug: "gcloudstacktest",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloudprovider.GetAwsCloudwatchScrapeJobs(ctx, &cloudprovider.GetAwsCloudwatchScrapeJobsArgs{
-//				StackId: test.Id,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetAwsCloudwatchScrapeJobs(ctx *pulumi.Context, args *GetAwsCloudwatchScrapeJobsArgs, opts ...pulumi.InvokeOption) (*GetAwsCloudwatchScrapeJobsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetAwsCloudwatchScrapeJobsResult
@@ -62,20 +23,15 @@ func GetAwsCloudwatchScrapeJobs(ctx *pulumi.Context, args *GetAwsCloudwatchScrap
 
 // A collection of arguments for invoking getAwsCloudwatchScrapeJobs.
 type GetAwsCloudwatchScrapeJobsArgs struct {
-	// A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
 	ScrapeJobs []GetAwsCloudwatchScrapeJobsScrapeJob `pulumi:"scrapeJobs"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
+	StackId    string                                `pulumi:"stackId"`
 }
 
 // A collection of values returned by getAwsCloudwatchScrapeJobs.
 type GetAwsCloudwatchScrapeJobsResult struct {
-	// The Terraform Resource ID. This has the format "{{ stackId }}".
-	Id string `pulumi:"id"`
-	// A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+	Id         string                                `pulumi:"id"`
 	ScrapeJobs []GetAwsCloudwatchScrapeJobsScrapeJob `pulumi:"scrapeJobs"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
+	StackId    string                                `pulumi:"stackId"`
 }
 
 func GetAwsCloudwatchScrapeJobsOutput(ctx *pulumi.Context, args GetAwsCloudwatchScrapeJobsOutputArgs, opts ...pulumi.InvokeOption) GetAwsCloudwatchScrapeJobsResultOutput {
@@ -85,10 +41,8 @@ func GetAwsCloudwatchScrapeJobsOutput(ctx *pulumi.Context, args GetAwsCloudwatch
 
 // A collection of arguments for invoking getAwsCloudwatchScrapeJobs.
 type GetAwsCloudwatchScrapeJobsOutputArgs struct {
-	// A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
 	ScrapeJobs GetAwsCloudwatchScrapeJobsScrapeJobArrayInput `pulumi:"scrapeJobs"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId pulumi.StringInput `pulumi:"stackId"`
+	StackId    pulumi.StringInput                            `pulumi:"stackId"`
 }
 
 func (GetAwsCloudwatchScrapeJobsOutputArgs) ElementType() reflect.Type {
@@ -110,17 +64,14 @@ func (o GetAwsCloudwatchScrapeJobsResultOutput) ToGetAwsCloudwatchScrapeJobsResu
 	return o
 }
 
-// The Terraform Resource ID. This has the format "{{ stackId }}".
 func (o GetAwsCloudwatchScrapeJobsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAwsCloudwatchScrapeJobsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
 func (o GetAwsCloudwatchScrapeJobsResultOutput) ScrapeJobs() GetAwsCloudwatchScrapeJobsScrapeJobArrayOutput {
 	return o.ApplyT(func(v GetAwsCloudwatchScrapeJobsResult) []GetAwsCloudwatchScrapeJobsScrapeJob { return v.ScrapeJobs }).(GetAwsCloudwatchScrapeJobsScrapeJobArrayOutput)
 }
 
-// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 func (o GetAwsCloudwatchScrapeJobsResultOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAwsCloudwatchScrapeJobsResult) string { return v.StackId }).(pulumi.StringOutput)
 }

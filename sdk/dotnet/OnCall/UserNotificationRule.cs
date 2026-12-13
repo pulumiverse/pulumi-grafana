@@ -10,97 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
-    /// 
-    /// **Note**: you must be running Grafana OnCall &gt;= v1.8.0 to use this resource.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var myUser = Grafana.OnCall.GetUser.Invoke(new()
-    ///     {
-    ///         Username = "my_username",
-    ///     });
-    /// 
-    ///     var myUserStep1 = new Grafana.OnCall.UserNotificationRule("my_user_step_1", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Position = 0,
-    ///         Type = "notify_by_mobile_app",
-    ///     });
-    /// 
-    ///     var myUserStep2 = new Grafana.OnCall.UserNotificationRule("my_user_step_2", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Position = 1,
-    ///         Duration = 600,
-    ///         Type = "wait",
-    ///     });
-    /// 
-    ///     var myUserStep3 = new Grafana.OnCall.UserNotificationRule("my_user_step_3", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Position = 2,
-    ///         Type = "notify_by_phone_call",
-    ///     });
-    /// 
-    ///     var myUserStep4 = new Grafana.OnCall.UserNotificationRule("my_user_step_4", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Position = 3,
-    ///         Duration = 300,
-    ///         Type = "wait",
-    ///     });
-    /// 
-    ///     var myUserStep5 = new Grafana.OnCall.UserNotificationRule("my_user_step_5", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Position = 4,
-    ///         Type = "notify_by_slack",
-    ///     });
-    /// 
-    ///     var myUserImportantStep1 = new Grafana.OnCall.UserNotificationRule("my_user_important_step_1", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Important = true,
-    ///         Position = 0,
-    ///         Type = "notify_by_mobile_app_critical",
-    ///     });
-    /// 
-    ///     var myUserImportantStep2 = new Grafana.OnCall.UserNotificationRule("my_user_important_step_2", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Important = true,
-    ///         Position = 1,
-    ///         Duration = 300,
-    ///         Type = "wait",
-    ///     });
-    /// 
-    ///     var myUserImportantStep3 = new Grafana.OnCall.UserNotificationRule("my_user_important_step_3", new()
-    ///     {
-    ///         UserId = myUser.Apply(getUserResult =&gt; getUserResult.Id),
-    ///         Important = true,
-    ///         Position = 2,
-    ///         Type = "notify_by_mobile_app_critical",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_user_notification_rule.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/userNotificationRule:UserNotificationRule")]
     public partial class UserNotificationRule : global::Pulumi.CustomResource
     {
@@ -123,7 +32,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<int> Position { get; private set; } = null!;
 
         /// <summary>
-        /// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
+        /// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -200,7 +109,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<int>? Position { get; set; }
 
         /// <summary>
-        /// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
+        /// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -238,7 +147,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<int>? Position { get; set; }
 
         /// <summary>
-        /// The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
+        /// The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `NotifyByMsteams` is only available for Grafana Cloud customers.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

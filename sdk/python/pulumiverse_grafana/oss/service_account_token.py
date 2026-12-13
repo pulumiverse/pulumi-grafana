@@ -188,31 +188,7 @@ class ServiceAccountToken(pulumi.CustomResource):
                  service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="test-service-account",
-            role="Viewer")
-        foo = grafana.oss.ServiceAccountToken("foo",
-            name="key_foo",
-            service_account_id=test.id)
-        bar = grafana.oss.ServiceAccountToken("bar",
-            name="key_bar",
-            service_account_id=test.id,
-            seconds_to_live=30)
-        pulumi.export("serviceAccountTokenFooKeyOnly", foo.key)
-        pulumi.export("serviceAccountTokenBar", bar)
-        ```
-
+        Create a ServiceAccountToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -227,31 +203,7 @@ class ServiceAccountToken(pulumi.CustomResource):
                  args: ServiceAccountTokenArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="test-service-account",
-            role="Viewer")
-        foo = grafana.oss.ServiceAccountToken("foo",
-            name="key_foo",
-            service_account_id=test.id)
-        bar = grafana.oss.ServiceAccountToken("bar",
-            name="key_bar",
-            service_account_id=test.id,
-            seconds_to_live=30)
-        pulumi.export("serviceAccountTokenFooKeyOnly", foo.key)
-        pulumi.export("serviceAccountTokenBar", bar)
-        ```
-
+        Create a ServiceAccountToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountTokenArgs args: The arguments to use to populate this resource's properties.

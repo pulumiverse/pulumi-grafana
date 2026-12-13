@@ -42,7 +42,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Inputs
         }
 
         /// <summary>
-        /// Disable target certificate validation. Defaults to `False`.
+        /// Disable target certificate validation.
         /// </summary>
         [Input("insecureSkipVerify")]
         public Input<bool>? InsecureSkipVerify { get; set; }

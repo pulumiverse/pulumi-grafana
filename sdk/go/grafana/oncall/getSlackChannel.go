@@ -8,36 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oncall"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := oncall.GetSlackChannel(ctx, &oncall.GetSlackChannelArgs{
-//				Name: "example_slack_channel",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetSlackChannel(ctx *pulumi.Context, args *GetSlackChannelArgs, opts ...pulumi.InvokeOption) (*GetSlackChannelResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSlackChannelResult
@@ -50,17 +23,14 @@ func GetSlackChannel(ctx *pulumi.Context, args *GetSlackChannelArgs, opts ...pul
 
 // A collection of arguments for invoking getSlackChannel.
 type GetSlackChannelArgs struct {
-	// The Slack channel name.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getSlackChannel.
 type GetSlackChannelResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
-	// The Slack channel name.
-	Name string `pulumi:"name"`
-	// The Slack ID of the channel.
+	Id      string `pulumi:"id"`
+	Name    string `pulumi:"name"`
 	SlackId string `pulumi:"slackId"`
 }
 
@@ -71,7 +41,6 @@ func GetSlackChannelOutput(ctx *pulumi.Context, args GetSlackChannelOutputArgs, 
 
 // A collection of arguments for invoking getSlackChannel.
 type GetSlackChannelOutputArgs struct {
-	// The Slack channel name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -99,12 +68,10 @@ func (o GetSlackChannelResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlackChannelResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Slack channel name.
 func (o GetSlackChannelResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlackChannelResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The Slack ID of the channel.
 func (o GetSlackChannelResultOutput) SlackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlackChannelResult) string { return v.SlackId }).(pulumi.StringOutput)
 }

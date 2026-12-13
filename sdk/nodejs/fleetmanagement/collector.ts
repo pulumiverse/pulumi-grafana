@@ -4,40 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana Fleet Management collectors.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
- * * Step-by-step guide
- *
- * Required access policy scopes:
- *
- * * fleet-management:read
- * * fleet-management:write
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.fleetmanagement.Collector("test", {
- *     fleetManagementCollectorId: "my_collector",
- *     remoteAttributes: {
- *         env: "PROD",
- *         owner: "TEAM-A",
- *     },
- *     enabled: true,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_fleet_management_collector.name "{{ id }}"
- * ```
- */
 export class Collector extends pulumi.CustomResource {
     /**
      * Get an existing Collector resource's state with the given name, ID, and optional extra

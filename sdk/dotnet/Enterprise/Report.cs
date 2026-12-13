@@ -10,62 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise
 {
-    /// <summary>
-    /// **Note:** This resource is available only with Grafana Enterprise 7.+.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-reports/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/reporting/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.Dashboard("test", new()
-    ///     {
-    ///         ConfigJson = @"{
-    ///   \""uid\"": \""report-dashboard\"",
-    ///   \""title\"": \""report-dashboard\""
-    /// }
-    /// ",
-    ///         Message = "inital commit.",
-    ///     });
-    /// 
-    ///     var testReport = new Grafana.Enterprise.Report("test", new()
-    ///     {
-    ///         Schedule = new Grafana.Enterprise.Inputs.ReportScheduleArgs
-    ///         {
-    ///             Frequency = "hourly",
-    ///         },
-    ///         Dashboards = new[]
-    ///         {
-    ///             new Grafana.Enterprise.Inputs.ReportDashboardArgs
-    ///             {
-    ///                 Uid = test.Uid,
-    ///             },
-    ///         },
-    ///         Name = "my report",
-    ///         Recipients = new[]
-    ///         {
-    ///             "some@email.com",
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_report.name "{{ id }}"
-    /// terraform import grafana_report.name "{{ orgID }}:{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:enterprise/report:Report")]
     public partial class Report : global::Pulumi.CustomResource
     {

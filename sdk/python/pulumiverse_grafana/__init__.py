@@ -30,8 +30,6 @@ if typing.TYPE_CHECKING:
     connections = __connections
     import pulumiverse_grafana.enterprise as __enterprise
     enterprise = __enterprise
-    import pulumiverse_grafana.experimental as __experimental
-    experimental = __experimental
     import pulumiverse_grafana.fleetmanagement as __fleetmanagement
     fleetmanagement = __fleetmanagement
     import pulumiverse_grafana.frontendobservability as __frontendobservability
@@ -61,7 +59,6 @@ else:
     config = _utilities.lazy_import('pulumiverse_grafana.config')
     connections = _utilities.lazy_import('pulumiverse_grafana.connections')
     enterprise = _utilities.lazy_import('pulumiverse_grafana.enterprise')
-    experimental = _utilities.lazy_import('pulumiverse_grafana.experimental')
     fleetmanagement = _utilities.lazy_import('pulumiverse_grafana.fleetmanagement')
     frontendobservability = _utilities.lazy_import('pulumiverse_grafana.frontendobservability')
     incident = _utilities.lazy_import('pulumiverse_grafana.incident')
@@ -117,22 +114,6 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
-  "mod": "alerting/alertEnrichment",
-  "fqn": "pulumiverse_grafana.alerting",
-  "classes": {
-   "grafana:alerting/alertEnrichment:AlertEnrichment": "AlertEnrichment"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "alerting/alertRuleV0Alpha1",
-  "fqn": "pulumiverse_grafana.alerting",
-  "classes": {
-   "grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1": "AlertRuleV0Alpha1"
-  }
- },
- {
-  "pkg": "grafana",
   "mod": "alerting/contactPoint",
   "fqn": "pulumiverse_grafana.alerting",
   "classes": {
@@ -161,14 +142,6 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.alerting",
   "classes": {
    "grafana:alerting/notificationPolicy:NotificationPolicy": "NotificationPolicy"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "alerting/recordingRuleV0Alpha1",
-  "fqn": "pulumiverse_grafana.alerting",
-  "classes": {
-   "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1": "RecordingRuleV0Alpha1"
   }
  },
  {
@@ -549,22 +522,6 @@ _utilities.register(
  },
  {
   "pkg": "grafana",
-  "mod": "cloud/productActivationAppO11yConfigV1Alpha1",
-  "fqn": "pulumiverse_grafana.cloud",
-  "classes": {
-   "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1": "ProductActivationAppO11yConfigV1Alpha1"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "cloud/productActivationK8sO11yConfigV1Alpha1",
-  "fqn": "pulumiverse_grafana.cloud",
-  "classes": {
-   "grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1": "ProductActivationK8sO11yConfigV1Alpha1"
-  }
- },
- {
-  "pkg": "grafana",
   "mod": "cloud/stack",
   "fqn": "pulumiverse_grafana.cloud",
   "classes": {
@@ -769,22 +726,6 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.enterprise.v1beta1",
   "classes": {
    "grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue": "SecretSecureValue"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "experimental/appsDashboard",
-  "fqn": "pulumiverse_grafana.experimental",
-  "classes": {
-   "grafana:experimental/appsDashboard:AppsDashboard": "AppsDashboard"
-  }
- },
- {
-  "pkg": "grafana",
-  "mod": "experimental/appsPlaylistV0Alpha1",
-  "fqn": "pulumiverse_grafana.experimental",
-  "classes": {
-   "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1": "AppsPlaylistV0Alpha1"
   }
  },
  {

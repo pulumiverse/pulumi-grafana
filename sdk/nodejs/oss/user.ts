@@ -4,36 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
- *
- * This resource represents an instance-scoped resource and uses Grafana's admin APIs.
- * It does not work with API tokens or service accounts which are org-scoped.
- * You must use basic auth.
- * This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const staff = new grafana.oss.User("staff", {
- *     email: "staff.name@example.com",
- *     name: "Staff Name",
- *     login: "staff",
- *     password: "my-password",
- *     isAdmin: false,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_user.name "{{ id }}"
- * ```
- */
 export class User extends pulumi.CustomResource {
     /**
      * Get an existing User resource's state with the given name, ID, and optional extra
@@ -78,7 +48,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly email: pulumi.Output<string>;
     /**
-     * Whether to make user an admin. Defaults to `false`.
+     * Whether to make user an admin.
      */
     declare public readonly isAdmin: pulumi.Output<boolean | undefined>;
     /**
@@ -150,7 +120,7 @@ export interface UserState {
      */
     email?: pulumi.Input<string | undefined>;
     /**
-     * Whether to make user an admin. Defaults to `false`.
+     * Whether to make user an admin.
      */
     isAdmin?: pulumi.Input<boolean | undefined>;
     /**
@@ -180,7 +150,7 @@ export interface UserArgs {
      */
     email: pulumi.Input<string>;
     /**
-     * Whether to make user an admin. Defaults to `false`.
+     * Whether to make user an admin.
      */
     isAdmin?: pulumi.Input<boolean | undefined>;
     /**

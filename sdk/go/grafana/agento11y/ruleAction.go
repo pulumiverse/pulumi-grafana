@@ -9,96 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages an action attached to a Grafana Agent Observability evaluation rule. When the rule's aggregate verdict matches the configured condition, matching conversations are added to one or more collections.
-//
-// Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/agento11y"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]string{
-//				"pattern": "(?i)(api[_-]?key|password|secret)",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			tmpJSON1, err := json.Marshal([]map[string]string{
-//				{
-//					"key":  "clean",
-//					"type": "bool",
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
-//			example, err := agento11y.NewEvaluator(ctx, "example", &agento11y.EvaluatorArgs{
-//				EvaluatorId: pulumi.String("no_secrets"),
-//				Version:     pulumi.String("1"),
-//				Kind:        pulumi.String("regex"),
-//				Config:      pulumi.String(json0),
-//				OutputKeys:  pulumi.String(json1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleEvaluationRule, err := agento11y.NewEvaluationRule(ctx, "example", &agento11y.EvaluationRuleArgs{
-//				RuleId:     pulumi.String("score_user_turns"),
-//				Selector:   pulumi.String("user_visible_turn"),
-//				SampleRate: pulumi.Float64(0.1),
-//				EvaluatorIds: pulumi.StringArray{
-//					example.EvaluatorId,
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			failed, err := agento11y.NewCollection(ctx, "failed", &agento11y.CollectionArgs{
-//				Name:        pulumi.String("Failed evaluations"),
-//				Description: pulumi.String("Conversations where every evaluator failed."),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Adds conversations to a collection when every evaluator on the rule fails.
-//			_, err = agento11y.NewRuleAction(ctx, "example", &agento11y.RuleActionArgs{
-//				RuleId:    exampleEvaluationRule.RuleId,
-//				Condition: pulumi.String("all_evaluators_fail"),
-//				CollectionIds: pulumi.StringArray{
-//					failed.ID(),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_agento11y_rule_action.name "{{ rule_id }}:{{ action_id }}"
-// ```
 type RuleAction struct {
 	pulumi.CustomResourceState
 

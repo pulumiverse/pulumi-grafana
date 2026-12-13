@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? ProxyConnectHeader;
         /// <summary>
-        /// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `False`.
+        /// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
         /// </summary>
         public readonly bool? ProxyFromEnvironment;
         /// <summary>

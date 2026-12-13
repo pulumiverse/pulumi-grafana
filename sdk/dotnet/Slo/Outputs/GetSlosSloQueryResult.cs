@@ -17,15 +17,15 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         /// <summary>
         /// Freeform query configuration.
         /// </summary>
-        public readonly Outputs.GetSlosSloQueryFreeformResult? Freeform;
+        public readonly ImmutableArray<Outputs.GetSlosSloQueryFreeformResult> Freeforms;
         /// <summary>
         /// Grafana queries configuration.
         /// </summary>
-        public readonly Outputs.GetSlosSloQueryGrafanaQueriesResult? GrafanaQueries;
+        public readonly ImmutableArray<Outputs.GetSlosSloQueryGrafanaQueryResult> GrafanaQueries;
         /// <summary>
         /// Ratio query configuration.
         /// </summary>
-        public readonly Outputs.GetSlosSloQueryRatioResult? Ratio;
+        public readonly ImmutableArray<Outputs.GetSlosSloQueryRatioResult> Ratios;
         /// <summary>
         /// Type of query (freeform, ratio, grafana_queries, etc.).
         /// </summary>
@@ -33,17 +33,17 @@ namespace Pulumiverse.Grafana.Slo.Outputs
 
         [OutputConstructor]
         private GetSlosSloQueryResult(
-            Outputs.GetSlosSloQueryFreeformResult? freeform,
+            ImmutableArray<Outputs.GetSlosSloQueryFreeformResult> freeforms,
 
-            Outputs.GetSlosSloQueryGrafanaQueriesResult? grafanaQueries,
+            ImmutableArray<Outputs.GetSlosSloQueryGrafanaQueryResult> grafanaQueries,
 
-            Outputs.GetSlosSloQueryRatioResult? ratio,
+            ImmutableArray<Outputs.GetSlosSloQueryRatioResult> ratios,
 
             string type)
         {
-            Freeform = freeform;
+            Freeforms = freeforms;
             GrafanaQueries = grafanaQueries;
-            Ratio = ratio;
+            Ratios = ratios;
             Type = type;
         }
     }

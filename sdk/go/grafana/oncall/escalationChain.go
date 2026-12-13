@@ -8,56 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oncall"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			myTeam, err := oss.LookupTeam(ctx, &oss.LookupTeamArgs{
-//				Name: "my team",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			myTeamGetTeam, err := oncall.GetTeam(ctx, &oncall.GetTeamArgs{
-//				Name: myTeam.Name,
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oncall.NewEscalationChain(ctx, "default", &oncall.EscalationChainArgs{
-//				Name:   pulumi.String("default"),
-//				TeamId: pulumi.String(myTeamGetTeam.Id),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_oncall_escalation_chain.name "{{ id }}"
-// ```
 type EscalationChain struct {
 	pulumi.CustomResourceState
 

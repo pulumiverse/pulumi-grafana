@@ -70,16 +70,7 @@ class AwaitableGetUserGroupResult(GetUserGroupResult):
 def get_user_group(slack_handle: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetUserGroupResult:
     """
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/user_groups/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    example_user_group = grafana.oncall.get_user_group(slack_handle="example_slack_handle")
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['slackHandle'] = slack_handle
@@ -93,16 +84,7 @@ def get_user_group(slack_handle: Optional[_builtins.str] = None,
 def get_user_group_output(slack_handle: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserGroupResult]:
     """
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/user_groups/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    example_user_group = grafana.oncall.get_user_group(slack_handle="example_slack_handle")
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['slackHandle'] = slack_handle

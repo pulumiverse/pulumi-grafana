@@ -4,52 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
- *
- * Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.agento11y.Evaluator("example", {
- *     evaluatorId: "no_secrets",
- *     version: "1",
- *     kind: "regex",
- *     config: JSON.stringify({
- *         pattern: "(?i)(api[_-]?key|password|secret)",
- *     }),
- *     outputKeys: JSON.stringify([{
- *         key: "clean",
- *         type: "bool",
- *     }]),
- * });
- * const exampleEvaluationRule = new grafana.agento11y.EvaluationRule("example", {
- *     ruleId: "score_user_turns",
- *     enabled: true,
- *     selector: "user_visible_turn",
- *     sampleRate: 0.1,
- *     evaluatorIds: [example.evaluatorId],
- *     executionMode: "parallel",
- *     filterableTagKeys: [
- *         "environment",
- *         "team",
- *     ],
- *     match: JSON.stringify({
- *         agent_name: "checkout-*",
- *     }),
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_agento11y_evaluation_rule.name "{{ rule_id }}"
- * ```
- */
 export class EvaluationRule extends pulumi.CustomResource {
     /**
      * Get an existing EvaluationRule resource's state with the given name, ID, and optional extra

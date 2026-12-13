@@ -279,52 +279,7 @@ class AccessPolicy(pulumi.CustomResource):
                  scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
-
-        Required access policy scopes:
-
-        * accesspolicies:read
-        * accesspolicies:write
-        * accesspolicies:delete
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        current = grafana.cloud.get_organization(slug="<your org slug>")
-        test = grafana.cloud.AccessPolicy("test",
-            realms=[{
-                "label_policies": [{
-                    "selector": "{namespace=\\"default\\"}",
-                }],
-                "type": "org",
-                "identifier": current.id,
-            }],
-            region="prod-us-east-0",
-            name="my-policy",
-            display_name="My Policy",
-            scopes=[
-                "metrics:read",
-                "logs:read",
-            ])
-        test_access_policy_token = grafana.cloud.AccessPolicyToken("test",
-            region="prod-us-east-0",
-            access_policy_id=test.policy_id,
-            name="my-policy-token",
-            display_name="My Policy Token",
-            expires_at="2023-01-01T00:00:00Z")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_access_policy.name "{{ region }}:{{ policyId }}"
-        ```
-
+        Create a AccessPolicy resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -341,52 +296,7 @@ class AccessPolicy(pulumi.CustomResource):
                  args: AccessPolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
-
-        Required access policy scopes:
-
-        * accesspolicies:read
-        * accesspolicies:write
-        * accesspolicies:delete
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        current = grafana.cloud.get_organization(slug="<your org slug>")
-        test = grafana.cloud.AccessPolicy("test",
-            realms=[{
-                "label_policies": [{
-                    "selector": "{namespace=\\"default\\"}",
-                }],
-                "type": "org",
-                "identifier": current.id,
-            }],
-            region="prod-us-east-0",
-            name="my-policy",
-            display_name="My Policy",
-            scopes=[
-                "metrics:read",
-                "logs:read",
-            ])
-        test_access_policy_token = grafana.cloud.AccessPolicyToken("test",
-            region="prod-us-east-0",
-            access_policy_id=test.policy_id,
-            name="my-policy-token",
-            display_name="My Policy Token",
-            expires_at="2023-01-01T00:00:00Z")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_access_policy.name "{{ region }}:{{ policyId }}"
-        ```
-
+        Create a AccessPolicy resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AccessPolicyArgs args: The arguments to use to populate this resource's properties.

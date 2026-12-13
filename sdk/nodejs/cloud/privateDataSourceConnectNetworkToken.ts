@@ -4,45 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
- *
- * Required access policy scopes:
- *
- * * accesspolicies:read
- * * accesspolicies:write
- * * accesspolicies:delete
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const current = grafana.cloud.getStack({
- *     slug: "<your slug>",
- * });
- * const test = new grafana.cloud.PrivateDataSourceConnectNetwork("test", {
- *     region: "prod-us-east-0",
- *     name: "my-pdc",
- *     displayName: "My PDC",
- *     stackIdentifier: current.then(current => current.id),
- * });
- * const testPrivateDataSourceConnectNetworkToken = new grafana.cloud.PrivateDataSourceConnectNetworkToken("test", {
- *     pdcNetworkId: test.pdcNetworkId,
- *     region: test.region,
- *     name: "my-pdc-token",
- *     displayName: "My PDC Token",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_cloud_private_data_source_connect_network_token.name "{{ region }}:{{ tokenId }}"
- * ```
- */
 export class PrivateDataSourceConnectNetworkToken extends pulumi.CustomResource {
     /**
      * Get an existing PrivateDataSourceConnectNetworkToken resource's state with the given name, ID, and optional extra

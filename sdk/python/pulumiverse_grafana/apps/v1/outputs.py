@@ -159,7 +159,7 @@ class PlaylistOptions(dict):
                  manager_identity: Optional[_builtins.str] = None,
                  overwrite: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+        :param _builtins.str manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         :param _builtins.bool overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -171,7 +171,7 @@ class PlaylistOptions(dict):
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> Optional[_builtins.str]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -376,7 +376,7 @@ class QueryOptions(dict):
                  manager_identity: Optional[_builtins.str] = None,
                  overwrite: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+        :param _builtins.str manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         :param _builtins.bool overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -388,7 +388,7 @@ class QueryOptions(dict):
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> Optional[_builtins.str]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 

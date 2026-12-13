@@ -142,48 +142,7 @@ class ServiceAccountPermission(pulumi.CustomResource):
                  service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
-
-        **Note:** This resource is available from Grafana 9.2.4 onwards.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="sa-terraform-test",
-            role="Editor",
-            is_disabled=False)
-        test_team = grafana.oss.Team("test_team", name="tf_test_team")
-        test_user = grafana.oss.User("test_user",
-            email="tf_user@test.com",
-            login="tf_user@test.com",
-            password="password")
-        test_permissions = grafana.oss.ServiceAccountPermission("test_permissions",
-            permissions=[
-                {
-                    "user_id": test_user.id,
-                    "permission": "Edit",
-                },
-                {
-                    "team_id": test_team.id,
-                    "permission": "Admin",
-                },
-            ],
-            service_account_id=test.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_service_account_permission.name "{{ serviceAccountID }}"
-        terraform import grafana_service_account_permission.name "{{ orgID }}:{{ serviceAccountID }}"
-        ```
-
+        Create a ServiceAccountPermission resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -198,48 +157,7 @@ class ServiceAccountPermission(pulumi.CustomResource):
                  args: ServiceAccountPermissionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
-
-        **Note:** This resource is available from Grafana 9.2.4 onwards.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="sa-terraform-test",
-            role="Editor",
-            is_disabled=False)
-        test_team = grafana.oss.Team("test_team", name="tf_test_team")
-        test_user = grafana.oss.User("test_user",
-            email="tf_user@test.com",
-            login="tf_user@test.com",
-            password="password")
-        test_permissions = grafana.oss.ServiceAccountPermission("test_permissions",
-            permissions=[
-                {
-                    "user_id": test_user.id,
-                    "permission": "Edit",
-                },
-                {
-                    "team_id": test_team.id,
-                    "permission": "Admin",
-                },
-            ],
-            service_account_id=test.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_service_account_permission.name "{{ serviceAccountID }}"
-        terraform import grafana_service_account_permission.name "{{ orgID }}:{{ serviceAccountID }}"
-        ```
-
+        Create a ServiceAccountPermission resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountPermissionArgs args: The arguments to use to populate this resource's properties.

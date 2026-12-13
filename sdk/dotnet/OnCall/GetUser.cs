@@ -12,81 +12,12 @@ namespace Pulumiverse.Grafana.OnCall
 {
     public static class GetUser
     {
-        /// <summary>
-        /// Looks up a single Grafana OnCall user by username. To look up many users at once, use `grafana.onCall.getUsers`.
-        /// 
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var alex = Grafana.OnCall.GetUser.Invoke(new()
-        ///     {
-        ///         Username = "alex",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetUserResult> InvokeAsync(GetUserArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUserResult>("grafana:onCall/getUser:getUser", args ?? new GetUserArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Looks up a single Grafana OnCall user by username. To look up many users at once, use `grafana.onCall.getUsers`.
-        /// 
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var alex = Grafana.OnCall.GetUser.Invoke(new()
-        ///     {
-        ///         Username = "alex",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetUserResult> Invoke(GetUserInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetUserResult>("grafana:onCall/getUser:getUser", args ?? new GetUserInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Looks up a single Grafana OnCall user by username. To look up many users at once, use `grafana.onCall.getUsers`.
-        /// 
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var alex = Grafana.OnCall.GetUser.Invoke(new()
-        ///     {
-        ///         Username = "alex",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetUserResult> Invoke(GetUserInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetUserResult>("grafana:onCall/getUser:getUser", args ?? new GetUserInvokeArgs(), options.WithDefaults());
     }
@@ -94,9 +25,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetUserArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-        /// </summary>
         [Input("username", required: true)]
         public string Username { get; set; } = null!;
 
@@ -108,9 +36,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetUserInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-        /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;
 
@@ -124,25 +49,10 @@ namespace Pulumiverse.Grafana.OnCall
     [OutputType]
     public sealed class GetUserResult
     {
-        /// <summary>
-        /// The email of the user.
-        /// </summary>
         public readonly string Email;
-        /// <summary>
-        /// The ID of the user.
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// The role of the user.
-        /// </summary>
         public readonly string Role;
-        /// <summary>
-        /// The IDs of the teams the user belongs to, which are the IDs the `grafana.onCall.getTeam` data source returns. Empty when the user belongs to no team.
-        /// </summary>
         public readonly ImmutableArray<string> Teams;
-        /// <summary>
-        /// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-        /// </summary>
         public readonly string Username;
 
         [OutputConstructor]

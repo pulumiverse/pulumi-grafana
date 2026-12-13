@@ -12,75 +12,12 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
 {
     public static class GetProbe
     {
-        /// <summary>
-        /// Data source for retrieving a single probe by name.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ohio = Grafana.SyntheticMonitoring.GetProbe.Invoke(new()
-        ///     {
-        ///         Name = "Ohio",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetProbeResult> InvokeAsync(GetProbeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProbeResult>("grafana:syntheticMonitoring/getProbe:getProbe", args ?? new GetProbeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Data source for retrieving a single probe by name.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ohio = Grafana.SyntheticMonitoring.GetProbe.Invoke(new()
-        ///     {
-        ///         Name = "Ohio",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetProbeResult> Invoke(GetProbeInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProbeResult>("grafana:syntheticMonitoring/getProbe:getProbe", args ?? new GetProbeInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Data source for retrieving a single probe by name.
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var ohio = Grafana.SyntheticMonitoring.GetProbe.Invoke(new()
-        ///     {
-        ///         Name = "Ohio",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetProbeResult> Invoke(GetProbeInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProbeResult>("grafana:syntheticMonitoring/getProbe:getProbe", args ?? new GetProbeInvokeArgs(), options.WithDefaults());
     }
@@ -88,9 +25,6 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
 
     public sealed class GetProbeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Name of the probe.
-        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
@@ -102,9 +36,6 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
 
     public sealed class GetProbeInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Name of the probe.
-        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
@@ -118,45 +49,15 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring
     [OutputType]
     public sealed class GetProbeResult
     {
-        /// <summary>
-        /// Disables browser checks for this probe.
-        /// </summary>
         public readonly bool DisableBrowserChecks;
-        /// <summary>
-        /// Disables scripted checks for this probe.
-        /// </summary>
         public readonly bool DisableScriptedChecks;
-        /// <summary>
-        /// The ID of the probe.
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// Custom labels to be included with collected metrics and logs.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
-        /// <summary>
-        /// Latitude coordinates.
-        /// </summary>
         public readonly double Latitude;
-        /// <summary>
-        /// Longitude coordinates.
-        /// </summary>
         public readonly double Longitude;
-        /// <summary>
-        /// Name of the probe.
-        /// </summary>
         public readonly string Name;
-        /// <summary>
-        /// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `True`.
-        /// </summary>
         public readonly bool Public;
-        /// <summary>
-        /// Region of the probe.
-        /// </summary>
         public readonly string Region;
-        /// <summary>
-        /// The tenant ID of the probe.
-        /// </summary>
         public readonly int TenantId;
 
         [OutputConstructor]

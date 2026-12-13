@@ -10,46 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Apps.V1
 {
-    /// <summary>
-    /// Manages Grafana playlists using the new Grafana APIs.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var example = new Grafana.Apps.V1.Playlist("example", new()
-    ///     {
-    ///         Metadata = new Grafana.Apps.V1.Inputs.PlaylistMetadataArgs
-    ///         {
-    ///             Uid = "example-playlist",
-    ///         },
-    ///         Spec = new Grafana.Apps.V1.Inputs.PlaylistSpecArgs
-    ///         {
-    ///             Title = "Example Playlist",
-    ///             Interval = "5m",
-    ///             Items = new[]
-    ///             {
-    ///                 new Grafana.Apps.V1.Inputs.PlaylistSpecItemArgs
-    ///                 {
-    ///                     Type = "dashboard_by_uid",
-    ///                     Value = "example-dashboard",
-    ///                 },
-    ///             },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:apps/v1/playlist:Playlist")]
     public partial class Playlist : global::Pulumi.CustomResource
     {

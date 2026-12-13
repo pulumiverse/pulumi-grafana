@@ -4,33 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const myTeam = grafana.oss.getTeam({
- *     name: "my team",
- * });
- * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
- *     name: myTeam.name,
- * }));
- * const _default = new grafana.oncall.EscalationChain("default", {
- *     name: "default",
- *     teamId: myTeamGetTeam.then(myTeamGetTeam => myTeamGetTeam.id),
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_oncall_escalation_chain.name "{{ id }}"
- * ```
- */
 export class EscalationChain extends pulumi.CustomResource {
     /**
      * Get an existing EscalationChain resource's state with the given name, ID, and optional extra

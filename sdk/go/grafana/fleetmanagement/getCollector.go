@@ -8,44 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Represents a Grafana Fleet Management collector.
-//
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-// * Step-by-step guide
-//
-// Required access policy scopes:
-//
-// * fleet-management:read
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/fleetmanagement"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := fleetmanagement.GetCollector(ctx, &fleetmanagement.GetCollectorArgs{
-//				Id: "my_collector",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupCollector(ctx *pulumi.Context, args *LookupCollectorArgs, opts ...pulumi.InvokeOption) (*LookupCollectorResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupCollectorResult
@@ -58,21 +23,15 @@ func LookupCollector(ctx *pulumi.Context, args *LookupCollectorArgs, opts ...pul
 
 // A collection of arguments for invoking getCollector.
 type LookupCollectorArgs struct {
-	// ID of the collector
 	Id string `pulumi:"id"`
 }
 
 // A collection of values returned by getCollector.
 type LookupCollectorResult struct {
-	// Type of the collector (ALLOY or OTEL)
-	CollectorType string `pulumi:"collectorType"`
-	// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
-	Enabled bool `pulumi:"enabled"`
-	// ID of the collector
-	Id string `pulumi:"id"`
-	// Local attributes for the collector
-	LocalAttributes map[string]string `pulumi:"localAttributes"`
-	// Remote attributes for the collector
+	CollectorType    string            `pulumi:"collectorType"`
+	Enabled          bool              `pulumi:"enabled"`
+	Id               string            `pulumi:"id"`
+	LocalAttributes  map[string]string `pulumi:"localAttributes"`
 	RemoteAttributes map[string]string `pulumi:"remoteAttributes"`
 }
 
@@ -83,7 +42,6 @@ func LookupCollectorOutput(ctx *pulumi.Context, args LookupCollectorOutputArgs, 
 
 // A collection of arguments for invoking getCollector.
 type LookupCollectorOutputArgs struct {
-	// ID of the collector
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -106,27 +64,22 @@ func (o LookupCollectorResultOutput) ToLookupCollectorResultOutputWithContext(ct
 	return o
 }
 
-// Type of the collector (ALLOY or OTEL)
 func (o LookupCollectorResultOutput) CollectorType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorResult) string { return v.CollectorType }).(pulumi.StringOutput)
 }
 
-// Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
 func (o LookupCollectorResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupCollectorResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// ID of the collector
 func (o LookupCollectorResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCollectorResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Local attributes for the collector
 func (o LookupCollectorResultOutput) LocalAttributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupCollectorResult) map[string]string { return v.LocalAttributes }).(pulumi.StringMapOutput)
 }
 
-// Remote attributes for the collector
 func (o LookupCollectorResultOutput) RemoteAttributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupCollectorResult) map[string]string { return v.RemoteAttributes }).(pulumi.StringMapOutput)
 }

@@ -4,38 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Agent Observability evaluator definition. Evaluators score agent generations or conversations (LLM judge, JSON schema, regex, or heuristic).
- *
- * Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.agento11y.Evaluator("example", {
- *     evaluatorId: "no_secrets",
- *     version: "1",
- *     kind: "regex",
- *     description: "Flags assistant responses that leak secrets.",
- *     config: JSON.stringify({
- *         pattern: "(?i)(api[_-]?key|password|secret)",
- *     }),
- *     outputKeys: JSON.stringify([{
- *         key: "clean",
- *         type: "bool",
- *     }]),
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_agento11y_evaluator.name "{{ evaluator_id }}"
- * ```
- */
 export class Evaluator extends pulumi.CustomResource {
     /**
      * Get an existing Evaluator resource's state with the given name, ID, and optional extra

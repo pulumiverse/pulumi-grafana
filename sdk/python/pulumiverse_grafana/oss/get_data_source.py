@@ -73,33 +73,21 @@ class GetDataSourceResult:
     @_builtins.property
     @pulumi.getter(name="accessMode")
     def access_mode(self) -> _builtins.str:
-        """
-        The method by which Grafana will access the data source: `proxy` or `direct`.
-        """
         return pulumi.get(self, "access_mode")
 
     @_builtins.property
     @pulumi.getter(name="basicAuthEnabled")
     def basic_auth_enabled(self) -> _builtins.bool:
-        """
-        Whether to enable basic auth for the data source.
-        """
         return pulumi.get(self, "basic_auth_enabled")
 
     @_builtins.property
     @pulumi.getter(name="basicAuthUsername")
     def basic_auth_username(self) -> _builtins.str:
-        """
-        Basic auth username.
-        """
         return pulumi.get(self, "basic_auth_username")
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
     def database_name(self) -> _builtins.str:
-        """
-        (Required by some data source types) The name of the database to use on the selected data source server.
-        """
         return pulumi.get(self, "database_name")
 
     @_builtins.property
@@ -113,17 +101,11 @@ class GetDataSourceResult:
     @_builtins.property
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
-        """
-        Whether to set the data source as default. This should only be `true` to a single data source.
-        """
         return pulumi.get(self, "is_default")
 
     @_builtins.property
     @pulumi.getter(name="jsonDataEncoded")
     def json_data_encoded(self) -> _builtins.str:
-        """
-        Serialized JSON string containing the json data. This attribute can be used to pass configuration options to the data source. To figure out what options a datasource has available, see its docs or inspect the network data when saving it from the Grafana UI. Note that keys in this map are usually camelCased.
-        """
         return pulumi.get(self, "json_data_encoded")
 
     @_builtins.property
@@ -134,25 +116,16 @@ class GetDataSourceResult:
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
-        """
-        The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter(name="privateDataSourceConnectNetworkId")
     def private_data_source_connect_network_id(self) -> _builtins.str:
-        """
-        (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
-        """
         return pulumi.get(self, "private_data_source_connect_network_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        The data source type. Must be one of the supported data source keywords.
-        """
         return pulumi.get(self, "type")
 
     @_builtins.property
@@ -163,17 +136,11 @@ class GetDataSourceResult:
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
-        """
-        The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
-        """
         return pulumi.get(self, "url")
 
     @_builtins.property
     @pulumi.getter
     def username(self) -> _builtins.str:
-        """
-        (Required by some data source types) The username to use to authenticate to the data source.
-        """
         return pulumi.get(self, "username")
 
 
@@ -204,37 +171,7 @@ def get_data_source(name: Optional[_builtins.str] = None,
                     uid: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDataSourceResult:
     """
-    Get details about a Grafana Datasource querying by either name, uid or ID
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import json
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    prometheus = grafana.oss.DataSource("prometheus",
-        type="prometheus",
-        name="prometheus-ds-test",
-        uid="prometheus-ds-test-uid",
-        url="https://my-instance.com",
-        basic_auth_enabled=True,
-        basic_auth_username="username",
-        json_data_encoded=json.dumps({
-            "httpMethod": "POST",
-            "prometheusType": "Mimir",
-            "prometheusVersion": "2.4.0",
-        }),
-        secure_json_data_encoded=json.dumps({
-            "basicAuthPassword": "password",
-        }))
-    from_name = grafana.oss.get_data_source_output(name=prometheus.name)
-    from_uid = grafana.oss.get_data_source_output(uid=prometheus.uid)
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -263,37 +200,7 @@ def get_data_source_output(name: pulumi.Input[Optional[Optional[_builtins.str]]]
                            uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataSourceResult]:
     """
-    Get details about a Grafana Datasource querying by either name, uid or ID
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import json
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    prometheus = grafana.oss.DataSource("prometheus",
-        type="prometheus",
-        name="prometheus-ds-test",
-        uid="prometheus-ds-test-uid",
-        url="https://my-instance.com",
-        basic_auth_enabled=True,
-        basic_auth_username="username",
-        json_data_encoded=json.dumps({
-            "httpMethod": "POST",
-            "prometheusType": "Mimir",
-            "prometheusVersion": "2.4.0",
-        }),
-        secure_json_data_encoded=json.dumps({
-            "basicAuthPassword": "password",
-        }))
-    from_name = grafana.oss.get_data_source_output(name=prometheus.name)
-    from_uid = grafana.oss.get_data_source_output(uid=prometheus.uid)
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

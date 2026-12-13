@@ -9,52 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages limits for a k6 project.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			testProjectLimits, err := k6.NewProject(ctx, "test_project_limits", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Project Test Limits"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewProjectLimits(ctx, "test_limits", &k6.ProjectLimitsArgs{
-//				ProjectId:           testProjectLimits.ID(),
-//				VuhMaxPerMonth:      pulumi.Int(1000),
-//				VuMaxPerTest:        pulumi.Int(100),
-//				VuBrowserMaxPerTest: pulumi.Int(10),
-//				DurationMaxPerTest:  pulumi.Int(3600),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_k6_project_limits.name "{{ project_id }}"
-// ```
 type ProjectLimits struct {
 	pulumi.CustomResourceState
 

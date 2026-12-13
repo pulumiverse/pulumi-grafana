@@ -9,48 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// **Note:** This resource is available only with Grafana 9.1+.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := oss.NewServiceAccount(ctx, "admin", &oss.ServiceAccountArgs{
-//				Name:       pulumi.String("admin sa"),
-//				Role:       pulumi.String("Admin"),
-//				IsDisabled: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_service_account.name "{{ id }}"
-// terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
-// ```
 type ServiceAccount struct {
 	pulumi.CustomResourceState
 

@@ -4,31 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages limits for a k6 project.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const testProjectLimits = new grafana.k6.Project("test_project_limits", {name: "Terraform Project Test Limits"});
- * const testLimits = new grafana.k6.ProjectLimits("test_limits", {
- *     projectId: testProjectLimits.id,
- *     vuhMaxPerMonth: 1000,
- *     vuMaxPerTest: 100,
- *     vuBrowserMaxPerTest: 10,
- *     durationMaxPerTest: 3600,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_k6_project_limits.name "{{ project_id }}"
- * ```
- */
 export class ProjectLimits extends pulumi.CustomResource {
     /**
      * Get an existing ProjectLimits resource's state with the given name, ID, and optional extra

@@ -1,7 +1,7 @@
 template: external-bridged-provider
 provider: grafana
 organization: pulumiverse
-major-version: 2
+major-version: 3
 providerDefaultBranch: main
 upstreamProviderOrg: grafana
 publishRegistry: false

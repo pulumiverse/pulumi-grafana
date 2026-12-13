@@ -51,7 +51,7 @@ class ContactPointArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]] dingdings: A contact point that sends notifications to DingDing.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]] discords: A contact point that sends notifications as Discord messages
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]] emails: A contact point that sends notifications to an email address.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]] googlechats: A contact point that sends notifications to Google Chat.
@@ -154,7 +154,7 @@ class ContactPointArgs:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the contact point from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -460,7 +460,7 @@ class _ContactPointState:
 
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointAlertmanagerArgs']]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointDingdingArgs']]] dingdings: A contact point that sends notifications to DingDing.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointDiscordArgs']]] discords: A contact point that sends notifications as Discord messages
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointEmailArgs']]] emails: A contact point that sends notifications to an email address.
         :param pulumi.Input[Sequence[pulumi.Input['ContactPointGooglechatArgs']]] googlechats: A contact point that sends notifications to Google Chat.
@@ -563,7 +563,7 @@ class _ContactPointState:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the contact point from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -869,48 +869,13 @@ class ContactPoint(pulumi.CustomResource):
                  wecoms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ContactPointWecomArgs', 'ContactPointWecomArgsDict', 'outputs.ContactPointWecom']]]]] = None,
                  __props__=None):
         """
-        Manages Grafana Alerting contact points.
-
-        > **Deprecated:** use `alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_contact_point = grafana.alerting.ContactPoint("my_contact_point",
-            emails=[{
-                "addresses": [
-                    "one@company.org",
-                    "two@company.org",
-                ],
-                "message": "{{ len .Alerts.Firing }} firing.",
-                "subject": "{{ template \\"default.title\\" .}}",
-                "single_email": True,
-                "disable_resolve_message": False,
-            }],
-            name="My Contact Point")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_contact_point.name "{{ name }}"
-        terraform import grafana_contact_point.name "{{ orgID }}:{{ name }}"
-        ```
-
+        Create a ContactPoint resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]] dingdings: A contact point that sends notifications to DingDing.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]] discords: A contact point that sends notifications as Discord messages
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]] emails: A contact point that sends notifications to an email address.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]] googlechats: A contact point that sends notifications to Google Chat.
@@ -941,42 +906,7 @@ class ContactPoint(pulumi.CustomResource):
                  args: Optional[ContactPointArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Alerting contact points.
-
-        > **Deprecated:** use `alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_contact_point = grafana.alerting.ContactPoint("my_contact_point",
-            emails=[{
-                "addresses": [
-                    "one@company.org",
-                    "two@company.org",
-                ],
-                "message": "{{ len .Alerts.Firing }} firing.",
-                "subject": "{{ template \\"default.title\\" .}}",
-                "single_email": True,
-                "disable_resolve_message": False,
-            }],
-            name="My Contact Point")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_contact_point.name "{{ name }}"
-        terraform import grafana_contact_point.name "{{ orgID }}:{{ name }}"
-        ```
-
+        Create a ContactPoint resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ContactPointArgs args: The arguments to use to populate this resource's properties.
@@ -1098,7 +1028,7 @@ class ContactPoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointAlertmanagerArgs', 'ContactPointAlertmanagerArgsDict', 'outputs.ContactPointAlertmanager']]]] alertmanagers: A contact point that sends notifications to other Alertmanager instances.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDingdingArgs', 'ContactPointDingdingArgsDict', 'outputs.ContactPointDingding']]]] dingdings: A contact point that sends notifications to DingDing.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the contact point from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointDiscordArgs', 'ContactPointDiscordArgsDict', 'outputs.ContactPointDiscord']]]] discords: A contact point that sends notifications as Discord messages
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointEmailArgs', 'ContactPointEmailArgsDict', 'outputs.ContactPointEmail']]]] emails: A contact point that sends notifications to an email address.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContactPointGooglechatArgs', 'ContactPointGooglechatArgsDict', 'outputs.ContactPointGooglechat']]]] googlechats: A contact point that sends notifications to Google Chat.
@@ -1229,7 +1159,7 @@ class ContactPoint(pulumi.CustomResource):
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the contact point from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 

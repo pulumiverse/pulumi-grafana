@@ -9,56 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages service account tokens of a Grafana Cloud stack using the Cloud API
-// This can be used to bootstrap a management service account token for a new stack
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-//
-// Required access policy scopes:
-//
-// * stack-service-accounts:write
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			cloudSa, err := cloud.NewStackServiceAccount(ctx, "cloud_sa", &cloud.StackServiceAccountArgs{
-//				StackSlug:  pulumi.String("<your stack slug>"),
-//				Name:       pulumi.String("cloud service account"),
-//				Role:       pulumi.String("Admin"),
-//				IsDisabled: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			foo, err := cloud.NewStackServiceAccountToken(ctx, "foo", &cloud.StackServiceAccountTokenArgs{
-//				StackSlug:        pulumi.String("<your stack slug>"),
-//				Name:             pulumi.String("key_foo"),
-//				ServiceAccountId: cloudSa.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("serviceAccountTokenFooKey", foo.Key)
-//			return nil
-//		})
-//	}
-//
-// ```
 type StackServiceAccountToken struct {
 	pulumi.CustomResourceState
 

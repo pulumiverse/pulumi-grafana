@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 var _ = internal.GetEnvOrDefault
@@ -265,7 +265,7 @@ func (o PlaylistMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type PlaylistOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -283,7 +283,7 @@ type PlaylistOptionsInput interface {
 }
 
 type PlaylistOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -366,7 +366,7 @@ func (o PlaylistOptionsOutput) ToPlaylistOptionsPtrOutputWithContext(ctx context
 	}).(PlaylistOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o PlaylistOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PlaylistOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -400,7 +400,7 @@ func (o PlaylistOptionsPtrOutput) Elem() PlaylistOptionsOutput {
 	}).(PlaylistOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o PlaylistOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PlaylistOptions) *string {
 		if v == nil {
@@ -947,7 +947,7 @@ func (o ProvisioningConnectionMetadataPtrOutput) Version() pulumi.StringPtrOutpu
 }
 
 type ProvisioningConnectionOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -965,7 +965,7 @@ type ProvisioningConnectionOptionsInput interface {
 }
 
 type ProvisioningConnectionOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -1048,7 +1048,7 @@ func (o ProvisioningConnectionOptionsOutput) ToProvisioningConnectionOptionsPtrO
 	}).(ProvisioningConnectionOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o ProvisioningConnectionOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProvisioningConnectionOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -1082,7 +1082,7 @@ func (o ProvisioningConnectionOptionsPtrOutput) Elem() ProvisioningConnectionOpt
 	}).(ProvisioningConnectionOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o ProvisioningConnectionOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProvisioningConnectionOptions) *string {
 		if v == nil {
@@ -1887,7 +1887,7 @@ func (o ProvisioningRepositoryMetadataPtrOutput) Version() pulumi.StringPtrOutpu
 }
 
 type ProvisioningRepositoryOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -1905,7 +1905,7 @@ type ProvisioningRepositoryOptionsInput interface {
 }
 
 type ProvisioningRepositoryOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -1988,7 +1988,7 @@ func (o ProvisioningRepositoryOptionsOutput) ToProvisioningRepositoryOptionsPtrO
 	}).(ProvisioningRepositoryOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o ProvisioningRepositoryOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProvisioningRepositoryOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -2022,7 +2022,7 @@ func (o ProvisioningRepositoryOptionsPtrOutput) Elem() ProvisioningRepositoryOpt
 	}).(ProvisioningRepositoryOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o ProvisioningRepositoryOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ProvisioningRepositoryOptions) *string {
 		if v == nil {

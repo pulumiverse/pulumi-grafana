@@ -33,7 +33,7 @@ class RuleGroupArgs:
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder that the group belongs to.
         :param pulumi.Input[_builtins.int] interval_seconds: The interval, in seconds, at which all rules in the group are evaluated. If a group contains many rules, the rules are evaluated sequentially.
         :param pulumi.Input[Sequence[pulumi.Input['RuleGroupRuleArgs']]] rules: The rules within the group.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API.
         :param pulumi.Input[_builtins.str] name: The name of the rule group.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         """
@@ -87,7 +87,7 @@ class RuleGroupArgs:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the rule group from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -132,7 +132,7 @@ class _RuleGroupState:
         """
         Input properties used for looking up and filtering RuleGroup resources.
 
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder that the group belongs to.
         :param pulumi.Input[_builtins.int] interval_seconds: The interval, in seconds, at which all rules in the group are evaluated. If a group contains many rules, the rules are evaluated sequentially.
         :param pulumi.Input[_builtins.str] name: The name of the rule group.
@@ -156,7 +156,7 @@ class _RuleGroupState:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the rule group from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -239,116 +239,11 @@ class RuleGroup(pulumi.CustomResource):
                  rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuleGroupRuleArgs', 'RuleGroupRuleArgsDict', 'outputs.RuleGroupRule']]]]] = None,
                  __props__=None):
         """
-        Manages Grafana Alerting rule groups.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#alert-rules)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        rule_folder = grafana.oss.Folder("rule_folder", title="My Alert Rule Folder")
-        my_alert_rule = grafana.alerting.RuleGroup("my_alert_rule",
-            rules=[{
-                "datas": [
-                    {
-                        "relative_time_range": {
-                            "from_": 600,
-                            "to": 0,
-                        },
-                        "ref_id": "A",
-                        "query_type": "",
-                        "datasource_uid": "PD8C576611E62080A",
-                        "model": json.dumps({
-                            "hide": False,
-                            "intervalMs": 1000,
-                            "maxDataPoints": 43200,
-                            "refId": "A",
-                        }),
-                    },
-                    {
-                        "relative_time_range": {
-                            "from_": 0,
-                            "to": 0,
-                        },
-                        "ref_id": "B",
-                        "query_type": "",
-                        "datasource_uid": "-100",
-                        "model": \"\"\"{
-            \\"conditions\\": [
-                {
-                \\"evaluator\\": {
-                    \\"params\\": [
-                    3
-                    ],
-                    \\"type\\": \\"gt\\"
-                },
-                \\"operator\\": {
-                    \\"type\\": \\"and\\"
-                },
-                \\"query\\": {
-                    \\"params\\": [
-                    \\"A\\"
-                    ]
-                },
-                \\"reducer\\": {
-                    \\"params\\": [],
-                    \\"type\\": \\"last\\"
-                },
-                \\"type\\": \\"query\\"
-                }
-            ],
-            \\"datasource\\": {
-                \\"type\\": \\"__expr__\\",
-                \\"uid\\": \\"-100\\"
-            },
-            \\"hide\\": false,
-            \\"intervalMs\\": 1000,
-            \\"maxDataPoints\\": 43200,
-            \\"refId\\": \\"B\\",
-            \\"type\\": \\"classic_conditions\\"
-        }
-        \"\"\",
-                    },
-                ],
-                "name": "My Alert Rule 1",
-                "for_": "2m",
-                "condition": "B",
-                "no_data_state": "NoData",
-                "exec_err_state": "Alerting",
-                "annotations": {
-                    "a": "b",
-                    "c": "d",
-                },
-                "labels": {
-                    "e": "f",
-                    "g": "h",
-                },
-                "is_paused": False,
-            }],
-            name="My Rule Group",
-            folder_uid=rule_folder.uid,
-            interval_seconds=240,
-            org_id="1")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_rule_group.name "{{ folderUID }}:{{ title }}"
-        terraform import grafana_rule_group.name "{{ orgID }}:{{ folderUID }}:{{ title }}"
-        ```
-
+        Create a RuleGroup resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder that the group belongs to.
         :param pulumi.Input[_builtins.int] interval_seconds: The interval, in seconds, at which all rules in the group are evaluated. If a group contains many rules, the rules are evaluated sequentially.
         :param pulumi.Input[_builtins.str] name: The name of the rule group.
@@ -362,112 +257,7 @@ class RuleGroup(pulumi.CustomResource):
                  args: RuleGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Alerting rule groups.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#alert-rules)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        rule_folder = grafana.oss.Folder("rule_folder", title="My Alert Rule Folder")
-        my_alert_rule = grafana.alerting.RuleGroup("my_alert_rule",
-            rules=[{
-                "datas": [
-                    {
-                        "relative_time_range": {
-                            "from_": 600,
-                            "to": 0,
-                        },
-                        "ref_id": "A",
-                        "query_type": "",
-                        "datasource_uid": "PD8C576611E62080A",
-                        "model": json.dumps({
-                            "hide": False,
-                            "intervalMs": 1000,
-                            "maxDataPoints": 43200,
-                            "refId": "A",
-                        }),
-                    },
-                    {
-                        "relative_time_range": {
-                            "from_": 0,
-                            "to": 0,
-                        },
-                        "ref_id": "B",
-                        "query_type": "",
-                        "datasource_uid": "-100",
-                        "model": \"\"\"{
-            \\"conditions\\": [
-                {
-                \\"evaluator\\": {
-                    \\"params\\": [
-                    3
-                    ],
-                    \\"type\\": \\"gt\\"
-                },
-                \\"operator\\": {
-                    \\"type\\": \\"and\\"
-                },
-                \\"query\\": {
-                    \\"params\\": [
-                    \\"A\\"
-                    ]
-                },
-                \\"reducer\\": {
-                    \\"params\\": [],
-                    \\"type\\": \\"last\\"
-                },
-                \\"type\\": \\"query\\"
-                }
-            ],
-            \\"datasource\\": {
-                \\"type\\": \\"__expr__\\",
-                \\"uid\\": \\"-100\\"
-            },
-            \\"hide\\": false,
-            \\"intervalMs\\": 1000,
-            \\"maxDataPoints\\": 43200,
-            \\"refId\\": \\"B\\",
-            \\"type\\": \\"classic_conditions\\"
-        }
-        \"\"\",
-                    },
-                ],
-                "name": "My Alert Rule 1",
-                "for_": "2m",
-                "condition": "B",
-                "no_data_state": "NoData",
-                "exec_err_state": "Alerting",
-                "annotations": {
-                    "a": "b",
-                    "c": "d",
-                },
-                "labels": {
-                    "e": "f",
-                    "g": "h",
-                },
-                "is_paused": False,
-            }],
-            name="My Rule Group",
-            folder_uid=rule_folder.uid,
-            interval_seconds=240,
-            org_id="1")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_rule_group.name "{{ folderUID }}:{{ title }}"
-        terraform import grafana_rule_group.name "{{ orgID }}:{{ folderUID }}:{{ title }}"
-        ```
-
+        Create a RuleGroup resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param RuleGroupArgs args: The arguments to use to populate this resource's properties.
@@ -536,7 +326,7 @@ class RuleGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the rule group from other sources than Terraform or the Grafana API.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder that the group belongs to.
         :param pulumi.Input[_builtins.int] interval_seconds: The interval, in seconds, at which all rules in the group are evaluated. If a group contains many rules, the rules are evaluated sequentially.
         :param pulumi.Input[_builtins.str] name: The name of the rule group.
@@ -577,7 +367,7 @@ class RuleGroup(pulumi.CustomResource):
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the rule group from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 

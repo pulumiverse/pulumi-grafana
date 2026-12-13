@@ -6,24 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Fetches a list of teams from Grafana, optionally filtered by a search keyword.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const all = grafana.oss.getTeams({});
- * const dev = grafana.oss.getTeams({
- *     query: "dev",
- * });
- * ```
- */
 export function getTeams(args?: GetTeamsArgs, opts?: pulumi.InvokeOptions): Promise<GetTeamsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -37,13 +19,7 @@ export function getTeams(args?: GetTeamsArgs, opts?: pulumi.InvokeOptions): Prom
  * A collection of arguments for invoking getTeams.
  */
 export interface GetTeamsArgs {
-    /**
-     * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-     */
     orgId?: string;
-    /**
-     * A keyword to filter teams by name (substring match). If omitted, all teams are returned.
-     */
     query?: string;
 }
 
@@ -51,41 +27,11 @@ export interface GetTeamsArgs {
  * A collection of values returned by getTeams.
  */
 export interface GetTeamsResult {
-    /**
-     * The ID of this resource.
-     */
     readonly id: string;
-    /**
-     * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-     */
     readonly orgId: string;
-    /**
-     * A keyword to filter teams by name (substring match). If omitted, all teams are returned.
-     */
     readonly query?: string;
-    /**
-     * The list of matching Grafana teams.
-     */
     readonly teams: outputs.oss.GetTeamsTeam[];
 }
-/**
- * Fetches a list of teams from Grafana, optionally filtered by a search keyword.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const all = grafana.oss.getTeams({});
- * const dev = grafana.oss.getTeams({
- *     query: "dev",
- * });
- * ```
- */
 export function getTeamsOutput(args?: GetTeamsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTeamsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -99,12 +45,6 @@ export function getTeamsOutput(args?: GetTeamsOutputArgs, opts?: pulumi.InvokeOu
  * A collection of arguments for invoking getTeams.
  */
 export interface GetTeamsOutputArgs {
-    /**
-     * The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-     */
     orgId?: pulumi.Input<string | undefined>;
-    /**
-     * A keyword to filter teams by name (substring match). If omitted, all teams are returned.
-     */
     query?: pulumi.Input<string | undefined>;
 }

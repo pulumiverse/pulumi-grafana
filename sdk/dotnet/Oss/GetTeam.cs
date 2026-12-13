@@ -12,111 +12,12 @@ namespace Pulumiverse.Grafana.Oss
 {
     public static class GetTeam
     {
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.Team("test", new()
-        ///     {
-        ///         Preferences = new Grafana.Oss.Inputs.TeamPreferencesArgs
-        ///         {
-        ///             Theme = "dark",
-        ///             Timezone = "utc",
-        ///         },
-        ///         Name = "test-team",
-        ///         Email = "test-team-email@test.com",
-        ///     });
-        /// 
-        ///     var fromName = Grafana.Oss.GetTeam.Invoke(new()
-        ///     {
-        ///         Name = test.Name,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetTeamResult> InvokeAsync(GetTeamArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTeamResult>("grafana:oss/getTeam:getTeam", args ?? new GetTeamArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.Team("test", new()
-        ///     {
-        ///         Preferences = new Grafana.Oss.Inputs.TeamPreferencesArgs
-        ///         {
-        ///             Theme = "dark",
-        ///             Timezone = "utc",
-        ///         },
-        ///         Name = "test-team",
-        ///         Email = "test-team-email@test.com",
-        ///     });
-        /// 
-        ///     var fromName = Grafana.Oss.GetTeam.Invoke(new()
-        ///     {
-        ///         Name = test.Name,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetTeamResult> Invoke(GetTeamInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTeamResult>("grafana:oss/getTeam:getTeam", args ?? new GetTeamInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.Team("test", new()
-        ///     {
-        ///         Preferences = new Grafana.Oss.Inputs.TeamPreferencesArgs
-        ///         {
-        ///             Theme = "dark",
-        ///             Timezone = "utc",
-        ///         },
-        ///         Name = "test-team",
-        ///         Email = "test-team-email@test.com",
-        ///     });
-        /// 
-        ///     var fromName = Grafana.Oss.GetTeam.Invoke(new()
-        ///     {
-        ///         Name = test.Name,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetTeamResult> Invoke(GetTeamInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTeamResult>("grafana:oss/getTeam:getTeam", args ?? new GetTeamInvokeArgs(), options.WithDefaults());
     }
@@ -124,42 +25,25 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetTeamArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The name of the Grafana team.
-        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
-        /// <summary>
-        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-        /// </summary>
         [Input("orgId")]
         public string? OrgId { get; set; }
 
         [Input("preferences")]
         private List<Inputs.GetTeamPreferenceArgs>? _preferences;
-
-        /// <summary>
-        /// Team preferences.
-        /// </summary>
         public List<Inputs.GetTeamPreferenceArgs> Preferences
         {
             get => _preferences ?? (_preferences = new List<Inputs.GetTeamPreferenceArgs>());
             set => _preferences = value;
         }
 
-        /// <summary>
-        /// Whether to read the team sync settings. This is only available in Grafana Enterprise.
-        /// </summary>
         [Input("readTeamSync")]
         public bool? ReadTeamSync { get; set; }
 
         [Input("teamSyncs")]
         private List<Inputs.GetTeamTeamSyncArgs>? _teamSyncs;
-
-        /// <summary>
-        /// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
-        /// </summary>
         public List<Inputs.GetTeamTeamSyncArgs> TeamSyncs
         {
             get => _teamSyncs ?? (_teamSyncs = new List<Inputs.GetTeamTeamSyncArgs>());
@@ -174,42 +58,25 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetTeamInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The name of the Grafana team.
-        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
-        /// <summary>
-        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-        /// </summary>
         [Input("orgId")]
         public Input<string>? OrgId { get; set; }
 
         [Input("preferences")]
         private InputList<Inputs.GetTeamPreferenceInputArgs>? _preferences;
-
-        /// <summary>
-        /// Team preferences.
-        /// </summary>
         public InputList<Inputs.GetTeamPreferenceInputArgs> Preferences
         {
             get => _preferences ?? (_preferences = new InputList<Inputs.GetTeamPreferenceInputArgs>());
             set => _preferences = value;
         }
 
-        /// <summary>
-        /// Whether to read the team sync settings. This is only available in Grafana Enterprise.
-        /// </summary>
         [Input("readTeamSync")]
         public Input<bool>? ReadTeamSync { get; set; }
 
         [Input("teamSyncs")]
         private InputList<Inputs.GetTeamTeamSyncInputArgs>? _teamSyncs;
-
-        /// <summary>
-        /// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
-        /// </summary>
         public InputList<Inputs.GetTeamTeamSyncInputArgs> TeamSyncs
         {
             get => _teamSyncs ?? (_teamSyncs = new InputList<Inputs.GetTeamTeamSyncInputArgs>());
@@ -226,49 +93,16 @@ namespace Pulumiverse.Grafana.Oss
     [OutputType]
     public sealed class GetTeamResult
     {
-        /// <summary>
-        /// A set of email addresses corresponding to users who are administrators of the team.
-        /// </summary>
         public readonly ImmutableArray<string> Admins;
-        /// <summary>
-        /// An email address for the team.
-        /// </summary>
         public readonly string Email;
-        /// <summary>
-        /// The ID of this resource.
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// A set of email addresses corresponding to users who are ordinary members of the team.
-        /// </summary>
         public readonly ImmutableArray<string> Members;
-        /// <summary>
-        /// The name of the Grafana team.
-        /// </summary>
         public readonly string Name;
-        /// <summary>
-        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-        /// </summary>
         public readonly string OrgId;
-        /// <summary>
-        /// Team preferences.
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetTeamPreferenceResult> Preferences;
-        /// <summary>
-        /// Whether to read the team sync settings. This is only available in Grafana Enterprise.
-        /// </summary>
         public readonly bool? ReadTeamSync;
-        /// <summary>
-        /// The team id assigned to this team by Grafana.
-        /// </summary>
         public readonly int TeamId;
-        /// <summary>
-        /// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetTeamTeamSyncResult> TeamSyncs;
-        /// <summary>
-        /// The team uid assigned to this team by Grafana.
-        /// </summary>
         public readonly string TeamUid;
 
         [OutputConstructor]

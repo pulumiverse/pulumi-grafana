@@ -8,126 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Datasource for retrieving all dashboards. Specify list of folder IDs to search in for dashboards.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-// * [Dashboard HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi-std/sdk/v2/go/std"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// test, err := oss.NewOrganization(ctx, "test", &oss.OrganizationArgs{
-// Name: pulumi.String("testing dashboards data source"),
-// })
-// if err != nil {
-// return err
-// }
-// dataSourceDashboards, err := oss.NewFolder(ctx, "data_source_dashboards", &oss.FolderArgs{
-// OrgId: test.ID(),
-// Title: pulumi.String("test folder data_source_dashboards"),
-// })
-// if err != nil {
-// return err
-// }
-// tmpJSON0, err := json.Marshal(map[string]interface{}{
-// "uid": "data-source-dashboards-1",
-// "title": "data_source_dashboards 1",
-// "tags": []string{
-// "dev",
-// },
-// })
-// if err != nil {
-// return err
-// }
-// json0 := string(tmpJSON0)
-// dataSourceDashboards1, err := oss.NewDashboard(ctx, "data_source_dashboards1", &oss.DashboardArgs{
-// OrgId: test.ID(),
-// Folder: dataSourceDashboards.ID(),
-// ConfigJson: pulumi.String(json0),
-// })
-// if err != nil {
-// return err
-// }
-// tmpJSON1, err := json.Marshal(map[string]interface{}{
-// "uid": "data-source-dashboards-2",
-// "title": "data_source_dashboards 2",
-// "tags": []string{
-// "prod",
-// },
-// })
-// if err != nil {
-// return err
-// }
-// json1 := string(tmpJSON1)
-// _, err = oss.NewDashboard(ctx, "data_source_dashboards2", &oss.DashboardArgs{
-// OrgId: test.ID(),
-// ConfigJson: pulumi.String(json1),
-// })
-// if err != nil {
-// return err
-// }
-// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
-// OrgId: test.ID(),
-// Tags: pulumi.StringArray(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
-// Input: dataSourceDashboards1.ConfigJson,
-// }, nil).ApplyT(func(invoke std.JsondecodeResult) (*interface{}, error) {
-// val := invoke.Result.Tags
-// return &val, nil
-// }).(pulumi.Interface{}PtrOutput)),
-// }, nil);
-// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
-// OrgId: test.ID(),
-// FolderUids: pulumi.StringArray{
-// dataSourceDashboards1.Folder,
-// },
-// }, nil);
-// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
-// OrgId: test.ID(),
-// FolderUids: pulumi.StringArray{
-// dataSourceDashboards1.Folder,
-// },
-// Tags: pulumi.StringArray(std.JsondecodeOutput(ctx, std.JsondecodeOutputArgs{
-// Input: dataSourceDashboards1.ConfigJson,
-// }, nil).ApplyT(func(invoke std.JsondecodeResult) (*interface{}, error) {
-// val := invoke.Result.Tags
-// return &val, nil
-// }).(pulumi.Interface{}PtrOutput)),
-// }, nil);
-// // use depends_on to wait for dashboard resource to be created before searching
-// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
-// OrgId: test.ID(),
-// }, nil);
-// // get only one result
-// _ = oss.GetDashboardsOutput(ctx, oss.GetDashboardsOutputArgs{
-// OrgId: test.ID(),
-// Limit: pulumi.Int(1),
-// }, nil);
-// // The dashboards are not in the default org so this should return an empty list
-// _, err = oss.GetDashboards(ctx, &oss.GetDashboardsArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// ```
 func GetDashboards(ctx *pulumi.Context, args *GetDashboardsArgs, opts ...pulumi.InvokeOption) (*GetDashboardsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDashboardsResult
@@ -140,29 +23,21 @@ func GetDashboards(ctx *pulumi.Context, args *GetDashboardsArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getDashboards.
 type GetDashboardsArgs struct {
-	// UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
 	FolderUids []string `pulumi:"folderUids"`
-	// Maximum number of dashboard search results to return. Defaults to `5000`.
-	Limit *int `pulumi:"limit"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-	OrgId *string `pulumi:"orgId"`
-	// List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
-	Tags []string `pulumi:"tags"`
+	Limit      *int     `pulumi:"limit"`
+	OrgId      *string  `pulumi:"orgId"`
+	Tags       []string `pulumi:"tags"`
 }
 
 // A collection of values returned by getDashboards.
 type GetDashboardsResult struct {
 	Dashboards []GetDashboardsDashboard `pulumi:"dashboards"`
-	// UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
-	FolderUids []string `pulumi:"folderUids"`
+	FolderUids []string                 `pulumi:"folderUids"`
 	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
-	// Maximum number of dashboard search results to return. Defaults to `5000`.
-	Limit *int `pulumi:"limit"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-	OrgId *string `pulumi:"orgId"`
-	// List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
-	Tags []string `pulumi:"tags"`
+	Id    string   `pulumi:"id"`
+	Limit *int     `pulumi:"limit"`
+	OrgId *string  `pulumi:"orgId"`
+	Tags  []string `pulumi:"tags"`
 }
 
 func GetDashboardsOutput(ctx *pulumi.Context, args GetDashboardsOutputArgs, opts ...pulumi.InvokeOption) GetDashboardsResultOutput {
@@ -172,14 +47,10 @@ func GetDashboardsOutput(ctx *pulumi.Context, args GetDashboardsOutputArgs, opts
 
 // A collection of arguments for invoking getDashboards.
 type GetDashboardsOutputArgs struct {
-	// UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
 	FolderUids pulumi.StringArrayInput `pulumi:"folderUids"`
-	// Maximum number of dashboard search results to return. Defaults to `5000`.
-	Limit pulumi.IntPtrInput `pulumi:"limit"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
-	// List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
-	Tags pulumi.StringArrayInput `pulumi:"tags"`
+	Limit      pulumi.IntPtrInput      `pulumi:"limit"`
+	OrgId      pulumi.StringPtrInput   `pulumi:"orgId"`
+	Tags       pulumi.StringArrayInput `pulumi:"tags"`
 }
 
 func (GetDashboardsOutputArgs) ElementType() reflect.Type {
@@ -205,7 +76,6 @@ func (o GetDashboardsResultOutput) Dashboards() GetDashboardsDashboardArrayOutpu
 	return o.ApplyT(func(v GetDashboardsResult) []GetDashboardsDashboard { return v.Dashboards }).(GetDashboardsDashboardArrayOutput)
 }
 
-// UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
 func (o GetDashboardsResultOutput) FolderUids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardsResult) []string { return v.FolderUids }).(pulumi.StringArrayOutput)
 }
@@ -215,17 +85,14 @@ func (o GetDashboardsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDashboardsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Maximum number of dashboard search results to return. Defaults to `5000`.
 func (o GetDashboardsResultOutput) Limit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDashboardsResult) *int { return v.Limit }).(pulumi.IntPtrOutput)
 }
 
-// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 func (o GetDashboardsResultOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDashboardsResult) *string { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
-// List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
 func (o GetDashboardsResultOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDashboardsResult) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }

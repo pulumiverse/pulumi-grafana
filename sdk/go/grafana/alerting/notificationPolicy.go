@@ -9,166 +9,15 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Sets the global notification policy for Grafana.
-//
-// > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
-//
-// * Official documentation
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
-//
-// This resource requires Grafana 9.1.0 or later.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			aContactPoint, err := alerting.NewContactPoint(ctx, "a_contact_point", &alerting.ContactPointArgs{
-//				Emails: alerting.ContactPointEmailArray{
-//					&alerting.ContactPointEmailArgs{
-//						Addresses: pulumi.StringArray{
-//							pulumi.String("one@company.org"),
-//							pulumi.String("two@company.org"),
-//						},
-//						Message: pulumi.String("{{ len .Alerts.Firing }} firing."),
-//					},
-//				},
-//				Name: pulumi.String("A Contact Point"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			aMuteTiming, err := alerting.NewMuteTiming(ctx, "a_mute_timing", &alerting.MuteTimingArgs{
-//				Intervals: alerting.MuteTimingIntervalArray{
-//					&alerting.MuteTimingIntervalArgs{
-//						Weekdays: pulumi.StringArray{
-//							pulumi.String("monday"),
-//						},
-//					},
-//				},
-//				Name: pulumi.String("Some Mute Timing"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			workingHours, err := alerting.NewMuteTiming(ctx, "working_hours", &alerting.MuteTimingArgs{
-//				Intervals: alerting.MuteTimingIntervalArray{
-//					&alerting.MuteTimingIntervalArgs{
-//						Times: alerting.MuteTimingIntervalTimeArray{
-//							&alerting.MuteTimingIntervalTimeArgs{
-//								Start: pulumi.String("09:00"),
-//								End:   pulumi.String("18:00"),
-//							},
-//						},
-//					},
-//				},
-//				Name: pulumi.String("Working Hours"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = alerting.NewNotificationPolicy(ctx, "my_notification_policy", &alerting.NotificationPolicyArgs{
-//				Policies: alerting.NotificationPolicyPolicyArray{
-//					&alerting.NotificationPolicyPolicyArgs{
-//						Matchers: alerting.NotificationPolicyPolicyMatcherArray{
-//							&alerting.NotificationPolicyPolicyMatcherArgs{
-//								Label: pulumi.String("mylabel"),
-//								Match: pulumi.String("="),
-//								Value: pulumi.String("myvalue"),
-//							},
-//							&alerting.NotificationPolicyPolicyMatcherArgs{
-//								Label: pulumi.String("alertname"),
-//								Match: pulumi.String("="),
-//								Value: pulumi.String("CPU Usage"),
-//							},
-//							&alerting.NotificationPolicyPolicyMatcherArgs{
-//								Label: pulumi.String("Name"),
-//								Match: pulumi.String("=~"),
-//								Value: pulumi.String("host.*|host-b.*"),
-//							},
-//						},
-//						Policies: alerting.NotificationPolicyPolicyPolicyArray{
-//							&alerting.NotificationPolicyPolicyPolicyArgs{
-//								Matchers: alerting.NotificationPolicyPolicyPolicyMatcherArray{
-//									&alerting.NotificationPolicyPolicyPolicyMatcherArgs{
-//										Label: pulumi.String("sublabel"),
-//										Match: pulumi.String("="),
-//										Value: pulumi.String("subvalue"),
-//									},
-//								},
-//								ContactPoint: aContactPoint.Name,
-//								GroupBies: pulumi.StringArray{
-//									pulumi.String("..."),
-//								},
-//							},
-//						},
-//						ContactPoint: aContactPoint.Name,
-//						Continue:     pulumi.Bool(true),
-//						MuteTimings: pulumi.StringArray{
-//							aMuteTiming.Name,
-//						},
-//						ActiveTimings: pulumi.StringArray{
-//							workingHours.Name,
-//						},
-//						GroupWait:      pulumi.String("45s"),
-//						GroupInterval:  pulumi.String("6m"),
-//						RepeatInterval: pulumi.String("3h"),
-//					},
-//					&alerting.NotificationPolicyPolicyArgs{
-//						Matchers: alerting.NotificationPolicyPolicyMatcherArray{
-//							&alerting.NotificationPolicyPolicyMatcherArgs{
-//								Label: pulumi.String("anotherlabel"),
-//								Match: pulumi.String("=~"),
-//								Value: pulumi.String("another value.*"),
-//							},
-//						},
-//						ContactPoint: aContactPoint.Name,
-//						GroupBies: pulumi.StringArray{
-//							pulumi.String("..."),
-//						},
-//					},
-//				},
-//				GroupBies: pulumi.StringArray{
-//					pulumi.String("..."),
-//				},
-//				ContactPoint:   aContactPoint.Name,
-//				GroupWait:      pulumi.String("45s"),
-//				GroupInterval:  pulumi.String("6m"),
-//				RepeatInterval: pulumi.String("3h"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_notification_policy.name "{{ anyString }}"
-// terraform import grafana_notification_policy.name "{{ orgID }}:{{ anyString }}"
-// ```
 type NotificationPolicy struct {
 	pulumi.CustomResourceState
 
 	// The default contact point to route all unmatched notifications to.
 	ContactPoint pulumi.StringOutput `pulumi:"contactPoint"`
-	// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrOutput `pulumi:"disableProvenance"`
 	// A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
 	GroupBies pulumi.StringArrayOutput `pulumi:"groupBies"`
@@ -228,7 +77,7 @@ func GetNotificationPolicy(ctx *pulumi.Context,
 type notificationPolicyState struct {
 	// The default contact point to route all unmatched notifications to.
 	ContactPoint *string `pulumi:"contactPoint"`
-	// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
 	GroupBies []string `pulumi:"groupBies"`
@@ -247,7 +96,7 @@ type notificationPolicyState struct {
 type NotificationPolicyState struct {
 	// The default contact point to route all unmatched notifications to.
 	ContactPoint pulumi.StringPtrInput
-	// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
 	GroupBies pulumi.StringArrayInput
@@ -276,7 +125,7 @@ func NotificationPolicyExists(ctx *pulumi.Context,
 type notificationPolicyArgs struct {
 	// The default contact point to route all unmatched notifications to.
 	ContactPoint string `pulumi:"contactPoint"`
-	// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
 	GroupBies []string `pulumi:"groupBies"`
@@ -296,7 +145,7 @@ type notificationPolicyArgs struct {
 type NotificationPolicyArgs struct {
 	// The default contact point to route all unmatched notifications to.
 	ContactPoint pulumi.StringInput
-	// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
 	GroupBies pulumi.StringArrayInput
@@ -404,7 +253,7 @@ func (o NotificationPolicyOutput) ContactPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *NotificationPolicy) pulumi.StringOutput { return v.ContactPoint }).(pulumi.StringOutput)
 }
 
-// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
 func (o NotificationPolicyOutput) DisableProvenance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NotificationPolicy) pulumi.BoolPtrOutput { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }

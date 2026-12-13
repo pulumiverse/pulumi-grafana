@@ -12,75 +12,12 @@ namespace Pulumiverse.Grafana.OnCall
 {
     public static class GetOutgoingWebhook
     {
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleOutgoingWebhook = Grafana.OnCall.GetOutgoingWebhook.Invoke(new()
-        ///     {
-        ///         Name = "example_outgoing_webhook",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetOutgoingWebhookResult> InvokeAsync(GetOutgoingWebhookArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOutgoingWebhookResult>("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", args ?? new GetOutgoingWebhookArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleOutgoingWebhook = Grafana.OnCall.GetOutgoingWebhook.Invoke(new()
-        ///     {
-        ///         Name = "example_outgoing_webhook",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetOutgoingWebhookResult> Invoke(GetOutgoingWebhookInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetOutgoingWebhookResult>("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", args ?? new GetOutgoingWebhookInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleOutgoingWebhook = Grafana.OnCall.GetOutgoingWebhook.Invoke(new()
-        ///     {
-        ///         Name = "example_outgoing_webhook",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetOutgoingWebhookResult> Invoke(GetOutgoingWebhookInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetOutgoingWebhookResult>("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", args ?? new GetOutgoingWebhookInvokeArgs(), options.WithDefaults());
     }
@@ -88,9 +25,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetOutgoingWebhookArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The outgoing webhook name.
-        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
@@ -102,9 +36,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetOutgoingWebhookInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The outgoing webhook name.
-        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
@@ -122,9 +53,6 @@ namespace Pulumiverse.Grafana.OnCall
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// The outgoing webhook name.
-        /// </summary>
         public readonly string Name;
 
         [OutputConstructor]

@@ -4,30 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Assistant rule that is injected into the assistant system prompt.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.assistant.Rule("example", {
- *     name: "Prefer RED metrics",
- *     ruleContent: "When summarizing service health, prefer RED metrics.",
- *     scope: "tenant",
- *     priority: 10,
- *     applications: ["assistant"],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_assistant_rule.name "{{ id }}"
- * ```
- */
 export class Rule extends pulumi.CustomResource {
     /**
      * Get an existing Rule resource's state with the given name, ID, and optional extra

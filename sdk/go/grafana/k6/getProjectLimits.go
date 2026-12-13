@@ -8,49 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Retrieves a k6 project limits.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			testProjectLimits, err := k6.NewProject(ctx, "test_project_limits", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Project Test Limits"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewProjectLimits(ctx, "test_limits", &k6.ProjectLimitsArgs{
-//				ProjectId:           testProjectLimits.ID(),
-//				VuhMaxPerMonth:      pulumi.Int(10000),
-//				VuMaxPerTest:        pulumi.Int(10000),
-//				VuBrowserMaxPerTest: pulumi.Int(1000),
-//				DurationMaxPerTest:  pulumi.Int(3600),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_ = k6.LookupProjectLimitsOutput(ctx, k6.GetProjectLimitsOutputArgs{
-//				ProjectId: testProjectLimits.ID(),
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupProjectLimits(ctx *pulumi.Context, args *LookupProjectLimitsArgs, opts ...pulumi.InvokeOption) (*LookupProjectLimitsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProjectLimitsResult
@@ -63,24 +23,17 @@ func LookupProjectLimits(ctx *pulumi.Context, args *LookupProjectLimitsArgs, opt
 
 // A collection of arguments for invoking getProjectLimits.
 type LookupProjectLimitsArgs struct {
-	// The identifier of the project to get limits for.
 	ProjectId string `pulumi:"projectId"`
 }
 
 // A collection of values returned by getProjectLimits.
 type LookupProjectLimitsResult struct {
-	// Maximum duration of a test in seconds.
-	DurationMaxPerTest int `pulumi:"durationMaxPerTest"`
-	// The identifier of the project limits. This is set to the same as the project_id.
-	Id string `pulumi:"id"`
-	// The identifier of the project to get limits for.
-	ProjectId string `pulumi:"projectId"`
-	// Maximum number of concurrent browser virtual users (VUs) used in one test.
-	VuBrowserMaxPerTest int `pulumi:"vuBrowserMaxPerTest"`
-	// Maximum number of concurrent virtual users (VUs) used in one test.
-	VuMaxPerTest int `pulumi:"vuMaxPerTest"`
-	// Maximum amount of virtual user hours (VU/h) used per one calendar month.
-	VuhMaxPerMonth int `pulumi:"vuhMaxPerMonth"`
+	DurationMaxPerTest  int    `pulumi:"durationMaxPerTest"`
+	Id                  string `pulumi:"id"`
+	ProjectId           string `pulumi:"projectId"`
+	VuBrowserMaxPerTest int    `pulumi:"vuBrowserMaxPerTest"`
+	VuMaxPerTest        int    `pulumi:"vuMaxPerTest"`
+	VuhMaxPerMonth      int    `pulumi:"vuhMaxPerMonth"`
 }
 
 func LookupProjectLimitsOutput(ctx *pulumi.Context, args LookupProjectLimitsOutputArgs, opts ...pulumi.InvokeOption) LookupProjectLimitsResultOutput {
@@ -90,7 +43,6 @@ func LookupProjectLimitsOutput(ctx *pulumi.Context, args LookupProjectLimitsOutp
 
 // A collection of arguments for invoking getProjectLimits.
 type LookupProjectLimitsOutputArgs struct {
-	// The identifier of the project to get limits for.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 }
 
@@ -113,32 +65,26 @@ func (o LookupProjectLimitsResultOutput) ToLookupProjectLimitsResultOutputWithCo
 	return o
 }
 
-// Maximum duration of a test in seconds.
 func (o LookupProjectLimitsResultOutput) DurationMaxPerTest() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) int { return v.DurationMaxPerTest }).(pulumi.IntOutput)
 }
 
-// The identifier of the project limits. This is set to the same as the project_id.
 func (o LookupProjectLimitsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The identifier of the project to get limits for.
 func (o LookupProjectLimitsResultOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) string { return v.ProjectId }).(pulumi.StringOutput)
 }
 
-// Maximum number of concurrent browser virtual users (VUs) used in one test.
 func (o LookupProjectLimitsResultOutput) VuBrowserMaxPerTest() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) int { return v.VuBrowserMaxPerTest }).(pulumi.IntOutput)
 }
 
-// Maximum number of concurrent virtual users (VUs) used in one test.
 func (o LookupProjectLimitsResultOutput) VuMaxPerTest() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) int { return v.VuMaxPerTest }).(pulumi.IntOutput)
 }
 
-// Maximum amount of virtual user hours (VU/h) used per one calendar month.
 func (o LookupProjectLimitsResultOutput) VuhMaxPerMonth() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupProjectLimitsResult) int { return v.VuhMaxPerMonth }).(pulumi.IntOutput)
 }

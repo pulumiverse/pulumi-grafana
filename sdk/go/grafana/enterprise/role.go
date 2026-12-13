@@ -8,63 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// **Note:** This resource is available only with Grafana Enterprise 8.+.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/enterprise"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := enterprise.NewRole(ctx, "super_user", &enterprise.RoleArgs{
-//				Permissions: enterprise.RolePermissionArray{
-//					&enterprise.RolePermissionArgs{
-//						Action: pulumi.String("org.users:add"),
-//						Scope:  pulumi.String("users:*"),
-//					},
-//					&enterprise.RolePermissionArgs{
-//						Action: pulumi.String("org.users:write"),
-//						Scope:  pulumi.String("users:*"),
-//					},
-//					&enterprise.RolePermissionArgs{
-//						Action: pulumi.String("org.users:read"),
-//						Scope:  pulumi.String("users:*"),
-//					},
-//				},
-//				Name:        pulumi.String("Super User"),
-//				Description: pulumi.String("My Super User description"),
-//				Uid:         pulumi.String("superuseruid"),
-//				Global:      pulumi.Bool(true),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_role.name "{{ uid }}"
-// terraform import grafana_role.name "{{ orgID }}:{{ uid }}"
-// ```
 type Role struct {
 	pulumi.CustomResourceState
 
@@ -76,11 +22,11 @@ type Role struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Display name of the role. Available with Grafana 8.5+.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
-	// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+	// Boolean to state whether the role is available across all organizations or not.
 	Global pulumi.BoolPtrOutput `pulumi:"global"`
 	// Group of the role. Available with Grafana 8.5+.
 	Group pulumi.StringPtrOutput `pulumi:"group"`
-	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 	Hidden pulumi.BoolPtrOutput `pulumi:"hidden"`
 	// Name of the role
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -140,11 +86,11 @@ type roleState struct {
 	Description *string `pulumi:"description"`
 	// Display name of the role. Available with Grafana 8.5+.
 	DisplayName *string `pulumi:"displayName"`
-	// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+	// Boolean to state whether the role is available across all organizations or not.
 	Global *bool `pulumi:"global"`
 	// Group of the role. Available with Grafana 8.5+.
 	Group *string `pulumi:"group"`
-	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 	Hidden *bool `pulumi:"hidden"`
 	// Name of the role
 	Name *string `pulumi:"name"`
@@ -169,11 +115,11 @@ type RoleState struct {
 	Description pulumi.StringPtrInput
 	// Display name of the role. Available with Grafana 8.5+.
 	DisplayName pulumi.StringPtrInput
-	// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+	// Boolean to state whether the role is available across all organizations or not.
 	Global pulumi.BoolPtrInput
 	// Group of the role. Available with Grafana 8.5+.
 	Group pulumi.StringPtrInput
-	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 	Hidden pulumi.BoolPtrInput
 	// Name of the role
 	Name pulumi.StringPtrInput
@@ -208,11 +154,11 @@ type roleArgs struct {
 	Description *string `pulumi:"description"`
 	// Display name of the role. Available with Grafana 8.5+.
 	DisplayName *string `pulumi:"displayName"`
-	// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+	// Boolean to state whether the role is available across all organizations or not.
 	Global *bool `pulumi:"global"`
 	// Group of the role. Available with Grafana 8.5+.
 	Group *string `pulumi:"group"`
-	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 	Hidden *bool `pulumi:"hidden"`
 	// Name of the role
 	Name *string `pulumi:"name"`
@@ -238,11 +184,11 @@ type RoleArgs struct {
 	Description pulumi.StringPtrInput
 	// Display name of the role. Available with Grafana 8.5+.
 	DisplayName pulumi.StringPtrInput
-	// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+	// Boolean to state whether the role is available across all organizations or not.
 	Global pulumi.BoolPtrInput
 	// Group of the role. Available with Grafana 8.5+.
 	Group pulumi.StringPtrInput
-	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+	// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 	Hidden pulumi.BoolPtrInput
 	// Name of the role
 	Name pulumi.StringPtrInput
@@ -362,7 +308,7 @@ func (o RoleOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringPtrOutput { return v.DisplayName }).(pulumi.StringPtrOutput)
 }
 
-// Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+// Boolean to state whether the role is available across all organizations or not.
 func (o RoleOutput) Global() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.BoolPtrOutput { return v.Global }).(pulumi.BoolPtrOutput)
 }
@@ -372,7 +318,7 @@ func (o RoleOutput) Group() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringPtrOutput { return v.Group }).(pulumi.StringPtrOutput)
 }
 
-// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
 func (o RoleOutput) Hidden() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.BoolPtrOutput { return v.Hidden }).(pulumi.BoolPtrOutput)
 }

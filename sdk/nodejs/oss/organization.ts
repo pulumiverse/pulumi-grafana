@@ -4,43 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
- *
- * This resource represents an instance-scoped resource and uses Grafana's admin APIs.
- * It does not work with API tokens or service accounts which are org-scoped.
- * You must use basic auth.
- * This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.Organization("test", {
- *     name: "Test Organization",
- *     adminUser: "admin",
- *     createUsers: true,
- *     admins: ["admin@example.com"],
- *     editors: [
- *         "editor-01@example.com",
- *         "editor-02@example.com",
- *     ],
- *     viewers: [
- *         "viewer-01@example.com",
- *         "viewer-02@example.com",
- *     ],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_organization.name "{{ id }}"
- * ```
- */
 export class Organization extends pulumi.CustomResource {
     /**
      * Get an existing Organization resource's state with the given name, ID, and optional extra
@@ -86,7 +49,6 @@ export class Organization extends pulumi.CustomResource {
      * Grafana adds the default admin user to all organizations automatically upon
      * creation, and this parameter keeps Terraform from removing it from
      * organizations.
-     * Defaults to `admin`.
      */
     declare public readonly adminUser: pulumi.Output<string | undefined>;
     /**
@@ -102,7 +64,6 @@ export class Organization extends pulumi.CustomResource {
      * and email set to the email of the user, and a random password. Setting this
      * option to false will cause an error to be thrown for any users that do not
      * already exist in Grafana.
-     * Defaults to `true`.
      */
     declare public readonly createUsers: pulumi.Output<boolean | undefined>;
     /**
@@ -181,7 +142,6 @@ export interface OrganizationState {
      * Grafana adds the default admin user to all organizations automatically upon
      * creation, and this parameter keeps Terraform from removing it from
      * organizations.
-     * Defaults to `admin`.
      */
     adminUser?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +157,6 @@ export interface OrganizationState {
      * and email set to the email of the user, and a random password. Setting this
      * option to false will cause an error to be thrown for any users that do not
      * already exist in Grafana.
-     * Defaults to `true`.
      */
     createUsers?: pulumi.Input<boolean | undefined>;
     /**
@@ -238,7 +197,6 @@ export interface OrganizationArgs {
      * Grafana adds the default admin user to all organizations automatically upon
      * creation, and this parameter keeps Terraform from removing it from
      * organizations.
-     * Defaults to `admin`.
      */
     adminUser?: pulumi.Input<string | undefined>;
     /**
@@ -254,7 +212,6 @@ export interface OrganizationArgs {
      * and email set to the email of the user, and a random password. Setting this
      * option to false will cause an error to be thrown for any users that do not
      * already exist in Grafana.
-     * Defaults to `true`.
      */
     createUsers?: pulumi.Input<boolean | undefined>;
     /**

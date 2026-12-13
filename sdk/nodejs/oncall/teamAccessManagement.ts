@@ -4,37 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages the Team Access Management setting of a Grafana OnCall team.
- *
- * Destroying this resource resets the team's setting to the OnCall default (resources visible to all users).
- *
- * * [Official documentation](https://grafana.com/docs/oncall/latest/set-up/manage-access/teams/)
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/teams/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const exampleTeam = new grafana.oss.Team("example", {name: "Example team"});
- * const example = grafana.oncall.getTeamOutput({
- *     name: exampleTeam.name,
- * });
- * // Restrict the team's OnCall resources to team members and admins
- * const exampleTeamAccessManagement = new grafana.oncall.TeamAccessManagement("example", {
- *     teamId: example.id,
- *     isSharingResourcesToAll: false,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_oncall_team_access_management.name "{{ id }}"
- * ```
- */
 export class TeamAccessManagement extends pulumi.CustomResource {
     /**
      * Get an existing TeamAccessManagement resource's state with the given name, ID, and optional extra

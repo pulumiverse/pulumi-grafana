@@ -8,61 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
-//
-// This resource represents an instance-scoped resource and uses Grafana's admin APIs.
-// It does not work with API tokens or service accounts which are org-scoped.
-// You must use basic auth.
-// This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := oss.NewOrganization(ctx, "test", &oss.OrganizationArgs{
-//				Name:        pulumi.String("Test Organization"),
-//				AdminUser:   pulumi.String("admin"),
-//				CreateUsers: pulumi.Bool(true),
-//				Admins: pulumi.StringArray{
-//					pulumi.String("admin@example.com"),
-//				},
-//				Editors: pulumi.StringArray{
-//					pulumi.String("editor-01@example.com"),
-//					pulumi.String("editor-02@example.com"),
-//				},
-//				Viewers: pulumi.StringArray{
-//					pulumi.String("viewer-01@example.com"),
-//					pulumi.String("viewer-02@example.com"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_organization.name "{{ id }}"
-// ```
 type Organization struct {
 	pulumi.CustomResourceState
 
@@ -71,7 +19,6 @@ type Organization struct {
 	// Grafana adds the default admin user to all organizations automatically upon
 	// creation, and this parameter keeps Terraform from removing it from
 	// organizations.
-	// Defaults to `admin`.
 	AdminUser pulumi.StringPtrOutput `pulumi:"adminUser"`
 	// A list of email addresses corresponding to users who should be given admin
 	// access to the organization. Note: users specified here must already exist in
@@ -83,7 +30,6 @@ type Organization struct {
 	// and email set to the email of the user, and a random password. Setting this
 	// option to false will cause an error to be thrown for any users that do not
 	// already exist in Grafana.
-	// Defaults to `true`.
 	CreateUsers pulumi.BoolPtrOutput `pulumi:"createUsers"`
 	// A list of email addresses corresponding to users who should be given editor
 	// access to the organization. Note: users specified here must already exist in
@@ -144,7 +90,6 @@ type organizationState struct {
 	// Grafana adds the default admin user to all organizations automatically upon
 	// creation, and this parameter keeps Terraform from removing it from
 	// organizations.
-	// Defaults to `admin`.
 	AdminUser *string `pulumi:"adminUser"`
 	// A list of email addresses corresponding to users who should be given admin
 	// access to the organization. Note: users specified here must already exist in
@@ -156,7 +101,6 @@ type organizationState struct {
 	// and email set to the email of the user, and a random password. Setting this
 	// option to false will cause an error to be thrown for any users that do not
 	// already exist in Grafana.
-	// Defaults to `true`.
 	CreateUsers *bool `pulumi:"createUsers"`
 	// A list of email addresses corresponding to users who should be given editor
 	// access to the organization. Note: users specified here must already exist in
@@ -182,7 +126,6 @@ type OrganizationState struct {
 	// Grafana adds the default admin user to all organizations automatically upon
 	// creation, and this parameter keeps Terraform from removing it from
 	// organizations.
-	// Defaults to `admin`.
 	AdminUser pulumi.StringPtrInput
 	// A list of email addresses corresponding to users who should be given admin
 	// access to the organization. Note: users specified here must already exist in
@@ -194,7 +137,6 @@ type OrganizationState struct {
 	// and email set to the email of the user, and a random password. Setting this
 	// option to false will cause an error to be thrown for any users that do not
 	// already exist in Grafana.
-	// Defaults to `true`.
 	CreateUsers pulumi.BoolPtrInput
 	// A list of email addresses corresponding to users who should be given editor
 	// access to the organization. Note: users specified here must already exist in
@@ -230,7 +172,6 @@ type organizationArgs struct {
 	// Grafana adds the default admin user to all organizations automatically upon
 	// creation, and this parameter keeps Terraform from removing it from
 	// organizations.
-	// Defaults to `admin`.
 	AdminUser *string `pulumi:"adminUser"`
 	// A list of email addresses corresponding to users who should be given admin
 	// access to the organization. Note: users specified here must already exist in
@@ -242,7 +183,6 @@ type organizationArgs struct {
 	// and email set to the email of the user, and a random password. Setting this
 	// option to false will cause an error to be thrown for any users that do not
 	// already exist in Grafana.
-	// Defaults to `true`.
 	CreateUsers *bool `pulumi:"createUsers"`
 	// A list of email addresses corresponding to users who should be given editor
 	// access to the organization. Note: users specified here must already exist in
@@ -267,7 +207,6 @@ type OrganizationArgs struct {
 	// Grafana adds the default admin user to all organizations automatically upon
 	// creation, and this parameter keeps Terraform from removing it from
 	// organizations.
-	// Defaults to `admin`.
 	AdminUser pulumi.StringPtrInput
 	// A list of email addresses corresponding to users who should be given admin
 	// access to the organization. Note: users specified here must already exist in
@@ -279,7 +218,6 @@ type OrganizationArgs struct {
 	// and email set to the email of the user, and a random password. Setting this
 	// option to false will cause an error to be thrown for any users that do not
 	// already exist in Grafana.
-	// Defaults to `true`.
 	CreateUsers pulumi.BoolPtrInput
 	// A list of email addresses corresponding to users who should be given editor
 	// access to the organization. Note: users specified here must already exist in
@@ -389,7 +327,6 @@ func (o OrganizationOutput) ToOrganizationOutputWithContext(ctx context.Context)
 // Grafana adds the default admin user to all organizations automatically upon
 // creation, and this parameter keeps Terraform from removing it from
 // organizations.
-// Defaults to `admin`.
 func (o OrganizationOutput) AdminUser() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Organization) pulumi.StringPtrOutput { return v.AdminUser }).(pulumi.StringPtrOutput)
 }
@@ -407,7 +344,6 @@ func (o OrganizationOutput) Admins() pulumi.StringArrayOutput {
 // and email set to the email of the user, and a random password. Setting this
 // option to false will cause an error to be thrown for any users that do not
 // already exist in Grafana.
-// Defaults to `true`.
 func (o OrganizationOutput) CreateUsers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Organization) pulumi.BoolPtrOutput { return v.CreateUsers }).(pulumi.BoolPtrOutput)
 }

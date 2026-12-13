@@ -46,17 +46,11 @@ class GetOrganizationResult:
     @_builtins.property
     @pulumi.getter
     def admins(self) -> Sequence[_builtins.str]:
-        """
-        A list of email addresses corresponding to users given admin access to the organization.
-        """
         return pulumi.get(self, "admins")
 
     @_builtins.property
     @pulumi.getter
     def editors(self) -> Sequence[_builtins.str]:
-        """
-        A list of email addresses corresponding to users given editor access to the organization.
-        """
         return pulumi.get(self, "editors")
 
     @_builtins.property
@@ -70,17 +64,11 @@ class GetOrganizationResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The name of the Organization.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def viewers(self) -> Sequence[_builtins.str]:
-        """
-        A list of email addresses corresponding to users given viewer access to the organization.
-        """
         return pulumi.get(self, "viewers")
 
 
@@ -100,29 +88,7 @@ class AwaitableGetOrganizationResult(GetOrganizationResult):
 def get_organization(name: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOrganizationResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.oss.Organization("test",
-        name="test-org",
-        admin_user="admin",
-        create_users=True,
-        viewers=[
-            "viewer-01@example.com",
-            "viewer-02@example.com",
-        ])
-    from_name = grafana.oss.get_organization_output(name=test.name)
-    ```
-
-
-    :param _builtins.str name: The name of the Organization.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -138,29 +104,7 @@ def get_organization(name: Optional[_builtins.str] = None,
 def get_organization_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.oss.Organization("test",
-        name="test-org",
-        admin_user="admin",
-        create_users=True,
-        viewers=[
-            "viewer-01@example.com",
-            "viewer-02@example.com",
-        ])
-    from_name = grafana.oss.get_organization_output(name=test.name)
-    ```
-
-
-    :param _builtins.str name: The name of the Organization.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

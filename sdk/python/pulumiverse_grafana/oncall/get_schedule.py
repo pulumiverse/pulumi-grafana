@@ -48,17 +48,11 @@ class GetScheduleResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The schedule name.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        The schedule type.
-        """
         return pulumi.get(self, "type")
 
 
@@ -76,20 +70,7 @@ class AwaitableGetScheduleResult(GetScheduleResult):
 def get_schedule(name: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetScheduleResult:
     """
-    * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    schedule = grafana.oncall.get_schedule(name="example_schedule")
-    ```
-
-
-    :param _builtins.str name: The schedule name.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -103,20 +84,7 @@ def get_schedule(name: Optional[_builtins.str] = None,
 def get_schedule_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetScheduleResult]:
     """
-    * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    schedule = grafana.oncall.get_schedule(name="example_schedule")
-    ```
-
-
-    :param _builtins.str name: The schedule name.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

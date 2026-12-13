@@ -142,51 +142,7 @@ class DashboardPermission(pulumi.CustomResource):
                  permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DashboardPermissionPermissionArgs', 'DashboardPermissionPermissionArgsDict', 'outputs.DashboardPermissionPermission']]]]] = None,
                  __props__=None):
         """
-        Manages the entire set of permissions for a dashboard. Permissions that aren't specified when applying this resource will be removed.
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_permissions/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        team = grafana.oss.Team("team", name="Team Name")
-        user = grafana.oss.User("user",
-            email="user.name@example.com",
-            password="my-password",
-            login="user.name")
-        metrics = grafana.oss.Dashboard("metrics", config_json=json.dumps({
-            "title": "My Dashboard",
-            "uid": "my-dashboard-uid",
-        }))
-        collection_permission = grafana.oss.DashboardPermission("collectionPermission",
-            permissions=[
-                {
-                    "role": "Editor",
-                    "permission": "Edit",
-                },
-                {
-                    "team_id": team.id,
-                    "permission": "View",
-                },
-                {
-                    "user_id": user.id,
-                    "permission": "Admin",
-                },
-            ],
-            dashboard_uid=metrics.uid)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_dashboard_permission.name "{{ dashboardUID }}"
-        terraform import grafana_dashboard_permission.name "{{ orgID }}:{{ dashboardUID }}"
-        ```
-
+        Create a DashboardPermission resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -201,51 +157,7 @@ class DashboardPermission(pulumi.CustomResource):
                  args: DashboardPermissionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages the entire set of permissions for a dashboard. Permissions that aren't specified when applying this resource will be removed.
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_permissions/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        team = grafana.oss.Team("team", name="Team Name")
-        user = grafana.oss.User("user",
-            email="user.name@example.com",
-            password="my-password",
-            login="user.name")
-        metrics = grafana.oss.Dashboard("metrics", config_json=json.dumps({
-            "title": "My Dashboard",
-            "uid": "my-dashboard-uid",
-        }))
-        collection_permission = grafana.oss.DashboardPermission("collectionPermission",
-            permissions=[
-                {
-                    "role": "Editor",
-                    "permission": "Edit",
-                },
-                {
-                    "team_id": team.id,
-                    "permission": "View",
-                },
-                {
-                    "user_id": user.id,
-                    "permission": "Admin",
-                },
-            ],
-            dashboard_uid=metrics.uid)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_dashboard_permission.name "{{ dashboardUID }}"
-        terraform import grafana_dashboard_permission.name "{{ orgID }}:{{ dashboardUID }}"
-        ```
-
+        Create a DashboardPermission resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param DashboardPermissionArgs args: The arguments to use to populate this resource's properties.

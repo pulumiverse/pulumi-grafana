@@ -23,6 +23,7 @@ class AppArgs:
                  extra_log_attributes: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  settings: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  stack_id: pulumi.Input[_builtins.int],
+                 datasource: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a App resource.
@@ -31,12 +32,15 @@ class AppArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
         :param pulumi.Input[_builtins.int] stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        :param pulumi.Input[_builtins.str] datasource: The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
         """
         pulumi.set(__self__, "allowed_origins", allowed_origins)
         pulumi.set(__self__, "extra_log_attributes", extra_log_attributes)
         pulumi.set(__self__, "settings", settings)
         pulumi.set(__self__, "stack_id", stack_id)
+        if datasource is not None:
+            pulumi.set(__self__, "datasource", datasource)
         if name is not None:
             pulumi.set(__self__, "name", name)
 
@@ -90,6 +94,18 @@ class AppArgs:
 
     @_builtins.property
     @pulumi.getter
+    def datasource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        """
+        return pulumi.get(self, "datasource")
+
+    @datasource.setter
+    def datasource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "datasource", value)
+
+    @_builtins.property
+    @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -106,6 +122,7 @@ class _AppState:
     def __init__(__self__, *,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 datasource: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -115,6 +132,7 @@ class _AppState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: A list of allowed origins for CORS.
         :param pulumi.Input[_builtins.str] collector_endpoint: The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
+        :param pulumi.Input[_builtins.str] datasource: The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
@@ -124,6 +142,8 @@ class _AppState:
             pulumi.set(__self__, "allowed_origins", allowed_origins)
         if collector_endpoint is not None:
             pulumi.set(__self__, "collector_endpoint", collector_endpoint)
+        if datasource is not None:
+            pulumi.set(__self__, "datasource", datasource)
         if extra_log_attributes is not None:
             pulumi.set(__self__, "extra_log_attributes", extra_log_attributes)
         if name is not None:
@@ -156,6 +176,18 @@ class _AppState:
     @collector_endpoint.setter
     def collector_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "collector_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def datasource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        """
+        return pulumi.get(self, "datasource")
+
+    @datasource.setter
+    def datasource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "datasource", value)
 
     @_builtins.property
     @pulumi.getter(name="extraLogAttributes")
@@ -213,46 +245,19 @@ class App(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 datasource: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
-        test_app = grafana.frontendobservability.App("test-app",
-            stack_id=output(teststack.id).apply(lambda x: int(x)),
-            name="test-app",
-            allowed_origins=["https://grafana.com"],
-            extra_log_attributes={
-                "terraform": "true",
-            },
-            settings={
-                "combineLabData": "1",
-                "geolocation.enabled": "1",
-                "geolocation.level": "3",
-                "geolocation.country_denylist": "DE,GR",
-                "page_id_parsing.enabled": "0",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
-        ```
-
+        Create a App resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: A list of allowed origins for CORS.
+        :param pulumi.Input[_builtins.str] datasource: The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
@@ -265,36 +270,7 @@ class App(pulumi.CustomResource):
                  args: AppArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
-        test_app = grafana.frontendobservability.App("test-app",
-            stack_id=output(teststack.id).apply(lambda x: int(x)),
-            name="test-app",
-            allowed_origins=["https://grafana.com"],
-            extra_log_attributes={
-                "terraform": "true",
-            },
-            settings={
-                "combineLabData": "1",
-                "geolocation.enabled": "1",
-                "geolocation.level": "3",
-                "geolocation.country_denylist": "DE,GR",
-                "page_id_parsing.enabled": "0",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
-        ```
-
+        Create a App resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AppArgs args: The arguments to use to populate this resource's properties.
@@ -312,6 +288,7 @@ class App(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 datasource: pulumi.Input[Optional[_builtins.str]] = None,
                  extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -328,6 +305,7 @@ class App(pulumi.CustomResource):
             if allowed_origins is None and not opts.urn:
                 raise TypeError("Missing required property 'allowed_origins'")
             __props__.__dict__["allowed_origins"] = allowed_origins
+            __props__.__dict__["datasource"] = datasource
             if extra_log_attributes is None and not opts.urn:
                 raise TypeError("Missing required property 'extra_log_attributes'")
             __props__.__dict__["extra_log_attributes"] = extra_log_attributes
@@ -351,6 +329,7 @@ class App(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource: pulumi.Input[Optional[_builtins.str]] = None,
             extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -364,6 +343,7 @@ class App(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_origins: A list of allowed origins for CORS.
         :param pulumi.Input[_builtins.str] collector_endpoint: The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
+        :param pulumi.Input[_builtins.str] datasource: The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] extra_log_attributes: The extra attributes to append in each signal.
         :param pulumi.Input[_builtins.str] name: The name of Frontend Observability App. Part of the Terraform Resource ID.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] settings: The key-value settings of the Frontend Observability app. Available Settings: `{combineLabData=(0|1),geolocation.enabled=(0|1),geolocation.level=0-4,geolocation.country_denylist=<comma-separated-list-of-country-codes>,page_id_parsing.enabled=(0|1)}`. When `page_id_parsing.enabled` is unset or `1`, page IDs are inferred from the URL path and clustered (for example `/users/42/edit` becomes `/users/*/edit`); set it to `0` to keep the raw path for every page.
@@ -375,6 +355,7 @@ class App(pulumi.CustomResource):
 
         __props__.__dict__["allowed_origins"] = allowed_origins
         __props__.__dict__["collector_endpoint"] = collector_endpoint
+        __props__.__dict__["datasource"] = datasource
         __props__.__dict__["extra_log_attributes"] = extra_log_attributes
         __props__.__dict__["name"] = name
         __props__.__dict__["settings"] = settings
@@ -386,6 +367,7 @@ class App(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             collector_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+            datasource: pulumi.Input[Optional[_builtins.str]] = None,
             extra_log_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             settings: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -393,6 +375,7 @@ class App(pulumi.CustomResource):
         __props__: dict = {}
         __props__["allowedOrigins"] = allowed_origins
         __props__["collectorEndpoint"] = collector_endpoint
+        __props__["datasource"] = datasource
         __props__["extraLogAttributes"] = extra_log_attributes
         __props__["name"] = name
         __props__["settings"] = settings
@@ -414,6 +397,14 @@ class App(pulumi.CustomResource):
         The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
         """
         return pulumi.get(self, "collector_endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def datasource(self) -> pulumi.Output[_builtins.str]:
+        """
+        The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        """
+        return pulumi.get(self, "datasource")
 
     @_builtins.property
     @pulumi.getter(name="extraLogAttributes")

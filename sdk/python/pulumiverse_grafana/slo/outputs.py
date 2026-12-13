@@ -37,7 +37,7 @@ __all__ = [
     'SLOQueryRatio',
     'GetSlosSloResult',
     'GetSlosSloAlertingResult',
-    'GetSlosSloAlertingAdvancedOptionsResult',
+    'GetSlosSloAlertingAdvancedOptionResult',
     'GetSlosSloAlertingAnnotationResult',
     'GetSlosSloAlertingFastburnResult',
     'GetSlosSloAlertingFastburnAnnotationResult',
@@ -53,7 +53,7 @@ __all__ = [
     'GetSlosSloObjectiveResult',
     'GetSlosSloQueryResult',
     'GetSlosSloQueryFreeformResult',
-    'GetSlosSloQueryGrafanaQueriesResult',
+    'GetSlosSloQueryGrafanaQueryResult',
     'GetSlosSloQueryRatioResult',
 ]
 
@@ -735,7 +735,7 @@ class SLOQueryRatio(dict):
         """
         :param _builtins.str success_metric: Counter metric for success events (numerator)
         :param _builtins.str total_metric: Metric for total events (denominator)
-        :param Sequence[_builtins.str] group_by_labels: Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+        :param Sequence[_builtins.str] group_by_labels: Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
         :param _builtins.str source_datasource_uid: Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
         """
         pulumi.set(__self__, "success_metric", success_metric)
@@ -765,7 +765,7 @@ class SLOQueryRatio(dict):
     @pulumi.getter(name="groupByLabels")
     def group_by_labels(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+        Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
         """
         return pulumi.get(self, "group_by_labels")
 
@@ -903,32 +903,32 @@ class GetSlosSloResult(dict):
 @pulumi.output_type
 class GetSlosSloAlertingResult(dict):
     def __init__(__self__, *,
-                 advanced_options: Optional['outputs.GetSlosSloAlertingAdvancedOptionsResult'] = None,
+                 advanced_options: Optional[Sequence['outputs.GetSlosSloAlertingAdvancedOptionResult']] = None,
                  annotations: Optional[Sequence['outputs.GetSlosSloAlertingAnnotationResult']] = None,
-                 fastburn: Optional['outputs.GetSlosSloAlertingFastburnResult'] = None,
+                 fastburns: Optional[Sequence['outputs.GetSlosSloAlertingFastburnResult']] = None,
                  labels: Optional[Sequence['outputs.GetSlosSloAlertingLabelResult']] = None,
-                 slowburn: Optional['outputs.GetSlosSloAlertingSlowburnResult'] = None):
+                 slowburns: Optional[Sequence['outputs.GetSlosSloAlertingSlowburnResult']] = None):
         """
-        :param 'GetSlosSloAlertingAdvancedOptionsArgs' advanced_options: Advanced alerting options.
+        :param Sequence['GetSlosSloAlertingAdvancedOptionArgs'] advanced_options: Advanced alerting options.
         :param Sequence['GetSlosSloAlertingAnnotationArgs'] annotations: Annotations attached to alerts.
-        :param 'GetSlosSloAlertingFastburnArgs' fastburn: Fast burn alert configuration.
+        :param Sequence['GetSlosSloAlertingFastburnArgs'] fastburns: Fast burn alert configuration.
         :param Sequence['GetSlosSloAlertingLabelArgs'] labels: Labels attached to alerts.
-        :param 'GetSlosSloAlertingSlowburnArgs' slowburn: Slow burn alert configuration.
+        :param Sequence['GetSlosSloAlertingSlowburnArgs'] slowburns: Slow burn alert configuration.
         """
         if advanced_options is not None:
             pulumi.set(__self__, "advanced_options", advanced_options)
         if annotations is not None:
             pulumi.set(__self__, "annotations", annotations)
-        if fastburn is not None:
-            pulumi.set(__self__, "fastburn", fastburn)
+        if fastburns is not None:
+            pulumi.set(__self__, "fastburns", fastburns)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
-        if slowburn is not None:
-            pulumi.set(__self__, "slowburn", slowburn)
+        if slowburns is not None:
+            pulumi.set(__self__, "slowburns", slowburns)
 
     @_builtins.property
     @pulumi.getter(name="advancedOptions")
-    def advanced_options(self) -> Optional['outputs.GetSlosSloAlertingAdvancedOptionsResult']:
+    def advanced_options(self) -> Optional[Sequence['outputs.GetSlosSloAlertingAdvancedOptionResult']]:
         """
         Advanced alerting options.
         """
@@ -944,11 +944,11 @@ class GetSlosSloAlertingResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def fastburn(self) -> Optional['outputs.GetSlosSloAlertingFastburnResult']:
+    def fastburns(self) -> Optional[Sequence['outputs.GetSlosSloAlertingFastburnResult']]:
         """
         Fast burn alert configuration.
         """
-        return pulumi.get(self, "fastburn")
+        return pulumi.get(self, "fastburns")
 
     @_builtins.property
     @pulumi.getter
@@ -960,15 +960,15 @@ class GetSlosSloAlertingResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def slowburn(self) -> Optional['outputs.GetSlosSloAlertingSlowburnResult']:
+    def slowburns(self) -> Optional[Sequence['outputs.GetSlosSloAlertingSlowburnResult']]:
         """
         Slow burn alert configuration.
         """
-        return pulumi.get(self, "slowburn")
+        return pulumi.get(self, "slowburns")
 
 
 @pulumi.output_type
-class GetSlosSloAlertingAdvancedOptionsResult(dict):
+class GetSlosSloAlertingAdvancedOptionResult(dict):
     def __init__(__self__, *,
                  min_failures: _builtins.int):
         """
@@ -1361,22 +1361,22 @@ class GetSlosSloObjectiveResult(dict):
 class GetSlosSloQueryResult(dict):
     def __init__(__self__, *,
                  type: _builtins.str,
-                 freeform: Optional['outputs.GetSlosSloQueryFreeformResult'] = None,
-                 grafana_queries: Optional['outputs.GetSlosSloQueryGrafanaQueriesResult'] = None,
-                 ratio: Optional['outputs.GetSlosSloQueryRatioResult'] = None):
+                 freeforms: Optional[Sequence['outputs.GetSlosSloQueryFreeformResult']] = None,
+                 grafana_queries: Optional[Sequence['outputs.GetSlosSloQueryGrafanaQueryResult']] = None,
+                 ratios: Optional[Sequence['outputs.GetSlosSloQueryRatioResult']] = None):
         """
         :param _builtins.str type: Type of query (freeform, ratio, grafana_queries, etc.).
-        :param 'GetSlosSloQueryFreeformArgs' freeform: Freeform query configuration.
-        :param 'GetSlosSloQueryGrafanaQueriesArgs' grafana_queries: Grafana queries configuration.
-        :param 'GetSlosSloQueryRatioArgs' ratio: Ratio query configuration.
+        :param Sequence['GetSlosSloQueryFreeformArgs'] freeforms: Freeform query configuration.
+        :param Sequence['GetSlosSloQueryGrafanaQueryArgs'] grafana_queries: Grafana queries configuration.
+        :param Sequence['GetSlosSloQueryRatioArgs'] ratios: Ratio query configuration.
         """
         pulumi.set(__self__, "type", type)
-        if freeform is not None:
-            pulumi.set(__self__, "freeform", freeform)
+        if freeforms is not None:
+            pulumi.set(__self__, "freeforms", freeforms)
         if grafana_queries is not None:
             pulumi.set(__self__, "grafana_queries", grafana_queries)
-        if ratio is not None:
-            pulumi.set(__self__, "ratio", ratio)
+        if ratios is not None:
+            pulumi.set(__self__, "ratios", ratios)
 
     @_builtins.property
     @pulumi.getter
@@ -1388,15 +1388,15 @@ class GetSlosSloQueryResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def freeform(self) -> Optional['outputs.GetSlosSloQueryFreeformResult']:
+    def freeforms(self) -> Optional[Sequence['outputs.GetSlosSloQueryFreeformResult']]:
         """
         Freeform query configuration.
         """
-        return pulumi.get(self, "freeform")
+        return pulumi.get(self, "freeforms")
 
     @_builtins.property
     @pulumi.getter(name="grafanaQueries")
-    def grafana_queries(self) -> Optional['outputs.GetSlosSloQueryGrafanaQueriesResult']:
+    def grafana_queries(self) -> Optional[Sequence['outputs.GetSlosSloQueryGrafanaQueryResult']]:
         """
         Grafana queries configuration.
         """
@@ -1404,11 +1404,11 @@ class GetSlosSloQueryResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def ratio(self) -> Optional['outputs.GetSlosSloQueryRatioResult']:
+    def ratios(self) -> Optional[Sequence['outputs.GetSlosSloQueryRatioResult']]:
         """
         Ratio query configuration.
         """
-        return pulumi.get(self, "ratio")
+        return pulumi.get(self, "ratios")
 
 
 @pulumi.output_type
@@ -1441,7 +1441,7 @@ class GetSlosSloQueryFreeformResult(dict):
 
 
 @pulumi.output_type
-class GetSlosSloQueryGrafanaQueriesResult(dict):
+class GetSlosSloQueryGrafanaQueryResult(dict):
     def __init__(__self__, *,
                  grafana_queries: _builtins.str):
         """

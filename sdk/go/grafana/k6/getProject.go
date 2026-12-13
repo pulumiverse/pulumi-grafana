@@ -8,39 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Retrieves a k6 project.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := k6.NewProject(ctx, "test", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Test Project"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_ = k6.LookupProjectOutput(ctx, k6.GetProjectOutputArgs{
-//				Id: test.ID(),
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupProject(ctx *pulumi.Context, args *LookupProjectArgs, opts ...pulumi.InvokeOption) (*LookupProjectResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProjectResult
@@ -53,24 +23,17 @@ func LookupProject(ctx *pulumi.Context, args *LookupProjectArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getProject.
 type LookupProjectArgs struct {
-	// Numeric identifier of the project.
 	Id string `pulumi:"id"`
 }
 
 // A collection of values returned by getProject.
 type LookupProjectResult struct {
-	// The date when the project was created.
-	Created string `pulumi:"created"`
-	// The Grafana folder uid.
+	Created          string `pulumi:"created"`
 	GrafanaFolderUid string `pulumi:"grafanaFolderUid"`
-	// Numeric identifier of the project.
-	Id string `pulumi:"id"`
-	// Whether this project is the default for running tests when no explicit project identifier is provided.
-	IsDefault bool `pulumi:"isDefault"`
-	// Human-friendly identifier of the project.
-	Name string `pulumi:"name"`
-	// The date when the project was last updated.
-	Updated string `pulumi:"updated"`
+	Id               string `pulumi:"id"`
+	IsDefault        bool   `pulumi:"isDefault"`
+	Name             string `pulumi:"name"`
+	Updated          string `pulumi:"updated"`
 }
 
 func LookupProjectOutput(ctx *pulumi.Context, args LookupProjectOutputArgs, opts ...pulumi.InvokeOption) LookupProjectResultOutput {
@@ -80,7 +43,6 @@ func LookupProjectOutput(ctx *pulumi.Context, args LookupProjectOutputArgs, opts
 
 // A collection of arguments for invoking getProject.
 type LookupProjectOutputArgs struct {
-	// Numeric identifier of the project.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -103,32 +65,26 @@ func (o LookupProjectResultOutput) ToLookupProjectResultOutputWithContext(ctx co
 	return o
 }
 
-// The date when the project was created.
 func (o LookupProjectResultOutput) Created() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.Created }).(pulumi.StringOutput)
 }
 
-// The Grafana folder uid.
 func (o LookupProjectResultOutput) GrafanaFolderUid() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.GrafanaFolderUid }).(pulumi.StringOutput)
 }
 
-// Numeric identifier of the project.
 func (o LookupProjectResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether this project is the default for running tests when no explicit project identifier is provided.
 func (o LookupProjectResultOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProjectResult) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// Human-friendly identifier of the project.
 func (o LookupProjectResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The date when the project was last updated.
 func (o LookupProjectResultOutput) Updated() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.Updated }).(pulumi.StringOutput)
 }

@@ -209,21 +209,7 @@ class ProvisioningConnection(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['ProvisioningConnectionSpecArgs', 'ProvisioningConnectionSpecArgsDict', 'outputs.ProvisioningConnectionSpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana Git Sync connections used by repositories for provider authentication.
-
-        ## Provider Configuration
-
-        This is an App Platform resource and talks directly to the Grafana stack's API.
-        Configure the provider with `url` and `auth` (not `cloud_api_url` /
-        `cloud_access_policy_token`), and set `stack_id`:
-
-        ```python
-        import pulumi
-        ```
-
-        Configuring only the Grafana Cloud arguments fails with
-        `Grafana App Platform API client not configured`.
-
+        Create a ProvisioningConnection resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -240,21 +226,7 @@ class ProvisioningConnection(pulumi.CustomResource):
                  args: Optional[ProvisioningConnectionArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Git Sync connections used by repositories for provider authentication.
-
-        ## Provider Configuration
-
-        This is an App Platform resource and talks directly to the Grafana stack's API.
-        Configure the provider with `url` and `auth` (not `cloud_api_url` /
-        `cloud_access_policy_token`), and set `stack_id`:
-
-        ```python
-        import pulumi
-        ```
-
-        Configuring only the Grafana Cloud arguments fails with
-        `Grafana App Platform API client not configured`.
-
+        Create a ProvisioningConnection resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProvisioningConnectionArgs args: The arguments to use to populate this resource's properties.

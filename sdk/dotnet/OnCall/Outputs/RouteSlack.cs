@@ -19,7 +19,7 @@ namespace Pulumiverse.Grafana.OnCall.Outputs
         /// </summary>
         public readonly string? ChannelId;
         /// <summary>
-        /// Enable notification in Slack. Defaults to `True`.
+        /// Enable notification in Slack.
         /// </summary>
         public readonly bool? Enabled;
 

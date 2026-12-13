@@ -108,28 +108,7 @@ class EscalationChain(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-        default = grafana.oncall.EscalationChain("default",
-            name="default",
-            team_id=my_team_get_team.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_escalation_chain.name "{{ id }}"
-        ```
-
+        Create a EscalationChain resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -143,28 +122,7 @@ class EscalationChain(pulumi.CustomResource):
                  args: Optional[EscalationChainArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumiverse_grafana as grafana
-
-        my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-        default = grafana.oncall.EscalationChain("default",
-            name="default",
-            team_id=my_team_get_team.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_escalation_chain.name "{{ id }}"
-        ```
-
+        Create a EscalationChain resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param EscalationChainArgs args: The arguments to use to populate this resource's properties.

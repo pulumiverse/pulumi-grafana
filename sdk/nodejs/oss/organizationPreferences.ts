@@ -4,29 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.OrganizationPreferences("test", {
- *     theme: "light",
- *     timezone: "utc",
- *     weekStart: "sunday",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_organization_preferences.name "{{ orgID }}"
- * ```
- */
 export class OrganizationPreferences extends pulumi.CustomResource {
     /**
      * Get an existing OrganizationPreferences resource's state with the given name, ID, and optional extra
@@ -83,7 +60,7 @@ export class OrganizationPreferences extends pulumi.CustomResource {
      */
     declare public readonly timezone: pulumi.Output<string | undefined>;
     /**
-     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
+     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
      */
     declare public readonly weekStart: pulumi.Output<string | undefined>;
 
@@ -141,7 +118,7 @@ export interface OrganizationPreferencesState {
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
-     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
+     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
      */
     weekStart?: pulumi.Input<string | undefined>;
 }
@@ -167,7 +144,7 @@ export interface OrganizationPreferencesArgs {
      */
     timezone?: pulumi.Input<string | undefined>;
     /**
-     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
+     * The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
      */
     weekStart?: pulumi.Input<string | undefined>;
 }

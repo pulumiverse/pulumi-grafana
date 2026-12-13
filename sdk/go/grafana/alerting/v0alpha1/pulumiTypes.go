@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 var _ = internal.GetEnvOrDefault
@@ -265,7 +265,7 @@ func (o AlertRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type AlertRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -283,7 +283,7 @@ type AlertRuleOptionsInput interface {
 }
 
 type AlertRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -366,7 +366,7 @@ func (o AlertRuleOptionsOutput) ToAlertRuleOptionsPtrOutputWithContext(ctx conte
 	}).(AlertRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -400,7 +400,7 @@ func (o AlertRuleOptionsPtrOutput) Elem() AlertRuleOptionsOutput {
 	}).(AlertRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleOptions) *string {
 		if v == nil {
@@ -437,9 +437,9 @@ type AlertRuleSpec struct {
 	MissingSeriesEvalsToResolve *int `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState string `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
+	// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of namedRoutingTree or simplified_routing
 	NotificationSettings *AlertRuleSpecNotificationSettings `pulumi:"notificationSettings"`
-	// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
+	// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
 	PanelRef map[string]string `pulumi:"panelRef"`
 	// Sets whether the rule should be paused or not.
 	Paused *bool `pulumi:"paused"`
@@ -477,9 +477,9 @@ type AlertRuleSpecArgs struct {
 	MissingSeriesEvalsToResolve pulumi.IntPtrInput `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState pulumi.StringInput `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
+	// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of namedRoutingTree or simplified_routing
 	NotificationSettings AlertRuleSpecNotificationSettingsPtrInput `pulumi:"notificationSettings"`
-	// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
+	// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
 	PanelRef pulumi.StringMapInput `pulumi:"panelRef"`
 	// Sets whether the rule should be paused or not.
 	Paused pulumi.BoolPtrInput `pulumi:"paused"`
@@ -606,12 +606,12 @@ func (o AlertRuleSpecOutput) NoDataState() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpec) string { return v.NoDataState }).(pulumi.StringOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
+// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of namedRoutingTree or simplified_routing
 func (o AlertRuleSpecOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v AlertRuleSpec) *AlertRuleSpecNotificationSettings { return v.NotificationSettings }).(AlertRuleSpecNotificationSettingsPtrOutput)
 }
 
-// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
+// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
 func (o AlertRuleSpecOutput) PanelRef() pulumi.StringMapOutput {
 	return o.ApplyT(func(v AlertRuleSpec) map[string]string { return v.PanelRef }).(pulumi.StringMapOutput)
 }
@@ -735,7 +735,7 @@ func (o AlertRuleSpecPtrOutput) NoDataState() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
+// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of namedRoutingTree or simplified_routing
 func (o AlertRuleSpecPtrOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) *AlertRuleSpecNotificationSettings {
 		if v == nil {
@@ -745,7 +745,7 @@ func (o AlertRuleSpecPtrOutput) NotificationSettings() AlertRuleSpecNotification
 	}).(AlertRuleSpecNotificationSettingsPtrOutput)
 }
 
-// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
+// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
 func (o AlertRuleSpecPtrOutput) PanelRef() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) map[string]string {
 		if v == nil {
@@ -1911,7 +1911,7 @@ func (o RecordingRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RecordingRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -1929,7 +1929,7 @@ type RecordingRuleOptionsInput interface {
 }
 
 type RecordingRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -2012,7 +2012,7 @@ func (o RecordingRuleOptionsOutput) ToRecordingRuleOptionsPtrOutputWithContext(c
 	}).(RecordingRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RecordingRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordingRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -2046,7 +2046,7 @@ func (o RecordingRuleOptionsPtrOutput) Elem() RecordingRuleOptionsOutput {
 	}).(RecordingRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RecordingRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RecordingRuleOptions) *string {
 		if v == nil {
@@ -2706,7 +2706,7 @@ func (o RuleSequenceMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RuleSequenceOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -2724,7 +2724,7 @@ type RuleSequenceOptionsInput interface {
 }
 
 type RuleSequenceOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -2807,7 +2807,7 @@ func (o RuleSequenceOptionsOutput) ToRuleSequenceOptionsPtrOutputWithContext(ctx
 	}).(RuleSequenceOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RuleSequenceOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleSequenceOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -2841,7 +2841,7 @@ func (o RuleSequenceOptionsPtrOutput) Elem() RuleSequenceOptionsOutput {
 	}).(RuleSequenceOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RuleSequenceOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleSequenceOptions) *string {
 		if v == nil {

@@ -4,22 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Looks up a single Grafana OnCall user by username. To look up many users at once, use `grafana.onCall.getUsers`.
- *
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const alex = grafana.oncall.getUser({
- *     username: "alex",
- * });
- * ```
- */
 export function getUser(args: GetUserArgs, opts?: pulumi.InvokeOptions): Promise<GetUserResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getUser:getUser", {
@@ -31,9 +15,6 @@ export function getUser(args: GetUserArgs, opts?: pulumi.InvokeOptions): Promise
  * A collection of arguments for invoking getUser.
  */
 export interface GetUserArgs {
-    /**
-     * The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-     */
     username: string;
 }
 
@@ -41,43 +22,12 @@ export interface GetUserArgs {
  * A collection of values returned by getUser.
  */
 export interface GetUserResult {
-    /**
-     * The email of the user.
-     */
     readonly email: string;
-    /**
-     * The ID of the user.
-     */
     readonly id: string;
-    /**
-     * The role of the user.
-     */
     readonly role: string;
-    /**
-     * The IDs of the teams the user belongs to, which are the IDs the `grafana.onCall.getTeam` data source returns. Empty when the user belongs to no team.
-     */
     readonly teams: string[];
-    /**
-     * The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-     */
     readonly username: string;
 }
-/**
- * Looks up a single Grafana OnCall user by username. To look up many users at once, use `grafana.onCall.getUsers`.
- *
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const alex = grafana.oncall.getUser({
- *     username: "alex",
- * });
- * ```
- */
 export function getUserOutput(args: GetUserOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUserResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getUser:getUser", {
@@ -89,8 +39,5 @@ export function getUserOutput(args: GetUserOutputArgs, opts?: pulumi.InvokeOutpu
  * A collection of arguments for invoking getUser.
  */
 export interface GetUserOutputArgs {
-    /**
-     * The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-     */
     username: pulumi.Input<string>;
 }

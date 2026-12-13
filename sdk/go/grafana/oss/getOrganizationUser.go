@@ -8,46 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := oss.NewUser(ctx, "test", &oss.UserArgs{
-//				Email:    pulumi.String("test.datasource@example.com"),
-//				Name:     pulumi.String("Testing Datasource"),
-//				Login:    pulumi.String("test-datasource"),
-//				Password: pulumi.String("my-password"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_ = oss.GetOrganizationUserOutput(ctx, oss.GetOrganizationUserOutputArgs{
-//				Email: test.Email,
-//			}, nil)
-//			_ = oss.GetOrganizationUserOutput(ctx, oss.GetOrganizationUserOutputArgs{
-//				Login: test.Login,
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetOrganizationUser(ctx *pulumi.Context, args *GetOrganizationUserArgs, opts ...pulumi.InvokeOption) (*GetOrganizationUserResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetOrganizationUserResult
@@ -60,26 +23,19 @@ func GetOrganizationUser(ctx *pulumi.Context, args *GetOrganizationUserArgs, opt
 
 // A collection of arguments for invoking getOrganizationUser.
 type GetOrganizationUserArgs struct {
-	// The email address of the Grafana user. Defaults to ``.
 	Email *string `pulumi:"email"`
-	// The username of the Grafana user. Defaults to ``.
 	Login *string `pulumi:"login"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
 }
 
 // A collection of values returned by getOrganizationUser.
 type GetOrganizationUserResult struct {
-	// The email address of the Grafana user. Defaults to ``.
 	Email *string `pulumi:"email"`
 	// The provider-assigned unique ID for this managed resource.
-	Id string `pulumi:"id"`
-	// The username of the Grafana user. Defaults to ``.
-	Login *string `pulumi:"login"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-	OrgId *string `pulumi:"orgId"`
-	// The numerical ID of the Grafana user.
-	UserId int `pulumi:"userId"`
+	Id     string  `pulumi:"id"`
+	Login  *string `pulumi:"login"`
+	OrgId  *string `pulumi:"orgId"`
+	UserId int     `pulumi:"userId"`
 }
 
 func GetOrganizationUserOutput(ctx *pulumi.Context, args GetOrganizationUserOutputArgs, opts ...pulumi.InvokeOption) GetOrganizationUserResultOutput {
@@ -89,11 +45,8 @@ func GetOrganizationUserOutput(ctx *pulumi.Context, args GetOrganizationUserOutp
 
 // A collection of arguments for invoking getOrganizationUser.
 type GetOrganizationUserOutputArgs struct {
-	// The email address of the Grafana user. Defaults to ``.
 	Email pulumi.StringPtrInput `pulumi:"email"`
-	// The username of the Grafana user. Defaults to ``.
 	Login pulumi.StringPtrInput `pulumi:"login"`
-	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
 }
 
@@ -116,7 +69,6 @@ func (o GetOrganizationUserResultOutput) ToGetOrganizationUserResultOutputWithCo
 	return o
 }
 
-// The email address of the Grafana user. Defaults to “.
 func (o GetOrganizationUserResultOutput) Email() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOrganizationUserResult) *string { return v.Email }).(pulumi.StringPtrOutput)
 }
@@ -126,17 +78,14 @@ func (o GetOrganizationUserResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationUserResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The username of the Grafana user. Defaults to “.
 func (o GetOrganizationUserResultOutput) Login() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOrganizationUserResult) *string { return v.Login }).(pulumi.StringPtrOutput)
 }
 
-// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 func (o GetOrganizationUserResultOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOrganizationUserResult) *string { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
-// The numerical ID of the Grafana user.
 func (o GetOrganizationUserResultOutput) UserId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetOrganizationUserResult) int { return v.UserId }).(pulumi.IntOutput)
 }

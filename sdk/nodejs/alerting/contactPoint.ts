@@ -6,44 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana Alerting contact points.
- *
- * > **Deprecated:** use `grafana.alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
- *
- * * Official documentation
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
- *
- * This resource requires Grafana 9.1.0 or later.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const myContactPoint = new grafana.alerting.ContactPoint("my_contact_point", {
- *     emails: [{
- *         addresses: [
- *             "one@company.org",
- *             "two@company.org",
- *         ],
- *         message: "{{ len .Alerts.Firing }} firing.",
- *         subject: "{{ template \"default.title\" .}}",
- *         singleEmail: true,
- *         disableResolveMessage: false,
- *     }],
- *     name: "My Contact Point",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_contact_point.name "{{ name }}"
- * terraform import grafana_contact_point.name "{{ orgID }}:{{ name }}"
- * ```
- */
 export class ContactPoint extends pulumi.CustomResource {
     /**
      * Get an existing ContactPoint resource's state with the given name, ID, and optional extra
@@ -92,7 +54,7 @@ export class ContactPoint extends pulumi.CustomResource {
      */
     declare public readonly dingdings: pulumi.Output<outputs.alerting.ContactPointDingding[] | undefined>;
     /**
-     * Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+     * Allow modifying the contact point from other sources than Terraform or the Grafana API.
      */
     declare public readonly disableProvenance: pulumi.Output<boolean | undefined>;
     /**
@@ -270,7 +232,7 @@ export interface ContactPointState {
      */
     dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[] | undefined>;
     /**
-     * Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+     * Allow modifying the contact point from other sources than Terraform or the Grafana API.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
@@ -376,7 +338,7 @@ export interface ContactPointArgs {
      */
     dingdings?: pulumi.Input<pulumi.Input<inputs.alerting.ContactPointDingding>[] | undefined>;
     /**
-     * Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+     * Allow modifying the contact point from other sources than Terraform or the Grafana API.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**

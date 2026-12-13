@@ -32,14 +32,14 @@ class StackArgs:
         The set of arguments for constructing a Stack resource.
 
         :param pulumi.Input[_builtins.str] slug: Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
         :param pulumi.Input[_builtins.str] description: Description of stack.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] region_slug: Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
         """
         pulumi.set(__self__, "slug", slug)
         if delete_protection is not None:
@@ -75,7 +75,7 @@ class StackArgs:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        Whether to enable delete protection for the stack, preventing accidental deletion.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -99,7 +99,7 @@ class StackArgs:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -147,7 +147,7 @@ class StackArgs:
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -159,7 +159,7 @@ class StackArgs:
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        How long to wait for readiness (if enabled).
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
@@ -187,8 +187,10 @@ class _StackState:
                  fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
                  fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 fleet_management_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 fleet_management_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
                  fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -200,8 +202,10 @@ class _StackState:
                  graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
                  graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 graphite_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 graphite_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
                  graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -213,8 +217,10 @@ class _StackState:
                  logs_name: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logs_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 logs_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_status: pulumi.Input[Optional[_builtins.str]] = None,
                  logs_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -226,27 +232,35 @@ class _StackState:
                  org_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 otlp_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 otlp_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_api_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_api_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_gateway_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pdc_gateway_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profiles_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profiles_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
                  profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -256,8 +270,10 @@ class _StackState:
                  prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 prometheus_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 prometheus_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -273,8 +289,10 @@ class _StackState:
                  traces_name: pulumi.Input[Optional[_builtins.str]] = None,
                  traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 traces_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
                  traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 traces_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
                  traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  traces_status: pulumi.Input[Optional[_builtins.str]] = None,
                  traces_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -295,14 +313,16 @@ class _StackState:
         :param pulumi.Input[_builtins.str] cluster_name: Name of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] cluster_slug: Slug of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] connections_api_url: Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
         :param pulumi.Input[_builtins.str] description: Description of stack.
         :param pulumi.Input[_builtins.str] fleet_management_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
         :param pulumi.Input[_builtins.str] fleet_management_name: Name of the Fleet Management instance configured for this stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_availability_zones: Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
         :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_private_dns: Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_regions: Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_service_name: Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] fleet_management_status: Status of the Fleet Management instance configured for this stack.
         :param pulumi.Input[_builtins.str] fleet_management_url: Base URL of the Fleet Management instance configured for this stack.
@@ -313,17 +333,21 @@ class _StackState:
         :param pulumi.Input[_builtins.str] graphite_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_availability_zones: Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Graphite (only for GCP stacks).
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_private_dns: Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_regions: Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_name: Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] influx_url: Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] logs_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
         :param pulumi.Input[_builtins.str] logs_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zones: Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Logs (only for GCP stacks).
         :param pulumi.Input[_builtins.str] logs_private_connectivity_info_private_dns: Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_regions: Regions for Logs when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] logs_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] logs_private_connectivity_info_service_name: Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] oncall_api_url: Base URL of the OnCall API instance configured for this stack.
@@ -332,34 +356,44 @@ class _StackState:
         :param pulumi.Input[_builtins.str] org_slug: Organization slug to assign to this stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_availability_zone_ids: Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_availability_zones: Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_domain_names: GCP Private Service Connect domain names for OTLP (only for GCP stacks).
         :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_private_dns: Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_regions: Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_service_name: Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] otlp_url: Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_availability_zone_ids: Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_availability_zones: Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_domain_names: GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
         :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_private_dns: Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_regions: Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_service_name: Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_availability_zone_ids: Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_availability_zones: Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_domain_names: GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
         :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_private_dns: Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_regions: Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_service_name: Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] profiles_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
         :param pulumi.Input[_builtins.str] profiles_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_availability_zones: Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Profiles (only for GCP stacks).
         :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_private_dns: Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_regions: Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_service_name: Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] prometheus_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
         :param pulumi.Input[_builtins.str] prometheus_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
         :param pulumi.Input[_builtins.str] prometheus_name: Prometheus name for this instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_availability_zones: Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
         :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_private_dns: Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_regions: Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_service_name: Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] prometheus_remote_endpoint: Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
         :param pulumi.Input[_builtins.str] prometheus_remote_write_endpoint: Use this URL to send prometheus metrics to Grafana cloud
@@ -374,13 +408,15 @@ class _StackState:
         :param pulumi.Input[_builtins.str] traces_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_availability_zones: Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Traces (only for GCP stacks).
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_private_dns: Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_regions: Regions for Traces when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_name: Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] traces_url: Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
         """
         if alertmanager_allowlist_url is not None:
             pulumi.set(__self__, "alertmanager_allowlist_url", alertmanager_allowlist_url)
@@ -414,10 +450,14 @@ class _StackState:
             pulumi.set(__self__, "fleet_management_private_connectivity_info_availability_zone_ids", fleet_management_private_connectivity_info_availability_zone_ids)
         if fleet_management_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "fleet_management_private_connectivity_info_availability_zones", fleet_management_private_connectivity_info_availability_zones)
+        if fleet_management_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "fleet_management_private_connectivity_info_domain_names", fleet_management_private_connectivity_info_domain_names)
         if fleet_management_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "fleet_management_private_connectivity_info_private_dns", fleet_management_private_connectivity_info_private_dns)
         if fleet_management_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "fleet_management_private_connectivity_info_regions", fleet_management_private_connectivity_info_regions)
+        if fleet_management_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "fleet_management_private_connectivity_info_service_attachment", fleet_management_private_connectivity_info_service_attachment)
         if fleet_management_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "fleet_management_private_connectivity_info_service_name", fleet_management_private_connectivity_info_service_name)
         if fleet_management_status is not None:
@@ -440,10 +480,14 @@ class _StackState:
             pulumi.set(__self__, "graphite_private_connectivity_info_availability_zone_ids", graphite_private_connectivity_info_availability_zone_ids)
         if graphite_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "graphite_private_connectivity_info_availability_zones", graphite_private_connectivity_info_availability_zones)
+        if graphite_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "graphite_private_connectivity_info_domain_names", graphite_private_connectivity_info_domain_names)
         if graphite_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "graphite_private_connectivity_info_private_dns", graphite_private_connectivity_info_private_dns)
         if graphite_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "graphite_private_connectivity_info_regions", graphite_private_connectivity_info_regions)
+        if graphite_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "graphite_private_connectivity_info_service_attachment", graphite_private_connectivity_info_service_attachment)
         if graphite_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "graphite_private_connectivity_info_service_name", graphite_private_connectivity_info_service_name)
         if graphite_status is not None:
@@ -466,10 +510,14 @@ class _StackState:
             pulumi.set(__self__, "logs_private_connectivity_info_availability_zone_ids", logs_private_connectivity_info_availability_zone_ids)
         if logs_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "logs_private_connectivity_info_availability_zones", logs_private_connectivity_info_availability_zones)
+        if logs_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "logs_private_connectivity_info_domain_names", logs_private_connectivity_info_domain_names)
         if logs_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "logs_private_connectivity_info_private_dns", logs_private_connectivity_info_private_dns)
         if logs_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "logs_private_connectivity_info_regions", logs_private_connectivity_info_regions)
+        if logs_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "logs_private_connectivity_info_service_attachment", logs_private_connectivity_info_service_attachment)
         if logs_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "logs_private_connectivity_info_service_name", logs_private_connectivity_info_service_name)
         if logs_status is not None:
@@ -492,10 +540,14 @@ class _StackState:
             pulumi.set(__self__, "otlp_private_connectivity_info_availability_zone_ids", otlp_private_connectivity_info_availability_zone_ids)
         if otlp_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "otlp_private_connectivity_info_availability_zones", otlp_private_connectivity_info_availability_zones)
+        if otlp_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "otlp_private_connectivity_info_domain_names", otlp_private_connectivity_info_domain_names)
         if otlp_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "otlp_private_connectivity_info_private_dns", otlp_private_connectivity_info_private_dns)
         if otlp_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "otlp_private_connectivity_info_regions", otlp_private_connectivity_info_regions)
+        if otlp_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "otlp_private_connectivity_info_service_attachment", otlp_private_connectivity_info_service_attachment)
         if otlp_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "otlp_private_connectivity_info_service_name", otlp_private_connectivity_info_service_name)
         if otlp_url is not None:
@@ -504,20 +556,28 @@ class _StackState:
             pulumi.set(__self__, "pdc_api_private_connectivity_info_availability_zone_ids", pdc_api_private_connectivity_info_availability_zone_ids)
         if pdc_api_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "pdc_api_private_connectivity_info_availability_zones", pdc_api_private_connectivity_info_availability_zones)
+        if pdc_api_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "pdc_api_private_connectivity_info_domain_names", pdc_api_private_connectivity_info_domain_names)
         if pdc_api_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "pdc_api_private_connectivity_info_private_dns", pdc_api_private_connectivity_info_private_dns)
         if pdc_api_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "pdc_api_private_connectivity_info_regions", pdc_api_private_connectivity_info_regions)
+        if pdc_api_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "pdc_api_private_connectivity_info_service_attachment", pdc_api_private_connectivity_info_service_attachment)
         if pdc_api_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "pdc_api_private_connectivity_info_service_name", pdc_api_private_connectivity_info_service_name)
         if pdc_gateway_private_connectivity_info_availability_zone_ids is not None:
             pulumi.set(__self__, "pdc_gateway_private_connectivity_info_availability_zone_ids", pdc_gateway_private_connectivity_info_availability_zone_ids)
         if pdc_gateway_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "pdc_gateway_private_connectivity_info_availability_zones", pdc_gateway_private_connectivity_info_availability_zones)
+        if pdc_gateway_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "pdc_gateway_private_connectivity_info_domain_names", pdc_gateway_private_connectivity_info_domain_names)
         if pdc_gateway_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "pdc_gateway_private_connectivity_info_private_dns", pdc_gateway_private_connectivity_info_private_dns)
         if pdc_gateway_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "pdc_gateway_private_connectivity_info_regions", pdc_gateway_private_connectivity_info_regions)
+        if pdc_gateway_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "pdc_gateway_private_connectivity_info_service_attachment", pdc_gateway_private_connectivity_info_service_attachment)
         if pdc_gateway_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "pdc_gateway_private_connectivity_info_service_name", pdc_gateway_private_connectivity_info_service_name)
         if profiles_allowlist_url is not None:
@@ -530,10 +590,14 @@ class _StackState:
             pulumi.set(__self__, "profiles_private_connectivity_info_availability_zone_ids", profiles_private_connectivity_info_availability_zone_ids)
         if profiles_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "profiles_private_connectivity_info_availability_zones", profiles_private_connectivity_info_availability_zones)
+        if profiles_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "profiles_private_connectivity_info_domain_names", profiles_private_connectivity_info_domain_names)
         if profiles_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "profiles_private_connectivity_info_private_dns", profiles_private_connectivity_info_private_dns)
         if profiles_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "profiles_private_connectivity_info_regions", profiles_private_connectivity_info_regions)
+        if profiles_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "profiles_private_connectivity_info_service_attachment", profiles_private_connectivity_info_service_attachment)
         if profiles_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "profiles_private_connectivity_info_service_name", profiles_private_connectivity_info_service_name)
         if profiles_status is not None:
@@ -552,10 +616,14 @@ class _StackState:
             pulumi.set(__self__, "prometheus_private_connectivity_info_availability_zone_ids", prometheus_private_connectivity_info_availability_zone_ids)
         if prometheus_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "prometheus_private_connectivity_info_availability_zones", prometheus_private_connectivity_info_availability_zones)
+        if prometheus_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "prometheus_private_connectivity_info_domain_names", prometheus_private_connectivity_info_domain_names)
         if prometheus_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "prometheus_private_connectivity_info_private_dns", prometheus_private_connectivity_info_private_dns)
         if prometheus_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "prometheus_private_connectivity_info_regions", prometheus_private_connectivity_info_regions)
+        if prometheus_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "prometheus_private_connectivity_info_service_attachment", prometheus_private_connectivity_info_service_attachment)
         if prometheus_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "prometheus_private_connectivity_info_service_name", prometheus_private_connectivity_info_service_name)
         if prometheus_remote_endpoint is not None:
@@ -586,10 +654,14 @@ class _StackState:
             pulumi.set(__self__, "traces_private_connectivity_info_availability_zone_ids", traces_private_connectivity_info_availability_zone_ids)
         if traces_private_connectivity_info_availability_zones is not None:
             pulumi.set(__self__, "traces_private_connectivity_info_availability_zones", traces_private_connectivity_info_availability_zones)
+        if traces_private_connectivity_info_domain_names is not None:
+            pulumi.set(__self__, "traces_private_connectivity_info_domain_names", traces_private_connectivity_info_domain_names)
         if traces_private_connectivity_info_private_dns is not None:
             pulumi.set(__self__, "traces_private_connectivity_info_private_dns", traces_private_connectivity_info_private_dns)
         if traces_private_connectivity_info_regions is not None:
             pulumi.set(__self__, "traces_private_connectivity_info_regions", traces_private_connectivity_info_regions)
+        if traces_private_connectivity_info_service_attachment is not None:
+            pulumi.set(__self__, "traces_private_connectivity_info_service_attachment", traces_private_connectivity_info_service_attachment)
         if traces_private_connectivity_info_service_name is not None:
             pulumi.set(__self__, "traces_private_connectivity_info_service_name", traces_private_connectivity_info_service_name)
         if traces_status is not None:
@@ -729,7 +801,7 @@ class _StackState:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        Whether to enable delete protection for the stack, preventing accidental deletion.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -798,6 +870,18 @@ class _StackState:
         pulumi.set(self, "fleet_management_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="fleetManagementPrivateConnectivityInfoDomainNames")
+    def fleet_management_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+        """
+        return pulumi.get(self, "fleet_management_private_connectivity_info_domain_names")
+
+    @fleet_management_private_connectivity_info_domain_names.setter
+    def fleet_management_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "fleet_management_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoPrivateDns")
     def fleet_management_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -820,6 +904,18 @@ class _StackState:
     @fleet_management_private_connectivity_info_regions.setter
     def fleet_management_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "fleet_management_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceAttachment")
+    def fleet_management_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "fleet_management_private_connectivity_info_service_attachment")
+
+    @fleet_management_private_connectivity_info_service_attachment.setter
+    def fleet_management_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fleet_management_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceName")
@@ -951,6 +1047,18 @@ class _StackState:
         pulumi.set(self, "graphite_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="graphitePrivateConnectivityInfoDomainNames")
+    def graphite_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+        """
+        return pulumi.get(self, "graphite_private_connectivity_info_domain_names")
+
+    @graphite_private_connectivity_info_domain_names.setter
+    def graphite_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "graphite_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoPrivateDns")
     def graphite_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -973,6 +1081,18 @@ class _StackState:
     @graphite_private_connectivity_info_regions.setter
     def graphite_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "graphite_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="graphitePrivateConnectivityInfoServiceAttachment")
+    def graphite_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "graphite_private_connectivity_info_service_attachment")
+
+    @graphite_private_connectivity_info_service_attachment.setter
+    def graphite_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "graphite_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoServiceName")
@@ -1029,7 +1149,7 @@ class _StackState:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -1095,6 +1215,18 @@ class _StackState:
         pulumi.set(self, "logs_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="logsPrivateConnectivityInfoDomainNames")
+    def logs_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Logs (only for GCP stacks).
+        """
+        return pulumi.get(self, "logs_private_connectivity_info_domain_names")
+
+    @logs_private_connectivity_info_domain_names.setter
+    def logs_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "logs_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoPrivateDns")
     def logs_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1117,6 +1249,18 @@ class _StackState:
     @logs_private_connectivity_info_regions.setter
     def logs_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "logs_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logsPrivateConnectivityInfoServiceAttachment")
+    def logs_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "logs_private_connectivity_info_service_attachment")
+
+    @logs_private_connectivity_info_service_attachment.setter
+    def logs_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logs_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoServiceName")
@@ -1242,6 +1386,18 @@ class _StackState:
         pulumi.set(self, "otlp_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="otlpPrivateConnectivityInfoDomainNames")
+    def otlp_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+        """
+        return pulumi.get(self, "otlp_private_connectivity_info_domain_names")
+
+    @otlp_private_connectivity_info_domain_names.setter
+    def otlp_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "otlp_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoPrivateDns")
     def otlp_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1264,6 +1420,18 @@ class _StackState:
     @otlp_private_connectivity_info_regions.setter
     def otlp_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "otlp_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="otlpPrivateConnectivityInfoServiceAttachment")
+    def otlp_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "otlp_private_connectivity_info_service_attachment")
+
+    @otlp_private_connectivity_info_service_attachment.setter
+    def otlp_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "otlp_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoServiceName")
@@ -1314,6 +1482,18 @@ class _StackState:
         pulumi.set(self, "pdc_api_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="pdcApiPrivateConnectivityInfoDomainNames")
+    def pdc_api_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+        """
+        return pulumi.get(self, "pdc_api_private_connectivity_info_domain_names")
+
+    @pdc_api_private_connectivity_info_domain_names.setter
+    def pdc_api_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "pdc_api_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoPrivateDns")
     def pdc_api_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1336,6 +1516,18 @@ class _StackState:
     @pdc_api_private_connectivity_info_regions.setter
     def pdc_api_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_api_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceAttachment")
+    def pdc_api_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "pdc_api_private_connectivity_info_service_attachment")
+
+    @pdc_api_private_connectivity_info_service_attachment.setter
+    def pdc_api_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pdc_api_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceName")
@@ -1374,6 +1566,18 @@ class _StackState:
         pulumi.set(self, "pdc_gateway_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoDomainNames")
+    def pdc_gateway_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+        """
+        return pulumi.get(self, "pdc_gateway_private_connectivity_info_domain_names")
+
+    @pdc_gateway_private_connectivity_info_domain_names.setter
+    def pdc_gateway_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "pdc_gateway_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoPrivateDns")
     def pdc_gateway_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1396,6 +1600,18 @@ class _StackState:
     @pdc_gateway_private_connectivity_info_regions.setter
     def pdc_gateway_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pdc_gateway_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceAttachment")
+    def pdc_gateway_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "pdc_gateway_private_connectivity_info_service_attachment")
+
+    @pdc_gateway_private_connectivity_info_service_attachment.setter
+    def pdc_gateway_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "pdc_gateway_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceName")
@@ -1467,6 +1683,18 @@ class _StackState:
         pulumi.set(self, "profiles_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="profilesPrivateConnectivityInfoDomainNames")
+    def profiles_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+        """
+        return pulumi.get(self, "profiles_private_connectivity_info_domain_names")
+
+    @profiles_private_connectivity_info_domain_names.setter
+    def profiles_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "profiles_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoPrivateDns")
     def profiles_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1489,6 +1717,18 @@ class _StackState:
     @profiles_private_connectivity_info_regions.setter
     def profiles_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "profiles_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="profilesPrivateConnectivityInfoServiceAttachment")
+    def profiles_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "profiles_private_connectivity_info_service_attachment")
+
+    @profiles_private_connectivity_info_service_attachment.setter
+    def profiles_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "profiles_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoServiceName")
@@ -1590,6 +1830,18 @@ class _StackState:
         pulumi.set(self, "prometheus_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="prometheusPrivateConnectivityInfoDomainNames")
+    def prometheus_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+        """
+        return pulumi.get(self, "prometheus_private_connectivity_info_domain_names")
+
+    @prometheus_private_connectivity_info_domain_names.setter
+    def prometheus_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "prometheus_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoPrivateDns")
     def prometheus_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1612,6 +1864,18 @@ class _StackState:
     @prometheus_private_connectivity_info_regions.setter
     def prometheus_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "prometheus_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceAttachment")
+    def prometheus_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "prometheus_private_connectivity_info_service_attachment")
+
+    @prometheus_private_connectivity_info_service_attachment.setter
+    def prometheus_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "prometheus_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceName")
@@ -1791,6 +2055,18 @@ class _StackState:
         pulumi.set(self, "traces_private_connectivity_info_availability_zones", value)
 
     @_builtins.property
+    @pulumi.getter(name="tracesPrivateConnectivityInfoDomainNames")
+    def traces_private_connectivity_info_domain_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        GCP Private Service Connect domain names for Traces (only for GCP stacks).
+        """
+        return pulumi.get(self, "traces_private_connectivity_info_domain_names")
+
+    @traces_private_connectivity_info_domain_names.setter
+    def traces_private_connectivity_info_domain_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "traces_private_connectivity_info_domain_names", value)
+
+    @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoPrivateDns")
     def traces_private_connectivity_info_private_dns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1813,6 +2089,18 @@ class _StackState:
     @traces_private_connectivity_info_regions.setter
     def traces_private_connectivity_info_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "traces_private_connectivity_info_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tracesPrivateConnectivityInfoServiceAttachment")
+    def traces_private_connectivity_info_service_attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "traces_private_connectivity_info_service_attachment")
+
+    @traces_private_connectivity_info_service_attachment.setter
+    def traces_private_connectivity_info_service_attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "traces_private_connectivity_info_service_attachment", value)
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoServiceName")
@@ -1872,7 +2160,7 @@ class _StackState:
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -1884,7 +2172,7 @@ class _StackState:
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        How long to wait for readiness (if enabled).
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
@@ -1910,45 +2198,19 @@ class Stack(pulumi.CustomResource):
                  wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
-
-        Required access policy scopes:
-
-        * stacks:read
-        * stacks:write
-        * stacks:delete
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.cloud.Stack("test",
-            name="gcloudstacktest",
-            slug="gcloudstacktest",
-            region_slug="eu",
-            description="Test Grafana Cloud Stack")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
-        ```
-
+        Create a Stack resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
         :param pulumi.Input[_builtins.str] description: Description of stack.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] region_slug: Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] slug: Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
         """
         ...
     @overload
@@ -1957,33 +2219,7 @@ class Stack(pulumi.CustomResource):
                  args: StackArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
-
-        Required access policy scopes:
-
-        * stacks:read
-        * stacks:write
-        * stacks:delete
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.cloud.Stack("test",
-            name="gcloudstacktest",
-            slug="gcloudstacktest",
-            region_slug="eu",
-            description="Test Grafana Cloud Stack")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
-        ```
-
+        Create a Stack resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param StackArgs args: The arguments to use to populate this resource's properties.
@@ -2043,8 +2279,10 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["fleet_management_name"] = None
             __props__.__dict__["fleet_management_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["fleet_management_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["fleet_management_private_connectivity_info_domain_names"] = None
             __props__.__dict__["fleet_management_private_connectivity_info_private_dns"] = None
             __props__.__dict__["fleet_management_private_connectivity_info_regions"] = None
+            __props__.__dict__["fleet_management_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["fleet_management_private_connectivity_info_service_name"] = None
             __props__.__dict__["fleet_management_status"] = None
             __props__.__dict__["fleet_management_url"] = None
@@ -2056,8 +2294,10 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["graphite_name"] = None
             __props__.__dict__["graphite_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["graphite_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["graphite_private_connectivity_info_domain_names"] = None
             __props__.__dict__["graphite_private_connectivity_info_private_dns"] = None
             __props__.__dict__["graphite_private_connectivity_info_regions"] = None
+            __props__.__dict__["graphite_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["graphite_private_connectivity_info_service_name"] = None
             __props__.__dict__["graphite_status"] = None
             __props__.__dict__["graphite_url"] = None
@@ -2068,8 +2308,10 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["logs_name"] = None
             __props__.__dict__["logs_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["logs_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["logs_private_connectivity_info_domain_names"] = None
             __props__.__dict__["logs_private_connectivity_info_private_dns"] = None
             __props__.__dict__["logs_private_connectivity_info_regions"] = None
+            __props__.__dict__["logs_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["logs_private_connectivity_info_service_name"] = None
             __props__.__dict__["logs_status"] = None
             __props__.__dict__["logs_url"] = None
@@ -2080,27 +2322,35 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["org_slug"] = None
             __props__.__dict__["otlp_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["otlp_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["otlp_private_connectivity_info_domain_names"] = None
             __props__.__dict__["otlp_private_connectivity_info_private_dns"] = None
             __props__.__dict__["otlp_private_connectivity_info_regions"] = None
+            __props__.__dict__["otlp_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["otlp_private_connectivity_info_service_name"] = None
             __props__.__dict__["otlp_url"] = None
             __props__.__dict__["pdc_api_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["pdc_api_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["pdc_api_private_connectivity_info_domain_names"] = None
             __props__.__dict__["pdc_api_private_connectivity_info_private_dns"] = None
             __props__.__dict__["pdc_api_private_connectivity_info_regions"] = None
+            __props__.__dict__["pdc_api_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["pdc_api_private_connectivity_info_service_name"] = None
             __props__.__dict__["pdc_gateway_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["pdc_gateway_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["pdc_gateway_private_connectivity_info_domain_names"] = None
             __props__.__dict__["pdc_gateway_private_connectivity_info_private_dns"] = None
             __props__.__dict__["pdc_gateway_private_connectivity_info_regions"] = None
+            __props__.__dict__["pdc_gateway_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["pdc_gateway_private_connectivity_info_service_name"] = None
             __props__.__dict__["profiles_allowlist_url"] = None
             __props__.__dict__["profiles_ip_allow_list_cname"] = None
             __props__.__dict__["profiles_name"] = None
             __props__.__dict__["profiles_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["profiles_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["profiles_private_connectivity_info_domain_names"] = None
             __props__.__dict__["profiles_private_connectivity_info_private_dns"] = None
             __props__.__dict__["profiles_private_connectivity_info_regions"] = None
+            __props__.__dict__["profiles_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["profiles_private_connectivity_info_service_name"] = None
             __props__.__dict__["profiles_status"] = None
             __props__.__dict__["profiles_url"] = None
@@ -2110,8 +2360,10 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["prometheus_name"] = None
             __props__.__dict__["prometheus_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["prometheus_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["prometheus_private_connectivity_info_domain_names"] = None
             __props__.__dict__["prometheus_private_connectivity_info_private_dns"] = None
             __props__.__dict__["prometheus_private_connectivity_info_regions"] = None
+            __props__.__dict__["prometheus_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["prometheus_private_connectivity_info_service_name"] = None
             __props__.__dict__["prometheus_remote_endpoint"] = None
             __props__.__dict__["prometheus_remote_write_endpoint"] = None
@@ -2125,8 +2377,10 @@ class Stack(pulumi.CustomResource):
             __props__.__dict__["traces_name"] = None
             __props__.__dict__["traces_private_connectivity_info_availability_zone_ids"] = None
             __props__.__dict__["traces_private_connectivity_info_availability_zones"] = None
+            __props__.__dict__["traces_private_connectivity_info_domain_names"] = None
             __props__.__dict__["traces_private_connectivity_info_private_dns"] = None
             __props__.__dict__["traces_private_connectivity_info_regions"] = None
+            __props__.__dict__["traces_private_connectivity_info_service_attachment"] = None
             __props__.__dict__["traces_private_connectivity_info_service_name"] = None
             __props__.__dict__["traces_status"] = None
             __props__.__dict__["traces_url"] = None
@@ -2157,8 +2411,10 @@ class Stack(pulumi.CustomResource):
             fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2170,8 +2426,10 @@ class Stack(pulumi.CustomResource):
             graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2183,8 +2441,10 @@ class Stack(pulumi.CustomResource):
             logs_name: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             logs_status: pulumi.Input[Optional[_builtins.str]] = None,
             logs_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2196,27 +2456,35 @@ class Stack(pulumi.CustomResource):
             org_slug: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2226,8 +2494,10 @@ class Stack(pulumi.CustomResource):
             prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2243,8 +2513,10 @@ class Stack(pulumi.CustomResource):
             traces_name: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             traces_status: pulumi.Input[Optional[_builtins.str]] = None,
             traces_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2269,14 +2541,16 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_name: Name of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] cluster_slug: Slug of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] connections_api_url: Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
         :param pulumi.Input[_builtins.str] description: Description of stack.
         :param pulumi.Input[_builtins.str] fleet_management_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
         :param pulumi.Input[_builtins.str] fleet_management_name: Name of the Fleet Management instance configured for this stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_availability_zones: Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
         :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_private_dns: Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fleet_management_private_connectivity_info_regions: Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] fleet_management_private_connectivity_info_service_name: Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] fleet_management_status: Status of the Fleet Management instance configured for this stack.
         :param pulumi.Input[_builtins.str] fleet_management_url: Base URL of the Fleet Management instance configured for this stack.
@@ -2287,17 +2561,21 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] graphite_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_availability_zones: Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Graphite (only for GCP stacks).
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_private_dns: Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] graphite_private_connectivity_info_regions: Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_name: Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] influx_url: Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] logs_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
         :param pulumi.Input[_builtins.str] logs_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zones: Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Logs (only for GCP stacks).
         :param pulumi.Input[_builtins.str] logs_private_connectivity_info_private_dns: Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_regions: Regions for Logs when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] logs_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] logs_private_connectivity_info_service_name: Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] oncall_api_url: Base URL of the OnCall API instance configured for this stack.
@@ -2306,34 +2584,44 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_slug: Organization slug to assign to this stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_availability_zone_ids: Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_availability_zones: Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_domain_names: GCP Private Service Connect domain names for OTLP (only for GCP stacks).
         :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_private_dns: Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] otlp_private_connectivity_info_regions: Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] otlp_private_connectivity_info_service_name: Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] otlp_url: Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_availability_zone_ids: Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_availability_zones: Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_domain_names: GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
         :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_private_dns: Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_api_private_connectivity_info_regions: Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] pdc_api_private_connectivity_info_service_name: Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_availability_zone_ids: Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_availability_zones: Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_domain_names: GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
         :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_private_dns: Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pdc_gateway_private_connectivity_info_regions: Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] pdc_gateway_private_connectivity_info_service_name: Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] profiles_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
         :param pulumi.Input[_builtins.str] profiles_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_availability_zones: Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Profiles (only for GCP stacks).
         :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_private_dns: Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profiles_private_connectivity_info_regions: Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] profiles_private_connectivity_info_service_name: Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] prometheus_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
         :param pulumi.Input[_builtins.str] prometheus_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
         :param pulumi.Input[_builtins.str] prometheus_name: Prometheus name for this instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_availability_zones: Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
         :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_private_dns: Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prometheus_private_connectivity_info_regions: Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] prometheus_private_connectivity_info_service_name: Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] prometheus_remote_endpoint: Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
         :param pulumi.Input[_builtins.str] prometheus_remote_write_endpoint: Use this URL to send prometheus metrics to Grafana cloud
@@ -2348,13 +2636,15 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] traces_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_availability_zones: Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_domain_names: GCP Private Service Connect domain names for Traces (only for GCP stacks).
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_private_dns: Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traces_private_connectivity_info_regions: Regions for Traces when using AWS PrivateLink (only for AWS stacks)
+        :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_name: Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] traces_url: Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -2376,8 +2666,10 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["fleet_management_name"] = fleet_management_name
         __props__.__dict__["fleet_management_private_connectivity_info_availability_zone_ids"] = fleet_management_private_connectivity_info_availability_zone_ids
         __props__.__dict__["fleet_management_private_connectivity_info_availability_zones"] = fleet_management_private_connectivity_info_availability_zones
+        __props__.__dict__["fleet_management_private_connectivity_info_domain_names"] = fleet_management_private_connectivity_info_domain_names
         __props__.__dict__["fleet_management_private_connectivity_info_private_dns"] = fleet_management_private_connectivity_info_private_dns
         __props__.__dict__["fleet_management_private_connectivity_info_regions"] = fleet_management_private_connectivity_info_regions
+        __props__.__dict__["fleet_management_private_connectivity_info_service_attachment"] = fleet_management_private_connectivity_info_service_attachment
         __props__.__dict__["fleet_management_private_connectivity_info_service_name"] = fleet_management_private_connectivity_info_service_name
         __props__.__dict__["fleet_management_status"] = fleet_management_status
         __props__.__dict__["fleet_management_url"] = fleet_management_url
@@ -2389,8 +2681,10 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["graphite_name"] = graphite_name
         __props__.__dict__["graphite_private_connectivity_info_availability_zone_ids"] = graphite_private_connectivity_info_availability_zone_ids
         __props__.__dict__["graphite_private_connectivity_info_availability_zones"] = graphite_private_connectivity_info_availability_zones
+        __props__.__dict__["graphite_private_connectivity_info_domain_names"] = graphite_private_connectivity_info_domain_names
         __props__.__dict__["graphite_private_connectivity_info_private_dns"] = graphite_private_connectivity_info_private_dns
         __props__.__dict__["graphite_private_connectivity_info_regions"] = graphite_private_connectivity_info_regions
+        __props__.__dict__["graphite_private_connectivity_info_service_attachment"] = graphite_private_connectivity_info_service_attachment
         __props__.__dict__["graphite_private_connectivity_info_service_name"] = graphite_private_connectivity_info_service_name
         __props__.__dict__["graphite_status"] = graphite_status
         __props__.__dict__["graphite_url"] = graphite_url
@@ -2402,8 +2696,10 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["logs_name"] = logs_name
         __props__.__dict__["logs_private_connectivity_info_availability_zone_ids"] = logs_private_connectivity_info_availability_zone_ids
         __props__.__dict__["logs_private_connectivity_info_availability_zones"] = logs_private_connectivity_info_availability_zones
+        __props__.__dict__["logs_private_connectivity_info_domain_names"] = logs_private_connectivity_info_domain_names
         __props__.__dict__["logs_private_connectivity_info_private_dns"] = logs_private_connectivity_info_private_dns
         __props__.__dict__["logs_private_connectivity_info_regions"] = logs_private_connectivity_info_regions
+        __props__.__dict__["logs_private_connectivity_info_service_attachment"] = logs_private_connectivity_info_service_attachment
         __props__.__dict__["logs_private_connectivity_info_service_name"] = logs_private_connectivity_info_service_name
         __props__.__dict__["logs_status"] = logs_status
         __props__.__dict__["logs_url"] = logs_url
@@ -2415,27 +2711,35 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["org_slug"] = org_slug
         __props__.__dict__["otlp_private_connectivity_info_availability_zone_ids"] = otlp_private_connectivity_info_availability_zone_ids
         __props__.__dict__["otlp_private_connectivity_info_availability_zones"] = otlp_private_connectivity_info_availability_zones
+        __props__.__dict__["otlp_private_connectivity_info_domain_names"] = otlp_private_connectivity_info_domain_names
         __props__.__dict__["otlp_private_connectivity_info_private_dns"] = otlp_private_connectivity_info_private_dns
         __props__.__dict__["otlp_private_connectivity_info_regions"] = otlp_private_connectivity_info_regions
+        __props__.__dict__["otlp_private_connectivity_info_service_attachment"] = otlp_private_connectivity_info_service_attachment
         __props__.__dict__["otlp_private_connectivity_info_service_name"] = otlp_private_connectivity_info_service_name
         __props__.__dict__["otlp_url"] = otlp_url
         __props__.__dict__["pdc_api_private_connectivity_info_availability_zone_ids"] = pdc_api_private_connectivity_info_availability_zone_ids
         __props__.__dict__["pdc_api_private_connectivity_info_availability_zones"] = pdc_api_private_connectivity_info_availability_zones
+        __props__.__dict__["pdc_api_private_connectivity_info_domain_names"] = pdc_api_private_connectivity_info_domain_names
         __props__.__dict__["pdc_api_private_connectivity_info_private_dns"] = pdc_api_private_connectivity_info_private_dns
         __props__.__dict__["pdc_api_private_connectivity_info_regions"] = pdc_api_private_connectivity_info_regions
+        __props__.__dict__["pdc_api_private_connectivity_info_service_attachment"] = pdc_api_private_connectivity_info_service_attachment
         __props__.__dict__["pdc_api_private_connectivity_info_service_name"] = pdc_api_private_connectivity_info_service_name
         __props__.__dict__["pdc_gateway_private_connectivity_info_availability_zone_ids"] = pdc_gateway_private_connectivity_info_availability_zone_ids
         __props__.__dict__["pdc_gateway_private_connectivity_info_availability_zones"] = pdc_gateway_private_connectivity_info_availability_zones
+        __props__.__dict__["pdc_gateway_private_connectivity_info_domain_names"] = pdc_gateway_private_connectivity_info_domain_names
         __props__.__dict__["pdc_gateway_private_connectivity_info_private_dns"] = pdc_gateway_private_connectivity_info_private_dns
         __props__.__dict__["pdc_gateway_private_connectivity_info_regions"] = pdc_gateway_private_connectivity_info_regions
+        __props__.__dict__["pdc_gateway_private_connectivity_info_service_attachment"] = pdc_gateway_private_connectivity_info_service_attachment
         __props__.__dict__["pdc_gateway_private_connectivity_info_service_name"] = pdc_gateway_private_connectivity_info_service_name
         __props__.__dict__["profiles_allowlist_url"] = profiles_allowlist_url
         __props__.__dict__["profiles_ip_allow_list_cname"] = profiles_ip_allow_list_cname
         __props__.__dict__["profiles_name"] = profiles_name
         __props__.__dict__["profiles_private_connectivity_info_availability_zone_ids"] = profiles_private_connectivity_info_availability_zone_ids
         __props__.__dict__["profiles_private_connectivity_info_availability_zones"] = profiles_private_connectivity_info_availability_zones
+        __props__.__dict__["profiles_private_connectivity_info_domain_names"] = profiles_private_connectivity_info_domain_names
         __props__.__dict__["profiles_private_connectivity_info_private_dns"] = profiles_private_connectivity_info_private_dns
         __props__.__dict__["profiles_private_connectivity_info_regions"] = profiles_private_connectivity_info_regions
+        __props__.__dict__["profiles_private_connectivity_info_service_attachment"] = profiles_private_connectivity_info_service_attachment
         __props__.__dict__["profiles_private_connectivity_info_service_name"] = profiles_private_connectivity_info_service_name
         __props__.__dict__["profiles_status"] = profiles_status
         __props__.__dict__["profiles_url"] = profiles_url
@@ -2445,8 +2749,10 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["prometheus_name"] = prometheus_name
         __props__.__dict__["prometheus_private_connectivity_info_availability_zone_ids"] = prometheus_private_connectivity_info_availability_zone_ids
         __props__.__dict__["prometheus_private_connectivity_info_availability_zones"] = prometheus_private_connectivity_info_availability_zones
+        __props__.__dict__["prometheus_private_connectivity_info_domain_names"] = prometheus_private_connectivity_info_domain_names
         __props__.__dict__["prometheus_private_connectivity_info_private_dns"] = prometheus_private_connectivity_info_private_dns
         __props__.__dict__["prometheus_private_connectivity_info_regions"] = prometheus_private_connectivity_info_regions
+        __props__.__dict__["prometheus_private_connectivity_info_service_attachment"] = prometheus_private_connectivity_info_service_attachment
         __props__.__dict__["prometheus_private_connectivity_info_service_name"] = prometheus_private_connectivity_info_service_name
         __props__.__dict__["prometheus_remote_endpoint"] = prometheus_remote_endpoint
         __props__.__dict__["prometheus_remote_write_endpoint"] = prometheus_remote_write_endpoint
@@ -2462,8 +2768,10 @@ class Stack(pulumi.CustomResource):
         __props__.__dict__["traces_name"] = traces_name
         __props__.__dict__["traces_private_connectivity_info_availability_zone_ids"] = traces_private_connectivity_info_availability_zone_ids
         __props__.__dict__["traces_private_connectivity_info_availability_zones"] = traces_private_connectivity_info_availability_zones
+        __props__.__dict__["traces_private_connectivity_info_domain_names"] = traces_private_connectivity_info_domain_names
         __props__.__dict__["traces_private_connectivity_info_private_dns"] = traces_private_connectivity_info_private_dns
         __props__.__dict__["traces_private_connectivity_info_regions"] = traces_private_connectivity_info_regions
+        __props__.__dict__["traces_private_connectivity_info_service_attachment"] = traces_private_connectivity_info_service_attachment
         __props__.__dict__["traces_private_connectivity_info_service_name"] = traces_private_connectivity_info_service_name
         __props__.__dict__["traces_status"] = traces_status
         __props__.__dict__["traces_url"] = traces_url
@@ -2492,8 +2800,10 @@ class Stack(pulumi.CustomResource):
             fleet_management_name: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             fleet_management_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             fleet_management_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            fleet_management_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_status: pulumi.Input[Optional[_builtins.str]] = None,
             fleet_management_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2505,8 +2815,10 @@ class Stack(pulumi.CustomResource):
             graphite_name: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             graphite_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             graphite_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            graphite_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_status: pulumi.Input[Optional[_builtins.str]] = None,
             graphite_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2518,8 +2830,10 @@ class Stack(pulumi.CustomResource):
             logs_name: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logs_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             logs_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            logs_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             logs_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             logs_status: pulumi.Input[Optional[_builtins.str]] = None,
             logs_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2531,27 +2845,35 @@ class Stack(pulumi.CustomResource):
             org_slug: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             otlp_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             otlp_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            otlp_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             otlp_url: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_api_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_api_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_api_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_api_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_gateway_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             pdc_gateway_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            pdc_gateway_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             pdc_gateway_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_allowlist_url: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_ip_allow_list_cname: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             profiles_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             profiles_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            profiles_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_status: pulumi.Input[Optional[_builtins.str]] = None,
             profiles_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2561,8 +2883,10 @@ class Stack(pulumi.CustomResource):
             prometheus_name: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             prometheus_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             prometheus_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            prometheus_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_remote_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_remote_write_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2578,8 +2902,10 @@ class Stack(pulumi.CustomResource):
             traces_name: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_availability_zone_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             traces_private_connectivity_info_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_domain_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             traces_private_connectivity_info_private_dns: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            traces_private_connectivity_info_service_attachment: pulumi.Input[Optional[_builtins.str]] = None,
             traces_private_connectivity_info_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             traces_status: pulumi.Input[Optional[_builtins.str]] = None,
             traces_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2604,8 +2930,10 @@ class Stack(pulumi.CustomResource):
         __props__["fleetManagementName"] = fleet_management_name
         __props__["fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"] = fleet_management_private_connectivity_info_availability_zone_ids
         __props__["fleetManagementPrivateConnectivityInfoAvailabilityZones"] = fleet_management_private_connectivity_info_availability_zones
+        __props__["fleetManagementPrivateConnectivityInfoDomainNames"] = fleet_management_private_connectivity_info_domain_names
         __props__["fleetManagementPrivateConnectivityInfoPrivateDns"] = fleet_management_private_connectivity_info_private_dns
         __props__["fleetManagementPrivateConnectivityInfoRegions"] = fleet_management_private_connectivity_info_regions
+        __props__["fleetManagementPrivateConnectivityInfoServiceAttachment"] = fleet_management_private_connectivity_info_service_attachment
         __props__["fleetManagementPrivateConnectivityInfoServiceName"] = fleet_management_private_connectivity_info_service_name
         __props__["fleetManagementStatus"] = fleet_management_status
         __props__["fleetManagementUrl"] = fleet_management_url
@@ -2617,8 +2945,10 @@ class Stack(pulumi.CustomResource):
         __props__["graphiteName"] = graphite_name
         __props__["graphitePrivateConnectivityInfoAvailabilityZoneIds"] = graphite_private_connectivity_info_availability_zone_ids
         __props__["graphitePrivateConnectivityInfoAvailabilityZones"] = graphite_private_connectivity_info_availability_zones
+        __props__["graphitePrivateConnectivityInfoDomainNames"] = graphite_private_connectivity_info_domain_names
         __props__["graphitePrivateConnectivityInfoPrivateDns"] = graphite_private_connectivity_info_private_dns
         __props__["graphitePrivateConnectivityInfoRegions"] = graphite_private_connectivity_info_regions
+        __props__["graphitePrivateConnectivityInfoServiceAttachment"] = graphite_private_connectivity_info_service_attachment
         __props__["graphitePrivateConnectivityInfoServiceName"] = graphite_private_connectivity_info_service_name
         __props__["graphiteStatus"] = graphite_status
         __props__["graphiteUrl"] = graphite_url
@@ -2630,8 +2960,10 @@ class Stack(pulumi.CustomResource):
         __props__["logsName"] = logs_name
         __props__["logsPrivateConnectivityInfoAvailabilityZoneIds"] = logs_private_connectivity_info_availability_zone_ids
         __props__["logsPrivateConnectivityInfoAvailabilityZones"] = logs_private_connectivity_info_availability_zones
+        __props__["logsPrivateConnectivityInfoDomainNames"] = logs_private_connectivity_info_domain_names
         __props__["logsPrivateConnectivityInfoPrivateDns"] = logs_private_connectivity_info_private_dns
         __props__["logsPrivateConnectivityInfoRegions"] = logs_private_connectivity_info_regions
+        __props__["logsPrivateConnectivityInfoServiceAttachment"] = logs_private_connectivity_info_service_attachment
         __props__["logsPrivateConnectivityInfoServiceName"] = logs_private_connectivity_info_service_name
         __props__["logsStatus"] = logs_status
         __props__["logsUrl"] = logs_url
@@ -2643,27 +2975,35 @@ class Stack(pulumi.CustomResource):
         __props__["orgSlug"] = org_slug
         __props__["otlpPrivateConnectivityInfoAvailabilityZoneIds"] = otlp_private_connectivity_info_availability_zone_ids
         __props__["otlpPrivateConnectivityInfoAvailabilityZones"] = otlp_private_connectivity_info_availability_zones
+        __props__["otlpPrivateConnectivityInfoDomainNames"] = otlp_private_connectivity_info_domain_names
         __props__["otlpPrivateConnectivityInfoPrivateDns"] = otlp_private_connectivity_info_private_dns
         __props__["otlpPrivateConnectivityInfoRegions"] = otlp_private_connectivity_info_regions
+        __props__["otlpPrivateConnectivityInfoServiceAttachment"] = otlp_private_connectivity_info_service_attachment
         __props__["otlpPrivateConnectivityInfoServiceName"] = otlp_private_connectivity_info_service_name
         __props__["otlpUrl"] = otlp_url
         __props__["pdcApiPrivateConnectivityInfoAvailabilityZoneIds"] = pdc_api_private_connectivity_info_availability_zone_ids
         __props__["pdcApiPrivateConnectivityInfoAvailabilityZones"] = pdc_api_private_connectivity_info_availability_zones
+        __props__["pdcApiPrivateConnectivityInfoDomainNames"] = pdc_api_private_connectivity_info_domain_names
         __props__["pdcApiPrivateConnectivityInfoPrivateDns"] = pdc_api_private_connectivity_info_private_dns
         __props__["pdcApiPrivateConnectivityInfoRegions"] = pdc_api_private_connectivity_info_regions
+        __props__["pdcApiPrivateConnectivityInfoServiceAttachment"] = pdc_api_private_connectivity_info_service_attachment
         __props__["pdcApiPrivateConnectivityInfoServiceName"] = pdc_api_private_connectivity_info_service_name
         __props__["pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"] = pdc_gateway_private_connectivity_info_availability_zone_ids
         __props__["pdcGatewayPrivateConnectivityInfoAvailabilityZones"] = pdc_gateway_private_connectivity_info_availability_zones
+        __props__["pdcGatewayPrivateConnectivityInfoDomainNames"] = pdc_gateway_private_connectivity_info_domain_names
         __props__["pdcGatewayPrivateConnectivityInfoPrivateDns"] = pdc_gateway_private_connectivity_info_private_dns
         __props__["pdcGatewayPrivateConnectivityInfoRegions"] = pdc_gateway_private_connectivity_info_regions
+        __props__["pdcGatewayPrivateConnectivityInfoServiceAttachment"] = pdc_gateway_private_connectivity_info_service_attachment
         __props__["pdcGatewayPrivateConnectivityInfoServiceName"] = pdc_gateway_private_connectivity_info_service_name
         __props__["profilesAllowlistUrl"] = profiles_allowlist_url
         __props__["profilesIpAllowListCname"] = profiles_ip_allow_list_cname
         __props__["profilesName"] = profiles_name
         __props__["profilesPrivateConnectivityInfoAvailabilityZoneIds"] = profiles_private_connectivity_info_availability_zone_ids
         __props__["profilesPrivateConnectivityInfoAvailabilityZones"] = profiles_private_connectivity_info_availability_zones
+        __props__["profilesPrivateConnectivityInfoDomainNames"] = profiles_private_connectivity_info_domain_names
         __props__["profilesPrivateConnectivityInfoPrivateDns"] = profiles_private_connectivity_info_private_dns
         __props__["profilesPrivateConnectivityInfoRegions"] = profiles_private_connectivity_info_regions
+        __props__["profilesPrivateConnectivityInfoServiceAttachment"] = profiles_private_connectivity_info_service_attachment
         __props__["profilesPrivateConnectivityInfoServiceName"] = profiles_private_connectivity_info_service_name
         __props__["profilesStatus"] = profiles_status
         __props__["profilesUrl"] = profiles_url
@@ -2673,8 +3013,10 @@ class Stack(pulumi.CustomResource):
         __props__["prometheusName"] = prometheus_name
         __props__["prometheusPrivateConnectivityInfoAvailabilityZoneIds"] = prometheus_private_connectivity_info_availability_zone_ids
         __props__["prometheusPrivateConnectivityInfoAvailabilityZones"] = prometheus_private_connectivity_info_availability_zones
+        __props__["prometheusPrivateConnectivityInfoDomainNames"] = prometheus_private_connectivity_info_domain_names
         __props__["prometheusPrivateConnectivityInfoPrivateDns"] = prometheus_private_connectivity_info_private_dns
         __props__["prometheusPrivateConnectivityInfoRegions"] = prometheus_private_connectivity_info_regions
+        __props__["prometheusPrivateConnectivityInfoServiceAttachment"] = prometheus_private_connectivity_info_service_attachment
         __props__["prometheusPrivateConnectivityInfoServiceName"] = prometheus_private_connectivity_info_service_name
         __props__["prometheusRemoteEndpoint"] = prometheus_remote_endpoint
         __props__["prometheusRemoteWriteEndpoint"] = prometheus_remote_write_endpoint
@@ -2690,8 +3032,10 @@ class Stack(pulumi.CustomResource):
         __props__["tracesName"] = traces_name
         __props__["tracesPrivateConnectivityInfoAvailabilityZoneIds"] = traces_private_connectivity_info_availability_zone_ids
         __props__["tracesPrivateConnectivityInfoAvailabilityZones"] = traces_private_connectivity_info_availability_zones
+        __props__["tracesPrivateConnectivityInfoDomainNames"] = traces_private_connectivity_info_domain_names
         __props__["tracesPrivateConnectivityInfoPrivateDns"] = traces_private_connectivity_info_private_dns
         __props__["tracesPrivateConnectivityInfoRegions"] = traces_private_connectivity_info_regions
+        __props__["tracesPrivateConnectivityInfoServiceAttachment"] = traces_private_connectivity_info_service_attachment
         __props__["tracesPrivateConnectivityInfoServiceName"] = traces_private_connectivity_info_service_name
         __props__["tracesStatus"] = traces_status
         __props__["tracesUrl"] = traces_url
@@ -2785,7 +3129,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
+        Whether to enable delete protection for the stack, preventing accidental deletion.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -2830,6 +3174,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "fleet_management_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="fleetManagementPrivateConnectivityInfoDomainNames")
+    def fleet_management_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+        """
+        return pulumi.get(self, "fleet_management_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoPrivateDns")
     def fleet_management_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -2844,6 +3196,14 @@ class Stack(pulumi.CustomResource):
         Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "fleet_management_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceAttachment")
+    def fleet_management_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "fleet_management_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceName")
@@ -2931,6 +3291,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "graphite_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="graphitePrivateConnectivityInfoDomainNames")
+    def graphite_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+        """
+        return pulumi.get(self, "graphite_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoPrivateDns")
     def graphite_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -2945,6 +3313,14 @@ class Stack(pulumi.CustomResource):
         Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "graphite_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="graphitePrivateConnectivityInfoServiceAttachment")
+    def graphite_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "graphite_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoServiceName")
@@ -2981,7 +3357,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter
     def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -3023,6 +3399,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "logs_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="logsPrivateConnectivityInfoDomainNames")
+    def logs_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Logs (only for GCP stacks).
+        """
+        return pulumi.get(self, "logs_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoPrivateDns")
     def logs_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3037,6 +3421,14 @@ class Stack(pulumi.CustomResource):
         Regions for Logs when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "logs_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="logsPrivateConnectivityInfoServiceAttachment")
+    def logs_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "logs_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoServiceName")
@@ -3118,6 +3510,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "otlp_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="otlpPrivateConnectivityInfoDomainNames")
+    def otlp_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+        """
+        return pulumi.get(self, "otlp_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoPrivateDns")
     def otlp_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3132,6 +3532,14 @@ class Stack(pulumi.CustomResource):
         Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "otlp_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="otlpPrivateConnectivityInfoServiceAttachment")
+    def otlp_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "otlp_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoServiceName")
@@ -3166,6 +3574,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "pdc_api_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="pdcApiPrivateConnectivityInfoDomainNames")
+    def pdc_api_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+        """
+        return pulumi.get(self, "pdc_api_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoPrivateDns")
     def pdc_api_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3180,6 +3596,14 @@ class Stack(pulumi.CustomResource):
         Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_api_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceAttachment")
+    def pdc_api_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "pdc_api_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceName")
@@ -3206,6 +3630,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoDomainNames")
+    def pdc_gateway_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+        """
+        return pulumi.get(self, "pdc_gateway_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoPrivateDns")
     def pdc_gateway_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3220,6 +3652,14 @@ class Stack(pulumi.CustomResource):
         Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceAttachment")
+    def pdc_gateway_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "pdc_gateway_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceName")
@@ -3267,6 +3707,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "profiles_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="profilesPrivateConnectivityInfoDomainNames")
+    def profiles_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+        """
+        return pulumi.get(self, "profiles_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoPrivateDns")
     def profiles_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3281,6 +3729,14 @@ class Stack(pulumi.CustomResource):
         Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "profiles_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="profilesPrivateConnectivityInfoServiceAttachment")
+    def profiles_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "profiles_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoServiceName")
@@ -3346,6 +3802,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "prometheus_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="prometheusPrivateConnectivityInfoDomainNames")
+    def prometheus_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+        """
+        return pulumi.get(self, "prometheus_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoPrivateDns")
     def prometheus_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3360,6 +3824,14 @@ class Stack(pulumi.CustomResource):
         Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "prometheus_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceAttachment")
+    def prometheus_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "prometheus_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceName")
@@ -3479,6 +3951,14 @@ class Stack(pulumi.CustomResource):
         return pulumi.get(self, "traces_private_connectivity_info_availability_zones")
 
     @_builtins.property
+    @pulumi.getter(name="tracesPrivateConnectivityInfoDomainNames")
+    def traces_private_connectivity_info_domain_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        GCP Private Service Connect domain names for Traces (only for GCP stacks).
+        """
+        return pulumi.get(self, "traces_private_connectivity_info_domain_names")
+
+    @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoPrivateDns")
     def traces_private_connectivity_info_private_dns(self) -> pulumi.Output[_builtins.str]:
         """
@@ -3493,6 +3973,14 @@ class Stack(pulumi.CustomResource):
         Regions for Traces when using AWS PrivateLink (only for AWS stacks)
         """
         return pulumi.get(self, "traces_private_connectivity_info_regions")
+
+    @_builtins.property
+    @pulumi.getter(name="tracesPrivateConnectivityInfoServiceAttachment")
+    def traces_private_connectivity_info_service_attachment(self) -> pulumi.Output[_builtins.str]:
+        """
+        GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+        """
+        return pulumi.get(self, "traces_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoServiceName")
@@ -3532,7 +4020,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -3540,7 +4028,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled). Defaults to `10m0s`.
+        How long to wait for readiness (if enabled).
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 

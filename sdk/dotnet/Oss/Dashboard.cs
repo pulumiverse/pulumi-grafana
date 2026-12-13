@@ -10,55 +10,17 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages Grafana dashboards.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-    /// * [HTTP API (legacy API, recommended for Grafana 12 or earlier)](https://grafana.com/docs/grafana/v11.6/developers/http_api/dashboard/)
-    /// * [HTTP API (new Kubernetes-style API, recommended for Grafana 13 and later)](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using System.Text.Json;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.Folder("test", new()
-    ///     {
-    ///         Title = "My Folder",
-    ///         Uid = "my-folder-uid",
-    ///     });
-    /// 
-    ///     var testDashboard = new Grafana.Oss.Dashboard("test", new()
-    ///     {
-    ///         Folder = test.Uid,
-    ///         ConfigJson = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
-    ///         {
-    ///             ["title"] = "My Dashboard",
-    ///             ["uid"] = "my-dashboard-uid",
-    ///         }),
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_dashboard.name "{{ uid }}"
-    /// terraform import grafana_dashboard.name "{{ orgID }}:{{ uid }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/dashboard:Dashboard")]
     public partial class Dashboard : global::Pulumi.CustomResource
     {
         /// <summary>
         /// The complete dashboard model JSON.
+        /// 
+        /// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+        /// 
+        /// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+        /// - In Grafana v12, provide the "spec" field of the dashboard definition.
+        /// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         /// </summary>
         [Output("configJson")]
         public Output<string> ConfigJson { get; private set; } = null!;
@@ -164,6 +126,12 @@ namespace Pulumiverse.Grafana.Oss
     {
         /// <summary>
         /// The complete dashboard model JSON.
+        /// 
+        /// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+        /// 
+        /// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+        /// - In Grafana v12, provide the "spec" field of the dashboard definition.
+        /// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         /// </summary>
         [Input("configJson", required: true)]
         public Input<string> ConfigJson { get; set; } = null!;
@@ -202,6 +170,12 @@ namespace Pulumiverse.Grafana.Oss
     {
         /// <summary>
         /// The complete dashboard model JSON.
+        /// 
+        /// Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+        /// 
+        /// If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+        /// - In Grafana v12, provide the "spec" field of the dashboard definition.
+        /// - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         /// </summary>
         [Input("configJson")]
         public Input<string>? ConfigJson { get; set; }

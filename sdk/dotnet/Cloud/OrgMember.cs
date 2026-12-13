@@ -10,15 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
-    /// <summary>
-    /// Manages the membership of a user in an organization.
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_cloud_org_member.name "{{ orgSlugOrID }}:{{ usernameOrID }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/orgMember:OrgMember")]
     public partial class OrgMember : global::Pulumi.CustomResource
     {

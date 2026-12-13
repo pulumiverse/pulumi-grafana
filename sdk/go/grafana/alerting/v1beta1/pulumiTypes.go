@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 var _ = internal.GetEnvOrDefault
@@ -265,7 +265,7 @@ func (o AlertEnrichmentMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type AlertEnrichmentOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -283,7 +283,7 @@ type AlertEnrichmentOptionsInput interface {
 }
 
 type AlertEnrichmentOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -366,7 +366,7 @@ func (o AlertEnrichmentOptionsOutput) ToAlertEnrichmentOptionsPtrOutputWithConte
 	}).(AlertEnrichmentOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertEnrichmentOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertEnrichmentOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -400,7 +400,7 @@ func (o AlertEnrichmentOptionsPtrOutput) Elem() AlertEnrichmentOptionsOutput {
 	}).(AlertEnrichmentOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertEnrichmentOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertEnrichmentOptions) *string {
 		if v == nil {
@@ -6864,7 +6864,7 @@ func (o AlertRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type AlertRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -6882,7 +6882,7 @@ type AlertRuleOptionsInput interface {
 }
 
 type AlertRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -6965,7 +6965,7 @@ func (o AlertRuleOptionsOutput) ToAlertRuleOptionsPtrOutputWithContext(ctx conte
 	}).(AlertRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -6999,7 +6999,7 @@ func (o AlertRuleOptionsPtrOutput) Elem() AlertRuleOptionsOutput {
 	}).(AlertRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o AlertRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleOptions) *string {
 		if v == nil {
@@ -7024,7 +7024,7 @@ type AlertRuleSpec struct {
 	Annotations map[string]string `pulumi:"annotations"`
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
 	ExecErrState string `pulumi:"execErrState"`
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 	Expressions map[string]AlertRuleSpecExpressions `pulumi:"expressions"`
 	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
 	For *string `pulumi:"for"`
@@ -7036,9 +7036,9 @@ type AlertRuleSpec struct {
 	MissingSeriesEvalsToResolve *int `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState string `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
 	NotificationSettings *AlertRuleSpecNotificationSettings `pulumi:"notificationSettings"`
-	// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboardUid` (string) and `panelId` (number).
+	// Reference to the dashboard panel this alert rule is associated with.
 	PanelRef *AlertRuleSpecPanelRef `pulumi:"panelRef"`
 	// Sets whether the rule should be paused or not.
 	Paused *bool `pulumi:"paused"`
@@ -7064,7 +7064,7 @@ type AlertRuleSpecArgs struct {
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
 	ExecErrState pulumi.StringInput `pulumi:"execErrState"`
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 	Expressions AlertRuleSpecExpressionsMapInput `pulumi:"expressions"`
 	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
 	For pulumi.StringPtrInput `pulumi:"for"`
@@ -7076,9 +7076,9 @@ type AlertRuleSpecArgs struct {
 	MissingSeriesEvalsToResolve pulumi.IntPtrInput `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState pulumi.StringInput `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
 	NotificationSettings AlertRuleSpecNotificationSettingsPtrInput `pulumi:"notificationSettings"`
-	// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboardUid` (string) and `panelId` (number).
+	// Reference to the dashboard panel this alert rule is associated with.
 	PanelRef AlertRuleSpecPanelRefPtrInput `pulumi:"panelRef"`
 	// Sets whether the rule should be paused or not.
 	Paused pulumi.BoolPtrInput `pulumi:"paused"`
@@ -7175,7 +7175,7 @@ func (o AlertRuleSpecOutput) ExecErrState() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpec) string { return v.ExecErrState }).(pulumi.StringOutput)
 }
 
-// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 func (o AlertRuleSpecOutput) Expressions() AlertRuleSpecExpressionsMapOutput {
 	return o.ApplyT(func(v AlertRuleSpec) map[string]AlertRuleSpecExpressions { return v.Expressions }).(AlertRuleSpecExpressionsMapOutput)
 }
@@ -7205,12 +7205,12 @@ func (o AlertRuleSpecOutput) NoDataState() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpec) string { return v.NoDataState }).(pulumi.StringOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
 func (o AlertRuleSpecOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v AlertRuleSpec) *AlertRuleSpecNotificationSettings { return v.NotificationSettings }).(AlertRuleSpecNotificationSettingsPtrOutput)
 }
 
-// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboardUid` (string) and `panelId` (number).
+// Reference to the dashboard panel this alert rule is associated with.
 func (o AlertRuleSpecOutput) PanelRef() AlertRuleSpecPanelRefPtrOutput {
 	return o.ApplyT(func(v AlertRuleSpec) *AlertRuleSpecPanelRef { return v.PanelRef }).(AlertRuleSpecPanelRefPtrOutput)
 }
@@ -7274,7 +7274,7 @@ func (o AlertRuleSpecPtrOutput) ExecErrState() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 func (o AlertRuleSpecPtrOutput) Expressions() AlertRuleSpecExpressionsMapOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) map[string]AlertRuleSpecExpressions {
 		if v == nil {
@@ -7334,7 +7334,7 @@ func (o AlertRuleSpecPtrOutput) NoDataState() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
 func (o AlertRuleSpecPtrOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) *AlertRuleSpecNotificationSettings {
 		if v == nil {
@@ -7344,7 +7344,7 @@ func (o AlertRuleSpecPtrOutput) NotificationSettings() AlertRuleSpecNotification
 	}).(AlertRuleSpecNotificationSettingsPtrOutput)
 }
 
-// Reference to the dashboard panel this alert rule is associated with, as an object with `dashboardUid` (string) and `panelId` (number).
+// Reference to the dashboard panel this alert rule is associated with.
 func (o AlertRuleSpecPtrOutput) PanelRef() AlertRuleSpecPanelRefPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) *AlertRuleSpecPanelRef {
 		if v == nil {
@@ -7385,11 +7385,16 @@ func (o AlertRuleSpecPtrOutput) Trigger() AlertRuleSpecTriggerPtrOutput {
 }
 
 type AlertRuleSpecExpressions struct {
-	DatasourceUid     string                                    `pulumi:"datasourceUid"`
-	Model             string                                    `pulumi:"model"`
-	QueryType         string                                    `pulumi:"queryType"`
-	RelativeTimeRange AlertRuleSpecExpressionsRelativeTimeRange `pulumi:"relativeTimeRange"`
-	Source            bool                                      `pulumi:"source"`
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUid *string `pulumi:"datasourceUid"`
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model string `pulumi:"model"`
+	// The query type, if the datasource needs one.
+	QueryType *string `pulumi:"queryType"`
+	// The time range to query, relative to the evaluation time.
+	RelativeTimeRange *AlertRuleSpecExpressionsRelativeTimeRange `pulumi:"relativeTimeRange"`
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source *bool `pulumi:"source"`
 }
 
 // AlertRuleSpecExpressionsInput is an input type that accepts AlertRuleSpecExpressionsArgs and AlertRuleSpecExpressionsOutput values.
@@ -7404,11 +7409,16 @@ type AlertRuleSpecExpressionsInput interface {
 }
 
 type AlertRuleSpecExpressionsArgs struct {
-	DatasourceUid     pulumi.StringInput                             `pulumi:"datasourceUid"`
-	Model             pulumi.StringInput                             `pulumi:"model"`
-	QueryType         pulumi.StringInput                             `pulumi:"queryType"`
-	RelativeTimeRange AlertRuleSpecExpressionsRelativeTimeRangeInput `pulumi:"relativeTimeRange"`
-	Source            pulumi.BoolInput                               `pulumi:"source"`
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUid pulumi.StringPtrInput `pulumi:"datasourceUid"`
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model pulumi.StringInput `pulumi:"model"`
+	// The query type, if the datasource needs one.
+	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
+	// The time range to query, relative to the evaluation time.
+	RelativeTimeRange AlertRuleSpecExpressionsRelativeTimeRangePtrInput `pulumi:"relativeTimeRange"`
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source pulumi.BoolPtrInput `pulumi:"source"`
 }
 
 func (AlertRuleSpecExpressionsArgs) ElementType() reflect.Type {
@@ -7462,24 +7472,31 @@ func (o AlertRuleSpecExpressionsOutput) ToAlertRuleSpecExpressionsOutputWithCont
 	return o
 }
 
-func (o AlertRuleSpecExpressionsOutput) DatasourceUid() pulumi.StringOutput {
-	return o.ApplyT(func(v AlertRuleSpecExpressions) string { return v.DatasourceUid }).(pulumi.StringOutput)
+// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+func (o AlertRuleSpecExpressionsOutput) DatasourceUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleSpecExpressions) *string { return v.DatasourceUid }).(pulumi.StringPtrOutput)
 }
 
+// The query or expression model as a JSON object string, for example from `jsonencode`.
 func (o AlertRuleSpecExpressionsOutput) Model() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpecExpressions) string { return v.Model }).(pulumi.StringOutput)
 }
 
-func (o AlertRuleSpecExpressionsOutput) QueryType() pulumi.StringOutput {
-	return o.ApplyT(func(v AlertRuleSpecExpressions) string { return v.QueryType }).(pulumi.StringOutput)
+// The query type, if the datasource needs one.
+func (o AlertRuleSpecExpressionsOutput) QueryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRuleSpecExpressions) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-func (o AlertRuleSpecExpressionsOutput) RelativeTimeRange() AlertRuleSpecExpressionsRelativeTimeRangeOutput {
-	return o.ApplyT(func(v AlertRuleSpecExpressions) AlertRuleSpecExpressionsRelativeTimeRange { return v.RelativeTimeRange }).(AlertRuleSpecExpressionsRelativeTimeRangeOutput)
+// The time range to query, relative to the evaluation time.
+func (o AlertRuleSpecExpressionsOutput) RelativeTimeRange() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ApplyT(func(v AlertRuleSpecExpressions) *AlertRuleSpecExpressionsRelativeTimeRange {
+		return v.RelativeTimeRange
+	}).(AlertRuleSpecExpressionsRelativeTimeRangePtrOutput)
 }
 
-func (o AlertRuleSpecExpressionsOutput) Source() pulumi.BoolOutput {
-	return o.ApplyT(func(v AlertRuleSpecExpressions) bool { return v.Source }).(pulumi.BoolOutput)
+// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+func (o AlertRuleSpecExpressionsOutput) Source() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleSpecExpressions) *bool { return v.Source }).(pulumi.BoolPtrOutput)
 }
 
 type AlertRuleSpecExpressionsMapOutput struct{ *pulumi.OutputState }
@@ -7503,8 +7520,10 @@ func (o AlertRuleSpecExpressionsMapOutput) MapIndex(k pulumi.StringInput) AlertR
 }
 
 type AlertRuleSpecExpressionsRelativeTimeRange struct {
+	// How far back the range starts, as a duration (for example `10m`).
 	From string `pulumi:"from"`
-	To   string `pulumi:"to"`
+	// How far back the range ends, as a duration (for example `0s`).
+	To string `pulumi:"to"`
 }
 
 // AlertRuleSpecExpressionsRelativeTimeRangeInput is an input type that accepts AlertRuleSpecExpressionsRelativeTimeRangeArgs and AlertRuleSpecExpressionsRelativeTimeRangeOutput values.
@@ -7519,8 +7538,10 @@ type AlertRuleSpecExpressionsRelativeTimeRangeInput interface {
 }
 
 type AlertRuleSpecExpressionsRelativeTimeRangeArgs struct {
+	// How far back the range starts, as a duration (for example `10m`).
 	From pulumi.StringInput `pulumi:"from"`
-	To   pulumi.StringInput `pulumi:"to"`
+	// How far back the range ends, as a duration (for example `0s`).
+	To pulumi.StringInput `pulumi:"to"`
 }
 
 func (AlertRuleSpecExpressionsRelativeTimeRangeArgs) ElementType() reflect.Type {
@@ -7533,6 +7554,47 @@ func (i AlertRuleSpecExpressionsRelativeTimeRangeArgs) ToAlertRuleSpecExpression
 
 func (i AlertRuleSpecExpressionsRelativeTimeRangeArgs) ToAlertRuleSpecExpressionsRelativeTimeRangeOutputWithContext(ctx context.Context) AlertRuleSpecExpressionsRelativeTimeRangeOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleSpecExpressionsRelativeTimeRangeOutput)
+}
+
+func (i AlertRuleSpecExpressionsRelativeTimeRangeArgs) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutput() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return i.ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleSpecExpressionsRelativeTimeRangeArgs) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleSpecExpressionsRelativeTimeRangeOutput).ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx)
+}
+
+// AlertRuleSpecExpressionsRelativeTimeRangePtrInput is an input type that accepts AlertRuleSpecExpressionsRelativeTimeRangeArgs, AlertRuleSpecExpressionsRelativeTimeRangePtr and AlertRuleSpecExpressionsRelativeTimeRangePtrOutput values.
+// You can construct a concrete instance of `AlertRuleSpecExpressionsRelativeTimeRangePtrInput` via:
+//
+//	        AlertRuleSpecExpressionsRelativeTimeRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleSpecExpressionsRelativeTimeRangePtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutput() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput
+	ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Context) AlertRuleSpecExpressionsRelativeTimeRangePtrOutput
+}
+
+type alertRuleSpecExpressionsRelativeTimeRangePtrType AlertRuleSpecExpressionsRelativeTimeRangeArgs
+
+func AlertRuleSpecExpressionsRelativeTimeRangePtr(v *AlertRuleSpecExpressionsRelativeTimeRangeArgs) AlertRuleSpecExpressionsRelativeTimeRangePtrInput {
+	return (*alertRuleSpecExpressionsRelativeTimeRangePtrType)(v)
+}
+
+func (*alertRuleSpecExpressionsRelativeTimeRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleSpecExpressionsRelativeTimeRange)(nil)).Elem()
+}
+
+func (i *alertRuleSpecExpressionsRelativeTimeRangePtrType) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutput() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return i.ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleSpecExpressionsRelativeTimeRangePtrType) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleSpecExpressionsRelativeTimeRangePtrOutput)
 }
 
 type AlertRuleSpecExpressionsRelativeTimeRangeOutput struct{ *pulumi.OutputState }
@@ -7549,12 +7611,68 @@ func (o AlertRuleSpecExpressionsRelativeTimeRangeOutput) ToAlertRuleSpecExpressi
 	return o
 }
 
+func (o AlertRuleSpecExpressionsRelativeTimeRangeOutput) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutput() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleSpecExpressionsRelativeTimeRangeOutput) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleSpecExpressionsRelativeTimeRange) *AlertRuleSpecExpressionsRelativeTimeRange {
+		return &v
+	}).(AlertRuleSpecExpressionsRelativeTimeRangePtrOutput)
+}
+
+// How far back the range starts, as a duration (for example `10m`).
 func (o AlertRuleSpecExpressionsRelativeTimeRangeOutput) From() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpecExpressionsRelativeTimeRange) string { return v.From }).(pulumi.StringOutput)
 }
 
+// How far back the range ends, as a duration (for example `0s`).
 func (o AlertRuleSpecExpressionsRelativeTimeRangeOutput) To() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpecExpressionsRelativeTimeRange) string { return v.To }).(pulumi.StringOutput)
+}
+
+type AlertRuleSpecExpressionsRelativeTimeRangePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleSpecExpressionsRelativeTimeRange)(nil)).Elem()
+}
+
+func (o AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutput() AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o
+}
+
+func (o AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) ToAlertRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) AlertRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o
+}
+
+func (o AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) Elem() AlertRuleSpecExpressionsRelativeTimeRangeOutput {
+	return o.ApplyT(func(v *AlertRuleSpecExpressionsRelativeTimeRange) AlertRuleSpecExpressionsRelativeTimeRange {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleSpecExpressionsRelativeTimeRange
+		return ret
+	}).(AlertRuleSpecExpressionsRelativeTimeRangeOutput)
+}
+
+// How far back the range starts, as a duration (for example `10m`).
+func (o AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) From() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleSpecExpressionsRelativeTimeRange) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.From
+	}).(pulumi.StringPtrOutput)
+}
+
+// How far back the range ends, as a duration (for example `0s`).
+func (o AlertRuleSpecExpressionsRelativeTimeRangePtrOutput) To() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRuleSpecExpressionsRelativeTimeRange) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.To
+	}).(pulumi.StringPtrOutput)
 }
 
 type AlertRuleSpecNotificationSettings struct {
@@ -8106,8 +8224,10 @@ func (o AlertRuleSpecNotificationSettingsSimplifiedRoutingPtrOutput) RepeatInter
 }
 
 type AlertRuleSpecPanelRef struct {
+	// The UID of the dashboard.
 	DashboardUid string `pulumi:"dashboardUid"`
-	PanelId      int    `pulumi:"panelId"`
+	// The ID of the panel in the dashboard.
+	PanelId int `pulumi:"panelId"`
 }
 
 // AlertRuleSpecPanelRefInput is an input type that accepts AlertRuleSpecPanelRefArgs and AlertRuleSpecPanelRefOutput values.
@@ -8122,8 +8242,10 @@ type AlertRuleSpecPanelRefInput interface {
 }
 
 type AlertRuleSpecPanelRefArgs struct {
+	// The UID of the dashboard.
 	DashboardUid pulumi.StringInput `pulumi:"dashboardUid"`
-	PanelId      pulumi.IntInput    `pulumi:"panelId"`
+	// The ID of the panel in the dashboard.
+	PanelId pulumi.IntInput `pulumi:"panelId"`
 }
 
 func (AlertRuleSpecPanelRefArgs) ElementType() reflect.Type {
@@ -8203,10 +8325,12 @@ func (o AlertRuleSpecPanelRefOutput) ToAlertRuleSpecPanelRefPtrOutputWithContext
 	}).(AlertRuleSpecPanelRefPtrOutput)
 }
 
+// The UID of the dashboard.
 func (o AlertRuleSpecPanelRefOutput) DashboardUid() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpecPanelRef) string { return v.DashboardUid }).(pulumi.StringOutput)
 }
 
+// The ID of the panel in the dashboard.
 func (o AlertRuleSpecPanelRefOutput) PanelId() pulumi.IntOutput {
 	return o.ApplyT(func(v AlertRuleSpecPanelRef) int { return v.PanelId }).(pulumi.IntOutput)
 }
@@ -8235,6 +8359,7 @@ func (o AlertRuleSpecPanelRefPtrOutput) Elem() AlertRuleSpecPanelRefOutput {
 	}).(AlertRuleSpecPanelRefOutput)
 }
 
+// The UID of the dashboard.
 func (o AlertRuleSpecPanelRefPtrOutput) DashboardUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpecPanelRef) *string {
 		if v == nil {
@@ -8244,6 +8369,7 @@ func (o AlertRuleSpecPanelRefPtrOutput) DashboardUid() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The ID of the panel in the dashboard.
 func (o AlertRuleSpecPanelRefPtrOutput) PanelId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpecPanelRef) *int {
 		if v == nil {
@@ -8642,7 +8768,7 @@ func (o NotificationsInhibitionRuleMetadataPtrOutput) Version() pulumi.StringPtr
 }
 
 type NotificationsInhibitionRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -8660,7 +8786,7 @@ type NotificationsInhibitionRuleOptionsInput interface {
 }
 
 type NotificationsInhibitionRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -8743,7 +8869,7 @@ func (o NotificationsInhibitionRuleOptionsOutput) ToNotificationsInhibitionRuleO
 	}).(NotificationsInhibitionRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsInhibitionRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsInhibitionRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -8777,7 +8903,7 @@ func (o NotificationsInhibitionRuleOptionsPtrOutput) Elem() NotificationsInhibit
 	}).(NotificationsInhibitionRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsInhibitionRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsInhibitionRuleOptions) *string {
 		if v == nil {
@@ -9440,7 +9566,7 @@ func (o NotificationsReceiverMetadataPtrOutput) Version() pulumi.StringPtrOutput
 }
 
 type NotificationsReceiverOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -9458,7 +9584,7 @@ type NotificationsReceiverOptionsInput interface {
 }
 
 type NotificationsReceiverOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -9541,7 +9667,7 @@ func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsPtrOut
 	}).(NotificationsReceiverOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsReceiverOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -9575,7 +9701,7 @@ func (o NotificationsReceiverOptionsPtrOutput) Elem() NotificationsReceiverOptio
 	}).(NotificationsReceiverOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsReceiverOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverOptions) *string {
 		if v == nil {
@@ -13035,15 +13161,15 @@ type NotificationsReceiverSpecSnsV1 struct {
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
 	Message *string `pulumi:"message"`
-	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
 	PhoneNumber *string `pulumi:"phoneNumber"`
 	// Configures AWS's Signature Verification 4 signing process to sign requests
 	Sigv4 *NotificationsReceiverSpecSnsV1Sigv4 `pulumi:"sigv4"`
 	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
 	Subject *string `pulumi:"subject"`
-	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
 	TargetArn *string `pulumi:"targetArn"`
-	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 	TopicArn *string `pulumi:"topicArn"`
 	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
 	Uid string `pulumi:"uid"`
@@ -13069,15 +13195,15 @@ type NotificationsReceiverSpecSnsV1Args struct {
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
 	PhoneNumber pulumi.StringPtrInput `pulumi:"phoneNumber"`
 	// Configures AWS's Signature Verification 4 signing process to sign requests
 	Sigv4 NotificationsReceiverSpecSnsV1Sigv4PtrInput `pulumi:"sigv4"`
 	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
 	Subject pulumi.StringPtrInput `pulumi:"subject"`
-	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
 	TargetArn pulumi.StringPtrInput `pulumi:"targetArn"`
-	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 	TopicArn pulumi.StringPtrInput `pulumi:"topicArn"`
 	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
 	Uid pulumi.StringInput `pulumi:"uid"`
@@ -13154,7 +13280,7 @@ func (o NotificationsReceiverSpecSnsV1Output) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
 func (o NotificationsReceiverSpecSnsV1Output) PhoneNumber() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.PhoneNumber }).(pulumi.StringPtrOutput)
 }
@@ -13169,12 +13295,12 @@ func (o NotificationsReceiverSpecSnsV1Output) Subject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Subject }).(pulumi.StringPtrOutput)
 }
 
-// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
 func (o NotificationsReceiverSpecSnsV1Output) TargetArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TargetArn }).(pulumi.StringPtrOutput)
 }
 
-// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 func (o NotificationsReceiverSpecSnsV1Output) TopicArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TopicArn }).(pulumi.StringPtrOutput)
 }
@@ -14415,8 +14541,8 @@ func (o NotificationsReceiverSpecWebhookV1ArrayOutput) Index(i pulumi.IntInput) 
 type NotificationsReceiverSpecWebhookV1HmacConfig struct {
 	// The header in which the HMAC signature will be included.
 	Header *string `pulumi:"header"`
-	// Secret Required when the block is set.
-	Secret *string `pulumi:"secret"`
+	// Secret
+	Secret string `pulumi:"secret"`
 	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
 	TimestampHeader *string `pulumi:"timestampHeader"`
 }
@@ -14435,8 +14561,8 @@ type NotificationsReceiverSpecWebhookV1HmacConfigInput interface {
 type NotificationsReceiverSpecWebhookV1HmacConfigArgs struct {
 	// The header in which the HMAC signature will be included.
 	Header pulumi.StringPtrInput `pulumi:"header"`
-	// Secret Required when the block is set.
-	Secret pulumi.StringPtrInput `pulumi:"secret"`
+	// Secret
+	Secret pulumi.StringInput `pulumi:"secret"`
 	// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
 	TimestampHeader pulumi.StringPtrInput `pulumi:"timestampHeader"`
 }
@@ -14523,9 +14649,9 @@ func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) Header() pulumi.Stri
 	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) *string { return v.Header }).(pulumi.StringPtrOutput)
 }
 
-// Secret Required when the block is set.
-func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) Secret() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) *string { return v.Secret }).(pulumi.StringPtrOutput)
+// Secret
+func (o NotificationsReceiverSpecWebhookV1HmacConfigOutput) Secret() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HmacConfig) string { return v.Secret }).(pulumi.StringOutput)
 }
 
 // If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
@@ -14567,13 +14693,13 @@ func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) Header() pulumi.S
 	}).(pulumi.StringPtrOutput)
 }
 
-// Secret Required when the block is set.
+// Secret
 func (o NotificationsReceiverSpecWebhookV1HmacConfigPtrOutput) Secret() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HmacConfig) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Secret
+		return &v.Secret
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -14727,10 +14853,10 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigPtrOutput) Oauth2() Notifica
 }
 
 type NotificationsReceiverSpecWebhookV1HttpConfigOauth2 struct {
-	// Client ID to use when authenticating. Required when the block is set.
-	ClientId *string `pulumi:"clientId"`
-	// Client secret to use when authenticating. Required when the block is set.
-	ClientSecret *string `pulumi:"clientSecret"`
+	// Client ID to use when authenticating.
+	ClientId string `pulumi:"clientId"`
+	// Client secret to use when authenticating.
+	ClientSecret string `pulumi:"clientSecret"`
 	// Optional parameters to append to the access token request.
 	EndpointParams map[string]string `pulumi:"endpointParams"`
 	// Optional proxy configuration.
@@ -14739,8 +14865,8 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2 struct {
 	Scopes []string `pulumi:"scopes"`
 	// Optional TLS configuration options for OAuth2 requests.
 	TlsConfig *NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig `pulumi:"tlsConfig"`
-	// URL for the access token endpoint. Required when the block is set.
-	TokenUrl *string `pulumi:"tokenUrl"`
+	// URL for the access token endpoint.
+	TokenUrl string `pulumi:"tokenUrl"`
 }
 
 // NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input is an input type that accepts NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args and NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output values.
@@ -14755,10 +14881,10 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Input interface {
 }
 
 type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args struct {
-	// Client ID to use when authenticating. Required when the block is set.
-	ClientId pulumi.StringPtrInput `pulumi:"clientId"`
-	// Client secret to use when authenticating. Required when the block is set.
-	ClientSecret pulumi.StringPtrInput `pulumi:"clientSecret"`
+	// Client ID to use when authenticating.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// Client secret to use when authenticating.
+	ClientSecret pulumi.StringInput `pulumi:"clientSecret"`
 	// Optional parameters to append to the access token request.
 	EndpointParams pulumi.StringMapInput `pulumi:"endpointParams"`
 	// Optional proxy configuration.
@@ -14767,8 +14893,8 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args struct {
 	Scopes pulumi.StringArrayInput `pulumi:"scopes"`
 	// Optional TLS configuration options for OAuth2 requests.
 	TlsConfig NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrInput `pulumi:"tlsConfig"`
-	// URL for the access token endpoint. Required when the block is set.
-	TokenUrl pulumi.StringPtrInput `pulumi:"tokenUrl"`
+	// URL for the access token endpoint.
+	TokenUrl pulumi.StringInput `pulumi:"tokenUrl"`
 }
 
 func (NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args) ElementType() reflect.Type {
@@ -14848,14 +14974,14 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ToNotification
 	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput)
 }
 
-// Client ID to use when authenticating. Required when the block is set.
-func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.ClientId }).(pulumi.StringPtrOutput)
+// Client ID to use when authenticating.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) string { return v.ClientId }).(pulumi.StringOutput)
 }
 
-// Client secret to use when authenticating. Required when the block is set.
-func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientSecret() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
+// Client secret to use when authenticating.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) ClientSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) string { return v.ClientSecret }).(pulumi.StringOutput)
 }
 
 // Optional parameters to append to the access token request.
@@ -14882,9 +15008,9 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) TlsConfig() No
 	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
 }
 
-// URL for the access token endpoint. Required when the block is set.
-func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) TokenUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string { return v.TokenUrl }).(pulumi.StringPtrOutput)
+// URL for the access token endpoint.
+func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output) TokenUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2) string { return v.TokenUrl }).(pulumi.StringOutput)
 }
 
 type NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput struct{ *pulumi.OutputState }
@@ -14911,23 +15037,23 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) Elem() Noti
 	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2Output)
 }
 
-// Client ID to use when authenticating. Required when the block is set.
+// Client ID to use when authenticating.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
 		if v == nil {
 			return nil
 		}
-		return v.ClientId
+		return &v.ClientId
 	}).(pulumi.StringPtrOutput)
 }
 
-// Client secret to use when authenticating. Required when the block is set.
+// Client secret to use when authenticating.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) ClientSecret() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
 		if v == nil {
 			return nil
 		}
-		return v.ClientSecret
+		return &v.ClientSecret
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -14971,13 +15097,13 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) TlsConfig()
 	}).(NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput)
 }
 
-// URL for the access token endpoint. Required when the block is set.
+// URL for the access token endpoint.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2PtrOutput) TokenUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2) *string {
 		if v == nil {
 			return nil
 		}
-		return v.TokenUrl
+		return &v.TokenUrl
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -14986,7 +15112,7 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig struct {
 	NoProxy *string `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader map[string]string `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment *bool `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl *string `pulumi:"proxyUrl"`
@@ -15008,7 +15134,7 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs struct {
 	NoProxy pulumi.StringPtrInput `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader pulumi.StringMapInput `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment pulumi.BoolPtrInput `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl pulumi.StringPtrInput `pulumi:"proxyUrl"`
@@ -15103,7 +15229,7 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) Pro
 	}).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
 		return v.ProxyFromEnvironment
@@ -15159,7 +15285,7 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) 
 	}).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
 		if v == nil {
@@ -15376,8 +15502,8 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigPtrOutput) In
 }
 
 type NotificationsReceiverSpecWebhookV1Payload struct {
-	// Custom payload template. Required when the block is set.
-	Template *string `pulumi:"template"`
+	// Custom payload template.
+	Template string `pulumi:"template"`
 	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
 	Vars map[string]string `pulumi:"vars"`
 }
@@ -15394,8 +15520,8 @@ type NotificationsReceiverSpecWebhookV1PayloadInput interface {
 }
 
 type NotificationsReceiverSpecWebhookV1PayloadArgs struct {
-	// Custom payload template. Required when the block is set.
-	Template pulumi.StringPtrInput `pulumi:"template"`
+	// Custom payload template.
+	Template pulumi.StringInput `pulumi:"template"`
 	// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
 	Vars pulumi.StringMapInput `pulumi:"vars"`
 }
@@ -15477,9 +15603,9 @@ func (o NotificationsReceiverSpecWebhookV1PayloadOutput) ToNotificationsReceiver
 	}).(NotificationsReceiverSpecWebhookV1PayloadPtrOutput)
 }
 
-// Custom payload template. Required when the block is set.
-func (o NotificationsReceiverSpecWebhookV1PayloadOutput) Template() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1Payload) *string { return v.Template }).(pulumi.StringPtrOutput)
+// Custom payload template.
+func (o NotificationsReceiverSpecWebhookV1PayloadOutput) Template() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1Payload) string { return v.Template }).(pulumi.StringOutput)
 }
 
 // Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
@@ -15511,13 +15637,13 @@ func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) Elem() Notifications
 	}).(NotificationsReceiverSpecWebhookV1PayloadOutput)
 }
 
-// Custom payload template. Required when the block is set.
+// Custom payload template.
 func (o NotificationsReceiverSpecWebhookV1PayloadPtrOutput) Template() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1Payload) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Template
+		return &v.Template
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -15917,9 +16043,9 @@ type NotificationsRoutingTreeMetadata struct {
 	Annotations map[string]string `pulumi:"annotations"`
 	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
 	FolderUid *string `pulumi:"folderUid"`
-	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgId *int `pulumi:"orgId"`
-	// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
+	// The unique identifier of the resource.
 	Uid string `pulumi:"uid"`
 	// The full URL of the resource.
 	Url *string `pulumi:"url"`
@@ -15945,9 +16071,9 @@ type NotificationsRoutingTreeMetadataArgs struct {
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
 	FolderUid pulumi.StringPtrInput `pulumi:"folderUid"`
-	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgId pulumi.IntPtrInput `pulumi:"orgId"`
-	// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
+	// The unique identifier of the resource.
 	Uid pulumi.StringInput `pulumi:"uid"`
 	// The full URL of the resource.
 	Url pulumi.StringPtrInput `pulumi:"url"`
@@ -16044,12 +16170,12 @@ func (o NotificationsRoutingTreeMetadataOutput) FolderUid() pulumi.StringPtrOutp
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) *string { return v.FolderUid }).(pulumi.StringPtrOutput)
 }
 
-// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 func (o NotificationsRoutingTreeMetadataOutput) OrgId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) *int { return v.OrgId }).(pulumi.IntPtrOutput)
 }
 
-// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
+// The unique identifier of the resource.
 func (o NotificationsRoutingTreeMetadataOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) string { return v.Uid }).(pulumi.StringOutput)
 }
@@ -16113,7 +16239,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) FolderUid() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 func (o NotificationsRoutingTreeMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeMetadata) *int {
 		if v == nil {
@@ -16123,7 +16249,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
+// The unique identifier of the resource.
 func (o NotificationsRoutingTreeMetadataPtrOutput) Uid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeMetadata) *string {
 		if v == nil {
@@ -16164,7 +16290,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) Version() pulumi.StringPtrOut
 }
 
 type NotificationsRoutingTreeOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -16182,7 +16308,7 @@ type NotificationsRoutingTreeOptionsInput interface {
 }
 
 type NotificationsRoutingTreeOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -16265,7 +16391,7 @@ func (o NotificationsRoutingTreeOptionsOutput) ToNotificationsRoutingTreeOptions
 	}).(NotificationsRoutingTreeOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsRoutingTreeOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -16299,7 +16425,7 @@ func (o NotificationsRoutingTreeOptionsPtrOutput) Elem() NotificationsRoutingTre
 	}).(NotificationsRoutingTreeOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsRoutingTreeOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeOptions) *string {
 		if v == nil {
@@ -16324,7 +16450,7 @@ type NotificationsRoutingTreeSpec struct {
 	Defaults *NotificationsRoutingTreeSpecDefaults `pulumi:"defaults"`
 	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
-	// Routing rules for specific label sets.
+	// Child routes of this route.
 	Routes []NotificationsRoutingTreeSpecRoute `pulumi:"routes"`
 }
 
@@ -16344,7 +16470,7 @@ type NotificationsRoutingTreeSpecArgs struct {
 	Defaults NotificationsRoutingTreeSpecDefaultsPtrInput `pulumi:"defaults"`
 	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
 	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
-	// Routing rules for specific label sets.
+	// Child routes of this route.
 	Routes NotificationsRoutingTreeSpecRouteArrayInput `pulumi:"routes"`
 }
 
@@ -16435,7 +16561,7 @@ func (o NotificationsRoutingTreeSpecOutput) DisableProvenance() pulumi.BoolPtrOu
 	return o.ApplyT(func(v NotificationsRoutingTreeSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }
 
-// Routing rules for specific label sets.
+// Child routes of this route.
 func (o NotificationsRoutingTreeSpecOutput) Routes() NotificationsRoutingTreeSpecRouteArrayOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpec) []NotificationsRoutingTreeSpecRoute { return v.Routes }).(NotificationsRoutingTreeSpecRouteArrayOutput)
 }
@@ -16484,7 +16610,7 @@ func (o NotificationsRoutingTreeSpecPtrOutput) DisableProvenance() pulumi.BoolPt
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Routing rules for specific label sets.
+// Child routes of this route.
 func (o NotificationsRoutingTreeSpecPtrOutput) Routes() NotificationsRoutingTreeSpecRouteArrayOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeSpec) []NotificationsRoutingTreeSpecRoute {
 		if v == nil {
@@ -16726,7 +16852,7 @@ type NotificationsRoutingTreeSpecRoute struct {
 	Receiver *string `pulumi:"receiver"`
 	// Minimum time interval for re-sending a notification if an alert is still firing. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
 	RepeatInterval *string `pulumi:"repeatInterval"`
-	// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
+	// Child routes of this route.
 	Routes []NotificationsRoutingTreeSpecRouteRoute `pulumi:"routes"`
 }
 
@@ -16760,7 +16886,7 @@ type NotificationsRoutingTreeSpecRouteArgs struct {
 	Receiver pulumi.StringPtrInput `pulumi:"receiver"`
 	// Minimum time interval for re-sending a notification if an alert is still firing. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
 	RepeatInterval pulumi.StringPtrInput `pulumi:"repeatInterval"`
-	// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
+	// Child routes of this route.
 	Routes NotificationsRoutingTreeSpecRouteRouteArrayInput `pulumi:"routes"`
 }
 
@@ -16862,7 +16988,7 @@ func (o NotificationsRoutingTreeSpecRouteOutput) RepeatInterval() pulumi.StringP
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRoute) *string { return v.RepeatInterval }).(pulumi.StringPtrOutput)
 }
 
-// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
+// Child routes of this route.
 func (o NotificationsRoutingTreeSpecRouteOutput) Routes() NotificationsRoutingTreeSpecRouteRouteArrayOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRoute) []NotificationsRoutingTreeSpecRouteRoute { return v.Routes }).(NotificationsRoutingTreeSpecRouteRouteArrayOutput)
 }
@@ -16888,11 +17014,8 @@ func (o NotificationsRoutingTreeSpecRouteArrayOutput) Index(i pulumi.IntInput) N
 }
 
 type NotificationsRoutingTreeSpecRouteMatcher struct {
-	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type string `pulumi:"type"`
-	// The label value to match against.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -16908,11 +17031,8 @@ type NotificationsRoutingTreeSpecRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteMatcherArgs struct {
-	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The label value to match against.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -16967,17 +17087,14 @@ func (o NotificationsRoutingTreeSpecRouteMatcherOutput) ToNotificationsRoutingTr
 	return o
 }
 
-// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17185,11 +17302,8 @@ func (o NotificationsRoutingTreeSpecRouteRouteArrayOutput) Index(i pulumi.IntInp
 }
 
 type NotificationsRoutingTreeSpecRouteRouteMatcher struct {
-	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type string `pulumi:"type"`
-	// The label value to match against.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -17205,11 +17319,8 @@ type NotificationsRoutingTreeSpecRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteMatcherArgs struct {
-	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The label value to match against.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17264,17 +17375,14 @@ func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) ToNotificationsRout
 	return o
 }
 
-// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17482,11 +17590,8 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteArrayOutput) Index(i pulumi.I
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteMatcher struct {
-	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type string `pulumi:"type"`
-	// The label value to match against.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -17502,11 +17607,8 @@ type NotificationsRoutingTreeSpecRouteRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs struct {
-	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The label value to match against.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17561,17 +17663,14 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) ToNotification
 	return o
 }
 
-// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17779,11 +17878,8 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteArrayOutput) Index(i pul
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher struct {
-	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type string `pulumi:"type"`
-	// The label value to match against.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -17799,11 +17895,8 @@ type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs struct {
-	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The label value to match against.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17858,17 +17951,14 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) ToNotific
 	return o
 }
 
-// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18065,11 +18155,8 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArrayOutput) Index(
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher struct {
-	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type string `pulumi:"type"`
-	// The label value to match against.
+	Type  string `pulumi:"type"`
 	Value string `pulumi:"value"`
 }
 
@@ -18085,11 +18172,8 @@ type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherInput interface
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs struct {
-	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
-	Type pulumi.StringInput `pulumi:"type"`
-	// The label value to match against.
+	Type  pulumi.StringInput `pulumi:"type"`
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -18144,17 +18228,14 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) ToNo
 	return o
 }
 
-// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
-// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18431,7 +18512,7 @@ func (o NotificationsTemplateGroupMetadataPtrOutput) Version() pulumi.StringPtrO
 }
 
 type NotificationsTemplateGroupOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -18449,7 +18530,7 @@ type NotificationsTemplateGroupOptionsInput interface {
 }
 
 type NotificationsTemplateGroupOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -18532,7 +18613,7 @@ func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOpt
 	}).(NotificationsTemplateGroupOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsTemplateGroupOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsTemplateGroupOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -18566,7 +18647,7 @@ func (o NotificationsTemplateGroupOptionsPtrOutput) Elem() NotificationsTemplate
 	}).(NotificationsTemplateGroupOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsTemplateGroupOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsTemplateGroupOptions) *string {
 		if v == nil {
@@ -19013,7 +19094,7 @@ func (o NotificationsTimeIntervalMetadataPtrOutput) Version() pulumi.StringPtrOu
 }
 
 type NotificationsTimeIntervalOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -19031,7 +19112,7 @@ type NotificationsTimeIntervalOptionsInput interface {
 }
 
 type NotificationsTimeIntervalOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -19114,7 +19195,7 @@ func (o NotificationsTimeIntervalOptionsOutput) ToNotificationsTimeIntervalOptio
 	}).(NotificationsTimeIntervalOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsTimeIntervalOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsTimeIntervalOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -19148,7 +19229,7 @@ func (o NotificationsTimeIntervalOptionsPtrOutput) Elem() NotificationsTimeInter
 	}).(NotificationsTimeIntervalOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o NotificationsTimeIntervalOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsTimeIntervalOptions) *string {
 		if v == nil {
@@ -19841,7 +19922,7 @@ func (o RecordingRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RecordingRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -19859,7 +19940,7 @@ type RecordingRuleOptionsInput interface {
 }
 
 type RecordingRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -19942,7 +20023,7 @@ func (o RecordingRuleOptionsOutput) ToRecordingRuleOptionsPtrOutputWithContext(c
 	}).(RecordingRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RecordingRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordingRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -19976,7 +20057,7 @@ func (o RecordingRuleOptionsPtrOutput) Elem() RecordingRuleOptionsOutput {
 	}).(RecordingRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RecordingRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RecordingRuleOptions) *string {
 		if v == nil {
@@ -19997,7 +20078,7 @@ func (o RecordingRuleOptionsPtrOutput) Overwrite() pulumi.BoolPtrOutput {
 }
 
 type RecordingRuleSpec struct {
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 	Expressions map[string]RecordingRuleSpecExpressions `pulumi:"expressions"`
 	// Key-value pairs to attach to the recorded metric.
 	Labels map[string]string `pulumi:"labels"`
@@ -20025,7 +20106,7 @@ type RecordingRuleSpecInput interface {
 }
 
 type RecordingRuleSpecArgs struct {
-	// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+	// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 	Expressions RecordingRuleSpecExpressionsMapInput `pulumi:"expressions"`
 	// Key-value pairs to attach to the recorded metric.
 	Labels pulumi.StringMapInput `pulumi:"labels"`
@@ -20118,7 +20199,7 @@ func (o RecordingRuleSpecOutput) ToRecordingRuleSpecPtrOutputWithContext(ctx con
 	}).(RecordingRuleSpecPtrOutput)
 }
 
-// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 func (o RecordingRuleSpecOutput) Expressions() RecordingRuleSpecExpressionsMapOutput {
 	return o.ApplyT(func(v RecordingRuleSpec) map[string]RecordingRuleSpecExpressions { return v.Expressions }).(RecordingRuleSpecExpressionsMapOutput)
 }
@@ -20177,7 +20258,7 @@ func (o RecordingRuleSpecPtrOutput) Elem() RecordingRuleSpecOutput {
 	}).(RecordingRuleSpecOutput)
 }
 
-// The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
 func (o RecordingRuleSpecPtrOutput) Expressions() RecordingRuleSpecExpressionsMapOutput {
 	return o.ApplyT(func(v *RecordingRuleSpec) map[string]RecordingRuleSpecExpressions {
 		if v == nil {
@@ -20248,11 +20329,16 @@ func (o RecordingRuleSpecPtrOutput) Trigger() RecordingRuleSpecTriggerPtrOutput 
 }
 
 type RecordingRuleSpecExpressions struct {
-	DatasourceUid     string                                        `pulumi:"datasourceUid"`
-	Model             string                                        `pulumi:"model"`
-	QueryType         string                                        `pulumi:"queryType"`
-	RelativeTimeRange RecordingRuleSpecExpressionsRelativeTimeRange `pulumi:"relativeTimeRange"`
-	Source            bool                                          `pulumi:"source"`
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUid *string `pulumi:"datasourceUid"`
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model string `pulumi:"model"`
+	// The query type, if the datasource needs one.
+	QueryType *string `pulumi:"queryType"`
+	// The time range to query, relative to the evaluation time.
+	RelativeTimeRange *RecordingRuleSpecExpressionsRelativeTimeRange `pulumi:"relativeTimeRange"`
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source *bool `pulumi:"source"`
 }
 
 // RecordingRuleSpecExpressionsInput is an input type that accepts RecordingRuleSpecExpressionsArgs and RecordingRuleSpecExpressionsOutput values.
@@ -20267,11 +20353,16 @@ type RecordingRuleSpecExpressionsInput interface {
 }
 
 type RecordingRuleSpecExpressionsArgs struct {
-	DatasourceUid     pulumi.StringInput                                 `pulumi:"datasourceUid"`
-	Model             pulumi.StringInput                                 `pulumi:"model"`
-	QueryType         pulumi.StringInput                                 `pulumi:"queryType"`
-	RelativeTimeRange RecordingRuleSpecExpressionsRelativeTimeRangeInput `pulumi:"relativeTimeRange"`
-	Source            pulumi.BoolInput                                   `pulumi:"source"`
+	// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+	DatasourceUid pulumi.StringPtrInput `pulumi:"datasourceUid"`
+	// The query or expression model as a JSON object string, for example from `jsonencode`.
+	Model pulumi.StringInput `pulumi:"model"`
+	// The query type, if the datasource needs one.
+	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
+	// The time range to query, relative to the evaluation time.
+	RelativeTimeRange RecordingRuleSpecExpressionsRelativeTimeRangePtrInput `pulumi:"relativeTimeRange"`
+	// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+	Source pulumi.BoolPtrInput `pulumi:"source"`
 }
 
 func (RecordingRuleSpecExpressionsArgs) ElementType() reflect.Type {
@@ -20325,26 +20416,31 @@ func (o RecordingRuleSpecExpressionsOutput) ToRecordingRuleSpecExpressionsOutput
 	return o
 }
 
-func (o RecordingRuleSpecExpressionsOutput) DatasourceUid() pulumi.StringOutput {
-	return o.ApplyT(func(v RecordingRuleSpecExpressions) string { return v.DatasourceUid }).(pulumi.StringOutput)
+// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+func (o RecordingRuleSpecExpressionsOutput) DatasourceUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RecordingRuleSpecExpressions) *string { return v.DatasourceUid }).(pulumi.StringPtrOutput)
 }
 
+// The query or expression model as a JSON object string, for example from `jsonencode`.
 func (o RecordingRuleSpecExpressionsOutput) Model() pulumi.StringOutput {
 	return o.ApplyT(func(v RecordingRuleSpecExpressions) string { return v.Model }).(pulumi.StringOutput)
 }
 
-func (o RecordingRuleSpecExpressionsOutput) QueryType() pulumi.StringOutput {
-	return o.ApplyT(func(v RecordingRuleSpecExpressions) string { return v.QueryType }).(pulumi.StringOutput)
+// The query type, if the datasource needs one.
+func (o RecordingRuleSpecExpressionsOutput) QueryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RecordingRuleSpecExpressions) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }
 
-func (o RecordingRuleSpecExpressionsOutput) RelativeTimeRange() RecordingRuleSpecExpressionsRelativeTimeRangeOutput {
-	return o.ApplyT(func(v RecordingRuleSpecExpressions) RecordingRuleSpecExpressionsRelativeTimeRange {
+// The time range to query, relative to the evaluation time.
+func (o RecordingRuleSpecExpressionsOutput) RelativeTimeRange() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ApplyT(func(v RecordingRuleSpecExpressions) *RecordingRuleSpecExpressionsRelativeTimeRange {
 		return v.RelativeTimeRange
-	}).(RecordingRuleSpecExpressionsRelativeTimeRangeOutput)
+	}).(RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput)
 }
 
-func (o RecordingRuleSpecExpressionsOutput) Source() pulumi.BoolOutput {
-	return o.ApplyT(func(v RecordingRuleSpecExpressions) bool { return v.Source }).(pulumi.BoolOutput)
+// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+func (o RecordingRuleSpecExpressionsOutput) Source() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RecordingRuleSpecExpressions) *bool { return v.Source }).(pulumi.BoolPtrOutput)
 }
 
 type RecordingRuleSpecExpressionsMapOutput struct{ *pulumi.OutputState }
@@ -20368,8 +20464,10 @@ func (o RecordingRuleSpecExpressionsMapOutput) MapIndex(k pulumi.StringInput) Re
 }
 
 type RecordingRuleSpecExpressionsRelativeTimeRange struct {
+	// How far back the range starts, as a duration (for example `10m`).
 	From string `pulumi:"from"`
-	To   string `pulumi:"to"`
+	// How far back the range ends, as a duration (for example `0s`).
+	To string `pulumi:"to"`
 }
 
 // RecordingRuleSpecExpressionsRelativeTimeRangeInput is an input type that accepts RecordingRuleSpecExpressionsRelativeTimeRangeArgs and RecordingRuleSpecExpressionsRelativeTimeRangeOutput values.
@@ -20384,8 +20482,10 @@ type RecordingRuleSpecExpressionsRelativeTimeRangeInput interface {
 }
 
 type RecordingRuleSpecExpressionsRelativeTimeRangeArgs struct {
+	// How far back the range starts, as a duration (for example `10m`).
 	From pulumi.StringInput `pulumi:"from"`
-	To   pulumi.StringInput `pulumi:"to"`
+	// How far back the range ends, as a duration (for example `0s`).
+	To pulumi.StringInput `pulumi:"to"`
 }
 
 func (RecordingRuleSpecExpressionsRelativeTimeRangeArgs) ElementType() reflect.Type {
@@ -20398,6 +20498,47 @@ func (i RecordingRuleSpecExpressionsRelativeTimeRangeArgs) ToRecordingRuleSpecEx
 
 func (i RecordingRuleSpecExpressionsRelativeTimeRangeArgs) ToRecordingRuleSpecExpressionsRelativeTimeRangeOutputWithContext(ctx context.Context) RecordingRuleSpecExpressionsRelativeTimeRangeOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(RecordingRuleSpecExpressionsRelativeTimeRangeOutput)
+}
+
+func (i RecordingRuleSpecExpressionsRelativeTimeRangeArgs) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutput() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return i.ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i RecordingRuleSpecExpressionsRelativeTimeRangeArgs) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RecordingRuleSpecExpressionsRelativeTimeRangeOutput).ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx)
+}
+
+// RecordingRuleSpecExpressionsRelativeTimeRangePtrInput is an input type that accepts RecordingRuleSpecExpressionsRelativeTimeRangeArgs, RecordingRuleSpecExpressionsRelativeTimeRangePtr and RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput values.
+// You can construct a concrete instance of `RecordingRuleSpecExpressionsRelativeTimeRangePtrInput` via:
+//
+//	        RecordingRuleSpecExpressionsRelativeTimeRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type RecordingRuleSpecExpressionsRelativeTimeRangePtrInput interface {
+	pulumi.Input
+
+	ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutput() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput
+	ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Context) RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput
+}
+
+type recordingRuleSpecExpressionsRelativeTimeRangePtrType RecordingRuleSpecExpressionsRelativeTimeRangeArgs
+
+func RecordingRuleSpecExpressionsRelativeTimeRangePtr(v *RecordingRuleSpecExpressionsRelativeTimeRangeArgs) RecordingRuleSpecExpressionsRelativeTimeRangePtrInput {
+	return (*recordingRuleSpecExpressionsRelativeTimeRangePtrType)(v)
+}
+
+func (*recordingRuleSpecExpressionsRelativeTimeRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RecordingRuleSpecExpressionsRelativeTimeRange)(nil)).Elem()
+}
+
+func (i *recordingRuleSpecExpressionsRelativeTimeRangePtrType) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutput() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return i.ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (i *recordingRuleSpecExpressionsRelativeTimeRangePtrType) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput)
 }
 
 type RecordingRuleSpecExpressionsRelativeTimeRangeOutput struct{ *pulumi.OutputState }
@@ -20414,12 +20555,68 @@ func (o RecordingRuleSpecExpressionsRelativeTimeRangeOutput) ToRecordingRuleSpec
 	return o
 }
 
+func (o RecordingRuleSpecExpressionsRelativeTimeRangeOutput) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutput() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(context.Background())
+}
+
+func (o RecordingRuleSpecExpressionsRelativeTimeRangeOutput) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RecordingRuleSpecExpressionsRelativeTimeRange) *RecordingRuleSpecExpressionsRelativeTimeRange {
+		return &v
+	}).(RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput)
+}
+
+// How far back the range starts, as a duration (for example `10m`).
 func (o RecordingRuleSpecExpressionsRelativeTimeRangeOutput) From() pulumi.StringOutput {
 	return o.ApplyT(func(v RecordingRuleSpecExpressionsRelativeTimeRange) string { return v.From }).(pulumi.StringOutput)
 }
 
+// How far back the range ends, as a duration (for example `0s`).
 func (o RecordingRuleSpecExpressionsRelativeTimeRangeOutput) To() pulumi.StringOutput {
 	return o.ApplyT(func(v RecordingRuleSpecExpressionsRelativeTimeRange) string { return v.To }).(pulumi.StringOutput)
+}
+
+type RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput struct{ *pulumi.OutputState }
+
+func (RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RecordingRuleSpecExpressionsRelativeTimeRange)(nil)).Elem()
+}
+
+func (o RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutput() RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o
+}
+
+func (o RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) ToRecordingRuleSpecExpressionsRelativeTimeRangePtrOutputWithContext(ctx context.Context) RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput {
+	return o
+}
+
+func (o RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) Elem() RecordingRuleSpecExpressionsRelativeTimeRangeOutput {
+	return o.ApplyT(func(v *RecordingRuleSpecExpressionsRelativeTimeRange) RecordingRuleSpecExpressionsRelativeTimeRange {
+		if v != nil {
+			return *v
+		}
+		var ret RecordingRuleSpecExpressionsRelativeTimeRange
+		return ret
+	}).(RecordingRuleSpecExpressionsRelativeTimeRangeOutput)
+}
+
+// How far back the range starts, as a duration (for example `10m`).
+func (o RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) From() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RecordingRuleSpecExpressionsRelativeTimeRange) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.From
+	}).(pulumi.StringPtrOutput)
+}
+
+// How far back the range ends, as a duration (for example `0s`).
+func (o RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput) To() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RecordingRuleSpecExpressionsRelativeTimeRange) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.To
+	}).(pulumi.StringPtrOutput)
 }
 
 type RecordingRuleSpecTrigger struct {
@@ -20811,7 +21008,7 @@ func (o RuleSequenceMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RuleSequenceOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -20829,7 +21026,7 @@ type RuleSequenceOptionsInput interface {
 }
 
 type RuleSequenceOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -20912,7 +21109,7 @@ func (o RuleSequenceOptionsOutput) ToRuleSequenceOptionsPtrOutputWithContext(ctx
 	}).(RuleSequenceOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RuleSequenceOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleSequenceOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -20946,7 +21143,7 @@ func (o RuleSequenceOptionsPtrOutput) Elem() RuleSequenceOptionsOutput {
 	}).(RuleSequenceOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o RuleSequenceOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleSequenceOptions) *string {
 		if v == nil {
@@ -21560,6 +21757,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecExpressionsInput)(nil)).Elem(), AlertRuleSpecExpressionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecExpressionsMapInput)(nil)).Elem(), AlertRuleSpecExpressionsMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecExpressionsRelativeTimeRangeInput)(nil)).Elem(), AlertRuleSpecExpressionsRelativeTimeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecExpressionsRelativeTimeRangePtrInput)(nil)).Elem(), AlertRuleSpecExpressionsRelativeTimeRangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecNotificationSettingsInput)(nil)).Elem(), AlertRuleSpecNotificationSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecNotificationSettingsPtrInput)(nil)).Elem(), AlertRuleSpecNotificationSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleSpecNotificationSettingsNamedRoutingTreeInput)(nil)).Elem(), AlertRuleSpecNotificationSettingsNamedRoutingTreeArgs{})
@@ -21703,6 +21901,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecExpressionsInput)(nil)).Elem(), RecordingRuleSpecExpressionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecExpressionsMapInput)(nil)).Elem(), RecordingRuleSpecExpressionsMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecExpressionsRelativeTimeRangeInput)(nil)).Elem(), RecordingRuleSpecExpressionsRelativeTimeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecExpressionsRelativeTimeRangePtrInput)(nil)).Elem(), RecordingRuleSpecExpressionsRelativeTimeRangeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecTriggerInput)(nil)).Elem(), RecordingRuleSpecTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RecordingRuleSpecTriggerPtrInput)(nil)).Elem(), RecordingRuleSpecTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleSequenceMetadataInput)(nil)).Elem(), RuleSequenceMetadataArgs{})
@@ -21810,6 +22009,7 @@ func init() {
 	pulumi.RegisterOutputType(AlertRuleSpecExpressionsOutput{})
 	pulumi.RegisterOutputType(AlertRuleSpecExpressionsMapOutput{})
 	pulumi.RegisterOutputType(AlertRuleSpecExpressionsRelativeTimeRangeOutput{})
+	pulumi.RegisterOutputType(AlertRuleSpecExpressionsRelativeTimeRangePtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleSpecNotificationSettingsOutput{})
 	pulumi.RegisterOutputType(AlertRuleSpecNotificationSettingsPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleSpecNotificationSettingsNamedRoutingTreeOutput{})
@@ -21953,6 +22153,7 @@ func init() {
 	pulumi.RegisterOutputType(RecordingRuleSpecExpressionsOutput{})
 	pulumi.RegisterOutputType(RecordingRuleSpecExpressionsMapOutput{})
 	pulumi.RegisterOutputType(RecordingRuleSpecExpressionsRelativeTimeRangeOutput{})
+	pulumi.RegisterOutputType(RecordingRuleSpecExpressionsRelativeTimeRangePtrOutput{})
 	pulumi.RegisterOutputType(RecordingRuleSpecTriggerOutput{})
 	pulumi.RegisterOutputType(RecordingRuleSpecTriggerPtrOutput{})
 	pulumi.RegisterOutputType(RuleSequenceMetadataOutput{})

@@ -49,49 +49,31 @@ class GetProjectLimitsResult:
     @_builtins.property
     @pulumi.getter(name="durationMaxPerTest")
     def duration_max_per_test(self) -> _builtins.int:
-        """
-        Maximum duration of a test in seconds.
-        """
         return pulumi.get(self, "duration_max_per_test")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The identifier of the project limits. This is set to the same as the project_id.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
-        """
-        The identifier of the project to get limits for.
-        """
         return pulumi.get(self, "project_id")
 
     @_builtins.property
     @pulumi.getter(name="vuBrowserMaxPerTest")
     def vu_browser_max_per_test(self) -> _builtins.int:
-        """
-        Maximum number of concurrent browser virtual users (VUs) used in one test.
-        """
         return pulumi.get(self, "vu_browser_max_per_test")
 
     @_builtins.property
     @pulumi.getter(name="vuMaxPerTest")
     def vu_max_per_test(self) -> _builtins.int:
-        """
-        Maximum number of concurrent virtual users (VUs) used in one test.
-        """
         return pulumi.get(self, "vu_max_per_test")
 
     @_builtins.property
     @pulumi.getter(name="vuhMaxPerMonth")
     def vuh_max_per_month(self) -> _builtins.int:
-        """
-        Maximum amount of virtual user hours (VU/h) used per one calendar month.
-        """
         return pulumi.get(self, "vuh_max_per_month")
 
 
@@ -112,27 +94,7 @@ class AwaitableGetProjectLimitsResult(GetProjectLimitsResult):
 def get_project_limits(project_id: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProjectLimitsResult:
     """
-    Retrieves a k6 project limits.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_project_limits = grafana.k6.Project("test_project_limits", name="Terraform Project Test Limits")
-    test_limits = grafana.k6.ProjectLimits("test_limits",
-        project_id=test_project_limits.id,
-        vuh_max_per_month=10000,
-        vu_max_per_test=10000,
-        vu_browser_max_per_test=1000,
-        duration_max_per_test=3600)
-    from_project_id = grafana.k6.get_project_limits_output(project_id=test_project_limits.id)
-    ```
-
-
-    :param _builtins.str project_id: The identifier of the project to get limits for.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['projectId'] = project_id
@@ -149,27 +111,7 @@ def get_project_limits(project_id: Optional[_builtins.str] = None,
 def get_project_limits_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectLimitsResult]:
     """
-    Retrieves a k6 project limits.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_project_limits = grafana.k6.Project("test_project_limits", name="Terraform Project Test Limits")
-    test_limits = grafana.k6.ProjectLimits("test_limits",
-        project_id=test_project_limits.id,
-        vuh_max_per_month=10000,
-        vu_max_per_test=10000,
-        vu_browser_max_per_test=1000,
-        duration_max_per_test=3600)
-    from_project_id = grafana.k6.get_project_limits_output(project_id=test_project_limits.id)
-    ```
-
-
-    :param _builtins.str project_id: The identifier of the project to get limits for.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['projectId'] = project_id

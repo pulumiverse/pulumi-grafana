@@ -40,25 +40,16 @@ class GetProjectAllowedLoadZonesResult:
     @_builtins.property
     @pulumi.getter(name="allowedLoadZones")
     def allowed_load_zones(self) -> Sequence[_builtins.str]:
-        """
-        List of allowed private k6 load zone IDs for this project.
-        """
         return pulumi.get(self, "allowed_load_zones")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The identifier of the project. This is set to the same as the project_id.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
-        """
-        The identifier of the project to retrieve private allowed load zones for.
-        """
         return pulumi.get(self, "project_id")
 
 
@@ -76,21 +67,7 @@ class AwaitableGetProjectAllowedLoadZonesResult(GetProjectAllowedLoadZonesResult
 def get_project_allowed_load_zones(project_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProjectAllowedLoadZonesResult:
     """
-    Retrieves allowed private load zones for a k6 project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_project_allowed_load_zones = grafana.k6.Project("test_project_allowed_load_zones", name="Terraform Project Test Allowed Load Zones")
-    from_project_id = grafana.k6.get_project_allowed_load_zones_output(project_id=test_project_allowed_load_zones.id)
-    ```
-
-
-    :param _builtins.str project_id: The identifier of the project to retrieve private allowed load zones for.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['projectId'] = project_id
@@ -104,21 +81,7 @@ def get_project_allowed_load_zones(project_id: Optional[_builtins.str] = None,
 def get_project_allowed_load_zones_output(project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectAllowedLoadZonesResult]:
     """
-    Retrieves allowed private load zones for a k6 project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_project_allowed_load_zones = grafana.k6.Project("test_project_allowed_load_zones", name="Terraform Project Test Allowed Load Zones")
-    from_project_id = grafana.k6.get_project_allowed_load_zones_output(project_id=test_project_allowed_load_zones.id)
-    ```
-
-
-    :param _builtins.str project_id: The identifier of the project to retrieve private allowed load zones for.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['projectId'] = project_id

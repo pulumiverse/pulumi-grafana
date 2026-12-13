@@ -9,482 +9,17 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Resource manages Grafana SLOs (Service Level Objectives).
-//
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
-// * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
-//
-// ## Example Usage
-//
-// ### Ratio
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := slo.NewSLO(ctx, "ratio", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Alerting: &slo.SLOAlertingArgs{
-//					Fastburn: &slo.SLOAlertingFastburnArgs{
-//						Annotations: slo.SLOAlertingFastburnAnnotationArray{
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate Very High"),
-//							},
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//					},
-//					Slowburn: &slo.SLOAlertingSlowburnArgs{
-//						Annotations: slo.SLOAlertingSlowburnAnnotationArray{
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate High"),
-//							},
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//					},
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Ratio: &slo.SLOQueryRatioArgs{
-//							SuccessMetric: pulumi.String("kubelet_http_requests_total{status!~\"5..\"}"),
-//							TotalMetric:   pulumi.String("kubelet_http_requests_total"),
-//							GroupByLabels: pulumi.StringArray{
-//								pulumi.String("job"),
-//								pulumi.String("instance"),
-//							},
-//						},
-//						Type: pulumi.String("ratio"),
-//					},
-//				},
-//				Name:        pulumi.String("Terraform Testing - Ratio Query"),
-//				Description: pulumi.String("Terraform Description - Ratio Query"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ### Advanced
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := slo.NewSLO(ctx, "test", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Alerting: &slo.SLOAlertingArgs{
-//					Fastburn: &slo.SLOAlertingFastburnArgs{
-//						Annotations: slo.SLOAlertingFastburnAnnotationArray{
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate Very High"),
-//							},
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//						Enrichments: slo.SLOAlertingFastburnEnrichmentArray{
-//							&slo.SLOAlertingFastburnEnrichmentArgs{
-//								Type: pulumi.String("assistantInvestigation"),
-//							},
-//						},
-//					},
-//					Slowburn: &slo.SLOAlertingSlowburnArgs{
-//						Annotations: slo.SLOAlertingSlowburnAnnotationArray{
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate High"),
-//							},
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//						Enrichments: slo.SLOAlertingSlowburnEnrichmentArray{
-//							&slo.SLOAlertingSlowburnEnrichmentArgs{
-//								Type: pulumi.String("assistantInvestigation"),
-//							},
-//						},
-//					},
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Name:        pulumi.String("Terraform Testing"),
-//				Description: pulumi.String("Terraform Description"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ### Separate source and destination datasources
-//
-// By default the SLI query is evaluated against the datasource named in `destinationDatasource`. Set `sourceDatasourceUid` on the `freeform` or `ratio` block to read the raw metrics from a different datasource while still writing the generated recording and alerting rules to the destination.
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			sourcePrometheus, err := oss.NewDataSource(ctx, "source_prometheus", &oss.DataSourceArgs{
-//				Type: pulumi.String("prometheus"),
-//				Name: pulumi.String("SLO Source Prometheus"),
-//				Url:  pulumi.String("https://prometheus.example.com/"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = slo.NewSLO(ctx, "source_datasource", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query:               pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//							SourceDatasourceUid: sourcePrometheus.Uid,
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Name:        pulumi.String("Terraform Testing - Separate Source Datasource"),
-//				Description: pulumi.String("Terraform Description - Separate Source Datasource"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ### Grafana Queries - Any supported datasource
-//
-// Grafana Queries use the grafanaQueries field. It expects a JSON string list of valid grafana query JSON objects, the same as you'll find assigned to a Grafana Dashboard panel `targets` field.
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal([]interface{}{
-//				map[string]interface{}{
-//					"datasource": map[string]string{
-//						"type": "graphite",
-//						"uid":  "datasource-uid",
-//					},
-//					"refId":  "Success",
-//					"target": "groupByNode(perSecond(web.*.http.2xx_success.*.*), 3, 'avg')",
-//				},
-//				map[string]interface{}{
-//					"datasource": map[string]string{
-//						"type": "graphite",
-//						"uid":  "datasource-uid",
-//					},
-//					"refId":  "Total",
-//					"target": "groupByNode(perSecond(web.*.http.5xx_errors.*.*), 3, 'avg')",
-//				},
-//				map[string]interface{}{
-//					"datasource": map[string]string{
-//						"type": "__expr__",
-//						"uid":  "__expr__",
-//					},
-//					"expression": "$Success / $Total",
-//					"refId":      "Expression",
-//					"type":       "math",
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = slo.NewSLO(ctx, "test", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Alerting: &slo.SLOAlertingArgs{
-//					Fastburn: &slo.SLOAlertingFastburnArgs{
-//						Annotations: slo.SLOAlertingFastburnAnnotationArray{
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate Very High"),
-//							},
-//							&slo.SLOAlertingFastburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//					},
-//					Slowburn: &slo.SLOAlertingSlowburnArgs{
-//						Annotations: slo.SLOAlertingSlowburnAnnotationArray{
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("name"),
-//								Value: pulumi.String("SLO Burn Rate High"),
-//							},
-//							&slo.SLOAlertingSlowburnAnnotationArgs{
-//								Key:   pulumi.String("description"),
-//								Value: pulumi.String("Error budget is burning too fast"),
-//							},
-//						},
-//					},
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						GrafanaQueries: &slo.SLOQueryGrafanaQueriesArgs{
-//							GrafanaQueries: pulumi.String(json0),
-//						},
-//						Type: pulumi.String("grafana_queries"),
-//					},
-//				},
-//				Name:        pulumi.String("Terraform Testing"),
-//				Description: pulumi.String("Terraform Description"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// For a complete list, see [supported data sources](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/set-up/additionaldatasources/#supported-data-sources).
-//
-// ### RCA workbench entities - Knowledge Graph search expression
-//
-// Set `searchExpression` to scope the SLO to a set of Knowledge Graph entities. The SLO then links to the Asserts RCA workbench from the SLO list and performance pages, and its generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at those entities.
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := slo.NewSLO(ctx, "search_expression", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Name:             pulumi.String("Terraform Testing - Entity Search Expression"),
-//				Description:      pulumi.String("Terraform Description - Entity Search Expression"),
-//				SearchExpression: pulumi.String("shipping connected services"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// For the expression syntax, see [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches).
-//
-// ### Custom dashboard
-//
-// Set `customDashboardUid` to point the SLO at an existing Grafana dashboard instead of the dashboard generated for it. The SLO's dashboard links and its generated alert rule annotation URLs then use that dashboard. The dashboard is not created or managed by the SLO, and the UID is only checked for format, not existence.
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := slo.NewSLO(ctx, "custom_dashboard", &slo.SLOArgs{
-//				DestinationDatasource: &slo.SLODestinationDatasourceArgs{
-//					Uid: pulumi.String("grafanacloud-prom"),
-//				},
-//				Labels: slo.SLOLabelArray{
-//					&slo.SLOLabelArgs{
-//						Key:   pulumi.String("slo"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
-//				Objectives: slo.SLOObjectiveArray{
-//					&slo.SLOObjectiveArgs{
-//						Value:  pulumi.Float64(0.995),
-//						Window: pulumi.String("30d"),
-//					},
-//				},
-//				Queries: slo.SLOQueryArray{
-//					&slo.SLOQueryArgs{
-//						Freeform: &slo.SLOQueryFreeformArgs{
-//							Query: pulumi.String("sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))"),
-//						},
-//						Type: pulumi.String("freeform"),
-//					},
-//				},
-//				Name:               pulumi.String("Terraform Testing - Custom Dashboard"),
-//				Description:        pulumi.String("Terraform Description - Custom Dashboard"),
-//				CustomDashboardUid: pulumi.String("my-service-overview"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// For additional help with SLOs, view our [documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/).
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_slo.name "{{ uuid }}"
-// ```
 type SLO struct {
 	pulumi.CustomResourceState
 
 	// Configures the alerting rules that will be generated for each
-	// 			time window associated with the SLO. Grafana SLOs can generate
-	// 			alerts when the short-term error budget burn is very high, the
-	// 			long-term error budget burn rate is high, or when the remaining
-	// 			error budget is below a certain threshold. Annotations and Labels support templating.
+	// 				time window associated with the SLO. Grafana SLOs can generate
+	// 				alerts when the short-term error budget burn is very high, the
+	// 				long-term error budget burn rate is high, or when the remaining
+	// 				error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrOutput `pulumi:"alerting"`
 	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
 	CustomDashboardUid pulumi.StringPtrOutput `pulumi:"customDashboardUid"`
@@ -494,7 +29,7 @@ type SLO struct {
 	DestinationDatasource SLODestinationDatasourcePtrOutput `pulumi:"destinationDatasource"`
 	// UID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.
 	FolderUid pulumi.StringPtrOutput `pulumi:"folderUid"`
-	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	Labels SLOLabelArrayOutput `pulumi:"labels"`
 	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -548,10 +83,10 @@ func GetSLO(ctx *pulumi.Context,
 // Input properties used for looking up and filtering SLO resources.
 type sloState struct {
 	// Configures the alerting rules that will be generated for each
-	// 			time window associated with the SLO. Grafana SLOs can generate
-	// 			alerts when the short-term error budget burn is very high, the
-	// 			long-term error budget burn rate is high, or when the remaining
-	// 			error budget is below a certain threshold. Annotations and Labels support templating.
+	// 				time window associated with the SLO. Grafana SLOs can generate
+	// 				alerts when the short-term error budget burn is very high, the
+	// 				long-term error budget burn rate is high, or when the remaining
+	// 				error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting *SLOAlerting `pulumi:"alerting"`
 	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
 	CustomDashboardUid *string `pulumi:"customDashboardUid"`
@@ -561,7 +96,7 @@ type sloState struct {
 	DestinationDatasource *SLODestinationDatasource `pulumi:"destinationDatasource"`
 	// UID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.
 	FolderUid *string `pulumi:"folderUid"`
-	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	Labels []SLOLabel `pulumi:"labels"`
 	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name *string `pulumi:"name"`
@@ -577,10 +112,10 @@ type sloState struct {
 
 type SLOState struct {
 	// Configures the alerting rules that will be generated for each
-	// 			time window associated with the SLO. Grafana SLOs can generate
-	// 			alerts when the short-term error budget burn is very high, the
-	// 			long-term error budget burn rate is high, or when the remaining
-	// 			error budget is below a certain threshold. Annotations and Labels support templating.
+	// 				time window associated with the SLO. Grafana SLOs can generate
+	// 				alerts when the short-term error budget burn is very high, the
+	// 				long-term error budget burn rate is high, or when the remaining
+	// 				error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrInput
 	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
 	CustomDashboardUid pulumi.StringPtrInput
@@ -590,7 +125,7 @@ type SLOState struct {
 	DestinationDatasource SLODestinationDatasourcePtrInput
 	// UID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.
 	FolderUid pulumi.StringPtrInput
-	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	Labels SLOLabelArrayInput
 	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringPtrInput
@@ -616,10 +151,10 @@ func SLOExists(ctx *pulumi.Context,
 
 type sloArgs struct {
 	// Configures the alerting rules that will be generated for each
-	// 			time window associated with the SLO. Grafana SLOs can generate
-	// 			alerts when the short-term error budget burn is very high, the
-	// 			long-term error budget burn rate is high, or when the remaining
-	// 			error budget is below a certain threshold. Annotations and Labels support templating.
+	// 				time window associated with the SLO. Grafana SLOs can generate
+	// 				alerts when the short-term error budget burn is very high, the
+	// 				long-term error budget burn rate is high, or when the remaining
+	// 				error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting *SLOAlerting `pulumi:"alerting"`
 	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
 	CustomDashboardUid *string `pulumi:"customDashboardUid"`
@@ -629,7 +164,7 @@ type sloArgs struct {
 	DestinationDatasource *SLODestinationDatasource `pulumi:"destinationDatasource"`
 	// UID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.
 	FolderUid *string `pulumi:"folderUid"`
-	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	Labels []SLOLabel `pulumi:"labels"`
 	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name *string `pulumi:"name"`
@@ -646,10 +181,10 @@ type sloArgs struct {
 // The set of arguments for constructing a SLO resource.
 type SLOArgs struct {
 	// Configures the alerting rules that will be generated for each
-	// 			time window associated with the SLO. Grafana SLOs can generate
-	// 			alerts when the short-term error budget burn is very high, the
-	// 			long-term error budget burn rate is high, or when the remaining
-	// 			error budget is below a certain threshold. Annotations and Labels support templating.
+	// 				time window associated with the SLO. Grafana SLOs can generate
+	// 				alerts when the short-term error budget burn is very high, the
+	// 				long-term error budget burn rate is high, or when the remaining
+	// 				error budget is below a certain threshold. Annotations and Labels support templating.
 	Alerting SLOAlertingPtrInput
 	// UID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboardUrl` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.
 	CustomDashboardUid pulumi.StringPtrInput
@@ -659,7 +194,7 @@ type SLOArgs struct {
 	DestinationDatasource SLODestinationDatasourcePtrInput
 	// UID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.
 	FolderUid pulumi.StringPtrInput
-	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	Labels SLOLabelArrayInput
 	// Name should be a short description of your indicator. Consider names like "API Availability". Maximum 128 bytes.
 	Name pulumi.StringPtrInput
@@ -790,7 +325,7 @@ func (o SLOOutput) FolderUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SLO) pulumi.StringPtrOutput { return v.FolderUid }).(pulumi.StringPtrOutput)
 }
 
-// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 func (o SLOOutput) Labels() SLOLabelArrayOutput {
 	return o.ApplyT(func(v *SLO) SLOLabelArrayOutput { return v.Labels }).(SLOLabelArrayOutput)
 }

@@ -340,39 +340,7 @@ class Team(pulumi.CustomResource):
                  team_sync: pulumi.Input[Optional[Union['TeamTeamSyncArgs', 'TeamTeamSyncArgsDict', 'outputs.TeamTeamSync']]] = None,
                  __props__=None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        viewer = grafana.oss.User("viewer",
-            name="Viewer",
-            email="viewer@example.com",
-            login="viewer",
-            password="my-password")
-        team_admin = grafana.oss.User("team_admin",
-            name="Team Admin",
-            email="team-admin@example.com",
-            login="team-admin",
-            password="my-password-2")
-        test_team = grafana.oss.Team("test-team",
-            name="Test Team",
-            email="teamemail@example.com",
-            members=[viewer.email],
-            admins=[team_admin.email])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_team.name "{{ id }}"
-        terraform import grafana_team.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Team resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -393,39 +361,7 @@ class Team(pulumi.CustomResource):
                  args: Optional[TeamArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        viewer = grafana.oss.User("viewer",
-            name="Viewer",
-            email="viewer@example.com",
-            login="viewer",
-            password="my-password")
-        team_admin = grafana.oss.User("team_admin",
-            name="Team Admin",
-            email="team-admin@example.com",
-            login="team-admin",
-            password="my-password-2")
-        test_team = grafana.oss.Team("test-team",
-            name="Test Team",
-            email="teamemail@example.com",
-            members=[viewer.email],
-            admins=[team_admin.email])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_team.name "{{ id }}"
-        terraform import grafana_team.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Team resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param TeamArgs args: The arguments to use to populate this resource's properties.

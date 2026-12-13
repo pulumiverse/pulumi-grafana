@@ -8,67 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/assert"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := assert.NewThresholds(ctx, "basic", &assert.ThresholdsArgs{
-//				RequestThresholds: assert.ThresholdsRequestThresholdArray{
-//					&assert.ThresholdsRequestThresholdArgs{
-//						EntityName:     pulumi.String("payment-service"),
-//						AssertionName:  pulumi.String("ErrorRatioBreach"),
-//						RequestType:    pulumi.String("inbound"),
-//						RequestContext: pulumi.String("/charge"),
-//						Value:          pulumi.Float64(0.01),
-//					},
-//				},
-//				ResourceThresholds: assert.ThresholdsResourceThresholdArray{
-//					&assert.ThresholdsResourceThresholdArgs{
-//						AssertionName: pulumi.String("Saturation"),
-//						ResourceType:  pulumi.String("container"),
-//						ContainerName: pulumi.String("worker"),
-//						Source:        pulumi.String("metrics"),
-//						Severity:      pulumi.String("warning"),
-//						Value:         pulumi.Float64(75),
-//					},
-//				},
-//				HealthThresholds: assert.ThresholdsHealthThresholdArray{
-//					&assert.ThresholdsHealthThresholdArgs{
-//						AssertionName: pulumi.String("ServiceDown"),
-//						Expression:    pulumi.String("up < 1"),
-//						EntityType:    pulumi.String("Service"),
-//					},
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_asserts_thresholds.name "{{ id }}"
-// ```
 type Thresholds struct {
 	pulumi.CustomResourceState
 

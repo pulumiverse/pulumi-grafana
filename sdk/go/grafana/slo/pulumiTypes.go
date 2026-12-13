@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 var _ = internal.GetEnvOrDefault
@@ -2310,7 +2310,7 @@ func (o SLOQueryGrafanaQueriesPtrOutput) GrafanaQueries() pulumi.StringPtrOutput
 }
 
 type SLOQueryRatio struct {
-	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	GroupByLabels []string `pulumi:"groupByLabels"`
 	// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
 	SourceDatasourceUid *string `pulumi:"sourceDatasourceUid"`
@@ -2332,7 +2332,7 @@ type SLOQueryRatioInput interface {
 }
 
 type SLOQueryRatioArgs struct {
-	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	GroupByLabels pulumi.StringArrayInput `pulumi:"groupByLabels"`
 	// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
 	SourceDatasourceUid pulumi.StringPtrInput `pulumi:"sourceDatasourceUid"`
@@ -2419,7 +2419,7 @@ func (o SLOQueryRatioOutput) ToSLOQueryRatioPtrOutputWithContext(ctx context.Con
 	}).(SLOQueryRatioPtrOutput)
 }
 
-// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 func (o SLOQueryRatioOutput) GroupByLabels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SLOQueryRatio) []string { return v.GroupByLabels }).(pulumi.StringArrayOutput)
 }
@@ -2463,7 +2463,7 @@ func (o SLOQueryRatioPtrOutput) Elem() SLOQueryRatioOutput {
 	}).(SLOQueryRatioOutput)
 }
 
-// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 func (o SLOQueryRatioPtrOutput) GroupByLabels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SLOQueryRatio) []string {
 		if v == nil {
@@ -2683,15 +2683,15 @@ func (o GetSlosSloArrayOutput) Index(i pulumi.IntInput) GetSlosSloOutput {
 
 type GetSlosSloAlerting struct {
 	// Advanced alerting options.
-	AdvancedOptions *GetSlosSloAlertingAdvancedOptions `pulumi:"advancedOptions"`
+	AdvancedOptions []GetSlosSloAlertingAdvancedOption `pulumi:"advancedOptions"`
 	// Annotations attached to alerts.
 	Annotations []GetSlosSloAlertingAnnotation `pulumi:"annotations"`
 	// Fast burn alert configuration.
-	Fastburn *GetSlosSloAlertingFastburn `pulumi:"fastburn"`
+	Fastburns []GetSlosSloAlertingFastburn `pulumi:"fastburns"`
 	// Labels attached to alerts.
 	Labels []GetSlosSloAlertingLabel `pulumi:"labels"`
 	// Slow burn alert configuration.
-	Slowburn *GetSlosSloAlertingSlowburn `pulumi:"slowburn"`
+	Slowburns []GetSlosSloAlertingSlowburn `pulumi:"slowburns"`
 }
 
 // GetSlosSloAlertingInput is an input type that accepts GetSlosSloAlertingArgs and GetSlosSloAlertingOutput values.
@@ -2707,15 +2707,15 @@ type GetSlosSloAlertingInput interface {
 
 type GetSlosSloAlertingArgs struct {
 	// Advanced alerting options.
-	AdvancedOptions GetSlosSloAlertingAdvancedOptionsPtrInput `pulumi:"advancedOptions"`
+	AdvancedOptions GetSlosSloAlertingAdvancedOptionArrayInput `pulumi:"advancedOptions"`
 	// Annotations attached to alerts.
 	Annotations GetSlosSloAlertingAnnotationArrayInput `pulumi:"annotations"`
 	// Fast burn alert configuration.
-	Fastburn GetSlosSloAlertingFastburnPtrInput `pulumi:"fastburn"`
+	Fastburns GetSlosSloAlertingFastburnArrayInput `pulumi:"fastburns"`
 	// Labels attached to alerts.
 	Labels GetSlosSloAlertingLabelArrayInput `pulumi:"labels"`
 	// Slow burn alert configuration.
-	Slowburn GetSlosSloAlertingSlowburnPtrInput `pulumi:"slowburn"`
+	Slowburns GetSlosSloAlertingSlowburnArrayInput `pulumi:"slowburns"`
 }
 
 func (GetSlosSloAlertingArgs) ElementType() reflect.Type {
@@ -2770,8 +2770,8 @@ func (o GetSlosSloAlertingOutput) ToGetSlosSloAlertingOutputWithContext(ctx cont
 }
 
 // Advanced alerting options.
-func (o GetSlosSloAlertingOutput) AdvancedOptions() GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return o.ApplyT(func(v GetSlosSloAlerting) *GetSlosSloAlertingAdvancedOptions { return v.AdvancedOptions }).(GetSlosSloAlertingAdvancedOptionsPtrOutput)
+func (o GetSlosSloAlertingOutput) AdvancedOptions() GetSlosSloAlertingAdvancedOptionArrayOutput {
+	return o.ApplyT(func(v GetSlosSloAlerting) []GetSlosSloAlertingAdvancedOption { return v.AdvancedOptions }).(GetSlosSloAlertingAdvancedOptionArrayOutput)
 }
 
 // Annotations attached to alerts.
@@ -2780,8 +2780,8 @@ func (o GetSlosSloAlertingOutput) Annotations() GetSlosSloAlertingAnnotationArra
 }
 
 // Fast burn alert configuration.
-func (o GetSlosSloAlertingOutput) Fastburn() GetSlosSloAlertingFastburnPtrOutput {
-	return o.ApplyT(func(v GetSlosSloAlerting) *GetSlosSloAlertingFastburn { return v.Fastburn }).(GetSlosSloAlertingFastburnPtrOutput)
+func (o GetSlosSloAlertingOutput) Fastburns() GetSlosSloAlertingFastburnArrayOutput {
+	return o.ApplyT(func(v GetSlosSloAlerting) []GetSlosSloAlertingFastburn { return v.Fastburns }).(GetSlosSloAlertingFastburnArrayOutput)
 }
 
 // Labels attached to alerts.
@@ -2790,8 +2790,8 @@ func (o GetSlosSloAlertingOutput) Labels() GetSlosSloAlertingLabelArrayOutput {
 }
 
 // Slow burn alert configuration.
-func (o GetSlosSloAlertingOutput) Slowburn() GetSlosSloAlertingSlowburnPtrOutput {
-	return o.ApplyT(func(v GetSlosSloAlerting) *GetSlosSloAlertingSlowburn { return v.Slowburn }).(GetSlosSloAlertingSlowburnPtrOutput)
+func (o GetSlosSloAlertingOutput) Slowburns() GetSlosSloAlertingSlowburnArrayOutput {
+	return o.ApplyT(func(v GetSlosSloAlerting) []GetSlosSloAlertingSlowburn { return v.Slowburns }).(GetSlosSloAlertingSlowburnArrayOutput)
 }
 
 type GetSlosSloAlertingArrayOutput struct{ *pulumi.OutputState }
@@ -2814,141 +2814,101 @@ func (o GetSlosSloAlertingArrayOutput) Index(i pulumi.IntInput) GetSlosSloAlerti
 	}).(GetSlosSloAlertingOutput)
 }
 
-type GetSlosSloAlertingAdvancedOptions struct {
+type GetSlosSloAlertingAdvancedOption struct {
 	// Minimum number of failures before alerting.
 	MinFailures int `pulumi:"minFailures"`
 }
 
-// GetSlosSloAlertingAdvancedOptionsInput is an input type that accepts GetSlosSloAlertingAdvancedOptionsArgs and GetSlosSloAlertingAdvancedOptionsOutput values.
-// You can construct a concrete instance of `GetSlosSloAlertingAdvancedOptionsInput` via:
+// GetSlosSloAlertingAdvancedOptionInput is an input type that accepts GetSlosSloAlertingAdvancedOptionArgs and GetSlosSloAlertingAdvancedOptionOutput values.
+// You can construct a concrete instance of `GetSlosSloAlertingAdvancedOptionInput` via:
 //
-//	GetSlosSloAlertingAdvancedOptionsArgs{...}
-type GetSlosSloAlertingAdvancedOptionsInput interface {
+//	GetSlosSloAlertingAdvancedOptionArgs{...}
+type GetSlosSloAlertingAdvancedOptionInput interface {
 	pulumi.Input
 
-	ToGetSlosSloAlertingAdvancedOptionsOutput() GetSlosSloAlertingAdvancedOptionsOutput
-	ToGetSlosSloAlertingAdvancedOptionsOutputWithContext(context.Context) GetSlosSloAlertingAdvancedOptionsOutput
+	ToGetSlosSloAlertingAdvancedOptionOutput() GetSlosSloAlertingAdvancedOptionOutput
+	ToGetSlosSloAlertingAdvancedOptionOutputWithContext(context.Context) GetSlosSloAlertingAdvancedOptionOutput
 }
 
-type GetSlosSloAlertingAdvancedOptionsArgs struct {
+type GetSlosSloAlertingAdvancedOptionArgs struct {
 	// Minimum number of failures before alerting.
 	MinFailures pulumi.IntInput `pulumi:"minFailures"`
 }
 
-func (GetSlosSloAlertingAdvancedOptionsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSlosSloAlertingAdvancedOptions)(nil)).Elem()
+func (GetSlosSloAlertingAdvancedOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSlosSloAlertingAdvancedOption)(nil)).Elem()
 }
 
-func (i GetSlosSloAlertingAdvancedOptionsArgs) ToGetSlosSloAlertingAdvancedOptionsOutput() GetSlosSloAlertingAdvancedOptionsOutput {
-	return i.ToGetSlosSloAlertingAdvancedOptionsOutputWithContext(context.Background())
+func (i GetSlosSloAlertingAdvancedOptionArgs) ToGetSlosSloAlertingAdvancedOptionOutput() GetSlosSloAlertingAdvancedOptionOutput {
+	return i.ToGetSlosSloAlertingAdvancedOptionOutputWithContext(context.Background())
 }
 
-func (i GetSlosSloAlertingAdvancedOptionsArgs) ToGetSlosSloAlertingAdvancedOptionsOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingAdvancedOptionsOutput)
+func (i GetSlosSloAlertingAdvancedOptionArgs) ToGetSlosSloAlertingAdvancedOptionOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingAdvancedOptionOutput)
 }
 
-func (i GetSlosSloAlertingAdvancedOptionsArgs) ToGetSlosSloAlertingAdvancedOptionsPtrOutput() GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return i.ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloAlertingAdvancedOptionsArgs) ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingAdvancedOptionsOutput).ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloAlertingAdvancedOptionsPtrInput is an input type that accepts GetSlosSloAlertingAdvancedOptionsArgs, GetSlosSloAlertingAdvancedOptionsPtr and GetSlosSloAlertingAdvancedOptionsPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloAlertingAdvancedOptionsPtrInput` via:
+// GetSlosSloAlertingAdvancedOptionArrayInput is an input type that accepts GetSlosSloAlertingAdvancedOptionArray and GetSlosSloAlertingAdvancedOptionArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloAlertingAdvancedOptionArrayInput` via:
 //
-//	        GetSlosSloAlertingAdvancedOptionsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloAlertingAdvancedOptionsPtrInput interface {
+//	GetSlosSloAlertingAdvancedOptionArray{ GetSlosSloAlertingAdvancedOptionArgs{...} }
+type GetSlosSloAlertingAdvancedOptionArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloAlertingAdvancedOptionsPtrOutput() GetSlosSloAlertingAdvancedOptionsPtrOutput
-	ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(context.Context) GetSlosSloAlertingAdvancedOptionsPtrOutput
+	ToGetSlosSloAlertingAdvancedOptionArrayOutput() GetSlosSloAlertingAdvancedOptionArrayOutput
+	ToGetSlosSloAlertingAdvancedOptionArrayOutputWithContext(context.Context) GetSlosSloAlertingAdvancedOptionArrayOutput
 }
 
-type getSlosSloAlertingAdvancedOptionsPtrType GetSlosSloAlertingAdvancedOptionsArgs
+type GetSlosSloAlertingAdvancedOptionArray []GetSlosSloAlertingAdvancedOptionInput
 
-func GetSlosSloAlertingAdvancedOptionsPtr(v *GetSlosSloAlertingAdvancedOptionsArgs) GetSlosSloAlertingAdvancedOptionsPtrInput {
-	return (*getSlosSloAlertingAdvancedOptionsPtrType)(v)
+func (GetSlosSloAlertingAdvancedOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingAdvancedOption)(nil)).Elem()
 }
 
-func (*getSlosSloAlertingAdvancedOptionsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingAdvancedOptions)(nil)).Elem()
+func (i GetSlosSloAlertingAdvancedOptionArray) ToGetSlosSloAlertingAdvancedOptionArrayOutput() GetSlosSloAlertingAdvancedOptionArrayOutput {
+	return i.ToGetSlosSloAlertingAdvancedOptionArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloAlertingAdvancedOptionsPtrType) ToGetSlosSloAlertingAdvancedOptionsPtrOutput() GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return i.ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(context.Background())
+func (i GetSlosSloAlertingAdvancedOptionArray) ToGetSlosSloAlertingAdvancedOptionArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingAdvancedOptionArrayOutput)
 }
 
-func (i *getSlosSloAlertingAdvancedOptionsPtrType) ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingAdvancedOptionsPtrOutput)
+type GetSlosSloAlertingAdvancedOptionOutput struct{ *pulumi.OutputState }
+
+func (GetSlosSloAlertingAdvancedOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSlosSloAlertingAdvancedOption)(nil)).Elem()
 }
 
-type GetSlosSloAlertingAdvancedOptionsOutput struct{ *pulumi.OutputState }
-
-func (GetSlosSloAlertingAdvancedOptionsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSlosSloAlertingAdvancedOptions)(nil)).Elem()
-}
-
-func (o GetSlosSloAlertingAdvancedOptionsOutput) ToGetSlosSloAlertingAdvancedOptionsOutput() GetSlosSloAlertingAdvancedOptionsOutput {
+func (o GetSlosSloAlertingAdvancedOptionOutput) ToGetSlosSloAlertingAdvancedOptionOutput() GetSlosSloAlertingAdvancedOptionOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingAdvancedOptionsOutput) ToGetSlosSloAlertingAdvancedOptionsOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsOutput {
+func (o GetSlosSloAlertingAdvancedOptionOutput) ToGetSlosSloAlertingAdvancedOptionOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionOutput {
 	return o
-}
-
-func (o GetSlosSloAlertingAdvancedOptionsOutput) ToGetSlosSloAlertingAdvancedOptionsPtrOutput() GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return o.ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloAlertingAdvancedOptionsOutput) ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloAlertingAdvancedOptions) *GetSlosSloAlertingAdvancedOptions {
-		return &v
-	}).(GetSlosSloAlertingAdvancedOptionsPtrOutput)
 }
 
 // Minimum number of failures before alerting.
-func (o GetSlosSloAlertingAdvancedOptionsOutput) MinFailures() pulumi.IntOutput {
-	return o.ApplyT(func(v GetSlosSloAlertingAdvancedOptions) int { return v.MinFailures }).(pulumi.IntOutput)
+func (o GetSlosSloAlertingAdvancedOptionOutput) MinFailures() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSlosSloAlertingAdvancedOption) int { return v.MinFailures }).(pulumi.IntOutput)
 }
 
-type GetSlosSloAlertingAdvancedOptionsPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloAlertingAdvancedOptionArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloAlertingAdvancedOptionsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingAdvancedOptions)(nil)).Elem()
+func (GetSlosSloAlertingAdvancedOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingAdvancedOption)(nil)).Elem()
 }
 
-func (o GetSlosSloAlertingAdvancedOptionsPtrOutput) ToGetSlosSloAlertingAdvancedOptionsPtrOutput() GetSlosSloAlertingAdvancedOptionsPtrOutput {
+func (o GetSlosSloAlertingAdvancedOptionArrayOutput) ToGetSlosSloAlertingAdvancedOptionArrayOutput() GetSlosSloAlertingAdvancedOptionArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingAdvancedOptionsPtrOutput) ToGetSlosSloAlertingAdvancedOptionsPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionsPtrOutput {
+func (o GetSlosSloAlertingAdvancedOptionArrayOutput) ToGetSlosSloAlertingAdvancedOptionArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingAdvancedOptionArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingAdvancedOptionsPtrOutput) Elem() GetSlosSloAlertingAdvancedOptionsOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingAdvancedOptions) GetSlosSloAlertingAdvancedOptions {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloAlertingAdvancedOptions
-		return ret
-	}).(GetSlosSloAlertingAdvancedOptionsOutput)
-}
-
-// Minimum number of failures before alerting.
-func (o GetSlosSloAlertingAdvancedOptionsPtrOutput) MinFailures() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingAdvancedOptions) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.MinFailures
-	}).(pulumi.IntPtrOutput)
+func (o GetSlosSloAlertingAdvancedOptionArrayOutput) Index(i pulumi.IntInput) GetSlosSloAlertingAdvancedOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloAlertingAdvancedOption {
+		return vs[0].([]GetSlosSloAlertingAdvancedOption)[vs[1].(int)]
+	}).(GetSlosSloAlertingAdvancedOptionOutput)
 }
 
 type GetSlosSloAlertingAnnotation struct {
@@ -3098,45 +3058,29 @@ func (i GetSlosSloAlertingFastburnArgs) ToGetSlosSloAlertingFastburnOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingFastburnOutput)
 }
 
-func (i GetSlosSloAlertingFastburnArgs) ToGetSlosSloAlertingFastburnPtrOutput() GetSlosSloAlertingFastburnPtrOutput {
-	return i.ToGetSlosSloAlertingFastburnPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloAlertingFastburnArgs) ToGetSlosSloAlertingFastburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingFastburnOutput).ToGetSlosSloAlertingFastburnPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloAlertingFastburnPtrInput is an input type that accepts GetSlosSloAlertingFastburnArgs, GetSlosSloAlertingFastburnPtr and GetSlosSloAlertingFastburnPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloAlertingFastburnPtrInput` via:
+// GetSlosSloAlertingFastburnArrayInput is an input type that accepts GetSlosSloAlertingFastburnArray and GetSlosSloAlertingFastburnArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloAlertingFastburnArrayInput` via:
 //
-//	        GetSlosSloAlertingFastburnArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloAlertingFastburnPtrInput interface {
+//	GetSlosSloAlertingFastburnArray{ GetSlosSloAlertingFastburnArgs{...} }
+type GetSlosSloAlertingFastburnArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloAlertingFastburnPtrOutput() GetSlosSloAlertingFastburnPtrOutput
-	ToGetSlosSloAlertingFastburnPtrOutputWithContext(context.Context) GetSlosSloAlertingFastburnPtrOutput
+	ToGetSlosSloAlertingFastburnArrayOutput() GetSlosSloAlertingFastburnArrayOutput
+	ToGetSlosSloAlertingFastburnArrayOutputWithContext(context.Context) GetSlosSloAlertingFastburnArrayOutput
 }
 
-type getSlosSloAlertingFastburnPtrType GetSlosSloAlertingFastburnArgs
+type GetSlosSloAlertingFastburnArray []GetSlosSloAlertingFastburnInput
 
-func GetSlosSloAlertingFastburnPtr(v *GetSlosSloAlertingFastburnArgs) GetSlosSloAlertingFastburnPtrInput {
-	return (*getSlosSloAlertingFastburnPtrType)(v)
+func (GetSlosSloAlertingFastburnArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingFastburn)(nil)).Elem()
 }
 
-func (*getSlosSloAlertingFastburnPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingFastburn)(nil)).Elem()
+func (i GetSlosSloAlertingFastburnArray) ToGetSlosSloAlertingFastburnArrayOutput() GetSlosSloAlertingFastburnArrayOutput {
+	return i.ToGetSlosSloAlertingFastburnArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloAlertingFastburnPtrType) ToGetSlosSloAlertingFastburnPtrOutput() GetSlosSloAlertingFastburnPtrOutput {
-	return i.ToGetSlosSloAlertingFastburnPtrOutputWithContext(context.Background())
-}
-
-func (i *getSlosSloAlertingFastburnPtrType) ToGetSlosSloAlertingFastburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingFastburnPtrOutput)
+func (i GetSlosSloAlertingFastburnArray) ToGetSlosSloAlertingFastburnArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingFastburnArrayOutput)
 }
 
 type GetSlosSloAlertingFastburnOutput struct{ *pulumi.OutputState }
@@ -3151,16 +3095,6 @@ func (o GetSlosSloAlertingFastburnOutput) ToGetSlosSloAlertingFastburnOutput() G
 
 func (o GetSlosSloAlertingFastburnOutput) ToGetSlosSloAlertingFastburnOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnOutput {
 	return o
-}
-
-func (o GetSlosSloAlertingFastburnOutput) ToGetSlosSloAlertingFastburnPtrOutput() GetSlosSloAlertingFastburnPtrOutput {
-	return o.ToGetSlosSloAlertingFastburnPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloAlertingFastburnOutput) ToGetSlosSloAlertingFastburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloAlertingFastburn) *GetSlosSloAlertingFastburn {
-		return &v
-	}).(GetSlosSloAlertingFastburnPtrOutput)
 }
 
 // Annotations for fast burn alerts.
@@ -3178,58 +3112,24 @@ func (o GetSlosSloAlertingFastburnOutput) Labels() GetSlosSloAlertingFastburnLab
 	return o.ApplyT(func(v GetSlosSloAlertingFastburn) []GetSlosSloAlertingFastburnLabel { return v.Labels }).(GetSlosSloAlertingFastburnLabelArrayOutput)
 }
 
-type GetSlosSloAlertingFastburnPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloAlertingFastburnArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloAlertingFastburnPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingFastburn)(nil)).Elem()
+func (GetSlosSloAlertingFastburnArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingFastburn)(nil)).Elem()
 }
 
-func (o GetSlosSloAlertingFastburnPtrOutput) ToGetSlosSloAlertingFastburnPtrOutput() GetSlosSloAlertingFastburnPtrOutput {
+func (o GetSlosSloAlertingFastburnArrayOutput) ToGetSlosSloAlertingFastburnArrayOutput() GetSlosSloAlertingFastburnArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingFastburnPtrOutput) ToGetSlosSloAlertingFastburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnPtrOutput {
+func (o GetSlosSloAlertingFastburnArrayOutput) ToGetSlosSloAlertingFastburnArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingFastburnArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingFastburnPtrOutput) Elem() GetSlosSloAlertingFastburnOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingFastburn) GetSlosSloAlertingFastburn {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloAlertingFastburn
-		return ret
+func (o GetSlosSloAlertingFastburnArrayOutput) Index(i pulumi.IntInput) GetSlosSloAlertingFastburnOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloAlertingFastburn {
+		return vs[0].([]GetSlosSloAlertingFastburn)[vs[1].(int)]
 	}).(GetSlosSloAlertingFastburnOutput)
-}
-
-// Annotations for fast burn alerts.
-func (o GetSlosSloAlertingFastburnPtrOutput) Annotations() GetSlosSloAlertingFastburnAnnotationArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingFastburn) []GetSlosSloAlertingFastburnAnnotation {
-		if v == nil {
-			return nil
-		}
-		return v.Annotations
-	}).(GetSlosSloAlertingFastburnAnnotationArrayOutput)
-}
-
-// Enrichments for fast burn alerts.
-func (o GetSlosSloAlertingFastburnPtrOutput) Enrichments() GetSlosSloAlertingFastburnEnrichmentArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingFastburn) []GetSlosSloAlertingFastburnEnrichment {
-		if v == nil {
-			return nil
-		}
-		return v.Enrichments
-	}).(GetSlosSloAlertingFastburnEnrichmentArrayOutput)
-}
-
-// Labels for fast burn alerts.
-func (o GetSlosSloAlertingFastburnPtrOutput) Labels() GetSlosSloAlertingFastburnLabelArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingFastburn) []GetSlosSloAlertingFastburnLabel {
-		if v == nil {
-			return nil
-		}
-		return v.Labels
-	}).(GetSlosSloAlertingFastburnLabelArrayOutput)
 }
 
 type GetSlosSloAlertingFastburnAnnotation struct {
@@ -3688,45 +3588,29 @@ func (i GetSlosSloAlertingSlowburnArgs) ToGetSlosSloAlertingSlowburnOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingSlowburnOutput)
 }
 
-func (i GetSlosSloAlertingSlowburnArgs) ToGetSlosSloAlertingSlowburnPtrOutput() GetSlosSloAlertingSlowburnPtrOutput {
-	return i.ToGetSlosSloAlertingSlowburnPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloAlertingSlowburnArgs) ToGetSlosSloAlertingSlowburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingSlowburnOutput).ToGetSlosSloAlertingSlowburnPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloAlertingSlowburnPtrInput is an input type that accepts GetSlosSloAlertingSlowburnArgs, GetSlosSloAlertingSlowburnPtr and GetSlosSloAlertingSlowburnPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloAlertingSlowburnPtrInput` via:
+// GetSlosSloAlertingSlowburnArrayInput is an input type that accepts GetSlosSloAlertingSlowburnArray and GetSlosSloAlertingSlowburnArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloAlertingSlowburnArrayInput` via:
 //
-//	        GetSlosSloAlertingSlowburnArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloAlertingSlowburnPtrInput interface {
+//	GetSlosSloAlertingSlowburnArray{ GetSlosSloAlertingSlowburnArgs{...} }
+type GetSlosSloAlertingSlowburnArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloAlertingSlowburnPtrOutput() GetSlosSloAlertingSlowburnPtrOutput
-	ToGetSlosSloAlertingSlowburnPtrOutputWithContext(context.Context) GetSlosSloAlertingSlowburnPtrOutput
+	ToGetSlosSloAlertingSlowburnArrayOutput() GetSlosSloAlertingSlowburnArrayOutput
+	ToGetSlosSloAlertingSlowburnArrayOutputWithContext(context.Context) GetSlosSloAlertingSlowburnArrayOutput
 }
 
-type getSlosSloAlertingSlowburnPtrType GetSlosSloAlertingSlowburnArgs
+type GetSlosSloAlertingSlowburnArray []GetSlosSloAlertingSlowburnInput
 
-func GetSlosSloAlertingSlowburnPtr(v *GetSlosSloAlertingSlowburnArgs) GetSlosSloAlertingSlowburnPtrInput {
-	return (*getSlosSloAlertingSlowburnPtrType)(v)
+func (GetSlosSloAlertingSlowburnArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingSlowburn)(nil)).Elem()
 }
 
-func (*getSlosSloAlertingSlowburnPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingSlowburn)(nil)).Elem()
+func (i GetSlosSloAlertingSlowburnArray) ToGetSlosSloAlertingSlowburnArrayOutput() GetSlosSloAlertingSlowburnArrayOutput {
+	return i.ToGetSlosSloAlertingSlowburnArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloAlertingSlowburnPtrType) ToGetSlosSloAlertingSlowburnPtrOutput() GetSlosSloAlertingSlowburnPtrOutput {
-	return i.ToGetSlosSloAlertingSlowburnPtrOutputWithContext(context.Background())
-}
-
-func (i *getSlosSloAlertingSlowburnPtrType) ToGetSlosSloAlertingSlowburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingSlowburnPtrOutput)
+func (i GetSlosSloAlertingSlowburnArray) ToGetSlosSloAlertingSlowburnArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloAlertingSlowburnArrayOutput)
 }
 
 type GetSlosSloAlertingSlowburnOutput struct{ *pulumi.OutputState }
@@ -3741,16 +3625,6 @@ func (o GetSlosSloAlertingSlowburnOutput) ToGetSlosSloAlertingSlowburnOutput() G
 
 func (o GetSlosSloAlertingSlowburnOutput) ToGetSlosSloAlertingSlowburnOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnOutput {
 	return o
-}
-
-func (o GetSlosSloAlertingSlowburnOutput) ToGetSlosSloAlertingSlowburnPtrOutput() GetSlosSloAlertingSlowburnPtrOutput {
-	return o.ToGetSlosSloAlertingSlowburnPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloAlertingSlowburnOutput) ToGetSlosSloAlertingSlowburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloAlertingSlowburn) *GetSlosSloAlertingSlowburn {
-		return &v
-	}).(GetSlosSloAlertingSlowburnPtrOutput)
 }
 
 // Annotations for slow burn alerts.
@@ -3768,58 +3642,24 @@ func (o GetSlosSloAlertingSlowburnOutput) Labels() GetSlosSloAlertingSlowburnLab
 	return o.ApplyT(func(v GetSlosSloAlertingSlowburn) []GetSlosSloAlertingSlowburnLabel { return v.Labels }).(GetSlosSloAlertingSlowburnLabelArrayOutput)
 }
 
-type GetSlosSloAlertingSlowburnPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloAlertingSlowburnArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloAlertingSlowburnPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloAlertingSlowburn)(nil)).Elem()
+func (GetSlosSloAlertingSlowburnArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloAlertingSlowburn)(nil)).Elem()
 }
 
-func (o GetSlosSloAlertingSlowburnPtrOutput) ToGetSlosSloAlertingSlowburnPtrOutput() GetSlosSloAlertingSlowburnPtrOutput {
+func (o GetSlosSloAlertingSlowburnArrayOutput) ToGetSlosSloAlertingSlowburnArrayOutput() GetSlosSloAlertingSlowburnArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingSlowburnPtrOutput) ToGetSlosSloAlertingSlowburnPtrOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnPtrOutput {
+func (o GetSlosSloAlertingSlowburnArrayOutput) ToGetSlosSloAlertingSlowburnArrayOutputWithContext(ctx context.Context) GetSlosSloAlertingSlowburnArrayOutput {
 	return o
 }
 
-func (o GetSlosSloAlertingSlowburnPtrOutput) Elem() GetSlosSloAlertingSlowburnOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingSlowburn) GetSlosSloAlertingSlowburn {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloAlertingSlowburn
-		return ret
+func (o GetSlosSloAlertingSlowburnArrayOutput) Index(i pulumi.IntInput) GetSlosSloAlertingSlowburnOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloAlertingSlowburn {
+		return vs[0].([]GetSlosSloAlertingSlowburn)[vs[1].(int)]
 	}).(GetSlosSloAlertingSlowburnOutput)
-}
-
-// Annotations for slow burn alerts.
-func (o GetSlosSloAlertingSlowburnPtrOutput) Annotations() GetSlosSloAlertingSlowburnAnnotationArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingSlowburn) []GetSlosSloAlertingSlowburnAnnotation {
-		if v == nil {
-			return nil
-		}
-		return v.Annotations
-	}).(GetSlosSloAlertingSlowburnAnnotationArrayOutput)
-}
-
-// Enrichments for slow burn alerts.
-func (o GetSlosSloAlertingSlowburnPtrOutput) Enrichments() GetSlosSloAlertingSlowburnEnrichmentArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingSlowburn) []GetSlosSloAlertingSlowburnEnrichment {
-		if v == nil {
-			return nil
-		}
-		return v.Enrichments
-	}).(GetSlosSloAlertingSlowburnEnrichmentArrayOutput)
-}
-
-// Labels for slow burn alerts.
-func (o GetSlosSloAlertingSlowburnPtrOutput) Labels() GetSlosSloAlertingSlowburnLabelArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloAlertingSlowburn) []GetSlosSloAlertingSlowburnLabel {
-		if v == nil {
-			return nil
-		}
-		return v.Labels
-	}).(GetSlosSloAlertingSlowburnLabelArrayOutput)
 }
 
 type GetSlosSloAlertingSlowburnAnnotation struct {
@@ -4442,11 +4282,11 @@ func (o GetSlosSloObjectiveArrayOutput) Index(i pulumi.IntInput) GetSlosSloObjec
 
 type GetSlosSloQuery struct {
 	// Freeform query configuration.
-	Freeform *GetSlosSloQueryFreeform `pulumi:"freeform"`
+	Freeforms []GetSlosSloQueryFreeform `pulumi:"freeforms"`
 	// Grafana queries configuration.
-	GrafanaQueries *GetSlosSloQueryGrafanaQueries `pulumi:"grafanaQueries"`
+	GrafanaQueries []GetSlosSloQueryGrafanaQuery `pulumi:"grafanaQueries"`
 	// Ratio query configuration.
-	Ratio *GetSlosSloQueryRatio `pulumi:"ratio"`
+	Ratios []GetSlosSloQueryRatio `pulumi:"ratios"`
 	// Type of query (freeform, ratio, grafana_queries, etc.).
 	Type string `pulumi:"type"`
 }
@@ -4464,11 +4304,11 @@ type GetSlosSloQueryInput interface {
 
 type GetSlosSloQueryArgs struct {
 	// Freeform query configuration.
-	Freeform GetSlosSloQueryFreeformPtrInput `pulumi:"freeform"`
+	Freeforms GetSlosSloQueryFreeformArrayInput `pulumi:"freeforms"`
 	// Grafana queries configuration.
-	GrafanaQueries GetSlosSloQueryGrafanaQueriesPtrInput `pulumi:"grafanaQueries"`
+	GrafanaQueries GetSlosSloQueryGrafanaQueryArrayInput `pulumi:"grafanaQueries"`
 	// Ratio query configuration.
-	Ratio GetSlosSloQueryRatioPtrInput `pulumi:"ratio"`
+	Ratios GetSlosSloQueryRatioArrayInput `pulumi:"ratios"`
 	// Type of query (freeform, ratio, grafana_queries, etc.).
 	Type pulumi.StringInput `pulumi:"type"`
 }
@@ -4525,18 +4365,18 @@ func (o GetSlosSloQueryOutput) ToGetSlosSloQueryOutputWithContext(ctx context.Co
 }
 
 // Freeform query configuration.
-func (o GetSlosSloQueryOutput) Freeform() GetSlosSloQueryFreeformPtrOutput {
-	return o.ApplyT(func(v GetSlosSloQuery) *GetSlosSloQueryFreeform { return v.Freeform }).(GetSlosSloQueryFreeformPtrOutput)
+func (o GetSlosSloQueryOutput) Freeforms() GetSlosSloQueryFreeformArrayOutput {
+	return o.ApplyT(func(v GetSlosSloQuery) []GetSlosSloQueryFreeform { return v.Freeforms }).(GetSlosSloQueryFreeformArrayOutput)
 }
 
 // Grafana queries configuration.
-func (o GetSlosSloQueryOutput) GrafanaQueries() GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return o.ApplyT(func(v GetSlosSloQuery) *GetSlosSloQueryGrafanaQueries { return v.GrafanaQueries }).(GetSlosSloQueryGrafanaQueriesPtrOutput)
+func (o GetSlosSloQueryOutput) GrafanaQueries() GetSlosSloQueryGrafanaQueryArrayOutput {
+	return o.ApplyT(func(v GetSlosSloQuery) []GetSlosSloQueryGrafanaQuery { return v.GrafanaQueries }).(GetSlosSloQueryGrafanaQueryArrayOutput)
 }
 
 // Ratio query configuration.
-func (o GetSlosSloQueryOutput) Ratio() GetSlosSloQueryRatioPtrOutput {
-	return o.ApplyT(func(v GetSlosSloQuery) *GetSlosSloQueryRatio { return v.Ratio }).(GetSlosSloQueryRatioPtrOutput)
+func (o GetSlosSloQueryOutput) Ratios() GetSlosSloQueryRatioArrayOutput {
+	return o.ApplyT(func(v GetSlosSloQuery) []GetSlosSloQueryRatio { return v.Ratios }).(GetSlosSloQueryRatioArrayOutput)
 }
 
 // Type of query (freeform, ratio, grafana_queries, etc.).
@@ -4601,45 +4441,29 @@ func (i GetSlosSloQueryFreeformArgs) ToGetSlosSloQueryFreeformOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryFreeformOutput)
 }
 
-func (i GetSlosSloQueryFreeformArgs) ToGetSlosSloQueryFreeformPtrOutput() GetSlosSloQueryFreeformPtrOutput {
-	return i.ToGetSlosSloQueryFreeformPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloQueryFreeformArgs) ToGetSlosSloQueryFreeformPtrOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryFreeformOutput).ToGetSlosSloQueryFreeformPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloQueryFreeformPtrInput is an input type that accepts GetSlosSloQueryFreeformArgs, GetSlosSloQueryFreeformPtr and GetSlosSloQueryFreeformPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloQueryFreeformPtrInput` via:
+// GetSlosSloQueryFreeformArrayInput is an input type that accepts GetSlosSloQueryFreeformArray and GetSlosSloQueryFreeformArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloQueryFreeformArrayInput` via:
 //
-//	        GetSlosSloQueryFreeformArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloQueryFreeformPtrInput interface {
+//	GetSlosSloQueryFreeformArray{ GetSlosSloQueryFreeformArgs{...} }
+type GetSlosSloQueryFreeformArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloQueryFreeformPtrOutput() GetSlosSloQueryFreeformPtrOutput
-	ToGetSlosSloQueryFreeformPtrOutputWithContext(context.Context) GetSlosSloQueryFreeformPtrOutput
+	ToGetSlosSloQueryFreeformArrayOutput() GetSlosSloQueryFreeformArrayOutput
+	ToGetSlosSloQueryFreeformArrayOutputWithContext(context.Context) GetSlosSloQueryFreeformArrayOutput
 }
 
-type getSlosSloQueryFreeformPtrType GetSlosSloQueryFreeformArgs
+type GetSlosSloQueryFreeformArray []GetSlosSloQueryFreeformInput
 
-func GetSlosSloQueryFreeformPtr(v *GetSlosSloQueryFreeformArgs) GetSlosSloQueryFreeformPtrInput {
-	return (*getSlosSloQueryFreeformPtrType)(v)
+func (GetSlosSloQueryFreeformArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryFreeform)(nil)).Elem()
 }
 
-func (*getSlosSloQueryFreeformPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryFreeform)(nil)).Elem()
+func (i GetSlosSloQueryFreeformArray) ToGetSlosSloQueryFreeformArrayOutput() GetSlosSloQueryFreeformArrayOutput {
+	return i.ToGetSlosSloQueryFreeformArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloQueryFreeformPtrType) ToGetSlosSloQueryFreeformPtrOutput() GetSlosSloQueryFreeformPtrOutput {
-	return i.ToGetSlosSloQueryFreeformPtrOutputWithContext(context.Background())
-}
-
-func (i *getSlosSloQueryFreeformPtrType) ToGetSlosSloQueryFreeformPtrOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryFreeformPtrOutput)
+func (i GetSlosSloQueryFreeformArray) ToGetSlosSloQueryFreeformArrayOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryFreeformArrayOutput)
 }
 
 type GetSlosSloQueryFreeformOutput struct{ *pulumi.OutputState }
@@ -4656,16 +4480,6 @@ func (o GetSlosSloQueryFreeformOutput) ToGetSlosSloQueryFreeformOutputWithContex
 	return o
 }
 
-func (o GetSlosSloQueryFreeformOutput) ToGetSlosSloQueryFreeformPtrOutput() GetSlosSloQueryFreeformPtrOutput {
-	return o.ToGetSlosSloQueryFreeformPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloQueryFreeformOutput) ToGetSlosSloQueryFreeformPtrOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloQueryFreeform) *GetSlosSloQueryFreeform {
-		return &v
-	}).(GetSlosSloQueryFreeformPtrOutput)
-}
-
 // The PromQL query string.
 func (o GetSlosSloQueryFreeformOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlosSloQueryFreeform) string { return v.Query }).(pulumi.StringOutput)
@@ -4676,185 +4490,121 @@ func (o GetSlosSloQueryFreeformOutput) SourceDatasourceUid() pulumi.StringOutput
 	return o.ApplyT(func(v GetSlosSloQueryFreeform) string { return v.SourceDatasourceUid }).(pulumi.StringOutput)
 }
 
-type GetSlosSloQueryFreeformPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloQueryFreeformArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloQueryFreeformPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryFreeform)(nil)).Elem()
+func (GetSlosSloQueryFreeformArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryFreeform)(nil)).Elem()
 }
 
-func (o GetSlosSloQueryFreeformPtrOutput) ToGetSlosSloQueryFreeformPtrOutput() GetSlosSloQueryFreeformPtrOutput {
+func (o GetSlosSloQueryFreeformArrayOutput) ToGetSlosSloQueryFreeformArrayOutput() GetSlosSloQueryFreeformArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryFreeformPtrOutput) ToGetSlosSloQueryFreeformPtrOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformPtrOutput {
+func (o GetSlosSloQueryFreeformArrayOutput) ToGetSlosSloQueryFreeformArrayOutputWithContext(ctx context.Context) GetSlosSloQueryFreeformArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryFreeformPtrOutput) Elem() GetSlosSloQueryFreeformOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryFreeform) GetSlosSloQueryFreeform {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloQueryFreeform
-		return ret
+func (o GetSlosSloQueryFreeformArrayOutput) Index(i pulumi.IntInput) GetSlosSloQueryFreeformOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloQueryFreeform {
+		return vs[0].([]GetSlosSloQueryFreeform)[vs[1].(int)]
 	}).(GetSlosSloQueryFreeformOutput)
 }
 
-// The PromQL query string.
-func (o GetSlosSloQueryFreeformPtrOutput) Query() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryFreeform) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Query
-	}).(pulumi.StringPtrOutput)
-}
-
-// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
-func (o GetSlosSloQueryFreeformPtrOutput) SourceDatasourceUid() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryFreeform) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.SourceDatasourceUid
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetSlosSloQueryGrafanaQueries struct {
+type GetSlosSloQueryGrafanaQuery struct {
 	// JSON string containing the Grafana queries.
 	GrafanaQueries string `pulumi:"grafanaQueries"`
 }
 
-// GetSlosSloQueryGrafanaQueriesInput is an input type that accepts GetSlosSloQueryGrafanaQueriesArgs and GetSlosSloQueryGrafanaQueriesOutput values.
-// You can construct a concrete instance of `GetSlosSloQueryGrafanaQueriesInput` via:
+// GetSlosSloQueryGrafanaQueryInput is an input type that accepts GetSlosSloQueryGrafanaQueryArgs and GetSlosSloQueryGrafanaQueryOutput values.
+// You can construct a concrete instance of `GetSlosSloQueryGrafanaQueryInput` via:
 //
-//	GetSlosSloQueryGrafanaQueriesArgs{...}
-type GetSlosSloQueryGrafanaQueriesInput interface {
+//	GetSlosSloQueryGrafanaQueryArgs{...}
+type GetSlosSloQueryGrafanaQueryInput interface {
 	pulumi.Input
 
-	ToGetSlosSloQueryGrafanaQueriesOutput() GetSlosSloQueryGrafanaQueriesOutput
-	ToGetSlosSloQueryGrafanaQueriesOutputWithContext(context.Context) GetSlosSloQueryGrafanaQueriesOutput
+	ToGetSlosSloQueryGrafanaQueryOutput() GetSlosSloQueryGrafanaQueryOutput
+	ToGetSlosSloQueryGrafanaQueryOutputWithContext(context.Context) GetSlosSloQueryGrafanaQueryOutput
 }
 
-type GetSlosSloQueryGrafanaQueriesArgs struct {
+type GetSlosSloQueryGrafanaQueryArgs struct {
 	// JSON string containing the Grafana queries.
 	GrafanaQueries pulumi.StringInput `pulumi:"grafanaQueries"`
 }
 
-func (GetSlosSloQueryGrafanaQueriesArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSlosSloQueryGrafanaQueries)(nil)).Elem()
+func (GetSlosSloQueryGrafanaQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSlosSloQueryGrafanaQuery)(nil)).Elem()
 }
 
-func (i GetSlosSloQueryGrafanaQueriesArgs) ToGetSlosSloQueryGrafanaQueriesOutput() GetSlosSloQueryGrafanaQueriesOutput {
-	return i.ToGetSlosSloQueryGrafanaQueriesOutputWithContext(context.Background())
+func (i GetSlosSloQueryGrafanaQueryArgs) ToGetSlosSloQueryGrafanaQueryOutput() GetSlosSloQueryGrafanaQueryOutput {
+	return i.ToGetSlosSloQueryGrafanaQueryOutputWithContext(context.Background())
 }
 
-func (i GetSlosSloQueryGrafanaQueriesArgs) ToGetSlosSloQueryGrafanaQueriesOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryGrafanaQueriesOutput)
+func (i GetSlosSloQueryGrafanaQueryArgs) ToGetSlosSloQueryGrafanaQueryOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryGrafanaQueryOutput)
 }
 
-func (i GetSlosSloQueryGrafanaQueriesArgs) ToGetSlosSloQueryGrafanaQueriesPtrOutput() GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return i.ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloQueryGrafanaQueriesArgs) ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryGrafanaQueriesOutput).ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloQueryGrafanaQueriesPtrInput is an input type that accepts GetSlosSloQueryGrafanaQueriesArgs, GetSlosSloQueryGrafanaQueriesPtr and GetSlosSloQueryGrafanaQueriesPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloQueryGrafanaQueriesPtrInput` via:
+// GetSlosSloQueryGrafanaQueryArrayInput is an input type that accepts GetSlosSloQueryGrafanaQueryArray and GetSlosSloQueryGrafanaQueryArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloQueryGrafanaQueryArrayInput` via:
 //
-//	        GetSlosSloQueryGrafanaQueriesArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloQueryGrafanaQueriesPtrInput interface {
+//	GetSlosSloQueryGrafanaQueryArray{ GetSlosSloQueryGrafanaQueryArgs{...} }
+type GetSlosSloQueryGrafanaQueryArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloQueryGrafanaQueriesPtrOutput() GetSlosSloQueryGrafanaQueriesPtrOutput
-	ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(context.Context) GetSlosSloQueryGrafanaQueriesPtrOutput
+	ToGetSlosSloQueryGrafanaQueryArrayOutput() GetSlosSloQueryGrafanaQueryArrayOutput
+	ToGetSlosSloQueryGrafanaQueryArrayOutputWithContext(context.Context) GetSlosSloQueryGrafanaQueryArrayOutput
 }
 
-type getSlosSloQueryGrafanaQueriesPtrType GetSlosSloQueryGrafanaQueriesArgs
+type GetSlosSloQueryGrafanaQueryArray []GetSlosSloQueryGrafanaQueryInput
 
-func GetSlosSloQueryGrafanaQueriesPtr(v *GetSlosSloQueryGrafanaQueriesArgs) GetSlosSloQueryGrafanaQueriesPtrInput {
-	return (*getSlosSloQueryGrafanaQueriesPtrType)(v)
+func (GetSlosSloQueryGrafanaQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryGrafanaQuery)(nil)).Elem()
 }
 
-func (*getSlosSloQueryGrafanaQueriesPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryGrafanaQueries)(nil)).Elem()
+func (i GetSlosSloQueryGrafanaQueryArray) ToGetSlosSloQueryGrafanaQueryArrayOutput() GetSlosSloQueryGrafanaQueryArrayOutput {
+	return i.ToGetSlosSloQueryGrafanaQueryArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloQueryGrafanaQueriesPtrType) ToGetSlosSloQueryGrafanaQueriesPtrOutput() GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return i.ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(context.Background())
+func (i GetSlosSloQueryGrafanaQueryArray) ToGetSlosSloQueryGrafanaQueryArrayOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryGrafanaQueryArrayOutput)
 }
 
-func (i *getSlosSloQueryGrafanaQueriesPtrType) ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryGrafanaQueriesPtrOutput)
+type GetSlosSloQueryGrafanaQueryOutput struct{ *pulumi.OutputState }
+
+func (GetSlosSloQueryGrafanaQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSlosSloQueryGrafanaQuery)(nil)).Elem()
 }
 
-type GetSlosSloQueryGrafanaQueriesOutput struct{ *pulumi.OutputState }
-
-func (GetSlosSloQueryGrafanaQueriesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSlosSloQueryGrafanaQueries)(nil)).Elem()
-}
-
-func (o GetSlosSloQueryGrafanaQueriesOutput) ToGetSlosSloQueryGrafanaQueriesOutput() GetSlosSloQueryGrafanaQueriesOutput {
+func (o GetSlosSloQueryGrafanaQueryOutput) ToGetSlosSloQueryGrafanaQueryOutput() GetSlosSloQueryGrafanaQueryOutput {
 	return o
 }
 
-func (o GetSlosSloQueryGrafanaQueriesOutput) ToGetSlosSloQueryGrafanaQueriesOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesOutput {
+func (o GetSlosSloQueryGrafanaQueryOutput) ToGetSlosSloQueryGrafanaQueryOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueryOutput {
 	return o
-}
-
-func (o GetSlosSloQueryGrafanaQueriesOutput) ToGetSlosSloQueryGrafanaQueriesPtrOutput() GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return o.ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloQueryGrafanaQueriesOutput) ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloQueryGrafanaQueries) *GetSlosSloQueryGrafanaQueries {
-		return &v
-	}).(GetSlosSloQueryGrafanaQueriesPtrOutput)
 }
 
 // JSON string containing the Grafana queries.
-func (o GetSlosSloQueryGrafanaQueriesOutput) GrafanaQueries() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSlosSloQueryGrafanaQueries) string { return v.GrafanaQueries }).(pulumi.StringOutput)
+func (o GetSlosSloQueryGrafanaQueryOutput) GrafanaQueries() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSlosSloQueryGrafanaQuery) string { return v.GrafanaQueries }).(pulumi.StringOutput)
 }
 
-type GetSlosSloQueryGrafanaQueriesPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloQueryGrafanaQueryArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloQueryGrafanaQueriesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryGrafanaQueries)(nil)).Elem()
+func (GetSlosSloQueryGrafanaQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryGrafanaQuery)(nil)).Elem()
 }
 
-func (o GetSlosSloQueryGrafanaQueriesPtrOutput) ToGetSlosSloQueryGrafanaQueriesPtrOutput() GetSlosSloQueryGrafanaQueriesPtrOutput {
+func (o GetSlosSloQueryGrafanaQueryArrayOutput) ToGetSlosSloQueryGrafanaQueryArrayOutput() GetSlosSloQueryGrafanaQueryArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryGrafanaQueriesPtrOutput) ToGetSlosSloQueryGrafanaQueriesPtrOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueriesPtrOutput {
+func (o GetSlosSloQueryGrafanaQueryArrayOutput) ToGetSlosSloQueryGrafanaQueryArrayOutputWithContext(ctx context.Context) GetSlosSloQueryGrafanaQueryArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryGrafanaQueriesPtrOutput) Elem() GetSlosSloQueryGrafanaQueriesOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryGrafanaQueries) GetSlosSloQueryGrafanaQueries {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloQueryGrafanaQueries
-		return ret
-	}).(GetSlosSloQueryGrafanaQueriesOutput)
-}
-
-// JSON string containing the Grafana queries.
-func (o GetSlosSloQueryGrafanaQueriesPtrOutput) GrafanaQueries() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryGrafanaQueries) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.GrafanaQueries
-	}).(pulumi.StringPtrOutput)
+func (o GetSlosSloQueryGrafanaQueryArrayOutput) Index(i pulumi.IntInput) GetSlosSloQueryGrafanaQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloQueryGrafanaQuery {
+		return vs[0].([]GetSlosSloQueryGrafanaQuery)[vs[1].(int)]
+	}).(GetSlosSloQueryGrafanaQueryOutput)
 }
 
 type GetSlosSloQueryRatio struct {
@@ -4902,45 +4652,29 @@ func (i GetSlosSloQueryRatioArgs) ToGetSlosSloQueryRatioOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryRatioOutput)
 }
 
-func (i GetSlosSloQueryRatioArgs) ToGetSlosSloQueryRatioPtrOutput() GetSlosSloQueryRatioPtrOutput {
-	return i.ToGetSlosSloQueryRatioPtrOutputWithContext(context.Background())
-}
-
-func (i GetSlosSloQueryRatioArgs) ToGetSlosSloQueryRatioPtrOutputWithContext(ctx context.Context) GetSlosSloQueryRatioPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryRatioOutput).ToGetSlosSloQueryRatioPtrOutputWithContext(ctx)
-}
-
-// GetSlosSloQueryRatioPtrInput is an input type that accepts GetSlosSloQueryRatioArgs, GetSlosSloQueryRatioPtr and GetSlosSloQueryRatioPtrOutput values.
-// You can construct a concrete instance of `GetSlosSloQueryRatioPtrInput` via:
+// GetSlosSloQueryRatioArrayInput is an input type that accepts GetSlosSloQueryRatioArray and GetSlosSloQueryRatioArrayOutput values.
+// You can construct a concrete instance of `GetSlosSloQueryRatioArrayInput` via:
 //
-//	        GetSlosSloQueryRatioArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetSlosSloQueryRatioPtrInput interface {
+//	GetSlosSloQueryRatioArray{ GetSlosSloQueryRatioArgs{...} }
+type GetSlosSloQueryRatioArrayInput interface {
 	pulumi.Input
 
-	ToGetSlosSloQueryRatioPtrOutput() GetSlosSloQueryRatioPtrOutput
-	ToGetSlosSloQueryRatioPtrOutputWithContext(context.Context) GetSlosSloQueryRatioPtrOutput
+	ToGetSlosSloQueryRatioArrayOutput() GetSlosSloQueryRatioArrayOutput
+	ToGetSlosSloQueryRatioArrayOutputWithContext(context.Context) GetSlosSloQueryRatioArrayOutput
 }
 
-type getSlosSloQueryRatioPtrType GetSlosSloQueryRatioArgs
+type GetSlosSloQueryRatioArray []GetSlosSloQueryRatioInput
 
-func GetSlosSloQueryRatioPtr(v *GetSlosSloQueryRatioArgs) GetSlosSloQueryRatioPtrInput {
-	return (*getSlosSloQueryRatioPtrType)(v)
+func (GetSlosSloQueryRatioArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryRatio)(nil)).Elem()
 }
 
-func (*getSlosSloQueryRatioPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryRatio)(nil)).Elem()
+func (i GetSlosSloQueryRatioArray) ToGetSlosSloQueryRatioArrayOutput() GetSlosSloQueryRatioArrayOutput {
+	return i.ToGetSlosSloQueryRatioArrayOutputWithContext(context.Background())
 }
 
-func (i *getSlosSloQueryRatioPtrType) ToGetSlosSloQueryRatioPtrOutput() GetSlosSloQueryRatioPtrOutput {
-	return i.ToGetSlosSloQueryRatioPtrOutputWithContext(context.Background())
-}
-
-func (i *getSlosSloQueryRatioPtrType) ToGetSlosSloQueryRatioPtrOutputWithContext(ctx context.Context) GetSlosSloQueryRatioPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryRatioPtrOutput)
+func (i GetSlosSloQueryRatioArray) ToGetSlosSloQueryRatioArrayOutputWithContext(ctx context.Context) GetSlosSloQueryRatioArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSlosSloQueryRatioArrayOutput)
 }
 
 type GetSlosSloQueryRatioOutput struct{ *pulumi.OutputState }
@@ -4955,16 +4689,6 @@ func (o GetSlosSloQueryRatioOutput) ToGetSlosSloQueryRatioOutput() GetSlosSloQue
 
 func (o GetSlosSloQueryRatioOutput) ToGetSlosSloQueryRatioOutputWithContext(ctx context.Context) GetSlosSloQueryRatioOutput {
 	return o
-}
-
-func (o GetSlosSloQueryRatioOutput) ToGetSlosSloQueryRatioPtrOutput() GetSlosSloQueryRatioPtrOutput {
-	return o.ToGetSlosSloQueryRatioPtrOutputWithContext(context.Background())
-}
-
-func (o GetSlosSloQueryRatioOutput) ToGetSlosSloQueryRatioPtrOutputWithContext(ctx context.Context) GetSlosSloQueryRatioPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetSlosSloQueryRatio) *GetSlosSloQueryRatio {
-		return &v
-	}).(GetSlosSloQueryRatioPtrOutput)
 }
 
 // Labels used for grouping.
@@ -4987,68 +4711,24 @@ func (o GetSlosSloQueryRatioOutput) TotalMetric() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSlosSloQueryRatio) string { return v.TotalMetric }).(pulumi.StringOutput)
 }
 
-type GetSlosSloQueryRatioPtrOutput struct{ *pulumi.OutputState }
+type GetSlosSloQueryRatioArrayOutput struct{ *pulumi.OutputState }
 
-func (GetSlosSloQueryRatioPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetSlosSloQueryRatio)(nil)).Elem()
+func (GetSlosSloQueryRatioArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSlosSloQueryRatio)(nil)).Elem()
 }
 
-func (o GetSlosSloQueryRatioPtrOutput) ToGetSlosSloQueryRatioPtrOutput() GetSlosSloQueryRatioPtrOutput {
+func (o GetSlosSloQueryRatioArrayOutput) ToGetSlosSloQueryRatioArrayOutput() GetSlosSloQueryRatioArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryRatioPtrOutput) ToGetSlosSloQueryRatioPtrOutputWithContext(ctx context.Context) GetSlosSloQueryRatioPtrOutput {
+func (o GetSlosSloQueryRatioArrayOutput) ToGetSlosSloQueryRatioArrayOutputWithContext(ctx context.Context) GetSlosSloQueryRatioArrayOutput {
 	return o
 }
 
-func (o GetSlosSloQueryRatioPtrOutput) Elem() GetSlosSloQueryRatioOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryRatio) GetSlosSloQueryRatio {
-		if v != nil {
-			return *v
-		}
-		var ret GetSlosSloQueryRatio
-		return ret
+func (o GetSlosSloQueryRatioArrayOutput) Index(i pulumi.IntInput) GetSlosSloQueryRatioOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSlosSloQueryRatio {
+		return vs[0].([]GetSlosSloQueryRatio)[vs[1].(int)]
 	}).(GetSlosSloQueryRatioOutput)
-}
-
-// Labels used for grouping.
-func (o GetSlosSloQueryRatioPtrOutput) GroupByLabels() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryRatio) []string {
-		if v == nil {
-			return nil
-		}
-		return v.GroupByLabels
-	}).(pulumi.StringArrayOutput)
-}
-
-// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
-func (o GetSlosSloQueryRatioPtrOutput) SourceDatasourceUid() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryRatio) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.SourceDatasourceUid
-	}).(pulumi.StringPtrOutput)
-}
-
-// Counter metric for success events (numerator).
-func (o GetSlosSloQueryRatioPtrOutput) SuccessMetric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryRatio) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.SuccessMetric
-	}).(pulumi.StringPtrOutput)
-}
-
-// Metric for total events (denominator).
-func (o GetSlosSloQueryRatioPtrOutput) TotalMetric() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetSlosSloQueryRatio) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.TotalMetric
-	}).(pulumi.StringPtrOutput)
 }
 
 func init() {
@@ -5094,12 +4774,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloArrayInput)(nil)).Elem(), GetSlosSloArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingInput)(nil)).Elem(), GetSlosSloAlertingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingArrayInput)(nil)).Elem(), GetSlosSloAlertingArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAdvancedOptionsInput)(nil)).Elem(), GetSlosSloAlertingAdvancedOptionsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAdvancedOptionsPtrInput)(nil)).Elem(), GetSlosSloAlertingAdvancedOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAdvancedOptionInput)(nil)).Elem(), GetSlosSloAlertingAdvancedOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAdvancedOptionArrayInput)(nil)).Elem(), GetSlosSloAlertingAdvancedOptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAnnotationInput)(nil)).Elem(), GetSlosSloAlertingAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingAnnotationArrayInput)(nil)).Elem(), GetSlosSloAlertingAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnInput)(nil)).Elem(), GetSlosSloAlertingFastburnArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnPtrInput)(nil)).Elem(), GetSlosSloAlertingFastburnArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnArrayInput)(nil)).Elem(), GetSlosSloAlertingFastburnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnAnnotationInput)(nil)).Elem(), GetSlosSloAlertingFastburnAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnAnnotationArrayInput)(nil)).Elem(), GetSlosSloAlertingFastburnAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingFastburnEnrichmentInput)(nil)).Elem(), GetSlosSloAlertingFastburnEnrichmentArgs{})
@@ -5109,7 +4789,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingLabelInput)(nil)).Elem(), GetSlosSloAlertingLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingLabelArrayInput)(nil)).Elem(), GetSlosSloAlertingLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnInput)(nil)).Elem(), GetSlosSloAlertingSlowburnArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnPtrInput)(nil)).Elem(), GetSlosSloAlertingSlowburnArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnArrayInput)(nil)).Elem(), GetSlosSloAlertingSlowburnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnAnnotationInput)(nil)).Elem(), GetSlosSloAlertingSlowburnAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnAnnotationArrayInput)(nil)).Elem(), GetSlosSloAlertingSlowburnAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloAlertingSlowburnEnrichmentInput)(nil)).Elem(), GetSlosSloAlertingSlowburnEnrichmentArgs{})
@@ -5125,11 +4805,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryInput)(nil)).Elem(), GetSlosSloQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryArrayInput)(nil)).Elem(), GetSlosSloQueryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryFreeformInput)(nil)).Elem(), GetSlosSloQueryFreeformArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryFreeformPtrInput)(nil)).Elem(), GetSlosSloQueryFreeformArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryGrafanaQueriesInput)(nil)).Elem(), GetSlosSloQueryGrafanaQueriesArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryGrafanaQueriesPtrInput)(nil)).Elem(), GetSlosSloQueryGrafanaQueriesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryFreeformArrayInput)(nil)).Elem(), GetSlosSloQueryFreeformArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryGrafanaQueryInput)(nil)).Elem(), GetSlosSloQueryGrafanaQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryGrafanaQueryArrayInput)(nil)).Elem(), GetSlosSloQueryGrafanaQueryArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryRatioInput)(nil)).Elem(), GetSlosSloQueryRatioArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryRatioPtrInput)(nil)).Elem(), GetSlosSloQueryRatioArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSlosSloQueryRatioArrayInput)(nil)).Elem(), GetSlosSloQueryRatioArray{})
 	pulumi.RegisterOutputType(SLOAlertingOutput{})
 	pulumi.RegisterOutputType(SLOAlertingPtrOutput{})
 	pulumi.RegisterOutputType(SLOAlertingAdvancedOptionsOutput{})
@@ -5172,12 +4852,12 @@ func init() {
 	pulumi.RegisterOutputType(GetSlosSloArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingArrayOutput{})
-	pulumi.RegisterOutputType(GetSlosSloAlertingAdvancedOptionsOutput{})
-	pulumi.RegisterOutputType(GetSlosSloAlertingAdvancedOptionsPtrOutput{})
+	pulumi.RegisterOutputType(GetSlosSloAlertingAdvancedOptionOutput{})
+	pulumi.RegisterOutputType(GetSlosSloAlertingAdvancedOptionArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingAnnotationOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnOutput{})
-	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnPtrOutput{})
+	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnAnnotationOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingFastburnEnrichmentOutput{})
@@ -5187,7 +4867,7 @@ func init() {
 	pulumi.RegisterOutputType(GetSlosSloAlertingLabelOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingLabelArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnOutput{})
-	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnPtrOutput{})
+	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnAnnotationOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloAlertingSlowburnEnrichmentOutput{})
@@ -5203,9 +4883,9 @@ func init() {
 	pulumi.RegisterOutputType(GetSlosSloQueryOutput{})
 	pulumi.RegisterOutputType(GetSlosSloQueryArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloQueryFreeformOutput{})
-	pulumi.RegisterOutputType(GetSlosSloQueryFreeformPtrOutput{})
-	pulumi.RegisterOutputType(GetSlosSloQueryGrafanaQueriesOutput{})
-	pulumi.RegisterOutputType(GetSlosSloQueryGrafanaQueriesPtrOutput{})
+	pulumi.RegisterOutputType(GetSlosSloQueryFreeformArrayOutput{})
+	pulumi.RegisterOutputType(GetSlosSloQueryGrafanaQueryOutput{})
+	pulumi.RegisterOutputType(GetSlosSloQueryGrafanaQueryArrayOutput{})
 	pulumi.RegisterOutputType(GetSlosSloQueryRatioOutput{})
-	pulumi.RegisterOutputType(GetSlosSloQueryRatioPtrOutput{})
+	pulumi.RegisterOutputType(GetSlosSloQueryRatioArrayOutput{})
 }

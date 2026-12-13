@@ -13,20 +13,35 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
 
     public sealed class AlertRuleSpecExpressionsGetArgs : global::Pulumi.ResourceArgs
     {
-        [Input("datasourceUid", required: true)]
-        public Input<string> DatasourceUid { get; set; } = null!;
+        /// <summary>
+        /// The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+        /// </summary>
+        [Input("datasourceUid")]
+        public Input<string>? DatasourceUid { get; set; }
 
+        /// <summary>
+        /// The query or expression model as a JSON object string, for example from `Jsonencode`.
+        /// </summary>
         [Input("model", required: true)]
         public Input<string> Model { get; set; } = null!;
 
-        [Input("queryType", required: true)]
-        public Input<string> QueryType { get; set; } = null!;
+        /// <summary>
+        /// The query type, if the datasource needs one.
+        /// </summary>
+        [Input("queryType")]
+        public Input<string>? QueryType { get; set; }
 
-        [Input("relativeTimeRange", required: true)]
-        public Input<Inputs.AlertRuleSpecExpressionsRelativeTimeRangeGetArgs> RelativeTimeRange { get; set; } = null!;
+        /// <summary>
+        /// The time range to query, relative to the evaluation time.
+        /// </summary>
+        [Input("relativeTimeRange")]
+        public Input<Inputs.AlertRuleSpecExpressionsRelativeTimeRangeGetArgs>? RelativeTimeRange { get; set; }
 
-        [Input("source", required: true)]
-        public Input<bool> Source { get; set; } = null!;
+        /// <summary>
+        /// Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+        /// </summary>
+        [Input("source")]
+        public Input<bool>? Source { get; set; }
 
         public AlertRuleSpecExpressionsGetArgs()
         {

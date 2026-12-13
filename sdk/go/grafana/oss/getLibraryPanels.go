@@ -8,81 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"title":       "test name",
-//				"type":        "text",
-//				"version":     0,
-//				"description": "test description",
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
-//				Name:      pulumi.String("panelname"),
-//				ModelJson: pulumi.String(json0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			testFolder, err := oss.NewFolder(ctx, "test", &oss.FolderArgs{
-//				Title: pulumi.String("Panel Folder"),
-//				Uid:   pulumi.String("panelname-folder"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			tmpJSON1, err := json.Marshal(map[string]interface{}{
-//				"gridPos": map[string]int{
-//					"x": 0,
-//					"y": 0,
-//					"h": 10,
-//					"w": 10,
-//				},
-//				"title":   "panel",
-//				"type":    "text",
-//				"version": 0,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json1 := string(tmpJSON1)
-//			_, err = oss.NewLibraryPanel(ctx, "folder", &oss.LibraryPanelArgs{
-//				Name:      pulumi.String("panelname In Folder"),
-//				FolderUid: testFolder.Uid,
-//				ModelJson: pulumi.String(json1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oss.GetLibraryPanels(ctx, &oss.GetLibraryPanelsArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetLibraryPanels(ctx *pulumi.Context, args *GetLibraryPanelsArgs, opts ...pulumi.InvokeOption) (*GetLibraryPanelsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLibraryPanelsResult
@@ -95,15 +23,12 @@ func GetLibraryPanels(ctx *pulumi.Context, args *GetLibraryPanelsArgs, opts ...p
 
 // A collection of arguments for invoking getLibraryPanels.
 type GetLibraryPanelsArgs struct {
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 	OrgId *string `pulumi:"orgId"`
 }
 
 // A collection of values returned by getLibraryPanels.
 type GetLibraryPanelsResult struct {
-	// The ID of this resource.
-	Id string `pulumi:"id"`
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+	Id     string                  `pulumi:"id"`
 	OrgId  string                  `pulumi:"orgId"`
 	Panels []GetLibraryPanelsPanel `pulumi:"panels"`
 }
@@ -115,7 +40,6 @@ func GetLibraryPanelsOutput(ctx *pulumi.Context, args GetLibraryPanelsOutputArgs
 
 // A collection of arguments for invoking getLibraryPanels.
 type GetLibraryPanelsOutputArgs struct {
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
 }
 
@@ -138,12 +62,10 @@ func (o GetLibraryPanelsResultOutput) ToGetLibraryPanelsResultOutputWithContext(
 	return o
 }
 
-// The ID of this resource.
 func (o GetLibraryPanelsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLibraryPanelsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 func (o GetLibraryPanelsResultOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLibraryPanelsResult) string { return v.OrgId }).(pulumi.StringOutput)
 }

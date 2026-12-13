@@ -8,59 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Inhibition Rules.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := alerting.NewNotificationsInhibitionRule(ctx, "example", &alerting.NotificationsInhibitionRuleArgs{
-//				Metadata: &alertingv1beta1.NotificationsInhibitionRuleMetadataArgs{
-//					Uid: pulumi.String("example-inhibition-rule"),
-//				},
-//				Spec: &alertingv1beta1.NotificationsInhibitionRuleSpecArgs{
-//					SourceMatchers: alertingv1beta1.NotificationsInhibitionRuleSpecSourceMatcherArray{
-//						&alertingv1beta1.NotificationsInhibitionRuleSpecSourceMatcherArgs{
-//							Type:  pulumi.String("="),
-//							Label: pulumi.String("alertname"),
-//							Value: pulumi.String("TargetDown"),
-//						},
-//					},
-//					TargetMatchers: alertingv1beta1.NotificationsInhibitionRuleSpecTargetMatcherArray{
-//						&alertingv1beta1.NotificationsInhibitionRuleSpecTargetMatcherArgs{
-//							Type:  pulumi.String("="),
-//							Label: pulumi.String("severity"),
-//							Value: pulumi.String("warning"),
-//						},
-//					},
-//					Equals: pulumi.StringArray{
-//						pulumi.String("namespace"),
-//						pulumi.String("pod"),
-//					},
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 type NotificationsInhibitionRule struct {
 	pulumi.CustomResourceState
 

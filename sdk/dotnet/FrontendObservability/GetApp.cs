@@ -12,87 +12,12 @@ namespace Pulumiverse.Grafana.FrontendObservability
 {
     public static class GetApp
     {
-        /// <summary>
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///     });
-        /// 
-        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
-        ///     {
-        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
-        ///         Name = "test-app",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetAppResult> InvokeAsync(GetAppArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///     });
-        /// 
-        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
-        ///     {
-        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
-        ///         Name = "test-app",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetAppResult> Invoke(GetAppInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///     });
-        /// 
-        ///     var test_app = Grafana.FrontendObservability.GetApp.Invoke(new()
-        ///     {
-        ///         StackId = teststack.Apply(getStackResult =&gt; getStackResult.Id),
-        ///         Name = "test-app",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetAppResult> Invoke(GetAppInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAppResult>("grafana:frontendObservability/getApp:getApp", args ?? new GetAppInvokeArgs(), options.WithDefaults());
     }
@@ -100,15 +25,9 @@ namespace Pulumiverse.Grafana.FrontendObservability
 
     public sealed class GetAppArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
-        /// <summary>
-        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-        /// </summary>
         [Input("stackId", required: true)]
         public int StackId { get; set; }
 
@@ -120,15 +39,9 @@ namespace Pulumiverse.Grafana.FrontendObservability
 
     public sealed class GetAppInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
-        /// <summary>
-        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-        /// </summary>
         [Input("stackId", required: true)]
         public Input<int> StackId { get; set; } = null!;
 
@@ -142,33 +55,13 @@ namespace Pulumiverse.Grafana.FrontendObservability
     [OutputType]
     public sealed class GetAppResult
     {
-        /// <summary>
-        /// A list of allowed origins for CORS.
-        /// </summary>
         public readonly ImmutableArray<string> AllowedOrigins;
-        /// <summary>
-        /// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
-        /// </summary>
         public readonly string CollectorEndpoint;
-        /// <summary>
-        /// The extra attributes to append in each signal.
-        /// </summary>
+        public readonly string Datasource;
         public readonly ImmutableDictionary<string, string> ExtraLogAttributes;
-        /// <summary>
-        /// The Terraform Resource ID. This auto-generated from Frontend Observability API.
-        /// </summary>
         public readonly int Id;
-        /// <summary>
-        /// The name of the Frontend Observability App. Part of the Terraform Resource ID.
-        /// </summary>
         public readonly string Name;
-        /// <summary>
-        /// The settings of the Frontend Observability App.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Settings;
-        /// <summary>
-        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-        /// </summary>
         public readonly int StackId;
 
         [OutputConstructor]
@@ -176,6 +69,8 @@ namespace Pulumiverse.Grafana.FrontendObservability
             ImmutableArray<string> allowedOrigins,
 
             string collectorEndpoint,
+
+            string datasource,
 
             ImmutableDictionary<string, string> extraLogAttributes,
 
@@ -189,6 +84,7 @@ namespace Pulumiverse.Grafana.FrontendObservability
         {
             AllowedOrigins = allowedOrigins;
             CollectorEndpoint = collectorEndpoint;
+            Datasource = datasource;
             ExtraLogAttributes = extraLogAttributes;
             Id = id;
             Name = name;

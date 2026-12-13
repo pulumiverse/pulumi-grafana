@@ -4,39 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana dashboards.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
- * * [HTTP API (legacy API, recommended for Grafana 12 or earlier)](https://grafana.com/docs/grafana/v11.6/developers/http_api/dashboard/)
- * * [HTTP API (new Kubernetes-style API, recommended for Grafana 13 and later)](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.Folder("test", {
- *     title: "My Folder",
- *     uid: "my-folder-uid",
- * });
- * const testDashboard = new grafana.oss.Dashboard("test", {
- *     folder: test.uid,
- *     configJson: JSON.stringify({
- *         title: "My Dashboard",
- *         uid: "my-dashboard-uid",
- *     }),
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_dashboard.name "{{ uid }}"
- * terraform import grafana_dashboard.name "{{ orgID }}:{{ uid }}"
- * ```
- */
 export class Dashboard extends pulumi.CustomResource {
     /**
      * Get an existing Dashboard resource's state with the given name, ID, and optional extra
@@ -78,6 +45,12 @@ export class Dashboard extends pulumi.CustomResource {
 
     /**
      * The complete dashboard model JSON.
+     *
+     * Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+     *
+     * If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+     * - In Grafana v12, provide the "spec" field of the dashboard definition.
+     * - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
      */
     declare public readonly configJson: pulumi.Output<string>;
     /**
@@ -163,6 +136,12 @@ export class Dashboard extends pulumi.CustomResource {
 export interface DashboardState {
     /**
      * The complete dashboard model JSON.
+     *
+     * Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+     *
+     * If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+     * - In Grafana v12, provide the "spec" field of the dashboard definition.
+     * - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
      */
     configJson?: pulumi.Input<string | undefined>;
     /**
@@ -205,6 +184,12 @@ export interface DashboardState {
 export interface DashboardArgs {
     /**
      * The complete dashboard model JSON.
+     *
+     * Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
+     *
+     * If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
+     * - In Grafana v12, provide the "spec" field of the dashboard definition.
+     * - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
      */
     configJson: pulumi.Input<string>;
     /**

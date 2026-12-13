@@ -9,48 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a Grafana Assistant rule that is injected into the assistant system prompt.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/assistant"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := assistant.NewRule(ctx, "example", &assistant.RuleArgs{
-//				Name:        pulumi.String("Prefer RED metrics"),
-//				RuleContent: pulumi.String("When summarizing service health, prefer RED metrics."),
-//				Scope:       pulumi.String("tenant"),
-//				Priority:    pulumi.Int(10),
-//				Applications: pulumi.StringArray{
-//					pulumi.String("assistant"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_assistant_rule.name "{{ id }}"
-// ```
 type Rule struct {
 	pulumi.CustomResourceState
 

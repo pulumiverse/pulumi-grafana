@@ -9,57 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// **Note:** This resource is available only with Grafana 9.1+.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := oss.NewServiceAccount(ctx, "test", &oss.ServiceAccountArgs{
-//				Name: pulumi.String("test-service-account"),
-//				Role: pulumi.String("Viewer"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			foo, err := oss.NewServiceAccountToken(ctx, "foo", &oss.ServiceAccountTokenArgs{
-//				Name:             pulumi.String("key_foo"),
-//				ServiceAccountId: test.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			bar, err := oss.NewServiceAccountToken(ctx, "bar", &oss.ServiceAccountTokenArgs{
-//				Name:             pulumi.String("key_bar"),
-//				ServiceAccountId: test.ID(),
-//				SecondsToLive:    pulumi.Int(30),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("serviceAccountTokenFooKeyOnly", foo.Key)
-//			ctx.Export("serviceAccountTokenBar", bar)
-//			return nil
-//		})
-//	}
-//
-// ```
 type ServiceAccountToken struct {
 	pulumi.CustomResourceState
 

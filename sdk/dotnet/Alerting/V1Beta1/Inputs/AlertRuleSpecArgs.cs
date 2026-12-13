@@ -35,7 +35,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         private InputMap<Inputs.AlertRuleSpecExpressionsArgs>? _expressions;
 
         /// <summary>
-        /// The stages of the rule, keyed by reference ID. Each expression is an object with `Model` (the query or expression model as a JSON string, for example from `Jsonencode`), `DatasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `QueryType`, `RelativeTimeRange` (an object with `From` and `To` durations) and `Source`. Exactly one expression must set `source = true`. Every field must be set; use `Null` for unused fields.
+        /// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
         /// </summary>
         public InputMap<Inputs.AlertRuleSpecExpressionsArgs> Expressions
         {
@@ -80,13 +80,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         public Input<string> NoDataState { get; set; } = null!;
 
         /// <summary>
-        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of SimplifiedRouting or named_routing_tree.
         /// </summary>
         [Input("notificationSettings")]
         public Input<Inputs.AlertRuleSpecNotificationSettingsArgs>? NotificationSettings { get; set; }
 
         /// <summary>
-        /// Reference to the dashboard panel this alert rule is associated with, as an object with `DashboardUid` (string) and `PanelId` (number).
+        /// Reference to the dashboard panel this alert rule is associated with.
         /// </summary>
         [Input("panelRef")]
         public Input<Inputs.AlertRuleSpecPanelRefArgs>? PanelRef { get; set; }

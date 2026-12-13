@@ -8,70 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Knowledge Graph Disabled Alert Configurations through Grafana API.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/assert"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Basic suppressed alert configuration for maintenance
-//			_, err := assert.NewSuppressedAssertionsConfig(ctx, "maintenance_window", &assert.SuppressedAssertionsConfigArgs{
-//				Name: pulumi.String("MaintenanceWindow"),
-//				MatchLabels: pulumi.StringMap{
-//					"service":     pulumi.String("api-service"),
-//					"maintenance": pulumi.String("true"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Suppress specific alertname during deployment
-//			_, err = assert.NewSuppressedAssertionsConfig(ctx, "deployment_suppression", &assert.SuppressedAssertionsConfigArgs{
-//				Name: pulumi.String("DeploymentSuppression"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname": pulumi.String("HighLatency"),
-//					"job":       pulumi.String("web-service"),
-//					"env":       pulumi.String("staging"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Suppress alerts for specific test environment
-//			_, err = assert.NewSuppressedAssertionsConfig(ctx, "test_environment_suppression", &assert.SuppressedAssertionsConfigArgs{
-//				Name: pulumi.String("TestEnvironmentSuppression"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertgroup":  pulumi.String("test.alerts"),
-//					"environment": pulumi.String("test"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_asserts_suppressed_assertions_config.name "{{ name }}"
-// ```
 type SuppressedAssertionsConfig struct {
 	pulumi.CustomResourceState
 

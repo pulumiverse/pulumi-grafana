@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Inputs
     public sealed class CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow header to be missing from responses. Defaults to `False`.
+        /// Allow header to be missing from responses.
         /// </summary>
         [Input("allowMissing")]
         public Input<bool>? AllowMissing { get; set; }

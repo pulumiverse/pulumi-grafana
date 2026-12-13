@@ -55,8 +55,8 @@ class DataSourcePermissionPermission(dict):
         """
         :param _builtins.str permission: Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
         :param _builtins.str built_in_role: Name of the basic role to manage permissions for. Options: `Viewer`, `Editor` or `Admin`.
-        :param _builtins.str team_id: ID of the team to manage permissions for. Defaults to `0`.
-        :param _builtins.str user_id: ID of the user or service account to manage permissions for. Defaults to `0`.
+        :param _builtins.str team_id: ID of the team to manage permissions for.
+        :param _builtins.str user_id: ID of the user or service account to manage permissions for.
         """
         pulumi.set(__self__, "permission", permission)
         if built_in_role is not None:
@@ -86,7 +86,7 @@ class DataSourcePermissionPermission(dict):
     @pulumi.getter(name="teamId")
     def team_id(self) -> Optional[_builtins.str]:
         """
-        ID of the team to manage permissions for. Defaults to `0`.
+        ID of the team to manage permissions for.
         """
         return pulumi.get(self, "team_id")
 
@@ -94,7 +94,7 @@ class DataSourcePermissionPermission(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.str]:
         """
-        ID of the user or service account to manage permissions for. Defaults to `0`.
+        ID of the user or service account to manage permissions for.
         """
         return pulumi.get(self, "user_id")
 
@@ -332,7 +332,7 @@ class RolePermission(dict):
                  scope: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: Specific action users granted with the role will be allowed to perform (for example: `users:read`)
-        :param _builtins.str scope: Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
+        :param _builtins.str scope: Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
         """
         pulumi.set(__self__, "action", action)
         if scope is not None:
@@ -350,7 +350,7 @@ class RolePermission(dict):
     @pulumi.getter
     def scope(self) -> Optional[_builtins.str]:
         """
-        Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
+        Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
         """
         return pulumi.get(self, "scope")
 

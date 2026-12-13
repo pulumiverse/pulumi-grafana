@@ -9,79 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
-//
-// **Note:** This resource is available from Grafana 9.2.4 onwards.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			test, err := oss.NewServiceAccount(ctx, "test", &oss.ServiceAccountArgs{
-//				Name:       pulumi.String("sa-terraform-test"),
-//				Role:       pulumi.String("Editor"),
-//				IsDisabled: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			testTeam, err := oss.NewTeam(ctx, "test_team", &oss.TeamArgs{
-//				Name: pulumi.String("tf_test_team"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			testUser, err := oss.NewUser(ctx, "test_user", &oss.UserArgs{
-//				Email:    pulumi.String("tf_user@test.com"),
-//				Login:    pulumi.String("tf_user@test.com"),
-//				Password: pulumi.String("password"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oss.NewServiceAccountPermission(ctx, "test_permissions", &oss.ServiceAccountPermissionArgs{
-//				Permissions: oss.ServiceAccountPermissionPermissionArray{
-//					&oss.ServiceAccountPermissionPermissionArgs{
-//						UserId:     testUser.ID(),
-//						Permission: pulumi.String("Edit"),
-//					},
-//					&oss.ServiceAccountPermissionPermissionArgs{
-//						TeamId:     testTeam.ID(),
-//						Permission: pulumi.String("Admin"),
-//					},
-//				},
-//				ServiceAccountId: test.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_service_account_permission.name "{{ serviceAccountID }}"
-// terraform import grafana_service_account_permission.name "{{ orgID }}:{{ serviceAccountID }}"
-// ```
 type ServiceAccountPermission struct {
 	pulumi.CustomResourceState
 

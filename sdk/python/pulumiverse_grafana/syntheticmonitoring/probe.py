@@ -33,11 +33,11 @@ class ProbeArgs:
         :param pulumi.Input[_builtins.float] latitude: Latitude coordinates.
         :param pulumi.Input[_builtins.float] longitude: Longitude coordinates.
         :param pulumi.Input[_builtins.str] region: Region of the probe.
-        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe. Defaults to `false`.
-        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe.
+        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         :param pulumi.Input[_builtins.str] name: Name of the probe.
-        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         """
         pulumi.set(__self__, "latitude", latitude)
         pulumi.set(__self__, "longitude", longitude)
@@ -93,7 +93,7 @@ class ProbeArgs:
     @pulumi.getter(name="disableBrowserChecks")
     def disable_browser_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disables browser checks for this probe. Defaults to `false`.
+        Disables browser checks for this probe.
         """
         return pulumi.get(self, "disable_browser_checks")
 
@@ -105,7 +105,7 @@ class ProbeArgs:
     @pulumi.getter(name="disableScriptedChecks")
     def disable_scripted_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disables scripted checks for this probe. Defaults to `false`.
+        Disables scripted checks for this probe.
         """
         return pulumi.get(self, "disable_scripted_checks")
 
@@ -141,7 +141,7 @@ class ProbeArgs:
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         """
         return pulumi.get(self, "public")
 
@@ -167,13 +167,13 @@ class _ProbeState:
         Input properties used for looking up and filtering Probe resources.
 
         :param pulumi.Input[_builtins.str] auth_token: The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
-        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe. Defaults to `false`.
-        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe.
+        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         :param pulumi.Input[_builtins.float] latitude: Latitude coordinates.
         :param pulumi.Input[_builtins.float] longitude: Longitude coordinates.
         :param pulumi.Input[_builtins.str] name: Name of the probe.
-        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         :param pulumi.Input[_builtins.str] region: Region of the probe.
         :param pulumi.Input[_builtins.int] tenant_id: The tenant ID of the probe.
         """
@@ -214,7 +214,7 @@ class _ProbeState:
     @pulumi.getter(name="disableBrowserChecks")
     def disable_browser_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disables browser checks for this probe. Defaults to `false`.
+        Disables browser checks for this probe.
         """
         return pulumi.get(self, "disable_browser_checks")
 
@@ -226,7 +226,7 @@ class _ProbeState:
     @pulumi.getter(name="disableScriptedChecks")
     def disable_scripted_checks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Disables scripted checks for this probe. Defaults to `false`.
+        Disables scripted checks for this probe.
         """
         return pulumi.get(self, "disable_scripted_checks")
 
@@ -286,7 +286,7 @@ class _ProbeState:
     @pulumi.getter
     def public(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         """
         return pulumi.get(self, "public")
 
@@ -335,46 +335,17 @@ class Probe(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Besides the public probes run by Grafana Labs, you can also install your
-        own private probes. These are only accessible to you and only write data to
-        your Grafana Cloud account. Private probes are instances of the open source
-        Grafana Synthetic Monitoring Agent.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        main = grafana.syntheticmonitoring.Probe("main",
-            name="Mount Everest",
-            latitude=27.98606,
-            longitude=86.92262,
-            region="APAC",
-            labels={
-                "type": "mountain",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_synthetic_monitoring_probe.name "{{ id }}"
-        terraform import grafana_synthetic_monitoring_probe.name "{{ id }}:{{ authToken }}"
-        ```
-
+        Create a Probe resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe. Defaults to `false`.
-        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe.
+        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         :param pulumi.Input[_builtins.float] latitude: Latitude coordinates.
         :param pulumi.Input[_builtins.float] longitude: Longitude coordinates.
         :param pulumi.Input[_builtins.str] name: Name of the probe.
-        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         :param pulumi.Input[_builtins.str] region: Region of the probe.
         """
         ...
@@ -384,36 +355,7 @@ class Probe(pulumi.CustomResource):
                  args: ProbeArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Besides the public probes run by Grafana Labs, you can also install your
-        own private probes. These are only accessible to you and only write data to
-        your Grafana Cloud account. Private probes are instances of the open source
-        Grafana Synthetic Monitoring Agent.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        main = grafana.syntheticmonitoring.Probe("main",
-            name="Mount Everest",
-            latitude=27.98606,
-            longitude=86.92262,
-            region="APAC",
-            labels={
-                "type": "mountain",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_synthetic_monitoring_probe.name "{{ id }}"
-        terraform import grafana_synthetic_monitoring_probe.name "{{ id }}:{{ authToken }}"
-        ```
-
+        Create a Probe resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProbeArgs args: The arguments to use to populate this resource's properties.
@@ -493,13 +435,13 @@ class Probe(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_token: The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
-        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe. Defaults to `false`.
-        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_browser_checks: Disables browser checks for this probe.
+        :param pulumi.Input[_builtins.bool] disable_scripted_checks: Disables scripted checks for this probe.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
         :param pulumi.Input[_builtins.float] latitude: Latitude coordinates.
         :param pulumi.Input[_builtins.float] longitude: Longitude coordinates.
         :param pulumi.Input[_builtins.str] name: Name of the probe.
-        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] public: Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         :param pulumi.Input[_builtins.str] region: Region of the probe.
         :param pulumi.Input[_builtins.int] tenant_id: The tenant ID of the probe.
         """
@@ -557,7 +499,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="disableBrowserChecks")
     def disable_browser_checks(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Disables browser checks for this probe. Defaults to `false`.
+        Disables browser checks for this probe.
         """
         return pulumi.get(self, "disable_browser_checks")
 
@@ -565,7 +507,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter(name="disableScriptedChecks")
     def disable_scripted_checks(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Disables scripted checks for this probe. Defaults to `false`.
+        Disables scripted checks for this probe.
         """
         return pulumi.get(self, "disable_scripted_checks")
 
@@ -605,7 +547,7 @@ class Probe(pulumi.CustomResource):
     @pulumi.getter
     def public(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
         """
         return pulumi.get(self, "public")
 

@@ -206,48 +206,7 @@ class RoleAssignment(pulumi.CustomResource):
                  users: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  __props__=None):
         """
-        Manages the entire set of assignments for a role. Assignments that aren't specified when applying this resource will be removed.
-        **Note:** This resource is available only with Grafana Enterprise 9.2+.
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_role = grafana.enterprise.Role("test_role",
-            permissions=[{
-                "action": "org.users:add",
-                "scope": "users:*",
-            }],
-            name="Test Role",
-            uid="testrole",
-            version=1,
-            global_=True)
-        test_team = grafana.oss.Team("test_team", name="terraform_test_team")
-        test_user = grafana.oss.User("test_user",
-            email="terraform_user@test.com",
-            login="terraform_user@test.com",
-            password="password")
-        test_sa = grafana.oss.ServiceAccount("test_sa",
-            name="terraform_test_sa",
-            role="Viewer")
-        test = grafana.enterprise.RoleAssignment("test",
-            role_uid=test_role.uid,
-            users=[test_user.id.apply(lambda x: int(x))],
-            teams=[test_team.id],
-            service_accounts=[test_sa.id])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_role_assignment.name "{{ roleUID }}"
-        terraform import grafana_role_assignment.name "{{ orgID }}:{{ roleUID }}"
-        ```
-
+        Create a RoleAssignment resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -264,48 +223,7 @@ class RoleAssignment(pulumi.CustomResource):
                  args: RoleAssignmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages the entire set of assignments for a role. Assignments that aren't specified when applying this resource will be removed.
-        **Note:** This resource is available only with Grafana Enterprise 9.2+.
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_role = grafana.enterprise.Role("test_role",
-            permissions=[{
-                "action": "org.users:add",
-                "scope": "users:*",
-            }],
-            name="Test Role",
-            uid="testrole",
-            version=1,
-            global_=True)
-        test_team = grafana.oss.Team("test_team", name="terraform_test_team")
-        test_user = grafana.oss.User("test_user",
-            email="terraform_user@test.com",
-            login="terraform_user@test.com",
-            password="password")
-        test_sa = grafana.oss.ServiceAccount("test_sa",
-            name="terraform_test_sa",
-            role="Viewer")
-        test = grafana.enterprise.RoleAssignment("test",
-            role_uid=test_role.uid,
-            users=[test_user.id.apply(lambda x: int(x))],
-            teams=[test_team.id],
-            service_accounts=[test_sa.id])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_role_assignment.name "{{ roleUID }}"
-        terraform import grafana_role_assignment.name "{{ orgID }}:{{ roleUID }}"
-        ```
-
+        Create a RoleAssignment resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param RoleAssignmentArgs args: The arguments to use to populate this resource's properties.

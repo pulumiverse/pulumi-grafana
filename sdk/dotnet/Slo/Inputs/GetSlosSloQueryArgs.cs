@@ -13,23 +13,41 @@ namespace Pulumiverse.Grafana.Slo.Inputs
 
     public sealed class GetSlosSloQueryInputArgs : global::Pulumi.ResourceArgs
     {
+        [Input("freeforms")]
+        private InputList<Inputs.GetSlosSloQueryFreeformInputArgs>? _freeforms;
+
         /// <summary>
         /// Freeform query configuration.
         /// </summary>
-        [Input("freeform")]
-        public Input<Inputs.GetSlosSloQueryFreeformInputArgs>? Freeform { get; set; }
+        public InputList<Inputs.GetSlosSloQueryFreeformInputArgs> Freeforms
+        {
+            get => _freeforms ?? (_freeforms = new InputList<Inputs.GetSlosSloQueryFreeformInputArgs>());
+            set => _freeforms = value;
+        }
+
+        [Input("grafanaQueries")]
+        private InputList<Inputs.GetSlosSloQueryGrafanaQueryInputArgs>? _grafanaQueries;
 
         /// <summary>
         /// Grafana queries configuration.
         /// </summary>
-        [Input("grafanaQueries")]
-        public Input<Inputs.GetSlosSloQueryGrafanaQueriesInputArgs>? GrafanaQueries { get; set; }
+        public InputList<Inputs.GetSlosSloQueryGrafanaQueryInputArgs> GrafanaQueries
+        {
+            get => _grafanaQueries ?? (_grafanaQueries = new InputList<Inputs.GetSlosSloQueryGrafanaQueryInputArgs>());
+            set => _grafanaQueries = value;
+        }
+
+        [Input("ratios")]
+        private InputList<Inputs.GetSlosSloQueryRatioInputArgs>? _ratios;
 
         /// <summary>
         /// Ratio query configuration.
         /// </summary>
-        [Input("ratio")]
-        public Input<Inputs.GetSlosSloQueryRatioInputArgs>? Ratio { get; set; }
+        public InputList<Inputs.GetSlosSloQueryRatioInputArgs> Ratios
+        {
+            get => _ratios ?? (_ratios = new InputList<Inputs.GetSlosSloQueryRatioInputArgs>());
+            set => _ratios = value;
+        }
 
         /// <summary>
         /// Type of query (freeform, ratio, grafana_queries, etc.).

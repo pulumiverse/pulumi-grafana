@@ -143,8 +143,7 @@ class SecretSecureValue(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['SecretSecureValueSpecArgs', 'SecretSecureValueSpecArgsDict', 'outputs.SecretSecureValueSpec']]] = None,
                  __props__=None):
         """
-        Manages a Secrets Management secure value.
-
+        Create a SecretSecureValue resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -159,8 +158,7 @@ class SecretSecureValue(pulumi.CustomResource):
                  args: Optional[SecretSecureValueArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Secrets Management secure value.
-
+        Create a SecretSecureValue resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param SecretSecureValueArgs args: The arguments to use to populate this resource's properties.

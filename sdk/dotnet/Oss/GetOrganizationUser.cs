@@ -12,117 +12,12 @@ namespace Pulumiverse.Grafana.Oss
 {
     public static class GetOrganizationUser
     {
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.User("test", new()
-        ///     {
-        ///         Email = "test.datasource@example.com",
-        ///         Name = "Testing Datasource",
-        ///         Login = "test-datasource",
-        ///         Password = "my-password",
-        ///     });
-        /// 
-        ///     var fromEmail = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Email = test.Email,
-        ///     });
-        /// 
-        ///     var fromLogin = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Login = test.Login,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetOrganizationUserResult> InvokeAsync(GetOrganizationUserArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOrganizationUserResult>("grafana:oss/getOrganizationUser:getOrganizationUser", args ?? new GetOrganizationUserArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.User("test", new()
-        ///     {
-        ///         Email = "test.datasource@example.com",
-        ///         Name = "Testing Datasource",
-        ///         Login = "test-datasource",
-        ///         Password = "my-password",
-        ///     });
-        /// 
-        ///     var fromEmail = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Email = test.Email,
-        ///     });
-        /// 
-        ///     var fromLogin = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Login = test.Login,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetOrganizationUserResult> Invoke(GetOrganizationUserInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationUserResult>("grafana:oss/getOrganizationUser:getOrganizationUser", args ?? new GetOrganizationUserInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var test = new Grafana.Oss.User("test", new()
-        ///     {
-        ///         Email = "test.datasource@example.com",
-        ///         Name = "Testing Datasource",
-        ///         Login = "test-datasource",
-        ///         Password = "my-password",
-        ///     });
-        /// 
-        ///     var fromEmail = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Email = test.Email,
-        ///     });
-        /// 
-        ///     var fromLogin = Grafana.Oss.GetOrganizationUser.Invoke(new()
-        ///     {
-        ///         Login = test.Login,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetOrganizationUserResult> Invoke(GetOrganizationUserInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationUserResult>("grafana:oss/getOrganizationUser:getOrganizationUser", args ?? new GetOrganizationUserInvokeArgs(), options.WithDefaults());
     }
@@ -130,21 +25,12 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetOrganizationUserArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The email address of the Grafana user. Defaults to ``.
-        /// </summary>
         [Input("email")]
         public string? Email { get; set; }
 
-        /// <summary>
-        /// The username of the Grafana user. Defaults to ``.
-        /// </summary>
         [Input("login")]
         public string? Login { get; set; }
 
-        /// <summary>
-        /// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        /// </summary>
         [Input("orgId")]
         public string? OrgId { get; set; }
 
@@ -156,21 +42,12 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetOrganizationUserInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The email address of the Grafana user. Defaults to ``.
-        /// </summary>
         [Input("email")]
         public Input<string>? Email { get; set; }
 
-        /// <summary>
-        /// The username of the Grafana user. Defaults to ``.
-        /// </summary>
         [Input("login")]
         public Input<string>? Login { get; set; }
 
-        /// <summary>
-        /// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        /// </summary>
         [Input("orgId")]
         public Input<string>? OrgId { get; set; }
 
@@ -184,25 +61,13 @@ namespace Pulumiverse.Grafana.Oss
     [OutputType]
     public sealed class GetOrganizationUserResult
     {
-        /// <summary>
-        /// The email address of the Grafana user. Defaults to ``.
-        /// </summary>
         public readonly string? Email;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// The username of the Grafana user. Defaults to ``.
-        /// </summary>
         public readonly string? Login;
-        /// <summary>
-        /// The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        /// </summary>
         public readonly string? OrgId;
-        /// <summary>
-        /// The numerical ID of the Grafana user.
-        /// </summary>
         public readonly int UserId;
 
         [OutputConstructor]

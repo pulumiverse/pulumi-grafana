@@ -17,7 +17,7 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         /// <summary>
         /// Advanced alerting options.
         /// </summary>
-        public readonly Outputs.GetSlosSloAlertingAdvancedOptionsResult? AdvancedOptions;
+        public readonly ImmutableArray<Outputs.GetSlosSloAlertingAdvancedOptionResult> AdvancedOptions;
         /// <summary>
         /// Annotations attached to alerts.
         /// </summary>
@@ -25,7 +25,7 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         /// <summary>
         /// Fast burn alert configuration.
         /// </summary>
-        public readonly Outputs.GetSlosSloAlertingFastburnResult? Fastburn;
+        public readonly ImmutableArray<Outputs.GetSlosSloAlertingFastburnResult> Fastburns;
         /// <summary>
         /// Labels attached to alerts.
         /// </summary>
@@ -33,25 +33,25 @@ namespace Pulumiverse.Grafana.Slo.Outputs
         /// <summary>
         /// Slow burn alert configuration.
         /// </summary>
-        public readonly Outputs.GetSlosSloAlertingSlowburnResult? Slowburn;
+        public readonly ImmutableArray<Outputs.GetSlosSloAlertingSlowburnResult> Slowburns;
 
         [OutputConstructor]
         private GetSlosSloAlertingResult(
-            Outputs.GetSlosSloAlertingAdvancedOptionsResult? advancedOptions,
+            ImmutableArray<Outputs.GetSlosSloAlertingAdvancedOptionResult> advancedOptions,
 
             ImmutableArray<Outputs.GetSlosSloAlertingAnnotationResult> annotations,
 
-            Outputs.GetSlosSloAlertingFastburnResult? fastburn,
+            ImmutableArray<Outputs.GetSlosSloAlertingFastburnResult> fastburns,
 
             ImmutableArray<Outputs.GetSlosSloAlertingLabelResult> labels,
 
-            Outputs.GetSlosSloAlertingSlowburnResult? slowburn)
+            ImmutableArray<Outputs.GetSlosSloAlertingSlowburnResult> slowburns)
         {
             AdvancedOptions = advancedOptions;
             Annotations = annotations;
-            Fastburn = fastburn;
+            Fastburns = fastburns;
             Labels = labels;
-            Slowburn = slowburn;
+            Slowburns = slowburns;
         }
     }
 }

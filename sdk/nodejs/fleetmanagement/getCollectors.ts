@@ -6,26 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Represents a list of Grafana Fleet Management collectors.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
- * * Step-by-step guide
- *
- * Required access policy scopes:
- *
- * * fleet-management:read
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = grafana.fleetmanagement.getCollectors({});
- * ```
- */
 export function getCollectors(opts?: pulumi.InvokeOptions): Promise<GetCollectorsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:fleetManagement/getCollectors:getCollectors", {
@@ -36,31 +16,8 @@ export function getCollectors(opts?: pulumi.InvokeOptions): Promise<GetCollector
  * A collection of values returned by getCollectors.
  */
 export interface GetCollectorsResult {
-    /**
-     * List of collectors
-     */
     readonly collectors: outputs.fleetManagement.GetCollectorsCollector[];
 }
-/**
- * Represents a list of Grafana Fleet Management collectors.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
- * * Step-by-step guide
- *
- * Required access policy scopes:
- *
- * * fleet-management:read
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = grafana.fleetmanagement.getCollectors({});
- * ```
- */
 export function getCollectorsOutput(opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCollectorsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:fleetManagement/getCollectors:getCollectors", {

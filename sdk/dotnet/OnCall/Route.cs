@@ -10,68 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var exampleSlackChannel = Grafana.OnCall.GetSlackChannel.Invoke(new()
-    ///     {
-    ///         Name = "example_slack_channel",
-    ///     });
-    /// 
-    ///     var @default = new Grafana.OnCall.EscalationChain("default", new()
-    ///     {
-    ///         Name = "default",
-    ///     });
-    /// 
-    ///     var exampleIntegration = new Grafana.OnCall.Integration("example_integration", new()
-    ///     {
-    ///         DefaultRoute = new() { },
-    ///         Name = "Grafana Integration",
-    ///         Type = "grafana",
-    ///     });
-    /// 
-    ///     var exampleRoute = new Grafana.OnCall.Route("example_route", new()
-    ///     {
-    ///         Slack = new Grafana.OnCall.Inputs.RouteSlackArgs
-    ///         {
-    ///             ChannelId = exampleSlackChannel.Apply(getSlackChannelResult =&gt; getSlackChannelResult.SlackId),
-    ///             Enabled = true,
-    ///         },
-    ///         Telegram = new Grafana.OnCall.Inputs.RouteTelegramArgs
-    ///         {
-    ///             Id = "ONCALLTELEGRAMID",
-    ///             Enabled = true,
-    ///         },
-    ///         Msteams = new Grafana.OnCall.Inputs.RouteMsteamsArgs
-    ///         {
-    ///             Id = "ONCALLMSTEAMSID",
-    ///             Enabled = false,
-    ///         },
-    ///         IntegrationId = exampleIntegration.Id,
-    ///         EscalationChainId = @default.Id,
-    ///         RoutingRegex = "us-(east|west)",
-    ///         Position = 0,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_route.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/route:Route")]
     public partial class Route : global::Pulumi.CustomResource
     {
@@ -106,7 +44,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string> RoutingRegex { get; private set; } = null!;
 
         /// <summary>
-        /// The type of route. Can be jinja2, regex Defaults to `Regex`.
+        /// The type of route. Can be jinja2, regex
         /// </summary>
         [Output("routingType")]
         public Output<string?> RoutingType { get; private set; } = null!;
@@ -201,7 +139,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string> RoutingRegex { get; set; } = null!;
 
         /// <summary>
-        /// The type of route. Can be jinja2, regex Defaults to `Regex`.
+        /// The type of route. Can be jinja2, regex
         /// </summary>
         [Input("routingType")]
         public Input<string>? RoutingType { get; set; }
@@ -257,7 +195,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? RoutingRegex { get; set; }
 
         /// <summary>
-        /// The type of route. Can be jinja2, regex Defaults to `Regex`.
+        /// The type of route. Can be jinja2, regex
         /// </summary>
         [Input("routingType")]
         public Input<string>? RoutingType { get; set; }

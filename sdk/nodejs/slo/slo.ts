@@ -6,332 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Resource manages Grafana SLOs (Service Level Objectives).
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
- * * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
- *
- * ## Example Usage
- *
- * ### Ratio
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const ratio = new grafana.slo.SLO("ratio", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     alerting: {
- *         fastburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate Very High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *         slowburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         ratio: {
- *             successMetric: "kubelet_http_requests_total{status!~\"5..\"}",
- *             totalMetric: "kubelet_http_requests_total",
- *             groupByLabels: [
- *                 "job",
- *                 "instance",
- *             ],
- *         },
- *         type: "ratio",
- *     }],
- *     name: "Terraform Testing - Ratio Query",
- *     description: "Terraform Description - Ratio Query",
- * });
- * ```
- *
- * ### Advanced
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.slo.SLO("test", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     alerting: {
- *         fastburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate Very High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *             enrichments: [{
- *                 type: "assistantInvestigation",
- *             }],
- *         },
- *         slowburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *             enrichments: [{
- *                 type: "assistantInvestigation",
- *             }],
- *         },
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *         },
- *         type: "freeform",
- *     }],
- *     name: "Terraform Testing",
- *     description: "Terraform Description",
- * });
- * ```
- *
- * ### Separate source and destination datasources
- *
- * By default the SLI query is evaluated against the datasource named in `destinationDatasource`. Set `sourceDatasourceUid` on the `freeform` or `ratio` block to read the raw metrics from a different datasource while still writing the generated recording and alerting rules to the destination.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const sourcePrometheus = new grafana.oss.DataSource("source_prometheus", {
- *     type: "prometheus",
- *     name: "SLO Source Prometheus",
- *     url: "https://prometheus.example.com/",
- * });
- * const sourceDatasource = new grafana.slo.SLO("source_datasource", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *             sourceDatasourceUid: sourcePrometheus.uid,
- *         },
- *         type: "freeform",
- *     }],
- *     name: "Terraform Testing - Separate Source Datasource",
- *     description: "Terraform Description - Separate Source Datasource",
- * });
- * ```
- *
- * ### Grafana Queries - Any supported datasource
- *
- * Grafana Queries use the grafanaQueries field. It expects a JSON string list of valid grafana query JSON objects, the same as you'll find assigned to a Grafana Dashboard panel `targets` field.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.slo.SLO("test", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     alerting: {
- *         fastburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate Very High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *         slowburn: {
- *             annotations: [
- *                 {
- *                     key: "name",
- *                     value: "SLO Burn Rate High",
- *                 },
- *                 {
- *                     key: "description",
- *                     value: "Error budget is burning too fast",
- *                 },
- *             ],
- *         },
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         grafanaQueries: {
- *             grafanaQueries: JSON.stringify([
- *                 {
- *                     datasource: {
- *                         type: "graphite",
- *                         uid: "datasource-uid",
- *                     },
- *                     refId: "Success",
- *                     target: "groupByNode(perSecond(web.*.http.2xx_success.*.*), 3, 'avg')",
- *                 },
- *                 {
- *                     datasource: {
- *                         type: "graphite",
- *                         uid: "datasource-uid",
- *                     },
- *                     refId: "Total",
- *                     target: "groupByNode(perSecond(web.*.http.5xx_errors.*.*), 3, 'avg')",
- *                 },
- *                 {
- *                     datasource: {
- *                         type: "__expr__",
- *                         uid: "__expr__",
- *                     },
- *                     expression: "$Success / $Total",
- *                     refId: "Expression",
- *                     type: "math",
- *                 },
- *             ]),
- *         },
- *         type: "grafana_queries",
- *     }],
- *     name: "Terraform Testing",
- *     description: "Terraform Description",
- * });
- * ```
- *
- * For a complete list, see [supported data sources](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/set-up/additionaldatasources/#supported-data-sources).
- *
- * ### RCA workbench entities - Knowledge Graph search expression
- *
- * Set `searchExpression` to scope the SLO to a set of Knowledge Graph entities. The SLO then links to the Asserts RCA workbench from the SLO list and performance pages, and its generated burn-rate alert rules carry a `workbenchTroubleshootUrl` annotation pointing at those entities.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const searchExpression = new grafana.slo.SLO("search_expression", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *         },
- *         type: "freeform",
- *     }],
- *     name: "Terraform Testing - Entity Search Expression",
- *     description: "Terraform Description - Entity Search Expression",
- *     searchExpression: "shipping connected services",
- * });
- * ```
- *
- * For the expression syntax, see [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches).
- *
- * ### Custom dashboard
- *
- * Set `customDashboardUid` to point the SLO at an existing Grafana dashboard instead of the dashboard generated for it. The SLO's dashboard links and its generated alert rule annotation URLs then use that dashboard. The dashboard is not created or managed by the SLO, and the UID is only checked for format, not existence.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const customDashboard = new grafana.slo.SLO("custom_dashboard", {
- *     destinationDatasource: {
- *         uid: "grafanacloud-prom",
- *     },
- *     labels: [{
- *         key: "slo",
- *         value: "terraform",
- *     }],
- *     objectives: [{
- *         value: 0.995,
- *         window: "30d",
- *     }],
- *     queries: [{
- *         freeform: {
- *             query: "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
- *         },
- *         type: "freeform",
- *     }],
- *     name: "Terraform Testing - Custom Dashboard",
- *     description: "Terraform Description - Custom Dashboard",
- *     customDashboardUid: "my-service-overview",
- * });
- * ```
- *
- * For additional help with SLOs, view our [documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/).
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_slo.name "{{ uuid }}"
- * ```
- */
 export class SLO extends pulumi.CustomResource {
     /**
      * Get an existing SLO resource's state with the given name, ID, and optional extra
@@ -373,10 +47,10 @@ export class SLO extends pulumi.CustomResource {
 
     /**
      * Configures the alerting rules that will be generated for each
-     * 			time window associated with the SLO. Grafana SLOs can generate
-     * 			alerts when the short-term error budget burn is very high, the
-     * 			long-term error budget burn rate is high, or when the remaining
-     * 			error budget is below a certain threshold. Annotations and Labels support templating.
+     * 				time window associated with the SLO. Grafana SLOs can generate
+     * 				alerts when the short-term error budget burn is very high, the
+     * 				long-term error budget burn rate is high, or when the remaining
+     * 				error budget is below a certain threshold. Annotations and Labels support templating.
      */
     declare public readonly alerting: pulumi.Output<outputs.slo.SLOAlerting | undefined>;
     /**
@@ -396,7 +70,7 @@ export class SLO extends pulumi.CustomResource {
      */
     declare public readonly folderUid: pulumi.Output<string | undefined>;
     /**
-     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
      */
     declare public readonly labels: pulumi.Output<outputs.slo.SLOLabel[] | undefined>;
     /**
@@ -474,10 +148,10 @@ export class SLO extends pulumi.CustomResource {
 export interface SLOState {
     /**
      * Configures the alerting rules that will be generated for each
-     * 			time window associated with the SLO. Grafana SLOs can generate
-     * 			alerts when the short-term error budget burn is very high, the
-     * 			long-term error budget burn rate is high, or when the remaining
-     * 			error budget is below a certain threshold. Annotations and Labels support templating.
+     * 				time window associated with the SLO. Grafana SLOs can generate
+     * 				alerts when the short-term error budget burn is very high, the
+     * 				long-term error budget burn rate is high, or when the remaining
+     * 				error budget is below a certain threshold. Annotations and Labels support templating.
      */
     alerting?: pulumi.Input<inputs.slo.SLOAlerting | undefined>;
     /**
@@ -497,7 +171,7 @@ export interface SLOState {
      */
     folderUid?: pulumi.Input<string | undefined>;
     /**
-     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
      */
     labels?: pulumi.Input<pulumi.Input<inputs.slo.SLOLabel>[] | undefined>;
     /**
@@ -528,10 +202,10 @@ export interface SLOState {
 export interface SLOArgs {
     /**
      * Configures the alerting rules that will be generated for each
-     * 			time window associated with the SLO. Grafana SLOs can generate
-     * 			alerts when the short-term error budget burn is very high, the
-     * 			long-term error budget burn rate is high, or when the remaining
-     * 			error budget is below a certain threshold. Annotations and Labels support templating.
+     * 				time window associated with the SLO. Grafana SLOs can generate
+     * 				alerts when the short-term error budget burn is very high, the
+     * 				long-term error budget burn rate is high, or when the remaining
+     * 				error budget is below a certain threshold. Annotations and Labels support templating.
      */
     alerting?: pulumi.Input<inputs.slo.SLOAlerting | undefined>;
     /**
@@ -551,7 +225,7 @@ export interface SLOArgs {
      */
     folderUid?: pulumi.Input<string | undefined>;
     /**
-     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+     * Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
      */
     labels?: pulumi.Input<pulumi.Input<inputs.slo.SLOLabel>[] | undefined>;
     /**

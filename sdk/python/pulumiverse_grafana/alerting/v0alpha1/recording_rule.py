@@ -148,58 +148,7 @@ class RecordingRule(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['RecordingRuleSpecArgs', 'RecordingRuleSpecArgsDict', 'outputs.RecordingRuleSpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana Recording Rules.
-
-        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.RecordingRule` instead.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        recordingrule_folder = grafana.oss.Folder("recordingrule_folder", title="Alert Rule Folder")
-        example = grafana.alerting.v0alpha1.RecordingRule("example",
-            metadata={
-                "uid": "example-recording-rule",
-                "folder_uid": recordingrule_folder.uid,
-            },
-            spec={
-                "trigger": {
-                    "interval": "1m",
-                },
-                "title": "Example Recording Rule",
-                "paused": True,
-                "expressions": {
-                    "A": json.dumps({
-                        "model": {
-                            "editorMode": "code",
-                            "expr": "count(up{})",
-                            "instant": True,
-                            "intervalMs": 1000,
-                            "legendFormat": "__auto",
-                            "maxDataPoints": 43200,
-                            "range": False,
-                            "refId": "A",
-                        },
-                        "datasource_uid": "ds_uid",
-                        "relative_time_range": {
-                            "from": "600s",
-                            "to": "0s",
-                        },
-                        "query_type": "",
-                        "source": True,
-                    }),
-                },
-                "target_datasource_uid": "target_ds_uid",
-                "metric": "tf-metric",
-                "labels": {
-                    "foo": "bar",
-                },
-            })
-        ```
-
+        Create a RecordingRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -214,58 +163,7 @@ class RecordingRule(pulumi.CustomResource):
                  args: Optional[RecordingRuleArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Recording Rules.
-
-        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.RecordingRule` instead.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        recordingrule_folder = grafana.oss.Folder("recordingrule_folder", title="Alert Rule Folder")
-        example = grafana.alerting.v0alpha1.RecordingRule("example",
-            metadata={
-                "uid": "example-recording-rule",
-                "folder_uid": recordingrule_folder.uid,
-            },
-            spec={
-                "trigger": {
-                    "interval": "1m",
-                },
-                "title": "Example Recording Rule",
-                "paused": True,
-                "expressions": {
-                    "A": json.dumps({
-                        "model": {
-                            "editorMode": "code",
-                            "expr": "count(up{})",
-                            "instant": True,
-                            "intervalMs": 1000,
-                            "legendFormat": "__auto",
-                            "maxDataPoints": 43200,
-                            "range": False,
-                            "refId": "A",
-                        },
-                        "datasource_uid": "ds_uid",
-                        "relative_time_range": {
-                            "from": "600s",
-                            "to": "0s",
-                        },
-                        "query_type": "",
-                        "source": True,
-                    }),
-                },
-                "target_datasource_uid": "target_ds_uid",
-                "metric": "tf-metric",
-                "labels": {
-                    "foo": "bar",
-                },
-            })
-        ```
-
+        Create a RecordingRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param RecordingRuleArgs args: The arguments to use to populate this resource's properties.

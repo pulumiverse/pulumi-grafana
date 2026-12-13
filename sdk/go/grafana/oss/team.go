@@ -8,69 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			viewer, err := oss.NewUser(ctx, "viewer", &oss.UserArgs{
-//				Name:     pulumi.String("Viewer"),
-//				Email:    pulumi.String("viewer@example.com"),
-//				Login:    pulumi.String("viewer"),
-//				Password: pulumi.String("my-password"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			teamAdmin, err := oss.NewUser(ctx, "team_admin", &oss.UserArgs{
-//				Name:     pulumi.String("Team Admin"),
-//				Email:    pulumi.String("team-admin@example.com"),
-//				Login:    pulumi.String("team-admin"),
-//				Password: pulumi.String("my-password-2"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oss.NewTeam(ctx, "test-team", &oss.TeamArgs{
-//				Name:  pulumi.String("Test Team"),
-//				Email: pulumi.String("teamemail@example.com"),
-//				Members: pulumi.StringArray{
-//					viewer.Email,
-//				},
-//				Admins: pulumi.StringArray{
-//					teamAdmin.Email,
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_team.name "{{ id }}"
-// terraform import grafana_team.name "{{ orgID }}:{{ id }}"
-// ```
 type Team struct {
 	pulumi.CustomResourceState
 

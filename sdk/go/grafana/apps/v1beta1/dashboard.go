@@ -8,58 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana dashboards using the new Grafana APIs.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v1beta1"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"title":         "Example Dashboard",
-//				"uid":           "example-dashboard",
-//				"panels":        []interface{}{},
-//				"schemaVersion": 42,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = apps.NewDashboard(ctx, "example", &apps.DashboardArgs{
-//				Metadata: &appsv1beta1.DashboardMetadataArgs{
-//					Uid: pulumi.String("example-dashboard"),
-//				},
-//				Spec: &appsv1beta1.DashboardSpecArgs{
-//					Title: pulumi.String("Example Dashboard"),
-//					Json:  pulumi.String(json0),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 type Dashboard struct {
 	pulumi.CustomResourceState
 

@@ -9,82 +9,9 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
-//
-// Required access policy scopes:
-//
-// * accesspolicies:read
-// * accesspolicies:write
-// * accesspolicies:delete
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			current, err := cloud.GetOrganization(ctx, &cloud.GetOrganizationArgs{
-//				Slug: pulumi.StringRef("<your org slug>"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			test, err := cloud.NewAccessPolicy(ctx, "test", &cloud.AccessPolicyArgs{
-//				Realms: cloud.AccessPolicyRealmArray{
-//					&cloud.AccessPolicyRealmArgs{
-//						LabelPolicies: cloud.AccessPolicyRealmLabelPolicyArray{
-//							&cloud.AccessPolicyRealmLabelPolicyArgs{
-//								Selector: pulumi.String("{namespace=\"default\"}"),
-//							},
-//						},
-//						Type:       pulumi.String("org"),
-//						Identifier: pulumi.String(current.Id),
-//					},
-//				},
-//				Region:      pulumi.String("prod-us-east-0"),
-//				Name:        pulumi.String("my-policy"),
-//				DisplayName: pulumi.String("My Policy"),
-//				Scopes: pulumi.StringArray{
-//					pulumi.String("metrics:read"),
-//					pulumi.String("logs:read"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloud.NewAccessPolicyToken(ctx, "test", &cloud.AccessPolicyTokenArgs{
-//				Region:         pulumi.String("prod-us-east-0"),
-//				AccessPolicyId: test.PolicyId,
-//				Name:           pulumi.String("my-policy-token"),
-//				DisplayName:    pulumi.String("My Policy Token"),
-//				ExpiresAt:      pulumi.String("2023-01-01T00:00:00Z"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_cloud_access_policy_token.name "{{ region }}:{{ tokenId }}"
-// ```
 type AccessPolicyToken struct {
 	pulumi.CustomResourceState
 

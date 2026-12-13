@@ -8,42 +8,9 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Represents a list of Grafana Fleet Management collectors.
-//
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-// * Step-by-step guide
-//
-// Required access policy scopes:
-//
-// * fleet-management:read
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/fleetmanagement"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := fleetmanagement.GetCollectors(ctx, map[string]interface{}{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetCollectors(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetCollectorsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetCollectorsResult
@@ -56,7 +23,6 @@ func GetCollectors(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetCollec
 
 // A collection of values returned by getCollectors.
 type GetCollectorsResult struct {
-	// List of collectors
 	Collectors []GetCollectorsCollector `pulumi:"collectors"`
 }
 
@@ -80,7 +46,6 @@ func (o GetCollectorsResultOutput) ToGetCollectorsResultOutputWithContext(ctx co
 	return o
 }
 
-// List of collectors
 func (o GetCollectorsResultOutput) Collectors() GetCollectorsCollectorArrayOutput {
 	return o.ApplyT(func(v GetCollectorsResult) []GetCollectorsCollector { return v.Collectors }).(GetCollectorsCollectorArrayOutput)
 }

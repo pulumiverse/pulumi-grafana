@@ -10,43 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.K6
 {
-    /// <summary>
-    /// Manages a k6 load test.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var loadTestProject = new Grafana.K6.Project("load_test_project", new()
-    ///     {
-    ///         Name = "Terraform Load Test Project",
-    ///     });
-    /// 
-    ///     var testLoadTest = new Grafana.K6.LoadTest("test_load_test", new()
-    ///     {
-    ///         ProjectId = loadTestProject.Id,
-    ///         Name = "Terraform Test Load Test",
-    ///         Script = @"export default function() {
-    ///   console.log('Hello from k6!');
-    /// }
-    /// ",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_k6_load_test.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:k6/loadTest:LoadTest")]
     public partial class LoadTest : global::Pulumi.CustomResource
     {

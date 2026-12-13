@@ -6,43 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana playlists.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/playlist/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.Playlist("test", {
- *     items: [
- *         {
- *             order: 2,
- *             type: "dashboard_by_tag",
- *             value: "terraform",
- *         },
- *         {
- *             order: 1,
- *             type: "dashboard_by_uid",
- *             value: "cIBgcSjkk",
- *         },
- *     ],
- *     name: "My Playlist!",
- *     interval: "5m",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_playlist.name "{{ uid }}"
- * terraform import grafana_playlist.name "{{ orgID }}:{{ uid }}"
- * ```
- */
 export class Playlist extends pulumi.CustomResource {
     /**
      * Get an existing Playlist resource's state with the given name, ID, and optional extra

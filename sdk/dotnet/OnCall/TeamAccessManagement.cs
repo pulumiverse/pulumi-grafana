@@ -10,50 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// Manages the Team Access Management setting of a Grafana OnCall team.
-    /// 
-    /// Destroying this resource resets the team's setting to the OnCall default (resources visible to all users).
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/oncall/latest/set-up/manage-access/teams/)
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/teams/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var exampleTeam = new Grafana.Oss.Team("example", new()
-    ///     {
-    ///         Name = "Example team",
-    ///     });
-    /// 
-    ///     var example = Grafana.OnCall.GetTeam.Invoke(new()
-    ///     {
-    ///         Name = exampleTeam.Name,
-    ///     });
-    /// 
-    ///     // Restrict the team's OnCall resources to team members and admins
-    ///     var exampleTeamAccessManagement = new Grafana.OnCall.TeamAccessManagement("example", new()
-    ///     {
-    ///         TeamId = example.Apply(getTeamResult =&gt; getTeamResult.Id),
-    ///         IsSharingResourcesToAll = false,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_team_access_management.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/teamAccessManagement:TeamAccessManagement")]
     public partial class TeamAccessManagement : global::Pulumi.CustomResource
     {

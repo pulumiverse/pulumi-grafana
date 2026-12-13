@@ -4,40 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages cache configuration for a data source (Grafana Enterprise).
- *
- * Use this resource to enable or disable caching for a particular data source. You can also tune the TTL settings for the cache behaviour, or choose to use defaults.
- *
- * Deleting this resource will cause the cache to be disabled for the target data source.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const loki = new grafana.oss.DataSource("loki", {
- *     type: "loki",
- *     name: "loki",
- *     url: "http://localhost:3100",
- * });
- * const lokiCache = new grafana.enterprise.DataSourceCacheConfig("loki_cache", {
- *     datasourceUid: loki.uid,
- *     enabled: true,
- *     useDefaultTtl: false,
- *     ttlQueriesMs: 60000,
- *     ttlResourcesMs: 300000,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_data_source_cache_config.name "{{ datasource_uid }}"
- * terraform import grafana_data_source_cache_config.name "{{ orgID }}:{{ datasource_uid }}"
- * ```
- */
 export class DataSourceCacheConfig extends pulumi.CustomResource {
     /**
      * Get an existing DataSourceCacheConfig resource's state with the given name, ID, and optional extra
@@ -90,15 +56,15 @@ export class DataSourceCacheConfig extends pulumi.CustomResource {
      */
     declare public readonly orgId: pulumi.Output<string | undefined>;
     /**
-     * TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     declare public readonly ttlQueriesMs: pulumi.Output<number | undefined>;
     /**
-     * TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     declare public readonly ttlResourcesMs: pulumi.Output<number | undefined>;
     /**
-     * If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+     * If true, use Grafana's default TTLs instead of custom values.
      */
     declare public readonly useDefaultTtl: pulumi.Output<boolean | undefined>;
 
@@ -155,15 +121,15 @@ export interface DataSourceCacheConfigState {
      */
     orgId?: pulumi.Input<string | undefined>;
     /**
-     * TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     ttlQueriesMs?: pulumi.Input<number | undefined>;
     /**
-     * TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     ttlResourcesMs?: pulumi.Input<number | undefined>;
     /**
-     * If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+     * If true, use Grafana's default TTLs instead of custom values.
      */
     useDefaultTtl?: pulumi.Input<boolean | undefined>;
 }
@@ -185,15 +151,15 @@ export interface DataSourceCacheConfigArgs {
      */
     orgId?: pulumi.Input<string | undefined>;
     /**
-     * TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     ttlQueriesMs?: pulumi.Input<number | undefined>;
     /**
-     * TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+     * TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
      */
     ttlResourcesMs?: pulumi.Input<number | undefined>;
     /**
-     * If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+     * If true, use Grafana's default TTLs instead of custom values.
      */
     useDefaultTtl?: pulumi.Input<boolean | undefined>;
 }

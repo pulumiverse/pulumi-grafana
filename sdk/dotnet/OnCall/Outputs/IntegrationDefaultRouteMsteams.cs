@@ -15,7 +15,7 @@ namespace Pulumiverse.Grafana.OnCall.Outputs
     public sealed class IntegrationDefaultRouteMsteams
     {
         /// <summary>
-        /// Enable notification in MS teams. Defaults to `True`.
+        /// Enable notification in MS teams.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
