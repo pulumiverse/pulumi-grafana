@@ -12,75 +12,12 @@ namespace Pulumiverse.Grafana.OnCall
 {
     public static class GetSlackChannel
     {
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleSlackChannel = Grafana.OnCall.GetSlackChannel.Invoke(new()
-        ///     {
-        ///         Name = "example_slack_channel",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetSlackChannelResult> InvokeAsync(GetSlackChannelArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSlackChannelResult>("grafana:onCall/getSlackChannel:getSlackChannel", args ?? new GetSlackChannelArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleSlackChannel = Grafana.OnCall.GetSlackChannel.Invoke(new()
-        ///     {
-        ///         Name = "example_slack_channel",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetSlackChannelResult> Invoke(GetSlackChannelInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSlackChannelResult>("grafana:onCall/getSlackChannel:getSlackChannel", args ?? new GetSlackChannelInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var exampleSlackChannel = Grafana.OnCall.GetSlackChannel.Invoke(new()
-        ///     {
-        ///         Name = "example_slack_channel",
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetSlackChannelResult> Invoke(GetSlackChannelInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSlackChannelResult>("grafana:onCall/getSlackChannel:getSlackChannel", args ?? new GetSlackChannelInvokeArgs(), options.WithDefaults());
     }
@@ -88,9 +25,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetSlackChannelArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The Slack channel name.
-        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
@@ -102,9 +36,6 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetSlackChannelInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// The Slack channel name.
-        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
@@ -122,13 +53,7 @@ namespace Pulumiverse.Grafana.OnCall
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// The Slack channel name.
-        /// </summary>
         public readonly string Name;
-        /// <summary>
-        /// The Slack ID of the channel.
-        /// </summary>
         public readonly string SlackId;
 
         [OutputConstructor]

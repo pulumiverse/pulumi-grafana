@@ -6,59 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * A holiday describes time periods where a time series is expected to behave differently to normal.
- *
- * To use a holiday in a job, use its id in the `holidays` attribute of a `grafana.machineLearning.Job`:
- *
- * ### iCal Holiday
- *
- * This holiday uses an iCal file to define the holidays.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const ical = new grafana.machinelearning.Holiday("ical", {
- *     name: "My iCal holiday",
- *     description: "My Holiday",
- *     icalUrl: "https://calendar.google.com/calendar/ical/en.uk%23holiday%40group.v.calendar.google.com/public/basic.ics",
- *     icalTimezone: "Europe/London",
- * });
- * ```
- *
- * ### Custom Periods Holiday
- *
- * This holiday uses custom periods to define the holidays.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const customPeriods = new grafana.machinelearning.Holiday("custom_periods", {
- *     customPeriods: [
- *         {
- *             name: "First of January",
- *             startTime: "2023-01-01T00:00:00Z",
- *             endTime: "2023-01-02T00:00:00Z",
- *         },
- *         {
- *             name: "First of Feburary",
- *             startTime: "2023-02-01T00:00:00Z",
- *             endTime: "2023-02-02T00:00:00Z",
- *         },
- *     ],
- *     name: "My custom periods holiday",
- *     description: "My Holiday",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_machine_learning_holiday.name "{{ id }}"
- * ```
- */
 export class Holiday extends pulumi.CustomResource {
     /**
      * Get an existing Holiday resource's state with the given name, ID, and optional extra

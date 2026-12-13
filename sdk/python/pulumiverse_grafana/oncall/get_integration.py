@@ -49,49 +49,31 @@ class GetIntegrationResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The integration ID. Conflicts with `name`, `team_id` and `type`.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="inboundEmail")
     def inbound_email(self) -> _builtins.str:
-        """
-        The inbound email for the integration. Only available for integration type `inbound_email`.
-        """
         return pulumi.get(self, "inbound_email")
 
     @_builtins.property
     @pulumi.getter
     def link(self) -> _builtins.str:
-        """
-        The link for the integration.
-        """
         return pulumi.get(self, "link")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The integration name. When set, only the integration with this exact name matches.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.str:
-        """
-        The ID of the OnCall team the integration belongs to (using the `on_call_get_team` datasource). When set, only integrations of this team match. Set it to `"null"` to match only integrations that do not belong to a team.
-        """
         return pulumi.get(self, "team_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
-        """
-        The type of integration, for example `direct_paging`. When set, only integrations of this type match. A `direct_paging` lookup waits up to a minute for the integration to be created, since a team's direct paging integration can appear shortly after the team.
-        """
         return pulumi.get(self, "type")
 
 
@@ -115,31 +97,7 @@ def get_integration(id: Optional[_builtins.str] = None,
                     type: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIntegrationResult:
     """
-    Looks up an integration by ID, or by any combination of `name`, `team_id` and `type`. Exactly one integration must match.
-
-    To look up the direct paging integration of a team, set `team_id` and `type = "direct_paging"`. A team has at most one.
-
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/integrations/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    example_integration = grafana.oncall.get_integration(id="CEXAMPLEID123")
-    my_team = grafana.oncall.get_team(name="my_team")
-    # The direct paging integration of a team, without its ID.
-    my_team_direct_paging = grafana.oncall.get_integration(team_id=my_team.id,
-        type="direct_paging")
-    by_name = grafana.oncall.get_integration(name="My integration")
-    ```
-
-
-    :param _builtins.str id: The integration ID. Conflicts with `name`, `team_id` and `type`.
-    :param _builtins.str name: The integration name. When set, only the integration with this exact name matches.
-    :param _builtins.str team_id: The ID of the OnCall team the integration belongs to (using the `on_call_get_team` datasource). When set, only integrations of this team match. Set it to `"null"` to match only integrations that do not belong to a team.
-    :param _builtins.str type: The type of integration, for example `direct_paging`. When set, only integrations of this type match. A `direct_paging` lookup waits up to a minute for the integration to be created, since a team's direct paging integration can appear shortly after the team.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -162,31 +120,7 @@ def get_integration_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
                            type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIntegrationResult]:
     """
-    Looks up an integration by ID, or by any combination of `name`, `team_id` and `type`. Exactly one integration must match.
-
-    To look up the direct paging integration of a team, set `team_id` and `type = "direct_paging"`. A team has at most one.
-
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/integrations/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    example_integration = grafana.oncall.get_integration(id="CEXAMPLEID123")
-    my_team = grafana.oncall.get_team(name="my_team")
-    # The direct paging integration of a team, without its ID.
-    my_team_direct_paging = grafana.oncall.get_integration(team_id=my_team.id,
-        type="direct_paging")
-    by_name = grafana.oncall.get_integration(name="My integration")
-    ```
-
-
-    :param _builtins.str id: The integration ID. Conflicts with `name`, `team_id` and `type`.
-    :param _builtins.str name: The integration name. When set, only the integration with this exact name matches.
-    :param _builtins.str team_id: The ID of the OnCall team the integration belongs to (using the `on_call_get_team` datasource). When set, only integrations of this team match. Set it to `"null"` to match only integrations that do not belong to a team.
-    :param _builtins.str type: The type of integration, for example `direct_paging`. When set, only integrations of this type match. A `direct_paging` lookup waits up to a minute for the integration to be created, since a team's direct paging integration can appear shortly after the team.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id

@@ -11,126 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Knowledge Graph Alert Configurations through Grafana API.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assert"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Basic alert configuration with silencing
-//			_, err := assert.NewNotificationAlertsConfig(ctx, "prometheus_remote_storage_failures", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("PrometheusRemoteStorageFailures"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":   pulumi.String("PrometheusRemoteStorageFailures"),
-//					"alertgroup":  pulumi.String("prometheus.alerts"),
-//					"asserts_env": pulumi.String("prod"),
-//				},
-//				Silenced: pulumi.Bool(true),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// High severity alert with specific job and context matching
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "error_buildup_notify", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("ErrorBuildupNotify"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":               pulumi.String("ErrorBuildup"),
-//					"job":                     pulumi.String("acai"),
-//					"asserts_request_type":    pulumi.String("inbound"),
-//					"asserts_request_context": pulumi.String("/auth"),
-//				},
-//				Silenced: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Alert with additional labels and custom duration
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "payment_test_alert", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("PaymentTestAlert"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":         pulumi.String("PaymentTestAlert"),
-//					"additional_labels": pulumi.String("asserts_severity=~\"critical\""),
-//					"alertgroup":        pulumi.String("alex-k8s-integration-test.alerts"),
-//				},
-//				AlertLabels: pulumi.StringMap{
-//					"testing": pulumi.String("onetwothree"),
-//				},
-//				Duration: pulumi.String("5m"),
-//				Silenced: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Latency alert for shipping service
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "high_shipping_latency", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("high shipping latency"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":            pulumi.String("LatencyP99ErrorBuildup"),
-//					"job":                  pulumi.String("shipping"),
-//					"asserts_request_type": pulumi.String("inbound"),
-//				},
-//				Silenced: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// CPU throttling alert with warning severity
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "cpu_throttling_sustained", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("CPUThrottlingSustained"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":         pulumi.String("CPUThrottlingSustained"),
-//					"additional_labels": pulumi.String("asserts_severity=~\"warning\""),
-//				},
-//				Silenced: pulumi.Bool(true),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Ingress error rate alert
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "ingress_error", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("ingress error"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname":            pulumi.String("ErrorRatioBreach"),
-//					"job":                  pulumi.String("ingress-nginx-controller-metrics"),
-//					"asserts_request_type": pulumi.String("inbound"),
-//				},
-//				Silenced: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// MySQL Galera cluster alert
-//			_, err = assert.NewNotificationAlertsConfig(ctx, "mysql_galera_not_ready", &assert.NotificationAlertsConfigArgs{
-//				Name: pulumi.String("MySQLGaleraNotReady"),
-//				MatchLabels: pulumi.StringMap{
-//					"alertname": pulumi.String("MySQLGaleraNotReady"),
-//				},
-//				Silenced: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_asserts_notification_alerts_config.name "{{ name }}"
-// ```
 type NotificationAlertsConfig struct {
 	pulumi.CustomResourceState
 
@@ -142,7 +22,7 @@ type NotificationAlertsConfig struct {
 	MatchLabels pulumi.StringMapOutput `pulumi:"matchLabels"`
 	// The name of the alert configuration.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Whether this alert configuration is silenced. Defaults to `false`.
+	// Whether this alert configuration is silenced.
 	Silenced pulumi.BoolPtrOutput `pulumi:"silenced"`
 }
 
@@ -184,7 +64,7 @@ type notificationAlertsConfigState struct {
 	MatchLabels map[string]string `pulumi:"matchLabels"`
 	// The name of the alert configuration.
 	Name *string `pulumi:"name"`
-	// Whether this alert configuration is silenced. Defaults to `false`.
+	// Whether this alert configuration is silenced.
 	Silenced *bool `pulumi:"silenced"`
 }
 
@@ -197,7 +77,7 @@ type NotificationAlertsConfigState struct {
 	MatchLabels pulumi.StringMapInput
 	// The name of the alert configuration.
 	Name pulumi.StringPtrInput
-	// Whether this alert configuration is silenced. Defaults to `false`.
+	// Whether this alert configuration is silenced.
 	Silenced pulumi.BoolPtrInput
 }
 
@@ -220,7 +100,7 @@ type notificationAlertsConfigArgs struct {
 	MatchLabels map[string]string `pulumi:"matchLabels"`
 	// The name of the alert configuration.
 	Name *string `pulumi:"name"`
-	// Whether this alert configuration is silenced. Defaults to `false`.
+	// Whether this alert configuration is silenced.
 	Silenced *bool `pulumi:"silenced"`
 }
 
@@ -234,7 +114,7 @@ type NotificationAlertsConfigArgs struct {
 	MatchLabels pulumi.StringMapInput
 	// The name of the alert configuration.
 	Name pulumi.StringPtrInput
-	// Whether this alert configuration is silenced. Defaults to `false`.
+	// Whether this alert configuration is silenced.
 	Silenced pulumi.BoolPtrInput
 }
 
@@ -345,7 +225,7 @@ func (o NotificationAlertsConfigOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *NotificationAlertsConfig) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Whether this alert configuration is silenced. Defaults to `false`.
+// Whether this alert configuration is silenced.
 func (o NotificationAlertsConfigOutput) Silenced() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NotificationAlertsConfig) pulumi.BoolPtrOutput { return v.Silenced }).(pulumi.BoolPtrOutput)
 }

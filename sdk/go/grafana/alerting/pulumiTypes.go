@@ -18,9 +18,9 @@ type ContactPointAlertmanager struct {
 	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
 	// The username component of the basic auth credentials to use.
 	BasicAuthUser *string `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid *string `pulumi:"uid"`
@@ -44,9 +44,9 @@ type ContactPointAlertmanagerArgs struct {
 	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
 	// The username component of the basic auth credentials to use.
 	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
@@ -115,12 +115,12 @@ func (o ContactPointAlertmanagerOutput) BasicAuthUser() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointAlertmanager) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointAlertmanagerOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointAlertmanager) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointAlertmanagerOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointAlertmanager) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -156,13 +156,13 @@ func (o ContactPointAlertmanagerArrayOutput) Index(i pulumi.IntInput) ContactPoi
 }
 
 type ContactPointDingding struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The templated content of the message.
 	Message *string `pulumi:"message"`
 	// The format of message to send - either 'link' or 'actionCard'
 	MessageType *string `pulumi:"messageType"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated title of the message.
 	Title *string `pulumi:"title"`
@@ -184,13 +184,13 @@ type ContactPointDingdingInput interface {
 }
 
 type ContactPointDingdingArgs struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The templated content of the message.
 	Message pulumi.StringPtrInput `pulumi:"message"`
 	// The format of message to send - either 'link' or 'actionCard'
 	MessageType pulumi.StringPtrInput `pulumi:"messageType"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -251,7 +251,7 @@ func (o ContactPointDingdingOutput) ToContactPointDingdingOutputWithContext(ctx 
 	return o
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointDingdingOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointDingding) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -266,7 +266,7 @@ func (o ContactPointDingdingOutput) MessageType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointDingding) *string { return v.MessageType }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointDingdingOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointDingding) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -307,13 +307,13 @@ func (o ContactPointDingdingArrayOutput) Index(i pulumi.IntInput) ContactPointDi
 }
 
 type ContactPointDiscord struct {
-	// The URL of a custom avatar image to use. Defaults to ``.
+	// The URL of a custom avatar image to use.
 	AvatarUrl *string `pulumi:"avatarUrl"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
-	// The templated content of the message. Defaults to ``.
+	// The templated content of the message.
 	Message *string `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated content of the title.
 	Title *string `pulumi:"title"`
@@ -321,7 +321,7 @@ type ContactPointDiscord struct {
 	Uid *string `pulumi:"uid"`
 	// The discord webhook URL.
 	Url string `pulumi:"url"`
-	// Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+	// Whether to use the bot account's plain username instead of "Grafana."
 	UseDiscordUsername *bool `pulumi:"useDiscordUsername"`
 }
 
@@ -337,13 +337,13 @@ type ContactPointDiscordInput interface {
 }
 
 type ContactPointDiscordArgs struct {
-	// The URL of a custom avatar image to use. Defaults to ``.
+	// The URL of a custom avatar image to use.
 	AvatarUrl pulumi.StringPtrInput `pulumi:"avatarUrl"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
-	// The templated content of the message. Defaults to ``.
+	// The templated content of the message.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated content of the title.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -351,7 +351,7 @@ type ContactPointDiscordArgs struct {
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
 	// The discord webhook URL.
 	Url pulumi.StringInput `pulumi:"url"`
-	// Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+	// Whether to use the bot account's plain username instead of "Grafana."
 	UseDiscordUsername pulumi.BoolPtrInput `pulumi:"useDiscordUsername"`
 }
 
@@ -406,22 +406,22 @@ func (o ContactPointDiscordOutput) ToContactPointDiscordOutputWithContext(ctx co
 	return o
 }
 
-// The URL of a custom avatar image to use. Defaults to “.
+// The URL of a custom avatar image to use.
 func (o ContactPointDiscordOutput) AvatarUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointDiscord) *string { return v.AvatarUrl }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointDiscordOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointDiscord) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
 
-// The templated content of the message. Defaults to “.
+// The templated content of the message.
 func (o ContactPointDiscordOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointDiscord) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointDiscordOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointDiscord) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -441,7 +441,7 @@ func (o ContactPointDiscordOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactPointDiscord) string { return v.Url }).(pulumi.StringOutput)
 }
 
-// Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+// Whether to use the bot account's plain username instead of "Grafana."
 func (o ContactPointDiscordOutput) UseDiscordUsername() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointDiscord) *bool { return v.UseDiscordUsername }).(pulumi.BoolPtrOutput)
 }
@@ -469,15 +469,15 @@ func (o ContactPointDiscordArrayOutput) Index(i pulumi.IntInput) ContactPointDis
 type ContactPointEmail struct {
 	// The addresses to send emails to.
 	Addresses []string `pulumi:"addresses"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
-	// The templated content of the email. Defaults to ``.
+	// The templated content of the email.
 	Message *string `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
-	// Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+	// Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
 	SingleEmail *bool `pulumi:"singleEmail"`
-	// The templated subject line of the email. Defaults to ``.
+	// The templated subject line of the email.
 	Subject *string `pulumi:"subject"`
 	// The UID of the contact point.
 	Uid *string `pulumi:"uid"`
@@ -497,15 +497,15 @@ type ContactPointEmailInput interface {
 type ContactPointEmailArgs struct {
 	// The addresses to send emails to.
 	Addresses pulumi.StringArrayInput `pulumi:"addresses"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
-	// The templated content of the email. Defaults to ``.
+	// The templated content of the email.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
-	// Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+	// Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
 	SingleEmail pulumi.BoolPtrInput `pulumi:"singleEmail"`
-	// The templated subject line of the email. Defaults to ``.
+	// The templated subject line of the email.
 	Subject pulumi.StringPtrInput `pulumi:"subject"`
 	// The UID of the contact point.
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
@@ -567,27 +567,27 @@ func (o ContactPointEmailOutput) Addresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ContactPointEmail) []string { return v.Addresses }).(pulumi.StringArrayOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointEmailOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointEmail) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
 
-// The templated content of the email. Defaults to “.
+// The templated content of the email.
 func (o ContactPointEmailOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointEmail) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointEmailOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointEmail) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
 
-// Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+// Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
 func (o ContactPointEmailOutput) SingleEmail() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointEmail) *bool { return v.SingleEmail }).(pulumi.BoolPtrOutput)
 }
 
-// The templated subject line of the email. Defaults to “.
+// The templated subject line of the email.
 func (o ContactPointEmailOutput) Subject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointEmail) *string { return v.Subject }).(pulumi.StringPtrOutput)
 }
@@ -618,15 +618,15 @@ func (o ContactPointEmailArrayOutput) Index(i pulumi.IntInput) ContactPointEmail
 }
 
 type ContactPointGooglechat struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Whether to hide the Open URL button in the message. This feature requires Grafana 12.4.0 or later.
 	HideOpenButton *bool `pulumi:"hideOpenButton"`
-	// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+	// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
 	HideVersionInfo *bool `pulumi:"hideVersionInfo"`
 	// The templated content of the message.
 	Message *string `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated content of the title.
 	Title *string `pulumi:"title"`
@@ -648,15 +648,15 @@ type ContactPointGooglechatInput interface {
 }
 
 type ContactPointGooglechatArgs struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Whether to hide the Open URL button in the message. This feature requires Grafana 12.4.0 or later.
 	HideOpenButton pulumi.BoolPtrInput `pulumi:"hideOpenButton"`
-	// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+	// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
 	HideVersionInfo pulumi.BoolPtrInput `pulumi:"hideVersionInfo"`
 	// The templated content of the message.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated content of the title.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -717,7 +717,7 @@ func (o ContactPointGooglechatOutput) ToContactPointGooglechatOutputWithContext(
 	return o
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointGooglechatOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointGooglechat) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -727,7 +727,7 @@ func (o ContactPointGooglechatOutput) HideOpenButton() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointGooglechat) *bool { return v.HideOpenButton }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
 func (o ContactPointGooglechatOutput) HideVersionInfo() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointGooglechat) *bool { return v.HideVersionInfo }).(pulumi.BoolPtrOutput)
 }
@@ -737,7 +737,7 @@ func (o ContactPointGooglechatOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointGooglechat) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointGooglechatOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointGooglechat) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -786,7 +786,7 @@ type ContactPointJira struct {
 	DedupKeyField *string `pulumi:"dedupKeyField"`
 	// The templated description of the Jira issue. Maximum length is 32767 characters.
 	Description *string `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Custom Jira issue fields.
 	Fields map[string]string `pulumi:"fields"`
@@ -806,7 +806,7 @@ type ContactPointJira struct {
 	ReopenTransition *string `pulumi:"reopenTransition"`
 	// The name of the workflow transition to resolve an issue.
 	ResolveTransition *string `pulumi:"resolveTransition"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated summary of the Jira issue. Maximum length is 255 characters.
 	Summary *string `pulumi:"summary"`
@@ -838,7 +838,7 @@ type ContactPointJiraArgs struct {
 	DedupKeyField pulumi.StringPtrInput `pulumi:"dedupKeyField"`
 	// The templated description of the Jira issue. Maximum length is 32767 characters.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Custom Jira issue fields.
 	Fields pulumi.StringMapInput `pulumi:"fields"`
@@ -858,7 +858,7 @@ type ContactPointJiraArgs struct {
 	ReopenTransition pulumi.StringPtrInput `pulumi:"reopenTransition"`
 	// The name of the workflow transition to resolve an issue.
 	ResolveTransition pulumi.StringPtrInput `pulumi:"resolveTransition"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated summary of the Jira issue. Maximum length is 255 characters.
 	Summary pulumi.StringPtrInput `pulumi:"summary"`
@@ -941,7 +941,7 @@ func (o ContactPointJiraOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointJira) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointJiraOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointJira) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -991,7 +991,7 @@ func (o ContactPointJiraOutput) ResolveTransition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointJira) *string { return v.ResolveTransition }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointJiraOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointJira) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -1037,7 +1037,7 @@ func (o ContactPointJiraArrayOutput) Index(i pulumi.IntInput) ContactPointJiraOu
 }
 
 type ContactPointKafka struct {
-	// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+	// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
 	ApiVersion *string `pulumi:"apiVersion"`
 	// The Id of cluster to use when contacting the Kafka REST Server. Required apiVersion to be 'v3'
 	ClusterId *string `pulumi:"clusterId"`
@@ -1045,13 +1045,13 @@ type ContactPointKafka struct {
 	Description *string `pulumi:"description"`
 	// The templated details to include with the message.
 	Details *string `pulumi:"details"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The password to use when making a call to the Kafka REST Proxy
 	Password *string `pulumi:"password"`
 	// The URL of the Kafka REST proxy to send requests to.
 	RestProxyUrl string `pulumi:"restProxyUrl"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The name of the Kafka topic to publish to.
 	Topic string `pulumi:"topic"`
@@ -1073,7 +1073,7 @@ type ContactPointKafkaInput interface {
 }
 
 type ContactPointKafkaArgs struct {
-	// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+	// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
 	ApiVersion pulumi.StringPtrInput `pulumi:"apiVersion"`
 	// The Id of cluster to use when contacting the Kafka REST Server. Required apiVersion to be 'v3'
 	ClusterId pulumi.StringPtrInput `pulumi:"clusterId"`
@@ -1081,13 +1081,13 @@ type ContactPointKafkaArgs struct {
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// The templated details to include with the message.
 	Details pulumi.StringPtrInput `pulumi:"details"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The password to use when making a call to the Kafka REST Proxy
 	Password pulumi.StringPtrInput `pulumi:"password"`
 	// The URL of the Kafka REST proxy to send requests to.
 	RestProxyUrl pulumi.StringInput `pulumi:"restProxyUrl"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The name of the Kafka topic to publish to.
 	Topic pulumi.StringInput `pulumi:"topic"`
@@ -1148,7 +1148,7 @@ func (o ContactPointKafkaOutput) ToContactPointKafkaOutputWithContext(ctx contex
 	return o
 }
 
-// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
 func (o ContactPointKafkaOutput) ApiVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointKafka) *string { return v.ApiVersion }).(pulumi.StringPtrOutput)
 }
@@ -1168,7 +1168,7 @@ func (o ContactPointKafkaOutput) Details() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointKafka) *string { return v.Details }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointKafkaOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointKafka) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -1183,7 +1183,7 @@ func (o ContactPointKafkaOutput) RestProxyUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactPointKafka) string { return v.RestProxyUrl }).(pulumi.StringOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointKafkaOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointKafka) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -1226,9 +1226,9 @@ func (o ContactPointKafkaArrayOutput) Index(i pulumi.IntInput) ContactPointKafka
 type ContactPointLine struct {
 	// The templated description of the message.
 	Description *string `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated title of the message.
 	Title *string `pulumi:"title"`
@@ -1252,9 +1252,9 @@ type ContactPointLineInput interface {
 type ContactPointLineArgs struct {
 	// The templated description of the message.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -1320,12 +1320,12 @@ func (o ContactPointLineOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointLine) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointLineOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointLine) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointLineOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointLine) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -1374,7 +1374,7 @@ type ContactPointOncall struct {
 	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
 	// The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
 	BasicAuthUser *string `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The HTTP method to use in the request. Defaults to `POST`.
 	HttpMethod *string `pulumi:"httpMethod"`
@@ -1382,7 +1382,7 @@ type ContactPointOncall struct {
 	MaxAlerts *int `pulumi:"maxAlerts"`
 	// Custom message. You can use template variables.
 	Message *string `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// Templated title of the message.
 	Title *string `pulumi:"title"`
@@ -1412,7 +1412,7 @@ type ContactPointOncallArgs struct {
 	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
 	// The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
 	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The HTTP method to use in the request. Defaults to `POST`.
 	HttpMethod pulumi.StringPtrInput `pulumi:"httpMethod"`
@@ -1420,7 +1420,7 @@ type ContactPointOncallArgs struct {
 	MaxAlerts pulumi.IntPtrInput `pulumi:"maxAlerts"`
 	// Custom message. You can use template variables.
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// Templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -1501,7 +1501,7 @@ func (o ContactPointOncallOutput) BasicAuthUser() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointOncall) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointOncallOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointOncall) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -1521,7 +1521,7 @@ func (o ContactPointOncallOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointOncall) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointOncallOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointOncall) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -1568,7 +1568,7 @@ type ContactPointOpsgeny struct {
 	AutoClose *bool `pulumi:"autoClose"`
 	// A templated high-level description to use for the alert.
 	Description *string `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The templated content of the message.
 	Message *string `pulumi:"message"`
@@ -1578,7 +1578,7 @@ type ContactPointOpsgeny struct {
 	Responders []ContactPointOpsgenyResponder `pulumi:"responders"`
 	// Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
 	SendTagsAs *string `pulumi:"sendTagsAs"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid *string `pulumi:"uid"`
@@ -1604,7 +1604,7 @@ type ContactPointOpsgenyArgs struct {
 	AutoClose pulumi.BoolPtrInput `pulumi:"autoClose"`
 	// A templated high-level description to use for the alert.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The templated content of the message.
 	Message pulumi.StringPtrInput `pulumi:"message"`
@@ -1614,7 +1614,7 @@ type ContactPointOpsgenyArgs struct {
 	Responders ContactPointOpsgenyResponderArrayInput `pulumi:"responders"`
 	// Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
 	SendTagsAs pulumi.StringPtrInput `pulumi:"sendTagsAs"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
@@ -1688,7 +1688,7 @@ func (o ContactPointOpsgenyOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointOpsgeny) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointOpsgenyOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointOpsgeny) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -1713,7 +1713,7 @@ func (o ContactPointOpsgenyOutput) SendTagsAs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointOpsgeny) *string { return v.SendTagsAs }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointOpsgenyOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointOpsgeny) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -1883,13 +1883,13 @@ type ContactPointPagerduty struct {
 	Component *string `pulumi:"component"`
 	// A set of arbitrary key/value pairs that provide further detail about the incident.
 	Details map[string]string `pulumi:"details"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The group to which the provided component belongs to.
 	Group *string `pulumi:"group"`
 	// The PagerDuty API key.
 	IntegrationKey string `pulumi:"integrationKey"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The PagerDuty event severity level. Default is `critical`.
 	Severity *string `pulumi:"severity"`
@@ -1925,13 +1925,13 @@ type ContactPointPagerdutyArgs struct {
 	Component pulumi.StringPtrInput `pulumi:"component"`
 	// A set of arbitrary key/value pairs that provide further detail about the incident.
 	Details pulumi.StringMapInput `pulumi:"details"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The group to which the provided component belongs to.
 	Group pulumi.StringPtrInput `pulumi:"group"`
 	// The PagerDuty API key.
 	IntegrationKey pulumi.StringInput `pulumi:"integrationKey"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The PagerDuty event severity level. Default is `critical`.
 	Severity pulumi.StringPtrInput `pulumi:"severity"`
@@ -2021,7 +2021,7 @@ func (o ContactPointPagerdutyOutput) Details() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointPagerduty) map[string]string { return v.Details }).(pulumi.StringMapOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointPagerdutyOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointPagerduty) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -2036,7 +2036,7 @@ func (o ContactPointPagerdutyOutput) IntegrationKey() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactPointPagerduty) string { return v.IntegrationKey }).(pulumi.StringOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointPagerdutyOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointPagerduty) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -2091,7 +2091,7 @@ type ContactPointPushover struct {
 	ApiToken string `pulumi:"apiToken"`
 	// Comma-separated list of devices to which the event is associated.
 	Device *string `pulumi:"device"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// How many seconds for which the notification will continue to be retried by Pushover.
 	Expire *int `pulumi:"expire"`
@@ -2105,7 +2105,7 @@ type ContactPointPushover struct {
 	Priority *int `pulumi:"priority"`
 	// How often, in seconds, the Pushover servers will send the same notification to the user.
 	Retry *int `pulumi:"retry"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The sound associated with the notification.
 	Sound *string `pulumi:"sound"`
@@ -2135,7 +2135,7 @@ type ContactPointPushoverArgs struct {
 	ApiToken pulumi.StringInput `pulumi:"apiToken"`
 	// Comma-separated list of devices to which the event is associated.
 	Device pulumi.StringPtrInput `pulumi:"device"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// How many seconds for which the notification will continue to be retried by Pushover.
 	Expire pulumi.IntPtrInput `pulumi:"expire"`
@@ -2149,7 +2149,7 @@ type ContactPointPushoverArgs struct {
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
 	// How often, in seconds, the Pushover servers will send the same notification to the user.
 	Retry pulumi.IntPtrInput `pulumi:"retry"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The sound associated with the notification.
 	Sound pulumi.StringPtrInput `pulumi:"sound"`
@@ -2224,7 +2224,7 @@ func (o ContactPointPushoverOutput) Device() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointPushover) *string { return v.Device }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointPushoverOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointPushover) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -2259,7 +2259,7 @@ func (o ContactPointPushoverOutput) Retry() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ContactPointPushover) *int { return v.Retry }).(pulumi.IntPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointPushoverOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointPushover) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -2314,7 +2314,7 @@ type ContactPointSensugo struct {
 	ApiKey string `pulumi:"apiKey"`
 	// The SensuGo check to which the event should be routed.
 	Check *string `pulumi:"check"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The entity being monitored.
 	Entity *string `pulumi:"entity"`
@@ -2324,7 +2324,7 @@ type ContactPointSensugo struct {
 	Message *string `pulumi:"message"`
 	// The namespace in which the check resides.
 	Namespace *string `pulumi:"namespace"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid *string `pulumi:"uid"`
@@ -2348,7 +2348,7 @@ type ContactPointSensugoArgs struct {
 	ApiKey pulumi.StringInput `pulumi:"apiKey"`
 	// The SensuGo check to which the event should be routed.
 	Check pulumi.StringPtrInput `pulumi:"check"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The entity being monitored.
 	Entity pulumi.StringPtrInput `pulumi:"entity"`
@@ -2358,7 +2358,7 @@ type ContactPointSensugoArgs struct {
 	Message pulumi.StringPtrInput `pulumi:"message"`
 	// The namespace in which the check resides.
 	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The UID of the contact point.
 	Uid pulumi.StringPtrInput `pulumi:"uid"`
@@ -2427,7 +2427,7 @@ func (o ContactPointSensugoOutput) Check() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSensugo) *string { return v.Check }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointSensugoOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointSensugo) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -2452,7 +2452,7 @@ func (o ContactPointSensugoOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSensugo) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointSensugoOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointSensugo) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -2490,7 +2490,7 @@ func (o ContactPointSensugoArrayOutput) Index(i pulumi.IntInput) ContactPointSen
 type ContactPointSlack struct {
 	// Templated color of the slack message.
 	Color *string `pulumi:"color"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Use this to override the Slack API endpoint URL to send requests to.
 	EndpointUrl *string `pulumi:"endpointUrl"`
@@ -2506,7 +2506,7 @@ type ContactPointSlack struct {
 	MentionUsers *string `pulumi:"mentionUsers"`
 	// Channel, private group, or IM channel (can be an encoded ID or a name) to send messages to.
 	Recipient *string `pulumi:"recipient"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// Templated content of the message.
 	Text *string `pulumi:"text"`
@@ -2536,7 +2536,7 @@ type ContactPointSlackInput interface {
 type ContactPointSlackArgs struct {
 	// Templated color of the slack message.
 	Color pulumi.StringPtrInput `pulumi:"color"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Use this to override the Slack API endpoint URL to send requests to.
 	EndpointUrl pulumi.StringPtrInput `pulumi:"endpointUrl"`
@@ -2552,7 +2552,7 @@ type ContactPointSlackArgs struct {
 	MentionUsers pulumi.StringPtrInput `pulumi:"mentionUsers"`
 	// Channel, private group, or IM channel (can be an encoded ID or a name) to send messages to.
 	Recipient pulumi.StringPtrInput `pulumi:"recipient"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// Templated content of the message.
 	Text pulumi.StringPtrInput `pulumi:"text"`
@@ -2624,7 +2624,7 @@ func (o ContactPointSlackOutput) Color() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSlack) *string { return v.Color }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointSlackOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointSlack) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -2664,7 +2664,7 @@ func (o ContactPointSlackOutput) Recipient() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSlack) *string { return v.Recipient }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointSlackOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointSlack) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -2724,18 +2724,18 @@ type ContactPointSn struct {
 	AccessKey *string `pulumi:"accessKey"`
 	// The Amazon Resource Name (ARN) of the role to assume to send notifications to Amazon SNS.
 	AssumeRoleArn *string `pulumi:"assumeRoleArn"`
-	// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+	// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
 	AuthProvider *string `pulumi:"authProvider"`
 	Body         *string `pulumi:"body"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The external ID to use when assuming the role.
 	ExternalId *string `pulumi:"externalId"`
-	// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+	// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
 	MessageFormat *string `pulumi:"messageFormat"`
 	// AWS secret access key used to authenticate with Amazon SNS.
 	SecretKey *string `pulumi:"secretKey"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	Subject  *string           `pulumi:"subject"`
 	// The Amazon SNS topic to send notifications to.
@@ -2760,18 +2760,18 @@ type ContactPointSnArgs struct {
 	AccessKey pulumi.StringPtrInput `pulumi:"accessKey"`
 	// The Amazon Resource Name (ARN) of the role to assume to send notifications to Amazon SNS.
 	AssumeRoleArn pulumi.StringPtrInput `pulumi:"assumeRoleArn"`
-	// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+	// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
 	AuthProvider pulumi.StringPtrInput `pulumi:"authProvider"`
 	Body         pulumi.StringPtrInput `pulumi:"body"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The external ID to use when assuming the role.
 	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
-	// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+	// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
 	MessageFormat pulumi.StringPtrInput `pulumi:"messageFormat"`
 	// AWS secret access key used to authenticate with Amazon SNS.
 	SecretKey pulumi.StringPtrInput `pulumi:"secretKey"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	Subject  pulumi.StringPtrInput `pulumi:"subject"`
 	// The Amazon SNS topic to send notifications to.
@@ -2841,7 +2841,7 @@ func (o ContactPointSnOutput) AssumeRoleArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.AssumeRoleArn }).(pulumi.StringPtrOutput)
 }
 
-// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+// The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
 func (o ContactPointSnOutput) AuthProvider() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.AuthProvider }).(pulumi.StringPtrOutput)
 }
@@ -2850,7 +2850,7 @@ func (o ContactPointSnOutput) Body() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.Body }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointSnOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -2860,7 +2860,7 @@ func (o ContactPointSnOutput) ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
 }
 
-// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+// The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
 func (o ContactPointSnOutput) MessageFormat() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.MessageFormat }).(pulumi.StringPtrOutput)
 }
@@ -2870,7 +2870,7 @@ func (o ContactPointSnOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointSn) *string { return v.SecretKey }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointSnOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointSn) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -2910,13 +2910,13 @@ func (o ContactPointSnArrayOutput) Index(i pulumi.IntInput) ContactPointSnOutput
 }
 
 type ContactPointTeam struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The templated message content to send.
 	Message *string `pulumi:"message"`
 	// The templated subtitle for each message section.
 	SectionTitle *string `pulumi:"sectionTitle"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated title of the message.
 	Title *string `pulumi:"title"`
@@ -2938,13 +2938,13 @@ type ContactPointTeamInput interface {
 }
 
 type ContactPointTeamArgs struct {
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The templated message content to send.
 	Message pulumi.StringPtrInput `pulumi:"message"`
 	// The templated subtitle for each message section.
 	SectionTitle pulumi.StringPtrInput `pulumi:"sectionTitle"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -3005,7 +3005,7 @@ func (o ContactPointTeamOutput) ToContactPointTeamOutputWithContext(ctx context.
 	return o
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointTeamOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointTeam) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3020,7 +3020,7 @@ func (o ContactPointTeamOutput) SectionTitle() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointTeam) *string { return v.SectionTitle }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointTeamOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointTeam) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -3065,7 +3065,7 @@ type ContactPointTelegram struct {
 	ChatId string `pulumi:"chatId"`
 	// When set users will receive a notification with no sound.
 	DisableNotifications *bool `pulumi:"disableNotifications"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// When set it disables link previews for links in the message.
 	DisableWebPagePreview *bool `pulumi:"disableWebPagePreview"`
@@ -3077,7 +3077,7 @@ type ContactPointTelegram struct {
 	ParseMode *string `pulumi:"parseMode"`
 	// When set it protects the contents of the message from forwarding and saving.
 	ProtectContent *bool `pulumi:"protectContent"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The Telegram bot token.
 	Token string `pulumi:"token"`
@@ -3101,7 +3101,7 @@ type ContactPointTelegramArgs struct {
 	ChatId pulumi.StringInput `pulumi:"chatId"`
 	// When set users will receive a notification with no sound.
 	DisableNotifications pulumi.BoolPtrInput `pulumi:"disableNotifications"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// When set it disables link previews for links in the message.
 	DisableWebPagePreview pulumi.BoolPtrInput `pulumi:"disableWebPagePreview"`
@@ -3113,7 +3113,7 @@ type ContactPointTelegramArgs struct {
 	ParseMode pulumi.StringPtrInput `pulumi:"parseMode"`
 	// When set it protects the contents of the message from forwarding and saving.
 	ProtectContent pulumi.BoolPtrInput `pulumi:"protectContent"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The Telegram bot token.
 	Token pulumi.StringInput `pulumi:"token"`
@@ -3182,7 +3182,7 @@ func (o ContactPointTelegramOutput) DisableNotifications() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v ContactPointTelegram) *bool { return v.DisableNotifications }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointTelegramOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointTelegram) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3212,7 +3212,7 @@ func (o ContactPointTelegramOutput) ProtectContent() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointTelegram) *bool { return v.ProtectContent }).(pulumi.BoolPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointTelegramOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointTelegram) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -3252,13 +3252,13 @@ type ContactPointThreema struct {
 	ApiSecret string `pulumi:"apiSecret"`
 	// The templated description of the message.
 	Description *string `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The Threema gateway ID.
 	GatewayId string `pulumi:"gatewayId"`
 	// The ID of the recipient of the message.
 	RecipientId string `pulumi:"recipientId"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated title of the message.
 	Title *string `pulumi:"title"`
@@ -3282,13 +3282,13 @@ type ContactPointThreemaArgs struct {
 	ApiSecret pulumi.StringInput `pulumi:"apiSecret"`
 	// The templated description of the message.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The Threema gateway ID.
 	GatewayId pulumi.StringInput `pulumi:"gatewayId"`
 	// The ID of the recipient of the message.
 	RecipientId pulumi.StringInput `pulumi:"recipientId"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -3357,7 +3357,7 @@ func (o ContactPointThreemaOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointThreema) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointThreemaOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointThreema) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3372,7 +3372,7 @@ func (o ContactPointThreemaOutput) RecipientId() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactPointThreema) string { return v.RecipientId }).(pulumi.StringOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointThreemaOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointThreema) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -3410,11 +3410,11 @@ func (o ContactPointThreemaArrayOutput) Index(i pulumi.IntInput) ContactPointThr
 type ContactPointVictorop struct {
 	// Templated description of the message.
 	Description *string `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The VictorOps alert state - typically either `CRITICAL` or `RECOVERY`.
 	MessageType *string `pulumi:"messageType"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// Templated title to display.
 	Title *string `pulumi:"title"`
@@ -3438,11 +3438,11 @@ type ContactPointVictoropInput interface {
 type ContactPointVictoropArgs struct {
 	// Templated description of the message.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The VictorOps alert state - typically either `CRITICAL` or `RECOVERY`.
 	MessageType pulumi.StringPtrInput `pulumi:"messageType"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// Templated title to display.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -3508,7 +3508,7 @@ func (o ContactPointVictoropOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointVictorop) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointVictoropOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointVictorop) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3518,7 +3518,7 @@ func (o ContactPointVictoropOutput) MessageType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointVictorop) *string { return v.MessageType }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointVictoropOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointVictorop) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -3561,13 +3561,13 @@ func (o ContactPointVictoropArrayOutput) Index(i pulumi.IntInput) ContactPointVi
 type ContactPointWebex struct {
 	// The URL to send webhook requests to.
 	ApiUrl *string `pulumi:"apiUrl"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The templated title of the message to send.
 	Message *string `pulumi:"message"`
 	// ID of the Webex Teams room where to send the messages.
 	RoomId string `pulumi:"roomId"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The bearer token used to authorize the client.
 	Token string `pulumi:"token"`
@@ -3589,13 +3589,13 @@ type ContactPointWebexInput interface {
 type ContactPointWebexArgs struct {
 	// The URL to send webhook requests to.
 	ApiUrl pulumi.StringPtrInput `pulumi:"apiUrl"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The templated title of the message to send.
 	Message pulumi.StringPtrInput `pulumi:"message"`
 	// ID of the Webex Teams room where to send the messages.
 	RoomId pulumi.StringInput `pulumi:"roomId"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The bearer token used to authorize the client.
 	Token pulumi.StringInput `pulumi:"token"`
@@ -3659,7 +3659,7 @@ func (o ContactPointWebexOutput) ApiUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointWebex) *string { return v.ApiUrl }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointWebexOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointWebex) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3674,7 +3674,7 @@ func (o ContactPointWebexOutput) RoomId() pulumi.StringOutput {
 	return o.ApplyT(func(v ContactPointWebex) string { return v.RoomId }).(pulumi.StringOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointWebexOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointWebex) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -3718,7 +3718,7 @@ type ContactPointWebhook struct {
 	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
 	// The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
 	BasicAuthUser *string `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Custom headers to attach to the request.
 	Headers map[string]string `pulumi:"headers"`
@@ -3734,7 +3734,7 @@ type ContactPointWebhook struct {
 	Message *string `pulumi:"message"`
 	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
 	Payload *ContactPointWebhookPayload `pulumi:"payload"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// Templated title of the message.
 	Title *string `pulumi:"title"`
@@ -3766,7 +3766,7 @@ type ContactPointWebhookArgs struct {
 	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
 	// The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
 	BasicAuthUser pulumi.StringPtrInput `pulumi:"basicAuthUser"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Custom headers to attach to the request.
 	Headers pulumi.StringMapInput `pulumi:"headers"`
@@ -3782,7 +3782,7 @@ type ContactPointWebhookArgs struct {
 	Message pulumi.StringPtrInput `pulumi:"message"`
 	// Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
 	Payload ContactPointWebhookPayloadPtrInput `pulumi:"payload"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// Templated title of the message.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -3865,7 +3865,7 @@ func (o ContactPointWebhookOutput) BasicAuthUser() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointWebhook) *string { return v.BasicAuthUser }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointWebhookOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointWebhook) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -3905,7 +3905,7 @@ func (o ContactPointWebhookOutput) Payload() ContactPointWebhookPayloadPtrOutput
 	return o.ApplyT(func(v ContactPointWebhook) *ContactPointWebhookPayload { return v.Payload }).(ContactPointWebhookPayloadPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointWebhookOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointWebhook) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -4522,7 +4522,7 @@ type ContactPointWebhookHttpConfigOauth2ProxyConfig struct {
 	NoProxy *string `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader map[string]string `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment *bool `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl *string `pulumi:"proxyUrl"`
@@ -4544,7 +4544,7 @@ type ContactPointWebhookHttpConfigOauth2ProxyConfigArgs struct {
 	NoProxy pulumi.StringPtrInput `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader pulumi.StringMapInput `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment pulumi.BoolPtrInput `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl pulumi.StringPtrInput `pulumi:"proxyUrl"`
@@ -4637,7 +4637,7 @@ func (o ContactPointWebhookHttpConfigOauth2ProxyConfigOutput) ProxyConnectHeader
 	return o.ApplyT(func(v ContactPointWebhookHttpConfigOauth2ProxyConfig) map[string]string { return v.ProxyConnectHeader }).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 func (o ContactPointWebhookHttpConfigOauth2ProxyConfigOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointWebhookHttpConfigOauth2ProxyConfig) *bool { return v.ProxyFromEnvironment }).(pulumi.BoolPtrOutput)
 }
@@ -4691,7 +4691,7 @@ func (o ContactPointWebhookHttpConfigOauth2ProxyConfigPtrOutput) ProxyConnectHea
 	}).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
 func (o ContactPointWebhookHttpConfigOauth2ProxyConfigPtrOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ContactPointWebhookHttpConfigOauth2ProxyConfig) *bool {
 		if v == nil {
@@ -4718,7 +4718,7 @@ type ContactPointWebhookHttpConfigOauth2TlsConfig struct {
 	ClientCertificate *string `pulumi:"clientCertificate"`
 	// Client key in PEM format to use when connecting to the server.
 	ClientKey *string `pulumi:"clientKey"`
-	// Do not verify the server's certificate chain and host name. Defaults to `false`.
+	// Do not verify the server's certificate chain and host name.
 	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
 }
 
@@ -4740,7 +4740,7 @@ type ContactPointWebhookHttpConfigOauth2TlsConfigArgs struct {
 	ClientCertificate pulumi.StringPtrInput `pulumi:"clientCertificate"`
 	// Client key in PEM format to use when connecting to the server.
 	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
-	// Do not verify the server's certificate chain and host name. Defaults to `false`.
+	// Do not verify the server's certificate chain and host name.
 	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
 }
 
@@ -4836,7 +4836,7 @@ func (o ContactPointWebhookHttpConfigOauth2TlsConfigOutput) ClientKey() pulumi.S
 	return o.ApplyT(func(v ContactPointWebhookHttpConfigOauth2TlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
 }
 
-// Do not verify the server's certificate chain and host name. Defaults to `false`.
+// Do not verify the server's certificate chain and host name.
 func (o ContactPointWebhookHttpConfigOauth2TlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointWebhookHttpConfigOauth2TlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
 }
@@ -4895,7 +4895,7 @@ func (o ContactPointWebhookHttpConfigOauth2TlsConfigPtrOutput) ClientKey() pulum
 	}).(pulumi.StringPtrOutput)
 }
 
-// Do not verify the server's certificate chain and host name. Defaults to `false`.
+// Do not verify the server's certificate chain and host name.
 func (o ContactPointWebhookHttpConfigOauth2TlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ContactPointWebhookHttpConfigOauth2TlsConfig) *bool {
 		if v == nil {
@@ -5066,7 +5066,7 @@ type ContactPointWecom struct {
 	AgentId *string `pulumi:"agentId"`
 	// Corp ID used to get token when using APIAPP.
 	CorpId *string `pulumi:"corpId"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// The templated content of the message to send.
 	Message *string `pulumi:"message"`
@@ -5074,7 +5074,7 @@ type ContactPointWecom struct {
 	MsgType *string `pulumi:"msgType"`
 	// The secret key required to obtain access token when using APIAPP. See https://work.weixin.qq.com/wework_admin/frame#apps to create APIAPP.
 	Secret *string `pulumi:"secret"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings map[string]string `pulumi:"settings"`
 	// The templated title of the message to send.
 	Title *string `pulumi:"title"`
@@ -5102,7 +5102,7 @@ type ContactPointWecomArgs struct {
 	AgentId pulumi.StringPtrInput `pulumi:"agentId"`
 	// Corp ID used to get token when using APIAPP.
 	CorpId pulumi.StringPtrInput `pulumi:"corpId"`
-	// Whether to disable sending resolve messages. Defaults to `false`.
+	// Whether to disable sending resolve messages.
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// The templated content of the message to send.
 	Message pulumi.StringPtrInput `pulumi:"message"`
@@ -5110,7 +5110,7 @@ type ContactPointWecomArgs struct {
 	MsgType pulumi.StringPtrInput `pulumi:"msgType"`
 	// The secret key required to obtain access token when using APIAPP. See https://work.weixin.qq.com/wework_admin/frame#apps to create APIAPP.
 	Secret pulumi.StringPtrInput `pulumi:"secret"`
-	// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+	// Additional custom properties to attach to the notifier.
 	Settings pulumi.StringMapInput `pulumi:"settings"`
 	// The templated title of the message to send.
 	Title pulumi.StringPtrInput `pulumi:"title"`
@@ -5183,7 +5183,7 @@ func (o ContactPointWecomOutput) CorpId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointWecom) *string { return v.CorpId }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable sending resolve messages. Defaults to `false`.
+// Whether to disable sending resolve messages.
 func (o ContactPointWecomOutput) DisableResolveMessage() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ContactPointWecom) *bool { return v.DisableResolveMessage }).(pulumi.BoolPtrOutput)
 }
@@ -5203,7 +5203,7 @@ func (o ContactPointWecomOutput) Secret() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ContactPointWecom) *string { return v.Secret }).(pulumi.StringPtrOutput)
 }
 
-// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+// Additional custom properties to attach to the notifier.
 func (o ContactPointWecomOutput) Settings() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ContactPointWecom) map[string]string { return v.Settings }).(pulumi.StringMapOutput)
 }
@@ -6963,7 +6963,7 @@ func (o NotificationPolicyPolicyPolicyPolicyPolicyPolicyMatcherArrayOutput) Inde
 }
 
 type RuleGroupRule struct {
-	// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+	// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
 	Annotations map[string]string `pulumi:"annotations"`
 	// The `refId` of the query node in the `data` field to use as the alert condition.
 	Condition *string `pulumi:"condition"`
@@ -6971,13 +6971,13 @@ type RuleGroupRule struct {
 	Datas []RuleGroupRuleData `pulumi:"datas"`
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.  Defaults to Alerting if not set.
 	ExecErrState *string `pulumi:"execErrState"`
-	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
 	For *string `pulumi:"for"`
-	// Sets whether the alert should be paused or not. Defaults to `false`.
+	// Sets whether the alert should be paused or not.
 	IsPaused *bool `pulumi:"isPaused"`
 	// The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
 	KeepFiringFor *string `pulumi:"keepFiringFor"`
-	// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+	// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
 	Labels map[string]string `pulumi:"labels"`
 	// The number of missing series evaluations that must occur before the rule is considered to be resolved.
 	MissingSeriesEvalsToResolve *int `pulumi:"missingSeriesEvalsToResolve"`
@@ -7005,7 +7005,7 @@ type RuleGroupRuleInput interface {
 }
 
 type RuleGroupRuleArgs struct {
-	// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+	// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// The `refId` of the query node in the `data` field to use as the alert condition.
 	Condition pulumi.StringPtrInput `pulumi:"condition"`
@@ -7013,13 +7013,13 @@ type RuleGroupRuleArgs struct {
 	Datas RuleGroupRuleDataArrayInput `pulumi:"datas"`
 	// Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.  Defaults to Alerting if not set.
 	ExecErrState pulumi.StringPtrInput `pulumi:"execErrState"`
-	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+	// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
 	For pulumi.StringPtrInput `pulumi:"for"`
-	// Sets whether the alert should be paused or not. Defaults to `false`.
+	// Sets whether the alert should be paused or not.
 	IsPaused pulumi.BoolPtrInput `pulumi:"isPaused"`
 	// The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
 	KeepFiringFor pulumi.StringPtrInput `pulumi:"keepFiringFor"`
-	// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+	// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
 	Labels pulumi.StringMapInput `pulumi:"labels"`
 	// The number of missing series evaluations that must occur before the rule is considered to be resolved.
 	MissingSeriesEvalsToResolve pulumi.IntPtrInput `pulumi:"missingSeriesEvalsToResolve"`
@@ -7086,7 +7086,7 @@ func (o RuleGroupRuleOutput) ToRuleGroupRuleOutputWithContext(ctx context.Contex
 	return o
 }
 
-// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+// Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
 func (o RuleGroupRuleOutput) Annotations() pulumi.StringMapOutput {
 	return o.ApplyT(func(v RuleGroupRule) map[string]string { return v.Annotations }).(pulumi.StringMapOutput)
 }
@@ -7106,12 +7106,12 @@ func (o RuleGroupRuleOutput) ExecErrState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupRule) *string { return v.ExecErrState }).(pulumi.StringPtrOutput)
 }
 
-// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+// The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
 func (o RuleGroupRuleOutput) For() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupRule) *string { return v.For }).(pulumi.StringPtrOutput)
 }
 
-// Sets whether the alert should be paused or not. Defaults to `false`.
+// Sets whether the alert should be paused or not.
 func (o RuleGroupRuleOutput) IsPaused() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RuleGroupRule) *bool { return v.IsPaused }).(pulumi.BoolPtrOutput)
 }
@@ -7121,7 +7121,7 @@ func (o RuleGroupRuleOutput) KeepFiringFor() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupRule) *string { return v.KeepFiringFor }).(pulumi.StringPtrOutput)
 }
 
-// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+// Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
 func (o RuleGroupRuleOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v RuleGroupRule) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -7181,7 +7181,7 @@ type RuleGroupRuleData struct {
 	DatasourceUid string `pulumi:"datasourceUid"`
 	// Custom JSON data to send to the specified datasource when querying.
 	Model string `pulumi:"model"`
-	// An optional identifier for the type of query being executed. Defaults to ``.
+	// An optional identifier for the type of query being executed.
 	QueryType *string `pulumi:"queryType"`
 	// A unique string to identify this query stage within a rule.
 	RefId string `pulumi:"refId"`
@@ -7205,7 +7205,7 @@ type RuleGroupRuleDataArgs struct {
 	DatasourceUid pulumi.StringInput `pulumi:"datasourceUid"`
 	// Custom JSON data to send to the specified datasource when querying.
 	Model pulumi.StringInput `pulumi:"model"`
-	// An optional identifier for the type of query being executed. Defaults to ``.
+	// An optional identifier for the type of query being executed.
 	QueryType pulumi.StringPtrInput `pulumi:"queryType"`
 	// A unique string to identify this query stage within a rule.
 	RefId pulumi.StringInput `pulumi:"refId"`
@@ -7274,7 +7274,7 @@ func (o RuleGroupRuleDataOutput) Model() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleGroupRuleData) string { return v.Model }).(pulumi.StringOutput)
 }
 
-// An optional identifier for the type of query being executed. Defaults to “.
+// An optional identifier for the type of query being executed.
 func (o RuleGroupRuleDataOutput) QueryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleGroupRuleData) *string { return v.QueryType }).(pulumi.StringPtrOutput)
 }

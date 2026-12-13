@@ -30,7 +30,7 @@ class SsoSettingsArgs:
 
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
         :param pulumi.Input['SsoSettingsLdapSettingsArgs'] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input['SsoSettingsOauth2SettingsArgs'] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input['SsoSettingsOauth2SettingsArgs'] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         :param pulumi.Input['SsoSettingsSamlSettingsArgs'] saml_settings: The SAML settings set. Required for the saml provider.
         """
         pulumi.set(__self__, "provider_name", provider_name)
@@ -69,7 +69,7 @@ class SsoSettingsArgs:
     @pulumi.getter(name="oauth2Settings")
     def oauth2_settings(self) -> pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]:
         """
-        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         """
         return pulumi.get(self, "oauth2_settings")
 
@@ -101,7 +101,7 @@ class _SsoSettingsState:
         Input properties used for looking up and filtering SsoSettings resources.
 
         :param pulumi.Input['SsoSettingsLdapSettingsArgs'] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input['SsoSettingsOauth2SettingsArgs'] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input['SsoSettingsOauth2SettingsArgs'] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
         :param pulumi.Input['SsoSettingsSamlSettingsArgs'] saml_settings: The SAML settings set. Required for the saml provider.
         """
@@ -130,7 +130,7 @@ class _SsoSettingsState:
     @pulumi.getter(name="oauth2Settings")
     def oauth2_settings(self) -> pulumi.Input[Optional['SsoSettingsOauth2SettingsArgs']]:
         """
-        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         """
         return pulumi.get(self, "oauth2_settings")
 
@@ -175,113 +175,12 @@ class SsoSettings(pulumi.CustomResource):
                  saml_settings: pulumi.Input[Optional[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']]] = None,
                  __props__=None):
         """
-        Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/sso-settings/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        # Configure SSO for GitHub using OAuth2
-        github_sso_settings = grafana.oss.SsoSettings("github_sso_settings",
-            oauth2_settings={
-                "name": "Github",
-                "client_id": "<your GitHub app client id>",
-                "client_secret": "<your GitHub app client secret>",
-                "allow_sign_up": True,
-                "auto_login": False,
-                "scopes": "user:email,read:org",
-                "team_ids": "150,300",
-                "allowed_organizations": "[\\"My Organization\\", \\"Octocats\\"]",
-                "allowed_domains": "mycompany.com mycompany.org",
-            },
-            provider_name="github")
-        # Configure SSO using generic OAuth2
-        generic_sso_settings = grafana.oss.SsoSettings("generic_sso_settings",
-            oauth2_settings={
-                "name": "Auth0",
-                "auth_url": "https://<domain>/authorize",
-                "token_url": "https://<domain>/oauth/token",
-                "api_url": "https://<domain>/userinfo",
-                "client_id": "<client id>",
-                "client_secret": "<client secret>",
-                "allow_sign_up": True,
-                "auto_login": False,
-                "scopes": "openid profile email offline_access",
-                "use_pkce": True,
-                "use_refresh_token": True,
-            },
-            provider_name="generic_oauth")
-        # Configure SSO using SAML
-        saml_sso_settings = grafana.oss.SsoSettings("saml_sso_settings",
-            saml_settings={
-                "allow_sign_up": True,
-                "certificate_path": "/certs/saml.crt",
-                "private_key_path": "/certs/saml.key",
-                "idp_metadata_url": "https://nexus.microsoftonline-p.com/federationmetadata/saml20/federationmetadata.xml",
-                "signature_algorithm": "rsa-sha256",
-                "assertion_attribute_login": "login",
-                "assertion_attribute_email": "email",
-                "name_id_format": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
-            },
-            provider_name="saml")
-        # Configure SSO using LDAP
-        ldap_sso_settings = grafana.oss.SsoSettings("ldap_sso_settings",
-            ldap_settings={
-                "config": {
-                    "servers": [{
-                        "group_mappings": [
-                            {
-                                "group_dn": "cn=superadmins,dc=grafana,dc=org",
-                                "org_role": "Admin",
-                                "org_id": 1,
-                                "grafana_admin": True,
-                            },
-                            {
-                                "group_dn": "cn=users,dc=grafana,dc=org",
-                                "org_role": "Editor",
-                            },
-                            {
-                                "group_dn": "*",
-                                "org_role": "Viewer",
-                            },
-                        ],
-                        "host": "127.0.0.1",
-                        "port": 389,
-                        "search_filter": "(cn=%s)",
-                        "bind_dn": "cn=admin,dc=grafana,dc=org",
-                        "bind_password": "grafana",
-                        "search_base_dns": ["dc=grafana,dc=org"],
-                        "attributes": {
-                            "name": "givenName",
-                            "surname": "sn",
-                            "username": "cn",
-                            "member_of": "memberOf",
-                            "email": "email",
-                        },
-                    }],
-                },
-                "enabled": True,
-            },
-            provider_name="ldap")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_sso_settings.name "{{ provider }}"
-        terraform import grafana_sso_settings.name "{{ orgID }}:{{ provider }}"
-        ```
-
+        Create a SsoSettings resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
         :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']] saml_settings: The SAML settings set. Required for the saml provider.
         """
@@ -292,108 +191,7 @@ class SsoSettings(pulumi.CustomResource):
                  args: SsoSettingsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/sso-settings/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        # Configure SSO for GitHub using OAuth2
-        github_sso_settings = grafana.oss.SsoSettings("github_sso_settings",
-            oauth2_settings={
-                "name": "Github",
-                "client_id": "<your GitHub app client id>",
-                "client_secret": "<your GitHub app client secret>",
-                "allow_sign_up": True,
-                "auto_login": False,
-                "scopes": "user:email,read:org",
-                "team_ids": "150,300",
-                "allowed_organizations": "[\\"My Organization\\", \\"Octocats\\"]",
-                "allowed_domains": "mycompany.com mycompany.org",
-            },
-            provider_name="github")
-        # Configure SSO using generic OAuth2
-        generic_sso_settings = grafana.oss.SsoSettings("generic_sso_settings",
-            oauth2_settings={
-                "name": "Auth0",
-                "auth_url": "https://<domain>/authorize",
-                "token_url": "https://<domain>/oauth/token",
-                "api_url": "https://<domain>/userinfo",
-                "client_id": "<client id>",
-                "client_secret": "<client secret>",
-                "allow_sign_up": True,
-                "auto_login": False,
-                "scopes": "openid profile email offline_access",
-                "use_pkce": True,
-                "use_refresh_token": True,
-            },
-            provider_name="generic_oauth")
-        # Configure SSO using SAML
-        saml_sso_settings = grafana.oss.SsoSettings("saml_sso_settings",
-            saml_settings={
-                "allow_sign_up": True,
-                "certificate_path": "/certs/saml.crt",
-                "private_key_path": "/certs/saml.key",
-                "idp_metadata_url": "https://nexus.microsoftonline-p.com/federationmetadata/saml20/federationmetadata.xml",
-                "signature_algorithm": "rsa-sha256",
-                "assertion_attribute_login": "login",
-                "assertion_attribute_email": "email",
-                "name_id_format": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
-            },
-            provider_name="saml")
-        # Configure SSO using LDAP
-        ldap_sso_settings = grafana.oss.SsoSettings("ldap_sso_settings",
-            ldap_settings={
-                "config": {
-                    "servers": [{
-                        "group_mappings": [
-                            {
-                                "group_dn": "cn=superadmins,dc=grafana,dc=org",
-                                "org_role": "Admin",
-                                "org_id": 1,
-                                "grafana_admin": True,
-                            },
-                            {
-                                "group_dn": "cn=users,dc=grafana,dc=org",
-                                "org_role": "Editor",
-                            },
-                            {
-                                "group_dn": "*",
-                                "org_role": "Viewer",
-                            },
-                        ],
-                        "host": "127.0.0.1",
-                        "port": 389,
-                        "search_filter": "(cn=%s)",
-                        "bind_dn": "cn=admin,dc=grafana,dc=org",
-                        "bind_password": "grafana",
-                        "search_base_dns": ["dc=grafana,dc=org"],
-                        "attributes": {
-                            "name": "givenName",
-                            "surname": "sn",
-                            "username": "cn",
-                            "member_of": "memberOf",
-                            "email": "email",
-                        },
-                    }],
-                },
-                "enabled": True,
-            },
-            provider_name="ldap")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_sso_settings.name "{{ provider }}"
-        terraform import grafana_sso_settings.name "{{ orgID }}:{{ provider }}"
-        ```
-
+        Create a SsoSettings resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param SsoSettingsArgs args: The arguments to use to populate this resource's properties.
@@ -453,7 +251,7 @@ class SsoSettings(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['SsoSettingsLdapSettingsArgs', 'SsoSettingsLdapSettingsArgsDict', 'outputs.SsoSettingsLdapSettings']] ldap_settings: The LDAP settings set. Required for the ldap provider.
-        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        :param pulumi.Input[Union['SsoSettingsOauth2SettingsArgs', 'SsoSettingsOauth2SettingsArgsDict', 'outputs.SsoSettingsOauth2Settings']] oauth2_settings: The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         :param pulumi.Input[_builtins.str] provider_name: The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
         :param pulumi.Input[Union['SsoSettingsSamlSettingsArgs', 'SsoSettingsSamlSettingsArgsDict', 'outputs.SsoSettingsSamlSettings']] saml_settings: The SAML settings set. Required for the saml provider.
         """
@@ -493,7 +291,7 @@ class SsoSettings(pulumi.CustomResource):
     @pulumi.getter(name="oauth2Settings")
     def oauth2_settings(self) -> pulumi.Output[Optional['outputs.SsoSettingsOauth2Settings']]:
         """
-        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic_oauth providers.
         """
         return pulumi.get(self, "oauth2_settings")
 

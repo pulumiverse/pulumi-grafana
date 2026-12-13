@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
     public sealed class ContactPointKafkaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `V2`.
+        /// The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
         /// </summary>
         [Input("apiVersion")]
         public Input<string>? ApiVersion { get; set; }
@@ -38,7 +38,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         public Input<string>? Details { get; set; }
 
         /// <summary>
-        /// Whether to disable sending resolve messages. Defaults to `False`.
+        /// Whether to disable sending resolve messages.
         /// </summary>
         [Input("disableResolveMessage")]
         public Input<bool>? DisableResolveMessage { get; set; }
@@ -79,7 +79,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         private InputMap<string>? _settings;
 
         /// <summary>
-        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        /// Additional custom properties to attach to the notifier.
         /// </summary>
         public InputMap<string> Settings
         {

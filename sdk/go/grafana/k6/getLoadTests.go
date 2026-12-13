@@ -11,60 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Retrieves all k6 load tests that belong to a project.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			loadTestProject, err := k6.NewProject(ctx, "load_test_project", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Load Test Project"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			testLoadTest, err := k6.NewLoadTest(ctx, "test_load_test", &k6.LoadTestArgs{
-//				ProjectId: loadTestProject.ID(),
-//				Name:      pulumi.String("Terraform Test Load Test"),
-//				Script:    pulumi.String("export default function() {\n  console.log('Hello from k6!');\n}\n"),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				loadTestProject,
-//			}))
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewLoadTest(ctx, "test_load_test_2", &k6.LoadTestArgs{
-//				ProjectId: loadTestProject.ID(),
-//				Name:      pulumi.String("Terraform Test Load Test (2)"),
-//				Script:    pulumi.String("export default function() {\n  console.log('Hello from k6!');\n}\n"),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				testLoadTest,
-//			}))
-//			if err != nil {
-//				return err
-//			}
-//			_ = k6.GetLoadTestsOutput(ctx, k6.GetLoadTestsOutputArgs{
-//				ProjectId: loadTestProject.ID(),
-//			}, nil)
-//			_ = k6.GetLoadTestsOutput(ctx, k6.GetLoadTestsOutputArgs{
-//				Name:      pulumi.String("Terraform Test Load Test (2)"),
-//				ProjectId: loadTestProject.ID(),
-//			}, nil)
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetLoadTests(ctx *pulumi.Context, args *GetLoadTestsArgs, opts ...pulumi.InvokeOption) (*GetLoadTestsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLoadTestsResult
@@ -77,21 +23,16 @@ func GetLoadTests(ctx *pulumi.Context, args *GetLoadTestsArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getLoadTests.
 type GetLoadTestsArgs struct {
-	// Human-friendly identifier of the load test.
-	Name *string `pulumi:"name"`
-	// The identifier of the project the load tests belong to.
-	ProjectId string `pulumi:"projectId"`
+	Name      *string `pulumi:"name"`
+	ProjectId string  `pulumi:"projectId"`
 }
 
 // A collection of values returned by getLoadTests.
 type GetLoadTestsResult struct {
-	// The identifier of the project the load tests belong to. This is set to the same as the project_id.
 	Id        string                 `pulumi:"id"`
 	LoadTests []GetLoadTestsLoadTest `pulumi:"loadTests"`
-	// Human-friendly identifier of the load test.
-	Name *string `pulumi:"name"`
-	// The identifier of the project the load tests belong to.
-	ProjectId string `pulumi:"projectId"`
+	Name      *string                `pulumi:"name"`
+	ProjectId string                 `pulumi:"projectId"`
 }
 
 func GetLoadTestsOutput(ctx *pulumi.Context, args GetLoadTestsOutputArgs, opts ...pulumi.InvokeOption) GetLoadTestsResultOutput {
@@ -101,10 +42,8 @@ func GetLoadTestsOutput(ctx *pulumi.Context, args GetLoadTestsOutputArgs, opts .
 
 // A collection of arguments for invoking getLoadTests.
 type GetLoadTestsOutputArgs struct {
-	// Human-friendly identifier of the load test.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The identifier of the project the load tests belong to.
-	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	ProjectId pulumi.StringInput    `pulumi:"projectId"`
 }
 
 func (GetLoadTestsOutputArgs) ElementType() reflect.Type {
@@ -126,7 +65,6 @@ func (o GetLoadTestsResultOutput) ToGetLoadTestsResultOutputWithContext(ctx cont
 	return o
 }
 
-// The identifier of the project the load tests belong to. This is set to the same as the project_id.
 func (o GetLoadTestsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadTestsResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -135,12 +73,10 @@ func (o GetLoadTestsResultOutput) LoadTests() GetLoadTestsLoadTestArrayOutput {
 	return o.ApplyT(func(v GetLoadTestsResult) []GetLoadTestsLoadTest { return v.LoadTests }).(GetLoadTestsLoadTestArrayOutput)
 }
 
-// Human-friendly identifier of the load test.
 func (o GetLoadTestsResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLoadTestsResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The identifier of the project the load tests belong to.
 func (o GetLoadTestsResultOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadTestsResult) string { return v.ProjectId }).(pulumi.StringOutput)
 }

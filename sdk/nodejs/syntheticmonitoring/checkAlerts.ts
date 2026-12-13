@@ -6,61 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages alerts for a check in Grafana Synthetic Monitoring.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-per-check-alerts/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const main = new grafana.syntheticmonitoring.Check("main", {
- *     settings: {
- *         http: {
- *             ipVersion: "V4",
- *             method: "GET",
- *         },
- *     },
- *     job: "Check Alert Test",
- *     target: "https://grafana.com",
- *     enabled: true,
- *     probes: [1],
- *     labels: {},
- * });
- * const mainCheckAlerts = new grafana.syntheticmonitoring.CheckAlerts("main", {
- *     checkId: main.id.apply(x =>Number(x)),
- *     alerts: [
- *         {
- *             name: "ProbeFailedExecutionsTooHigh",
- *             threshold: 1,
- *             period: "15m",
- *             runbookUrl: "",
- *         },
- *         {
- *             name: "TLSTargetCertificateCloseToExpiring",
- *             threshold: 14,
- *             period: "",
- *             runbookUrl: "",
- *         },
- *         {
- *             name: "HTTPRequestDurationTooHighAvg",
- *             threshold: 5000,
- *             period: "10m",
- *             runbookUrl: "https://wiki.company.com/runbooks/http-duration",
- *         },
- *     ],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_synthetic_monitoring_check_alerts.name "{{ check_id }}"
- * ```
- */
 export class CheckAlerts extends pulumi.CustomResource {
     /**
      * Get an existing CheckAlerts resource's state with the given name, ID, and optional extra

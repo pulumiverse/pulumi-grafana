@@ -12,47 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a k6 load test.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			loadTestProject, err := k6.NewProject(ctx, "load_test_project", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Load Test Project"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewLoadTest(ctx, "test_load_test", &k6.LoadTestArgs{
-//				ProjectId: loadTestProject.ID(),
-//				Name:      pulumi.String("Terraform Test Load Test"),
-//				Script:    pulumi.String("export default function() {\n  console.log('Hello from k6!');\n}\n"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_k6_load_test.name "{{ id }}"
-// ```
 type LoadTest struct {
 	pulumi.CustomResourceState
 

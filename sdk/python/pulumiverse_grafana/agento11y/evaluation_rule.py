@@ -370,50 +370,7 @@ class EvaluationRule(pulumi.CustomResource):
                  selector: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
-
-        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.Evaluator("example",
-            evaluator_id="no_secrets",
-            version="1",
-            kind="regex",
-            config=json.dumps({
-                "pattern": "(?i)(api[_-]?key|password|secret)",
-            }),
-            output_keys=json.dumps([{
-                "key": "clean",
-                "type": "bool",
-            }]))
-        example_evaluation_rule = grafana.agento11y.EvaluationRule("example",
-            rule_id="score_user_turns",
-            enabled=True,
-            selector="user_visible_turn",
-            sample_rate=0.1,
-            evaluator_ids=[example.evaluator_id],
-            execution_mode="parallel",
-            filterable_tag_keys=[
-                "environment",
-                "team",
-            ],
-            match=json.dumps({
-                "agent_name": "checkout-*",
-            }))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_evaluation_rule.name "{{ rule_id }}"
-        ```
-
+        Create a EvaluationRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -435,50 +392,7 @@ class EvaluationRule(pulumi.CustomResource):
                  args: EvaluationRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
-
-        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.Evaluator("example",
-            evaluator_id="no_secrets",
-            version="1",
-            kind="regex",
-            config=json.dumps({
-                "pattern": "(?i)(api[_-]?key|password|secret)",
-            }),
-            output_keys=json.dumps([{
-                "key": "clean",
-                "type": "bool",
-            }]))
-        example_evaluation_rule = grafana.agento11y.EvaluationRule("example",
-            rule_id="score_user_turns",
-            enabled=True,
-            selector="user_visible_turn",
-            sample_rate=0.1,
-            evaluator_ids=[example.evaluator_id],
-            execution_mode="parallel",
-            filterable_tag_keys=[
-                "environment",
-                "team",
-            ],
-            match=json.dumps({
-                "agent_name": "checkout-*",
-            }))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_evaluation_rule.name "{{ rule_id }}"
-        ```
-
+        Create a EvaluationRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param EvaluationRuleArgs args: The arguments to use to populate this resource's properties.

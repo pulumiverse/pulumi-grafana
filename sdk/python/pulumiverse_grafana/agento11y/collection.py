@@ -108,29 +108,7 @@ class Collection(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a Grafana Agent Observability collection: a named group of saved conversations. Rule actions add matching conversations to a collection, so use this resource to reference a collection from `agento11y.RuleAction` without hardcoding a server-generated ID.
-
-        Terraform does not manage collection membership. Rule actions and the Agent Observability UI add and remove members.
-
-        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.Collection("example",
-            name="Failed evaluations",
-            description="Conversations where every evaluator failed.")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_collection.name "{{ collection_id }}"
-        ```
-
+        Create a Collection resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -144,29 +122,7 @@ class Collection(pulumi.CustomResource):
                  args: Optional[CollectionArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Agent Observability collection: a named group of saved conversations. Rule actions add matching conversations to a collection, so use this resource to reference a collection from `agento11y.RuleAction` without hardcoding a server-generated ID.
-
-        Terraform does not manage collection membership. Rule actions and the Agent Observability UI add and remove members.
-
-        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.Collection("example",
-            name="Failed evaluations",
-            description="Conversations where every evaluator failed.")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_collection.name "{{ collection_id }}"
-        ```
-
+        Create a Collection resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param CollectionArgs args: The arguments to use to populate this resource's properties.

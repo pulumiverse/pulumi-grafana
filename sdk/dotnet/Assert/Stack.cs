@@ -10,181 +10,11 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
-    /// <summary>
-    /// Manages the Asserts Stack configuration.
-    /// 
-    /// This resource configures the Asserts stack with the required API tokens for integration
-    /// with Grafana Cloud services. It performs the full onboarding flow:
-    /// 1. Provisions API tokens
-    /// 2. Configures datasets (auto-detected or manually specified)
-    /// 3. Enables the stack
-    /// 
-    /// By default, datasets are auto-configured based on detected metrics. To manually configure
-    /// datasets (e.g., when using non-standard label names), use the `Dataset` block.
-    /// 
-    /// The `CloudAccessPolicyToken` is used internally for GCom API access, Mimir metrics
-    /// authentication, and assertion detector webhook authentication. Create a Cloud Access Policy
-    /// with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`.
-    /// 
-    /// The `GrafanaToken` is a Grafana Service Account token used for installing dashboards
-    /// and Grafana Managed Alerts.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var config = new Config();
-    ///     // The Grafana Cloud stack ID
-    ///     var stackId = config.Require("stackId");
-    ///     // Example: Asserts Stack with Cloud Access Policy Token
-    ///     //
-    ///     // This example shows how to configure the Asserts stack using existing
-    ///     // Pulumi resources to create the required tokens.
-    ///     //
-    ///     // The resource performs the full onboarding flow:
-    ///     // 1. Provisions API tokens
-    ///     // 2. Auto-configures datasets based on available metrics
-    ///     // 3. Enables the stack with the configured datasets
-    ///     // Step 1: Create a Cloud Access Policy with required scopes
-    ///     var asserts = new Grafana.Cloud.AccessPolicy("asserts", new()
-    ///     {
-    ///         Realms = new[]
-    ///         {
-    ///             new Grafana.Cloud.Inputs.AccessPolicyRealmArgs
-    ///             {
-    ///                 Type = "stack",
-    ///                 Identifier = stackId,
-    ///             },
-    ///         },
-    ///         Name = "asserts-stack-policy",
-    ///         DisplayName = "Asserts Stack Policy",
-    ///         Scopes = new[]
-    ///         {
-    ///             "stacks:read",
-    ///             "metrics:read",
-    ///             "metrics:write",
-    ///         },
-    ///     });
-    /// 
-    ///     // Step 2: Create a token from the Cloud Access Policy
-    ///     var assertsAccessPolicyToken = new Grafana.Cloud.AccessPolicyToken("asserts", new()
-    ///     {
-    ///         Name = "asserts-stack-token",
-    ///         AccessPolicyId = asserts.PolicyId,
-    ///     });
-    /// 
-    ///     // The Grafana Cloud stack slug
-    ///     var stackSlug = config.Require("stackSlug");
-    ///     // Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
-    ///     // Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
-    ///     // functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
-    ///     // alert.notifications:write, alert.rules:read/create/delete
-    ///     var assertsStackServiceAccount = new Grafana.Cloud.StackServiceAccount("asserts", new()
-    ///     {
-    ///         StackSlug = stackSlug,
-    ///         Name = "asserts-managed-alerts-sa",
-    ///         Role = "Admin",
-    ///         IsDisabled = false,
-    ///     });
-    /// 
-    ///     var assertsStackServiceAccountToken = new Grafana.Cloud.StackServiceAccountToken("asserts", new()
-    ///     {
-    ///         StackSlug = stackSlug,
-    ///         ServiceAccountId = assertsStackServiceAccount.Id,
-    ///         Name = "asserts-managed-alerts-token",
-    ///     });
-    /// 
-    ///     // Step 4: Configure the Asserts Stack (auto-detect datasets)
-    ///     var main = new Grafana.Assert.Stack("main", new()
-    ///     {
-    ///         CloudAccessPolicyToken = assertsAccessPolicyToken.Token,
-    ///         GrafanaToken = assertsStackServiceAccountToken.Key,
-    ///     });
-    /// 
-    ///     // Alternative: Configure the Asserts Stack with manual dataset configuration.
-    ///     // Use this when your metrics use non-standard labels (e.g., a custom environment label).
-    ///     var custom = new Grafana.Assert.Stack("custom", new()
-    ///     {
-    ///         Datasets = new[]
-    ///         {
-    ///             new Grafana.Assert.Inputs.StackDatasetArgs
-    ///             {
-    ///                 FilterGroups = new[]
-    ///                 {
-    ///                     new Grafana.Assert.Inputs.StackDatasetFilterGroupArgs
-    ///                     {
-    ///                         EnvLabel = "deployment_environment",
-    ///                         SiteLabel = "cluster",
-    ///                         EnvLabelValues = new[]
-    ///                         {
-    ///                             "production",
-    ///                             "staging",
-    ///                         },
-    ///                         SiteLabelValues = new[]
-    ///                         {
-    ///                             "us-east-1",
-    ///                             "eu-west-1",
-    ///                         },
-    ///                     },
-    ///                 },
-    ///                 Type = "kubernetes",
-    ///             },
-    ///             new Grafana.Assert.Inputs.StackDatasetArgs
-    ///             {
-    ///                 FilterGroups = new[]
-    ///                 {
-    ///                     new Grafana.Assert.Inputs.StackDatasetFilterGroupArgs
-    ///                     {
-    ///                         Filters = new[]
-    ///                         {
-    ///                             new Grafana.Assert.Inputs.StackDatasetFilterGroupFilterArgs
-    ///                             {
-    ///                                 Name = "region",
-    ///                                 Operator = "=~",
-    ///                                 Values = new[]
-    ///                                 {
-    ///                                     "us-.*",
-    ///                                     "eu-.*",
-    ///                                 },
-    ///                             },
-    ///                         },
-    ///                         EnvLabel = "environment",
-    ///                         EnvName = "prod",
-    ///                     },
-    ///                 },
-    ///                 Type = "prometheus",
-    ///             },
-    ///         },
-    ///         CloudAccessPolicyToken = assertsAccessPolicyToken.Token,
-    ///         GrafanaToken = assertsStackServiceAccountToken.Key,
-    ///     });
-    /// 
-    ///     return new Dictionary&lt;string, object?&gt;
-    ///     {
-    ///         ["stackEnabled"] = main.Enabled,
-    ///         ["stackStatus"] = main.Status,
-    ///         ["stackVersion"] = main.Version,
-    ///     };
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_asserts_stack.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:assert/stack:Stack")]
     public partial class Stack : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
+        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
         /// </summary>
         [Output("cloudAccessPolicyToken")]
         public Output<string> CloudAccessPolicyToken { get; private set; } = null!;
@@ -275,7 +105,7 @@ namespace Pulumiverse.Grafana.Assert
         private Input<string>? _cloudAccessPolicyToken;
 
         /// <summary>
-        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
+        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
         /// </summary>
         public Input<string>? CloudAccessPolicyToken
         {
@@ -327,7 +157,7 @@ namespace Pulumiverse.Grafana.Assert
         private Input<string>? _cloudAccessPolicyToken;
 
         /// <summary>
-        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.
+        /// A Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.
         /// </summary>
         public Input<string>? CloudAccessPolicyToken
         {

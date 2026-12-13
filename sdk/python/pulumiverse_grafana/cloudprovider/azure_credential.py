@@ -386,73 +386,7 @@ class AzureCredential(pulumi.CustomResource):
                  tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
-
-        Refer to Configure authentication for the Grafana Provider
-        for information on authentication and required access policy scopes.
-
-        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/azure/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.cloudprovider.AzureCredential("test",
-            auto_discovery_configurations=[{
-                "resource_type_configurations": [
-                    {
-                        "metric_configuration": [{
-                            "name": "TotalCoresQuotaUsed",
-                        }],
-                        "resource_type_name": "Microsoft.App/containerApps",
-                    },
-                    {
-                        "metric_configuration": [{
-                            "name": "Availability",
-                            "dimensions": [
-                                "GeoType",
-                                "ApiName",
-                            ],
-                            "aggregations": ["Average"],
-                        }],
-                        "resource_type_name": "Microsoft.Storage/storageAccounts/tableServices",
-                    },
-                ],
-                "subscription_id": "my-subscription_id",
-            }],
-            resource_discovery_tag_filters=[
-                {
-                    "key": "key-1",
-                    "value": "value-1",
-                },
-                {
-                    "key": "key-2",
-                    "value": "value-2",
-                },
-            ],
-            stack_id="1",
-            name="test-name",
-            client_id="my-client-id",
-            client_secret="my-client-secret",
-            tenant_id="my-tenant-id",
-            resource_tags_to_add_to_metrics=[
-                "tag1",
-                "tag2",
-            ],
-            static_labels={
-                "label1": "value1",
-                "label2": "value2",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_provider_azure_credential.name "{{ stack_id }}:{{ resource_id }}"
-        ```
-
+        Create a AzureCredential resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -474,73 +408,7 @@ class AzureCredential(pulumi.CustomResource):
                  args: AzureCredentialArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
-
-        Refer to Configure authentication for the Grafana Provider
-        for information on authentication and required access policy scopes.
-
-        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/azure/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.cloudprovider.AzureCredential("test",
-            auto_discovery_configurations=[{
-                "resource_type_configurations": [
-                    {
-                        "metric_configuration": [{
-                            "name": "TotalCoresQuotaUsed",
-                        }],
-                        "resource_type_name": "Microsoft.App/containerApps",
-                    },
-                    {
-                        "metric_configuration": [{
-                            "name": "Availability",
-                            "dimensions": [
-                                "GeoType",
-                                "ApiName",
-                            ],
-                            "aggregations": ["Average"],
-                        }],
-                        "resource_type_name": "Microsoft.Storage/storageAccounts/tableServices",
-                    },
-                ],
-                "subscription_id": "my-subscription_id",
-            }],
-            resource_discovery_tag_filters=[
-                {
-                    "key": "key-1",
-                    "value": "value-1",
-                },
-                {
-                    "key": "key-2",
-                    "value": "value-2",
-                },
-            ],
-            stack_id="1",
-            name="test-name",
-            client_id="my-client-id",
-            client_secret="my-client-secret",
-            tenant_id="my-tenant-id",
-            resource_tags_to_add_to_metrics=[
-                "tag1",
-                "tag2",
-            ],
-            static_labels={
-                "label1": "value1",
-                "label2": "value2",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_provider_azure_credential.name "{{ stack_id }}:{{ resource_id }}"
-        ```
-
+        Create a AzureCredential resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AzureCredentialArgs args: The arguments to use to populate this resource's properties.

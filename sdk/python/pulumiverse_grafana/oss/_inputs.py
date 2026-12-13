@@ -286,11 +286,11 @@ class ServiceAccountPermissionPermissionArgsDict(TypedDict):
     """
     team_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the team to manage permissions for. Defaults to `0`.
+    ID of the team to manage permissions for.
     """
     user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the user or service account to manage permissions for. Defaults to `0`.
+    ID of the user or service account to manage permissions for.
     """
 
 @pulumi.input_type
@@ -301,8 +301,8 @@ class ServiceAccountPermissionPermissionArgs:
                  user_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] permission: Permission to associate with item. Must be one of `View`, `Edit`, or `Admin`.
-        :param pulumi.Input[_builtins.str] team_id: ID of the team to manage permissions for. Defaults to `0`.
-        :param pulumi.Input[_builtins.str] user_id: ID of the user or service account to manage permissions for. Defaults to `0`.
+        :param pulumi.Input[_builtins.str] team_id: ID of the team to manage permissions for.
+        :param pulumi.Input[_builtins.str] user_id: ID of the user or service account to manage permissions for.
         """
         pulumi.set(__self__, "permission", permission)
         if team_id is not None:
@@ -326,7 +326,7 @@ class ServiceAccountPermissionPermissionArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the team to manage permissions for. Defaults to `0`.
+        ID of the team to manage permissions for.
         """
         return pulumi.get(self, "team_id")
 
@@ -338,7 +338,7 @@ class ServiceAccountPermissionPermissionArgs:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the user or service account to manage permissions for. Defaults to `0`.
+        ID of the user or service account to manage permissions for.
         """
         return pulumi.get(self, "user_id")
 
@@ -358,7 +358,7 @@ class SsoSettingsLdapSettingsArgsDict(TypedDict):
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Define whether this configuration is enabled for LDAP. Defaults to `true`.
+    Define whether this configuration is enabled for LDAP.
     """
     skip_org_role_sync: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -375,7 +375,7 @@ class SsoSettingsLdapSettingsArgs:
         """
         :param pulumi.Input['SsoSettingsLdapSettingsConfigArgs'] config: The LDAP configuration.
         :param pulumi.Input[_builtins.bool] allow_sign_up: Whether to allow new Grafana user creation through LDAP login. If set to false, then only existing Grafana users can log in with LDAP.
-        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for LDAP. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for LDAP.
         :param pulumi.Input[_builtins.bool] skip_org_role_sync: Prevent synchronizing users’ organization roles from LDAP.
         """
         pulumi.set(__self__, "config", config)
@@ -414,7 +414,7 @@ class SsoSettingsLdapSettingsArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Define whether this configuration is enabled for LDAP. Defaults to `true`.
+        Define whether this configuration is enabled for LDAP.
         """
         return pulumi.get(self, "enabled")
 
@@ -1035,7 +1035,7 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     allowed_groups: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed*groups, you must also configure groups*attribute_path.
+    List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed_groups, you must also configure groups_attribute_path.
     """
     allowed_organizations: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1047,7 +1047,7 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     auth_style: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    It determines how client*id and client*secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
+    It determines how client_id and client_secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
     """
     auth_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1063,7 +1063,7 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     custom: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Custom fields to configure for OAuth2 such as the [force*use*graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
+    Custom fields to configure for OAuth2 such as the [force_use_graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
     """
     define_allowed_groups: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1087,11 +1087,11 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Define whether this configuration is enabled for the specified provider. Defaults to `true`.
+    Define whether this configuration is enabled for the specified provider.
     """
     groups_attribute_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    JMESPath expression to use for user group lookup. If you configure allowed*groups, you must also configure groups*attribute_path.
+    JMESPath expression to use for user group lookup. If you configure allowed_groups, you must also configure groups_attribute_path.
     """
     id_token_attribute_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1143,7 +1143,7 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     team_ids: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team*ids, you must also configure teams*url and team*ids*attribute_path.
+    String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team_ids, you must also configure teams_url and team_ids_attribute_path.
     """
     team_ids_attribute_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1151,7 +1151,7 @@ class SsoSettingsOauth2SettingsArgsDict(TypedDict):
     """
     teams_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams*url, you must also configure team*ids*attribute*path. Only applicable to Generic OAuth.
+    The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams_url, you must also configure team_ids_attribute_path. Only applicable to Generic OAuth.
     """
     tls_client_ca: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1231,21 +1231,21 @@ class SsoSettingsOauth2SettingsArgs:
         :param pulumi.Input[_builtins.bool] allow_assign_grafana_admin: If enabled, it will automatically sync the Grafana server administrator role.
         :param pulumi.Input[_builtins.bool] allow_sign_up: If not enabled, only existing Grafana users can log in using OAuth.
         :param pulumi.Input[_builtins.str] allowed_domains: List of comma- or space-separated domains. The user should belong to at least one domain to log in.
-        :param pulumi.Input[_builtins.str] allowed_groups: List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed*groups, you must also configure groups*attribute_path.
+        :param pulumi.Input[_builtins.str] allowed_groups: List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed_groups, you must also configure groups_attribute_path.
         :param pulumi.Input[_builtins.str] allowed_organizations: List of comma- or space-separated organizations. The user should be a member of at least one organization to log in.
         :param pulumi.Input[_builtins.str] api_url: The user information endpoint of your OAuth2 provider. Required for okta and generic_oauth providers.
-        :param pulumi.Input[_builtins.str] auth_style: It determines how client*id and client*secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
+        :param pulumi.Input[_builtins.str] auth_style: It determines how client_id and client_secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
         :param pulumi.Input[_builtins.str] auth_url: The authorization endpoint of your OAuth2 provider. Required for azuread, okta and generic_oauth providers.
         :param pulumi.Input[_builtins.bool] auto_login: Log in automatically, skipping the login screen.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth2 app.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] custom: Custom fields to configure for OAuth2 such as the [force*use*graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] custom: Custom fields to configure for OAuth2 such as the [force_use_graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
         :param pulumi.Input[_builtins.bool] define_allowed_groups: Define allowed groups.
         :param pulumi.Input[_builtins.bool] define_allowed_teams_ids: Define allowed teams ids.
         :param pulumi.Input[_builtins.str] email_attribute_name: Name of the key to use for user email lookup within the attributes map of OAuth2 ID token. Only applicable to Generic OAuth.
         :param pulumi.Input[_builtins.str] email_attribute_path: JMESPath expression to use for user email lookup from the user information. Only applicable to Generic OAuth.
         :param pulumi.Input[_builtins.bool] empty_scopes: If enabled, no scopes will be sent to the OAuth2 provider.
-        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for the specified provider. Defaults to `true`.
-        :param pulumi.Input[_builtins.str] groups_attribute_path: JMESPath expression to use for user group lookup. If you configure allowed*groups, you must also configure groups*attribute_path.
+        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for the specified provider.
+        :param pulumi.Input[_builtins.str] groups_attribute_path: JMESPath expression to use for user group lookup. If you configure allowed_groups, you must also configure groups_attribute_path.
         :param pulumi.Input[_builtins.str] id_token_attribute_name: The name of the key used to extract the ID token from the returned OAuth2 token. Only applicable to Generic OAuth.
         :param pulumi.Input[_builtins.str] login_attribute_path: JMESPath expression to use for user login lookup from the user ID token. Only applicable to Generic OAuth.
         :param pulumi.Input[_builtins.str] login_prompt: Indicates the type of user interaction when the user logs in with the IdP. Available values are `login`, `consent` and `select_account`.
@@ -1258,9 +1258,9 @@ class SsoSettingsOauth2SettingsArgs:
         :param pulumi.Input[_builtins.str] scopes: List of comma- or space-separated OAuth2 scopes.
         :param pulumi.Input[_builtins.str] signout_redirect_url: The URL to redirect the user to after signing out from Grafana.
         :param pulumi.Input[_builtins.bool] skip_org_role_sync: Prevent synchronizing users’ organization roles from your IdP.
-        :param pulumi.Input[_builtins.str] team_ids: String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team*ids, you must also configure teams*url and team*ids*attribute_path.
+        :param pulumi.Input[_builtins.str] team_ids: String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team_ids, you must also configure teams_url and team_ids_attribute_path.
         :param pulumi.Input[_builtins.str] team_ids_attribute_path: The JMESPath expression to use for Grafana Team Id lookup within the results returned by the teams_url endpoint. Only applicable to Generic OAuth.
-        :param pulumi.Input[_builtins.str] teams_url: The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams*url, you must also configure team*ids*attribute*path. Only applicable to Generic OAuth.
+        :param pulumi.Input[_builtins.str] teams_url: The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams_url, you must also configure team_ids_attribute_path. Only applicable to Generic OAuth.
         :param pulumi.Input[_builtins.str] tls_client_ca: The path to the trusted certificate authority list. Is not applicable on Grafana Cloud.
         :param pulumi.Input[_builtins.str] tls_client_cert: The path to the certificate. Is not applicable on Grafana Cloud.
         :param pulumi.Input[_builtins.str] tls_client_key: The path to the key. Is not applicable on Grafana Cloud.
@@ -1403,7 +1403,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter(name="allowedGroups")
     def allowed_groups(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed*groups, you must also configure groups*attribute_path.
+        List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed_groups, you must also configure groups_attribute_path.
         """
         return pulumi.get(self, "allowed_groups")
 
@@ -1439,7 +1439,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter(name="authStyle")
     def auth_style(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It determines how client*id and client*secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
+        It determines how client_id and client_secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
         """
         return pulumi.get(self, "auth_style")
 
@@ -1487,7 +1487,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter
     def custom(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Custom fields to configure for OAuth2 such as the [force*use*graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
+        Custom fields to configure for OAuth2 such as the [force_use_graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
         """
         return pulumi.get(self, "custom")
 
@@ -1559,7 +1559,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Define whether this configuration is enabled for the specified provider. Defaults to `true`.
+        Define whether this configuration is enabled for the specified provider.
         """
         return pulumi.get(self, "enabled")
 
@@ -1571,7 +1571,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter(name="groupsAttributePath")
     def groups_attribute_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        JMESPath expression to use for user group lookup. If you configure allowed*groups, you must also configure groups*attribute_path.
+        JMESPath expression to use for user group lookup. If you configure allowed_groups, you must also configure groups_attribute_path.
         """
         return pulumi.get(self, "groups_attribute_path")
 
@@ -1727,7 +1727,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter(name="teamIds")
     def team_ids(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team*ids, you must also configure teams*url and team*ids*attribute_path.
+        String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team_ids, you must also configure teams_url and team_ids_attribute_path.
         """
         return pulumi.get(self, "team_ids")
 
@@ -1751,7 +1751,7 @@ class SsoSettingsOauth2SettingsArgs:
     @pulumi.getter(name="teamsUrl")
     def teams_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams*url, you must also configure team*ids*attribute*path. Only applicable to Generic OAuth.
+        The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams_url, you must also configure team_ids_attribute_path. Only applicable to Generic OAuth.
         """
         return pulumi.get(self, "teams_url")
 
@@ -1907,7 +1907,7 @@ class SsoSettingsSamlSettingsArgsDict(TypedDict):
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Define whether this configuration is enabled for SAML. Defaults to `true`.
+    Define whether this configuration is enabled for SAML.
     """
     entity_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2055,7 +2055,7 @@ class SsoSettingsSamlSettingsArgs:
         :param pulumi.Input[_builtins.str] certificate_path: Path for the SP X.509 certificate.
         :param pulumi.Input[_builtins.str] client_id: The client Id of your OAuth2 app.
         :param pulumi.Input[_builtins.str] client_secret: The client secret of your OAuth2 app.
-        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for SAML. Defaults to `true`.
+        :param pulumi.Input[_builtins.bool] enabled: Define whether this configuration is enabled for SAML.
         :param pulumi.Input[_builtins.str] entity_id: The entity ID is a globally unique identifier for the service provider. It is used to identify the service provider to the identity provider. Defaults to the URL of the Grafana instance if not set.
         :param pulumi.Input[_builtins.bool] force_use_graph_api: If enabled, Grafana will fetch groups from Microsoft Graph API instead of using the groups claim from the ID token.
         :param pulumi.Input[_builtins.str] idp_metadata: Base64-encoded string for the IdP SAML metadata XML.
@@ -2340,7 +2340,7 @@ class SsoSettingsSamlSettingsArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Define whether this configuration is enabled for SAML. Defaults to `true`.
+        Define whether this configuration is enabled for SAML.
         """
         return pulumi.get(self, "enabled")
 

@@ -6,16 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Fetches Private Data source Connect networks from Grafana Cloud.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
- *
- * Required access policy scopes:
- *
- * * accesspolicies:read
- */
 export function getPrivateDataSourceConnectNetworks(args?: GetPrivateDataSourceConnectNetworksArgs, opts?: pulumi.InvokeOptions): Promise<GetPrivateDataSourceConnectNetworksResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -29,13 +19,7 @@ export function getPrivateDataSourceConnectNetworks(args?: GetPrivateDataSourceC
  * A collection of arguments for invoking getPrivateDataSourceConnectNetworks.
  */
 export interface GetPrivateDataSourceConnectNetworksArgs {
-    /**
-     * If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     nameFilter?: string;
-    /**
-     * If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
-     */
     regionFilter?: string;
 }
 
@@ -43,30 +27,11 @@ export interface GetPrivateDataSourceConnectNetworksArgs {
  * A collection of values returned by getPrivateDataSourceConnectNetworks.
  */
 export interface GetPrivateDataSourceConnectNetworksResult {
-    /**
-     * The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
-     */
     readonly id: string;
-    /**
-     * If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     readonly nameFilter?: string;
     readonly privateDataSourceConnectNetworks: outputs.cloud.GetPrivateDataSourceConnectNetworksPrivateDataSourceConnectNetwork[];
-    /**
-     * If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
-     */
     readonly regionFilter?: string;
 }
-/**
- * Fetches Private Data source Connect networks from Grafana Cloud.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
- *
- * Required access policy scopes:
- *
- * * accesspolicies:read
- */
 export function getPrivateDataSourceConnectNetworksOutput(args?: GetPrivateDataSourceConnectNetworksOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetPrivateDataSourceConnectNetworksResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -80,12 +45,6 @@ export function getPrivateDataSourceConnectNetworksOutput(args?: GetPrivateDataS
  * A collection of arguments for invoking getPrivateDataSourceConnectNetworks.
  */
 export interface GetPrivateDataSourceConnectNetworksOutputArgs {
-    /**
-     * If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     nameFilter?: pulumi.Input<string | undefined>;
-    /**
-     * If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
-     */
     regionFilter?: pulumi.Input<string | undefined>;
 }

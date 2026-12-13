@@ -10,45 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Incident
 {
-    /// <summary>
-    /// Manages a Grafana Incident severity, which expresses the impact of an incident.
-    /// 
-    /// The Incident API enforces a few rules that affect Terraform:
-    /// 
-    /// * Severities can be created at levels `1` to `5`, and labels and levels must be unique within the organization, **including archived severities**. Besides Pending, an organization can therefore hold at most 5 severities, archived or not. A new organization starts with Pending, Critical, Major and Minor, which leaves two levels free. When a new severity's level or label is already taken, the error names the severity that holds it.
-    /// * An archived severity keeps its label and level, so neither can be reused until it is deleted. Archiving a severity does not free its level for another one.
-    /// * The level cannot be changed after the severity is created, so changing `Level` replaces the severity. The plan is refused when another severity, archived or not, already holds the new level or label, since the replacement would otherwise delete the severity and then fail to create it. `CreateBeforeDestroy` cannot be used, because the new severity would conflict with the old one's level or label.
-    /// * A severity that any incident uses, open or closed, cannot be deleted, and that includes the delete a replacement makes. Set `archived = true` to retire it instead, which keeps the incident history intact. To stop managing it without deleting it, use a `Removed` block with `lifecycle { destroy = false }`.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var informational = new Grafana.Incident.Severity("informational", new()
-    ///     {
-    ///         Label = "Informational",
-    ///         Level = 4,
-    ///         Description = "No customer impact, tracked for awareness.",
-    ///         Icon = "angle-double-down",
-    ///         DarkColor = "rgba(110, 159, 255, 1)",
-    ///         LightColor = "rgba(31, 98, 224, 1)",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_incident_severity.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:incident/severity:Severity")]
     public partial class Severity : global::Pulumi.CustomResource
     {

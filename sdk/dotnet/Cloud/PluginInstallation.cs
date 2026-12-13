@@ -10,43 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
-    /// <summary>
-    /// Manages Grafana Cloud Plugin Installations.
-    /// 
-    /// * [Plugin management](https://grafana.com/docs/grafana/latest/administration/plugin-management/)
-    /// 
-    /// Required access policy scopes:
-    /// 
-    /// * stack-plugins:read
-    /// * stack-plugins:write
-    /// * stack-plugins:delete
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Cloud.PluginInstallation("test", new()
-    ///     {
-    ///         StackSlug = "stackname",
-    ///         Slug = "some-plugin",
-    ///         Version = "1.2.3",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_cloud_plugin_installation.name "{{ stackSlug }}:{{ pluginSlug }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/pluginInstallation:PluginInstallation")]
     public partial class PluginInstallation : global::Pulumi.CustomResource
     {
@@ -63,7 +26,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> StackSlug { get; private set; } = null!;
 
         /// <summary>
-        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `Latest`.
+        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
         /// </summary>
         [Output("version")]
         public Output<string?> Version { get; private set; } = null!;
@@ -128,7 +91,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string> StackSlug { get; set; } = null!;
 
         /// <summary>
-        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `Latest`.
+        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
@@ -154,7 +117,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? StackSlug { get; set; }
 
         /// <summary>
-        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `Latest`.
+        /// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

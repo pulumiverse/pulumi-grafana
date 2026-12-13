@@ -11,55 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Inhibition Rules.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := alerting.NewNotificationsInhibitionRule(ctx, "example", &alerting.NotificationsInhibitionRuleArgs{
-//				Metadata: &v1beta1.NotificationsInhibitionRuleMetadataArgs{
-//					Uid: pulumi.String("example-inhibition-rule"),
-//				},
-//				Spec: &v1beta1.NotificationsInhibitionRuleSpecArgs{
-//					SourceMatchers: v1beta1.NotificationsInhibitionRuleSpecSourceMatcherArray{
-//						&v1beta1.NotificationsInhibitionRuleSpecSourceMatcherArgs{
-//							Type:  pulumi.String("="),
-//							Label: pulumi.String("alertname"),
-//							Value: pulumi.String("TargetDown"),
-//						},
-//					},
-//					TargetMatchers: v1beta1.NotificationsInhibitionRuleSpecTargetMatcherArray{
-//						&v1beta1.NotificationsInhibitionRuleSpecTargetMatcherArgs{
-//							Type:  pulumi.String("="),
-//							Label: pulumi.String("severity"),
-//							Value: pulumi.String("warning"),
-//						},
-//					},
-//					Equals: pulumi.StringArray{
-//						pulumi.String("namespace"),
-//						pulumi.String("pod"),
-//					},
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 type NotificationsInhibitionRule struct {
 	pulumi.CustomResourceState
 

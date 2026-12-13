@@ -12,57 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages cache configuration for a data source (Grafana Enterprise).
-//
-// Use this resource to enable or disable caching for a particular data source. You can also tune the TTL settings for the cache behaviour, or choose to use defaults.
-//
-// Deleting this resource will cause the cache to be disabled for the target data source.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/enterprise"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			loki, err := oss.NewDataSource(ctx, "loki", &oss.DataSourceArgs{
-//				Type: pulumi.String("loki"),
-//				Name: pulumi.String("loki"),
-//				Url:  pulumi.String("http://localhost:3100"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = enterprise.NewDataSourceCacheConfig(ctx, "loki_cache", &enterprise.DataSourceCacheConfigArgs{
-//				DatasourceUid:  loki.Uid,
-//				Enabled:        pulumi.Bool(true),
-//				UseDefaultTtl:  pulumi.Bool(false),
-//				TtlQueriesMs:   pulumi.Int(60000),
-//				TtlResourcesMs: pulumi.Int(300000),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_data_source_cache_config.name "{{ datasource_uid }}"
-// terraform import grafana_data_source_cache_config.name "{{ orgID }}:{{ datasource_uid }}"
-// ```
 type DataSourceCacheConfig struct {
 	pulumi.CustomResourceState
 
@@ -72,11 +21,11 @@ type DataSourceCacheConfig struct {
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrOutput `pulumi:"orgId"`
-	// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlQueriesMs pulumi.IntPtrOutput `pulumi:"ttlQueriesMs"`
-	// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlResourcesMs pulumi.IntPtrOutput `pulumi:"ttlResourcesMs"`
-	// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+	// If true, use Grafana's default TTLs instead of custom values.
 	UseDefaultTtl pulumi.BoolPtrOutput `pulumi:"useDefaultTtl"`
 }
 
@@ -119,11 +68,11 @@ type dataSourceCacheConfigState struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
-	// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlQueriesMs *int `pulumi:"ttlQueriesMs"`
-	// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlResourcesMs *int `pulumi:"ttlResourcesMs"`
-	// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+	// If true, use Grafana's default TTLs instead of custom values.
 	UseDefaultTtl *bool `pulumi:"useDefaultTtl"`
 }
 
@@ -134,11 +83,11 @@ type DataSourceCacheConfigState struct {
 	Enabled pulumi.BoolPtrInput
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput
-	// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlQueriesMs pulumi.IntPtrInput
-	// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlResourcesMs pulumi.IntPtrInput
-	// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+	// If true, use Grafana's default TTLs instead of custom values.
 	UseDefaultTtl pulumi.BoolPtrInput
 }
 
@@ -159,11 +108,11 @@ type dataSourceCacheConfigArgs struct {
 	Enabled *bool `pulumi:"enabled"`
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
-	// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlQueriesMs *int `pulumi:"ttlQueriesMs"`
-	// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlResourcesMs *int `pulumi:"ttlResourcesMs"`
-	// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+	// If true, use Grafana's default TTLs instead of custom values.
 	UseDefaultTtl *bool `pulumi:"useDefaultTtl"`
 }
 
@@ -175,11 +124,11 @@ type DataSourceCacheConfigArgs struct {
 	Enabled pulumi.BoolPtrInput
 	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput
-	// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlQueriesMs pulumi.IntPtrInput
-	// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+	// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 	TtlResourcesMs pulumi.IntPtrInput
-	// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+	// If true, use Grafana's default TTLs instead of custom values.
 	UseDefaultTtl pulumi.BoolPtrInput
 }
 
@@ -285,17 +234,17 @@ func (o DataSourceCacheConfigOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DataSourceCacheConfig) pulumi.StringPtrOutput { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
-// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+// TTL for query caching, in milliseconds. Ignored if useDefaultTtl is true.
 func (o DataSourceCacheConfigOutput) TtlQueriesMs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DataSourceCacheConfig) pulumi.IntPtrOutput { return v.TtlQueriesMs }).(pulumi.IntPtrOutput)
 }
 
-// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+// TTL for resource caching, in milliseconds. Ignored if useDefaultTtl is true.
 func (o DataSourceCacheConfigOutput) TtlResourcesMs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DataSourceCacheConfig) pulumi.IntPtrOutput { return v.TtlResourcesMs }).(pulumi.IntPtrOutput)
 }
 
-// If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
+// If true, use Grafana's default TTLs instead of custom values.
 func (o DataSourceCacheConfigOutput) UseDefaultTtl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DataSourceCacheConfig) pulumi.BoolPtrOutput { return v.UseDefaultTtl }).(pulumi.BoolPtrOutput)
 }

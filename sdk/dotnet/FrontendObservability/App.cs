@@ -10,53 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.FrontendObservability
 {
-    /// <summary>
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var teststack = Grafana.Cloud.GetStack.Invoke(new()
-    ///     {
-    ///         Name = "gcloudstacktest",
-    ///     });
-    /// 
-    ///     var test_app = new Grafana.FrontendObservability.App("test-app", new()
-    ///     {
-    ///         StackId = Output.Create(teststack.Apply(getStackResult =&gt; getStackResult.Id)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
-    ///         Name = "test-app",
-    ///         AllowedOrigins = new[]
-    ///         {
-    ///             "https://grafana.com",
-    ///         },
-    ///         ExtraLogAttributes = 
-    ///         {
-    ///             { "terraform", "true" },
-    ///         },
-    ///         Settings = 
-    ///         {
-    ///             { "combineLabData", "1" },
-    ///             { "geolocation.enabled", "1" },
-    ///             { "geolocation.level", "3" },
-    ///             { "geolocation.country_denylist", "DE,GR" },
-    ///             { "page_id_parsing.enabled", "0" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:frontendObservability/app:App")]
     public partial class App : global::Pulumi.CustomResource
     {
@@ -71,6 +24,12 @@ namespace Pulumiverse.Grafana.FrontendObservability
         /// </summary>
         [Output("collectorEndpoint")]
         public Output<string> CollectorEndpoint { get; private set; } = null!;
+
+        /// <summary>
+        /// The backend the Frontend Observability App's telemetry is queried from. One of `Loki` or `Pinot`. Defaults to the value stored by the API (`Loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        /// </summary>
+        [Output("datasource")]
+        public Output<string> Datasource { get; private set; } = null!;
 
         /// <summary>
         /// The extra attributes to append in each signal.
@@ -155,6 +114,12 @@ namespace Pulumiverse.Grafana.FrontendObservability
             set => _allowedOrigins = value;
         }
 
+        /// <summary>
+        /// The backend the Frontend Observability App's telemetry is queried from. One of `Loki` or `Pinot`. Defaults to the value stored by the API (`Loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        /// </summary>
+        [Input("datasource")]
+        public Input<string>? Datasource { get; set; }
+
         [Input("extraLogAttributes", required: true)]
         private InputMap<string>? _extraLogAttributes;
 
@@ -216,6 +181,12 @@ namespace Pulumiverse.Grafana.FrontendObservability
         /// </summary>
         [Input("collectorEndpoint")]
         public Input<string>? CollectorEndpoint { get; set; }
+
+        /// <summary>
+        /// The backend the Frontend Observability App's telemetry is queried from. One of `Loki` or `Pinot`. Defaults to the value stored by the API (`Loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+        /// </summary>
+        [Input("datasource")]
+        public Input<string>? Datasource { get; set; }
 
         [Input("extraLogAttributes")]
         private InputMap<string>? _extraLogAttributes;

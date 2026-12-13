@@ -46,41 +46,26 @@ class GetUserResult:
     @_builtins.property
     @pulumi.getter
     def email(self) -> _builtins.str:
-        """
-        The email of the user.
-        """
         return pulumi.get(self, "email")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The ID of the user.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def role(self) -> _builtins.str:
-        """
-        The role of the user.
-        """
         return pulumi.get(self, "role")
 
     @_builtins.property
     @pulumi.getter
     def teams(self) -> Sequence[_builtins.str]:
-        """
-        The IDs of the teams the user belongs to, which are the IDs the `on_call_get_team` data source returns. Empty when the user belongs to no team.
-        """
         return pulumi.get(self, "teams")
 
     @_builtins.property
     @pulumi.getter
     def username(self) -> _builtins.str:
-        """
-        The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
-        """
         return pulumi.get(self, "username")
 
 
@@ -100,21 +85,7 @@ class AwaitableGetUserResult(GetUserResult):
 def get_user(username: Optional[_builtins.str] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetUserResult:
     """
-    Looks up a single Grafana OnCall user by username. To look up many users at once, use `on_call_get_users`.
-
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    alex = grafana.oncall.get_user(username="alex")
-    ```
-
-
-    :param _builtins.str username: The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['username'] = username
@@ -130,21 +101,7 @@ def get_user(username: Optional[_builtins.str] = None,
 def get_user_output(username: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
-    Looks up a single Grafana OnCall user by username. To look up many users at once, use `on_call_get_users`.
-
-    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    alex = grafana.oncall.get_user(username="alex")
-    ```
-
-
-    :param _builtins.str username: The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['username'] = username

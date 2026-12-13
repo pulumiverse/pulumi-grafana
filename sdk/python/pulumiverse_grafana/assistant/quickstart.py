@@ -205,55 +205,7 @@ class Quickstart(pulumi.CustomResource):
                  title: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a Grafana Assistant quickstart prompt shown to users.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.assistant.Quickstart("example",
-            scope="tenant",
-            title="SLO health",
-            prompt="How healthy are my SLOs right now?")
-        # A quickstart with a context item pre-attached. `context_items` is a
-        # JSON-encoded array of Assistant `ChatContextItem` objects. The example below
-        # attaches a Prometheus function so the Assistant starts the conversation
-        # with that function already in context.
-        #
-        # This is an advanced, internal-format field. The most reliable way to obtain a
-        # valid value is to create the quickstart with the desired context through the
-        # Assistant UI and copy the resulting `contextItems` JSON into `jsonencode(...)`.
-        with_context = grafana.assistant.Quickstart("with_context",
-            scope="tenant",
-            title="Investigate Prometheus alerts",
-            prompt="Which alerts are firing right now and why?",
-            context_items=json.dumps([{
-                "node": {
-                    "id": "prometheus-uid",
-                    "name": "Prometheus",
-                    "icon": "database",
-                    "data": {
-                        "type": "datasource",
-                        "data": {
-                            "name": "Prometheus",
-                            "uid": "prometheus-uid",
-                            "type": "prometheus",
-                            "text": "Prometheus",
-                        },
-                    },
-                },
-            }]))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_quickstart.name "{{ id }}"
-        ```
-
+        Create a Quickstart resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -270,55 +222,7 @@ class Quickstart(pulumi.CustomResource):
                  args: QuickstartArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Assistant quickstart prompt shown to users.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.assistant.Quickstart("example",
-            scope="tenant",
-            title="SLO health",
-            prompt="How healthy are my SLOs right now?")
-        # A quickstart with a context item pre-attached. `context_items` is a
-        # JSON-encoded array of Assistant `ChatContextItem` objects. The example below
-        # attaches a Prometheus function so the Assistant starts the conversation
-        # with that function already in context.
-        #
-        # This is an advanced, internal-format field. The most reliable way to obtain a
-        # valid value is to create the quickstart with the desired context through the
-        # Assistant UI and copy the resulting `contextItems` JSON into `jsonencode(...)`.
-        with_context = grafana.assistant.Quickstart("with_context",
-            scope="tenant",
-            title="Investigate Prometheus alerts",
-            prompt="Which alerts are firing right now and why?",
-            context_items=json.dumps([{
-                "node": {
-                    "id": "prometheus-uid",
-                    "name": "Prometheus",
-                    "icon": "database",
-                    "data": {
-                        "type": "datasource",
-                        "data": {
-                            "name": "Prometheus",
-                            "uid": "prometheus-uid",
-                            "type": "prometheus",
-                            "text": "Prometheus",
-                        },
-                    },
-                },
-            }]))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_quickstart.name "{{ id }}"
-        ```
-
+        Create a Quickstart resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param QuickstartArgs args: The arguments to use to populate this resource's properties.

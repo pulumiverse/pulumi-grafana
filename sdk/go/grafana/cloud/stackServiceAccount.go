@@ -12,55 +12,10 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages service accounts of a Grafana Cloud stack using the Cloud API
-// This can be used to bootstrap a management service account for a new stack
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-//
-// Required access policy scopes:
-//
-// * stacks:read
-// * stack-service-accounts:write
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloud.NewStackServiceAccount(ctx, "cloud_sa", &cloud.StackServiceAccountArgs{
-//				StackSlug:  pulumi.String("<your stack slug>"),
-//				Name:       pulumi.String("cloud service account"),
-//				Role:       pulumi.String("Admin"),
-//				IsDisabled: pulumi.Bool(false),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_cloud_stack_service_account.name "{{ stackSlug }}:{{ serviceAccountID }}"
-// ```
 type StackServiceAccount struct {
 	pulumi.CustomResourceState
 
-	// The disabled status for the service account. Defaults to `false`.
+	// The disabled status for the service account.
 	IsDisabled pulumi.BoolPtrOutput `pulumi:"isDisabled"`
 	// The name of the service account.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -105,7 +60,7 @@ func GetStackServiceAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StackServiceAccount resources.
 type stackServiceAccountState struct {
-	// The disabled status for the service account. Defaults to `false`.
+	// The disabled status for the service account.
 	IsDisabled *bool `pulumi:"isDisabled"`
 	// The name of the service account.
 	Name *string `pulumi:"name"`
@@ -115,7 +70,7 @@ type stackServiceAccountState struct {
 }
 
 type StackServiceAccountState struct {
-	// The disabled status for the service account. Defaults to `false`.
+	// The disabled status for the service account.
 	IsDisabled pulumi.BoolPtrInput
 	// The name of the service account.
 	Name pulumi.StringPtrInput
@@ -135,7 +90,7 @@ func StackServiceAccountExists(ctx *pulumi.Context,
 }
 
 type stackServiceAccountArgs struct {
-	// The disabled status for the service account. Defaults to `false`.
+	// The disabled status for the service account.
 	IsDisabled *bool `pulumi:"isDisabled"`
 	// The name of the service account.
 	Name *string `pulumi:"name"`
@@ -146,7 +101,7 @@ type stackServiceAccountArgs struct {
 
 // The set of arguments for constructing a StackServiceAccount resource.
 type StackServiceAccountArgs struct {
-	// The disabled status for the service account. Defaults to `false`.
+	// The disabled status for the service account.
 	IsDisabled pulumi.BoolPtrInput
 	// The name of the service account.
 	Name pulumi.StringPtrInput
@@ -242,7 +197,7 @@ func (o StackServiceAccountOutput) ToStackServiceAccountOutputWithContext(ctx co
 	return o
 }
 
-// The disabled status for the service account. Defaults to `false`.
+// The disabled status for the service account.
 func (o StackServiceAccountOutput) IsDisabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StackServiceAccount) pulumi.BoolPtrOutput { return v.IsDisabled }).(pulumi.BoolPtrOutput)
 }

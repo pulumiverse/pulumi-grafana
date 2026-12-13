@@ -14,16 +14,16 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
     public sealed class NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Client ID to use when authenticating. Required when the block is set.
+        /// Client ID to use when authenticating.
         /// </summary>
-        [Input("clientId")]
-        public Input<string>? ClientId { get; set; }
+        [Input("clientId", required: true)]
+        public Input<string> ClientId { get; set; } = null!;
 
-        [Input("clientSecret")]
+        [Input("clientSecret", required: true)]
         private Input<string>? _clientSecret;
 
         /// <summary>
-        /// Client secret to use when authenticating. Required when the block is set.
+        /// Client secret to use when authenticating.
         /// </summary>
         public Input<string>? ClientSecret
         {
@@ -72,10 +72,10 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         public Input<Inputs.NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfigArgs>? TlsConfig { get; set; }
 
         /// <summary>
-        /// URL for the access token endpoint. Required when the block is set.
+        /// URL for the access token endpoint.
         /// </summary>
-        [Input("tokenUrl")]
-        public Input<string>? TokenUrl { get; set; }
+        [Input("tokenUrl", required: true)]
+        public Input<string> TokenUrl { get; set; } = null!;
 
         public NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args()
         {

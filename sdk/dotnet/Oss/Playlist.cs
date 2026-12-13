@@ -10,53 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages Grafana playlists.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/playlist/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.Playlist("test", new()
-    ///     {
-    ///         Items = new[]
-    ///         {
-    ///             new Grafana.Oss.Inputs.PlaylistItemArgs
-    ///             {
-    ///                 Order = 2,
-    ///                 Type = "dashboard_by_tag",
-    ///                 Value = "terraform",
-    ///             },
-    ///             new Grafana.Oss.Inputs.PlaylistItemArgs
-    ///             {
-    ///                 Order = 1,
-    ///                 Type = "dashboard_by_uid",
-    ///                 Value = "cIBgcSjkk",
-    ///             },
-    ///         },
-    ///         Name = "My Playlist!",
-    ///         Interval = "5m",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_playlist.name "{{ uid }}"
-    /// terraform import grafana_playlist.name "{{ orgID }}:{{ uid }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/playlist:Playlist")]
     public partial class Playlist : global::Pulumi.CustomResource
     {

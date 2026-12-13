@@ -106,29 +106,7 @@ class ProjectAllowedLoadZones(pulumi.CustomResource):
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages allowed private load zones for a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project_allowed_load_zones = grafana.k6.Project("test_project_allowed_load_zones", name="Terraform Project Test Allowed Load Zones")
-        test_allowed_zones = grafana.k6.ProjectAllowedLoadZones("test_allowed_zones",
-            project_id=test_project_allowed_load_zones.id,
-            allowed_load_zones=[
-                "my-load-zone-1",
-                "other-load-zone",
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project_allowed_load_zones.name "{{ project_id }}"
-        ```
-
+        Create a ProjectAllowedLoadZones resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -142,29 +120,7 @@ class ProjectAllowedLoadZones(pulumi.CustomResource):
                  args: ProjectAllowedLoadZonesArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages allowed private load zones for a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project_allowed_load_zones = grafana.k6.Project("test_project_allowed_load_zones", name="Terraform Project Test Allowed Load Zones")
-        test_allowed_zones = grafana.k6.ProjectAllowedLoadZones("test_allowed_zones",
-            project_id=test_project_allowed_load_zones.id,
-            allowed_load_zones=[
-                "my-load-zone-1",
-                "other-load-zone",
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project_allowed_load_zones.name "{{ project_id }}"
-        ```
-
+        Create a ProjectAllowedLoadZones resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProjectAllowedLoadZonesArgs args: The arguments to use to populate this resource's properties.

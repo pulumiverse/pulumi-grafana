@@ -12,64 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// * [Official documentation](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/)
-// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
-//
-// Required access policy scopes:
-//
-// * accesspolicies:read
-// * accesspolicies:write
-// * accesspolicies:delete
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			current, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
-//				Slug: "<your slug>",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			test, err := cloud.NewPrivateDataSourceConnectNetwork(ctx, "test", &cloud.PrivateDataSourceConnectNetworkArgs{
-//				Region:          pulumi.String("prod-us-east-0"),
-//				Name:            pulumi.String("my-pdc"),
-//				DisplayName:     pulumi.String("My PDC"),
-//				StackIdentifier: pulumi.String(current.Id),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloud.NewPrivateDataSourceConnectNetworkToken(ctx, "test", &cloud.PrivateDataSourceConnectNetworkTokenArgs{
-//				PdcNetworkId: test.PdcNetworkId,
-//				Region:       test.Region,
-//				Name:         pulumi.String("my-pdc-token"),
-//				DisplayName:  pulumi.String("My PDC Token"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_cloud_private_data_source_connect_network.name "{{ region }}:{{ policyId }}"
-// ```
 type PrivateDataSourceConnectNetwork struct {
 	pulumi.CustomResourceState
 

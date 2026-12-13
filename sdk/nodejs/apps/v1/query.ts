@@ -6,54 +6,6 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
-/**
- * Manages Grafana Saved Queries, also known as the Query Library, using the Grafana App Platform API (`queries.grafana.app/v1`).
- *
- * The datasource query stored in each target, the target's variable replacements, and a variable's value list definition are passed as raw JSON strings (use `jsonencode()`) because their shape depends on the datasource.
- *
- * * [Query Library documentation](https://grafana.com/docs/grafana/latest/explore/query-management/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.apps.v1.Query("example", {
- *     metadata: {
- *         uid: "example-saved-query",
- *     },
- *     spec: {
- *         targets: [{
- *             propertiesJson: JSON.stringify({
- *                 refId: "A",
- *                 expr: "rate(http_requests_total[$__rate_interval])",
- *                 datasource: {
- *                     type: "prometheus",
- *                     uid: "my-prometheus-uid",
- *                 },
- *             }),
- *         }],
- *         title: "Requests per second",
- *         description: "Prometheus rate of HTTP requests",
- *         isVisible: true,
- *         tags: [
- *             "http",
- *             "prometheus",
- *         ],
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * !/bin/bash
- * Import an existing saved query by its UID
- *
- * ```sh
- * $ pulumi import grafana:apps/v1/query:Query example example-saved-query
- * ```
- */
 export class Query extends pulumi.CustomResource {
     /**
      * Get an existing Query resource's state with the given name, ID, and optional extra

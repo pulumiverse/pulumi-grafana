@@ -15,9 +15,9 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     public sealed class NotificationsReceiverSpecWebhookV1Payload
     {
         /// <summary>
-        /// Custom payload template. Required when the block is set.
+        /// Custom payload template.
         /// </summary>
-        public readonly string? Template;
+        public readonly string Template;
         /// <summary>
         /// Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.&lt;variable_name&gt;`.
         /// </summary>
@@ -25,7 +25,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
 
         [OutputConstructor]
         private NotificationsReceiverSpecWebhookV1Payload(
-            string? template,
+            string template,
 
             ImmutableDictionary<string, string>? vars)
         {

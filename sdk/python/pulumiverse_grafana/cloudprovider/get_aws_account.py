@@ -49,49 +49,31 @@ class GetAwsAccountResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The Terraform Resource ID. This has the format "{{ stack*id }}:{{ resource*id }}".
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        An optional human-readable name for this AWS Account resource.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def regions(self) -> Sequence[_builtins.str]:
-        """
-        A set of regions that this AWS Account resource applies to.
-        """
         return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
-        """
-        The ID given by the Grafana Cloud Provider API to this AWS Account resource.
-        """
         return pulumi.get(self, "resource_id")
 
     @_builtins.property
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
-        """
-        An IAM Role ARN string to represent with this AWS Account resource.
-        """
         return pulumi.get(self, "role_arn")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
-        """
-        The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-        """
         return pulumi.get(self, "stack_id")
 
 
@@ -113,35 +95,7 @@ def get_aws_account(resource_id: Optional[_builtins.str] = None,
                     stack_id: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsAccountResult:
     """
-    This data source allows you to look up an existing Grafana Cloud AWS Account resource in your stack.
-
-    Refer to Configure authentication for the Grafana Provider
-    for information on authentication and required access policy scopes.
-
-    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.cloud.get_stack(slug="gcloudstacktest")
-    test_aws_account = grafana.cloudprovider.AwsAccount("test",
-        stack_id=test.id,
-        role_arn=test_aws_iam_role["arn"],
-        regions=[
-            "us-east-2",
-            "eu-west-3",
-        ])
-    test_get_aws_account = grafana.cloudprovider.get_aws_account_output(stack_id=test.id,
-        resource_id=test_aws_account.resource_id)
-    ```
-
-
-    :param _builtins.str resource_id: The ID given by the Grafana Cloud Provider API to this AWS Account resource.
-    :param _builtins.str stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['resourceId'] = resource_id
@@ -160,35 +114,7 @@ def get_aws_account_output(resource_id: pulumi.Input[Optional[_builtins.str]] = 
                            stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsAccountResult]:
     """
-    This data source allows you to look up an existing Grafana Cloud AWS Account resource in your stack.
-
-    Refer to Configure authentication for the Grafana Provider
-    for information on authentication and required access policy scopes.
-
-    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.cloud.get_stack(slug="gcloudstacktest")
-    test_aws_account = grafana.cloudprovider.AwsAccount("test",
-        stack_id=test.id,
-        role_arn=test_aws_iam_role["arn"],
-        regions=[
-            "us-east-2",
-            "eu-west-3",
-        ])
-    test_get_aws_account = grafana.cloudprovider.get_aws_account_output(stack_id=test.id,
-        resource_id=test_aws_account.resource_id)
-    ```
-
-
-    :param _builtins.str resource_id: The ID given by the Grafana Cloud Provider API to this AWS Account resource.
-    :param _builtins.str stack_id: The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['resourceId'] = resource_id

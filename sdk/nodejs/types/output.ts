@@ -30,11 +30,11 @@ export namespace alerting {
          */
         basicAuthUser?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -49,7 +49,7 @@ export namespace alerting {
 
     export interface ContactPointDingding {
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -61,7 +61,7 @@ export namespace alerting {
          */
         messageType?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -80,19 +80,19 @@ export namespace alerting {
 
     export interface ContactPointDiscord {
         /**
-         * The URL of a custom avatar image to use. Defaults to ``.
+         * The URL of a custom avatar image to use.
          */
         avatarUrl?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
-         * The templated content of the message. Defaults to ``.
+         * The templated content of the message.
          */
         message?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -108,7 +108,7 @@ export namespace alerting {
          */
         url: string;
         /**
-         * Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+         * Whether to use the bot account's plain username instead of "Grafana."
          */
         useDiscordUsername?: boolean;
     }
@@ -119,23 +119,23 @@ export namespace alerting {
          */
         addresses: string[];
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
-         * The templated content of the email. Defaults to ``.
+         * The templated content of the email.
          */
         message?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
-         * Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+         * Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
          */
         singleEmail?: boolean;
         /**
-         * The templated subject line of the email. Defaults to ``.
+         * The templated subject line of the email.
          */
         subject?: string;
         /**
@@ -146,7 +146,7 @@ export namespace alerting {
 
     export interface ContactPointGooglechat {
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -154,7 +154,7 @@ export namespace alerting {
          */
         hideOpenButton?: boolean;
         /**
-         * Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+         * Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
          */
         hideVersionInfo?: boolean;
         /**
@@ -162,7 +162,7 @@ export namespace alerting {
          */
         message?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -197,7 +197,7 @@ export namespace alerting {
          */
         description?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -237,7 +237,7 @@ export namespace alerting {
          */
         resolveTransition?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -260,7 +260,7 @@ export namespace alerting {
 
     export interface ContactPointKafka {
         /**
-         * The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+         * The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
          */
         apiVersion?: string;
         /**
@@ -276,7 +276,7 @@ export namespace alerting {
          */
         details?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -288,7 +288,7 @@ export namespace alerting {
          */
         restProxyUrl: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -311,11 +311,11 @@ export namespace alerting {
          */
         description?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -350,7 +350,7 @@ export namespace alerting {
          */
         basicAuthUser?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -366,7 +366,7 @@ export namespace alerting {
          */
         message?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -397,7 +397,7 @@ export namespace alerting {
          */
         description?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -417,7 +417,7 @@ export namespace alerting {
          */
         sendTagsAs?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -471,7 +471,7 @@ export namespace alerting {
          */
         details?: {[key: string]: string};
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -483,7 +483,7 @@ export namespace alerting {
          */
         integrationKey: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -518,7 +518,7 @@ export namespace alerting {
          */
         device?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -546,7 +546,7 @@ export namespace alerting {
          */
         retry?: number;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -581,7 +581,7 @@ export namespace alerting {
          */
         check?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -601,7 +601,7 @@ export namespace alerting {
          */
         namespace?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -620,7 +620,7 @@ export namespace alerting {
          */
         color?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -652,7 +652,7 @@ export namespace alerting {
          */
         recipient?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -691,12 +691,12 @@ export namespace alerting {
          */
         assumeRoleArn?: string;
         /**
-         * The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+         * The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
          */
         authProvider?: string;
         body?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -704,7 +704,7 @@ export namespace alerting {
          */
         externalId?: string;
         /**
-         * The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+         * The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
          */
         messageFormat?: string;
         /**
@@ -712,7 +712,7 @@ export namespace alerting {
          */
         secretKey?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         subject?: string;
@@ -728,7 +728,7 @@ export namespace alerting {
 
     export interface ContactPointTeam {
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -740,7 +740,7 @@ export namespace alerting {
          */
         sectionTitle?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -767,7 +767,7 @@ export namespace alerting {
          */
         disableNotifications?: boolean;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -791,7 +791,7 @@ export namespace alerting {
          */
         protectContent?: boolean;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -814,7 +814,7 @@ export namespace alerting {
          */
         description?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -826,7 +826,7 @@ export namespace alerting {
          */
         recipientId: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -845,7 +845,7 @@ export namespace alerting {
          */
         description?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -853,7 +853,7 @@ export namespace alerting {
          */
         messageType?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -876,7 +876,7 @@ export namespace alerting {
          */
         apiUrl?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -888,7 +888,7 @@ export namespace alerting {
          */
         roomId: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -919,7 +919,7 @@ export namespace alerting {
          */
         basicAuthUser?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -951,7 +951,7 @@ export namespace alerting {
          */
         payload?: outputs.alerting.ContactPointWebhookPayload;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -1035,7 +1035,7 @@ export namespace alerting {
          */
         proxyConnectHeader?: {[key: string]: string};
         /**
-         * Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+         * Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
          */
         proxyFromEnvironment?: boolean;
         /**
@@ -1058,7 +1058,7 @@ export namespace alerting {
          */
         clientKey?: string;
         /**
-         * Do not verify the server's certificate chain and host name. Defaults to `false`.
+         * Do not verify the server's certificate chain and host name.
          */
         insecureSkipVerify?: boolean;
     }
@@ -1084,7 +1084,7 @@ export namespace alerting {
          */
         corpId?: string;
         /**
-         * Whether to disable sending resolve messages. Defaults to `false`.
+         * Whether to disable sending resolve messages.
          */
         disableResolveMessage?: boolean;
         /**
@@ -1100,7 +1100,7 @@ export namespace alerting {
          */
         secret?: string;
         /**
-         * Additional custom properties to attach to the notifier. Defaults to `map[]`.
+         * Additional custom properties to attach to the notifier.
          */
         settings?: {[key: string]: string};
         /**
@@ -1447,7 +1447,7 @@ export namespace alerting {
 
     export interface RuleGroupRule {
         /**
-         * Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+         * Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
          */
         annotations?: {[key: string]: string};
         /**
@@ -1463,11 +1463,11 @@ export namespace alerting {
          */
         execErrState?: string;
         /**
-         * The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+         * The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
          */
         for?: string;
         /**
-         * Sets whether the alert should be paused or not. Defaults to `false`.
+         * Sets whether the alert should be paused or not.
          */
         isPaused?: boolean;
         /**
@@ -1475,7 +1475,7 @@ export namespace alerting {
          */
         keepFiringFor?: string;
         /**
-         * Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+         * Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
          */
         labels?: {[key: string]: string};
         /**
@@ -1514,7 +1514,7 @@ export namespace alerting {
          */
         model: string;
         /**
-         * An optional identifier for the type of query being executed. Defaults to ``.
+         * An optional identifier for the type of query being executed.
          */
         queryType?: string;
         /**
@@ -1622,7 +1622,7 @@ export namespace alerting {
 
         export interface AlertRuleOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -1665,11 +1665,11 @@ export namespace alerting {
              */
             noDataState: string;
             /**
-             * Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
+             * Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of namedRoutingTree or simplified_routing
              */
             notificationSettings?: outputs.alerting.v0alpha1.AlertRuleSpecNotificationSettings;
             /**
-             * Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
+             * Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
              */
             panelRef?: {[key: string]: string};
             /**
@@ -1817,7 +1817,7 @@ export namespace alerting {
 
         export interface RecordingRuleOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -1897,7 +1897,7 @@ export namespace alerting {
 
         export interface RuleSequenceOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -1972,7 +1972,7 @@ export namespace alerting {
 
         export interface AlertEnrichmentOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -2516,7 +2516,7 @@ export namespace alerting {
 
         export interface AlertRuleOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -2535,7 +2535,7 @@ export namespace alerting {
              */
             execErrState: string;
             /**
-             * The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+             * The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
              */
             expressions: {[key: string]: outputs.alerting.v1beta1.AlertRuleSpecExpressions};
             /**
@@ -2559,11 +2559,11 @@ export namespace alerting {
              */
             noDataState: string;
             /**
-             * Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+             * Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
              */
             notificationSettings?: outputs.alerting.v1beta1.AlertRuleSpecNotificationSettings;
             /**
-             * Reference to the dashboard panel this alert rule is associated with, as an object with `dashboardUid` (string) and `panelId` (number).
+             * Reference to the dashboard panel this alert rule is associated with.
              */
             panelRef?: outputs.alerting.v1beta1.AlertRuleSpecPanelRef;
             /**
@@ -2581,15 +2581,36 @@ export namespace alerting {
         }
 
         export interface AlertRuleSpecExpressions {
-            datasourceUid: string;
+            /**
+             * The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+             */
+            datasourceUid?: string;
+            /**
+             * The query or expression model as a JSON object string, for example from `jsonencode`.
+             */
             model: string;
-            queryType: string;
-            relativeTimeRange: outputs.alerting.v1beta1.AlertRuleSpecExpressionsRelativeTimeRange;
-            source: boolean;
+            /**
+             * The query type, if the datasource needs one.
+             */
+            queryType?: string;
+            /**
+             * The time range to query, relative to the evaluation time.
+             */
+            relativeTimeRange?: outputs.alerting.v1beta1.AlertRuleSpecExpressionsRelativeTimeRange;
+            /**
+             * Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+             */
+            source?: boolean;
         }
 
         export interface AlertRuleSpecExpressionsRelativeTimeRange {
+            /**
+             * How far back the range starts, as a duration (for example `10m`).
+             */
             from: string;
+            /**
+             * How far back the range ends, as a duration (for example `0s`).
+             */
             to: string;
         }
 
@@ -2643,7 +2664,13 @@ export namespace alerting {
         }
 
         export interface AlertRuleSpecPanelRef {
+            /**
+             * The UID of the dashboard.
+             */
             dashboardUid: string;
+            /**
+             * The ID of the panel in the dashboard.
+             */
             panelId: number;
         }
 
@@ -2687,7 +2714,7 @@ export namespace alerting {
 
         export interface NotificationsInhibitionRuleOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -2756,7 +2783,7 @@ export namespace alerting {
 
         export interface NotificationsReceiverOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -3542,7 +3569,7 @@ export namespace alerting {
              */
             message?: string;
             /**
-             * Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
+             * Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
              */
             phoneNumber?: string;
             /**
@@ -3554,11 +3581,11 @@ export namespace alerting {
              */
             subject?: string;
             /**
-             * The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+             * The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
              */
             targetArn?: string;
             /**
-             * If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+             * If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
              */
             topicArn?: string;
             /**
@@ -3818,9 +3845,9 @@ export namespace alerting {
              */
             header?: string;
             /**
-             * Secret Required when the block is set.
+             * Secret
              */
-            secret?: string;
+            secret: string;
             /**
              * If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
              */
@@ -3836,13 +3863,13 @@ export namespace alerting {
 
         export interface NotificationsReceiverSpecWebhookV1HttpConfigOauth2 {
             /**
-             * Client ID to use when authenticating. Required when the block is set.
+             * Client ID to use when authenticating.
              */
-            clientId?: string;
+            clientId: string;
             /**
-             * Client secret to use when authenticating. Required when the block is set.
+             * Client secret to use when authenticating.
              */
-            clientSecret?: string;
+            clientSecret: string;
             /**
              * Optional parameters to append to the access token request.
              */
@@ -3860,9 +3887,9 @@ export namespace alerting {
              */
             tlsConfig?: outputs.alerting.v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2TlsConfig;
             /**
-             * URL for the access token endpoint. Required when the block is set.
+             * URL for the access token endpoint.
              */
-            tokenUrl?: string;
+            tokenUrl: string;
         }
 
         export interface NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig {
@@ -3875,7 +3902,7 @@ export namespace alerting {
              */
             proxyConnectHeader?: {[key: string]: string};
             /**
-             * Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
+             * Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
              */
             proxyFromEnvironment?: boolean;
             /**
@@ -3905,9 +3932,9 @@ export namespace alerting {
 
         export interface NotificationsReceiverSpecWebhookV1Payload {
             /**
-             * Custom payload template. Required when the block is set.
+             * Custom payload template.
              */
-            template?: string;
+            template: string;
             /**
              * Optionally provide a variables to be used in the payload template. They will be available in the template as `.Vars.<variable_name>`.
              */
@@ -3990,11 +4017,11 @@ export namespace alerting {
              */
             folderUid?: string;
             /**
-             * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+             * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
              */
             orgId?: number;
             /**
-             * The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
+             * The unique identifier of the resource.
              */
             uid: string;
             /**
@@ -4013,7 +4040,7 @@ export namespace alerting {
 
         export interface NotificationsRoutingTreeOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4032,7 +4059,7 @@ export namespace alerting {
              */
             disableProvenance: boolean;
             /**
-             * Routing rules for specific label sets.
+             * Child routes of this route.
              */
             routes?: outputs.alerting.v1beta1.NotificationsRoutingTreeSpecRoute[];
         }
@@ -4098,23 +4125,14 @@ export namespace alerting {
              */
             repeatInterval?: string;
             /**
-             * Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
+             * Child routes of this route.
              */
             routes?: outputs.alerting.v1beta1.NotificationsRoutingTreeSpecRouteRoute[];
         }
 
         export interface NotificationsRoutingTreeSpecRouteMatcher {
-            /**
-             * The name of the label to match against.
-             */
             label: string;
-            /**
-             * The matching operator. One of `=`, `!=`, `=~`, `!~`.
-             */
             type: string;
-            /**
-             * The label value to match against.
-             */
             value: string;
         }
 
@@ -4162,17 +4180,8 @@ export namespace alerting {
         }
 
         export interface NotificationsRoutingTreeSpecRouteRouteMatcher {
-            /**
-             * The name of the label to match against.
-             */
             label: string;
-            /**
-             * The matching operator. One of `=`, `!=`, `=~`, `!~`.
-             */
             type: string;
-            /**
-             * The label value to match against.
-             */
             value: string;
         }
 
@@ -4220,17 +4229,8 @@ export namespace alerting {
         }
 
         export interface NotificationsRoutingTreeSpecRouteRouteRouteMatcher {
-            /**
-             * The name of the label to match against.
-             */
             label: string;
-            /**
-             * The matching operator. One of `=`, `!=`, `=~`, `!~`.
-             */
             type: string;
-            /**
-             * The label value to match against.
-             */
             value: string;
         }
 
@@ -4278,17 +4278,8 @@ export namespace alerting {
         }
 
         export interface NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher {
-            /**
-             * The name of the label to match against.
-             */
             label: string;
-            /**
-             * The matching operator. One of `=`, `!=`, `=~`, `!~`.
-             */
             type: string;
-            /**
-             * The label value to match against.
-             */
             value: string;
         }
 
@@ -4332,17 +4323,8 @@ export namespace alerting {
         }
 
         export interface NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher {
-            /**
-             * The name of the label to match against.
-             */
             label: string;
-            /**
-             * The matching operator. One of `=`, `!=`, `=~`, `!~`.
-             */
             type: string;
-            /**
-             * The label value to match against.
-             */
             value: string;
         }
 
@@ -4379,7 +4361,7 @@ export namespace alerting {
 
         export interface NotificationsTemplateGroupOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4436,7 +4418,7 @@ export namespace alerting {
 
         export interface NotificationsTimeIntervalOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4525,7 +4507,7 @@ export namespace alerting {
 
         export interface RecordingRuleOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4536,7 +4518,7 @@ export namespace alerting {
 
         export interface RecordingRuleSpec {
             /**
-             * The stages of the rule, keyed by reference ID. Each expression is an object with `model` (the query or expression model as a JSON string, for example from `jsonencode`), `datasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `queryType`, `relativeTimeRange` (an object with `from` and `to` durations) and `source`. Exactly one expression must set `source = true`. Every field must be set; use `null` for unused fields.
+             * The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
              */
             expressions: {[key: string]: outputs.alerting.v1beta1.RecordingRuleSpecExpressions};
             /**
@@ -4566,15 +4548,36 @@ export namespace alerting {
         }
 
         export interface RecordingRuleSpecExpressions {
-            datasourceUid: string;
+            /**
+             * The UID of the datasource to run the query against. Use `__expr__` for server-side expressions.
+             */
+            datasourceUid?: string;
+            /**
+             * The query or expression model as a JSON object string, for example from `jsonencode`.
+             */
             model: string;
-            queryType: string;
-            relativeTimeRange: outputs.alerting.v1beta1.RecordingRuleSpecExpressionsRelativeTimeRange;
-            source: boolean;
+            /**
+             * The query type, if the datasource needs one.
+             */
+            queryType?: string;
+            /**
+             * The time range to query, relative to the evaluation time.
+             */
+            relativeTimeRange?: outputs.alerting.v1beta1.RecordingRuleSpecExpressionsRelativeTimeRange;
+            /**
+             * Whether this expression is the rule's condition (alert rules) or the recorded value (recording rules).
+             */
+            source?: boolean;
         }
 
         export interface RecordingRuleSpecExpressionsRelativeTimeRange {
+            /**
+             * How far back the range starts, as a duration (for example `10m`).
+             */
             from: string;
+            /**
+             * How far back the range ends, as a duration (for example `0s`).
+             */
             to: string;
         }
 
@@ -4618,7 +4621,7 @@ export namespace alerting {
 
         export interface RuleSequenceOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4695,7 +4698,7 @@ export namespace apps {
 
         export interface PlaylistOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4757,7 +4760,7 @@ export namespace apps {
 
         export interface ProvisioningConnectionOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -4846,7 +4849,7 @@ export namespace apps {
 
         export interface ProvisioningRepositoryOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -5156,7 +5159,7 @@ export namespace apps {
 
         export interface PlaylistOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -5218,7 +5221,7 @@ export namespace apps {
 
         export interface QueryOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -5328,7 +5331,7 @@ export namespace apps {
              */
             allowUiUpdates?: boolean;
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -5392,7 +5395,7 @@ export namespace apps {
              */
             allowUiUpdates?: boolean;
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -5456,7 +5459,7 @@ export namespace apps {
              */
             allowUiUpdates?: boolean;
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6015,7 +6018,7 @@ export namespace cloud {
 
         export interface ProductActivationAppO11yConfigOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6064,7 +6067,7 @@ export namespace cloud {
 
         export interface ProductActivationDbO11yConfigOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6113,7 +6116,7 @@ export namespace cloud {
 
         export interface ProductActivationK8sO11yConfigOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6162,7 +6165,7 @@ export namespace cloud {
 
         export interface ServiceModelComponentOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6672,11 +6675,11 @@ export namespace enterprise {
          */
         permission: string;
         /**
-         * ID of the team to manage permissions for. Defaults to `0`.
+         * ID of the team to manage permissions for.
          */
         teamId?: string;
         /**
-         * ID of the user or service account to manage permissions for. Defaults to `0`.
+         * ID of the user or service account to manage permissions for.
          */
         userId?: string;
     }
@@ -6756,7 +6759,7 @@ export namespace enterprise {
          */
         action: string;
         /**
-         * Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
+         * Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
          */
         scope?: string;
     }
@@ -6826,7 +6829,7 @@ export namespace enterprise {
 
         export interface SecretKeeperOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -6901,7 +6904,7 @@ export namespace enterprise {
 
         export interface SecretSecureValueOptions {
             /**
-             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+             * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
              */
             managerIdentity?: string;
             /**
@@ -7158,7 +7161,7 @@ export namespace onCall {
 
     export interface IntegrationDefaultRouteMsteams {
         /**
-         * Enable notification in MS teams. Defaults to `true`.
+         * Enable notification in MS teams.
          */
         enabled?: boolean;
         /**
@@ -7173,14 +7176,14 @@ export namespace onCall {
          */
         channelId?: string;
         /**
-         * Enable notification in Slack. Defaults to `true`.
+         * Enable notification in Slack.
          */
         enabled?: boolean;
     }
 
     export interface IntegrationDefaultRouteTelegram {
         /**
-         * Enable notification in Telegram. Defaults to `true`.
+         * Enable notification in Telegram.
          */
         enabled?: boolean;
         /**
@@ -7338,7 +7341,7 @@ export namespace onCall {
 
     export interface RouteMsteams {
         /**
-         * Enable notification in MS teams. Defaults to `true`.
+         * Enable notification in MS teams.
          */
         enabled?: boolean;
         /**
@@ -7353,14 +7356,14 @@ export namespace onCall {
          */
         channelId?: string;
         /**
-         * Enable notification in Slack. Defaults to `true`.
+         * Enable notification in Slack.
          */
         enabled?: boolean;
     }
 
     export interface RouteTelegram {
         /**
-         * Enable notification in Telegram. Defaults to `true`.
+         * Enable notification in Telegram.
          */
         enabled?: boolean;
         /**
@@ -7639,11 +7642,11 @@ export namespace oss {
          */
         permission: string;
         /**
-         * ID of the team to manage permissions for. Defaults to `0`.
+         * ID of the team to manage permissions for.
          */
         teamId?: string;
         /**
-         * ID of the user or service account to manage permissions for. Defaults to `0`.
+         * ID of the user or service account to manage permissions for.
          */
         userId?: string;
     }
@@ -7658,7 +7661,7 @@ export namespace oss {
          */
         config: outputs.oss.SsoSettingsLdapSettingsConfig;
         /**
-         * Define whether this configuration is enabled for LDAP. Defaults to `true`.
+         * Define whether this configuration is enabled for LDAP.
          */
         enabled?: boolean;
         /**
@@ -7802,7 +7805,7 @@ export namespace oss {
          */
         allowedDomains?: string;
         /**
-         * List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed*groups, you must also configure groups*attribute_path.
+         * List of comma- or space-separated groups. The user should be a member of at least one group to log in. For Generic OAuth, if you configure allowed_groups, you must also configure groups_attribute_path.
          */
         allowedGroups?: string;
         /**
@@ -7814,7 +7817,7 @@ export namespace oss {
          */
         apiUrl?: string;
         /**
-         * It determines how client*id and client*secret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
+         * It determines how clientId and clientSecret are sent to Oauth2 provider. Possible values are AutoDetect, InParams, InHeader. Default is AutoDetect.
          */
         authStyle?: string;
         /**
@@ -7834,7 +7837,7 @@ export namespace oss {
          */
         clientSecret?: string;
         /**
-         * Custom fields to configure for OAuth2 such as the [force*use*graph_api](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
+         * Custom fields to configure for OAuth2 such as the [forceUseGraphApi](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/#force-fetching-groups-from-microsoft-graph-api) field.
          */
         custom?: {[key: string]: string};
         /**
@@ -7858,11 +7861,11 @@ export namespace oss {
          */
         emptyScopes?: boolean;
         /**
-         * Define whether this configuration is enabled for the specified provider. Defaults to `true`.
+         * Define whether this configuration is enabled for the specified provider.
          */
         enabled?: boolean;
         /**
-         * JMESPath expression to use for user group lookup. If you configure allowed*groups, you must also configure groups*attribute_path.
+         * JMESPath expression to use for user group lookup. If you configure allowed_groups, you must also configure groups_attribute_path.
          */
         groupsAttributePath?: string;
         /**
@@ -7914,7 +7917,7 @@ export namespace oss {
          */
         skipOrgRoleSync?: boolean;
         /**
-         * String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team*ids, you must also configure teams*url and team*ids*attribute_path.
+         * String list of Team Ids. If set, the user must be a member of one of the given teams to log in. If you configure team_ids, you must also configure teamsUrl and team_ids_attribute_path.
          */
         teamIds?: string;
         /**
@@ -7922,7 +7925,7 @@ export namespace oss {
          */
         teamIdsAttributePath?: string;
         /**
-         * The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams*url, you must also configure team*ids*attribute*path. Only applicable to Generic OAuth.
+         * The URL used to query for Team Ids. If not set, the default value is /teams. If you configure teams_url, you must also configure team_ids_attribute_path. Only applicable to Generic OAuth.
          */
         teamsUrl?: string;
         /**
@@ -8017,7 +8020,7 @@ export namespace oss {
          */
         clientSecret?: string;
         /**
-         * Define whether this configuration is enabled for SAML. Defaults to `true`.
+         * Define whether this configuration is enabled for SAML.
          */
         enabled?: boolean;
         /**
@@ -8612,7 +8615,7 @@ export namespace slo {
 
     export interface SLOQueryRatio {
         /**
-         * Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+         * Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
          */
         groupByLabels: string[];
         /**
@@ -8710,23 +8713,23 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsDns {
         /**
-         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
          */
         ipVersion?: string;
         /**
-         * Port to target. Defaults to `53`.
+         * Port to target.
          */
         port?: number;
         /**
-         * `TCP` or `UDP`. Defaults to `UDP`.
+         * `TCP` or `UDP`.
          */
         protocol?: string;
         /**
-         * One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
+         * One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
          */
         recordType?: string;
         /**
-         * DNS server address to target. Defaults to `8.8.8.8`.
+         * DNS server address to target.
          */
         server?: string;
         /**
@@ -8786,7 +8789,7 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsGrpc {
         /**
-         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
          */
         ipVersion?: string;
         /**
@@ -8794,7 +8797,7 @@ export namespace syntheticMonitoring {
          */
         service?: string;
         /**
-         * Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+         * Whether or not TLS is used when the connection is initiated.
          */
         tls?: boolean;
         /**
@@ -8817,7 +8820,7 @@ export namespace syntheticMonitoring {
          */
         clientKey?: string;
         /**
-         * Disable target certificate validation. Defaults to `false`.
+         * Disable target certificate validation.
          */
         insecureSkipVerify?: boolean;
         /**
@@ -8864,11 +8867,11 @@ export namespace syntheticMonitoring {
          */
         failIfHeaderNotMatchesRegexps?: outputs.syntheticMonitoring.CheckSettingsHttpFailIfHeaderNotMatchesRegexp[];
         /**
-         * Fail if SSL is not present. Defaults to `false`.
+         * Fail if SSL is not present.
          */
         failIfNotSsl?: boolean;
         /**
-         * Fail if SSL is present. Defaults to `false`.
+         * Fail if SSL is present.
          */
         failIfSsl?: boolean;
         /**
@@ -8876,15 +8879,15 @@ export namespace syntheticMonitoring {
          */
         headers?: string[];
         /**
-         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
          */
         ipVersion?: string;
         /**
-         * Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
+         * Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
          */
         method?: string;
         /**
-         * Do not follow redirects. Defaults to `false`.
+         * Do not follow redirects.
          */
         noFollowRedirects?: boolean;
         /**
@@ -8896,7 +8899,7 @@ export namespace syntheticMonitoring {
          */
         proxyUrl?: string;
         /**
-         * The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
+         * The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
          *
          * @deprecated `secretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secretManagerEnabled` from your configuration.
          */
@@ -8928,7 +8931,7 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsHttpFailIfHeaderMatchesRegexp {
         /**
-         * Allow header to be missing from responses. Defaults to `false`.
+         * Allow header to be missing from responses.
          */
         allowMissing?: boolean;
         /**
@@ -8943,7 +8946,7 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsHttpFailIfHeaderNotMatchesRegexp {
         /**
-         * Allow header to be missing from responses. Defaults to `false`.
+         * Allow header to be missing from responses.
          */
         allowMissing?: boolean;
         /**
@@ -8970,7 +8973,7 @@ export namespace syntheticMonitoring {
          */
         clientKey?: string;
         /**
-         * Disable target certificate validation. Defaults to `false`.
+         * Disable target certificate validation.
          */
         insecureSkipVerify?: boolean;
         /**
@@ -9000,7 +9003,7 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsMultihttpEntryAssertion {
         /**
-         * The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
+         * The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
          */
         condition?: string;
         /**
@@ -9008,11 +9011,11 @@ export namespace syntheticMonitoring {
          */
         expression?: string;
         /**
-         * The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
+         * The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
          */
         subject?: string;
         /**
-         * The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
+         * The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
          */
         type: string;
         /**
@@ -9095,22 +9098,22 @@ export namespace syntheticMonitoring {
          */
         name?: string;
         /**
-         * The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
+         * The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
          */
         type: string;
     }
 
     export interface CheckSettingsPing {
         /**
-         * Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
+         * Set the DF-bit in the IP-header. Only works with ipV4.
          */
         dontFragment?: boolean;
         /**
-         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
          */
         ipVersion?: string;
         /**
-         * Payload size. Defaults to `0`.
+         * Payload size.
          */
         payloadSize?: number;
         /**
@@ -9125,7 +9128,7 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsTcp {
         /**
-         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
+         * Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
          */
         ipVersion?: string;
         /**
@@ -9137,7 +9140,7 @@ export namespace syntheticMonitoring {
          */
         sourceIpAddress?: string;
         /**
-         * Whether or not TLS is used when the connection is initiated. Defaults to `false`.
+         * Whether or not TLS is used when the connection is initiated.
          */
         tls?: boolean;
         /**
@@ -9156,7 +9159,7 @@ export namespace syntheticMonitoring {
          */
         send: string;
         /**
-         * Upgrade TCP connection to TLS. Defaults to `false`.
+         * Upgrade TCP connection to TLS.
          */
         startTls?: boolean;
     }
@@ -9175,7 +9178,7 @@ export namespace syntheticMonitoring {
          */
         clientKey?: string;
         /**
-         * Disable target certificate validation. Defaults to `false`.
+         * Disable target certificate validation.
          */
         insecureSkipVerify?: boolean;
         /**
@@ -9186,15 +9189,15 @@ export namespace syntheticMonitoring {
 
     export interface CheckSettingsTraceroute {
         /**
-         * Maximum TTL for the trace Defaults to `64`.
+         * Maximum TTL for the trace
          */
         maxHops?: number;
         /**
-         * Maximum number of hosts to travers that give no response Defaults to `15`.
+         * Maximum number of hosts to travers that give no response
          */
         maxUnknownHops?: number;
         /**
-         * Reverse lookup hostnames from IP addresses Defaults to `true`.
+         * Reverse lookup hostnames from IP addresses
          */
         ptrLookup?: boolean;
     }

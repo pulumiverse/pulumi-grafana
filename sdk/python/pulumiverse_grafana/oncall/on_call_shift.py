@@ -41,7 +41,7 @@ class OnCallShiftArgs:
 
         :param pulumi.Input[_builtins.int] duration: The duration of the event.
         :param pulumi.Input[_builtins.str] start: The start time of the on-call shift. This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
-        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling*users, recurrent*event, single_event
+        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling_users, recurrent_event, single_event
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] by_days: This parameter takes a list of days in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] by_monthdays: This parameter takes a list of days of the month.  Valid values are 1 to 31 or -31 to -1
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] by_months: This parameter takes a list of months. Valid values are 1 to 12
@@ -54,7 +54,7 @@ class OnCallShiftArgs:
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The shift's timezone.  Overrides schedule's timezone.
         :param pulumi.Input[_builtins.str] until: The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single*event and recurrent*event event type).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single_event and recurrent_event event type).
         :param pulumi.Input[_builtins.str] week_start: Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         pulumi.set(__self__, "duration", duration)
@@ -117,7 +117,7 @@ class OnCallShiftArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The shift's type. Can be rolling*users, recurrent*event, single_event
+        The shift's type. Can be rolling_users, recurrent_event, single_event
         """
         return pulumi.get(self, "type")
 
@@ -273,7 +273,7 @@ class OnCallShiftArgs:
     @pulumi.getter
     def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of on-call users (for single*event and recurrent*event event type).
+        The list of on-call users (for single_event and recurrent_event event type).
         """
         return pulumi.get(self, "users")
 
@@ -330,9 +330,9 @@ class _OnCallShiftState:
         :param pulumi.Input[_builtins.int] start_rotation_from_user_index: The index of the list of users in rolling_users, from which on-call rotation starts.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The shift's timezone.  Overrides schedule's timezone.
-        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling*users, recurrent*event, single_event
+        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling_users, recurrent_event, single_event
         :param pulumi.Input[_builtins.str] until: The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single*event and recurrent*event event type).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single_event and recurrent_event event type).
         :param pulumi.Input[_builtins.str] week_start: Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         if by_days is not None:
@@ -530,7 +530,7 @@ class _OnCallShiftState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The shift's type. Can be rolling*users, recurrent*event, single_event
+        The shift's type. Can be rolling_users, recurrent_event, single_event
         """
         return pulumi.get(self, "type")
 
@@ -554,7 +554,7 @@ class _OnCallShiftState:
     @pulumi.getter
     def users(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of on-call users (for single*event and recurrent*event event type).
+        The list of on-call users (for single_event and recurrent_event event type).
         """
         return pulumi.get(self, "users")
 
@@ -600,77 +600,7 @@ class OnCallShift(pulumi.CustomResource):
                  week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumi_std as std
-        import pulumiverse_grafana as grafana
-
-        alex = grafana.oncall.get_user(username="alex")
-        my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-        example_shift = grafana.oncall.OnCallShift("example_shift",
-            name="Example Shift",
-            type="recurrent_event",
-            start="2020-09-07T14:00:00",
-            duration=int(60 * 30),
-            frequency="weekly",
-            interval=2,
-            by_days=[
-                "MO",
-                "FR",
-            ],
-            week_start="MO",
-            users=[alex.id],
-            time_zone="UTC",
-            team_id=my_team_get_team.id)
-        #//////
-        # Advanced example: a rotation built from a list of emails
-        #//////
-        # Reads every OnCall user once, instead of one function per person
-        all = grafana.oncall.get_users()
-        # The people in the rotation, in order. Each person takes one turn.
-        emea_rotation = [
-            "alfa@example.com",
-            "bravo@example.com",
-            "charlie@example.com",
-        ]
-        # To list people by Grafana login instead, key this map by user.username
-        oncall_user_ids_by_email = {std.lower(input=user.email).result: user.id for user in all.users}
-        emea_missing_emails = [email for email in emea_rotation if not std.contains(input=std.keys(input=oncall_user_ids_by_email).result,
-            element=std.lower(input=email).result).result]
-        # A 12 hour shift on week days with the on-call person rotating weekly.
-        emea_weekday_shift = grafana.oncall.OnCallShift("emea_weekday_shift",
-            name="EMEA Weekday Shift",
-            type="rolling_users",
-            start="2022-02-28T03:00:00",
-            duration=int(60 * 60 * float(12)),
-            frequency="weekly",
-            interval=1,
-            by_days=[
-                "MO",
-                "TU",
-                "WE",
-                "TH",
-                "FR",
-            ],
-            week_start="MO",
-            time_zone="UTC",
-            rolling_users=[[oncall_user_ids_by_email[std.lower(input=email).result]] for email in emea_rotation],
-            start_rotation_from_user_index=0,
-            team_id=my_team_get_team.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_on_call_shift.name "{{ id }}"
-        ```
-
+        Create a OnCallShift resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -687,9 +617,9 @@ class OnCallShift(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] start_rotation_from_user_index: The index of the list of users in rolling_users, from which on-call rotation starts.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The shift's timezone.  Overrides schedule's timezone.
-        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling*users, recurrent*event, single_event
+        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling_users, recurrent_event, single_event
         :param pulumi.Input[_builtins.str] until: The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single*event and recurrent*event event type).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single_event and recurrent_event event type).
         :param pulumi.Input[_builtins.str] week_start: Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         ...
@@ -699,77 +629,7 @@ class OnCallShift(pulumi.CustomResource):
                  args: OnCallShiftArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_grafana as grafana
-        import pulumi_std as std
-        import pulumiverse_grafana as grafana
-
-        alex = grafana.oncall.get_user(username="alex")
-        my_team = grafana.oss.get_team(name="my team")
-        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-        example_shift = grafana.oncall.OnCallShift("example_shift",
-            name="Example Shift",
-            type="recurrent_event",
-            start="2020-09-07T14:00:00",
-            duration=int(60 * 30),
-            frequency="weekly",
-            interval=2,
-            by_days=[
-                "MO",
-                "FR",
-            ],
-            week_start="MO",
-            users=[alex.id],
-            time_zone="UTC",
-            team_id=my_team_get_team.id)
-        #//////
-        # Advanced example: a rotation built from a list of emails
-        #//////
-        # Reads every OnCall user once, instead of one function per person
-        all = grafana.oncall.get_users()
-        # The people in the rotation, in order. Each person takes one turn.
-        emea_rotation = [
-            "alfa@example.com",
-            "bravo@example.com",
-            "charlie@example.com",
-        ]
-        # To list people by Grafana login instead, key this map by user.username
-        oncall_user_ids_by_email = {std.lower(input=user.email).result: user.id for user in all.users}
-        emea_missing_emails = [email for email in emea_rotation if not std.contains(input=std.keys(input=oncall_user_ids_by_email).result,
-            element=std.lower(input=email).result).result]
-        # A 12 hour shift on week days with the on-call person rotating weekly.
-        emea_weekday_shift = grafana.oncall.OnCallShift("emea_weekday_shift",
-            name="EMEA Weekday Shift",
-            type="rolling_users",
-            start="2022-02-28T03:00:00",
-            duration=int(60 * 60 * float(12)),
-            frequency="weekly",
-            interval=1,
-            by_days=[
-                "MO",
-                "TU",
-                "WE",
-                "TH",
-                "FR",
-            ],
-            week_start="MO",
-            time_zone="UTC",
-            rolling_users=[[oncall_user_ids_by_email[std.lower(input=email).result]] for email in emea_rotation],
-            start_rotation_from_user_index=0,
-            team_id=my_team_get_team.id)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_on_call_shift.name "{{ id }}"
-        ```
-
+        Create a OnCallShift resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param OnCallShiftArgs args: The arguments to use to populate this resource's properties.
@@ -882,9 +742,9 @@ class OnCallShift(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] start_rotation_from_user_index: The index of the list of users in rolling_users, from which on-call rotation starts.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] time_zone: The shift's timezone.  Overrides schedule's timezone.
-        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling*users, recurrent*event, single_event
+        :param pulumi.Input[_builtins.str] type: The shift's type. Can be rolling_users, recurrent_event, single_event
         :param pulumi.Input[_builtins.str] until: The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single*event and recurrent*event event type).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] users: The list of on-call users (for single_event and recurrent_event event type).
         :param pulumi.Input[_builtins.str] week_start: Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1058,7 +918,7 @@ class OnCallShift(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The shift's type. Can be rolling*users, recurrent*event, single_event
+        The shift's type. Can be rolling_users, recurrent_event, single_event
         """
         return pulumi.get(self, "type")
 
@@ -1074,7 +934,7 @@ class OnCallShift(pulumi.CustomResource):
     @pulumi.getter
     def users(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The list of on-call users (for single*event and recurrent*event event type).
+        The list of on-call users (for single_event and recurrent_event event type).
         """
         return pulumi.get(self, "users")
 

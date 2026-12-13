@@ -10,42 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Connections
 {
-    /// <summary>
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Connections.MetricsEndpointScrapeJob("test", new()
-    ///     {
-    ///         StackId = "1",
-    ///         Name = "my-scrape-job",
-    ///         Enabled = true,
-    ///         AuthenticationMethod = "basic",
-    ///         AuthenticationBasicUsername = "my-username",
-    ///         AuthenticationBasicPassword = "my-password",
-    ///         Url = "https://grafana.com/metrics",
-    ///         ScrapeIntervalSeconds = 120,
-    ///         StaticLabels = 
-    ///         {
-    ///             { "example", "value" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:connections/metricsEndpointScrapeJob:MetricsEndpointScrapeJob")]
     public partial class MetricsEndpointScrapeJob : global::Pulumi.CustomResource
     {

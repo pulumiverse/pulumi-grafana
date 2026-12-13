@@ -11,68 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana dashboards using the v2beta1 (Dynamic Dashboards) schema.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"title":      "Example Dashboard V2",
-//				"cursorSync": "Off",
-//				"elements":   map[string]interface{}{},
-//				"layout": map[string]interface{}{
-//					"kind": "GridLayout",
-//					"spec": map[string][]interface{}{
-//						"items": []interface{}{},
-//					},
-//				},
-//				"links":       []interface{}{},
-//				"preload":     false,
-//				"annotations": []interface{}{},
-//				"variables":   []interface{}{},
-//				"timeSettings": map[string]string{
-//					"timezone": "browser",
-//					"from":     "now-6h",
-//					"to":       "now",
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = apps.NewDashboard(ctx, "example", &apps.DashboardArgs{
-//				Metadata: &v2beta1.DashboardMetadataArgs{
-//					Uid: pulumi.String("example-dashboard-v2"),
-//				},
-//				Spec: &v2beta1.DashboardSpecArgs{
-//					Title: pulumi.String("Example Dashboard V2"),
-//					Json:  pulumi.String(json0),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 type Dashboard struct {
 	pulumi.CustomResourceState
 

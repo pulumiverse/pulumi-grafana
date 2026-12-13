@@ -14,7 +14,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     [OutputType]
     public sealed class AlertRuleSpecExpressionsRelativeTimeRange
     {
+        /// <summary>
+        /// How far back the range starts, as a duration (for example `10m`).
+        /// </summary>
         public readonly string From;
+        /// <summary>
+        /// How far back the range ends, as a duration (for example `0s`).
+        /// </summary>
         public readonly string To;
 
         [OutputConstructor]

@@ -12,99 +12,12 @@ namespace Pulumiverse.Grafana.Cloud
 {
     public static class GetStack
     {
-        /// <summary>
-        /// Data source for Grafana Stack
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var testStack = new Grafana.Cloud.Stack("test", new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///         Slug = "gcloudstacktest",
-        ///         RegionSlug = "eu",
-        ///         Description = "Test Grafana Cloud Stack",
-        ///     });
-        /// 
-        ///     var test = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Slug = testStack.Slug,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Task<GetStackResult> InvokeAsync(GetStackArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetStackResult>("grafana:cloud/getStack:getStack", args ?? new GetStackArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Data source for Grafana Stack
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var testStack = new Grafana.Cloud.Stack("test", new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///         Slug = "gcloudstacktest",
-        ///         RegionSlug = "eu",
-        ///         Description = "Test Grafana Cloud Stack",
-        ///     });
-        /// 
-        ///     var test = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Slug = testStack.Slug,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetStackResult> Invoke(GetStackInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetStackResult>("grafana:cloud/getStack:getStack", args ?? new GetStackInvokeArgs(), options.WithDefaults());
 
-        /// <summary>
-        /// Data source for Grafana Stack
-        /// 
-        /// ## Example Usage
-        /// 
-        /// ```csharp
-        /// using System.Collections.Generic;
-        /// using System.Linq;
-        /// using Pulumi;
-        /// using Grafana = Pulumiverse.Grafana;
-        /// 
-        /// return await Deployment.RunAsync(() =&gt; 
-        /// {
-        ///     var testStack = new Grafana.Cloud.Stack("test", new()
-        ///     {
-        ///         Name = "gcloudstacktest",
-        ///         Slug = "gcloudstacktest",
-        ///         RegionSlug = "eu",
-        ///         Description = "Test Grafana Cloud Stack",
-        ///     });
-        /// 
-        ///     var test = Grafana.Cloud.GetStack.Invoke(new()
-        ///     {
-        ///         Slug = testStack.Slug,
-        ///     });
-        /// 
-        /// });
-        /// ```
-        /// </summary>
         public static Output<GetStackResult> Invoke(GetStackInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetStackResult>("grafana:cloud/getStack:getStack", args ?? new GetStackInvokeArgs(), options.WithDefaults());
     }
@@ -112,10 +25,6 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetStackArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
-        /// available at “https://\n\n.grafana.net".
-        /// </summary>
         [Input("slug", required: true)]
         public string Slug { get; set; } = null!;
 
@@ -127,10 +36,6 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetStackInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
-        /// available at “https://\n\n.grafana.net".
-        /// </summary>
         [Input("slug", required: true)]
         public Input<string> Slug { get; set; } = null!;
 
@@ -144,401 +49,133 @@ namespace Pulumiverse.Grafana.Cloud
     [OutputType]
     public sealed class GetStackResult
     {
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
-        /// </summary>
         public readonly string AlertmanagerAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
-        /// </summary>
         public readonly string AlertmanagerIpAllowListCname;
-        /// <summary>
-        /// Name of the Alertmanager instance configured for this stack.
-        /// </summary>
         public readonly string AlertmanagerName;
-        /// <summary>
-        /// Status of the Alertmanager instance configured for this stack.
-        /// </summary>
         public readonly string AlertmanagerStatus;
-        /// <summary>
-        /// Base URL of the Alertmanager instance configured for this stack.
-        /// </summary>
         public readonly string AlertmanagerUrl;
-        /// <summary>
-        /// User ID of the Alertmanager instance configured for this stack.
-        /// </summary>
         public readonly int AlertmanagerUserId;
-        /// <summary>
-        /// Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `CloudProviderUrl` provider config option to manage Cloud Provider resources for this stack.
-        /// </summary>
         public readonly string CloudProviderUrl;
-        /// <summary>
-        /// Name of the cluster where this stack resides.
-        /// </summary>
         public readonly string ClusterName;
-        /// <summary>
-        /// Slug of the cluster where this stack resides.
-        /// </summary>
         public readonly string ClusterSlug;
-        /// <summary>
-        /// Base URL of the Connections API for this stack's cluster. This can be used with the `ConnectionsApiUrl` provider config option to manage Connections resources for this stack.
-        /// </summary>
         public readonly string ConnectionsApiUrl;
-        /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion.
-        /// </summary>
         public readonly bool DeleteProtection;
-        /// <summary>
-        /// Description of stack.
-        /// </summary>
         public readonly string Description;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
-        /// </summary>
         public readonly string FleetManagementAllowlistUrl;
-        /// <summary>
-        /// Name of the Fleet Management instance configured for this stack.
-        /// </summary>
         public readonly string FleetManagementName;
-        /// <summary>
-        /// Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> FleetManagementPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> FleetManagementPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> FleetManagementPrivateConnectivityInfoDomainNames;
         public readonly string FleetManagementPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> FleetManagementPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string FleetManagementPrivateConnectivityInfoServiceAttachment;
         public readonly string FleetManagementPrivateConnectivityInfoServiceName;
-        /// <summary>
-        /// Status of the Fleet Management instance configured for this stack.
-        /// </summary>
         public readonly string FleetManagementStatus;
-        /// <summary>
-        /// Base URL of the Fleet Management instance configured for this stack.
-        /// </summary>
         public readonly string FleetManagementUrl;
-        /// <summary>
-        /// User ID of the Fleet Management instance configured for this stack.
-        /// </summary>
         public readonly int FleetManagementUserId;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
-        /// </summary>
         public readonly string GrafanasAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
-        /// </summary>
         public readonly string GrafanasIpAllowListCname;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
-        /// </summary>
         public readonly string GraphiteAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
-        /// </summary>
         public readonly string GraphiteIpAllowListCname;
         public readonly string GraphiteName;
-        /// <summary>
-        /// Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> GraphitePrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> GraphitePrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> GraphitePrivateConnectivityInfoDomainNames;
         public readonly string GraphitePrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> GraphitePrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string GraphitePrivateConnectivityInfoServiceAttachment;
         public readonly string GraphitePrivateConnectivityInfoServiceName;
         public readonly string GraphiteStatus;
         public readonly string GraphiteUrl;
         public readonly int GraphiteUserId;
-        /// <summary>
-        /// The stack id assigned to this stack by Grafana.
-        /// </summary>
         public readonly string Id;
-        /// <summary>
-        /// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`PrometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
-        /// </summary>
         public readonly string InfluxUrl;
-        /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
-        /// </summary>
         public readonly ImmutableDictionary<string, string> Labels;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
-        /// </summary>
         public readonly string LogsAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
-        /// </summary>
         public readonly string LogsIpAllowListCname;
         public readonly string LogsName;
-        /// <summary>
-        /// Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> LogsPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> LogsPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> LogsPrivateConnectivityInfoDomainNames;
         public readonly string LogsPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> LogsPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string LogsPrivateConnectivityInfoServiceAttachment;
         public readonly string LogsPrivateConnectivityInfoServiceName;
         public readonly string LogsStatus;
         public readonly string LogsUrl;
         public readonly int LogsUserId;
-        /// <summary>
-        /// Name of stack. Conventionally matches the url of the instance (e.g. `&lt;stack_slug&gt;.grafana.net`).
-        /// </summary>
         public readonly string Name;
-        /// <summary>
-        /// Base URL of the OnCall API instance configured for this stack.
-        /// </summary>
         public readonly string OncallApiUrl;
-        /// <summary>
-        /// Organization id to assign to this stack.
-        /// </summary>
         public readonly int OrgId;
-        /// <summary>
-        /// Organization name to assign to this stack.
-        /// </summary>
         public readonly string OrgName;
-        /// <summary>
-        /// Organization slug to assign to this stack.
-        /// </summary>
         public readonly string OrgSlug;
-        /// <summary>
-        /// Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> OtlpPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> OtlpPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> OtlpPrivateConnectivityInfoDomainNames;
         public readonly string OtlpPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> OtlpPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string OtlpPrivateConnectivityInfoServiceAttachment;
         public readonly string OtlpPrivateConnectivityInfoServiceName;
-        /// <summary>
-        /// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`Id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
-        /// </summary>
         public readonly string OtlpUrl;
-        /// <summary>
-        /// Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcApiPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcApiPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> PdcApiPrivateConnectivityInfoDomainNames;
         public readonly string PdcApiPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcApiPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string PdcApiPrivateConnectivityInfoServiceAttachment;
         public readonly string PdcApiPrivateConnectivityInfoServiceName;
-        /// <summary>
-        /// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcGatewayPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> PdcGatewayPrivateConnectivityInfoDomainNames;
         public readonly string PdcGatewayPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PdcGatewayPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string PdcGatewayPrivateConnectivityInfoServiceAttachment;
         public readonly string PdcGatewayPrivateConnectivityInfoServiceName;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
-        /// </summary>
         public readonly string ProfilesAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
-        /// </summary>
         public readonly string ProfilesIpAllowListCname;
         public readonly string ProfilesName;
-        /// <summary>
-        /// Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> ProfilesPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> ProfilesPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> ProfilesPrivateConnectivityInfoDomainNames;
         public readonly string ProfilesPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> ProfilesPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string ProfilesPrivateConnectivityInfoServiceAttachment;
         public readonly string ProfilesPrivateConnectivityInfoServiceName;
         public readonly string ProfilesStatus;
         public readonly string ProfilesUrl;
         public readonly int ProfilesUserId;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
-        /// </summary>
         public readonly string PrometheusAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
-        /// </summary>
         public readonly string PrometheusIpAllowListCname;
-        /// <summary>
-        /// Prometheus name for this instance.
-        /// </summary>
         public readonly string PrometheusName;
-        /// <summary>
-        /// Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PrometheusPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PrometheusPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> PrometheusPrivateConnectivityInfoDomainNames;
         public readonly string PrometheusPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> PrometheusPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string PrometheusPrivateConnectivityInfoServiceAttachment;
         public readonly string PrometheusPrivateConnectivityInfoServiceName;
-        /// <summary>
-        /// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
-        /// </summary>
         public readonly string PrometheusRemoteEndpoint;
-        /// <summary>
-        /// Use this URL to send prometheus metrics to Grafana cloud
-        /// </summary>
         public readonly string PrometheusRemoteWriteEndpoint;
-        /// <summary>
-        /// Prometheus status for this instance.
-        /// </summary>
         public readonly string PrometheusStatus;
-        /// <summary>
-        /// Prometheus url for this instance.
-        /// </summary>
         public readonly string PrometheusUrl;
-        /// <summary>
-        /// Prometheus user ID. Used for e.g. remote_write.
-        /// </summary>
         public readonly int PrometheusUserId;
-        /// <summary>
-        /// The region this stack is deployed to.
-        /// </summary>
         public readonly string RegionSlug;
-        /// <summary>
-        /// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
-        /// available at “https://\n\n.grafana.net".
-        /// </summary>
         public readonly string Slug;
-        /// <summary>
-        /// Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `SmUrl` provider config option. Note: Synthetic Monitoring requires activation either via the `grafana.syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
-        /// </summary>
         public readonly string SmUrl;
-        /// <summary>
-        /// Status of the stack.
-        /// </summary>
         public readonly string Status;
-        /// <summary>
-        /// Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
-        /// </summary>
         public readonly string TracesAllowlistUrl;
-        /// <summary>
-        /// Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
-        /// </summary>
         public readonly string TracesIpAllowListCname;
         public readonly string TracesName;
-        /// <summary>
-        /// Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> TracesPrivateConnectivityInfoAvailabilityZoneIds;
-        /// <summary>
-        /// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> TracesPrivateConnectivityInfoAvailabilityZones;
-        /// <summary>
-        /// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly ImmutableArray<string> TracesPrivateConnectivityInfoDomainNames;
         public readonly string TracesPrivateConnectivityInfoPrivateDns;
-        /// <summary>
-        /// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
         public readonly ImmutableArray<string> TracesPrivateConnectivityInfoRegions;
-        /// <summary>
-        /// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
-        /// </summary>
+        public readonly string TracesPrivateConnectivityInfoServiceAttachment;
         public readonly string TracesPrivateConnectivityInfoServiceName;
         public readonly string TracesStatus;
-        /// <summary>
-        /// Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
-        /// </summary>
         public readonly string TracesUrl;
         public readonly int TracesUserId;
-        /// <summary>
-        /// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        /// </summary>
         public readonly string Url;
 
         [OutputConstructor]
@@ -575,9 +212,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> fleetManagementPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> fleetManagementPrivateConnectivityInfoDomainNames,
+
             string fleetManagementPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> fleetManagementPrivateConnectivityInfoRegions,
+
+            string fleetManagementPrivateConnectivityInfoServiceAttachment,
 
             string fleetManagementPrivateConnectivityInfoServiceName,
 
@@ -601,9 +242,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> graphitePrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> graphitePrivateConnectivityInfoDomainNames,
+
             string graphitePrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> graphitePrivateConnectivityInfoRegions,
+
+            string graphitePrivateConnectivityInfoServiceAttachment,
 
             string graphitePrivateConnectivityInfoServiceName,
 
@@ -629,9 +274,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> logsPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> logsPrivateConnectivityInfoDomainNames,
+
             string logsPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> logsPrivateConnectivityInfoRegions,
+
+            string logsPrivateConnectivityInfoServiceAttachment,
 
             string logsPrivateConnectivityInfoServiceName,
 
@@ -655,9 +304,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> otlpPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> otlpPrivateConnectivityInfoDomainNames,
+
             string otlpPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> otlpPrivateConnectivityInfoRegions,
+
+            string otlpPrivateConnectivityInfoServiceAttachment,
 
             string otlpPrivateConnectivityInfoServiceName,
 
@@ -667,9 +320,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> pdcApiPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> pdcApiPrivateConnectivityInfoDomainNames,
+
             string pdcApiPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> pdcApiPrivateConnectivityInfoRegions,
+
+            string pdcApiPrivateConnectivityInfoServiceAttachment,
 
             string pdcApiPrivateConnectivityInfoServiceName,
 
@@ -677,9 +334,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> pdcGatewayPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> pdcGatewayPrivateConnectivityInfoDomainNames,
+
             string pdcGatewayPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> pdcGatewayPrivateConnectivityInfoRegions,
+
+            string pdcGatewayPrivateConnectivityInfoServiceAttachment,
 
             string pdcGatewayPrivateConnectivityInfoServiceName,
 
@@ -693,9 +354,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> profilesPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> profilesPrivateConnectivityInfoDomainNames,
+
             string profilesPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> profilesPrivateConnectivityInfoRegions,
+
+            string profilesPrivateConnectivityInfoServiceAttachment,
 
             string profilesPrivateConnectivityInfoServiceName,
 
@@ -715,9 +380,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> prometheusPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> prometheusPrivateConnectivityInfoDomainNames,
+
             string prometheusPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> prometheusPrivateConnectivityInfoRegions,
+
+            string prometheusPrivateConnectivityInfoServiceAttachment,
 
             string prometheusPrivateConnectivityInfoServiceName,
 
@@ -749,9 +418,13 @@ namespace Pulumiverse.Grafana.Cloud
 
             ImmutableArray<string> tracesPrivateConnectivityInfoAvailabilityZones,
 
+            ImmutableArray<string> tracesPrivateConnectivityInfoDomainNames,
+
             string tracesPrivateConnectivityInfoPrivateDns,
 
             ImmutableArray<string> tracesPrivateConnectivityInfoRegions,
+
+            string tracesPrivateConnectivityInfoServiceAttachment,
 
             string tracesPrivateConnectivityInfoServiceName,
 
@@ -779,8 +452,10 @@ namespace Pulumiverse.Grafana.Cloud
             FleetManagementName = fleetManagementName;
             FleetManagementPrivateConnectivityInfoAvailabilityZoneIds = fleetManagementPrivateConnectivityInfoAvailabilityZoneIds;
             FleetManagementPrivateConnectivityInfoAvailabilityZones = fleetManagementPrivateConnectivityInfoAvailabilityZones;
+            FleetManagementPrivateConnectivityInfoDomainNames = fleetManagementPrivateConnectivityInfoDomainNames;
             FleetManagementPrivateConnectivityInfoPrivateDns = fleetManagementPrivateConnectivityInfoPrivateDns;
             FleetManagementPrivateConnectivityInfoRegions = fleetManagementPrivateConnectivityInfoRegions;
+            FleetManagementPrivateConnectivityInfoServiceAttachment = fleetManagementPrivateConnectivityInfoServiceAttachment;
             FleetManagementPrivateConnectivityInfoServiceName = fleetManagementPrivateConnectivityInfoServiceName;
             FleetManagementStatus = fleetManagementStatus;
             FleetManagementUrl = fleetManagementUrl;
@@ -792,8 +467,10 @@ namespace Pulumiverse.Grafana.Cloud
             GraphiteName = graphiteName;
             GraphitePrivateConnectivityInfoAvailabilityZoneIds = graphitePrivateConnectivityInfoAvailabilityZoneIds;
             GraphitePrivateConnectivityInfoAvailabilityZones = graphitePrivateConnectivityInfoAvailabilityZones;
+            GraphitePrivateConnectivityInfoDomainNames = graphitePrivateConnectivityInfoDomainNames;
             GraphitePrivateConnectivityInfoPrivateDns = graphitePrivateConnectivityInfoPrivateDns;
             GraphitePrivateConnectivityInfoRegions = graphitePrivateConnectivityInfoRegions;
+            GraphitePrivateConnectivityInfoServiceAttachment = graphitePrivateConnectivityInfoServiceAttachment;
             GraphitePrivateConnectivityInfoServiceName = graphitePrivateConnectivityInfoServiceName;
             GraphiteStatus = graphiteStatus;
             GraphiteUrl = graphiteUrl;
@@ -806,8 +483,10 @@ namespace Pulumiverse.Grafana.Cloud
             LogsName = logsName;
             LogsPrivateConnectivityInfoAvailabilityZoneIds = logsPrivateConnectivityInfoAvailabilityZoneIds;
             LogsPrivateConnectivityInfoAvailabilityZones = logsPrivateConnectivityInfoAvailabilityZones;
+            LogsPrivateConnectivityInfoDomainNames = logsPrivateConnectivityInfoDomainNames;
             LogsPrivateConnectivityInfoPrivateDns = logsPrivateConnectivityInfoPrivateDns;
             LogsPrivateConnectivityInfoRegions = logsPrivateConnectivityInfoRegions;
+            LogsPrivateConnectivityInfoServiceAttachment = logsPrivateConnectivityInfoServiceAttachment;
             LogsPrivateConnectivityInfoServiceName = logsPrivateConnectivityInfoServiceName;
             LogsStatus = logsStatus;
             LogsUrl = logsUrl;
@@ -819,27 +498,35 @@ namespace Pulumiverse.Grafana.Cloud
             OrgSlug = orgSlug;
             OtlpPrivateConnectivityInfoAvailabilityZoneIds = otlpPrivateConnectivityInfoAvailabilityZoneIds;
             OtlpPrivateConnectivityInfoAvailabilityZones = otlpPrivateConnectivityInfoAvailabilityZones;
+            OtlpPrivateConnectivityInfoDomainNames = otlpPrivateConnectivityInfoDomainNames;
             OtlpPrivateConnectivityInfoPrivateDns = otlpPrivateConnectivityInfoPrivateDns;
             OtlpPrivateConnectivityInfoRegions = otlpPrivateConnectivityInfoRegions;
+            OtlpPrivateConnectivityInfoServiceAttachment = otlpPrivateConnectivityInfoServiceAttachment;
             OtlpPrivateConnectivityInfoServiceName = otlpPrivateConnectivityInfoServiceName;
             OtlpUrl = otlpUrl;
             PdcApiPrivateConnectivityInfoAvailabilityZoneIds = pdcApiPrivateConnectivityInfoAvailabilityZoneIds;
             PdcApiPrivateConnectivityInfoAvailabilityZones = pdcApiPrivateConnectivityInfoAvailabilityZones;
+            PdcApiPrivateConnectivityInfoDomainNames = pdcApiPrivateConnectivityInfoDomainNames;
             PdcApiPrivateConnectivityInfoPrivateDns = pdcApiPrivateConnectivityInfoPrivateDns;
             PdcApiPrivateConnectivityInfoRegions = pdcApiPrivateConnectivityInfoRegions;
+            PdcApiPrivateConnectivityInfoServiceAttachment = pdcApiPrivateConnectivityInfoServiceAttachment;
             PdcApiPrivateConnectivityInfoServiceName = pdcApiPrivateConnectivityInfoServiceName;
             PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds = pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds;
             PdcGatewayPrivateConnectivityInfoAvailabilityZones = pdcGatewayPrivateConnectivityInfoAvailabilityZones;
+            PdcGatewayPrivateConnectivityInfoDomainNames = pdcGatewayPrivateConnectivityInfoDomainNames;
             PdcGatewayPrivateConnectivityInfoPrivateDns = pdcGatewayPrivateConnectivityInfoPrivateDns;
             PdcGatewayPrivateConnectivityInfoRegions = pdcGatewayPrivateConnectivityInfoRegions;
+            PdcGatewayPrivateConnectivityInfoServiceAttachment = pdcGatewayPrivateConnectivityInfoServiceAttachment;
             PdcGatewayPrivateConnectivityInfoServiceName = pdcGatewayPrivateConnectivityInfoServiceName;
             ProfilesAllowlistUrl = profilesAllowlistUrl;
             ProfilesIpAllowListCname = profilesIpAllowListCname;
             ProfilesName = profilesName;
             ProfilesPrivateConnectivityInfoAvailabilityZoneIds = profilesPrivateConnectivityInfoAvailabilityZoneIds;
             ProfilesPrivateConnectivityInfoAvailabilityZones = profilesPrivateConnectivityInfoAvailabilityZones;
+            ProfilesPrivateConnectivityInfoDomainNames = profilesPrivateConnectivityInfoDomainNames;
             ProfilesPrivateConnectivityInfoPrivateDns = profilesPrivateConnectivityInfoPrivateDns;
             ProfilesPrivateConnectivityInfoRegions = profilesPrivateConnectivityInfoRegions;
+            ProfilesPrivateConnectivityInfoServiceAttachment = profilesPrivateConnectivityInfoServiceAttachment;
             ProfilesPrivateConnectivityInfoServiceName = profilesPrivateConnectivityInfoServiceName;
             ProfilesStatus = profilesStatus;
             ProfilesUrl = profilesUrl;
@@ -849,8 +536,10 @@ namespace Pulumiverse.Grafana.Cloud
             PrometheusName = prometheusName;
             PrometheusPrivateConnectivityInfoAvailabilityZoneIds = prometheusPrivateConnectivityInfoAvailabilityZoneIds;
             PrometheusPrivateConnectivityInfoAvailabilityZones = prometheusPrivateConnectivityInfoAvailabilityZones;
+            PrometheusPrivateConnectivityInfoDomainNames = prometheusPrivateConnectivityInfoDomainNames;
             PrometheusPrivateConnectivityInfoPrivateDns = prometheusPrivateConnectivityInfoPrivateDns;
             PrometheusPrivateConnectivityInfoRegions = prometheusPrivateConnectivityInfoRegions;
+            PrometheusPrivateConnectivityInfoServiceAttachment = prometheusPrivateConnectivityInfoServiceAttachment;
             PrometheusPrivateConnectivityInfoServiceName = prometheusPrivateConnectivityInfoServiceName;
             PrometheusRemoteEndpoint = prometheusRemoteEndpoint;
             PrometheusRemoteWriteEndpoint = prometheusRemoteWriteEndpoint;
@@ -866,8 +555,10 @@ namespace Pulumiverse.Grafana.Cloud
             TracesName = tracesName;
             TracesPrivateConnectivityInfoAvailabilityZoneIds = tracesPrivateConnectivityInfoAvailabilityZoneIds;
             TracesPrivateConnectivityInfoAvailabilityZones = tracesPrivateConnectivityInfoAvailabilityZones;
+            TracesPrivateConnectivityInfoDomainNames = tracesPrivateConnectivityInfoDomainNames;
             TracesPrivateConnectivityInfoPrivateDns = tracesPrivateConnectivityInfoPrivateDns;
             TracesPrivateConnectivityInfoRegions = tracesPrivateConnectivityInfoRegions;
+            TracesPrivateConnectivityInfoServiceAttachment = tracesPrivateConnectivityInfoServiceAttachment;
             TracesPrivateConnectivityInfoServiceName = tracesPrivateConnectivityInfoServiceName;
             TracesStatus = tracesStatus;
             TracesUrl = tracesUrl;

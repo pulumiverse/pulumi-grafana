@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string ExecErrState;
         /// <summary>
-        /// The stages of the rule, keyed by reference ID. Each expression is an object with `Model` (the query or expression model as a JSON string, for example from `Jsonencode`), `DatasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `QueryType`, `RelativeTimeRange` (an object with `From` and `To` durations) and `Source`. Exactly one expression must set `source = true`. Every field must be set; use `Null` for unused fields.
+        /// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
         /// </summary>
         public readonly ImmutableDictionary<string, Outputs.AlertRuleSpecExpressions> Expressions;
         /// <summary>
@@ -47,11 +47,11 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string NoDataState;
         /// <summary>
-        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
+        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of SimplifiedRouting or named_routing_tree.
         /// </summary>
         public readonly Outputs.AlertRuleSpecNotificationSettings? NotificationSettings;
         /// <summary>
-        /// Reference to the dashboard panel this alert rule is associated with, as an object with `DashboardUid` (string) and `PanelId` (number).
+        /// Reference to the dashboard panel this alert rule is associated with.
         /// </summary>
         public readonly Outputs.AlertRuleSpecPanelRef? PanelRef;
         /// <summary>

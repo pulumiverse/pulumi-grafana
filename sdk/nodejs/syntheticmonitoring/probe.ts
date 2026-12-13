@@ -4,38 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Besides the public probes run by Grafana Labs, you can also install your
- * own private probes. These are only accessible to you and only write data to
- * your Grafana Cloud account. Private probes are instances of the open source
- * Grafana Synthetic Monitoring Agent.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const main = new grafana.syntheticmonitoring.Probe("main", {
- *     name: "Mount Everest",
- *     latitude: 27.98606,
- *     longitude: 86.92262,
- *     region: "APAC",
- *     labels: {
- *         type: "mountain",
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_synthetic_monitoring_probe.name "{{ id }}"
- * terraform import grafana_synthetic_monitoring_probe.name "{{ id }}:{{ authToken }}"
- * ```
- */
 export class Probe extends pulumi.CustomResource {
     /**
      * Get an existing Probe resource's state with the given name, ID, and optional extra
@@ -80,11 +48,11 @@ export class Probe extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly authToken: pulumi.Output<string>;
     /**
-     * Disables browser checks for this probe. Defaults to `false`.
+     * Disables browser checks for this probe.
      */
     declare public readonly disableBrowserChecks: pulumi.Output<boolean | undefined>;
     /**
-     * Disables scripted checks for this probe. Defaults to `false`.
+     * Disables scripted checks for this probe.
      */
     declare public readonly disableScriptedChecks: pulumi.Output<boolean | undefined>;
     /**
@@ -104,7 +72,7 @@ export class Probe extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
      */
     declare public readonly public: pulumi.Output<boolean | undefined>;
     /**
@@ -177,11 +145,11 @@ export interface ProbeState {
      */
     authToken?: pulumi.Input<string | undefined>;
     /**
-     * Disables browser checks for this probe. Defaults to `false`.
+     * Disables browser checks for this probe.
      */
     disableBrowserChecks?: pulumi.Input<boolean | undefined>;
     /**
-     * Disables scripted checks for this probe. Defaults to `false`.
+     * Disables scripted checks for this probe.
      */
     disableScriptedChecks?: pulumi.Input<boolean | undefined>;
     /**
@@ -201,7 +169,7 @@ export interface ProbeState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
      */
     public?: pulumi.Input<boolean | undefined>;
     /**
@@ -219,11 +187,11 @@ export interface ProbeState {
  */
 export interface ProbeArgs {
     /**
-     * Disables browser checks for this probe. Defaults to `false`.
+     * Disables browser checks for this probe.
      */
     disableBrowserChecks?: pulumi.Input<boolean | undefined>;
     /**
-     * Disables scripted checks for this probe. Defaults to `false`.
+     * Disables scripted checks for this probe.
      */
     disableScriptedChecks?: pulumi.Input<boolean | undefined>;
     /**
@@ -243,7 +211,7 @@ export interface ProbeArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
+     * Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
      */
     public?: pulumi.Input<boolean | undefined>;
     /**

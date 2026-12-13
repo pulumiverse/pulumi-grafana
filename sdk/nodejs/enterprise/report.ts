@@ -6,45 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * **Note:** This resource is available only with Grafana Enterprise 7.+.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-reports/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/reporting/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.oss.Dashboard("test", {
- *     configJson: `{
- *   \\"uid\\": \\"report-dashboard\\",
- *   \\"title\\": \\"report-dashboard\\"
- * }
- * `,
- *     message: "inital commit.",
- * });
- * const testReport = new grafana.enterprise.Report("test", {
- *     schedule: {
- *         frequency: "hourly",
- *     },
- *     dashboards: [{
- *         uid: test.uid,
- *     }],
- *     name: "my report",
- *     recipients: ["some@email.com"],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_report.name "{{ id }}"
- * terraform import grafana_report.name "{{ orgID }}:{{ id }}"
- * ```
- */
 export class Report extends pulumi.CustomResource {
     /**
      * Get an existing Report resource's state with the given name, ID, and optional extra

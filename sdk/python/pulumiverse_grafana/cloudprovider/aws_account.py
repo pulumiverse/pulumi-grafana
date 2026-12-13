@@ -187,19 +187,7 @@ class AwsAccount(pulumi.CustomResource):
                  stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        This resource allows you to link your AWS Account to Grafana Cloud for use in creating Cloud Provider resources.
-
-        Refer to Configure authentication for the Grafana Provider
-        for information on authentication and required access policy scopes.
-
-        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_provider_aws_account.name "{{ stack_id }}:{{ resource_id }}"
-        ```
-
+        Create a AwsAccount resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -215,19 +203,7 @@ class AwsAccount(pulumi.CustomResource):
                  args: AwsAccountArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        This resource allows you to link your AWS Account to Grafana Cloud for use in creating Cloud Provider resources.
-
-        Refer to Configure authentication for the Grafana Provider
-        for information on authentication and required access policy scopes.
-
-        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_provider_aws_account.name "{{ stack_id }}:{{ resource_id }}"
-        ```
-
+        Create a AwsAccount resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AwsAccountArgs args: The arguments to use to populate this resource's properties.

@@ -272,27 +272,7 @@ class Annotation(pulumi.CustomResource):
                  time_end: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages Grafana annotations.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/annotations/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.Annotation("test", text="basic text")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_annotation.name "{{ id }}"
-        terraform import grafana_annotation.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Annotation resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -311,27 +291,7 @@ class Annotation(pulumi.CustomResource):
                  args: AnnotationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana annotations.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/annotations/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.Annotation("test", text="basic text")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_annotation.name "{{ id }}"
-        terraform import grafana_annotation.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Annotation resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AnnotationArgs args: The arguments to use to populate this resource's properties.

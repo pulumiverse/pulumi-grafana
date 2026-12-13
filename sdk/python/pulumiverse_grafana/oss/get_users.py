@@ -46,9 +46,6 @@ class GetUsersResult:
     @_builtins.property
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetUsersUserResult']:
-        """
-        The Grafana instance's users.
-        """
         return pulumi.get(self, "users")
 
 
@@ -64,27 +61,7 @@ class AwaitableGetUsersResult(GetUsersResult):
 
 def get_users(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetUsersResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
-
-    This data source uses Grafana's admin APIs for reading users which
-    does not currently work with API Tokens. You must use basic auth.
-    This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_all_users = grafana.oss.User("test_all_users",
-        email="all_users@example.com",
-        name="Testing grafana_users",
-        login="test-grafana-users",
-        password="my-password")
-    all_users = grafana.oss.get_users()
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -95,27 +72,7 @@ def get_users(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetUsersR
         users=pulumi.get(__ret__, 'users'))
 def get_users_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUsersResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
-
-    This data source uses Grafana's admin APIs for reading users which
-    does not currently work with API Tokens. You must use basic auth.
-    This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_all_users = grafana.oss.User("test_all_users",
-        email="all_users@example.com",
-        name="Testing grafana_users",
-        login="test-grafana-users",
-        password="my-password")
-    all_users = grafana.oss.get_users()
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)

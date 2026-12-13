@@ -10,44 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise
 {
-    /// <summary>
-    /// Equivalent to the the `TeamSync` attribute of the `grafana.oss.Team` resource. Use one or the other to configure a team's external groups syncing config.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var myTeam = new Grafana.Oss.Team("my_team", new()
-    ///     {
-    ///         Name = "My Team",
-    ///     });
-    /// 
-    ///     var test_team_group = new Grafana.Enterprise.TeamExternalGroup("test-team-group", new()
-    ///     {
-    ///         TeamId = myTeam.Id,
-    ///         Groups = new[]
-    ///         {
-    ///             "test-group-1",
-    ///             "test-group-2",
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_team_external_group.name "{{ teamID }}"
-    /// terraform import grafana_team_external_group.name "{{ orgID }}:{{ teamID }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:enterprise/teamExternalGroup:TeamExternalGroup")]
     public partial class TeamExternalGroup : global::Pulumi.CustomResource
     {

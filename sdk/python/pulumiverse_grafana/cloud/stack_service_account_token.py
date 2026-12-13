@@ -212,34 +212,7 @@ class StackServiceAccountToken(pulumi.CustomResource):
                  stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages service account tokens of a Grafana Cloud stack using the Cloud API
-        This can be used to bootstrap a management service account token for a new stack
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        Required access policy scopes:
-
-        * stack-service-accounts:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        cloud_sa = grafana.cloud.StackServiceAccount("cloud_sa",
-            stack_slug="<your stack slug>",
-            name="cloud service account",
-            role="Admin",
-            is_disabled=False)
-        foo = grafana.cloud.StackServiceAccountToken("foo",
-            stack_slug="<your stack slug>",
-            name="key_foo",
-            service_account_id=cloud_sa.id)
-        pulumi.export("serviceAccountTokenFooKey", foo.key)
-        ```
-
+        Create a StackServiceAccountToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -254,34 +227,7 @@ class StackServiceAccountToken(pulumi.CustomResource):
                  args: StackServiceAccountTokenArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages service account tokens of a Grafana Cloud stack using the Cloud API
-        This can be used to bootstrap a management service account token for a new stack
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        Required access policy scopes:
-
-        * stack-service-accounts:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        cloud_sa = grafana.cloud.StackServiceAccount("cloud_sa",
-            stack_slug="<your stack slug>",
-            name="cloud service account",
-            role="Admin",
-            is_disabled=False)
-        foo = grafana.cloud.StackServiceAccountToken("foo",
-            stack_slug="<your stack slug>",
-            name="key_foo",
-            service_account_id=cloud_sa.id)
-        pulumi.export("serviceAccountTokenFooKey", foo.key)
-        ```
-
+        Create a StackServiceAccountToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param StackServiceAccountTokenArgs args: The arguments to use to populate this resource's properties.

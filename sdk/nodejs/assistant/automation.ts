@@ -6,87 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Assistant Automation: a saved Assistant prompt that runs on
- * demand or on a cron schedule. Each run creates its own Assistant conversation.
- *
- * Automations are a Grafana Cloud-only feature and require the Grafana Assistant app.
- *
- * executionMode selects the identity used for runs. The default user mode uses the creator's
- * Grafana permissions. serviceAccount mode requires tenant scope and organization Admin
- * permission to configure. Authenticating Terraform with a service-account token does not
- * automatically select serviceAccount execution. Runtime memory and run history remain backend-owned.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const dailyIncidentReport = new grafana.assistant.Automation("daily_incident_report", {
- *     notifications: {
- *         slack: {
- *             target: {
- *                 type: "channel",
- *                 channelId: "C0123456789",
- *             },
- *             enabled: true,
- *             notifyOns: [
- *                 "completed",
- *                 "failed",
- *             ],
- *         },
- *     },
- *     name: "Daily ecommerce incident report",
- *     description: "Every morning, summarize the alerts that fired for the ecommerce app.",
- *     prompt: `Produce a daily report on the incidents for the main alerts that fired in
- * the last 24 hours for the ecommerce app in the ecommerce-prod namespace.
- *
- * For each alert: how long it fired, which services were affected, and
- * whether it correlates with a deploy. Close with the single most important
- * thing to look at today.
- * `,
- *     scope: "tenant",
- *     enabled: true,
- *     executionMode: "user",
- *     labels: {
- *         application: "ecommerce",
- *         managed_by: "terraform",
- *     },
- *     scheduleCron: "0 9 * * *",
- *     scheduleTimezone: "Europe/Paris",
- * });
- * // Event-only automation. Replace the watcher UUID with an existing Watcher.
- * // The backend must enable Watcher-to-Automation triggers. No events run while disabled.
- * const onCriticalFinding = new grafana.assistant.Automation("on_critical_finding", {
- *     name: "Investigate critical Watcher findings",
- *     prompt: "Investigate the critical finding supplied by the Watcher event.",
- *     scope: "tenant",
- *     executionMode: "service_account",
- *     enabled: false,
- *     triggers: {
- *         "c971a626-703b-4472-8eb0-e92aaf705af9": {
- *             type: "watcher_finding",
- *             config: JSON.stringify({
- *                 watcherId: "52fcc709-4ab5-45c8-8f79-a1c1d6abef17",
- *             }),
- *         },
- *     },
- * });
- * // A manual-only automation needs neither schedule nor timezone.
- * const manualReport = new grafana.assistant.Automation("manual_report", {
- *     name: "On-demand incident report",
- *     prompt: "Summarize the incidents from the past 24 hours.",
- *     enabled: false,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_assistant_automation.name "{{ id }}"
- * ```
- */
 export class Automation extends pulumi.CustomResource {
     /**
      * Get an existing Automation resource's state with the given name, ID, and optional extra
@@ -139,7 +58,7 @@ export class Automation extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+     * Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
      */
     declare public readonly executionMode: pulumi.Output<string>;
     /**
@@ -252,7 +171,7 @@ export interface AutomationState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+     * Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
      */
     executionMode?: pulumi.Input<string | undefined>;
     /**
@@ -314,7 +233,7 @@ export interface AutomationArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+     * Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
      */
     executionMode?: pulumi.Input<string | undefined>;
     /**

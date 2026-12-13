@@ -12,48 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Alerting notification template groups, including notification templates.
-//
-// > **Deprecated:** use `alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
-//
-// * Official documentation
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
-//
-// This resource requires Grafana 9.1.0 or later.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := alerting.NewMessageTemplate(ctx, "my_template", &alerting.MessageTemplateArgs{
-//				Name:     pulumi.String("My Notification Template Group"),
-//				Template: pulumi.String("{{define \"custom.message\" }}\n template content\n{{ end }}"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_message_template.name "{{ name }}"
-// terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
-// ```
 type MessageTemplate struct {
 	pulumi.CustomResourceState
 

@@ -12,65 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages operator configuration for a Grafana Assistant Watcher. Assistant owns generated checks, calibration guidance and learned state. Use assistant.WatcherCalibration to perform unattended setup and explicitly opt into activation. Changes to the monitoring goal or data-source scope replace the Watcher; metadata and delivery updates preserve it. Watchers require the Grafana Assistant app and credentials with access to the monitored data sources. Team assignment is not managed: service accounts cannot belong to Grafana teams. Enabled investigations require explicit teamNames for human access.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			checkout, err := assistant.NewWatcher(ctx, "checkout", &assistant.WatcherArgs{
-//				Name:   pulumi.String("Checkout health"),
-//				Prompt: pulumi.String("Monitor checkout errors and availability. Treat routine deployments as expected changes."),
-//				DatasourceUids: pulumi.StringArray{
-//					pulumi.String("prometheus"),
-//					pulumi.String("loki"),
-//				},
-//				TriggerIntervalSeconds: pulumi.Int(600),
-//				Sensitivity:            pulumi.String("balanced"),
-//				Labels: pulumi.StringMap{
-//					"service": pulumi.String("checkout"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = assistant.NewWatcherCalibration(ctx, "checkout", &assistant.WatcherCalibrationArgs{
-//				WatcherId:      checkout.ID(),
-//				Started:        pulumi.Bool(false),
-//				TimeoutSeconds: pulumi.Int(1200),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Ownership and recovery
-//
-// Terraform manages configuration. Assistant owns generated queries, calibration guidance, learning and run history. A rename, label change or delivery edit does not resend generated checks. Changing `prompt` or `datasourceUids` explicitly replaces the Watcher; review the replacement plan because the old Watcher's learning is not transferred.
-//
-// Creation POSTs are sent once. If a timeout or lost response leaves creation uncertain, locate the Watcher in Assistant and import its ID before applying again. Creation has no supported replay key, so another apply without import can create a duplicate.
-//
-// Update retries require an Assistant version that supports replaying already-applied updates. The provider resends the same sparse PUT and original definition-version guard after transient errors. An already-applied update can succeed without another revision, including cadence changes combined with unchanged labels, actions and stop settings during recalibration. Conflicting definition changes still fail. Labels, actions and stop settings are not protected by the definition-version guard.
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_assistant_watcher.name "{{ id }}"
-// ```
 type Watcher struct {
 	pulumi.CustomResourceState
 

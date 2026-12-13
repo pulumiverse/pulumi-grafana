@@ -13,9 +13,15 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
 
     public sealed class AlertRuleSpecExpressionsRelativeTimeRangeGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// How far back the range starts, as a duration (for example `10m`).
+        /// </summary>
         [Input("from", required: true)]
         public Input<string> From { get; set; } = null!;
 
+        /// <summary>
+        /// How far back the range ends, as a duration (for example `0s`).
+        /// </summary>
         [Input("to", required: true)]
         public Input<string> To { get; set; } = null!;
 

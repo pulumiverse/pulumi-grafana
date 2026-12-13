@@ -41,17 +41,11 @@ class GetProjectsResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Human-friendly identifier of the project. This is set to the same as name.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
-        """
-        Human-friendly identifier of the project.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
@@ -74,21 +68,7 @@ class AwaitableGetProjectsResult(GetProjectsResult):
 def get_projects(name: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProjectsResult:
     """
-    Retrieves all k6 projects with the given name.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    project = grafana.k6.Project("project", name="Terraform Test Project")
-    from_name = grafana.k6.get_projects(name="Terraform Test Project")
-    ```
-
-
-    :param _builtins.str name: Human-friendly identifier of the project.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -102,21 +82,7 @@ def get_projects(name: Optional[_builtins.str] = None,
 def get_projects_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectsResult]:
     """
-    Retrieves all k6 projects with the given name.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    project = grafana.k6.Project("project", name="Terraform Test Project")
-    from_name = grafana.k6.get_projects(name="Terraform Test Project")
-    ```
-
-
-    :param _builtins.str name: Human-friendly identifier of the project.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

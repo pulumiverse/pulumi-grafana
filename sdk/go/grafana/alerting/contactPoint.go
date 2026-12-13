@@ -11,59 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Alerting contact points.
-//
-// > **Deprecated:** use `alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
-//
-// * Official documentation
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
-//
-// This resource requires Grafana 9.1.0 or later.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := alerting.NewContactPoint(ctx, "my_contact_point", &alerting.ContactPointArgs{
-//				Emails: alerting.ContactPointEmailArray{
-//					&alerting.ContactPointEmailArgs{
-//						Addresses: pulumi.StringArray{
-//							pulumi.String("one@company.org"),
-//							pulumi.String("two@company.org"),
-//						},
-//						Message:               pulumi.String("{{ len .Alerts.Firing }} firing."),
-//						Subject:               pulumi.String("{{ template \"default.title\" .}}"),
-//						SingleEmail:           pulumi.Bool(true),
-//						DisableResolveMessage: pulumi.Bool(false),
-//					},
-//				},
-//				Name: pulumi.String("My Contact Point"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_contact_point.name "{{ name }}"
-// terraform import grafana_contact_point.name "{{ orgID }}:{{ name }}"
-// ```
 type ContactPoint struct {
 	pulumi.CustomResourceState
 
@@ -71,7 +18,7 @@ type ContactPoint struct {
 	Alertmanagers ContactPointAlertmanagerArrayOutput `pulumi:"alertmanagers"`
 	// A contact point that sends notifications to DingDing.
 	Dingdings ContactPointDingdingArrayOutput `pulumi:"dingdings"`
-	// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrOutput `pulumi:"disableProvenance"`
 	// A contact point that sends notifications as Discord messages
 	Discords ContactPointDiscordArrayOutput `pulumi:"discords"`
@@ -159,7 +106,7 @@ type contactPointState struct {
 	Alertmanagers []ContactPointAlertmanager `pulumi:"alertmanagers"`
 	// A contact point that sends notifications to DingDing.
 	Dingdings []ContactPointDingding `pulumi:"dingdings"`
-	// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// A contact point that sends notifications as Discord messages
 	Discords []ContactPointDiscord `pulumi:"discords"`
@@ -212,7 +159,7 @@ type ContactPointState struct {
 	Alertmanagers ContactPointAlertmanagerArrayInput
 	// A contact point that sends notifications to DingDing.
 	Dingdings ContactPointDingdingArrayInput
-	// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// A contact point that sends notifications as Discord messages
 	Discords ContactPointDiscordArrayInput
@@ -275,7 +222,7 @@ type contactPointArgs struct {
 	Alertmanagers []ContactPointAlertmanager `pulumi:"alertmanagers"`
 	// A contact point that sends notifications to DingDing.
 	Dingdings []ContactPointDingding `pulumi:"dingdings"`
-	// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// A contact point that sends notifications as Discord messages
 	Discords []ContactPointDiscord `pulumi:"discords"`
@@ -329,7 +276,7 @@ type ContactPointArgs struct {
 	Alertmanagers ContactPointAlertmanagerArrayInput
 	// A contact point that sends notifications to DingDing.
 	Dingdings ContactPointDingdingArrayInput
-	// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+	// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 	DisableProvenance pulumi.BoolPtrInput
 	// A contact point that sends notifications as Discord messages
 	Discords ContactPointDiscordArrayInput
@@ -474,7 +421,7 @@ func (o ContactPointOutput) Dingdings() ContactPointDingdingArrayOutput {
 	return o.ApplyT(func(v *ContactPoint) ContactPointDingdingArrayOutput { return v.Dingdings }).(ContactPointDingdingArrayOutput)
 }
 
-// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `false`.
+// Allow modifying the contact point from other sources than Terraform or the Grafana API.
 func (o ContactPointOutput) DisableProvenance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ContactPoint) pulumi.BoolPtrOutput { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }

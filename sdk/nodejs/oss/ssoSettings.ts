@@ -6,113 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
- *
- * * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/sso-settings/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * // Configure SSO for GitHub using OAuth2
- * const githubSsoSettings = new grafana.oss.SsoSettings("github_sso_settings", {
- *     oauth2Settings: {
- *         name: "Github",
- *         clientId: "<your GitHub app client id>",
- *         clientSecret: "<your GitHub app client secret>",
- *         allowSignUp: true,
- *         autoLogin: false,
- *         scopes: "user:email,read:org",
- *         teamIds: "150,300",
- *         allowedOrganizations: "[\"My Organization\", \"Octocats\"]",
- *         allowedDomains: "mycompany.com mycompany.org",
- *     },
- *     providerName: "github",
- * });
- * // Configure SSO using generic OAuth2
- * const genericSsoSettings = new grafana.oss.SsoSettings("generic_sso_settings", {
- *     oauth2Settings: {
- *         name: "Auth0",
- *         authUrl: "https://<domain>/authorize",
- *         tokenUrl: "https://<domain>/oauth/token",
- *         apiUrl: "https://<domain>/userinfo",
- *         clientId: "<client id>",
- *         clientSecret: "<client secret>",
- *         allowSignUp: true,
- *         autoLogin: false,
- *         scopes: "openid profile email offline_access",
- *         usePkce: true,
- *         useRefreshToken: true,
- *     },
- *     providerName: "generic_oauth",
- * });
- * // Configure SSO using SAML
- * const samlSsoSettings = new grafana.oss.SsoSettings("saml_sso_settings", {
- *     samlSettings: {
- *         allowSignUp: true,
- *         certificatePath: "/certs/saml.crt",
- *         privateKeyPath: "/certs/saml.key",
- *         idpMetadataUrl: "https://nexus.microsoftonline-p.com/federationmetadata/saml20/federationmetadata.xml",
- *         signatureAlgorithm: "rsa-sha256",
- *         assertionAttributeLogin: "login",
- *         assertionAttributeEmail: "email",
- *         nameIdFormat: "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
- *     },
- *     providerName: "saml",
- * });
- * // Configure SSO using LDAP
- * const ldapSsoSettings = new grafana.oss.SsoSettings("ldap_sso_settings", {
- *     ldapSettings: {
- *         config: {
- *             servers: [{
- *                 groupMappings: [
- *                     {
- *                         groupDn: "cn=superadmins,dc=grafana,dc=org",
- *                         orgRole: "Admin",
- *                         orgId: 1,
- *                         grafanaAdmin: true,
- *                     },
- *                     {
- *                         groupDn: "cn=users,dc=grafana,dc=org",
- *                         orgRole: "Editor",
- *                     },
- *                     {
- *                         groupDn: "*",
- *                         orgRole: "Viewer",
- *                     },
- *                 ],
- *                 host: "127.0.0.1",
- *                 port: 389,
- *                 searchFilter: "(cn=%s)",
- *                 bindDn: "cn=admin,dc=grafana,dc=org",
- *                 bindPassword: "grafana",
- *                 searchBaseDns: ["dc=grafana,dc=org"],
- *                 attributes: {
- *                     name: "givenName",
- *                     surname: "sn",
- *                     username: "cn",
- *                     member_of: "memberOf",
- *                     email: "email",
- *                 },
- *             }],
- *         },
- *         enabled: true,
- *     },
- *     providerName: "ldap",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_sso_settings.name "{{ provider }}"
- * terraform import grafana_sso_settings.name "{{ orgID }}:{{ provider }}"
- * ```
- */
 export class SsoSettings extends pulumi.CustomResource {
     /**
      * Get an existing SsoSettings resource's state with the given name, ID, and optional extra
@@ -157,7 +50,7 @@ export class SsoSettings extends pulumi.CustomResource {
      */
     declare public readonly ldapSettings: pulumi.Output<outputs.oss.SsoSettingsLdapSettings | undefined>;
     /**
-     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
      */
     declare public readonly oauth2Settings: pulumi.Output<outputs.oss.SsoSettingsOauth2Settings | undefined>;
     /**
@@ -212,7 +105,7 @@ export interface SsoSettingsState {
      */
     ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings | undefined>;
     /**
-     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
      */
     oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings | undefined>;
     /**
@@ -234,7 +127,7 @@ export interface SsoSettingsArgs {
      */
     ldapSettings?: pulumi.Input<inputs.oss.SsoSettingsLdapSettings | undefined>;
     /**
-     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+     * The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
      */
     oauth2Settings?: pulumi.Input<inputs.oss.SsoSettingsOauth2Settings | undefined>;
     /**

@@ -12,18 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// This resource allows you to scrape AWS CloudWatch metrics in Grafana Cloud without needing to run your own infrastructure.
-//
-// Refer to Configure authentication for the Grafana Provider
-// for information on authentication and required access policy scopes.
-//
-// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_cloud_provider_aws_cloudwatch_scrape_job.name "{{ stack_id }}:{{ name }}"
-// ```
 type AwsCloudwatchScrapeJob struct {
 	pulumi.CustomResourceState
 

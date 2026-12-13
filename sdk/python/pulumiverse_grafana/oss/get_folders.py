@@ -41,9 +41,6 @@ class GetFoldersResult:
     @_builtins.property
     @pulumi.getter
     def folders(self) -> Sequence['outputs.GetFoldersFolderResult']:
-        """
-        The Grafana instance's folders.
-        """
         return pulumi.get(self, "folders")
 
     @_builtins.property
@@ -57,9 +54,6 @@ class GetFoldersResult:
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
-        """
-        The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        """
         return pulumi.get(self, "org_id")
 
 
@@ -77,27 +71,7 @@ class AwaitableGetFoldersResult(GetFoldersResult):
 def get_folders(org_id: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFoldersResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_a = grafana.oss.Folder("test_a",
-        title="test-folder-a",
-        uid="test-ds-folder-uid-a")
-    test_b = grafana.oss.Folder("test_b",
-        title="test-folder-b",
-        uid="test-ds-folder-uid-b")
-    test = grafana.oss.get_folders()
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id
@@ -111,27 +85,7 @@ def get_folders(org_id: Optional[_builtins.str] = None,
 def get_folders_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFoldersResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test_a = grafana.oss.Folder("test_a",
-        title="test-folder-a",
-        uid="test-ds-folder-uid-a")
-    test_b = grafana.oss.Folder("test_b",
-        title="test-folder-b",
-        uid="test-ds-folder-uid-b")
-    test = grafana.oss.get_folders()
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id

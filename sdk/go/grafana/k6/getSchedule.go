@@ -11,76 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Retrieves a k6 schedule.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			scheduleProject, err := k6.NewProject(ctx, "schedule_project", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Schedule Test Project"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			scheduleLoadTest, err := k6.NewLoadTest(ctx, "schedule_load_test", &k6.LoadTestArgs{
-//				ProjectId: scheduleProject.ID(),
-//				Name:      pulumi.String("Terraform Test Load Test for Schedule"),
-//				Script:    pulumi.String("export default function() {\n  console.log('Hello from k6 schedule test!');\n}\n"),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				scheduleProject,
-//			}))
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.NewSchedule(ctx, "test_schedule", &k6.ScheduleArgs{
-//				RecurrenceRule: &k6.ScheduleRecurrenceRuleArgs{
-//					Frequency: pulumi.String("MONTHLY"),
-//					Interval:  pulumi.Int(12),
-//					Count:     pulumi.Int(100),
-//				},
-//				LoadTestId: scheduleLoadTest.ID(),
-//				Starts:     pulumi.String("2024-12-25T10:00:00Z"),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				scheduleLoadTest,
-//			}))
-//			if err != nil {
-//				return err
-//			}
-//			fromLoadTest := k6.LookupScheduleOutput(ctx, k6.GetScheduleOutputArgs{
-//				LoadTestId: scheduleLoadTest.ID(),
-//			}, nil)
-//			ctx.Export("completeScheduleInfo", pulumi.Map{
-//				"id":          fromLoadTest.Id(),
-//				"loadTestId":  fromLoadTest.LoadTestId(),
-//				"starts":      fromLoadTest.Starts(),
-//				"deactivated": fromLoadTest.Deactivated(),
-//				"nextRun":     fromLoadTest.NextRun(),
-//				"createdBy":   fromLoadTest.CreatedBy(),
-//				"recurrenceRule": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*k6.GetScheduleRecurrenceRule, error) {
-//					val := fromLoadTest.RecurrenceRule.(*k6.GetScheduleRecurrenceRule)
-//					return &val, nil
-//				}).(K6.GetScheduleRecurrenceRulePtrOutput),
-//				"cron": fromLoadTest.ApplyT(func(fromLoadTest k6.GetScheduleResult) (*k6.GetScheduleCron, error) {
-//					val := fromLoadTest.Cron.(*k6.GetScheduleCron)
-//					return &val, nil
-//				}).(K6.GetScheduleCronPtrOutput),
-//			})
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupSchedule(ctx *pulumi.Context, args *LookupScheduleArgs, opts ...pulumi.InvokeOption) (*LookupScheduleResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupScheduleResult
@@ -93,32 +23,21 @@ func LookupSchedule(ctx *pulumi.Context, args *LookupScheduleArgs, opts ...pulum
 
 // A collection of arguments for invoking getSchedule.
 type LookupScheduleArgs struct {
-	// The cron schedule to trigger the test periodically. If null, the test will run only once on the 'starts' date.
-	Cron *GetScheduleCron `pulumi:"cron"`
-	// The identifier of the load test to retrieve the schedule for.
-	LoadTestId string `pulumi:"loadTestId"`
-	// The schedule recurrence settings. If null, the test will run only once on the starts date.
+	Cron           *GetScheduleCron           `pulumi:"cron"`
+	LoadTestId     string                     `pulumi:"loadTestId"`
 	RecurrenceRule *GetScheduleRecurrenceRule `pulumi:"recurrenceRule"`
 }
 
 // A collection of values returned by getSchedule.
 type LookupScheduleResult struct {
-	// The email of the user who created the schedule.
-	CreatedBy string `pulumi:"createdBy"`
-	// The cron schedule to trigger the test periodically. If null, the test will run only once on the 'starts' date.
-	Cron *GetScheduleCron `pulumi:"cron"`
-	// Whether the schedule is deactivated.
-	Deactivated bool `pulumi:"deactivated"`
-	// Numeric identifier of the schedule.
-	Id string `pulumi:"id"`
-	// The identifier of the load test to retrieve the schedule for.
-	LoadTestId string `pulumi:"loadTestId"`
-	// The next scheduled execution time.
-	NextRun string `pulumi:"nextRun"`
-	// The schedule recurrence settings. If null, the test will run only once on the starts date.
+	CreatedBy      string                     `pulumi:"createdBy"`
+	Cron           *GetScheduleCron           `pulumi:"cron"`
+	Deactivated    bool                       `pulumi:"deactivated"`
+	Id             string                     `pulumi:"id"`
+	LoadTestId     string                     `pulumi:"loadTestId"`
+	NextRun        string                     `pulumi:"nextRun"`
 	RecurrenceRule *GetScheduleRecurrenceRule `pulumi:"recurrenceRule"`
-	// The start time for the schedule (RFC3339 format).
-	Starts string `pulumi:"starts"`
+	Starts         string                     `pulumi:"starts"`
 }
 
 func LookupScheduleOutput(ctx *pulumi.Context, args LookupScheduleOutputArgs, opts ...pulumi.InvokeOption) LookupScheduleResultOutput {
@@ -128,11 +47,8 @@ func LookupScheduleOutput(ctx *pulumi.Context, args LookupScheduleOutputArgs, op
 
 // A collection of arguments for invoking getSchedule.
 type LookupScheduleOutputArgs struct {
-	// The cron schedule to trigger the test periodically. If null, the test will run only once on the 'starts' date.
-	Cron GetScheduleCronPtrInput `pulumi:"cron"`
-	// The identifier of the load test to retrieve the schedule for.
-	LoadTestId pulumi.StringInput `pulumi:"loadTestId"`
-	// The schedule recurrence settings. If null, the test will run only once on the starts date.
+	Cron           GetScheduleCronPtrInput           `pulumi:"cron"`
+	LoadTestId     pulumi.StringInput                `pulumi:"loadTestId"`
 	RecurrenceRule GetScheduleRecurrenceRulePtrInput `pulumi:"recurrenceRule"`
 }
 
@@ -155,42 +71,34 @@ func (o LookupScheduleResultOutput) ToLookupScheduleResultOutputWithContext(ctx 
 	return o
 }
 
-// The email of the user who created the schedule.
 func (o LookupScheduleResultOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// The cron schedule to trigger the test periodically. If null, the test will run only once on the 'starts' date.
 func (o LookupScheduleResultOutput) Cron() GetScheduleCronPtrOutput {
 	return o.ApplyT(func(v LookupScheduleResult) *GetScheduleCron { return v.Cron }).(GetScheduleCronPtrOutput)
 }
 
-// Whether the schedule is deactivated.
 func (o LookupScheduleResultOutput) Deactivated() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupScheduleResult) bool { return v.Deactivated }).(pulumi.BoolOutput)
 }
 
-// Numeric identifier of the schedule.
 func (o LookupScheduleResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The identifier of the load test to retrieve the schedule for.
 func (o LookupScheduleResultOutput) LoadTestId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.LoadTestId }).(pulumi.StringOutput)
 }
 
-// The next scheduled execution time.
 func (o LookupScheduleResultOutput) NextRun() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.NextRun }).(pulumi.StringOutput)
 }
 
-// The schedule recurrence settings. If null, the test will run only once on the starts date.
 func (o LookupScheduleResultOutput) RecurrenceRule() GetScheduleRecurrenceRulePtrOutput {
 	return o.ApplyT(func(v LookupScheduleResult) *GetScheduleRecurrenceRule { return v.RecurrenceRule }).(GetScheduleRecurrenceRulePtrOutput)
 }
 
-// The start time for the schedule (RFC3339 format).
 func (o LookupScheduleResultOutput) Starts() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Starts }).(pulumi.StringOutput)
 }

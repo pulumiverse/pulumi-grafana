@@ -10,9 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise.V1Beta1
 {
-    /// <summary>
-    /// Manages a Secrets Management keeper.
-    /// </summary>
     [GrafanaResourceType("grafana:enterprise/v1beta1/secretKeeper:SecretKeeper")]
     public partial class SecretKeeper : global::Pulumi.CustomResource
     {

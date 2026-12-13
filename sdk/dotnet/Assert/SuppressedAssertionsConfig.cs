@@ -10,62 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
-    /// <summary>
-    /// Manages Knowledge Graph Disabled Alert Configurations through Grafana API.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     // Basic suppressed alert configuration for maintenance
-    ///     var maintenanceWindow = new Grafana.Assert.SuppressedAssertionsConfig("maintenance_window", new()
-    ///     {
-    ///         Name = "MaintenanceWindow",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "service", "api-service" },
-    ///             { "maintenance", "true" },
-    ///         },
-    ///     });
-    /// 
-    ///     // Suppress specific alertname during deployment
-    ///     var deploymentSuppression = new Grafana.Assert.SuppressedAssertionsConfig("deployment_suppression", new()
-    ///     {
-    ///         Name = "DeploymentSuppression",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "HighLatency" },
-    ///             { "job", "web-service" },
-    ///             { "env", "staging" },
-    ///         },
-    ///     });
-    /// 
-    ///     // Suppress alerts for specific test environment
-    ///     var testEnvironmentSuppression = new Grafana.Assert.SuppressedAssertionsConfig("test_environment_suppression", new()
-    ///     {
-    ///         Name = "TestEnvironmentSuppression",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertgroup", "test.alerts" },
-    ///             { "environment", "test" },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_asserts_suppressed_assertions_config.name "{{ name }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:assert/suppressedAssertionsConfig:SuppressedAssertionsConfig")]
     public partial class SuppressedAssertionsConfig : global::Pulumi.CustomResource
     {

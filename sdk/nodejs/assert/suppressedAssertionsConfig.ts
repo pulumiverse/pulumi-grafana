@@ -4,48 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages Knowledge Graph Disabled Alert Configurations through Grafana API.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * // Basic suppressed alert configuration for maintenance
- * const maintenanceWindow = new grafana.assert.SuppressedAssertionsConfig("maintenance_window", {
- *     name: "MaintenanceWindow",
- *     matchLabels: {
- *         service: "api-service",
- *         maintenance: "true",
- *     },
- * });
- * // Suppress specific alertname during deployment
- * const deploymentSuppression = new grafana.assert.SuppressedAssertionsConfig("deployment_suppression", {
- *     name: "DeploymentSuppression",
- *     matchLabels: {
- *         alertname: "HighLatency",
- *         job: "web-service",
- *         env: "staging",
- *     },
- * });
- * // Suppress alerts for specific test environment
- * const testEnvironmentSuppression = new grafana.assert.SuppressedAssertionsConfig("test_environment_suppression", {
- *     name: "TestEnvironmentSuppression",
- *     matchLabels: {
- *         alertgroup: "test.alerts",
- *         environment: "test",
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_asserts_suppressed_assertions_config.name "{{ name }}"
- * ```
- */
 export class SuppressedAssertionsConfig extends pulumi.CustomResource {
     /**
      * Get an existing SuppressedAssertionsConfig resource's state with the given name, ID, and optional extra

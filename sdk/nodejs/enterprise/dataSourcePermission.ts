@@ -6,69 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages the entire set of permissions for a datasource. Permissions that aren't specified when applying this resource will be removed.
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_permissions/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const team = new grafana.oss.Team("team", {name: "Team Name"});
- * const foo = new grafana.oss.DataSource("foo", {
- *     type: "cloudwatch",
- *     name: "cw-example",
- *     jsonDataEncoded: JSON.stringify({
- *         defaultRegion: "us-east-1",
- *         authType: "keys",
- *     }),
- *     secureJsonDataEncoded: JSON.stringify({
- *         accessKey: "123",
- *         secretKey: "456",
- *     }),
- * });
- * const user = new grafana.oss.User("user", {
- *     name: "test-ds-permissions",
- *     email: "test-ds-permissions@example.com",
- *     login: "test-ds-permissions",
- *     password: "hunter2",
- * });
- * const sa = new grafana.oss.ServiceAccount("sa", {
- *     name: "test-ds-permissions",
- *     role: "Viewer",
- * });
- * const fooPermissions = new grafana.enterprise.DataSourcePermission("fooPermissions", {
- *     permissions: [
- *         {
- *             teamId: team.id,
- *             permission: "Edit",
- *         },
- *         {
- *             userId: user.id,
- *             permission: "Edit",
- *         },
- *         {
- *             builtInRole: "Viewer",
- *             permission: "Query",
- *         },
- *         {
- *             userId: sa.id,
- *             permission: "Query",
- *         },
- *     ],
- *     datasourceUid: foo.uid,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_data_source_permission.name "{{ datasourceID }}"
- * terraform import grafana_data_source_permission.name "{{ orgID }}:{{ datasourceID }}"
- * ```
- */
 export class DataSourcePermission extends pulumi.CustomResource {
     /**
      * Get an existing DataSourcePermission resource's state with the given name, ID, and optional extra

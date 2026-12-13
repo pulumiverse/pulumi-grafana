@@ -439,42 +439,7 @@ class Report(pulumi.CustomResource):
                  schedule: pulumi.Input[Optional[Union['ReportScheduleArgs', 'ReportScheduleArgsDict', 'outputs.ReportSchedule']]] = None,
                  __props__=None):
         """
-        **Note:** This resource is available only with Grafana Enterprise 7.+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-reports/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/reporting/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.Dashboard("test",
-            config_json=\"\"\"{
-          \\"uid\\": \\"report-dashboard\\",
-          \\"title\\": \\"report-dashboard\\"
-        }
-        \"\"\",
-            message="inital commit.")
-        test_report = grafana.enterprise.Report("test",
-            schedule={
-                "frequency": "hourly",
-            },
-            dashboards=[{
-                "uid": test.uid,
-            }],
-            name="my report",
-            recipients=["some@email.com"])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_report.name "{{ id }}"
-        terraform import grafana_report.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Report resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -498,42 +463,7 @@ class Report(pulumi.CustomResource):
                  args: ReportArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        **Note:** This resource is available only with Grafana Enterprise 7.+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-reports/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/reporting/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.Dashboard("test",
-            config_json=\"\"\"{
-          \\"uid\\": \\"report-dashboard\\",
-          \\"title\\": \\"report-dashboard\\"
-        }
-        \"\"\",
-            message="inital commit.")
-        test_report = grafana.enterprise.Report("test",
-            schedule={
-                "frequency": "hourly",
-            },
-            dashboards=[{
-                "uid": test.uid,
-            }],
-            name="my report",
-            recipients=["some@email.com"])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_report.name "{{ id }}"
-        terraform import grafana_report.name "{{ orgID }}:{{ id }}"
-        ```
-
+        Create a Report resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ReportArgs args: The arguments to use to populate this resource's properties.

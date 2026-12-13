@@ -273,29 +273,7 @@ class Skill(pulumi.CustomResource):
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a Grafana Assistant skill.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.assistant.Skill("example",
-            name="Deploy readiness check",
-            command_name="deploy-readiness",
-            body=\"\"\"1. Check deployment pipeline status.
-        2. Verify SLO error budget before promoting.
-        \"\"\",
-            scope="tenant")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_skill.name "{{ id }}"
-        ```
-
+        Create a Skill resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -314,29 +292,7 @@ class Skill(pulumi.CustomResource):
                  args: SkillArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Assistant skill.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.assistant.Skill("example",
-            name="Deploy readiness check",
-            command_name="deploy-readiness",
-            body=\"\"\"1. Check deployment pipeline status.
-        2. Verify SLO error budget before promoting.
-        \"\"\",
-            scope="tenant")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_assistant_skill.name "{{ id }}"
-        ```
-
+        Create a Skill resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param SkillArgs args: The arguments to use to populate this resource's properties.

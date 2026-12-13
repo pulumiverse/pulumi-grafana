@@ -10,122 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
-    /// <summary>
-    /// Manages Knowledge Graph Alert Configurations through Grafana API.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     // Basic alert configuration with silencing
-    ///     var prometheusRemoteStorageFailures = new Grafana.Assert.NotificationAlertsConfig("prometheus_remote_storage_failures", new()
-    ///     {
-    ///         Name = "PrometheusRemoteStorageFailures",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "PrometheusRemoteStorageFailures" },
-    ///             { "alertgroup", "prometheus.alerts" },
-    ///             { "asserts_env", "prod" },
-    ///         },
-    ///         Silenced = true,
-    ///     });
-    /// 
-    ///     // High severity alert with specific job and context matching
-    ///     var errorBuildupNotify = new Grafana.Assert.NotificationAlertsConfig("error_buildup_notify", new()
-    ///     {
-    ///         Name = "ErrorBuildupNotify",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "ErrorBuildup" },
-    ///             { "job", "acai" },
-    ///             { "asserts_request_type", "inbound" },
-    ///             { "asserts_request_context", "/auth" },
-    ///         },
-    ///         Silenced = false,
-    ///     });
-    /// 
-    ///     // Alert with additional labels and custom duration
-    ///     var paymentTestAlert = new Grafana.Assert.NotificationAlertsConfig("payment_test_alert", new()
-    ///     {
-    ///         Name = "PaymentTestAlert",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "PaymentTestAlert" },
-    ///             { "additional_labels", "asserts_severity=~\"critical\"" },
-    ///             { "alertgroup", "alex-k8s-integration-test.alerts" },
-    ///         },
-    ///         AlertLabels = 
-    ///         {
-    ///             { "testing", "onetwothree" },
-    ///         },
-    ///         Duration = "5m",
-    ///         Silenced = false,
-    ///     });
-    /// 
-    ///     // Latency alert for shipping service
-    ///     var highShippingLatency = new Grafana.Assert.NotificationAlertsConfig("high_shipping_latency", new()
-    ///     {
-    ///         Name = "high shipping latency",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "LatencyP99ErrorBuildup" },
-    ///             { "job", "shipping" },
-    ///             { "asserts_request_type", "inbound" },
-    ///         },
-    ///         Silenced = false,
-    ///     });
-    /// 
-    ///     // CPU throttling alert with warning severity
-    ///     var cpuThrottlingSustained = new Grafana.Assert.NotificationAlertsConfig("cpu_throttling_sustained", new()
-    ///     {
-    ///         Name = "CPUThrottlingSustained",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "CPUThrottlingSustained" },
-    ///             { "additional_labels", "asserts_severity=~\"warning\"" },
-    ///         },
-    ///         Silenced = true,
-    ///     });
-    /// 
-    ///     // Ingress error rate alert
-    ///     var ingressError = new Grafana.Assert.NotificationAlertsConfig("ingress_error", new()
-    ///     {
-    ///         Name = "ingress error",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "ErrorRatioBreach" },
-    ///             { "job", "ingress-nginx-controller-metrics" },
-    ///             { "asserts_request_type", "inbound" },
-    ///         },
-    ///         Silenced = false,
-    ///     });
-    /// 
-    ///     // MySQL Galera cluster alert
-    ///     var mysqlGaleraNotReady = new Grafana.Assert.NotificationAlertsConfig("mysql_galera_not_ready", new()
-    ///     {
-    ///         Name = "MySQLGaleraNotReady",
-    ///         MatchLabels = 
-    ///         {
-    ///             { "alertname", "MySQLGaleraNotReady" },
-    ///         },
-    ///         Silenced = false,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_asserts_notification_alerts_config.name "{{ name }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:assert/notificationAlertsConfig:NotificationAlertsConfig")]
     public partial class NotificationAlertsConfig : global::Pulumi.CustomResource
     {
@@ -154,7 +38,7 @@ namespace Pulumiverse.Grafana.Assert
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Whether this alert configuration is silenced. Defaults to `False`.
+        /// Whether this alert configuration is silenced.
         /// </summary>
         [Output("silenced")]
         public Output<bool?> Silenced { get; private set; } = null!;
@@ -243,7 +127,7 @@ namespace Pulumiverse.Grafana.Assert
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether this alert configuration is silenced. Defaults to `False`.
+        /// Whether this alert configuration is silenced.
         /// </summary>
         [Input("silenced")]
         public Input<bool>? Silenced { get; set; }
@@ -293,7 +177,7 @@ namespace Pulumiverse.Grafana.Assert
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Whether this alert configuration is silenced. Defaults to `False`.
+        /// Whether this alert configuration is silenced.
         /// </summary>
         [Input("silenced")]
         public Input<bool>? Silenced { get; set; }

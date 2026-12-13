@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
     public sealed class ContactPointDingdingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to disable sending resolve messages. Defaults to `False`.
+        /// Whether to disable sending resolve messages.
         /// </summary>
         [Input("disableResolveMessage")]
         public Input<bool>? DisableResolveMessage { get; set; }
@@ -35,7 +35,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         private InputMap<string>? _settings;
 
         /// <summary>
-        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        /// Additional custom properties to attach to the notifier.
         /// </summary>
         public InputMap<string> Settings
         {

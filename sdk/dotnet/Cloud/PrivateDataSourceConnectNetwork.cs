@@ -10,56 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
-    /// <summary>
-    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/)
-    /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
-    /// 
-    /// Required access policy scopes:
-    /// 
-    /// * accesspolicies:read
-    /// * accesspolicies:write
-    /// * accesspolicies:delete
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var current = Grafana.Cloud.GetStack.Invoke(new()
-    ///     {
-    ///         Slug = "&lt;your slug&gt;",
-    ///     });
-    /// 
-    ///     var test = new Grafana.Cloud.PrivateDataSourceConnectNetwork("test", new()
-    ///     {
-    ///         Region = "prod-us-east-0",
-    ///         Name = "my-pdc",
-    ///         DisplayName = "My PDC",
-    ///         StackIdentifier = current.Apply(getStackResult =&gt; getStackResult.Id),
-    ///     });
-    /// 
-    ///     var testPrivateDataSourceConnectNetworkToken = new Grafana.Cloud.PrivateDataSourceConnectNetworkToken("test", new()
-    ///     {
-    ///         PdcNetworkId = test.PdcNetworkId,
-    ///         Region = test.Region,
-    ///         Name = "my-pdc-token",
-    ///         DisplayName = "My PDC Token",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_cloud_private_data_source_connect_network.name "{{ region }}:{{ policyId }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/privateDataSourceConnectNetwork:PrivateDataSourceConnectNetwork")]
     public partial class PrivateDataSourceConnectNetwork : global::Pulumi.CustomResource
     {

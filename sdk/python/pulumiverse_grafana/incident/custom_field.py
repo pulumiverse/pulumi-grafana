@@ -355,72 +355,7 @@ class CustomField(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a Grafana Incident custom field, which records extra information on every incident, such as the affected team or the customer impact.
-
-        The Incident API enforces a few rules that affect Terraform:
-
-        * The slug must be unique among the organization's incident custom fields, archived ones included. It can be changed without replacing the field.
-        * The type cannot be changed after the field is created, so changing `type` replaces the field. `create_before_destroy` cannot be used, because the new field would conflict with the old one's slug.
-        * A select option is identified by its value. Changing an option's label, description, color or icon updates it in place, but changing its value deletes the option and adds a new one. Option values must be unique within the field.
-        * **A field or select option that is a value on any incident, open or resolved, cannot be deleted**, archived or not. Deleting it, removing the option, or changing the option's value or the field's type, which deletes and creates it again, fails. To stop managing a field with Terraform without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
-        * To retire a field or a select option that incidents use, archive it instead: set `archived = true`. Archived fields and options can't be used on new incidents, but incidents that already use them keep them.
-        * Default values are not managed by this resource, since the Incident API does not expose them. A default set in the UI is kept.
-
-        Only fields in the `incident` domain are supported. Fields synced with Grafana labels and system-managed fields cannot be imported.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        affected_team = grafana.incident.CustomField("affected_team",
-            select_options=[
-                {
-                    "value": "payments",
-                    "label": "Payments",
-                },
-                {
-                    "value": "checkout",
-                    "label": "Checkout",
-                    "description": "Cart, checkout and order confirmation.",
-                },
-                {
-                    "value": "billing",
-                    "label": "Billing",
-                    "archived": True,
-                },
-            ],
-            name="Affected team",
-            slug="affected_team",
-            type="single-select",
-            description="The team that owns the affected service.")
-        customer_ticket = grafana.incident.CustomField("customer_ticket",
-            name="Customer ticket",
-            slug="customer_ticket",
-            type="string",
-            required=True)
-        customer_impact = grafana.incident.CustomField("customer_impact",
-            name="Customer impact",
-            slug="customer_impact",
-            type="bool",
-            description="Whether customers were affected.",
-            required=True)
-        customers_notified_at = grafana.incident.CustomField("customers_notified_at",
-            name="Customers notified at",
-            slug="customers_notified_at",
-            type="date")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_incident_custom_field.name "{{ id }}"
-        ```
-
+        Create a CustomField resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -441,72 +376,7 @@ class CustomField(pulumi.CustomResource):
                  args: CustomFieldArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Incident custom field, which records extra information on every incident, such as the affected team or the customer impact.
-
-        The Incident API enforces a few rules that affect Terraform:
-
-        * The slug must be unique among the organization's incident custom fields, archived ones included. It can be changed without replacing the field.
-        * The type cannot be changed after the field is created, so changing `type` replaces the field. `create_before_destroy` cannot be used, because the new field would conflict with the old one's slug.
-        * A select option is identified by its value. Changing an option's label, description, color or icon updates it in place, but changing its value deletes the option and adds a new one. Option values must be unique within the field.
-        * **A field or select option that is a value on any incident, open or resolved, cannot be deleted**, archived or not. Deleting it, removing the option, or changing the option's value or the field's type, which deletes and creates it again, fails. To stop managing a field with Terraform without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
-        * To retire a field or a select option that incidents use, archive it instead: set `archived = true`. Archived fields and options can't be used on new incidents, but incidents that already use them keep them.
-        * Default values are not managed by this resource, since the Incident API does not expose them. A default set in the UI is kept.
-
-        Only fields in the `incident` domain are supported. Fields synced with Grafana labels and system-managed fields cannot be imported.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        affected_team = grafana.incident.CustomField("affected_team",
-            select_options=[
-                {
-                    "value": "payments",
-                    "label": "Payments",
-                },
-                {
-                    "value": "checkout",
-                    "label": "Checkout",
-                    "description": "Cart, checkout and order confirmation.",
-                },
-                {
-                    "value": "billing",
-                    "label": "Billing",
-                    "archived": True,
-                },
-            ],
-            name="Affected team",
-            slug="affected_team",
-            type="single-select",
-            description="The team that owns the affected service.")
-        customer_ticket = grafana.incident.CustomField("customer_ticket",
-            name="Customer ticket",
-            slug="customer_ticket",
-            type="string",
-            required=True)
-        customer_impact = grafana.incident.CustomField("customer_impact",
-            name="Customer impact",
-            slug="customer_impact",
-            type="bool",
-            description="Whether customers were affected.",
-            required=True)
-        customers_notified_at = grafana.incident.CustomField("customers_notified_at",
-            name="Customers notified at",
-            slug="customers_notified_at",
-            type="date")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_incident_custom_field.name "{{ id }}"
-        ```
-
+        Create a CustomField resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param CustomFieldArgs args: The arguments to use to populate this resource's properties.

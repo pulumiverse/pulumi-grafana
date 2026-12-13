@@ -6,50 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages the entire set of permissions for a folder. Permissions that aren't specified when applying this resource will be removed.
- * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
- * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/)
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const team = new grafana.oss.Team("team", {name: "Team Name"});
- * const user = new grafana.oss.User("user", {
- *     email: "user.name@example.com",
- *     login: "user.name",
- *     password: "my-password",
- * });
- * const collection = new grafana.oss.Folder("collection", {title: "Folder Title"});
- * const collectionPermission = new grafana.oss.FolderPermission("collectionPermission", {
- *     permissions: [
- *         {
- *             role: "Editor",
- *             permission: "Edit",
- *         },
- *         {
- *             teamId: team.id,
- *             permission: "View",
- *         },
- *         {
- *             userId: user.id,
- *             permission: "Admin",
- *         },
- *     ],
- *     folderUid: collection.uid,
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_folder_permission.name "{{ folderUID }}"
- * terraform import grafana_folder_permission.name "{{ orgID }}:{{ folderUID }}"
- * ```
- */
 export class FolderPermission extends pulumi.CustomResource {
     /**
      * Get an existing FolderPermission resource's state with the given name, ID, and optional extra

@@ -6,45 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const basic = new grafana.assert.Thresholds("basic", {
- *     requestThresholds: [{
- *         entityName: "payment-service",
- *         assertionName: "ErrorRatioBreach",
- *         requestType: "inbound",
- *         requestContext: "/charge",
- *         value: 0.01,
- *     }],
- *     resourceThresholds: [{
- *         assertionName: "Saturation",
- *         resourceType: "container",
- *         containerName: "worker",
- *         source: "metrics",
- *         severity: "warning",
- *         value: 75,
- *     }],
- *     healthThresholds: [{
- *         assertionName: "ServiceDown",
- *         expression: "up < 1",
- *         entityType: "Service",
- *     }],
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_asserts_thresholds.name "{{ id }}"
- * ```
- */
 export class Thresholds extends pulumi.CustomResource {
     /**
      * Get an existing Thresholds resource's state with the given name, ID, and optional extra

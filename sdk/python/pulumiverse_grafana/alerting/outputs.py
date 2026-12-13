@@ -98,8 +98,8 @@ class ContactPointAlertmanager(dict):
         :param _builtins.str url: The URL of the Alertmanager instance.
         :param _builtins.str basic_auth_password: The password component of the basic auth credentials to use.
         :param _builtins.str basic_auth_user: The username component of the basic auth credentials to use.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "url", url)
@@ -142,7 +142,7 @@ class ContactPointAlertmanager(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -150,7 +150,7 @@ class ContactPointAlertmanager(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -194,10 +194,10 @@ class ContactPointDingding(dict):
                  uid: Optional[_builtins.str] = None):
         """
         :param _builtins.str url: The DingDing webhook URL.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message: The templated content of the message.
         :param _builtins.str message_type: The format of message to send - either 'link' or 'actionCard'
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -227,7 +227,7 @@ class ContactPointDingding(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -251,7 +251,7 @@ class ContactPointDingding(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -306,13 +306,13 @@ class ContactPointDiscord(dict):
                  use_discord_username: Optional[_builtins.bool] = None):
         """
         :param _builtins.str url: The discord webhook URL.
-        :param _builtins.str avatar_url: The URL of a custom avatar image to use. Defaults to ``.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param _builtins.str message: The templated content of the message. Defaults to ``.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param _builtins.str avatar_url: The URL of a custom avatar image to use.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
+        :param _builtins.str message: The templated content of the message.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated content of the title.
         :param _builtins.str uid: The UID of the contact point.
-        :param _builtins.bool use_discord_username: Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+        :param _builtins.bool use_discord_username: Whether to use the bot account's plain username instead of "Grafana."
         """
         pulumi.set(__self__, "url", url)
         if avatar_url is not None:
@@ -342,7 +342,7 @@ class ContactPointDiscord(dict):
     @pulumi.getter(name="avatarUrl")
     def avatar_url(self) -> Optional[_builtins.str]:
         """
-        The URL of a custom avatar image to use. Defaults to ``.
+        The URL of a custom avatar image to use.
         """
         return pulumi.get(self, "avatar_url")
 
@@ -350,7 +350,7 @@ class ContactPointDiscord(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -358,7 +358,7 @@ class ContactPointDiscord(dict):
     @pulumi.getter
     def message(self) -> Optional[_builtins.str]:
         """
-        The templated content of the message. Defaults to ``.
+        The templated content of the message.
         """
         return pulumi.get(self, "message")
 
@@ -366,7 +366,7 @@ class ContactPointDiscord(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -390,7 +390,7 @@ class ContactPointDiscord(dict):
     @pulumi.getter(name="useDiscordUsername")
     def use_discord_username(self) -> Optional[_builtins.bool]:
         """
-        Whether to use the bot account's plain username instead of "Grafana." Defaults to `false`.
+        Whether to use the bot account's plain username instead of "Grafana."
         """
         return pulumi.get(self, "use_discord_username")
 
@@ -426,11 +426,11 @@ class ContactPointEmail(dict):
                  uid: Optional[_builtins.str] = None):
         """
         :param Sequence[_builtins.str] addresses: The addresses to send emails to.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param _builtins.str message: The templated content of the email. Defaults to ``.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
-        :param _builtins.bool single_email: Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
-        :param _builtins.str subject: The templated subject line of the email. Defaults to ``.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
+        :param _builtins.str message: The templated content of the email.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
+        :param _builtins.bool single_email: Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
+        :param _builtins.str subject: The templated subject line of the email.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "addresses", addresses)
@@ -459,7 +459,7 @@ class ContactPointEmail(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -467,7 +467,7 @@ class ContactPointEmail(dict):
     @pulumi.getter
     def message(self) -> Optional[_builtins.str]:
         """
-        The templated content of the email. Defaults to ``.
+        The templated content of the email.
         """
         return pulumi.get(self, "message")
 
@@ -475,7 +475,7 @@ class ContactPointEmail(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -483,7 +483,7 @@ class ContactPointEmail(dict):
     @pulumi.getter(name="singleEmail")
     def single_email(self) -> Optional[_builtins.bool]:
         """
-        Whether to send a single email CC'ing all addresses, rather than a separate email to each address. Defaults to `false`.
+        Whether to send a single email CC'ing all addresses, rather than a separate email to each address.
         """
         return pulumi.get(self, "single_email")
 
@@ -491,7 +491,7 @@ class ContactPointEmail(dict):
     @pulumi.getter
     def subject(self) -> Optional[_builtins.str]:
         """
-        The templated subject line of the email. Defaults to ``.
+        The templated subject line of the email.
         """
         return pulumi.get(self, "subject")
 
@@ -538,11 +538,11 @@ class ContactPointGooglechat(dict):
                  uid: Optional[_builtins.str] = None):
         """
         :param _builtins.str url: The Google Chat webhook URL.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.bool hide_open_button: Whether to hide the Open URL button in the message. This feature requires Grafana 12.4.0 or later.
-        :param _builtins.bool hide_version_info: Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+        :param _builtins.bool hide_version_info: Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
         :param _builtins.str message: The templated content of the message.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated content of the title.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -574,7 +574,7 @@ class ContactPointGooglechat(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -590,7 +590,7 @@ class ContactPointGooglechat(dict):
     @pulumi.getter(name="hideVersionInfo")
     def hide_version_info(self) -> Optional[_builtins.bool]:
         """
-        Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `false`.
+        Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
         """
         return pulumi.get(self, "hide_version_info")
 
@@ -606,7 +606,7 @@ class ContactPointGooglechat(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -689,7 +689,7 @@ class ContactPointJira(dict):
         :param _builtins.str api_token: Personal Access Token that is used as a bearer authorization header.
         :param _builtins.str dedup_key_field: Custom field ID for storing deduplication keys. Must be numeric.
         :param _builtins.str description: The templated description of the Jira issue. Maximum length is 32767 characters.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param Mapping[str, _builtins.str] fields: Custom Jira issue fields.
         :param Sequence[_builtins.str] labels: Labels to assign to the Jira issue.
         :param _builtins.str password: Password to use for Jira authentication.
@@ -697,7 +697,7 @@ class ContactPointJira(dict):
         :param _builtins.str reopen_duration: Duration to consider reopening issues (e.g., '10m').
         :param _builtins.str reopen_transition: The name of the workflow transition to reopen an issue.
         :param _builtins.str resolve_transition: The name of the workflow transition to resolve an issue.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str summary: The templated summary of the Jira issue. Maximum length is 255 characters.
         :param _builtins.str uid: The UID of the contact point.
         :param _builtins.str user: Username to use for Jira authentication.
@@ -791,7 +791,7 @@ class ContactPointJira(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -855,7 +855,7 @@ class ContactPointJira(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -932,13 +932,13 @@ class ContactPointKafka(dict):
         """
         :param _builtins.str rest_proxy_url: The URL of the Kafka REST proxy to send requests to.
         :param _builtins.str topic: The name of the Kafka topic to publish to.
-        :param _builtins.str api_version: The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+        :param _builtins.str api_version: The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
         :param _builtins.str cluster_id: The Id of cluster to use when contacting the Kafka REST Server. Required api_version to be 'v3'
         :param _builtins.str description: The templated description of the Kafka message.
         :param _builtins.str details: The templated details to include with the message.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str password: The password to use when making a call to the Kafka REST Proxy
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         :param _builtins.str username: The user name to use when making a call to the Kafka REST Proxy
         """
@@ -983,7 +983,7 @@ class ContactPointKafka(dict):
     @pulumi.getter(name="apiVersion")
     def api_version(self) -> Optional[_builtins.str]:
         """
-        The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3. Defaults to `v2`.
+        The API version to use when contacting the Kafka REST Server. Supported: v2 (default) and v3.
         """
         return pulumi.get(self, "api_version")
 
@@ -1015,7 +1015,7 @@ class ContactPointKafka(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1031,7 +1031,7 @@ class ContactPointKafka(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1081,8 +1081,8 @@ class ContactPointLine(dict):
         """
         :param _builtins.str token: The bearer token used to authorize the client.
         :param _builtins.str description: The templated description of the message.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -1118,7 +1118,7 @@ class ContactPointLine(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1126,7 +1126,7 @@ class ContactPointLine(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1197,11 +1197,11 @@ class ContactPointOncall(dict):
         :param _builtins.str authorization_scheme: Allows a custom authorization scheme - attaches an auth header with this name. Do not use in conjunction with basic auth parameters.
         :param _builtins.str basic_auth_password: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
         :param _builtins.str basic_auth_user: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str http_method: The HTTP method to use in the request. Defaults to `POST`.
         :param _builtins.int max_alerts: The maximum number of alerts to send in a single request. This can be helpful in limiting the size of the request body. The default is 0, which indicates no limit.
         :param _builtins.str message: Custom message. You can use template variables.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: Templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -1273,7 +1273,7 @@ class ContactPointOncall(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1305,7 +1305,7 @@ class ContactPointOncall(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1369,12 +1369,12 @@ class ContactPointOpsgeny(dict):
         :param _builtins.str api_key: The OpsGenie API key to use.
         :param _builtins.bool auto_close: Whether to auto-close alerts in OpsGenie when they resolve in the Alertmanager.
         :param _builtins.str description: A templated high-level description to use for the alert.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message: The templated content of the message.
         :param _builtins.bool override_priority: Whether to allow the alert priority to be configured via the value of the `og_priority` annotation on the alert.
         :param Sequence['ContactPointOpsgenyResponderArgs'] responders: Teams, users, escalations and schedules that the alert will be routed to send notifications. If the API Key belongs to a team integration, this field will be overwritten with the owner team. This feature is available from Grafana 10.3+.
         :param _builtins.str send_tags_as: Whether to send annotations to OpsGenie as Tags, Details, or both. Supported values are `tags`, `details`, `both`, or empty to use the default behavior of Tags.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         :param _builtins.str url: Allows customization of the OpsGenie API URL.
         """
@@ -1428,7 +1428,7 @@ class ContactPointOpsgeny(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1468,7 +1468,7 @@ class ContactPointOpsgeny(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1590,9 +1590,9 @@ class ContactPointPagerduty(dict):
         :param _builtins.str client_url: The URL of the monitoring client that is triggering this event.
         :param _builtins.str component: The component being affected by the event.
         :param Mapping[str, _builtins.str] details: A set of arbitrary key/value pairs that provide further detail about the incident.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str group: The group to which the provided component belongs to.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str severity: The PagerDuty event severity level. Default is `critical`.
         :param _builtins.str source: The unique location of the affected system.
         :param _builtins.str summary: The templated summary message of the event.
@@ -1679,7 +1679,7 @@ class ContactPointPagerduty(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1695,7 +1695,7 @@ class ContactPointPagerduty(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1789,14 +1789,14 @@ class ContactPointPushover(dict):
         :param _builtins.str api_token: The Pushover API token.
         :param _builtins.str user_key: The Pushover user key.
         :param _builtins.str device: Comma-separated list of devices to which the event is associated.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.int expire: How many seconds for which the notification will continue to be retried by Pushover.
         :param _builtins.str message: The templated notification message content.
         :param _builtins.int ok_priority: The priority level of the resolved event.
         :param _builtins.str ok_sound: The sound associated with the resolved notification.
         :param _builtins.int priority: The priority level of the event.
         :param _builtins.int retry: How often, in seconds, the Pushover servers will send the same notification to the user.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str sound: The sound associated with the notification.
         :param _builtins.str title: The templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
@@ -1859,7 +1859,7 @@ class ContactPointPushover(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -1915,7 +1915,7 @@ class ContactPointPushover(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -1988,12 +1988,12 @@ class ContactPointSensugo(dict):
         :param _builtins.str api_key: The SensuGo API key.
         :param _builtins.str url: The SensuGo URL to send requests to.
         :param _builtins.str check: The SensuGo check to which the event should be routed.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str entity: The entity being monitored.
         :param _builtins.str handler: A custom handler to execute in addition to the check.
         :param _builtins.str message: Templated message content describing the alert.
         :param _builtins.str namespace: The namespace in which the check resides.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "api_key", api_key)
@@ -2043,7 +2043,7 @@ class ContactPointSensugo(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2083,7 +2083,7 @@ class ContactPointSensugo(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2146,7 +2146,7 @@ class ContactPointSlack(dict):
                  username: Optional[_builtins.str] = None):
         """
         :param _builtins.str color: Templated color of the slack message.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str endpoint_url: Use this to override the Slack API endpoint URL to send requests to.
         :param _builtins.str icon_emoji: The name of a Slack workspace emoji to use as the bot icon.
         :param _builtins.str icon_url: A URL of an image to use as the bot icon.
@@ -2154,7 +2154,7 @@ class ContactPointSlack(dict):
         :param _builtins.str mention_groups: Comma-separated list of groups to mention in the message.
         :param _builtins.str mention_users: Comma-separated list of users to mention in the message.
         :param _builtins.str recipient: Channel, private group, or IM channel (can be an encoded ID or a name) to send messages to.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str text: Templated content of the message.
         :param _builtins.str title: Templated title of the message.
         :param _builtins.str token: A Slack API token,for sending messages directly without the webhook method.
@@ -2207,7 +2207,7 @@ class ContactPointSlack(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2271,7 +2271,7 @@ class ContactPointSlack(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2372,12 +2372,12 @@ class ContactPointSn(dict):
         :param _builtins.str topic: The Amazon SNS topic to send notifications to.
         :param _builtins.str access_key: AWS access key ID used to authenticate with Amazon SNS.
         :param _builtins.str assume_role_arn: The Amazon Resource Name (ARN) of the role to assume to send notifications to Amazon SNS.
-        :param _builtins.str auth_provider: The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.str auth_provider: The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str external_id: The external ID to use when assuming the role.
-        :param _builtins.str message_format: The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+        :param _builtins.str message_format: The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
         :param _builtins.str secret_key: AWS secret access key used to authenticate with Amazon SNS.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "topic", topic)
@@ -2432,7 +2432,7 @@ class ContactPointSn(dict):
     @pulumi.getter(name="authProvider")
     def auth_provider(self) -> Optional[_builtins.str]:
         """
-        The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`. Defaults to `default`.
+        The authentication provider to use. Valid values are `default`, `arn` and `keys`. Default is `default`.
         """
         return pulumi.get(self, "auth_provider")
 
@@ -2445,7 +2445,7 @@ class ContactPointSn(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2461,7 +2461,7 @@ class ContactPointSn(dict):
     @pulumi.getter(name="messageFormat")
     def message_format(self) -> Optional[_builtins.str]:
         """
-        The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`. Defaults to `text`.
+        The format of the message to send. Valid values are `text`, `body` and `json`. Default is `text`.
         """
         return pulumi.get(self, "message_format")
 
@@ -2477,7 +2477,7 @@ class ContactPointSn(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2526,10 +2526,10 @@ class ContactPointTeam(dict):
                  uid: Optional[_builtins.str] = None):
         """
         :param _builtins.str url: A Teams webhook URL.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message: The templated message content to send.
         :param _builtins.str section_title: The templated subtitle for each message section.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -2559,7 +2559,7 @@ class ContactPointTeam(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2583,7 +2583,7 @@ class ContactPointTeam(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2651,13 +2651,13 @@ class ContactPointTelegram(dict):
         :param _builtins.str chat_id: The chat ID to send messages to.
         :param _builtins.str token: The Telegram bot token.
         :param _builtins.bool disable_notifications: When set users will receive a notification with no sound.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.bool disable_web_page_preview: When set it disables link previews for links in the message.
         :param _builtins.str message: The templated content of the message.
         :param _builtins.str message_thread_id: The ID of the message thread to send the message to.
         :param _builtins.str parse_mode: Mode for parsing entities in the message text. Supported: None, Markdown, MarkdownV2, and HTML. HTML is the default.
         :param _builtins.bool protect_content: When set it protects the contents of the message from forwarding and saving.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "chat_id", chat_id)
@@ -2709,7 +2709,7 @@ class ContactPointTelegram(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2757,7 +2757,7 @@ class ContactPointTelegram(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2809,8 +2809,8 @@ class ContactPointThreema(dict):
         :param _builtins.str gateway_id: The Threema gateway ID.
         :param _builtins.str recipient_id: The ID of the recipient of the message.
         :param _builtins.str description: The templated description of the message.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated title of the message.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -2864,7 +2864,7 @@ class ContactPointThreema(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2872,7 +2872,7 @@ class ContactPointThreema(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -2925,9 +2925,9 @@ class ContactPointVictorop(dict):
         """
         :param _builtins.str url: The VictorOps webhook URL.
         :param _builtins.str description: Templated description of the message.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message_type: The VictorOps alert state - typically either `CRITICAL` or `RECOVERY`.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: Templated title to display.
         :param _builtins.str uid: The UID of the contact point.
         """
@@ -2965,7 +2965,7 @@ class ContactPointVictorop(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -2981,7 +2981,7 @@ class ContactPointVictorop(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -3037,9 +3037,9 @@ class ContactPointWebex(dict):
         :param _builtins.str room_id: ID of the Webex Teams room where to send the messages.
         :param _builtins.str token: The bearer token used to authorize the client.
         :param _builtins.str api_url: The URL to send webhook requests to.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message: The templated title of the message to send.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str uid: The UID of the contact point.
         """
         pulumi.set(__self__, "room_id", room_id)
@@ -3083,7 +3083,7 @@ class ContactPointWebex(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -3099,7 +3099,7 @@ class ContactPointWebex(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -3173,7 +3173,7 @@ class ContactPointWebhook(dict):
         :param _builtins.str authorization_scheme: Allows a custom authorization scheme - attaches an auth header with this name. Do not use in conjunction with basic auth parameters.
         :param _builtins.str basic_auth_password: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
         :param _builtins.str basic_auth_user: The username to use in basic auth headers attached to the request. If omitted, basic auth will not be used.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param Mapping[str, _builtins.str] headers: Custom headers to attach to the request.
         :param 'ContactPointWebhookHmacConfigArgs' hmac_config: HMAC signature configuration options.
         :param 'ContactPointWebhookHttpConfigArgs' http_config: Common HTTP client options.
@@ -3181,7 +3181,7 @@ class ContactPointWebhook(dict):
         :param _builtins.int max_alerts: The maximum number of alerts to send in a single request. This can be helpful in limiting the size of the request body. The default is 0, which indicates no limit.
         :param _builtins.str message: Custom message. You can use template variables.
         :param 'ContactPointWebhookPayloadArgs' payload: Optionally provide a templated payload. Overrides 'Message' and 'Title' field.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: Templated title of the message.
         :param Mapping[str, _builtins.str] tls_config: Allows configuring TLS for the webhook notifier.
         :param _builtins.str uid: The UID of the contact point.
@@ -3264,7 +3264,7 @@ class ContactPointWebhook(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -3328,7 +3328,7 @@ class ContactPointWebhook(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -3583,7 +3583,7 @@ class ContactPointWebhookHttpConfigOauth2ProxyConfig(dict):
         """
         :param _builtins.str no_proxy: Comma-separated list of addresses that should not use a proxy.
         :param Mapping[str, _builtins.str] proxy_connect_header: Optional headers to send to proxies during CONNECT requests.
-        :param _builtins.bool proxy_from_environment: Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+        :param _builtins.bool proxy_from_environment: Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
         :param _builtins.str proxy_url: HTTP proxy server to use to connect to the targets.
         """
         if no_proxy is not None:
@@ -3615,7 +3615,7 @@ class ContactPointWebhookHttpConfigOauth2ProxyConfig(dict):
     @pulumi.getter(name="proxyFromEnvironment")
     def proxy_from_environment(self) -> Optional[_builtins.bool]:
         """
-        Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `false`.
+        Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
         """
         return pulumi.get(self, "proxy_from_environment")
 
@@ -3662,7 +3662,7 @@ class ContactPointWebhookHttpConfigOauth2TlsConfig(dict):
         :param _builtins.str ca_certificate: Certificate in PEM format to use when verifying the server's certificate chain.
         :param _builtins.str client_certificate: Client certificate in PEM format to use when connecting to the server.
         :param _builtins.str client_key: Client key in PEM format to use when connecting to the server.
-        :param _builtins.bool insecure_skip_verify: Do not verify the server's certificate chain and host name. Defaults to `false`.
+        :param _builtins.bool insecure_skip_verify: Do not verify the server's certificate chain and host name.
         """
         if ca_certificate is not None:
             pulumi.set(__self__, "ca_certificate", ca_certificate)
@@ -3701,7 +3701,7 @@ class ContactPointWebhookHttpConfigOauth2TlsConfig(dict):
     @pulumi.getter(name="insecureSkipVerify")
     def insecure_skip_verify(self) -> Optional[_builtins.bool]:
         """
-        Do not verify the server's certificate chain and host name. Defaults to `false`.
+        Do not verify the server's certificate chain and host name.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
@@ -3778,11 +3778,11 @@ class ContactPointWecom(dict):
         """
         :param _builtins.str agent_id: Agent ID added to the request payload when using APIAPP.
         :param _builtins.str corp_id: Corp ID used to get token when using APIAPP.
-        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
+        :param _builtins.bool disable_resolve_message: Whether to disable sending resolve messages.
         :param _builtins.str message: The templated content of the message to send.
         :param _builtins.str msg_type: The type of them message. Supported: markdown, text. Default: text.
         :param _builtins.str secret: The secret key required to obtain access token when using APIAPP. See https://work.weixin.qq.com/wework_admin/frame#apps to create APIAPP.
-        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] settings: Additional custom properties to attach to the notifier.
         :param _builtins.str title: The templated title of the message to send.
         :param _builtins.str to_user: The ID of user that should receive the message. Multiple entries should be separated by '|'. Default: @all.
         :param _builtins.str uid: The UID of the contact point.
@@ -3831,7 +3831,7 @@ class ContactPointWecom(dict):
     @pulumi.getter(name="disableResolveMessage")
     def disable_resolve_message(self) -> Optional[_builtins.bool]:
         """
-        Whether to disable sending resolve messages. Defaults to `false`.
+        Whether to disable sending resolve messages.
         """
         return pulumi.get(self, "disable_resolve_message")
 
@@ -3863,7 +3863,7 @@ class ContactPointWecom(dict):
     @pulumi.getter
     def settings(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        Additional custom properties to attach to the notifier.
         """
         return pulumi.get(self, "settings")
 
@@ -5051,13 +5051,13 @@ class RuleGroupRule(dict):
         """
         :param Sequence['RuleGroupRuleDataArgs'] datas: A sequence of stages that describe the contents of the rule.
         :param _builtins.str name: The name of the alert rule.
-        :param Mapping[str, _builtins.str] annotations: Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] annotations: Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
         :param _builtins.str condition: The `ref_id` of the query node in the `data` field to use as the alert condition.
         :param _builtins.str exec_err_state: Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.  Defaults to Alerting if not set.
-        :param _builtins.str for_: The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
-        :param _builtins.bool is_paused: Sets whether the alert should be paused or not. Defaults to `false`.
+        :param _builtins.str for_: The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
+        :param _builtins.bool is_paused: Sets whether the alert should be paused or not.
         :param _builtins.str keep_firing_for: The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-        :param Mapping[str, _builtins.str] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+        :param Mapping[str, _builtins.str] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         :param _builtins.int missing_series_evals_to_resolve: The number of missing series evaluations that must occur before the rule is considered to be resolved.
         :param _builtins.str no_data_state: Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting. Defaults to NoData if not set.
         :param 'RuleGroupRuleNotificationSettingsArgs' notification_settings: Notification settings for the rule. If specified, it overrides the notification policies. Available since Grafana 10.4, requires feature flag 'alertingSimplifiedRouting' to be enabled.
@@ -5111,7 +5111,7 @@ class RuleGroupRule(dict):
     @pulumi.getter
     def annotations(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together. Defaults to `map[]`.
+        Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbook_url`, to help identify and investigate alerts. The `__dashboardUid__` and `__panelId__` annotations, which link alerts to a panel, must be set together.
         """
         return pulumi.get(self, "annotations")
 
@@ -5135,7 +5135,7 @@ class RuleGroupRule(dict):
     @pulumi.getter(name="for")
     def for_(self) -> Optional[_builtins.str]:
         """
-        The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending. Defaults to `0`.
+        The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
         """
         return pulumi.get(self, "for_")
 
@@ -5143,7 +5143,7 @@ class RuleGroupRule(dict):
     @pulumi.getter(name="isPaused")
     def is_paused(self) -> Optional[_builtins.bool]:
         """
-        Sets whether the alert should be paused or not. Defaults to `false`.
+        Sets whether the alert should be paused or not.
         """
         return pulumi.get(self, "is_paused")
 
@@ -5159,7 +5159,7 @@ class RuleGroupRule(dict):
     @pulumi.getter
     def labels(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing. Defaults to `map[]`.
+        Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         """
         return pulumi.get(self, "labels")
 
@@ -5240,7 +5240,7 @@ class RuleGroupRuleData(dict):
         :param _builtins.str model: Custom JSON data to send to the specified datasource when querying.
         :param _builtins.str ref_id: A unique string to identify this query stage within a rule.
         :param 'RuleGroupRuleDataRelativeTimeRangeArgs' relative_time_range: The time range, relative to when the query is executed, across which to query.
-        :param _builtins.str query_type: An optional identifier for the type of query being executed. Defaults to ``.
+        :param _builtins.str query_type: An optional identifier for the type of query being executed.
         """
         pulumi.set(__self__, "datasource_uid", datasource_uid)
         pulumi.set(__self__, "model", model)
@@ -5285,7 +5285,7 @@ class RuleGroupRuleData(dict):
     @pulumi.getter(name="queryType")
     def query_type(self) -> Optional[_builtins.str]:
         """
-        An optional identifier for the type of query being executed. Defaults to ``.
+        An optional identifier for the type of query being executed.
         """
         return pulumi.get(self, "query_type")
 

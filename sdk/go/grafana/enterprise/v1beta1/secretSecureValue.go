@@ -11,7 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a Secrets Management secure value.
 type SecretSecureValue struct {
 	pulumi.CustomResourceState
 

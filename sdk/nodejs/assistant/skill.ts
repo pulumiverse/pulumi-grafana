@@ -6,31 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Manages a Grafana Assistant skill.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.assistant.Skill("example", {
- *     name: "Deploy readiness check",
- *     commandName: "deploy-readiness",
- *     body: `1. Check deployment pipeline status.
- * 2. Verify SLO error budget before promoting.
- * `,
- *     scope: "tenant",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_assistant_skill.name "{{ id }}"
- * ```
- */
 export class Skill extends pulumi.CustomResource {
     /**
      * Get an existing Skill resource's state with the given name, ID, and optional extra

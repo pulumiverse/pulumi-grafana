@@ -49,49 +49,31 @@ class GetProjectResult:
     @_builtins.property
     @pulumi.getter
     def created(self) -> _builtins.str:
-        """
-        The date when the project was created.
-        """
         return pulumi.get(self, "created")
 
     @_builtins.property
     @pulumi.getter(name="grafanaFolderUid")
     def grafana_folder_uid(self) -> _builtins.str:
-        """
-        The Grafana folder uid.
-        """
         return pulumi.get(self, "grafana_folder_uid")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        Numeric identifier of the project.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
-        """
-        Whether this project is the default for running tests when no explicit project identifier is provided.
-        """
         return pulumi.get(self, "is_default")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        Human-friendly identifier of the project.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def updated(self) -> _builtins.str:
-        """
-        The date when the project was last updated.
-        """
         return pulumi.get(self, "updated")
 
 
@@ -112,21 +94,7 @@ class AwaitableGetProjectResult(GetProjectResult):
 def get_project(id: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProjectResult:
     """
-    Retrieves a k6 project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.k6.Project("test", name="Terraform Test Project")
-    from_id = grafana.k6.get_project_output(id=test.id)
-    ```
-
-
-    :param _builtins.str id: Numeric identifier of the project.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -143,21 +111,7 @@ def get_project(id: Optional[_builtins.str] = None,
 def get_project_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectResult]:
     """
-    Retrieves a k6 project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.k6.Project("test", name="Terraform Test Project")
-    from_id = grafana.k6.get_project_output(id=test.id)
-    ```
-
-
-    :param _builtins.str id: Numeric identifier of the project.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id

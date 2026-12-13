@@ -4,39 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const teststack = grafana.cloud.getStack({
- *     name: "gcloudstacktest",
- * });
- * const test_app = new grafana.frontendobservability.App("test-app", {
- *     stackId: output(teststack.then(teststack => teststack.id)).apply(x =>Number(x)),
- *     name: "test-app",
- *     allowedOrigins: ["https://grafana.com"],
- *     extraLogAttributes: {
- *         terraform: "true",
- *     },
- *     settings: {
- *         combineLabData: "1",
- *         "geolocation.enabled": "1",
- *         "geolocation.level": "3",
- *         "geolocation.country_denylist": "DE,GR",
- *         "page_id_parsing.enabled": "0",
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
- * ```
- */
 export class App extends pulumi.CustomResource {
     /**
      * Get an existing App resource's state with the given name, ID, and optional extra
@@ -85,6 +52,10 @@ export class App extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly collectorEndpoint: pulumi.Output<string>;
     /**
+     * The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+     */
+    declare public readonly datasource: pulumi.Output<string>;
+    /**
      * The extra attributes to append in each signal.
      */
     declare public readonly extraLogAttributes: pulumi.Output<{[key: string]: string}>;
@@ -116,6 +87,7 @@ export class App extends pulumi.CustomResource {
             const state = argsOrState as AppState | undefined;
             resourceInputs["allowedOrigins"] = state?.allowedOrigins;
             resourceInputs["collectorEndpoint"] = state?.collectorEndpoint;
+            resourceInputs["datasource"] = state?.datasource;
             resourceInputs["extraLogAttributes"] = state?.extraLogAttributes;
             resourceInputs["name"] = state?.name;
             resourceInputs["settings"] = state?.settings;
@@ -135,6 +107,7 @@ export class App extends pulumi.CustomResource {
                 throw new Error("Missing required property 'stackId'");
             }
             resourceInputs["allowedOrigins"] = args?.allowedOrigins;
+            resourceInputs["datasource"] = args?.datasource;
             resourceInputs["extraLogAttributes"] = args?.extraLogAttributes;
             resourceInputs["name"] = args?.name;
             resourceInputs["settings"] = args?.settings;
@@ -158,6 +131,10 @@ export interface AppState {
      * The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
      */
     collectorEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+     */
+    datasource?: pulumi.Input<string | undefined>;
     /**
      * The extra attributes to append in each signal.
      */
@@ -184,6 +161,10 @@ export interface AppArgs {
      * A list of allowed origins for CORS.
      */
     allowedOrigins: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+     */
+    datasource?: pulumi.Input<string | undefined>;
     /**
      * The extra attributes to append in each signal.
      */

@@ -6,15 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_oncall_schedule.name "{{ id }}"
- * ```
- */
 export class Schedule extends pulumi.CustomResource {
     /**
      * Get an existing Schedule resource's state with the given name, ID, and optional extra
@@ -55,7 +46,7 @@ export class Schedule extends pulumi.CustomResource {
     }
 
     /**
-     * Enable overrides via web UI (it will ignore ical*url*overrides).
+     * Enable overrides via web UI (it will ignore ical_url_overrides).
      */
     declare public readonly enableWebOverrides: pulumi.Output<boolean | undefined>;
     /**
@@ -144,7 +135,7 @@ export class Schedule extends pulumi.CustomResource {
  */
 export interface ScheduleState {
     /**
-     * Enable overrides via web UI (it will ignore ical*url*overrides).
+     * Enable overrides via web UI (it will ignore ical_url_overrides).
      */
     enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**
@@ -190,7 +181,7 @@ export interface ScheduleState {
  */
 export interface ScheduleArgs {
     /**
-     * Enable overrides via web UI (it will ignore ical*url*overrides).
+     * Enable overrides via web UI (it will ignore ical_url_overrides).
      */
     enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**

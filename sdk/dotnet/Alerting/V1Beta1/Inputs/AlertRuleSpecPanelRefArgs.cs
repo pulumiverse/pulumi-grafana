@@ -13,9 +13,15 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
 
     public sealed class AlertRuleSpecPanelRefArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The UID of the dashboard.
+        /// </summary>
         [Input("dashboardUid", required: true)]
         public Input<string> DashboardUid { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the panel in the dashboard.
+        /// </summary>
         [Input("panelId", required: true)]
         public Input<int> PanelId { get; set; } = null!;
 

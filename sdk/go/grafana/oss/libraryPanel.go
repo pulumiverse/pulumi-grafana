@@ -12,61 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana library panels.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/manage-library-panels/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/library_element/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"encoding/json"
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			tmpJSON0, err := json.Marshal(map[string]interface{}{
-//				"gridPos": map[string]int{
-//					"x": 0,
-//					"y": 0,
-//					"h": 10,
-//					"w": 10,
-//				},
-//				"title":   "panel",
-//				"type":    "text",
-//				"version": 0,
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			json0 := string(tmpJSON0)
-//			_, err = oss.NewLibraryPanel(ctx, "test", &oss.LibraryPanelArgs{
-//				Name:      pulumi.String("panel"),
-//				ModelJson: pulumi.String(json0),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_library_panel.name "{{ uid }}"
-// terraform import grafana_library_panel.name "{{ orgID }}:{{ uid }}"
-// ```
 type LibraryPanel struct {
 	pulumi.CustomResourceState
 

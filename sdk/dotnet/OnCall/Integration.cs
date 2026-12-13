@@ -10,16 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// * [Official documentation](https://grafana.com/docs/oncall/latest/configure/integrations/)
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/)
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_integration.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/integration:Integration")]
     public partial class Integration : global::Pulumi.CustomResource
     {
@@ -78,7 +68,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<Outputs.IntegrationTemplates?> Templates { get; private set; } = null!;
 
         /// <summary>
-        /// The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
+        /// The type of integration. Can be grafana, grafana_alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon_sns, curler, sentry, formatted_webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound_email, direct_paging, jira, zendesk.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -185,7 +175,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<Inputs.IntegrationTemplatesArgs>? Templates { get; set; }
 
         /// <summary>
-        /// The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
+        /// The type of integration. Can be grafana, grafana_alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon_sns, curler, sentry, formatted_webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound_email, direct_paging, jira, zendesk.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -265,7 +255,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<Inputs.IntegrationTemplatesGetArgs>? Templates { get; set; }
 
         /// <summary>
-        /// The type of integration. Can be grafana, grafana*alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon*sns, curler, sentry, formatted*webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound*email, direct_paging, jira, zendesk.
+        /// The type of integration. Can be grafana, grafana_alerting, webhook, alertmanager, kapacitor, fabric, newrelic, datadog, pagerduty, pingdom, elastalert, amazon_sns, curler, sentry, formatted_webhook, stackdriver, uptimerobot, sentry, zabbix, prtg, inbound_email, direct_paging, jira, zendesk.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

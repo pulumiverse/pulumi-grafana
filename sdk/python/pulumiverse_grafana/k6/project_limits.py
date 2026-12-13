@@ -206,29 +206,7 @@ class ProjectLimits(pulumi.CustomResource):
                  vuh_max_per_month: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Manages limits for a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project_limits = grafana.k6.Project("test_project_limits", name="Terraform Project Test Limits")
-        test_limits = grafana.k6.ProjectLimits("test_limits",
-            project_id=test_project_limits.id,
-            vuh_max_per_month=1000,
-            vu_max_per_test=100,
-            vu_browser_max_per_test=10,
-            duration_max_per_test=3600)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project_limits.name "{{ project_id }}"
-        ```
-
+        Create a ProjectLimits resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -245,29 +223,7 @@ class ProjectLimits(pulumi.CustomResource):
                  args: ProjectLimitsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages limits for a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project_limits = grafana.k6.Project("test_project_limits", name="Terraform Project Test Limits")
-        test_limits = grafana.k6.ProjectLimits("test_limits",
-            project_id=test_project_limits.id,
-            vuh_max_per_month=1000,
-            vu_max_per_test=100,
-            vu_browser_max_per_test=10,
-            duration_max_per_test=3600)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project_limits.name "{{ project_id }}"
-        ```
-
+        Create a ProjectLimits resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProjectLimitsArgs args: The arguments to use to populate this resource's properties.

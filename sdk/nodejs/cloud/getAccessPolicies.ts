@@ -6,16 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Fetches access policies from Grafana Cloud.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
- *
- * Required access policy scopes:
- *
- * * accesspolicies:read
- */
 export function getAccessPolicies(args?: GetAccessPoliciesArgs, opts?: pulumi.InvokeOptions): Promise<GetAccessPoliciesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -29,13 +19,7 @@ export function getAccessPolicies(args?: GetAccessPoliciesArgs, opts?: pulumi.In
  * A collection of arguments for invoking getAccessPolicies.
  */
 export interface GetAccessPoliciesArgs {
-    /**
-     * If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     nameFilter?: string;
-    /**
-     * If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
-     */
     regionFilter?: string;
 }
 
@@ -44,29 +28,10 @@ export interface GetAccessPoliciesArgs {
  */
 export interface GetAccessPoliciesResult {
     readonly accessPolicies: outputs.cloud.GetAccessPoliciesAccessPolicy[];
-    /**
-     * The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
-     */
     readonly id: string;
-    /**
-     * If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     readonly nameFilter?: string;
-    /**
-     * If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
-     */
     readonly regionFilter?: string;
 }
-/**
- * Fetches access policies from Grafana Cloud.
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
- * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
- *
- * Required access policy scopes:
- *
- * * accesspolicies:read
- */
 export function getAccessPoliciesOutput(args?: GetAccessPoliciesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAccessPoliciesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -80,12 +45,6 @@ export function getAccessPoliciesOutput(args?: GetAccessPoliciesOutputArgs, opts
  * A collection of arguments for invoking getAccessPolicies.
  */
 export interface GetAccessPoliciesOutputArgs {
-    /**
-     * If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
-     */
     nameFilter?: pulumi.Input<string | undefined>;
-    /**
-     * If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
-     */
     regionFilter?: pulumi.Input<string | undefined>;
 }

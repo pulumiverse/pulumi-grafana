@@ -40,25 +40,16 @@ class GetProbesResult:
     @_builtins.property
     @pulumi.getter(name="filterDeprecated")
     def filter_deprecated(self) -> Optional[_builtins.bool]:
-        """
-        If true, only probes that are not deprecated will be returned. Defaults to `true`.
-        """
         return pulumi.get(self, "filter_deprecated")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The ID of this resource.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def probes(self) -> Mapping[str, _builtins.int]:
-        """
-        Map of probes with their names as keys and IDs as values.
-        """
         return pulumi.get(self, "probes")
 
 
@@ -76,19 +67,7 @@ class AwaitableGetProbesResult(GetProbesResult):
 def get_probes(filter_deprecated: Optional[_builtins.bool] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProbesResult:
     """
-    Data source for retrieving all probes.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    main = grafana.syntheticmonitoring.get_probes()
-    ```
-
-
-    :param _builtins.bool filter_deprecated: If true, only probes that are not deprecated will be returned. Defaults to `true`.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['filterDeprecated'] = filter_deprecated
@@ -102,19 +81,7 @@ def get_probes(filter_deprecated: Optional[_builtins.bool] = None,
 def get_probes_output(filter_deprecated: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProbesResult]:
     """
-    Data source for retrieving all probes.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    main = grafana.syntheticmonitoring.get_probes()
-    ```
-
-
-    :param _builtins.bool filter_deprecated: If true, only probes that are not deprecated will be returned. Defaults to `true`.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['filterDeprecated'] = filter_deprecated

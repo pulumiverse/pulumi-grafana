@@ -11,39 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Retrieves all k6 projects with the given name.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/k6"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := k6.NewProject(ctx, "project", &k6.ProjectArgs{
-//				Name: pulumi.String("Terraform Test Project"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = k6.GetProjects(ctx, &k6.GetProjectsArgs{
-//				Name: pulumi.StringRef("Terraform Test Project"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetProjects(ctx *pulumi.Context, args *GetProjectsArgs, opts ...pulumi.InvokeOption) (*GetProjectsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetProjectsResult
@@ -56,15 +23,12 @@ func GetProjects(ctx *pulumi.Context, args *GetProjectsArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getProjects.
 type GetProjectsArgs struct {
-	// Human-friendly identifier of the project.
 	Name *string `pulumi:"name"`
 }
 
 // A collection of values returned by getProjects.
 type GetProjectsResult struct {
-	// Human-friendly identifier of the project. This is set to the same as name.
-	Id string `pulumi:"id"`
-	// Human-friendly identifier of the project.
+	Id       string               `pulumi:"id"`
 	Name     *string              `pulumi:"name"`
 	Projects []GetProjectsProject `pulumi:"projects"`
 }
@@ -76,7 +40,6 @@ func GetProjectsOutput(ctx *pulumi.Context, args GetProjectsOutputArgs, opts ...
 
 // A collection of arguments for invoking getProjects.
 type GetProjectsOutputArgs struct {
-	// Human-friendly identifier of the project.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -99,12 +62,10 @@ func (o GetProjectsResultOutput) ToGetProjectsResultOutputWithContext(ctx contex
 	return o
 }
 
-// Human-friendly identifier of the project. This is set to the same as name.
 func (o GetProjectsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Human-friendly identifier of the project.
 func (o GetProjectsResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProjectsResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }

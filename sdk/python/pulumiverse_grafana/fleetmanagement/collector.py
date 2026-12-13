@@ -173,38 +173,7 @@ class Collector(pulumi.CustomResource):
                  remote_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Manages Grafana Fleet Management collectors.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-        * Step-by-step guide
-
-        Required access policy scopes:
-
-        * fleet-management:read
-        * fleet-management:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.fleetmanagement.Collector("test",
-            fleet_management_collector_id="my_collector",
-            remote_attributes={
-                "env": "PROD",
-                "owner": "TEAM-A",
-            },
-            enabled=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_fleet_management_collector.name "{{ id }}"
-        ```
-
+        Create a Collector resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -220,38 +189,7 @@ class Collector(pulumi.CustomResource):
                  args: CollectorArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Fleet Management collectors.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-        * Step-by-step guide
-
-        Required access policy scopes:
-
-        * fleet-management:read
-        * fleet-management:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.fleetmanagement.Collector("test",
-            fleet_management_collector_id="my_collector",
-            remote_attributes={
-                "env": "PROD",
-                "owner": "TEAM-A",
-            },
-            enabled=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_fleet_management_collector.name "{{ id }}"
-        ```
-
+        Create a Collector resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param CollectorArgs args: The arguments to use to populate this resource's properties.

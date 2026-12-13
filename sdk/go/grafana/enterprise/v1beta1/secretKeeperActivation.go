@@ -11,7 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Sets the active keeper for a namespace. Only one keeper can be active at a time.
 type SecretKeeperActivation struct {
 	pulumi.CustomResourceState
 

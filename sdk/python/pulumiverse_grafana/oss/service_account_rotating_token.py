@@ -31,7 +31,7 @@ class ServiceAccountRotatingTokenArgs:
         :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the service account tokens created by this resource. The actual name will be stored in the computed field `name`, which will be in the format `<name_prefix>-<additional_characters>`.
         :param pulumi.Input[_builtins.int] seconds_to_live: The token expiration in seconds.
         :param pulumi.Input[_builtins.str] service_account_id: The ID of the service account to which the token belongs.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         """
         pulumi.set(__self__, "early_rotation_window_seconds", early_rotation_window_seconds)
         pulumi.set(__self__, "name_prefix", name_prefix)
@@ -92,7 +92,7 @@ class ServiceAccountRotatingTokenArgs:
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         """
         return pulumi.get(self, "delete_on_destroy")
 
@@ -117,7 +117,7 @@ class _ServiceAccountRotatingTokenState:
         """
         Input properties used for looking up and filtering ServiceAccountRotatingToken resources.
 
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         :param pulumi.Input[_builtins.int] early_rotation_window_seconds: Duration of the time window before expiring where the token can be rotated, in seconds.
         :param pulumi.Input[_builtins.str] expiration: The expiration date of the service account token.
         :param pulumi.Input[_builtins.bool] has_expired: The status of the service account token.
@@ -153,7 +153,7 @@ class _ServiceAccountRotatingTokenState:
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         """
         return pulumi.get(self, "delete_on_destroy")
 
@@ -283,32 +283,11 @@ class ServiceAccountRotatingToken(pulumi.CustomResource):
                  service_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="test-service-account",
-            role="Viewer")
-        foo = grafana.oss.ServiceAccountRotatingToken("foo",
-            name_prefix="key_foo",
-            service_account_id=test.id,
-            seconds_to_live=7776000,
-            early_rotation_window_seconds=604800)
-        pulumi.export("serviceAccountTokenFooKey", foo.key)
-        ```
-
+        Create a ServiceAccountRotatingToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         :param pulumi.Input[_builtins.int] early_rotation_window_seconds: Duration of the time window before expiring where the token can be rotated, in seconds.
         :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the service account tokens created by this resource. The actual name will be stored in the computed field `name`, which will be in the format `<name_prefix>-<additional_characters>`.
         :param pulumi.Input[_builtins.int] seconds_to_live: The token expiration in seconds.
@@ -321,28 +300,7 @@ class ServiceAccountRotatingToken(pulumi.CustomResource):
                  args: ServiceAccountRotatingTokenArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        **Note:** This resource is available only with Grafana 9.1+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.oss.ServiceAccount("test",
-            name="test-service-account",
-            role="Viewer")
-        foo = grafana.oss.ServiceAccountRotatingToken("foo",
-            name_prefix="key_foo",
-            service_account_id=test.id,
-            seconds_to_live=7776000,
-            early_rotation_window_seconds=604800)
-        pulumi.export("serviceAccountTokenFooKey", foo.key)
-        ```
-
+        Create a ServiceAccountRotatingToken resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountRotatingTokenArgs args: The arguments to use to populate this resource's properties.
@@ -420,7 +378,7 @@ class ServiceAccountRotatingToken(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         :param pulumi.Input[_builtins.int] early_rotation_window_seconds: Duration of the time window before expiring where the token can be rotated, in seconds.
         :param pulumi.Input[_builtins.str] expiration: The expiration date of the service account token.
         :param pulumi.Input[_builtins.bool] has_expired: The status of the service account token.
@@ -477,7 +435,7 @@ class ServiceAccountRotatingToken(pulumi.CustomResource):
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
+        Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiration` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
         """
         return pulumi.get(self, "delete_on_destroy")
 

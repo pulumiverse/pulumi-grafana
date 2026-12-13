@@ -207,70 +207,7 @@ class DataSourceConfig(pulumi.CustomResource):
                  uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/data_source/)
-
-        The required arguments for this resource vary depending on the type of data
-        source selected (via the 'type' argument).
-
-        Use this resource for configuring multiple datasources, when that configuration (`json_data_encoded` field) requires circular references like in the example below.
-
-        > When using the `oss.DataSourceConfig` resource, the corresponding `oss.DataSource` resources must have the `json_data_encoded` and `http_headers` fields ignored. Otherwise, an infinite update loop will occur. See the example below.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        loki = grafana.oss.DataSource("loki",
-            type="loki",
-            name="loki",
-            url="http://localhost:3100",
-            opts = pulumi.ResourceOptions(ignore_changes=[
-                    "jsonDataEncoded",
-                    "httpHeaders",
-                ]))
-        tempo = grafana.oss.DataSource("tempo",
-            type="tempo",
-            name="tempo",
-            url="http://localhost:3200",
-            opts = pulumi.ResourceOptions(ignore_changes=[
-                    "jsonDataEncoded",
-                    "httpHeaders",
-                ]))
-        loki_data_source_config = grafana.oss.DataSourceConfig("loki",
-            uid=loki.uid,
-            json_data_encoded=pulumi.Output.json_dumps({
-                "derivedFields": [{
-                    "datasourceUid": tempo.uid,
-                    "matcherRegex": "[tT]race_?[iI][dD]\\"?[:=]\\"?(\\\\w+)",
-                    "matcherType": "regex",
-                    "name": "traceID",
-                    "url": "${__value.raw}",
-                }],
-            }))
-        tempo_data_source_config = grafana.oss.DataSourceConfig("tempo",
-            uid=tempo.uid,
-            json_data_encoded=pulumi.Output.json_dumps({
-                "tracesToLogsV2": {
-                    "customQuery": True,
-                    "datasourceUid": loki.uid,
-                    "filterBySpanID": False,
-                    "filterByTraceID": False,
-                    "query": "|=\\"${__trace.traceId}\\" | json",
-                },
-            }))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_data_source_config.name "{{ uid }}"
-        terraform import grafana_data_source_config.name "{{ orgID }}:{{ uid }}"
-        ```
-
+        Create a DataSourceConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -287,70 +224,7 @@ class DataSourceConfig(pulumi.CustomResource):
                  args: Optional[DataSourceConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/data_source/)
-
-        The required arguments for this resource vary depending on the type of data
-        source selected (via the 'type' argument).
-
-        Use this resource for configuring multiple datasources, when that configuration (`json_data_encoded` field) requires circular references like in the example below.
-
-        > When using the `oss.DataSourceConfig` resource, the corresponding `oss.DataSource` resources must have the `json_data_encoded` and `http_headers` fields ignored. Otherwise, an infinite update loop will occur. See the example below.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        loki = grafana.oss.DataSource("loki",
-            type="loki",
-            name="loki",
-            url="http://localhost:3100",
-            opts = pulumi.ResourceOptions(ignore_changes=[
-                    "jsonDataEncoded",
-                    "httpHeaders",
-                ]))
-        tempo = grafana.oss.DataSource("tempo",
-            type="tempo",
-            name="tempo",
-            url="http://localhost:3200",
-            opts = pulumi.ResourceOptions(ignore_changes=[
-                    "jsonDataEncoded",
-                    "httpHeaders",
-                ]))
-        loki_data_source_config = grafana.oss.DataSourceConfig("loki",
-            uid=loki.uid,
-            json_data_encoded=pulumi.Output.json_dumps({
-                "derivedFields": [{
-                    "datasourceUid": tempo.uid,
-                    "matcherRegex": "[tT]race_?[iI][dD]\\"?[:=]\\"?(\\\\w+)",
-                    "matcherType": "regex",
-                    "name": "traceID",
-                    "url": "${__value.raw}",
-                }],
-            }))
-        tempo_data_source_config = grafana.oss.DataSourceConfig("tempo",
-            uid=tempo.uid,
-            json_data_encoded=pulumi.Output.json_dumps({
-                "tracesToLogsV2": {
-                    "customQuery": True,
-                    "datasourceUid": loki.uid,
-                    "filterBySpanID": False,
-                    "filterByTraceID": False,
-                    "query": "|=\\"${__trace.traceId}\\" | json",
-                },
-            }))
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_data_source_config.name "{{ uid }}"
-        terraform import grafana_data_source_config.name "{{ orgID }}:{{ uid }}"
-        ```
-
+        Create a DataSourceConfig resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param DataSourceConfigArgs args: The arguments to use to populate this resource's properties.

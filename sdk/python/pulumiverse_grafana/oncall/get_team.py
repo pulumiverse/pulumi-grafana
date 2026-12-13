@@ -64,17 +64,11 @@ class GetTeamResult:
     @_builtins.property
     @pulumi.getter(name="isSharingResourcesToAll")
     def is_sharing_resources_to_all(self) -> _builtins.bool:
-        """
-        Whether the team's resources are visible to all users (true), or only to team members and admins (false).
-        """
         return pulumi.get(self, "is_sharing_resources_to_all")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The team name.
-        """
         return pulumi.get(self, "name")
 
 
@@ -94,18 +88,7 @@ class AwaitableGetTeamResult(GetTeamResult):
 def get_team(name: Optional[_builtins.str] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTeamResult:
     """
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    my_team = grafana.oss.get_team(name="my team")
-    my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-    ```
-
-
-    :param _builtins.str name: The team name.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -121,18 +104,7 @@ def get_team(name: Optional[_builtins.str] = None,
 def get_team_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamResult]:
     """
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    my_team = grafana.oss.get_team(name="my team")
-    my_team_get_team = grafana.oncall.get_team(name=my_team.name)
-    ```
-
-
-    :param _builtins.str name: The team name.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

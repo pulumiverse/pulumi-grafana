@@ -143,53 +143,7 @@ class Query(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['QuerySpecArgs', 'QuerySpecArgsDict', 'outputs.QuerySpec']]] = None,
                  __props__=None):
         """
-        Manages Grafana Saved Queries, also known as the Query Library, using the Grafana App Platform API (`queries.grafana.app/v1`).
-
-        The datasource query stored in each target, the target's variable replacements, and a variable's value list definition are passed as raw JSON strings (use `jsonencode()`) because their shape depends on the datasource.
-
-        * [Query Library documentation](https://grafana.com/docs/grafana/latest/explore/query-management/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.apps.v1.Query("example",
-            metadata={
-                "uid": "example-saved-query",
-            },
-            spec={
-                "targets": [{
-                    "properties_json": json.dumps({
-                        "refId": "A",
-                        "expr": "rate(http_requests_total[$__rate_interval])",
-                        "datasource": {
-                            "type": "prometheus",
-                            "uid": "my-prometheus-uid",
-                        },
-                    }),
-                }],
-                "title": "Requests per second",
-                "description": "Prometheus rate of HTTP requests",
-                "is_visible": True,
-                "tags": [
-                    "http",
-                    "prometheus",
-                ],
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing saved query by its UID
-
-        ```sh
-        $ pulumi import grafana:apps/v1/query:Query example example-saved-query
-        ```
-
+        Create a Query resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -204,53 +158,7 @@ class Query(pulumi.CustomResource):
                  args: Optional[QueryArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Saved Queries, also known as the Query Library, using the Grafana App Platform API (`queries.grafana.app/v1`).
-
-        The datasource query stored in each target, the target's variable replacements, and a variable's value list definition are passed as raw JSON strings (use `jsonencode()`) because their shape depends on the datasource.
-
-        * [Query Library documentation](https://grafana.com/docs/grafana/latest/explore/query-management/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import json
-        import pulumiverse_grafana as grafana
-
-        example = grafana.apps.v1.Query("example",
-            metadata={
-                "uid": "example-saved-query",
-            },
-            spec={
-                "targets": [{
-                    "properties_json": json.dumps({
-                        "refId": "A",
-                        "expr": "rate(http_requests_total[$__rate_interval])",
-                        "datasource": {
-                            "type": "prometheus",
-                            "uid": "my-prometheus-uid",
-                        },
-                    }),
-                }],
-                "title": "Requests per second",
-                "description": "Prometheus rate of HTTP requests",
-                "is_visible": True,
-                "tags": [
-                    "http",
-                    "prometheus",
-                ],
-            })
-        ```
-
-        ## Import
-
-        !/bin/bash
-        Import an existing saved query by its UID
-
-        ```sh
-        $ pulumi import grafana:apps/v1/query:Query example example-saved-query
-        ```
-
+        Create a Query resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param QueryArgs args: The arguments to use to populate this resource's properties.

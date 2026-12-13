@@ -57,41 +57,26 @@ class GetFolderResult:
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
-        """
-        The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter(name="parentFolderUid")
     def parent_folder_uid(self) -> _builtins.str:
-        """
-        The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
-        """
         return pulumi.get(self, "parent_folder_uid")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> Optional[_builtins.str]:
-        """
-        The title of the folder. If not set, only the uid is used to find the folder.
-        """
         return pulumi.get(self, "title")
 
     @_builtins.property
     @pulumi.getter
     def uid(self) -> _builtins.str:
-        """
-        The uid of the folder. If not set, only the title of the folder is used to find the folder.
-        """
         return pulumi.get(self, "uid")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
-        """
-        The full URL of the folder.
-        """
         return pulumi.get(self, "url")
 
 
@@ -114,26 +99,7 @@ def get_folder(org_id: Optional[_builtins.str] = None,
                uid: Optional[_builtins.str] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFolderResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.oss.Folder("test",
-        title="test-folder",
-        uid="test-ds-folder-uid")
-    from_title = grafana.oss.get_folder_output(title=test.title)
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-    :param _builtins.str title: The title of the folder. If not set, only the uid is used to find the folder.
-    :param _builtins.str uid: The uid of the folder. If not set, only the title of the folder is used to find the folder.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id
@@ -154,26 +120,7 @@ def get_folder_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = 
                       uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFolderResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    test = grafana.oss.Folder("test",
-        title="test-folder",
-        uid="test-ds-folder-uid")
-    from_title = grafana.oss.get_folder_output(title=test.title)
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-    :param _builtins.str title: The title of the folder. If not set, only the uid is used to find the folder.
-    :param _builtins.str uid: The uid of the folder. If not set, only the title of the folder is used to find the folder.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id

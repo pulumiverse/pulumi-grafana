@@ -2310,7 +2310,7 @@ func (o SLOQueryGrafanaQueriesPtrOutput) GrafanaQueries() pulumi.StringPtrOutput
 }
 
 type SLOQueryRatio struct {
-	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	GroupByLabels []string `pulumi:"groupByLabels"`
 	// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
 	SourceDatasourceUid *string `pulumi:"sourceDatasourceUid"`
@@ -2332,7 +2332,7 @@ type SLOQueryRatioInput interface {
 }
 
 type SLOQueryRatioArgs struct {
-	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+	// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 	GroupByLabels pulumi.StringArrayInput `pulumi:"groupByLabels"`
 	// Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
 	SourceDatasourceUid pulumi.StringPtrInput `pulumi:"sourceDatasourceUid"`
@@ -2419,7 +2419,7 @@ func (o SLOQueryRatioOutput) ToSLOQueryRatioPtrOutputWithContext(ctx context.Con
 	}).(SLOQueryRatioPtrOutput)
 }
 
-// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 func (o SLOQueryRatioOutput) GroupByLabels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SLOQueryRatio) []string { return v.GroupByLabels }).(pulumi.StringArrayOutput)
 }
@@ -2463,7 +2463,7 @@ func (o SLOQueryRatioPtrOutput) Elem() SLOQueryRatioOutput {
 	}).(SLOQueryRatioOutput)
 }
 
-// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
+// Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
 func (o SLOQueryRatioPtrOutput) GroupByLabels() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SLOQueryRatio) []string {
 		if v == nil {

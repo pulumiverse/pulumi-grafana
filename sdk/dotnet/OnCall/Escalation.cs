@@ -10,16 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// * [Official documentation](https://grafana.com/docs/oncall/latest/configure/escalation-chains-and-routes/)
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_policies/)
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_escalation.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/escalation:Escalation")]
     public partial class Escalation : global::Pulumi.CustomResource
     {
@@ -42,49 +32,49 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string> EscalationChainId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of a User Group for notify*user*group type step.
+        /// The ID of a User Group for NotifyUserGroup type step.
         /// </summary>
         [Output("groupToNotify")]
         public Output<string?> GroupToNotify { get; private set; } = null!;
 
         /// <summary>
-        /// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        /// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, NotifyUserGroup and notify_team_members
         /// </summary>
         [Output("important")]
         public Output<bool?> Important { get; private set; } = null!;
 
         /// <summary>
-        /// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        /// The beginning of the time interval for NotifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
         /// </summary>
         [Output("notifyIfTimeFrom")]
         public Output<string?> NotifyIfTimeFrom { get; private set; } = null!;
 
         /// <summary>
-        /// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        /// The end of the time interval for NotifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
         /// </summary>
         [Output("notifyIfTimeTo")]
         public Output<string?> NotifyIfTimeTo { get; private set; } = null!;
 
         /// <summary>
-        /// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        /// ID of a Schedule for NotifyOnCallFromSchedule or NotifyNextOnCallFromSchedule type step.
         /// </summary>
         [Output("notifyOnCallFromSchedule")]
         public Output<string?> NotifyOnCallFromSchedule { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        /// The ID of a Team for a NotifyTeamMembers or PauseUntilTeamHours type step.
         /// </summary>
         [Output("notifyToTeamMembers")]
         public Output<string?> NotifyToTeamMembers { get; private set; } = null!;
 
         /// <summary>
-        /// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        /// Number of alerts that must occur within the time window to continue escalation for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Output("numAlertsInWindow")]
         public Output<int?> NumAlertsInWindow { get; private set; } = null!;
 
         /// <summary>
-        /// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
+        /// Time window in minutes to count alerts for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Output("numMinutesInWindow")]
         public Output<int?> NumMinutesInWindow { get; private set; } = null!;
@@ -96,7 +86,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<ImmutableArray<string>> PersonsToNotifies { get; private set; } = null!;
 
         /// <summary>
-        /// The list of ID's of users for notify*person*next*each*time type step.
+        /// The list of ID's of users for NotifyPersonNextEachTime type step.
         /// </summary>
         [Output("personsToNotifyNextEachTimes")]
         public Output<ImmutableArray<string>> PersonsToNotifyNextEachTimes { get; private set; } = null!;
@@ -114,7 +104,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> Severity { get; private set; } = null!;
 
         /// <summary>
-        /// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
+        /// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -185,49 +175,49 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string> EscalationChainId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of a User Group for notify*user*group type step.
+        /// The ID of a User Group for NotifyUserGroup type step.
         /// </summary>
         [Input("groupToNotify")]
         public Input<string>? GroupToNotify { get; set; }
 
         /// <summary>
-        /// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        /// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, NotifyUserGroup and notify_team_members
         /// </summary>
         [Input("important")]
         public Input<bool>? Important { get; set; }
 
         /// <summary>
-        /// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        /// The beginning of the time interval for NotifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
         /// </summary>
         [Input("notifyIfTimeFrom")]
         public Input<string>? NotifyIfTimeFrom { get; set; }
 
         /// <summary>
-        /// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        /// The end of the time interval for NotifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
         /// </summary>
         [Input("notifyIfTimeTo")]
         public Input<string>? NotifyIfTimeTo { get; set; }
 
         /// <summary>
-        /// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        /// ID of a Schedule for NotifyOnCallFromSchedule or NotifyNextOnCallFromSchedule type step.
         /// </summary>
         [Input("notifyOnCallFromSchedule")]
         public Input<string>? NotifyOnCallFromSchedule { get; set; }
 
         /// <summary>
-        /// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        /// The ID of a Team for a NotifyTeamMembers or PauseUntilTeamHours type step.
         /// </summary>
         [Input("notifyToTeamMembers")]
         public Input<string>? NotifyToTeamMembers { get; set; }
 
         /// <summary>
-        /// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        /// Number of alerts that must occur within the time window to continue escalation for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Input("numAlertsInWindow")]
         public Input<int>? NumAlertsInWindow { get; set; }
 
         /// <summary>
-        /// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
+        /// Time window in minutes to count alerts for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Input("numMinutesInWindow")]
         public Input<int>? NumMinutesInWindow { get; set; }
@@ -248,7 +238,7 @@ namespace Pulumiverse.Grafana.OnCall
         private InputList<string>? _personsToNotifyNextEachTimes;
 
         /// <summary>
-        /// The list of ID's of users for notify*person*next*each*time type step.
+        /// The list of ID's of users for NotifyPersonNextEachTime type step.
         /// </summary>
         public InputList<string> PersonsToNotifyNextEachTimes
         {
@@ -269,7 +259,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
+        /// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -301,49 +291,49 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? EscalationChainId { get; set; }
 
         /// <summary>
-        /// The ID of a User Group for notify*user*group type step.
+        /// The ID of a User Group for NotifyUserGroup type step.
         /// </summary>
         [Input("groupToNotify")]
         public Input<string>? GroupToNotify { get; set; }
 
         /// <summary>
-        /// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        /// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, NotifyUserGroup and notify_team_members
         /// </summary>
         [Input("important")]
         public Input<bool>? Important { get; set; }
 
         /// <summary>
-        /// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        /// The beginning of the time interval for NotifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
         /// </summary>
         [Input("notifyIfTimeFrom")]
         public Input<string>? NotifyIfTimeFrom { get; set; }
 
         /// <summary>
-        /// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        /// The end of the time interval for NotifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
         /// </summary>
         [Input("notifyIfTimeTo")]
         public Input<string>? NotifyIfTimeTo { get; set; }
 
         /// <summary>
-        /// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        /// ID of a Schedule for NotifyOnCallFromSchedule or NotifyNextOnCallFromSchedule type step.
         /// </summary>
         [Input("notifyOnCallFromSchedule")]
         public Input<string>? NotifyOnCallFromSchedule { get; set; }
 
         /// <summary>
-        /// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        /// The ID of a Team for a NotifyTeamMembers or PauseUntilTeamHours type step.
         /// </summary>
         [Input("notifyToTeamMembers")]
         public Input<string>? NotifyToTeamMembers { get; set; }
 
         /// <summary>
-        /// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        /// Number of alerts that must occur within the time window to continue escalation for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Input("numAlertsInWindow")]
         public Input<int>? NumAlertsInWindow { get; set; }
 
         /// <summary>
-        /// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
+        /// Time window in minutes to count alerts for NotifyIfNumAlertsInWindow type step.
         /// </summary>
         [Input("numMinutesInWindow")]
         public Input<int>? NumMinutesInWindow { get; set; }
@@ -364,7 +354,7 @@ namespace Pulumiverse.Grafana.OnCall
         private InputList<string>? _personsToNotifyNextEachTimes;
 
         /// <summary>
-        /// The list of ID's of users for notify*person*next*each*time type step.
+        /// The list of ID's of users for NotifyPersonNextEachTime type step.
         /// </summary>
         public InputList<string> PersonsToNotifyNextEachTimes
         {
@@ -385,7 +375,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
+        /// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

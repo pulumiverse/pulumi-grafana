@@ -6,38 +6,6 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
-/**
- * Manages Grafana Inhibition Rules.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const example = new grafana.alerting.v1beta1.NotificationsInhibitionRule("example", {
- *     metadata: {
- *         uid: "example-inhibition-rule",
- *     },
- *     spec: {
- *         sourceMatchers: [{
- *             type: "=",
- *             label: "alertname",
- *             value: "TargetDown",
- *         }],
- *         targetMatchers: [{
- *             type: "=",
- *             label: "severity",
- *             value: "warning",
- *         }],
- *         equals: [
- *             "namespace",
- *             "pod",
- *         ],
- *     },
- * });
- * ```
- */
 export class NotificationsInhibitionRule extends pulumi.CustomResource {
     /**
      * Get an existing NotificationsInhibitionRule resource's state with the given name, ID, and optional extra

@@ -371,69 +371,7 @@ class Alert(pulumi.CustomResource):
                  window: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        ## Example Usage
-
-        ### Forecast Alert
-
-        This alert uses a forecast.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_alert_job = grafana.machinelearning.Job("test_alert_job",
-            name="Test Job",
-            metric="tf_test_alert_job",
-            datasource_type="prometheus",
-            datasource_uid="abcd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            })
-        test_job_alert = grafana.machinelearning.Alert("test_job_alert",
-            job_id=test_alert_job.id,
-            title="Test Alert",
-            anomaly_condition="any",
-            threshold=">0.8",
-            window="15m",
-            no_data_state="OK")
-        ```
-
-        ### Outlier Alert
-
-        This alert uses an outlier detector.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_alert_outlier_detector = grafana.machinelearning.OutlierDetector("test_alert_outlier_detector",
-            algorithm={
-                "config": {
-                    "epsilon": float(1),
-                },
-                "name": "dbscan",
-                "sensitivity": 0.5,
-            },
-            name="Test Outlier",
-            metric="tf_test_alert_outlier",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        test_outlier_alert = grafana.machinelearning.Alert("test_outlier_alert",
-            outlier_id=test_alert_outlier_detector.id,
-            title="Test Alert",
-            window="1h")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_machine_learning_alert.name "{{ id }}"
-        ```
-
+        Create a Alert resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -455,69 +393,7 @@ class Alert(pulumi.CustomResource):
                  args: AlertArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        ## Example Usage
-
-        ### Forecast Alert
-
-        This alert uses a forecast.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_alert_job = grafana.machinelearning.Job("test_alert_job",
-            name="Test Job",
-            metric="tf_test_alert_job",
-            datasource_type="prometheus",
-            datasource_uid="abcd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            })
-        test_job_alert = grafana.machinelearning.Alert("test_job_alert",
-            job_id=test_alert_job.id,
-            title="Test Alert",
-            anomaly_condition="any",
-            threshold=">0.8",
-            window="15m",
-            no_data_state="OK")
-        ```
-
-        ### Outlier Alert
-
-        This alert uses an outlier detector.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_alert_outlier_detector = grafana.machinelearning.OutlierDetector("test_alert_outlier_detector",
-            algorithm={
-                "config": {
-                    "epsilon": float(1),
-                },
-                "name": "dbscan",
-                "sensitivity": 0.5,
-            },
-            name="Test Outlier",
-            metric="tf_test_alert_outlier",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        test_outlier_alert = grafana.machinelearning.Alert("test_outlier_alert",
-            outlier_id=test_alert_outlier_detector.id,
-            title="Test Alert",
-            window="1h")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_machine_learning_alert.name "{{ id }}"
-        ```
-
+        Create a Alert resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param AlertArgs args: The arguments to use to populate this resource's properties.

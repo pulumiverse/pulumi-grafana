@@ -108,58 +108,7 @@ class CheckAlerts(pulumi.CustomResource):
                  check_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Manages alerts for a check in Grafana Synthetic Monitoring.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-per-check-alerts/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        main = grafana.syntheticmonitoring.Check("main",
-            settings={
-                "http": {
-                    "ip_version": "V4",
-                    "method": "GET",
-                },
-            },
-            job="Check Alert Test",
-            target="https://grafana.com",
-            enabled=True,
-            probes=[1],
-            labels={})
-        main_check_alerts = grafana.syntheticmonitoring.CheckAlerts("main",
-            check_id=main.id.apply(lambda x: int(x)),
-            alerts=[
-                {
-                    "name": "ProbeFailedExecutionsTooHigh",
-                    "threshold": float(1),
-                    "period": "15m",
-                    "runbook_url": "",
-                },
-                {
-                    "name": "TLSTargetCertificateCloseToExpiring",
-                    "threshold": float(14),
-                    "period": "",
-                    "runbook_url": "",
-                },
-                {
-                    "name": "HTTPRequestDurationTooHighAvg",
-                    "threshold": float(5000),
-                    "period": "10m",
-                    "runbook_url": "https://wiki.company.com/runbooks/http-duration",
-                },
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_synthetic_monitoring_check_alerts.name "{{ check_id }}"
-        ```
-
+        Create a CheckAlerts resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -173,58 +122,7 @@ class CheckAlerts(pulumi.CustomResource):
                  args: CheckAlertsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages alerts for a check in Grafana Synthetic Monitoring.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-per-check-alerts/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        main = grafana.syntheticmonitoring.Check("main",
-            settings={
-                "http": {
-                    "ip_version": "V4",
-                    "method": "GET",
-                },
-            },
-            job="Check Alert Test",
-            target="https://grafana.com",
-            enabled=True,
-            probes=[1],
-            labels={})
-        main_check_alerts = grafana.syntheticmonitoring.CheckAlerts("main",
-            check_id=main.id.apply(lambda x: int(x)),
-            alerts=[
-                {
-                    "name": "ProbeFailedExecutionsTooHigh",
-                    "threshold": float(1),
-                    "period": "15m",
-                    "runbook_url": "",
-                },
-                {
-                    "name": "TLSTargetCertificateCloseToExpiring",
-                    "threshold": float(14),
-                    "period": "",
-                    "runbook_url": "",
-                },
-                {
-                    "name": "HTTPRequestDurationTooHighAvg",
-                    "threshold": float(5000),
-                    "period": "10m",
-                    "runbook_url": "https://wiki.company.com/runbooks/http-duration",
-                },
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_synthetic_monitoring_check_alerts.name "{{ check_id }}"
-        ```
-
+        Create a CheckAlerts resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param CheckAlertsArgs args: The arguments to use to populate this resource's properties.

@@ -12,51 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages a Grafana Incident severity, which expresses the impact of an incident.
-//
-// The Incident API enforces a few rules that affect Terraform:
-//
-// * Severities can be created at levels `1` to `5`, and labels and levels must be unique within the organization, **including archived severities**. Besides Pending, an organization can therefore hold at most 5 severities, archived or not. A new organization starts with Pending, Critical, Major and Minor, which leaves two levels free. When a new severity's level or label is already taken, the error names the severity that holds it.
-// * An archived severity keeps its label and level, so neither can be reused until it is deleted. Archiving a severity does not free its level for another one.
-// * The level cannot be changed after the severity is created, so changing `level` replaces the severity. The plan is refused when another severity, archived or not, already holds the new level or label, since the replacement would otherwise delete the severity and then fail to create it. `createBeforeDestroy` cannot be used, because the new severity would conflict with the old one's level or label.
-// * A severity that any incident uses, open or closed, cannot be deleted, and that includes the delete a replacement makes. Set `archived = true` to retire it instead, which keeps the incident history intact. To stop managing it without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/incident"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := incident.NewSeverity(ctx, "informational", &incident.SeverityArgs{
-//				Label:       pulumi.String("Informational"),
-//				Level:       pulumi.Int(4),
-//				Description: pulumi.String("No customer impact, tracked for awareness."),
-//				Icon:        pulumi.String("angle-double-down"),
-//				DarkColor:   pulumi.String("rgba(110, 159, 255, 1)"),
-//				LightColor:  pulumi.String("rgba(31, 98, 224, 1)"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_incident_severity.name "{{ id }}"
-// ```
 type Severity struct {
 	pulumi.CustomResourceState
 

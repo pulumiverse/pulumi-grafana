@@ -10,38 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assistant
 {
-    /// <summary>
-    /// Manages a Grafana Assistant skill.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var example = new Grafana.Assistant.Skill("example", new()
-    ///     {
-    ///         Name = "Deploy readiness check",
-    ///         CommandName = "deploy-readiness",
-    ///         Body = @"1. Check deployment pipeline status.
-    /// 2. Verify SLO error budget before promoting.
-    /// ",
-    ///         Scope = "tenant",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_assistant_skill.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:assistant/skill:Skill")]
     public partial class Skill : global::Pulumi.CustomResource
     {

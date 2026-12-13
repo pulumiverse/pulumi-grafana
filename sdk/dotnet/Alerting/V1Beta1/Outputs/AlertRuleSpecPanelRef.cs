@@ -14,7 +14,13 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     [OutputType]
     public sealed class AlertRuleSpecPanelRef
     {
+        /// <summary>
+        /// The UID of the dashboard.
+        /// </summary>
         public readonly string DashboardUid;
+        /// <summary>
+        /// The ID of the panel in the dashboard.
+        /// </summary>
         public readonly int PanelId;
 
         [OutputConstructor]

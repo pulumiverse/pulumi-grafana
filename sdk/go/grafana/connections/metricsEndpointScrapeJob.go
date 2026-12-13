@@ -12,47 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/connections"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := connections.NewMetricsEndpointScrapeJob(ctx, "test", &connections.MetricsEndpointScrapeJobArgs{
-//				StackId:                     pulumi.String("1"),
-//				Name:                        pulumi.String("my-scrape-job"),
-//				Enabled:                     pulumi.Bool(true),
-//				AuthenticationMethod:        pulumi.String("basic"),
-//				AuthenticationBasicUsername: pulumi.String("my-username"),
-//				AuthenticationBasicPassword: pulumi.String("my-password"),
-//				Url:                         pulumi.String("https://grafana.com/metrics"),
-//				ScrapeIntervalSeconds:       pulumi.Int(120),
-//				StaticLabels: pulumi.StringMap{
-//					"example": pulumi.String("value"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
-// ```
 type MetricsEndpointScrapeJob struct {
 	pulumi.CustomResourceState
 

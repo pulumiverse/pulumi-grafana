@@ -12,58 +12,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/frontendobservability"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			teststack, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
-//				Name: "gcloudstacktest",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = frontendobservability.NewApp(ctx, "test-app", &frontendobservability.AppArgs{
-//				StackId: pulumi.String(teststack.Id),
-//				Name:    pulumi.String("test-app"),
-//				AllowedOrigins: pulumi.StringArray{
-//					pulumi.String("https://grafana.com"),
-//				},
-//				ExtraLogAttributes: pulumi.StringMap{
-//					"terraform": pulumi.String("true"),
-//				},
-//				Settings: pulumi.StringMap{
-//					"combineLabData":               pulumi.String("1"),
-//					"geolocation.enabled":          pulumi.String("1"),
-//					"geolocation.level":            pulumi.String("3"),
-//					"geolocation.country_denylist": pulumi.String("DE,GR"),
-//					"page_id_parsing.enabled":      pulumi.String("0"),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
-// ```
 type App struct {
 	pulumi.CustomResourceState
 
@@ -71,6 +19,8 @@ type App struct {
 	AllowedOrigins pulumi.StringArrayOutput `pulumi:"allowedOrigins"`
 	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	CollectorEndpoint pulumi.StringOutput `pulumi:"collectorEndpoint"`
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource pulumi.StringOutput `pulumi:"datasource"`
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes pulumi.StringMapOutput `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -127,6 +77,8 @@ type appState struct {
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
 	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	CollectorEndpoint *string `pulumi:"collectorEndpoint"`
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource *string `pulumi:"datasource"`
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes map[string]string `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -142,6 +94,8 @@ type AppState struct {
 	AllowedOrigins pulumi.StringArrayInput
 	// The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 	CollectorEndpoint pulumi.StringPtrInput
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource pulumi.StringPtrInput
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes pulumi.StringMapInput
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -165,6 +119,8 @@ func AppExists(ctx *pulumi.Context,
 type appArgs struct {
 	// A list of allowed origins for CORS.
 	AllowedOrigins []string `pulumi:"allowedOrigins"`
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource *string `pulumi:"datasource"`
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes map[string]string `pulumi:"extraLogAttributes"`
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -179,6 +135,8 @@ type appArgs struct {
 type AppArgs struct {
 	// A list of allowed origins for CORS.
 	AllowedOrigins pulumi.StringArrayInput
+	// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+	Datasource pulumi.StringPtrInput
 	// The extra attributes to append in each signal.
 	ExtraLogAttributes pulumi.StringMapInput
 	// The name of Frontend Observability App. Part of the Terraform Resource ID.
@@ -284,6 +242,11 @@ func (o AppOutput) AllowedOrigins() pulumi.StringArrayOutput {
 // The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
 func (o AppOutput) CollectorEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.CollectorEndpoint }).(pulumi.StringOutput)
+}
+
+// The backend the Frontend Observability App's telemetry is queried from. One of `loki` or `pinot`. Defaults to the value stored by the API (`loki` for new apps). Changing this value uses a dedicated API endpoint, which may not yet be enabled in every region.
+func (o AppOutput) Datasource() pulumi.StringOutput {
+	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.Datasource }).(pulumi.StringOutput)
 }
 
 // The extra attributes to append in each signal.

@@ -10,51 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages Grafana library panels.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/manage-library-panels/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/library_element/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using System.Text.Json;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.LibraryPanel("test", new()
-    ///     {
-    ///         Name = "panel",
-    ///         ModelJson = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
-    ///         {
-    ///             ["gridPos"] = new Dictionary&lt;string, object?&gt;
-    ///             {
-    ///                 ["x"] = 0,
-    ///                 ["y"] = 0,
-    ///                 ["h"] = 10,
-    ///                 ["w"] = 10,
-    ///             },
-    ///             ["title"] = "panel",
-    ///             ["type"] = "text",
-    ///             ["version"] = 0,
-    ///         }),
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_library_panel.name "{{ uid }}"
-    /// terraform import grafana_library_panel.name "{{ orgID }}:{{ uid }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/libraryPanel:LibraryPanel")]
     public partial class LibraryPanel : global::Pulumi.CustomResource
     {

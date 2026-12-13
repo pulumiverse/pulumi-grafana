@@ -17,7 +17,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         private InputMap<Inputs.RecordingRuleSpecExpressionsGetArgs>? _expressions;
 
         /// <summary>
-        /// The stages of the rule, keyed by reference ID. Each expression is an object with `Model` (the query or expression model as a JSON string, for example from `Jsonencode`), `DatasourceUid` (the datasource to run against; `__expr__` for server-side expressions), `QueryType`, `RelativeTimeRange` (an object with `From` and `To` durations) and `Source`. Exactly one expression must set `source = true`. Every field must be set; use `Null` for unused fields.
+        /// The stages of the rule, keyed by reference ID. Exactly one expression must set `source = true`.
         /// </summary>
         public InputMap<Inputs.RecordingRuleSpecExpressionsGetArgs> Expressions
         {

@@ -11,51 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana Kubernetes Observability configurations using the Grafana APIs.
-//
-// This resource allows you to enable or disable Kubernetes observability features.
-//
-// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloud.NewProductActivationK8sO11yConfig(ctx, "example", &cloud.ProductActivationK8sO11yConfigArgs{
-//				Metadata: &v1alpha1.ProductActivationK8sO11yConfigMetadataArgs{
-//					Uid: pulumi.String("global"),
-//				},
-//				Spec: &v1alpha1.ProductActivationK8sO11yConfigSpecArgs{
-//					Enabled: pulumi.Bool(true),
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// !/bin/bash
-// Import an existing Kubernetes observability config by its UID
-//
-// ```sh
-// $ pulumi import grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig example my-k8s-o11y-config
-// ```
 type ProductActivationK8sO11yConfig struct {
 	pulumi.CustomResourceState
 
@@ -75,9 +30,6 @@ func NewProductActivationK8sO11yConfig(ctx *pulumi.Context,
 	}
 
 	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1"),
-		},
 		{
 			Type: pulumi.String("grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1"),
 		},

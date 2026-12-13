@@ -223,7 +223,7 @@ func (o IntegrationDefaultRoutePtrOutput) Telegram() IntegrationDefaultRouteTele
 }
 
 type IntegrationDefaultRouteMsteams struct {
-	// Enable notification in MS teams. Defaults to `true`.
+	// Enable notification in MS teams.
 	Enabled *bool `pulumi:"enabled"`
 	// MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
 	Id *string `pulumi:"id"`
@@ -241,7 +241,7 @@ type IntegrationDefaultRouteMsteamsInput interface {
 }
 
 type IntegrationDefaultRouteMsteamsArgs struct {
-	// Enable notification in MS teams. Defaults to `true`.
+	// Enable notification in MS teams.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -324,7 +324,7 @@ func (o IntegrationDefaultRouteMsteamsOutput) ToIntegrationDefaultRouteMsteamsPt
 	}).(IntegrationDefaultRouteMsteamsPtrOutput)
 }
 
-// Enable notification in MS teams. Defaults to `true`.
+// Enable notification in MS teams.
 func (o IntegrationDefaultRouteMsteamsOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v IntegrationDefaultRouteMsteams) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -358,7 +358,7 @@ func (o IntegrationDefaultRouteMsteamsPtrOutput) Elem() IntegrationDefaultRouteM
 	}).(IntegrationDefaultRouteMsteamsOutput)
 }
 
-// Enable notification in MS teams. Defaults to `true`.
+// Enable notification in MS teams.
 func (o IntegrationDefaultRouteMsteamsPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *IntegrationDefaultRouteMsteams) *bool {
 		if v == nil {
@@ -381,7 +381,7 @@ func (o IntegrationDefaultRouteMsteamsPtrOutput) Id() pulumi.StringPtrOutput {
 type IntegrationDefaultRouteSlack struct {
 	// Slack channel id. Alerts will be directed to this channel in Slack.
 	ChannelId *string `pulumi:"channelId"`
-	// Enable notification in Slack. Defaults to `true`.
+	// Enable notification in Slack.
 	Enabled *bool `pulumi:"enabled"`
 }
 
@@ -399,7 +399,7 @@ type IntegrationDefaultRouteSlackInput interface {
 type IntegrationDefaultRouteSlackArgs struct {
 	// Slack channel id. Alerts will be directed to this channel in Slack.
 	ChannelId pulumi.StringPtrInput `pulumi:"channelId"`
-	// Enable notification in Slack. Defaults to `true`.
+	// Enable notification in Slack.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 }
 
@@ -485,7 +485,7 @@ func (o IntegrationDefaultRouteSlackOutput) ChannelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntegrationDefaultRouteSlack) *string { return v.ChannelId }).(pulumi.StringPtrOutput)
 }
 
-// Enable notification in Slack. Defaults to `true`.
+// Enable notification in Slack.
 func (o IntegrationDefaultRouteSlackOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v IntegrationDefaultRouteSlack) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -524,7 +524,7 @@ func (o IntegrationDefaultRouteSlackPtrOutput) ChannelId() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Enable notification in Slack. Defaults to `true`.
+// Enable notification in Slack.
 func (o IntegrationDefaultRouteSlackPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *IntegrationDefaultRouteSlack) *bool {
 		if v == nil {
@@ -535,7 +535,7 @@ func (o IntegrationDefaultRouteSlackPtrOutput) Enabled() pulumi.BoolPtrOutput {
 }
 
 type IntegrationDefaultRouteTelegram struct {
-	// Enable notification in Telegram. Defaults to `true`.
+	// Enable notification in Telegram.
 	Enabled *bool `pulumi:"enabled"`
 	// Telegram channel id. Alerts will be directed to this channel in Telegram.
 	Id *string `pulumi:"id"`
@@ -553,7 +553,7 @@ type IntegrationDefaultRouteTelegramInput interface {
 }
 
 type IntegrationDefaultRouteTelegramArgs struct {
-	// Enable notification in Telegram. Defaults to `true`.
+	// Enable notification in Telegram.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Telegram channel id. Alerts will be directed to this channel in Telegram.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -636,7 +636,7 @@ func (o IntegrationDefaultRouteTelegramOutput) ToIntegrationDefaultRouteTelegram
 	}).(IntegrationDefaultRouteTelegramPtrOutput)
 }
 
-// Enable notification in Telegram. Defaults to `true`.
+// Enable notification in Telegram.
 func (o IntegrationDefaultRouteTelegramOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v IntegrationDefaultRouteTelegram) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -670,7 +670,7 @@ func (o IntegrationDefaultRouteTelegramPtrOutput) Elem() IntegrationDefaultRoute
 	}).(IntegrationDefaultRouteTelegramOutput)
 }
 
-// Enable notification in Telegram. Defaults to `true`.
+// Enable notification in Telegram.
 func (o IntegrationDefaultRouteTelegramPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *IntegrationDefaultRouteTelegram) *bool {
 		if v == nil {
@@ -2323,7 +2323,7 @@ func (o IntegrationTemplatesWebPtrOutput) Title() pulumi.StringPtrOutput {
 }
 
 type RouteMsteams struct {
-	// Enable notification in MS teams. Defaults to `true`.
+	// Enable notification in MS teams.
 	Enabled *bool `pulumi:"enabled"`
 	// MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
 	Id *string `pulumi:"id"`
@@ -2341,7 +2341,7 @@ type RouteMsteamsInput interface {
 }
 
 type RouteMsteamsArgs struct {
-	// Enable notification in MS teams. Defaults to `true`.
+	// Enable notification in MS teams.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -2424,7 +2424,7 @@ func (o RouteMsteamsOutput) ToRouteMsteamsPtrOutputWithContext(ctx context.Conte
 	}).(RouteMsteamsPtrOutput)
 }
 
-// Enable notification in MS teams. Defaults to `true`.
+// Enable notification in MS teams.
 func (o RouteMsteamsOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RouteMsteams) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -2458,7 +2458,7 @@ func (o RouteMsteamsPtrOutput) Elem() RouteMsteamsOutput {
 	}).(RouteMsteamsOutput)
 }
 
-// Enable notification in MS teams. Defaults to `true`.
+// Enable notification in MS teams.
 func (o RouteMsteamsPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RouteMsteams) *bool {
 		if v == nil {
@@ -2481,7 +2481,7 @@ func (o RouteMsteamsPtrOutput) Id() pulumi.StringPtrOutput {
 type RouteSlack struct {
 	// Slack channel id. Alerts will be directed to this channel in Slack.
 	ChannelId *string `pulumi:"channelId"`
-	// Enable notification in Slack. Defaults to `true`.
+	// Enable notification in Slack.
 	Enabled *bool `pulumi:"enabled"`
 }
 
@@ -2499,7 +2499,7 @@ type RouteSlackInput interface {
 type RouteSlackArgs struct {
 	// Slack channel id. Alerts will be directed to this channel in Slack.
 	ChannelId pulumi.StringPtrInput `pulumi:"channelId"`
-	// Enable notification in Slack. Defaults to `true`.
+	// Enable notification in Slack.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 }
 
@@ -2585,7 +2585,7 @@ func (o RouteSlackOutput) ChannelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteSlack) *string { return v.ChannelId }).(pulumi.StringPtrOutput)
 }
 
-// Enable notification in Slack. Defaults to `true`.
+// Enable notification in Slack.
 func (o RouteSlackOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RouteSlack) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -2624,7 +2624,7 @@ func (o RouteSlackPtrOutput) ChannelId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Enable notification in Slack. Defaults to `true`.
+// Enable notification in Slack.
 func (o RouteSlackPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RouteSlack) *bool {
 		if v == nil {
@@ -2635,7 +2635,7 @@ func (o RouteSlackPtrOutput) Enabled() pulumi.BoolPtrOutput {
 }
 
 type RouteTelegram struct {
-	// Enable notification in Telegram. Defaults to `true`.
+	// Enable notification in Telegram.
 	Enabled *bool `pulumi:"enabled"`
 	// Telegram channel id. Alerts will be directed to this channel in Telegram.
 	Id *string `pulumi:"id"`
@@ -2653,7 +2653,7 @@ type RouteTelegramInput interface {
 }
 
 type RouteTelegramArgs struct {
-	// Enable notification in Telegram. Defaults to `true`.
+	// Enable notification in Telegram.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Telegram channel id. Alerts will be directed to this channel in Telegram.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -2736,7 +2736,7 @@ func (o RouteTelegramOutput) ToRouteTelegramPtrOutputWithContext(ctx context.Con
 	}).(RouteTelegramPtrOutput)
 }
 
-// Enable notification in Telegram. Defaults to `true`.
+// Enable notification in Telegram.
 func (o RouteTelegramOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v RouteTelegram) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -2770,7 +2770,7 @@ func (o RouteTelegramPtrOutput) Elem() RouteTelegramOutput {
 	}).(RouteTelegramOutput)
 }
 
-// Enable notification in Telegram. Defaults to `true`.
+// Enable notification in Telegram.
 func (o RouteTelegramPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RouteTelegram) *bool {
 		if v == nil {

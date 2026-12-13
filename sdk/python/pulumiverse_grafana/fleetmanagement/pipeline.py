@@ -239,42 +239,7 @@ class Pipeline(pulumi.CustomResource):
                  terraform_source_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages Grafana Fleet Management pipelines.
-
-        Pipelines are always sent to the API with a Terraform pipeline source (SOURCE_TYPE_TERRAFORM) so Fleet Management can show them as Terraform-managed. Use the optional terraform_source_namespace argument (defaults to the string "default") for a stable namespace per root or workspace.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/pipeline-api/)
-        * Step-by-step guide
-
-        Required access policy scopes:
-
-        * fleet-management:read
-        * fleet-management:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_std as std
-        import pulumiverse_grafana as grafana
-
-        test = grafana.fleetmanagement.Pipeline("test",
-            name="my_pipeline",
-            contents=std.file(input="config.alloy").result,
-            matchers=[
-                "collector.os=~\\".*\\"",
-                "env=\\"PROD\\"",
-            ],
-            enabled=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_fleet_management_pipeline.name "{{ name }}"
-        ```
-
+        Create a Pipeline resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -292,42 +257,7 @@ class Pipeline(pulumi.CustomResource):
                  args: PipelineArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Fleet Management pipelines.
-
-        Pipelines are always sent to the API with a Terraform pipeline source (SOURCE_TYPE_TERRAFORM) so Fleet Management can show them as Terraform-managed. Use the optional terraform_source_namespace argument (defaults to the string "default") for a stable namespace per root or workspace.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-        * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/pipeline-api/)
-        * Step-by-step guide
-
-        Required access policy scopes:
-
-        * fleet-management:read
-        * fleet-management:write
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_std as std
-        import pulumiverse_grafana as grafana
-
-        test = grafana.fleetmanagement.Pipeline("test",
-            name="my_pipeline",
-            contents=std.file(input="config.alloy").result,
-            matchers=[
-                "collector.os=~\\".*\\"",
-                "env=\\"PROD\\"",
-            ],
-            enabled=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_fleet_management_pipeline.name "{{ name }}"
-        ```
-
+        Create a Pipeline resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param PipelineArgs args: The arguments to use to populate this resource's properties.

@@ -4,63 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Sets up Synthetic Monitoring on a Grafana cloud stack and generates a token.
- * Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install synthetic monitoring.
- * This resource cannot be imported but it can be used on an existing Synthetic Monitoring installation without issues.
- *
- * **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
- *
- * * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/)
- * * [API documentation](https://github.com/grafana/synthetic-monitoring-api-go-client/blob/main/docs/API.md#apiv1registerinstall)
- *
- * Required access policy scopes:
- *
- * * stacks:read
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const config = new pulumi.Config();
- * // Cloud Access Policy token for Grafana Cloud with the following scopes: accesspolicies:read|write|delete, stacks:read|write|delete
- * const cloudAccessPolicyToken = config.requireObject<any>("cloudAccessPolicyToken");
- * const stackSlug = config.requireObject<any>("stackSlug");
- * const cloudRegion = config.get("cloudRegion") || "prod-us-east-0";
- * const smStack = new grafana.cloud.Stack("sm_stack", {
- *     name: stackSlug,
- *     slug: stackSlug,
- *     regionSlug: cloudRegion,
- * });
- * // Step 2: Install Synthetic Monitoring on the stack
- * const smMetricsPublish = new grafana.cloud.AccessPolicy("sm_metrics_publish", {
- *     realms: [{
- *         type: "stack",
- *         identifier: smStack.id,
- *     }],
- *     region: cloudRegion,
- *     name: "metric-publisher-for-sm",
- *     scopes: [
- *         "metrics:write",
- *         "stacks:read",
- *         "logs:write",
- *         "traces:write",
- *     ],
- * });
- * const smMetricsPublishAccessPolicyToken = new grafana.cloud.AccessPolicyToken("sm_metrics_publish", {
- *     region: cloudRegion,
- *     accessPolicyId: smMetricsPublish.policyId,
- *     name: "metric-publisher-for-sm",
- * });
- * const smStackInstallation = new grafana.syntheticmonitoring.Installation("sm_stack", {
- *     stackId: smStack.id,
- *     metricsPublisherKey: smMetricsPublishAccessPolicyToken.token,
- * });
- * const main = grafana.syntheticmonitoring.getProbes({});
- * ```
- */
 export class Installation extends pulumi.CustomResource {
     /**
      * Get an existing Installation resource's state with the given name, ID, and optional extra

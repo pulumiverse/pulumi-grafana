@@ -29,7 +29,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         private InputList<Inputs.NotificationsRoutingTreeSpecRouteArgs>? _routes;
 
         /// <summary>
-        /// Routing rules for specific label sets.
+        /// Child routes of this route.
         /// </summary>
         public InputList<Inputs.NotificationsRoutingTreeSpecRouteArgs> Routes
         {

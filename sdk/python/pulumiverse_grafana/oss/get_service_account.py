@@ -46,41 +46,26 @@ class GetServiceAccountResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The ID of this resource.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="isDisabled")
     def is_disabled(self) -> _builtins.bool:
-        """
-        The disabled status for the service account.
-        """
         return pulumi.get(self, "is_disabled")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The name of the Service Account.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
-        """
-        The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def role(self) -> _builtins.str:
-        """
-        The basic role of the service account in the organization.
-        """
         return pulumi.get(self, "role")
 
 
@@ -101,26 +86,7 @@ def get_service_account(name: Optional[_builtins.str] = None,
                         org_id: Optional[_builtins.str] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServiceAccountResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-            * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    admin_service_account = grafana.oss.ServiceAccount("admin",
-        name="admin sa",
-        role="Admin",
-        is_disabled=False)
-    admin = grafana.oss.get_service_account_output(name=admin_service_account.name)
-    ```
-
-
-    :param _builtins.str name: The name of the Service Account.
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -138,26 +104,7 @@ def get_service_account_output(name: pulumi.Input[Optional[_builtins.str]] = Non
                                org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceAccountResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-            * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    admin_service_account = grafana.oss.ServiceAccount("admin",
-        name="admin sa",
-        role="Admin",
-        is_disabled=False)
-    admin = grafana.oss.get_service_account_output(name=admin_service_account.name)
-    ```
-
-
-    :param _builtins.str name: The name of the Service Account.
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

@@ -10,33 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.K6
 {
-    /// <summary>
-    /// Manages a k6 project.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var testProject = new Grafana.K6.Project("test_project", new()
-    ///     {
-    ///         Name = "Terraform Test Project",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_k6_project.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:k6/project:Project")]
     public partial class Project : global::Pulumi.CustomResource
     {

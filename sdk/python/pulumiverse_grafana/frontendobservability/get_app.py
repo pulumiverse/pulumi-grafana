@@ -26,13 +26,16 @@ class GetAppResult:
     """
     A collection of values returned by getApp.
     """
-    def __init__(__self__, allowed_origins=None, collector_endpoint=None, extra_log_attributes=None, id=None, name=None, settings=None, stack_id=None):
+    def __init__(__self__, allowed_origins=None, collector_endpoint=None, datasource=None, extra_log_attributes=None, id=None, name=None, settings=None, stack_id=None):
         if allowed_origins and not isinstance(allowed_origins, list):
             raise TypeError("Expected argument 'allowed_origins' to be a list")
         pulumi.set(__self__, "allowed_origins", allowed_origins)
         if collector_endpoint and not isinstance(collector_endpoint, str):
             raise TypeError("Expected argument 'collector_endpoint' to be a str")
         pulumi.set(__self__, "collector_endpoint", collector_endpoint)
+        if datasource and not isinstance(datasource, str):
+            raise TypeError("Expected argument 'datasource' to be a str")
+        pulumi.set(__self__, "datasource", datasource)
         if extra_log_attributes and not isinstance(extra_log_attributes, dict):
             raise TypeError("Expected argument 'extra_log_attributes' to be a dict")
         pulumi.set(__self__, "extra_log_attributes", extra_log_attributes)
@@ -52,57 +55,41 @@ class GetAppResult:
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
     def allowed_origins(self) -> Sequence[_builtins.str]:
-        """
-        A list of allowed origins for CORS.
-        """
         return pulumi.get(self, "allowed_origins")
 
     @_builtins.property
     @pulumi.getter(name="collectorEndpoint")
     def collector_endpoint(self) -> _builtins.str:
-        """
-        The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
-        """
         return pulumi.get(self, "collector_endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def datasource(self) -> _builtins.str:
+        return pulumi.get(self, "datasource")
 
     @_builtins.property
     @pulumi.getter(name="extraLogAttributes")
     def extra_log_attributes(self) -> Mapping[str, _builtins.str]:
-        """
-        The extra attributes to append in each signal.
-        """
         return pulumi.get(self, "extra_log_attributes")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.int:
-        """
-        The Terraform Resource ID. This auto-generated from Frontend Observability API.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
-        """
-        The name of the Frontend Observability App. Part of the Terraform Resource ID.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def settings(self) -> Mapping[str, _builtins.str]:
-        """
-        The settings of the Frontend Observability App.
-        """
         return pulumi.get(self, "settings")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.int:
-        """
-        The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-        """
         return pulumi.get(self, "stack_id")
 
 
@@ -114,6 +101,7 @@ class AwaitableGetAppResult(GetAppResult):
         return GetAppResult(
             allowed_origins=self.allowed_origins,
             collector_endpoint=self.collector_endpoint,
+            datasource=self.datasource,
             extra_log_attributes=self.extra_log_attributes,
             id=self.id,
             name=self.name,
@@ -125,20 +113,7 @@ def get_app(name: Optional[_builtins.str] = None,
             stack_id: Optional[_builtins.int] = None,
             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAppResult:
     """
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
-    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
-        name="test-app")
-    ```
-
-
-    :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.
-    :param _builtins.int stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -149,6 +124,7 @@ def get_app(name: Optional[_builtins.str] = None,
     return AwaitableGetAppResult(
         allowed_origins=pulumi.get(__ret__, 'allowed_origins'),
         collector_endpoint=pulumi.get(__ret__, 'collector_endpoint'),
+        datasource=pulumi.get(__ret__, 'datasource'),
         extra_log_attributes=pulumi.get(__ret__, 'extra_log_attributes'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
@@ -158,20 +134,7 @@ def get_app_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                    stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
-    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
-        name="test-app")
-    ```
-
-
-    :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.
-    :param _builtins.int stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -181,6 +144,7 @@ def get_app_output(name: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetAppResult(
         allowed_origins=pulumi.get(__response__, 'allowed_origins'),
         collector_endpoint=pulumi.get(__response__, 'collector_endpoint'),
+        datasource=pulumi.get(__response__, 'datasource'),
         extra_log_attributes=pulumi.get(__response__, 'extra_log_attributes'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),

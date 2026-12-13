@@ -406,36 +406,7 @@ class HookRule(pulumi.CustomResource):
                  short_circuit: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
-
-        At least one of `evaluator_ids`, `blocked_tools`, or `redact` must be set. Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.HookRule("example",
-            redacts=[{
-                "id": "emails",
-                "regex": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+",
-            }],
-            rule_id="block_destructive_tools",
-            phase="preflight",
-            action_on_fail="deny",
-            blocked_tools=[
-                "delete_*",
-                "drop_*",
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_hook_rule.name "{{ rule_id }}"
-        ```
-
+        Create a HookRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -458,36 +429,7 @@ class HookRule(pulumi.CustomResource):
                  args: HookRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
-
-        At least one of `evaluator_ids`, `blocked_tools`, or `redact` must be set. Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.agento11y.HookRule("example",
-            redacts=[{
-                "id": "emails",
-                "regex": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+",
-            }],
-            rule_id="block_destructive_tools",
-            phase="preflight",
-            action_on_fail="deny",
-            blocked_tools=[
-                "delete_*",
-                "drop_*",
-            ])
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_agento11y_hook_rule.name "{{ rule_id }}"
-        ```
-
+        Create a HookRule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param HookRuleArgs args: The arguments to use to populate this resource's properties.

@@ -19,11 +19,11 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         [Input("header")]
         public Input<string>? Header { get; set; }
 
-        [Input("secret")]
+        [Input("secret", required: true)]
         private Input<string>? _secret;
 
         /// <summary>
-        /// Secret Required when the block is set.
+        /// Secret
         /// </summary>
         public Input<string>? Secret
         {

@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly bool? DisableProvenance;
         /// <summary>
-        /// Routing rules for specific label sets.
+        /// Child routes of this route.
         /// </summary>
         public readonly ImmutableArray<Outputs.NotificationsRoutingTreeSpecRoute> Routes;
 

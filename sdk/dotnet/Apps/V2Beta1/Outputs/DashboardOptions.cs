@@ -19,7 +19,7 @@ namespace Pulumiverse.Grafana.Apps.V2Beta1.Outputs
         /// </summary>
         public readonly bool? AllowUiUpdates;
         /// <summary>
-        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
         /// </summary>
         public readonly string? ManagerIdentity;
         /// <summary>

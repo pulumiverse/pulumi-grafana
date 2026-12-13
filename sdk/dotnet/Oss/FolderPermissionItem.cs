@@ -10,69 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages a single permission item for a folder. Conflicts with the "grafana.oss.FolderPermission" resource which manages the entire set of permissions for a folder.
-    /// 		* [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-    /// 		* [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var team = new Grafana.Oss.Team("team", new()
-    ///     {
-    ///         Name = "Team Name",
-    ///     });
-    /// 
-    ///     var user = new Grafana.Oss.User("user", new()
-    ///     {
-    ///         Email = "user.name@example.com",
-    ///         Login = "user.name",
-    ///         Password = "my-password",
-    ///     });
-    /// 
-    ///     var collection = new Grafana.Oss.Folder("collection", new()
-    ///     {
-    ///         Title = "Folder Title",
-    ///     });
-    /// 
-    ///     var onRole = new Grafana.Oss.FolderPermissionItem("on_role", new()
-    ///     {
-    ///         FolderUid = collection.Uid,
-    ///         Role = "Viewer",
-    ///         Permission = "Edit",
-    ///     });
-    /// 
-    ///     var onTeam = new Grafana.Oss.FolderPermissionItem("on_team", new()
-    ///     {
-    ///         FolderUid = collection.Uid,
-    ///         Team = team.Id,
-    ///         Permission = "View",
-    ///     });
-    /// 
-    ///     var onUser = new Grafana.Oss.FolderPermissionItem("on_user", new()
-    ///     {
-    ///         FolderUid = collection.Uid,
-    ///         User = user.Id,
-    ///         Permission = "Admin",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_folder_permission_item.name "{{ folderUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
-    /// terraform import grafana_folder_permission_item.name "{{ orgID }}:{{ folderUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/folderPermissionItem:FolderPermissionItem")]
     public partial class FolderPermissionItem : global::Pulumi.CustomResource
     {

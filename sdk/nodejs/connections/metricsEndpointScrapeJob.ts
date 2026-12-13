@@ -4,34 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const test = new grafana.connections.MetricsEndpointScrapeJob("test", {
- *     stackId: "1",
- *     name: "my-scrape-job",
- *     enabled: true,
- *     authenticationMethod: "basic",
- *     authenticationBasicUsername: "my-username",
- *     authenticationBasicPassword: "my-password",
- *     url: "https://grafana.com/metrics",
- *     scrapeIntervalSeconds: 120,
- *     staticLabels: {
- *         example: "value",
- *     },
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
- * ```
- */
 export class MetricsEndpointScrapeJob extends pulumi.CustomResource {
     /**
      * Get an existing MetricsEndpointScrapeJob resource's state with the given name, ID, and optional extra

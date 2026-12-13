@@ -516,7 +516,7 @@ func (o SecretKeeperMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type SecretKeeperOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -534,7 +534,7 @@ type SecretKeeperOptionsInput interface {
 }
 
 type SecretKeeperOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -617,7 +617,7 @@ func (o SecretKeeperOptionsOutput) ToSecretKeeperOptionsPtrOutputWithContext(ctx
 	}).(SecretKeeperOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o SecretKeeperOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecretKeeperOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -651,7 +651,7 @@ func (o SecretKeeperOptionsPtrOutput) Elem() SecretKeeperOptionsOutput {
 	}).(SecretKeeperOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o SecretKeeperOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecretKeeperOptions) *string {
 		if v == nil {
@@ -1391,7 +1391,7 @@ func (o SecretSecureValueMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type SecretSecureValueOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -1409,7 +1409,7 @@ type SecretSecureValueOptionsInput interface {
 }
 
 type SecretSecureValueOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -1492,7 +1492,7 @@ func (o SecretSecureValueOptionsOutput) ToSecretSecureValueOptionsPtrOutputWithC
 	}).(SecretSecureValueOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o SecretSecureValueOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecretSecureValueOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -1526,7 +1526,7 @@ func (o SecretSecureValueOptionsPtrOutput) Elem() SecretSecureValueOptionsOutput
 	}).(SecretSecureValueOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
 func (o SecretSecureValueOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecretSecureValueOptions) *string {
 		if v == nil {

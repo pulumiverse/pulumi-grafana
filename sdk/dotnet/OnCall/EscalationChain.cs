@@ -10,44 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
-    /// <summary>
-    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var myTeam = Grafana.Oss.GetTeam.Invoke(new()
-    ///     {
-    ///         Name = "my team",
-    ///     });
-    /// 
-    ///     var myTeamGetTeam = Grafana.OnCall.GetTeam.Invoke(new()
-    ///     {
-    ///         Name = myTeam.Apply(getTeamResult =&gt; getTeamResult.Name),
-    ///     });
-    /// 
-    ///     var @default = new Grafana.OnCall.EscalationChain("default", new()
-    ///     {
-    ///         Name = "default",
-    ///         TeamId = myTeamGetTeam.Apply(getTeamResult =&gt; getTeamResult.Id),
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_oncall_escalation_chain.name "{{ id }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:onCall/escalationChain:EscalationChain")]
     public partial class EscalationChain : global::Pulumi.CustomResource
     {

@@ -10,143 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/sso-settings/)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     // Configure SSO for GitHub using OAuth2
-    ///     var githubSsoSettings = new Grafana.Oss.SsoSettings("github_sso_settings", new()
-    ///     {
-    ///         Oauth2Settings = new Grafana.Oss.Inputs.SsoSettingsOauth2SettingsArgs
-    ///         {
-    ///             Name = "Github",
-    ///             ClientId = "&lt;your GitHub app client id&gt;",
-    ///             ClientSecret = "&lt;your GitHub app client secret&gt;",
-    ///             AllowSignUp = true,
-    ///             AutoLogin = false,
-    ///             Scopes = "user:email,read:org",
-    ///             TeamIds = "150,300",
-    ///             AllowedOrganizations = "[\"My Organization\", \"Octocats\"]",
-    ///             AllowedDomains = "mycompany.com mycompany.org",
-    ///         },
-    ///         ProviderName = "github",
-    ///     });
-    /// 
-    ///     // Configure SSO using generic OAuth2
-    ///     var genericSsoSettings = new Grafana.Oss.SsoSettings("generic_sso_settings", new()
-    ///     {
-    ///         Oauth2Settings = new Grafana.Oss.Inputs.SsoSettingsOauth2SettingsArgs
-    ///         {
-    ///             Name = "Auth0",
-    ///             AuthUrl = "https://&lt;domain&gt;/authorize",
-    ///             TokenUrl = "https://&lt;domain&gt;/oauth/token",
-    ///             ApiUrl = "https://&lt;domain&gt;/userinfo",
-    ///             ClientId = "&lt;client id&gt;",
-    ///             ClientSecret = "&lt;client secret&gt;",
-    ///             AllowSignUp = true,
-    ///             AutoLogin = false,
-    ///             Scopes = "openid profile email offline_access",
-    ///             UsePkce = true,
-    ///             UseRefreshToken = true,
-    ///         },
-    ///         ProviderName = "generic_oauth",
-    ///     });
-    /// 
-    ///     // Configure SSO using SAML
-    ///     var samlSsoSettings = new Grafana.Oss.SsoSettings("saml_sso_settings", new()
-    ///     {
-    ///         SamlSettings = new Grafana.Oss.Inputs.SsoSettingsSamlSettingsArgs
-    ///         {
-    ///             AllowSignUp = true,
-    ///             CertificatePath = "/certs/saml.crt",
-    ///             PrivateKeyPath = "/certs/saml.key",
-    ///             IdpMetadataUrl = "https://nexus.microsoftonline-p.com/federationmetadata/saml20/federationmetadata.xml",
-    ///             SignatureAlgorithm = "rsa-sha256",
-    ///             AssertionAttributeLogin = "login",
-    ///             AssertionAttributeEmail = "email",
-    ///             NameIdFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
-    ///         },
-    ///         ProviderName = "saml",
-    ///     });
-    /// 
-    ///     // Configure SSO using LDAP
-    ///     var ldapSsoSettings = new Grafana.Oss.SsoSettings("ldap_sso_settings", new()
-    ///     {
-    ///         LdapSettings = new Grafana.Oss.Inputs.SsoSettingsLdapSettingsArgs
-    ///         {
-    ///             Config = new Grafana.Oss.Inputs.SsoSettingsLdapSettingsConfigArgs
-    ///             {
-    ///                 Servers = new[]
-    ///                 {
-    ///                     new Grafana.Oss.Inputs.SsoSettingsLdapSettingsConfigServerArgs
-    ///                     {
-    ///                         GroupMappings = new[]
-    ///                         {
-    ///                             new Grafana.Oss.Inputs.SsoSettingsLdapSettingsConfigServerGroupMappingArgs
-    ///                             {
-    ///                                 GroupDn = "cn=superadmins,dc=grafana,dc=org",
-    ///                                 OrgRole = "Admin",
-    ///                                 OrgId = 1,
-    ///                                 GrafanaAdmin = true,
-    ///                             },
-    ///                             new Grafana.Oss.Inputs.SsoSettingsLdapSettingsConfigServerGroupMappingArgs
-    ///                             {
-    ///                                 GroupDn = "cn=users,dc=grafana,dc=org",
-    ///                                 OrgRole = "Editor",
-    ///                             },
-    ///                             new Grafana.Oss.Inputs.SsoSettingsLdapSettingsConfigServerGroupMappingArgs
-    ///                             {
-    ///                                 GroupDn = "*",
-    ///                                 OrgRole = "Viewer",
-    ///                             },
-    ///                         },
-    ///                         Host = "127.0.0.1",
-    ///                         Port = 389,
-    ///                         SearchFilter = "(cn=%s)",
-    ///                         BindDn = "cn=admin,dc=grafana,dc=org",
-    ///                         BindPassword = "grafana",
-    ///                         SearchBaseDns = new[]
-    ///                         {
-    ///                             "dc=grafana,dc=org",
-    ///                         },
-    ///                         Attributes = 
-    ///                         {
-    ///                             { "name", "givenName" },
-    ///                             { "surname", "sn" },
-    ///                             { "username", "cn" },
-    ///                             { "member_of", "memberOf" },
-    ///                             { "email", "email" },
-    ///                         },
-    ///                     },
-    ///                 },
-    ///             },
-    ///             Enabled = true,
-    ///         },
-    ///         ProviderName = "ldap",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_sso_settings.name "{{ provider }}"
-    /// terraform import grafana_sso_settings.name "{{ orgID }}:{{ provider }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/ssoSettings:SsoSettings")]
     public partial class SsoSettings : global::Pulumi.CustomResource
     {
@@ -157,7 +20,7 @@ namespace Pulumiverse.Grafana.Oss
         public Output<Outputs.SsoSettingsLdapSettings?> LdapSettings { get; private set; } = null!;
 
         /// <summary>
-        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, GenericOauth providers.
         /// </summary>
         [Output("oauth2Settings")]
         public Output<Outputs.SsoSettingsOauth2Settings?> Oauth2Settings { get; private set; } = null!;
@@ -232,7 +95,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<Inputs.SsoSettingsLdapSettingsArgs>? LdapSettings { get; set; }
 
         /// <summary>
-        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, GenericOauth providers.
         /// </summary>
         [Input("oauth2Settings")]
         public Input<Inputs.SsoSettingsOauth2SettingsArgs>? Oauth2Settings { get; set; }
@@ -264,7 +127,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<Inputs.SsoSettingsLdapSettingsGetArgs>? LdapSettings { get; set; }
 
         /// <summary>
-        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+        /// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, GenericOauth providers.
         /// </summary>
         [Input("oauth2Settings")]
         public Input<Inputs.SsoSettingsOauth2SettingsGetArgs>? Oauth2Settings { get; set; }

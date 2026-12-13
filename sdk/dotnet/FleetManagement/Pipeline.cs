@@ -10,55 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.FleetManagement
 {
-    /// <summary>
-    /// Manages Grafana Fleet Management pipelines.
-    /// 
-    /// Pipelines are always sent to the API with a Terraform pipeline source (SOURCE_TYPE_TERRAFORM) so Fleet Management can show them as Terraform-managed. Use the optional TerraformSourceNamespace argument (defaults to the string "default") for a stable namespace per root or workspace.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-    /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/pipeline-api/)
-    /// * Step-by-step guide
-    /// 
-    /// Required access policy scopes:
-    /// 
-    /// * fleet-management:read
-    /// * fleet-management:write
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// using Std = Pulumi.Std;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.FleetManagement.Pipeline("test", new()
-    ///     {
-    ///         Name = "my_pipeline",
-    ///         Contents = Std.File.Invoke(new()
-    ///         {
-    ///             Input = "config.alloy",
-    ///         }).Apply(invoke =&gt; invoke.Result),
-    ///         Matchers = new[]
-    ///         {
-    ///             "collector.os=~\".*\"",
-    ///             "env=\"PROD\"",
-    ///         },
-    ///         Enabled = true,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_fleet_management_pipeline.name "{{ name }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:fleetManagement/pipeline:Pipeline")]
     public partial class Pipeline : global::Pulumi.CustomResource
     {

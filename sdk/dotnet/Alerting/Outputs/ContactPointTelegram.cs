@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly bool? DisableNotifications;
         /// <summary>
-        /// Whether to disable sending resolve messages. Defaults to `False`.
+        /// Whether to disable sending resolve messages.
         /// </summary>
         public readonly bool? DisableResolveMessage;
         /// <summary>
@@ -47,7 +47,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly bool? ProtectContent;
         /// <summary>
-        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
+        /// Additional custom properties to attach to the notifier.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Settings;
         /// <summary>

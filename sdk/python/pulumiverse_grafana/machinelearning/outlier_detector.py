@@ -303,71 +303,7 @@ class OutlierDetector(pulumi.CustomResource):
                  query_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        An outlier detector monitors the results of a query and reports when its values are outside normal bands.
-
-        The normal band is configured by choice of algorithm, its sensitivity and other configuration.
-
-        Visit https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for more details.
-
-        ## Example Usage
-
-        ### DBSCAN Outlier Detector
-
-        This outlier detector uses the DBSCAN algorithm to detect outliers.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_dbscan_outlier_detector = grafana.machinelearning.OutlierDetector("my_dbscan_outlier_detector",
-            algorithm={
-                "config": {
-                    "epsilon": float(1),
-                },
-                "name": "dbscan",
-                "sensitivity": 0.5,
-            },
-            name="My DBSCAN outlier detector",
-            description="My DBSCAN Outlier Detector",
-            metric="tf_test_dbscan_job",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        ```
-
-        ### MAD Outlier Detector
-
-        This outlier detector uses the Median Absolute Deviation (MAD) algorithm to detect outliers.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_mad_outlier_detector = grafana.machinelearning.OutlierDetector("my_mad_outlier_detector",
-            algorithm={
-                "name": "mad",
-                "sensitivity": 0.7,
-            },
-            name="My MAD outlier detector",
-            description="My MAD Outlier Detector",
-            metric="tf_test_mad_job",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_machine_learning_outlier_detector.name "{{ id }}"
-        ```
-
+        Create a OutlierDetector resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -387,71 +323,7 @@ class OutlierDetector(pulumi.CustomResource):
                  args: OutlierDetectorArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An outlier detector monitors the results of a query and reports when its values are outside normal bands.
-
-        The normal band is configured by choice of algorithm, its sensitivity and other configuration.
-
-        Visit https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for more details.
-
-        ## Example Usage
-
-        ### DBSCAN Outlier Detector
-
-        This outlier detector uses the DBSCAN algorithm to detect outliers.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_dbscan_outlier_detector = grafana.machinelearning.OutlierDetector("my_dbscan_outlier_detector",
-            algorithm={
-                "config": {
-                    "epsilon": float(1),
-                },
-                "name": "dbscan",
-                "sensitivity": 0.5,
-            },
-            name="My DBSCAN outlier detector",
-            description="My DBSCAN Outlier Detector",
-            metric="tf_test_dbscan_job",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        ```
-
-        ### MAD Outlier Detector
-
-        This outlier detector uses the Median Absolute Deviation (MAD) algorithm to detect outliers.
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        my_mad_outlier_detector = grafana.machinelearning.OutlierDetector("my_mad_outlier_detector",
-            algorithm={
-                "name": "mad",
-                "sensitivity": 0.7,
-            },
-            name="My MAD outlier detector",
-            description="My MAD Outlier Detector",
-            metric="tf_test_mad_job",
-            datasource_type="prometheus",
-            datasource_uid="AbCd12345",
-            query_params={
-                "expr": "grafanacloud_grafana_instance_active_user_count",
-            },
-            interval=300)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_machine_learning_outlier_detector.name "{{ id }}"
-        ```
-
+        Create a OutlierDetector resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param OutlierDetectorArgs args: The arguments to use to populate this resource's properties.

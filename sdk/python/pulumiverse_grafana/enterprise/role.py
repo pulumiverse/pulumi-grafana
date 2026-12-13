@@ -38,9 +38,9 @@ class RoleArgs:
         :param pulumi.Input[_builtins.bool] auto_increment_version: Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         :param pulumi.Input[_builtins.str] description: Description of the role.
         :param pulumi.Input[_builtins.str] display_name: Display name of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not.
         :param pulumi.Input[_builtins.str] group: Group of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         :param pulumi.Input[_builtins.str] name: Name of the role
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[Sequence[pulumi.Input['RolePermissionArgs']]] permissions: Specific set of actions granted by the role.
@@ -117,7 +117,7 @@ class RoleArgs:
     @pulumi.getter(name="global")
     def global_(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        Boolean to state whether the role is available across all organizations or not.
         """
         return pulumi.get(self, "global_")
 
@@ -141,7 +141,7 @@ class RoleArgs:
     @pulumi.getter
     def hidden(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         """
         return pulumi.get(self, "hidden")
 
@@ -231,9 +231,9 @@ class _RoleState:
         :param pulumi.Input[_builtins.bool] auto_increment_version: Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         :param pulumi.Input[_builtins.str] description: Description of the role.
         :param pulumi.Input[_builtins.str] display_name: Display name of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not.
         :param pulumi.Input[_builtins.str] group: Group of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         :param pulumi.Input[_builtins.str] name: Name of the role
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[Sequence[pulumi.Input['RolePermissionArgs']]] permissions: Specific set of actions granted by the role.
@@ -310,7 +310,7 @@ class _RoleState:
     @pulumi.getter(name="global")
     def global_(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        Boolean to state whether the role is available across all organizations or not.
         """
         return pulumi.get(self, "global_")
 
@@ -334,7 +334,7 @@ class _RoleState:
     @pulumi.getter
     def hidden(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         """
         return pulumi.get(self, "hidden")
 
@@ -423,54 +423,16 @@ class Role(pulumi.CustomResource):
                  version: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        **Note:** This resource is available only with Grafana Enterprise 8.+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        super_user = grafana.enterprise.Role("super_user",
-            permissions=[
-                {
-                    "action": "org.users:add",
-                    "scope": "users:*",
-                },
-                {
-                    "action": "org.users:write",
-                    "scope": "users:*",
-                },
-                {
-                    "action": "org.users:read",
-                    "scope": "users:*",
-                },
-            ],
-            name="Super User",
-            description="My Super User description",
-            uid="superuseruid",
-            global_=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_role.name "{{ uid }}"
-        terraform import grafana_role.name "{{ orgID }}:{{ uid }}"
-        ```
-
+        Create a Role resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_increment_version: Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         :param pulumi.Input[_builtins.str] description: Description of the role.
         :param pulumi.Input[_builtins.str] display_name: Display name of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not.
         :param pulumi.Input[_builtins.str] group: Group of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         :param pulumi.Input[_builtins.str] name: Name of the role
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[Sequence[pulumi.Input[Union['RolePermissionArgs', 'RolePermissionArgsDict', 'outputs.RolePermission']]]] permissions: Specific set of actions granted by the role.
@@ -484,45 +446,7 @@ class Role(pulumi.CustomResource):
                  args: Optional[RoleArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        **Note:** This resource is available only with Grafana Enterprise 8.+.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        super_user = grafana.enterprise.Role("super_user",
-            permissions=[
-                {
-                    "action": "org.users:add",
-                    "scope": "users:*",
-                },
-                {
-                    "action": "org.users:write",
-                    "scope": "users:*",
-                },
-                {
-                    "action": "org.users:read",
-                    "scope": "users:*",
-                },
-            ],
-            name="Super User",
-            description="My Super User description",
-            uid="superuseruid",
-            global_=True)
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_role.name "{{ uid }}"
-        terraform import grafana_role.name "{{ orgID }}:{{ uid }}"
-        ```
-
+        Create a Role resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param RoleArgs args: The arguments to use to populate this resource's properties.
@@ -603,9 +527,9 @@ class Role(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_increment_version: Whether the role version should be incremented automatically on updates (and set to 1 on creation).
         :param pulumi.Input[_builtins.str] description: Description of the role.
         :param pulumi.Input[_builtins.str] display_name: Display name of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] global_: Boolean to state whether the role is available across all organizations or not.
         :param pulumi.Input[_builtins.str] group: Group of the role. Available with Grafana 8.5+.
-        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] hidden: Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         :param pulumi.Input[_builtins.str] name: Name of the role
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[Sequence[pulumi.Input[Union['RolePermissionArgs', 'RolePermissionArgsDict', 'outputs.RolePermission']]]] permissions: Specific set of actions granted by the role.
@@ -686,7 +610,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter(name="global")
     def global_(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
+        Boolean to state whether the role is available across all organizations or not.
         """
         return pulumi.get(self, "global_")
 
@@ -702,7 +626,7 @@ class Role(pulumi.CustomResource):
     @pulumi.getter
     def hidden(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
+        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
         """
         return pulumi.get(self, "hidden")
 

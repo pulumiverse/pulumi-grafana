@@ -49,9 +49,6 @@ class GetOrganizationPreferencesResult:
     @_builtins.property
     @pulumi.getter(name="homeDashboardUid")
     def home_dashboard_uid(self) -> _builtins.str:
-        """
-        The Organization home dashboard UID. This is only available in Grafana 9.0+.
-        """
         return pulumi.get(self, "home_dashboard_uid")
 
     @_builtins.property
@@ -65,33 +62,21 @@ class GetOrganizationPreferencesResult:
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
-        """
-        The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def theme(self) -> _builtins.str:
-        """
-        The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
-        """
         return pulumi.get(self, "theme")
 
     @_builtins.property
     @pulumi.getter
     def timezone(self) -> _builtins.str:
-        """
-        The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
-        """
         return pulumi.get(self, "timezone")
 
     @_builtins.property
     @pulumi.getter(name="weekStart")
     def week_start(self) -> _builtins.str:
-        """
-        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
-        """
         return pulumi.get(self, "week_start")
 
 
@@ -112,20 +97,7 @@ class AwaitableGetOrganizationPreferencesResult(GetOrganizationPreferencesResult
 def get_organization_preferences(org_id: Optional[_builtins.str] = None,
                                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOrganizationPreferencesResult:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.oss.get_organization_preferences()
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id
@@ -142,20 +114,7 @@ def get_organization_preferences(org_id: Optional[_builtins.str] = None,
 def get_organization_preferences_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationPreferencesResult]:
     """
-    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
-    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.oss.get_organization_preferences()
-    ```
-
-
-    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['orgId'] = org_id

@@ -46,41 +46,26 @@ class GetCollectorResult:
     @_builtins.property
     @pulumi.getter(name="collectorType")
     def collector_type(self) -> _builtins.str:
-        """
-        Type of the collector (ALLOY or OTEL)
-        """
         return pulumi.get(self, "collector_type")
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
-        """
-        Whether remote configuration for the collector is enabled or not. If the collector is disabled, it will receive empty configurations from the Fleet Management service
-        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        ID of the collector
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="localAttributes")
     def local_attributes(self) -> Mapping[str, _builtins.str]:
-        """
-        Local attributes for the collector
-        """
         return pulumi.get(self, "local_attributes")
 
     @_builtins.property
     @pulumi.getter(name="remoteAttributes")
     def remote_attributes(self) -> Mapping[str, _builtins.str]:
-        """
-        Remote attributes for the collector
-        """
         return pulumi.get(self, "remote_attributes")
 
 
@@ -100,27 +85,7 @@ class AwaitableGetCollectorResult(GetCollectorResult):
 def get_collector(id: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCollectorResult:
     """
-    Represents a Grafana Fleet Management collector.
-
-    * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-    * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-    * Step-by-step guide
-
-    Required access policy scopes:
-
-    * fleet-management:read
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.fleetmanagement.get_collector(id="my_collector")
-    ```
-
-
-    :param _builtins.str id: ID of the collector
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -136,27 +101,7 @@ def get_collector(id: Optional[_builtins.str] = None,
 def get_collector_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCollectorResult]:
     """
-    Represents a Grafana Fleet Management collector.
-
-    * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
-    * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
-    * Step-by-step guide
-
-    Required access policy scopes:
-
-    * fleet-management:read
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.fleetmanagement.get_collector(id="my_collector")
-    ```
-
-
-    :param _builtins.str id: ID of the collector
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id

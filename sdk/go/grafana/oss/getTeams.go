@@ -11,40 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Fetches a list of teams from Grafana, optionally filtered by a search keyword.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := oss.GetTeams(ctx, &oss.GetTeamsArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = oss.GetTeams(ctx, &oss.GetTeamsArgs{
-//				Query: pulumi.StringRef("dev"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func GetTeams(ctx *pulumi.Context, args *GetTeamsArgs, opts ...pulumi.InvokeOption) (*GetTeamsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTeamsResult
@@ -57,21 +23,15 @@ func GetTeams(ctx *pulumi.Context, args *GetTeamsArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getTeams.
 type GetTeamsArgs struct {
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 	OrgId *string `pulumi:"orgId"`
-	// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
 	Query *string `pulumi:"query"`
 }
 
 // A collection of values returned by getTeams.
 type GetTeamsResult struct {
-	// The ID of this resource.
-	Id string `pulumi:"id"`
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
-	OrgId string `pulumi:"orgId"`
-	// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
-	Query *string `pulumi:"query"`
-	// The list of matching Grafana teams.
+	Id    string         `pulumi:"id"`
+	OrgId string         `pulumi:"orgId"`
+	Query *string        `pulumi:"query"`
 	Teams []GetTeamsTeam `pulumi:"teams"`
 }
 
@@ -82,9 +42,7 @@ func GetTeamsOutput(ctx *pulumi.Context, args GetTeamsOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getTeams.
 type GetTeamsOutputArgs struct {
-	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
-	// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
 	Query pulumi.StringPtrInput `pulumi:"query"`
 }
 
@@ -107,22 +65,18 @@ func (o GetTeamsResultOutput) ToGetTeamsResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of this resource.
 func (o GetTeamsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTeamsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 func (o GetTeamsResultOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTeamsResult) string { return v.OrgId }).(pulumi.StringOutput)
 }
 
-// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
 func (o GetTeamsResultOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTeamsResult) *string { return v.Query }).(pulumi.StringPtrOutput)
 }
 
-// The list of matching Grafana teams.
 func (o GetTeamsResultOutput) Teams() GetTeamsTeamArrayOutput {
 	return o.ApplyT(func(v GetTeamsResult) []GetTeamsTeam { return v.Teams }).(GetTeamsTeamArrayOutput)
 }

@@ -44,9 +44,6 @@ class GetLoadTestsResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The identifier of the project the load tests belong to. This is set to the same as the project_id.
-        """
         return pulumi.get(self, "id")
 
     @_builtins.property
@@ -57,17 +54,11 @@ class GetLoadTestsResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
-        """
-        Human-friendly identifier of the load test.
-        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
-        """
-        The identifier of the project the load tests belong to.
-        """
         return pulumi.get(self, "project_id")
 
 
@@ -87,40 +78,7 @@ def get_load_tests(name: Optional[_builtins.str] = None,
                    project_id: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLoadTestsResult:
     """
-    Retrieves all k6 load tests that belong to a project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
-    test_load_test = grafana.k6.LoadTest("test_load_test",
-        project_id=load_test_project.id,
-        name="Terraform Test Load Test",
-        script=\"\"\"export default function() {
-      console.log('Hello from k6!');
-    }
-    \"\"\",
-        opts = pulumi.ResourceOptions(depends_on=[load_test_project]))
-    test_load_test2 = grafana.k6.LoadTest("test_load_test_2",
-        project_id=load_test_project.id,
-        name="Terraform Test Load Test (2)",
-        script=\"\"\"export default function() {
-      console.log('Hello from k6!');
-    }
-    \"\"\",
-        opts = pulumi.ResourceOptions(depends_on=[test_load_test]))
-    from_project_id = grafana.k6.get_load_tests_output(project_id=load_test_project.id)
-    filter_by_name = grafana.k6.get_load_tests_output(name="Terraform Test Load Test (2)",
-        project_id=load_test_project.id)
-    ```
-
-
-    :param _builtins.str name: Human-friendly identifier of the load test.
-    :param _builtins.str project_id: The identifier of the project the load tests belong to.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -137,40 +95,7 @@ def get_load_tests_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] 
                           project_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadTestsResult]:
     """
-    Retrieves all k6 load tests that belong to a project.
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-    import pulumiverse_grafana as grafana
-
-    load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
-    test_load_test = grafana.k6.LoadTest("test_load_test",
-        project_id=load_test_project.id,
-        name="Terraform Test Load Test",
-        script=\"\"\"export default function() {
-      console.log('Hello from k6!');
-    }
-    \"\"\",
-        opts = pulumi.ResourceOptions(depends_on=[load_test_project]))
-    test_load_test2 = grafana.k6.LoadTest("test_load_test_2",
-        project_id=load_test_project.id,
-        name="Terraform Test Load Test (2)",
-        script=\"\"\"export default function() {
-      console.log('Hello from k6!');
-    }
-    \"\"\",
-        opts = pulumi.ResourceOptions(depends_on=[test_load_test]))
-    from_project_id = grafana.k6.get_load_tests_output(project_id=load_test_project.id)
-    filter_by_name = grafana.k6.get_load_tests_output(name="Terraform Test Load Test (2)",
-        project_id=load_test_project.id)
-    ```
-
-
-    :param _builtins.str name: Human-friendly identifier of the load test.
-    :param _builtins.str project_id: The identifier of the project the load tests belong to.
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['name'] = name

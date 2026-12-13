@@ -4,49 +4,6 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
-/**
- * Manages a single permission item for a dashboard. Conflicts with the "grafana.oss.DashboardPermission" resource which manages the entire set of permissions for a dashboard.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const team = new grafana.oss.Team("team", {name: "Team Name"});
- * const user = new grafana.oss.User("user", {
- *     email: "user.name@example.com",
- *     password: "my-password",
- *     login: "user.name",
- * });
- * const dashboard = new grafana.oss.Dashboard("dashboard", {configJson: JSON.stringify({
- *     title: "My Dashboard",
- *     uid: "my-dashboard-uid",
- * })});
- * const role = new grafana.oss.DashboardPermissionItem("role", {
- *     dashboardUid: dashboard.uid,
- *     role: "Viewer",
- *     permission: "View",
- * });
- * const userDashboardPermissionItem = new grafana.oss.DashboardPermissionItem("user", {
- *     dashboardUid: dashboard.uid,
- *     user: user.id,
- *     permission: "Admin",
- * });
- * const teamDashboardPermissionItem = new grafana.oss.DashboardPermissionItem("team", {
- *     dashboardUid: dashboard.uid,
- *     team: team.id,
- *     permission: "Edit",
- * });
- * ```
- *
- * ## Import
- *
- * ```sh
- * terraform import grafana_dashboard_permission_item.name "{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
- * terraform import grafana_dashboard_permission_item.name "{{ orgID }}:{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
- * ```
- */
 export class DashboardPermissionItem extends pulumi.CustomResource {
     /**
      * Get an existing DashboardPermissionItem resource's state with the given name, ID, and optional extra

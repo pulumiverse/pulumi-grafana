@@ -11,32 +11,6 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/connections"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := connections.LookupMetricsEndpointScrapeJob(ctx, &connections.LookupMetricsEndpointScrapeJobArgs{
-//				StackId: "1",
-//				Name:    "my-scrape-job",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
 func LookupMetricsEndpointScrapeJob(ctx *pulumi.Context, args *LookupMetricsEndpointScrapeJobArgs, opts ...pulumi.InvokeOption) (*LookupMetricsEndpointScrapeJobResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupMetricsEndpointScrapeJobResult
@@ -49,38 +23,24 @@ func LookupMetricsEndpointScrapeJob(ctx *pulumi.Context, args *LookupMetricsEndp
 
 // A collection of arguments for invoking getMetricsEndpointScrapeJob.
 type LookupMetricsEndpointScrapeJobArgs struct {
-	// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
-	Name string `pulumi:"name"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
-	// Extra labels to add to scraped series
+	Name         string            `pulumi:"name"`
+	StackId      string            `pulumi:"stackId"`
 	StaticLabels map[string]string `pulumi:"staticLabels"`
 }
 
 // A collection of values returned by getMetricsEndpointScrapeJob.
 type LookupMetricsEndpointScrapeJobResult struct {
-	// Password for basic authentication.
-	AuthenticationBasicPassword string `pulumi:"authenticationBasicPassword"`
-	// Username for basic authentication.
-	AuthenticationBasicUsername string `pulumi:"authenticationBasicUsername"`
-	// Token for authentication bearer.
-	AuthenticationBearerToken string `pulumi:"authenticationBearerToken"`
-	// Method to pass authentication credentials: basic or bearer.
-	AuthenticationMethod string `pulumi:"authenticationMethod"`
-	// Whether the metrics endpoint scrape job is enabled or not.
-	Enabled bool `pulumi:"enabled"`
-	// The Terraform Resource ID. This has the format "{{ stackId }}:{{ name }}".
-	Id string `pulumi:"id"`
-	// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
-	Name string `pulumi:"name"`
-	// Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
-	ScrapeIntervalSeconds int `pulumi:"scrapeIntervalSeconds"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId string `pulumi:"stackId"`
-	// Extra labels to add to scraped series
-	StaticLabels map[string]string `pulumi:"staticLabels"`
-	// The url to scrape metrics.
-	Url string `pulumi:"url"`
+	AuthenticationBasicPassword string            `pulumi:"authenticationBasicPassword"`
+	AuthenticationBasicUsername string            `pulumi:"authenticationBasicUsername"`
+	AuthenticationBearerToken   string            `pulumi:"authenticationBearerToken"`
+	AuthenticationMethod        string            `pulumi:"authenticationMethod"`
+	Enabled                     bool              `pulumi:"enabled"`
+	Id                          string            `pulumi:"id"`
+	Name                        string            `pulumi:"name"`
+	ScrapeIntervalSeconds       int               `pulumi:"scrapeIntervalSeconds"`
+	StackId                     string            `pulumi:"stackId"`
+	StaticLabels                map[string]string `pulumi:"staticLabels"`
+	Url                         string            `pulumi:"url"`
 }
 
 func LookupMetricsEndpointScrapeJobOutput(ctx *pulumi.Context, args LookupMetricsEndpointScrapeJobOutputArgs, opts ...pulumi.InvokeOption) LookupMetricsEndpointScrapeJobResultOutput {
@@ -90,11 +50,8 @@ func LookupMetricsEndpointScrapeJobOutput(ctx *pulumi.Context, args LookupMetric
 
 // A collection of arguments for invoking getMetricsEndpointScrapeJob.
 type LookupMetricsEndpointScrapeJobOutputArgs struct {
-	// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
-	StackId pulumi.StringInput `pulumi:"stackId"`
-	// Extra labels to add to scraped series
+	Name         pulumi.StringInput    `pulumi:"name"`
+	StackId      pulumi.StringInput    `pulumi:"stackId"`
 	StaticLabels pulumi.StringMapInput `pulumi:"staticLabels"`
 }
 
@@ -117,57 +74,46 @@ func (o LookupMetricsEndpointScrapeJobResultOutput) ToLookupMetricsEndpointScrap
 	return o
 }
 
-// Password for basic authentication.
 func (o LookupMetricsEndpointScrapeJobResultOutput) AuthenticationBasicPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.AuthenticationBasicPassword }).(pulumi.StringOutput)
 }
 
-// Username for basic authentication.
 func (o LookupMetricsEndpointScrapeJobResultOutput) AuthenticationBasicUsername() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.AuthenticationBasicUsername }).(pulumi.StringOutput)
 }
 
-// Token for authentication bearer.
 func (o LookupMetricsEndpointScrapeJobResultOutput) AuthenticationBearerToken() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.AuthenticationBearerToken }).(pulumi.StringOutput)
 }
 
-// Method to pass authentication credentials: basic or bearer.
 func (o LookupMetricsEndpointScrapeJobResultOutput) AuthenticationMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.AuthenticationMethod }).(pulumi.StringOutput)
 }
 
-// Whether the metrics endpoint scrape job is enabled or not.
 func (o LookupMetricsEndpointScrapeJobResultOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Terraform Resource ID. This has the format "{{ stackId }}:{{ name }}".
 func (o LookupMetricsEndpointScrapeJobResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
 func (o LookupMetricsEndpointScrapeJobResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
 func (o LookupMetricsEndpointScrapeJobResultOutput) ScrapeIntervalSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) int { return v.ScrapeIntervalSeconds }).(pulumi.IntOutput)
 }
 
-// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 func (o LookupMetricsEndpointScrapeJobResultOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.StackId }).(pulumi.StringOutput)
 }
 
-// Extra labels to add to scraped series
 func (o LookupMetricsEndpointScrapeJobResultOutput) StaticLabels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) map[string]string { return v.StaticLabels }).(pulumi.StringMapOutput)
 }
 
-// The url to scrape metrics.
 func (o LookupMetricsEndpointScrapeJobResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMetricsEndpointScrapeJobResult) string { return v.Url }).(pulumi.StringOutput)
 }

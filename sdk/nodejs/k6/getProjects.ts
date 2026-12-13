@@ -6,21 +6,6 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
-/**
- * Retrieves all k6 projects with the given name.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const project = new grafana.k6.Project("project", {name: "Terraform Test Project"});
- * const fromName = grafana.k6.getProjects({
- *     name: "Terraform Test Project",
- * });
- * ```
- */
 export function getProjects(args?: GetProjectsArgs, opts?: pulumi.InvokeOptions): Promise<GetProjectsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -33,9 +18,6 @@ export function getProjects(args?: GetProjectsArgs, opts?: pulumi.InvokeOptions)
  * A collection of arguments for invoking getProjects.
  */
 export interface GetProjectsArgs {
-    /**
-     * Human-friendly identifier of the project.
-     */
     name?: string;
 }
 
@@ -43,31 +25,10 @@ export interface GetProjectsArgs {
  * A collection of values returned by getProjects.
  */
 export interface GetProjectsResult {
-    /**
-     * Human-friendly identifier of the project. This is set to the same as name.
-     */
     readonly id: string;
-    /**
-     * Human-friendly identifier of the project.
-     */
     readonly name?: string;
     readonly projects: outputs.k6.GetProjectsProject[];
 }
-/**
- * Retrieves all k6 projects with the given name.
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as grafana from "@pulumiverse/grafana";
- *
- * const project = new grafana.k6.Project("project", {name: "Terraform Test Project"});
- * const fromName = grafana.k6.getProjects({
- *     name: "Terraform Test Project",
- * });
- * ```
- */
 export function getProjectsOutput(args?: GetProjectsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProjectsResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -80,8 +41,5 @@ export function getProjectsOutput(args?: GetProjectsOutputArgs, opts?: pulumi.In
  * A collection of arguments for invoking getProjects.
  */
 export interface GetProjectsOutputArgs {
-    /**
-     * Human-friendly identifier of the project.
-     */
     name?: pulumi.Input<string | undefined>;
 }

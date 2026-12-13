@@ -12,145 +12,12 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
-// Manages Grafana SSO Settings for OAuth2, SAML and LDAP. Support for LDAP is currently in preview, it will be available in Grafana starting with v11.3.
-//
-// * [Official documentation](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/)
-// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/sso-settings/)
-//
-// ## Example Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			// Configure SSO for GitHub using OAuth2
-//			_, err := oss.NewSsoSettings(ctx, "github_sso_settings", &oss.SsoSettingsArgs{
-//				Oauth2Settings: &oss.SsoSettingsOauth2SettingsArgs{
-//					Name:                 pulumi.String("Github"),
-//					ClientId:             pulumi.String("<your GitHub app client id>"),
-//					ClientSecret:         pulumi.String("<your GitHub app client secret>"),
-//					AllowSignUp:          pulumi.Bool(true),
-//					AutoLogin:            pulumi.Bool(false),
-//					Scopes:               pulumi.String("user:email,read:org"),
-//					TeamIds:              pulumi.String("150,300"),
-//					AllowedOrganizations: pulumi.String("[\"My Organization\", \"Octocats\"]"),
-//					AllowedDomains:       pulumi.String("mycompany.com mycompany.org"),
-//				},
-//				ProviderName: pulumi.String("github"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Configure SSO using generic OAuth2
-//			_, err = oss.NewSsoSettings(ctx, "generic_sso_settings", &oss.SsoSettingsArgs{
-//				Oauth2Settings: &oss.SsoSettingsOauth2SettingsArgs{
-//					Name:            pulumi.String("Auth0"),
-//					AuthUrl:         pulumi.String("https://<domain>/authorize"),
-//					TokenUrl:        pulumi.String("https://<domain>/oauth/token"),
-//					ApiUrl:          pulumi.String("https://<domain>/userinfo"),
-//					ClientId:        pulumi.String("<client id>"),
-//					ClientSecret:    pulumi.String("<client secret>"),
-//					AllowSignUp:     pulumi.Bool(true),
-//					AutoLogin:       pulumi.Bool(false),
-//					Scopes:          pulumi.String("openid profile email offline_access"),
-//					UsePkce:         pulumi.Bool(true),
-//					UseRefreshToken: pulumi.Bool(true),
-//				},
-//				ProviderName: pulumi.String("generic_oauth"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Configure SSO using SAML
-//			_, err = oss.NewSsoSettings(ctx, "saml_sso_settings", &oss.SsoSettingsArgs{
-//				SamlSettings: &oss.SsoSettingsSamlSettingsArgs{
-//					AllowSignUp:             pulumi.Bool(true),
-//					CertificatePath:         pulumi.String("/certs/saml.crt"),
-//					PrivateKeyPath:          pulumi.String("/certs/saml.key"),
-//					IdpMetadataUrl:          pulumi.String("https://nexus.microsoftonline-p.com/federationmetadata/saml20/federationmetadata.xml"),
-//					SignatureAlgorithm:      pulumi.String("rsa-sha256"),
-//					AssertionAttributeLogin: pulumi.String("login"),
-//					AssertionAttributeEmail: pulumi.String("email"),
-//					NameIdFormat:            pulumi.String("urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"),
-//				},
-//				ProviderName: pulumi.String("saml"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			// Configure SSO using LDAP
-//			_, err = oss.NewSsoSettings(ctx, "ldap_sso_settings", &oss.SsoSettingsArgs{
-//				LdapSettings: &oss.SsoSettingsLdapSettingsArgs{
-//					Config: &oss.SsoSettingsLdapSettingsConfigArgs{
-//						Servers: oss.SsoSettingsLdapSettingsConfigServerArray{
-//							&oss.SsoSettingsLdapSettingsConfigServerArgs{
-//								GroupMappings: oss.SsoSettingsLdapSettingsConfigServerGroupMappingArray{
-//									&oss.SsoSettingsLdapSettingsConfigServerGroupMappingArgs{
-//										GroupDn:      pulumi.String("cn=superadmins,dc=grafana,dc=org"),
-//										OrgRole:      pulumi.String("Admin"),
-//										OrgId:        pulumi.Int(1),
-//										GrafanaAdmin: pulumi.Bool(true),
-//									},
-//									&oss.SsoSettingsLdapSettingsConfigServerGroupMappingArgs{
-//										GroupDn: pulumi.String("cn=users,dc=grafana,dc=org"),
-//										OrgRole: pulumi.String("Editor"),
-//									},
-//									&oss.SsoSettingsLdapSettingsConfigServerGroupMappingArgs{
-//										GroupDn: pulumi.String("*"),
-//										OrgRole: pulumi.String("Viewer"),
-//									},
-//								},
-//								Host:         pulumi.String("127.0.0.1"),
-//								Port:         pulumi.Int(389),
-//								SearchFilter: pulumi.String("(cn=%s)"),
-//								BindDn:       pulumi.String("cn=admin,dc=grafana,dc=org"),
-//								BindPassword: pulumi.String("grafana"),
-//								SearchBaseDns: pulumi.StringArray{
-//									pulumi.String("dc=grafana,dc=org"),
-//								},
-//								Attributes: pulumi.StringMap{
-//									"name":      pulumi.String("givenName"),
-//									"surname":   pulumi.String("sn"),
-//									"username":  pulumi.String("cn"),
-//									"member_of": pulumi.String("memberOf"),
-//									"email":     pulumi.String("email"),
-//								},
-//							},
-//						},
-//					},
-//					Enabled: pulumi.Bool(true),
-//				},
-//				ProviderName: pulumi.String("ldap"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// ## Import
-//
-// ```sh
-// terraform import grafana_sso_settings.name "{{ provider }}"
-// terraform import grafana_sso_settings.name "{{ orgID }}:{{ provider }}"
-// ```
 type SsoSettings struct {
 	pulumi.CustomResourceState
 
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings SsoSettingsLdapSettingsPtrOutput `pulumi:"ldapSettings"`
-	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 	Oauth2Settings SsoSettingsOauth2SettingsPtrOutput `pulumi:"oauth2Settings"`
 	// The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
 	ProviderName pulumi.StringOutput `pulumi:"providerName"`
@@ -199,7 +66,7 @@ func GetSsoSettings(ctx *pulumi.Context,
 type ssoSettingsState struct {
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings *SsoSettingsLdapSettings `pulumi:"ldapSettings"`
-	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 	Oauth2Settings *SsoSettingsOauth2Settings `pulumi:"oauth2Settings"`
 	// The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
 	ProviderName *string `pulumi:"providerName"`
@@ -210,7 +77,7 @@ type ssoSettingsState struct {
 type SsoSettingsState struct {
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings SsoSettingsLdapSettingsPtrInput
-	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 	Oauth2Settings SsoSettingsOauth2SettingsPtrInput
 	// The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
 	ProviderName pulumi.StringPtrInput
@@ -231,7 +98,7 @@ func SsoSettingsExists(ctx *pulumi.Context,
 type ssoSettingsArgs struct {
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings *SsoSettingsLdapSettings `pulumi:"ldapSettings"`
-	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 	Oauth2Settings *SsoSettingsOauth2Settings `pulumi:"oauth2Settings"`
 	// The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
 	ProviderName string `pulumi:"providerName"`
@@ -243,7 +110,7 @@ type ssoSettingsArgs struct {
 type SsoSettingsArgs struct {
 	// The LDAP settings set. Required for the ldap provider.
 	LdapSettings SsoSettingsLdapSettingsPtrInput
-	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+	// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 	Oauth2Settings SsoSettingsOauth2SettingsPtrInput
 	// The name of the SSO provider. Supported values: github, gitlab, google, azuread, okta, generic_oauth, saml, ldap.
 	ProviderName pulumi.StringInput
@@ -343,7 +210,7 @@ func (o SsoSettingsOutput) LdapSettings() SsoSettingsLdapSettingsPtrOutput {
 	return o.ApplyT(func(v *SsoSettings) SsoSettingsLdapSettingsPtrOutput { return v.LdapSettings }).(SsoSettingsLdapSettingsPtrOutput)
 }
 
-// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, generic*oauth providers.
+// The OAuth2 settings set. Required for github, gitlab, google, azuread, okta, genericOauth providers.
 func (o SsoSettingsOutput) Oauth2Settings() SsoSettingsOauth2SettingsPtrOutput {
 	return o.ApplyT(func(v *SsoSettings) SsoSettingsOauth2SettingsPtrOutput { return v.Oauth2Settings }).(SsoSettingsOauth2SettingsPtrOutput)
 }

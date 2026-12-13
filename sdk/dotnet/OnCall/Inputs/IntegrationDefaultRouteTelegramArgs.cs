@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.OnCall.Inputs
     public sealed class IntegrationDefaultRouteTelegramArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable notification in Telegram. Defaults to `True`.
+        /// Enable notification in Telegram.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

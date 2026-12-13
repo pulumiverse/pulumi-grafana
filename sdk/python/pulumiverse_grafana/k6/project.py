@@ -139,23 +139,7 @@ class Project(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project = grafana.k6.Project("test_project", name="Terraform Test Project")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project.name "{{ id }}"
-        ```
-
+        Create a Project resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -168,23 +152,7 @@ class Project(pulumi.CustomResource):
                  args: Optional[ProjectArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages a k6 project.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test_project = grafana.k6.Project("test_project", name="Terraform Test Project")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_k6_project.name "{{ id }}"
-        ```
-
+        Create a Project resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ProjectArgs args: The arguments to use to populate this resource's properties.

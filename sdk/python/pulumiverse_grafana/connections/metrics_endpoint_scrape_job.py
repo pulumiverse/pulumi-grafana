@@ -369,32 +369,7 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.connections.MetricsEndpointScrapeJob("test",
-            stack_id="1",
-            name="my-scrape-job",
-            enabled=True,
-            authentication_method="basic",
-            authentication_basic_username="my-username",
-            authentication_basic_password="my-password",
-            url="https://grafana.com/metrics",
-            scrape_interval_seconds=120,
-            static_labels={
-                "example": "value",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
-        ```
-
+        Create a MetricsEndpointScrapeJob resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -416,32 +391,7 @@ class MetricsEndpointScrapeJob(pulumi.CustomResource):
                  args: MetricsEndpointScrapeJobArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        test = grafana.connections.MetricsEndpointScrapeJob("test",
-            stack_id="1",
-            name="my-scrape-job",
-            enabled=True,
-            authentication_method="basic",
-            authentication_basic_username="my-username",
-            authentication_basic_password="my-password",
-            url="https://grafana.com/metrics",
-            scrape_interval_seconds=120,
-            static_labels={
-                "example": "value",
-            })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_connections_metrics_endpoint_scrape_job.name "{{ stack_id }}:{{ name }}"
-        ```
-
+        Create a MetricsEndpointScrapeJob resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param MetricsEndpointScrapeJobArgs args: The arguments to use to populate this resource's properties.

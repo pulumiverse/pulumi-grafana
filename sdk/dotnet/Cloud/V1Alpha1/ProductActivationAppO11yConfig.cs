@@ -10,47 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud.V1Alpha1
 {
-    /// <summary>
-    /// Manages Grafana Application Observability configurations using the Grafana APIs.
-    /// 
-    /// This resource allows you to enable or disable application observability features.
-    /// 
-    /// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var example = new Grafana.Cloud.V1Alpha1.ProductActivationAppO11yConfig("example", new()
-    ///     {
-    ///         Metadata = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationAppO11yConfigMetadataArgs
-    ///         {
-    ///             Uid = "global",
-    ///         },
-    ///         Spec = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationAppO11yConfigSpecArgs
-    ///         {
-    ///             Enabled = true,
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// !/bin/bash
-    /// Import an existing app observability config by its UID
-    /// 
-    /// ```sh
-    /// $ pulumi import grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig example my-app-o11y-config
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig")]
     public partial class ProductActivationAppO11yConfig : global::Pulumi.CustomResource
     {
@@ -98,7 +57,6 @@ namespace Pulumiverse.Grafana.Cloud.V1Alpha1
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
                 Aliases =
                 {
-                    new global::Pulumi.Alias { Type = "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1" },
                     new global::Pulumi.Alias { Type = "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1" },
                 },
             };

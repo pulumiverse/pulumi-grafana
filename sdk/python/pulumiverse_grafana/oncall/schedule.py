@@ -35,7 +35,7 @@ class ScheduleArgs:
         The set of arguments for constructing a Schedule resource.
 
         :param pulumi.Input[_builtins.str] type: The schedule's type. Valid values are `ical`, `calendar`, `web`.
-        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical_url_overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
@@ -81,7 +81,7 @@ class ScheduleArgs:
     @pulumi.getter(name="enableWebOverrides")
     def enable_web_overrides(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable overrides via web UI (it will ignore ical*url*overrides).
+        Enable overrides via web UI (it will ignore ical_url_overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
 
@@ -202,7 +202,7 @@ class _ScheduleState:
         """
         Input properties used for looking up and filtering Schedule resources.
 
-        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical_url_overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
@@ -238,7 +238,7 @@ class _ScheduleState:
     @pulumi.getter(name="enableWebOverrides")
     def enable_web_overrides(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable overrides via web UI (it will ignore ical*url*overrides).
+        Enable overrides via web UI (it will ignore ical_url_overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
 
@@ -373,18 +373,11 @@ class Schedule(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_schedule.name "{{ id }}"
-        ```
-
+        Create a Schedule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical_url_overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
@@ -402,14 +395,7 @@ class Schedule(pulumi.CustomResource):
                  args: ScheduleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
-
-        ## Import
-
-        ```sh
-        terraform import grafana_oncall_schedule.name "{{ id }}"
-        ```
-
+        Create a Schedule resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param ScheduleArgs args: The arguments to use to populate this resource's properties.
@@ -484,7 +470,7 @@ class Schedule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical_url_overrides).
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
@@ -541,7 +527,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter(name="enableWebOverrides")
     def enable_web_overrides(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Enable overrides via web UI (it will ignore ical*url*overrides).
+        Enable overrides via web UI (it will ignore ical_url_overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
 

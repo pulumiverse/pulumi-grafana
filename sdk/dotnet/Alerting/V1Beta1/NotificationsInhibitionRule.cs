@@ -10,56 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting.V1Beta1
 {
-    /// <summary>
-    /// Manages Grafana Inhibition Rules.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var example = new Grafana.Alerting.V1Beta1.NotificationsInhibitionRule("example", new()
-    ///     {
-    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.NotificationsInhibitionRuleMetadataArgs
-    ///         {
-    ///             Uid = "example-inhibition-rule",
-    ///         },
-    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsInhibitionRuleSpecArgs
-    ///         {
-    ///             SourceMatchers = new[]
-    ///             {
-    ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsInhibitionRuleSpecSourceMatcherArgs
-    ///                 {
-    ///                     Type = "=",
-    ///                     Label = "alertname",
-    ///                     Value = "TargetDown",
-    ///                 },
-    ///             },
-    ///             TargetMatchers = new[]
-    ///             {
-    ///                 new Grafana.Alerting.V1Beta1.Inputs.NotificationsInhibitionRuleSpecTargetMatcherArgs
-    ///                 {
-    ///                     Type = "=",
-    ///                     Label = "severity",
-    ///                     Value = "warning",
-    ///                 },
-    ///             },
-    ///             Equals = new[]
-    ///             {
-    ///                 "namespace",
-    ///                 "pod",
-    ///             },
-    ///         },
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:alerting/v1beta1/notificationsInhibitionRule:NotificationsInhibitionRule")]
     public partial class NotificationsInhibitionRule : global::Pulumi.CustomResource
     {

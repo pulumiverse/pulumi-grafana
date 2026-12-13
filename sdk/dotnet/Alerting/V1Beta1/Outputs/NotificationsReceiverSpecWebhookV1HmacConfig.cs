@@ -19,9 +19,9 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string? Header;
         /// <summary>
-        /// Secret Required when the block is set.
+        /// Secret
         /// </summary>
-        public readonly string? Secret;
+        public readonly string Secret;
         /// <summary>
         /// If set, the timestamp will be included in the HMAC signature. The value should be the name of the header to use.
         /// </summary>
@@ -31,7 +31,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         private NotificationsReceiverSpecWebhookV1HmacConfig(
             string? header,
 
-            string? secret,
+            string secret,
 
             string? timestampHeader)
         {

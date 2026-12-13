@@ -143,59 +143,7 @@ class NotificationsRoutingTree(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['NotificationsRoutingTreeSpecArgs', 'NotificationsRoutingTreeSpecArgsDict', 'outputs.NotificationsRoutingTreeSpec']]] = None,
                  __props__=None):
         """
-        Manages the Grafana notification routing tree using the Grafana Alerting Notifications API.
-
-        The routing tree determines which contact point an alert is routed to, based on its labels.
-
-        Requires Grafana 13.1+ with the `alertingMultiplePolicies` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/) enabled.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-notification-policy/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.alerting.v1beta1.NotificationsRoutingTree("example",
-            metadata={
-                "uid": "my-routing-tree",
-            },
-            spec={
-                "defaults": {
-                    "receiver": "empty",
-                    "group_bies": [
-                        "grafana_folder",
-                        "alertname",
-                    ],
-                    "group_wait": "30s",
-                    "group_interval": "5m",
-                    "repeat_interval": "4h",
-                },
-                "routes": [{
-                    "routes": [{
-                        "receiver": "empty",
-                        "continue_": True,
-                        "matchers": [{
-                            "type": "=~",
-                            "label": "team",
-                            "value": "backend|platform",
-                        }],
-                    }],
-                    "receiver": "empty",
-                    "continue_": False,
-                    "matchers": [{
-                        "type": "=",
-                        "label": "severity",
-                        "value": "critical",
-                    }],
-                    "mute_time_intervals": [],
-                    "group_bies": ["alertname"],
-                }],
-                "disable_provenance": False,
-            })
-        ```
-
+        Create a NotificationsRoutingTree resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -210,59 +158,7 @@ class NotificationsRoutingTree(pulumi.CustomResource):
                  args: Optional[NotificationsRoutingTreeArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages the Grafana notification routing tree using the Grafana Alerting Notifications API.
-
-        The routing tree determines which contact point an alert is routed to, based on its labels.
-
-        Requires Grafana 13.1+ with the `alertingMultiplePolicies` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/) enabled.
-
-        * [Official documentation](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-notification-policy/)
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        example = grafana.alerting.v1beta1.NotificationsRoutingTree("example",
-            metadata={
-                "uid": "my-routing-tree",
-            },
-            spec={
-                "defaults": {
-                    "receiver": "empty",
-                    "group_bies": [
-                        "grafana_folder",
-                        "alertname",
-                    ],
-                    "group_wait": "30s",
-                    "group_interval": "5m",
-                    "repeat_interval": "4h",
-                },
-                "routes": [{
-                    "routes": [{
-                        "receiver": "empty",
-                        "continue_": True,
-                        "matchers": [{
-                            "type": "=~",
-                            "label": "team",
-                            "value": "backend|platform",
-                        }],
-                    }],
-                    "receiver": "empty",
-                    "continue_": False,
-                    "matchers": [{
-                        "type": "=",
-                        "label": "severity",
-                        "value": "critical",
-                    }],
-                    "mute_time_intervals": [],
-                    "group_bies": ["alertname"],
-                }],
-                "disable_provenance": False,
-            })
-        ```
-
+        Create a NotificationsRoutingTree resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param NotificationsRoutingTreeArgs args: The arguments to use to populate this resource's properties.

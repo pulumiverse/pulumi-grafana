@@ -34,7 +34,7 @@ class NotificationPolicyArgs:
 
         :param pulumi.Input[_builtins.str] contact_point: The default contact point to route all unmatched notifications to.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -84,7 +84,7 @@ class NotificationPolicyArgs:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -168,7 +168,7 @@ class _NotificationPolicyState:
         Input properties used for looking up and filtering NotificationPolicy resources.
 
         :param pulumi.Input[_builtins.str] contact_point: The default contact point to route all unmatched notifications to.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
@@ -209,7 +209,7 @@ class _NotificationPolicyState:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -306,109 +306,12 @@ class NotificationPolicy(pulumi.CustomResource):
                  repeat_interval: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Sets the global notification policy for Grafana.
-
-        > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        a_contact_point = grafana.alerting.ContactPoint("a_contact_point",
-            emails=[{
-                "addresses": [
-                    "one@company.org",
-                    "two@company.org",
-                ],
-                "message": "{{ len .Alerts.Firing }} firing.",
-            }],
-            name="A Contact Point")
-        a_mute_timing = grafana.alerting.MuteTiming("a_mute_timing",
-            intervals=[{
-                "weekdays": ["monday"],
-            }],
-            name="Some Mute Timing")
-        working_hours = grafana.alerting.MuteTiming("working_hours",
-            intervals=[{
-                "times": [{
-                    "start": "09:00",
-                    "end": "18:00",
-                }],
-            }],
-            name="Working Hours")
-        my_notification_policy = grafana.alerting.NotificationPolicy("my_notification_policy",
-            policies=[
-                {
-                    "matchers": [
-                        {
-                            "label": "mylabel",
-                            "match": "=",
-                            "value": "myvalue",
-                        },
-                        {
-                            "label": "alertname",
-                            "match": "=",
-                            "value": "CPU Usage",
-                        },
-                        {
-                            "label": "Name",
-                            "match": "=~",
-                            "value": "host.*|host-b.*",
-                        },
-                    ],
-                    "policies": [{
-                        "matchers": [{
-                            "label": "sublabel",
-                            "match": "=",
-                            "value": "subvalue",
-                        }],
-                        "contact_point": a_contact_point.name,
-                        "group_bies": ["..."],
-                    }],
-                    "contact_point": a_contact_point.name,
-                    "continue_": True,
-                    "mute_timings": [a_mute_timing.name],
-                    "active_timings": [working_hours.name],
-                    "group_wait": "45s",
-                    "group_interval": "6m",
-                    "repeat_interval": "3h",
-                },
-                {
-                    "matchers": [{
-                        "label": "anotherlabel",
-                        "match": "=~",
-                        "value": "another value.*",
-                    }],
-                    "contact_point": a_contact_point.name,
-                    "group_bies": ["..."],
-                },
-            ],
-            group_bies=["..."],
-            contact_point=a_contact_point.name,
-            group_wait="45s",
-            group_interval="6m",
-            repeat_interval="3h")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_notification_policy.name "{{ anyString }}"
-        terraform import grafana_notification_policy.name "{{ orgID }}:{{ anyString }}"
-        ```
-
+        Create a NotificationPolicy resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] contact_point: The default contact point to route all unmatched notifications to.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
@@ -423,104 +326,7 @@ class NotificationPolicy(pulumi.CustomResource):
                  args: NotificationPolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Sets the global notification policy for Grafana.
-
-        > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
-
-        * Official documentation
-        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
-
-        This resource requires Grafana 9.1.0 or later.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        a_contact_point = grafana.alerting.ContactPoint("a_contact_point",
-            emails=[{
-                "addresses": [
-                    "one@company.org",
-                    "two@company.org",
-                ],
-                "message": "{{ len .Alerts.Firing }} firing.",
-            }],
-            name="A Contact Point")
-        a_mute_timing = grafana.alerting.MuteTiming("a_mute_timing",
-            intervals=[{
-                "weekdays": ["monday"],
-            }],
-            name="Some Mute Timing")
-        working_hours = grafana.alerting.MuteTiming("working_hours",
-            intervals=[{
-                "times": [{
-                    "start": "09:00",
-                    "end": "18:00",
-                }],
-            }],
-            name="Working Hours")
-        my_notification_policy = grafana.alerting.NotificationPolicy("my_notification_policy",
-            policies=[
-                {
-                    "matchers": [
-                        {
-                            "label": "mylabel",
-                            "match": "=",
-                            "value": "myvalue",
-                        },
-                        {
-                            "label": "alertname",
-                            "match": "=",
-                            "value": "CPU Usage",
-                        },
-                        {
-                            "label": "Name",
-                            "match": "=~",
-                            "value": "host.*|host-b.*",
-                        },
-                    ],
-                    "policies": [{
-                        "matchers": [{
-                            "label": "sublabel",
-                            "match": "=",
-                            "value": "subvalue",
-                        }],
-                        "contact_point": a_contact_point.name,
-                        "group_bies": ["..."],
-                    }],
-                    "contact_point": a_contact_point.name,
-                    "continue_": True,
-                    "mute_timings": [a_mute_timing.name],
-                    "active_timings": [working_hours.name],
-                    "group_wait": "45s",
-                    "group_interval": "6m",
-                    "repeat_interval": "3h",
-                },
-                {
-                    "matchers": [{
-                        "label": "anotherlabel",
-                        "match": "=~",
-                        "value": "another value.*",
-                    }],
-                    "contact_point": a_contact_point.name,
-                    "group_bies": ["..."],
-                },
-            ],
-            group_bies=["..."],
-            contact_point=a_contact_point.name,
-            group_wait="45s",
-            group_interval="6m",
-            repeat_interval="3h")
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_notification_policy.name "{{ anyString }}"
-        terraform import grafana_notification_policy.name "{{ orgID }}:{{ anyString }}"
-        ```
-
+        Create a NotificationPolicy resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param NotificationPolicyArgs args: The arguments to use to populate this resource's properties.
@@ -594,7 +400,7 @@ class NotificationPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] contact_point: The default contact point to route all unmatched notifications to.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] group_bies: A list of alert labels to group alerts into notifications by. Use the special label `...` to group alerts by all labels, effectively disabling grouping.
         :param pulumi.Input[_builtins.str] group_interval: Minimum time interval between two notifications for the same group. Default is 5 minutes.
         :param pulumi.Input[_builtins.str] group_wait: Time to wait to buffer alerts of the same group before sending a notification. Default is 30 seconds.
@@ -650,7 +456,7 @@ class NotificationPolicy(pulumi.CustomResource):
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
+        Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         """
         return pulumi.get(self, "disable_provenance")
 

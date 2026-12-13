@@ -10,48 +10,11 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
-    /// <summary>
-    /// **Note:** This resource is available only with Grafana 9.1+.
-    /// 
-    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var test = new Grafana.Oss.ServiceAccount("test", new()
-    ///     {
-    ///         Name = "test-service-account",
-    ///         Role = "Viewer",
-    ///     });
-    /// 
-    ///     var foo = new Grafana.Oss.ServiceAccountRotatingToken("foo", new()
-    ///     {
-    ///         NamePrefix = "key_foo",
-    ///         ServiceAccountId = test.Id,
-    ///         SecondsToLive = 7776000,
-    ///         EarlyRotationWindowSeconds = 604800,
-    ///     });
-    /// 
-    ///     return new Dictionary&lt;string, object?&gt;
-    ///     {
-    ///         ["serviceAccountTokenFooKey"] = foo.Key,
-    ///     };
-    /// });
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:oss/serviceAccountRotatingToken:ServiceAccountRotatingToken")]
     public partial class ServiceAccountRotatingToken : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
         /// </summary>
         [Output("deleteOnDestroy")]
         public Output<bool?> DeleteOnDestroy { get; private set; } = null!;
@@ -162,7 +125,7 @@ namespace Pulumiverse.Grafana.Oss
     public sealed class ServiceAccountRotatingTokenArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }
@@ -200,7 +163,7 @@ namespace Pulumiverse.Grafana.Oss
     public sealed class ServiceAccountRotatingTokenState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }

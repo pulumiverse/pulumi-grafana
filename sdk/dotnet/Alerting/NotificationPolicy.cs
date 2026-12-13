@@ -10,176 +10,6 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting
 {
-    /// <summary>
-    /// Sets the global notification policy for Grafana.
-    /// 
-    /// &gt; This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
-    /// 
-    /// * Official documentation
-    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
-    /// 
-    /// This resource requires Grafana 9.1.0 or later.
-    /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Grafana = Pulumiverse.Grafana;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var aContactPoint = new Grafana.Alerting.ContactPoint("a_contact_point", new()
-    ///     {
-    ///         Emails = new[]
-    ///         {
-    ///             new Grafana.Alerting.Inputs.ContactPointEmailArgs
-    ///             {
-    ///                 Addresses = new[]
-    ///                 {
-    ///                     "one@company.org",
-    ///                     "two@company.org",
-    ///                 },
-    ///                 Message = "{{ len .Alerts.Firing }} firing.",
-    ///             },
-    ///         },
-    ///         Name = "A Contact Point",
-    ///     });
-    /// 
-    ///     var aMuteTiming = new Grafana.Alerting.MuteTiming("a_mute_timing", new()
-    ///     {
-    ///         Intervals = new[]
-    ///         {
-    ///             new Grafana.Alerting.Inputs.MuteTimingIntervalArgs
-    ///             {
-    ///                 Weekdays = new[]
-    ///                 {
-    ///                     "monday",
-    ///                 },
-    ///             },
-    ///         },
-    ///         Name = "Some Mute Timing",
-    ///     });
-    /// 
-    ///     var workingHours = new Grafana.Alerting.MuteTiming("working_hours", new()
-    ///     {
-    ///         Intervals = new[]
-    ///         {
-    ///             new Grafana.Alerting.Inputs.MuteTimingIntervalArgs
-    ///             {
-    ///                 Times = new[]
-    ///                 {
-    ///                     new Grafana.Alerting.Inputs.MuteTimingIntervalTimeArgs
-    ///                     {
-    ///                         Start = "09:00",
-    ///                         End = "18:00",
-    ///                     },
-    ///                 },
-    ///             },
-    ///         },
-    ///         Name = "Working Hours",
-    ///     });
-    /// 
-    ///     var myNotificationPolicy = new Grafana.Alerting.NotificationPolicy("my_notification_policy", new()
-    ///     {
-    ///         Policies = new[]
-    ///         {
-    ///             new Grafana.Alerting.Inputs.NotificationPolicyPolicyArgs
-    ///             {
-    ///                 Matchers = new[]
-    ///                 {
-    ///                     new Grafana.Alerting.Inputs.NotificationPolicyPolicyMatcherArgs
-    ///                     {
-    ///                         Label = "mylabel",
-    ///                         Match = "=",
-    ///                         Value = "myvalue",
-    ///                     },
-    ///                     new Grafana.Alerting.Inputs.NotificationPolicyPolicyMatcherArgs
-    ///                     {
-    ///                         Label = "alertname",
-    ///                         Match = "=",
-    ///                         Value = "CPU Usage",
-    ///                     },
-    ///                     new Grafana.Alerting.Inputs.NotificationPolicyPolicyMatcherArgs
-    ///                     {
-    ///                         Label = "Name",
-    ///                         Match = "=~",
-    ///                         Value = "host.*|host-b.*",
-    ///                     },
-    ///                 },
-    ///                 Policies = new[]
-    ///                 {
-    ///                     new Grafana.Alerting.Inputs.NotificationPolicyPolicyPolicyArgs
-    ///                     {
-    ///                         Matchers = new[]
-    ///                         {
-    ///                             new Grafana.Alerting.Inputs.NotificationPolicyPolicyPolicyMatcherArgs
-    ///                             {
-    ///                                 Label = "sublabel",
-    ///                                 Match = "=",
-    ///                                 Value = "subvalue",
-    ///                             },
-    ///                         },
-    ///                         ContactPoint = aContactPoint.Name,
-    ///                         GroupBies = new[]
-    ///                         {
-    ///                             "...",
-    ///                         },
-    ///                     },
-    ///                 },
-    ///                 ContactPoint = aContactPoint.Name,
-    ///                 Continue = true,
-    ///                 MuteTimings = new[]
-    ///                 {
-    ///                     aMuteTiming.Name,
-    ///                 },
-    ///                 ActiveTimings = new[]
-    ///                 {
-    ///                     workingHours.Name,
-    ///                 },
-    ///                 GroupWait = "45s",
-    ///                 GroupInterval = "6m",
-    ///                 RepeatInterval = "3h",
-    ///             },
-    ///             new Grafana.Alerting.Inputs.NotificationPolicyPolicyArgs
-    ///             {
-    ///                 Matchers = new[]
-    ///                 {
-    ///                     new Grafana.Alerting.Inputs.NotificationPolicyPolicyMatcherArgs
-    ///                     {
-    ///                         Label = "anotherlabel",
-    ///                         Match = "=~",
-    ///                         Value = "another value.*",
-    ///                     },
-    ///                 },
-    ///                 ContactPoint = aContactPoint.Name,
-    ///                 GroupBies = new[]
-    ///                 {
-    ///                     "...",
-    ///                 },
-    ///             },
-    ///         },
-    ///         GroupBies = new[]
-    ///         {
-    ///             "...",
-    ///         },
-    ///         ContactPoint = aContactPoint.Name,
-    ///         GroupWait = "45s",
-    ///         GroupInterval = "6m",
-    ///         RepeatInterval = "3h",
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// ## Import
-    /// 
-    /// ```sh
-    /// terraform import grafana_notification_policy.name "{{ anyString }}"
-    /// terraform import grafana_notification_policy.name "{{ orgID }}:{{ anyString }}"
-    /// ```
-    /// </summary>
     [GrafanaResourceType("grafana:alerting/notificationPolicy:NotificationPolicy")]
     public partial class NotificationPolicy : global::Pulumi.CustomResource
     {
@@ -190,7 +20,7 @@ namespace Pulumiverse.Grafana.Alerting
         public Output<string> ContactPoint { get; private set; } = null!;
 
         /// <summary>
-        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         /// </summary>
         [Output("disableProvenance")]
         public Output<bool?> DisableProvenance { get; private set; } = null!;
@@ -289,7 +119,7 @@ namespace Pulumiverse.Grafana.Alerting
         public Input<string> ContactPoint { get; set; } = null!;
 
         /// <summary>
-        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }
@@ -357,7 +187,7 @@ namespace Pulumiverse.Grafana.Alerting
         public Input<string>? ContactPoint { get; set; }
 
         /// <summary>
-        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `False`.
+        /// Allow modifying the notification policy from other sources than Terraform or the Grafana API.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }

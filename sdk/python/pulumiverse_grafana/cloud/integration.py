@@ -171,63 +171,7 @@ class Integration(pulumi.CustomResource):
                  slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages Grafana Cloud integrations.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/)
-
-        This provider lets you manage Grafana Cloud Integrations.
-        Alerts can optionally be disabled.
-
-        Please note: Grafana Cloud Integrations do not support in-place upgrades, and require a teardown and reapply to resolve version drift.
-        As such it is recommended to have a separate TF plan for integrations to cleanly destroy them as needed.
-
-        Update, only triggered on config change, is implemented as a complete uninstall, then reinstall of the integration in question.
-
-        Required access policy scopes:
-
-        * folders:read
-        * folders:write
-        * dashboards:read
-        * dashboards:write
-        * rules:read
-        * rules:write
-
-        Based on: https://grafana.com/docs/grafana/latest/alerting/alerting-rules/alerting-migration/#import-rules-with-grafana-alerting
-
-        **Note:** This resource creates folders and dashboards as part of the integration installation process, which requires additional permissions beyond the basic integration scopes.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        # install linux-node integration
-        linux_node = grafana.cloud.Integration("linux-node", slug="linux-node")
-        # install kafka integration w. alerts disabled
-        kafka = grafana.cloud.Integration("kafka",
-            slug="kafka",
-            alerts_enabled=False)
-        pulumi.export("linuxNodeIntegration", {
-            "name": linux_node.name,
-            "latestVersion": linux_node.latest_version,
-            "installedVersion": linux_node.installed_version,
-            "dashboardFolder": linux_node.dashboard_folder,
-        })
-        pulumi.export("kafkaIntegration", {
-            "name": kafka.name,
-            "latestVersion": kafka.latest_version,
-            "installedVersion": kafka.installed_version,
-            "dashboardFolder": kafka.dashboard_folder,
-        })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_integration.name "{{ slug }}"
-        ```
-
+        Create a Integration resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -241,63 +185,7 @@ class Integration(pulumi.CustomResource):
                  args: IntegrationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages Grafana Cloud integrations.
-
-        * [Official documentation](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/)
-
-        This provider lets you manage Grafana Cloud Integrations.
-        Alerts can optionally be disabled.
-
-        Please note: Grafana Cloud Integrations do not support in-place upgrades, and require a teardown and reapply to resolve version drift.
-        As such it is recommended to have a separate TF plan for integrations to cleanly destroy them as needed.
-
-        Update, only triggered on config change, is implemented as a complete uninstall, then reinstall of the integration in question.
-
-        Required access policy scopes:
-
-        * folders:read
-        * folders:write
-        * dashboards:read
-        * dashboards:write
-        * rules:read
-        * rules:write
-
-        Based on: https://grafana.com/docs/grafana/latest/alerting/alerting-rules/alerting-migration/#import-rules-with-grafana-alerting
-
-        **Note:** This resource creates folders and dashboards as part of the integration installation process, which requires additional permissions beyond the basic integration scopes.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumiverse_grafana as grafana
-
-        # install linux-node integration
-        linux_node = grafana.cloud.Integration("linux-node", slug="linux-node")
-        # install kafka integration w. alerts disabled
-        kafka = grafana.cloud.Integration("kafka",
-            slug="kafka",
-            alerts_enabled=False)
-        pulumi.export("linuxNodeIntegration", {
-            "name": linux_node.name,
-            "latestVersion": linux_node.latest_version,
-            "installedVersion": linux_node.installed_version,
-            "dashboardFolder": linux_node.dashboard_folder,
-        })
-        pulumi.export("kafkaIntegration", {
-            "name": kafka.name,
-            "latestVersion": kafka.latest_version,
-            "installedVersion": kafka.installed_version,
-            "dashboardFolder": kafka.dashboard_folder,
-        })
-        ```
-
-        ## Import
-
-        ```sh
-        terraform import grafana_cloud_integration.name "{{ slug }}"
-        ```
-
+        Create a Integration resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param IntegrationArgs args: The arguments to use to populate this resource's properties.

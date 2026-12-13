@@ -55,65 +55,41 @@ class GetIpsResult:
     @_builtins.property
     @pulumi.getter(name="hostedAlerts")
     def hosted_alerts(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted alerts.
-        """
         return pulumi.get(self, "hosted_alerts")
 
     @_builtins.property
     @pulumi.getter(name="hostedGrafanas")
     def hosted_grafanas(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted Grafana.
-        """
         return pulumi.get(self, "hosted_grafanas")
 
     @_builtins.property
     @pulumi.getter(name="hostedLogs")
     def hosted_logs(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted logs.
-        """
         return pulumi.get(self, "hosted_logs")
 
     @_builtins.property
     @pulumi.getter(name="hostedMetrics")
     def hosted_metrics(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted metrics.
-        """
         return pulumi.get(self, "hosted_metrics")
 
     @_builtins.property
     @pulumi.getter(name="hostedOtlps")
     def hosted_otlps(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for the OTLP Gateway.
-        """
         return pulumi.get(self, "hosted_otlps")
 
     @_builtins.property
     @pulumi.getter(name="hostedProfiles")
     def hosted_profiles(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted profiles.
-        """
         return pulumi.get(self, "hosted_profiles")
 
     @_builtins.property
     @pulumi.getter(name="hostedTraces")
     def hosted_traces(self) -> Sequence[_builtins.str]:
-        """
-        Set of IP addresses that are used for hosted traces.
-        """
         return pulumi.get(self, "hosted_traces")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
-        """
-        The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
-        """
         return pulumi.get(self, "id")
 
 
@@ -135,18 +111,7 @@ class AwaitableGetIpsResult(GetIpsResult):
 
 def get_ips(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIpsResult:
     """
-    Data source for retrieving sets of cloud IPs.
-
-    * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.cloud.get_ips()
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -163,18 +128,7 @@ def get_ips(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIpsResul
         id=pulumi.get(__ret__, 'id'))
 def get_ips_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIpsResult]:
     """
-    Data source for retrieving sets of cloud IPs.
-
-    * [Official documentation](https://grafana.com/docs/grafana-cloud/reference/allow-list/)
-
-    ## Example Usage
-
-    ```python
-    import pulumi
-    import pulumi_grafana as grafana
-
-    test = grafana.cloud.get_ips()
-    ```
+    Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)

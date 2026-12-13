@@ -14,10 +14,10 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
     public sealed class NotificationsReceiverSpecWebhookV1PayloadGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Custom payload template. Required when the block is set.
+        /// Custom payload template.
         /// </summary>
-        [Input("template")]
-        public Input<string>? Template { get; set; }
+        [Input("template", required: true)]
+        public Input<string> Template { get; set; } = null!;
 
         [Input("vars")]
         private InputMap<string>? _vars;
