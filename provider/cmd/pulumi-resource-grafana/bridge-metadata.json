@@ -1,6 +1,10 @@
 {
     "auto-aliasing": {
         "resources": {
+            "grafana_adaptive_traces_policy": {
+                "current": "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy",
+                "majorVersion": 3
+            },
             "grafana_agento11y_collection": {
                 "current": "grafana:agento11y/collection:Collection",
                 "majorVersion": 3
@@ -1402,6 +1406,10 @@
             },
             "grafana_folder": {
                 "current": "grafana:oss/folder:Folder",
+                "majorVersion": 3
+            },
+            "grafana_folder_owner": {
+                "current": "grafana:index/folderOwner:FolderOwner",
                 "majorVersion": 3
             },
             "grafana_folder_permission": {
@@ -3093,6 +3101,7 @@
     "auto-settings": {},
     "default-resource-schema-fixups": {
         "resources": {
+            "grafana_adaptive_traces_policy": {},
             "grafana_agento11y_collection": {},
             "grafana_agento11y_evaluation_rule": {},
             "grafana_agento11y_evaluator": {},
@@ -3156,6 +3165,7 @@
                 }
             },
             "grafana_fleet_management_pipeline": {},
+            "grafana_folder_owner": {},
             "grafana_folder_permission": {},
             "grafana_folder_permission_item": {},
             "grafana_frontend_o11y_app": {
@@ -3278,6 +3288,8 @@
             "grafana:incident/customField:CustomField": 1,
             "grafana:incident/role:Role": 1,
             "grafana:incident/severity:Severity": 1,
+            "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy": 1,
+            "grafana:index/folderOwner:FolderOwner": 1,
             "grafana:k6/installation:Installation": 0,
             "grafana:k6/loadTest:LoadTest": 1,
             "grafana:k6/project:Project": 1,

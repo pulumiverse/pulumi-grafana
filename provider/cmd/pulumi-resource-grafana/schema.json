@@ -98,6 +98,15 @@
     },
     "config": {
         "variables": {
+            "adaptiveTracesAuth": {
+                "type": "string",
+                "description": "A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.",
+                "secret": true
+            },
+            "adaptiveTracesUrl": {
+                "type": "string",
+                "description": "The base URL of the stack's Grafana Cloud Traces instance, which is the stack's \u003cspan pulumi-lang-nodejs=\"`tracesUrl`\" pulumi-lang-dotnet=\"`TracesUrl`\" pulumi-lang-go=\"`tracesUrl`\" pulumi-lang-python=\"`traces_url`\" pulumi-lang-yaml=\"`tracesUrl`\" pulumi-lang-java=\"`tracesUrl`\" pulumi-lang-hcl=\"`traces_url`\"\u003e`tracesUrl`\u003c/span\u003e. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable."
+            },
             "auth": {
                 "type": "string",
                 "description": "API token, basic auth in the `username:password` format or \u003cspan pulumi-lang-nodejs=\"`anonymous`\" pulumi-lang-dotnet=\"`Anonymous`\" pulumi-lang-go=\"`anonymous`\" pulumi-lang-python=\"`anonymous`\" pulumi-lang-yaml=\"`anonymous`\" pulumi-lang-java=\"`anonymous`\" pulumi-lang-hcl=\"`anonymous`\"\u003e`anonymous`\u003c/span\u003e (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.",
@@ -14192,6 +14201,15 @@
     "provider": {
         "description": "The provider type for the grafana package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
         "properties": {
+            "adaptiveTracesAuth": {
+                "type": "string",
+                "description": "A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.",
+                "secret": true
+            },
+            "adaptiveTracesUrl": {
+                "type": "string",
+                "description": "The base URL of the stack's Grafana Cloud Traces instance, which is the stack's \u003cspan pulumi-lang-nodejs=\"`tracesUrl`\" pulumi-lang-dotnet=\"`TracesUrl`\" pulumi-lang-go=\"`tracesUrl`\" pulumi-lang-python=\"`traces_url`\" pulumi-lang-yaml=\"`tracesUrl`\" pulumi-lang-java=\"`tracesUrl`\" pulumi-lang-hcl=\"`traces_url`\"\u003e`tracesUrl`\u003c/span\u003e. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable."
+            },
             "auth": {
                 "type": "string",
                 "description": "API token, basic auth in the `username:password` format or \u003cspan pulumi-lang-nodejs=\"`anonymous`\" pulumi-lang-dotnet=\"`Anonymous`\" pulumi-lang-go=\"`anonymous`\" pulumi-lang-python=\"`anonymous`\" pulumi-lang-yaml=\"`anonymous`\" pulumi-lang-java=\"`anonymous`\" pulumi-lang-hcl=\"`anonymous`\"\u003e`anonymous`\u003c/span\u003e (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.",
@@ -14327,6 +14345,15 @@
             }
         },
         "inputProperties": {
+            "adaptiveTracesAuth": {
+                "type": "string",
+                "description": "A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.",
+                "secret": true
+            },
+            "adaptiveTracesUrl": {
+                "type": "string",
+                "description": "The base URL of the stack's Grafana Cloud Traces instance, which is the stack's \u003cspan pulumi-lang-nodejs=\"`tracesUrl`\" pulumi-lang-dotnet=\"`TracesUrl`\" pulumi-lang-go=\"`tracesUrl`\" pulumi-lang-python=\"`traces_url`\" pulumi-lang-yaml=\"`tracesUrl`\" pulumi-lang-java=\"`tracesUrl`\" pulumi-lang-hcl=\"`traces_url`\"\u003e`tracesUrl`\u003c/span\u003e. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable."
+            },
             "auth": {
                 "type": "string",
                 "description": "API token, basic auth in the `username:password` format or \u003cspan pulumi-lang-nodejs=\"`anonymous`\" pulumi-lang-dotnet=\"`Anonymous`\" pulumi-lang-go=\"`anonymous`\" pulumi-lang-python=\"`anonymous`\" pulumi-lang-yaml=\"`anonymous`\" pulumi-lang-java=\"`anonymous`\" pulumi-lang-hcl=\"`anonymous`\"\u003e`anonymous`\u003c/span\u003e (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.",
@@ -24347,6 +24374,147 @@
                     "lightColor": {
                         "type": "string",
                         "description": "The color of the severity in light mode, as a CSS color such as `#FF5286` or `rgb(255, 82, 134)`."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy": {
+            "properties": {
+                "body": {
+                    "type": "string",
+                    "description": "The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the policy."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The type of the policy. It can be changed in place. Allowed values: \u003cspan pulumi-lang-nodejs=\"`alwaysSample`\" pulumi-lang-dotnet=\"`AlwaysSample`\" pulumi-lang-go=\"`alwaysSample`\" pulumi-lang-python=\"`always_sample`\" pulumi-lang-yaml=\"`alwaysSample`\" pulumi-lang-java=\"`alwaysSample`\" pulumi-lang-hcl=\"`always_sample`\"\u003e`alwaysSample`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`and`\" pulumi-lang-dotnet=\"`And`\" pulumi-lang-go=\"`and`\" pulumi-lang-python=\"`and`\" pulumi-lang-yaml=\"`and`\" pulumi-lang-java=\"`and`\" pulumi-lang-hcl=\"`and`\"\u003e`and`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`booleanAttribute`\" pulumi-lang-dotnet=\"`BooleanAttribute`\" pulumi-lang-go=\"`booleanAttribute`\" pulumi-lang-python=\"`boolean_attribute`\" pulumi-lang-yaml=\"`booleanAttribute`\" pulumi-lang-java=\"`booleanAttribute`\" pulumi-lang-hcl=\"`boolean_attribute`\"\u003e`booleanAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bytesLimiting`\" pulumi-lang-dotnet=\"`BytesLimiting`\" pulumi-lang-go=\"`bytesLimiting`\" pulumi-lang-python=\"`bytes_limiting`\" pulumi-lang-yaml=\"`bytesLimiting`\" pulumi-lang-java=\"`bytesLimiting`\" pulumi-lang-hcl=\"`bytes_limiting`\"\u003e`bytesLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`composite`\" pulumi-lang-dotnet=\"`Composite`\" pulumi-lang-go=\"`composite`\" pulumi-lang-python=\"`composite`\" pulumi-lang-yaml=\"`composite`\" pulumi-lang-java=\"`composite`\" pulumi-lang-hcl=\"`composite`\"\u003e`composite`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`diversity`\" pulumi-lang-dotnet=\"`Diversity`\" pulumi-lang-go=\"`diversity`\" pulumi-lang-python=\"`diversity`\" pulumi-lang-yaml=\"`diversity`\" pulumi-lang-java=\"`diversity`\" pulumi-lang-hcl=\"`diversity`\"\u003e`diversity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`drop`\" pulumi-lang-dotnet=\"`Drop`\" pulumi-lang-go=\"`drop`\" pulumi-lang-python=\"`drop`\" pulumi-lang-yaml=\"`drop`\" pulumi-lang-java=\"`drop`\" pulumi-lang-hcl=\"`drop`\"\u003e`drop`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\" pulumi-lang-hcl=\"`latency`\"\u003e`latency`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`numericAttribute`\" pulumi-lang-dotnet=\"`NumericAttribute`\" pulumi-lang-go=\"`numericAttribute`\" pulumi-lang-python=\"`numeric_attribute`\" pulumi-lang-yaml=\"`numericAttribute`\" pulumi-lang-java=\"`numericAttribute`\" pulumi-lang-hcl=\"`numeric_attribute`\"\u003e`numericAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ottlCondition`\" pulumi-lang-dotnet=\"`OttlCondition`\" pulumi-lang-go=\"`ottlCondition`\" pulumi-lang-python=\"`ottl_condition`\" pulumi-lang-yaml=\"`ottlCondition`\" pulumi-lang-java=\"`ottlCondition`\" pulumi-lang-hcl=\"`ottl_condition`\"\u003e`ottlCondition`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`probabilistic`\" pulumi-lang-dotnet=\"`Probabilistic`\" pulumi-lang-go=\"`probabilistic`\" pulumi-lang-python=\"`probabilistic`\" pulumi-lang-yaml=\"`probabilistic`\" pulumi-lang-java=\"`probabilistic`\" pulumi-lang-hcl=\"`probabilistic`\"\u003e`probabilistic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`rateLimiting`\" pulumi-lang-dotnet=\"`RateLimiting`\" pulumi-lang-go=\"`rateLimiting`\" pulumi-lang-python=\"`rate_limiting`\" pulumi-lang-yaml=\"`rateLimiting`\" pulumi-lang-java=\"`rateLimiting`\" pulumi-lang-hcl=\"`rate_limiting`\"\u003e`rateLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`spanCount`\" pulumi-lang-dotnet=\"`SpanCount`\" pulumi-lang-go=\"`spanCount`\" pulumi-lang-python=\"`span_count`\" pulumi-lang-yaml=\"`spanCount`\" pulumi-lang-java=\"`spanCount`\" pulumi-lang-hcl=\"`span_count`\"\u003e`spanCount`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`statusCode`\" pulumi-lang-dotnet=\"`StatusCode`\" pulumi-lang-go=\"`statusCode`\" pulumi-lang-python=\"`status_code`\" pulumi-lang-yaml=\"`statusCode`\" pulumi-lang-java=\"`statusCode`\" pulumi-lang-hcl=\"`status_code`\"\u003e`statusCode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`stringAttribute`\" pulumi-lang-dotnet=\"`StringAttribute`\" pulumi-lang-go=\"`stringAttribute`\" pulumi-lang-python=\"`string_attribute`\" pulumi-lang-yaml=\"`stringAttribute`\" pulumi-lang-java=\"`stringAttribute`\" pulumi-lang-hcl=\"`string_attribute`\"\u003e`stringAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceFlags`\" pulumi-lang-dotnet=\"`TraceFlags`\" pulumi-lang-go=\"`traceFlags`\" pulumi-lang-python=\"`trace_flags`\" pulumi-lang-yaml=\"`traceFlags`\" pulumi-lang-java=\"`traceFlags`\" pulumi-lang-hcl=\"`trace_flags`\"\u003e`traceFlags`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceState`\" pulumi-lang-dotnet=\"`TraceState`\" pulumi-lang-go=\"`traceState`\" pulumi-lang-python=\"`trace_state`\" pulumi-lang-yaml=\"`traceState`\" pulumi-lang-java=\"`traceState`\" pulumi-lang-hcl=\"`trace_state`\"\u003e`traceState`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`volumetric`\" pulumi-lang-dotnet=\"`Volumetric`\" pulumi-lang-go=\"`volumetric`\" pulumi-lang-python=\"`volumetric`\" pulumi-lang-yaml=\"`volumetric`\" pulumi-lang-java=\"`volumetric`\" pulumi-lang-hcl=\"`volumetric`\"\u003e`volumetric`\u003c/span\u003e."
+                },
+                "versionCreatedAt": {
+                    "type": "string",
+                    "description": "When the current version of the policy was created, as an RFC 3339 timestamp."
+                },
+                "versionCreatedBy": {
+                    "type": "string",
+                    "description": "The user that created the current version of the policy."
+                }
+            },
+            "required": [
+                "body",
+                "name",
+                "type",
+                "versionCreatedAt",
+                "versionCreatedBy"
+            ],
+            "inputProperties": {
+                "body": {
+                    "type": "string",
+                    "description": "The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the policy."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The type of the policy. It can be changed in place. Allowed values: \u003cspan pulumi-lang-nodejs=\"`alwaysSample`\" pulumi-lang-dotnet=\"`AlwaysSample`\" pulumi-lang-go=\"`alwaysSample`\" pulumi-lang-python=\"`always_sample`\" pulumi-lang-yaml=\"`alwaysSample`\" pulumi-lang-java=\"`alwaysSample`\" pulumi-lang-hcl=\"`always_sample`\"\u003e`alwaysSample`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`and`\" pulumi-lang-dotnet=\"`And`\" pulumi-lang-go=\"`and`\" pulumi-lang-python=\"`and`\" pulumi-lang-yaml=\"`and`\" pulumi-lang-java=\"`and`\" pulumi-lang-hcl=\"`and`\"\u003e`and`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`booleanAttribute`\" pulumi-lang-dotnet=\"`BooleanAttribute`\" pulumi-lang-go=\"`booleanAttribute`\" pulumi-lang-python=\"`boolean_attribute`\" pulumi-lang-yaml=\"`booleanAttribute`\" pulumi-lang-java=\"`booleanAttribute`\" pulumi-lang-hcl=\"`boolean_attribute`\"\u003e`booleanAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bytesLimiting`\" pulumi-lang-dotnet=\"`BytesLimiting`\" pulumi-lang-go=\"`bytesLimiting`\" pulumi-lang-python=\"`bytes_limiting`\" pulumi-lang-yaml=\"`bytesLimiting`\" pulumi-lang-java=\"`bytesLimiting`\" pulumi-lang-hcl=\"`bytes_limiting`\"\u003e`bytesLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`composite`\" pulumi-lang-dotnet=\"`Composite`\" pulumi-lang-go=\"`composite`\" pulumi-lang-python=\"`composite`\" pulumi-lang-yaml=\"`composite`\" pulumi-lang-java=\"`composite`\" pulumi-lang-hcl=\"`composite`\"\u003e`composite`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`diversity`\" pulumi-lang-dotnet=\"`Diversity`\" pulumi-lang-go=\"`diversity`\" pulumi-lang-python=\"`diversity`\" pulumi-lang-yaml=\"`diversity`\" pulumi-lang-java=\"`diversity`\" pulumi-lang-hcl=\"`diversity`\"\u003e`diversity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`drop`\" pulumi-lang-dotnet=\"`Drop`\" pulumi-lang-go=\"`drop`\" pulumi-lang-python=\"`drop`\" pulumi-lang-yaml=\"`drop`\" pulumi-lang-java=\"`drop`\" pulumi-lang-hcl=\"`drop`\"\u003e`drop`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\" pulumi-lang-hcl=\"`latency`\"\u003e`latency`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`numericAttribute`\" pulumi-lang-dotnet=\"`NumericAttribute`\" pulumi-lang-go=\"`numericAttribute`\" pulumi-lang-python=\"`numeric_attribute`\" pulumi-lang-yaml=\"`numericAttribute`\" pulumi-lang-java=\"`numericAttribute`\" pulumi-lang-hcl=\"`numeric_attribute`\"\u003e`numericAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ottlCondition`\" pulumi-lang-dotnet=\"`OttlCondition`\" pulumi-lang-go=\"`ottlCondition`\" pulumi-lang-python=\"`ottl_condition`\" pulumi-lang-yaml=\"`ottlCondition`\" pulumi-lang-java=\"`ottlCondition`\" pulumi-lang-hcl=\"`ottl_condition`\"\u003e`ottlCondition`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`probabilistic`\" pulumi-lang-dotnet=\"`Probabilistic`\" pulumi-lang-go=\"`probabilistic`\" pulumi-lang-python=\"`probabilistic`\" pulumi-lang-yaml=\"`probabilistic`\" pulumi-lang-java=\"`probabilistic`\" pulumi-lang-hcl=\"`probabilistic`\"\u003e`probabilistic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`rateLimiting`\" pulumi-lang-dotnet=\"`RateLimiting`\" pulumi-lang-go=\"`rateLimiting`\" pulumi-lang-python=\"`rate_limiting`\" pulumi-lang-yaml=\"`rateLimiting`\" pulumi-lang-java=\"`rateLimiting`\" pulumi-lang-hcl=\"`rate_limiting`\"\u003e`rateLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`spanCount`\" pulumi-lang-dotnet=\"`SpanCount`\" pulumi-lang-go=\"`spanCount`\" pulumi-lang-python=\"`span_count`\" pulumi-lang-yaml=\"`spanCount`\" pulumi-lang-java=\"`spanCount`\" pulumi-lang-hcl=\"`span_count`\"\u003e`spanCount`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`statusCode`\" pulumi-lang-dotnet=\"`StatusCode`\" pulumi-lang-go=\"`statusCode`\" pulumi-lang-python=\"`status_code`\" pulumi-lang-yaml=\"`statusCode`\" pulumi-lang-java=\"`statusCode`\" pulumi-lang-hcl=\"`status_code`\"\u003e`statusCode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`stringAttribute`\" pulumi-lang-dotnet=\"`StringAttribute`\" pulumi-lang-go=\"`stringAttribute`\" pulumi-lang-python=\"`string_attribute`\" pulumi-lang-yaml=\"`stringAttribute`\" pulumi-lang-java=\"`stringAttribute`\" pulumi-lang-hcl=\"`string_attribute`\"\u003e`stringAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceFlags`\" pulumi-lang-dotnet=\"`TraceFlags`\" pulumi-lang-go=\"`traceFlags`\" pulumi-lang-python=\"`trace_flags`\" pulumi-lang-yaml=\"`traceFlags`\" pulumi-lang-java=\"`traceFlags`\" pulumi-lang-hcl=\"`trace_flags`\"\u003e`traceFlags`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceState`\" pulumi-lang-dotnet=\"`TraceState`\" pulumi-lang-go=\"`traceState`\" pulumi-lang-python=\"`trace_state`\" pulumi-lang-yaml=\"`traceState`\" pulumi-lang-java=\"`traceState`\" pulumi-lang-hcl=\"`trace_state`\"\u003e`traceState`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`volumetric`\" pulumi-lang-dotnet=\"`Volumetric`\" pulumi-lang-go=\"`volumetric`\" pulumi-lang-python=\"`volumetric`\" pulumi-lang-yaml=\"`volumetric`\" pulumi-lang-java=\"`volumetric`\" pulumi-lang-hcl=\"`volumetric`\"\u003e`volumetric`\u003c/span\u003e."
+                }
+            },
+            "requiredInputs": [
+                "body",
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AdaptiveTracesPolicy resources.\n",
+                "properties": {
+                    "body": {
+                        "type": "string",
+                        "description": "The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of the policy."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The type of the policy. It can be changed in place. Allowed values: \u003cspan pulumi-lang-nodejs=\"`alwaysSample`\" pulumi-lang-dotnet=\"`AlwaysSample`\" pulumi-lang-go=\"`alwaysSample`\" pulumi-lang-python=\"`always_sample`\" pulumi-lang-yaml=\"`alwaysSample`\" pulumi-lang-java=\"`alwaysSample`\" pulumi-lang-hcl=\"`always_sample`\"\u003e`alwaysSample`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`and`\" pulumi-lang-dotnet=\"`And`\" pulumi-lang-go=\"`and`\" pulumi-lang-python=\"`and`\" pulumi-lang-yaml=\"`and`\" pulumi-lang-java=\"`and`\" pulumi-lang-hcl=\"`and`\"\u003e`and`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`booleanAttribute`\" pulumi-lang-dotnet=\"`BooleanAttribute`\" pulumi-lang-go=\"`booleanAttribute`\" pulumi-lang-python=\"`boolean_attribute`\" pulumi-lang-yaml=\"`booleanAttribute`\" pulumi-lang-java=\"`booleanAttribute`\" pulumi-lang-hcl=\"`boolean_attribute`\"\u003e`booleanAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bytesLimiting`\" pulumi-lang-dotnet=\"`BytesLimiting`\" pulumi-lang-go=\"`bytesLimiting`\" pulumi-lang-python=\"`bytes_limiting`\" pulumi-lang-yaml=\"`bytesLimiting`\" pulumi-lang-java=\"`bytesLimiting`\" pulumi-lang-hcl=\"`bytes_limiting`\"\u003e`bytesLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`composite`\" pulumi-lang-dotnet=\"`Composite`\" pulumi-lang-go=\"`composite`\" pulumi-lang-python=\"`composite`\" pulumi-lang-yaml=\"`composite`\" pulumi-lang-java=\"`composite`\" pulumi-lang-hcl=\"`composite`\"\u003e`composite`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`diversity`\" pulumi-lang-dotnet=\"`Diversity`\" pulumi-lang-go=\"`diversity`\" pulumi-lang-python=\"`diversity`\" pulumi-lang-yaml=\"`diversity`\" pulumi-lang-java=\"`diversity`\" pulumi-lang-hcl=\"`diversity`\"\u003e`diversity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`drop`\" pulumi-lang-dotnet=\"`Drop`\" pulumi-lang-go=\"`drop`\" pulumi-lang-python=\"`drop`\" pulumi-lang-yaml=\"`drop`\" pulumi-lang-java=\"`drop`\" pulumi-lang-hcl=\"`drop`\"\u003e`drop`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`latency`\" pulumi-lang-dotnet=\"`Latency`\" pulumi-lang-go=\"`latency`\" pulumi-lang-python=\"`latency`\" pulumi-lang-yaml=\"`latency`\" pulumi-lang-java=\"`latency`\" pulumi-lang-hcl=\"`latency`\"\u003e`latency`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`numericAttribute`\" pulumi-lang-dotnet=\"`NumericAttribute`\" pulumi-lang-go=\"`numericAttribute`\" pulumi-lang-python=\"`numeric_attribute`\" pulumi-lang-yaml=\"`numericAttribute`\" pulumi-lang-java=\"`numericAttribute`\" pulumi-lang-hcl=\"`numeric_attribute`\"\u003e`numericAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ottlCondition`\" pulumi-lang-dotnet=\"`OttlCondition`\" pulumi-lang-go=\"`ottlCondition`\" pulumi-lang-python=\"`ottl_condition`\" pulumi-lang-yaml=\"`ottlCondition`\" pulumi-lang-java=\"`ottlCondition`\" pulumi-lang-hcl=\"`ottl_condition`\"\u003e`ottlCondition`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`probabilistic`\" pulumi-lang-dotnet=\"`Probabilistic`\" pulumi-lang-go=\"`probabilistic`\" pulumi-lang-python=\"`probabilistic`\" pulumi-lang-yaml=\"`probabilistic`\" pulumi-lang-java=\"`probabilistic`\" pulumi-lang-hcl=\"`probabilistic`\"\u003e`probabilistic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`rateLimiting`\" pulumi-lang-dotnet=\"`RateLimiting`\" pulumi-lang-go=\"`rateLimiting`\" pulumi-lang-python=\"`rate_limiting`\" pulumi-lang-yaml=\"`rateLimiting`\" pulumi-lang-java=\"`rateLimiting`\" pulumi-lang-hcl=\"`rate_limiting`\"\u003e`rateLimiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`spanCount`\" pulumi-lang-dotnet=\"`SpanCount`\" pulumi-lang-go=\"`spanCount`\" pulumi-lang-python=\"`span_count`\" pulumi-lang-yaml=\"`spanCount`\" pulumi-lang-java=\"`spanCount`\" pulumi-lang-hcl=\"`span_count`\"\u003e`spanCount`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`statusCode`\" pulumi-lang-dotnet=\"`StatusCode`\" pulumi-lang-go=\"`statusCode`\" pulumi-lang-python=\"`status_code`\" pulumi-lang-yaml=\"`statusCode`\" pulumi-lang-java=\"`statusCode`\" pulumi-lang-hcl=\"`status_code`\"\u003e`statusCode`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`stringAttribute`\" pulumi-lang-dotnet=\"`StringAttribute`\" pulumi-lang-go=\"`stringAttribute`\" pulumi-lang-python=\"`string_attribute`\" pulumi-lang-yaml=\"`stringAttribute`\" pulumi-lang-java=\"`stringAttribute`\" pulumi-lang-hcl=\"`string_attribute`\"\u003e`stringAttribute`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceFlags`\" pulumi-lang-dotnet=\"`TraceFlags`\" pulumi-lang-go=\"`traceFlags`\" pulumi-lang-python=\"`trace_flags`\" pulumi-lang-yaml=\"`traceFlags`\" pulumi-lang-java=\"`traceFlags`\" pulumi-lang-hcl=\"`trace_flags`\"\u003e`traceFlags`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`traceState`\" pulumi-lang-dotnet=\"`TraceState`\" pulumi-lang-go=\"`traceState`\" pulumi-lang-python=\"`trace_state`\" pulumi-lang-yaml=\"`traceState`\" pulumi-lang-java=\"`traceState`\" pulumi-lang-hcl=\"`trace_state`\"\u003e`traceState`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`volumetric`\" pulumi-lang-dotnet=\"`Volumetric`\" pulumi-lang-go=\"`volumetric`\" pulumi-lang-python=\"`volumetric`\" pulumi-lang-yaml=\"`volumetric`\" pulumi-lang-java=\"`volumetric`\" pulumi-lang-hcl=\"`volumetric`\"\u003e`volumetric`\u003c/span\u003e."
+                    },
+                    "versionCreatedAt": {
+                        "type": "string",
+                        "description": "When the current version of the policy was created, as an RFC 3339 timestamp."
+                    },
+                    "versionCreatedBy": {
+                        "type": "string",
+                        "description": "The user that created the current version of the policy."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "grafana:index/folderOwner:FolderOwner": {
+            "properties": {
+                "folderUid": {
+                    "type": "string",
+                    "description": "UID of the folder to manage."
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "Grafana namespace in which this attachment was created or imported."
+                },
+                "orgId": {
+                    "type": "string",
+                    "description": "The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication."
+                },
+                "teamUid": {
+                    "type": "string",
+                    "description": "UID of an existing team in the folder's organization (use `grafana_team.security.team_uid`, not `.id` or `.team_id`). Before attaching or changing the owner, the provider checks that it can read a team with this UID."
+                }
+            },
+            "required": [
+                "folderUid",
+                "namespace",
+                "orgId",
+                "teamUid"
+            ],
+            "inputProperties": {
+                "folderUid": {
+                    "type": "string",
+                    "description": "UID of the folder to manage."
+                },
+                "orgId": {
+                    "type": "string",
+                    "description": "The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication."
+                },
+                "teamUid": {
+                    "type": "string",
+                    "description": "UID of an existing team in the folder's organization (use `grafana_team.security.team_uid`, not `.id` or `.team_id`). Before attaching or changing the owner, the provider checks that it can read a team with this UID."
+                }
+            },
+            "requiredInputs": [
+                "folderUid",
+                "teamUid"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering FolderOwner resources.\n",
+                "properties": {
+                    "folderUid": {
+                        "type": "string",
+                        "description": "UID of the folder to manage."
+                    },
+                    "namespace": {
+                        "type": "string",
+                        "description": "Grafana namespace in which this attachment was created or imported."
+                    },
+                    "orgId": {
+                        "type": "string",
+                        "description": "The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication."
+                    },
+                    "teamUid": {
+                        "type": "string",
+                        "description": "UID of an existing team in the folder's organization (use `grafana_team.security.team_uid`, not `.id` or `.team_id`). Before attaching or changing the owner, the provider checks that it can read a team with this UID."
                     }
                 },
                 "type": "object"
