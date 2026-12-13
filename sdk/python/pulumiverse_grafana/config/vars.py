@@ -21,6 +21,20 @@ __config__ = pulumi.Config('grafana')
 
 class _ExportableConfig(types.ModuleType):
     @_builtins.property
+    def adaptive_traces_auth(self) -> Optional[str]:
+        """
+        A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        """
+        return __config__.get('adaptiveTracesAuth')
+
+    @_builtins.property
+    def adaptive_traces_url(self) -> Optional[str]:
+        """
+        The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `traces_url`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        """
+        return __config__.get('adaptiveTracesUrl')
+
+    @_builtins.property
     def auth(self) -> Optional[str]:
         """
         API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.

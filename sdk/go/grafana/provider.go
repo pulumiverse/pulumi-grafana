@@ -18,6 +18,10 @@ import (
 type Provider struct {
 	pulumi.ProviderResourceState
 
+	// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+	AdaptiveTracesAuth pulumi.StringPtrOutput `pulumi:"adaptiveTracesAuth"`
+	// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+	AdaptiveTracesUrl pulumi.StringPtrOutput `pulumi:"adaptiveTracesUrl"`
 	// API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
 	Auth pulumi.StringPtrOutput `pulumi:"auth"`
 	// Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
@@ -144,6 +148,9 @@ func NewProvider(ctx *pulumi.Context,
 			args.Url = pulumi.StringPtr(d.(string))
 		}
 	}
+	if args.AdaptiveTracesAuth != nil {
+		args.AdaptiveTracesAuth = pulumi.ToSecret(args.AdaptiveTracesAuth).(pulumi.StringPtrInput)
+	}
 	if args.Auth != nil {
 		args.Auth = pulumi.ToSecret(args.Auth).(pulumi.StringPtrInput)
 	}
@@ -178,6 +185,7 @@ func NewProvider(ctx *pulumi.Context,
 		args.TlsKey = pulumi.ToSecret(args.TlsKey).(pulumi.StringPtrInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"adaptiveTracesAuth",
 		"auth",
 		"cloudAccessPolicyToken",
 		"cloudProviderAccessToken",
@@ -200,6 +208,10 @@ func NewProvider(ctx *pulumi.Context,
 }
 
 type providerArgs struct {
+	// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+	AdaptiveTracesAuth *string `pulumi:"adaptiveTracesAuth"`
+	// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+	AdaptiveTracesUrl *string `pulumi:"adaptiveTracesUrl"`
 	// API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
 	Auth *string `pulumi:"auth"`
 	// Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
@@ -262,6 +274,10 @@ type providerArgs struct {
 
 // The set of arguments for constructing a Provider resource.
 type ProviderArgs struct {
+	// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+	AdaptiveTracesAuth pulumi.StringPtrInput
+	// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+	AdaptiveTracesUrl pulumi.StringPtrInput
 	// API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
 	Auth pulumi.StringPtrInput
 	// Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
@@ -380,6 +396,16 @@ func (o ProviderOutput) ToProviderOutput() ProviderOutput {
 
 func (o ProviderOutput) ToProviderOutputWithContext(ctx context.Context) ProviderOutput {
 	return o
+}
+
+// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+func (o ProviderOutput) AdaptiveTracesAuth() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AdaptiveTracesAuth }).(pulumi.StringPtrOutput)
+}
+
+// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+func (o ProviderOutput) AdaptiveTracesUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AdaptiveTracesUrl }).(pulumi.StringPtrOutput)
 }
 
 // API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.

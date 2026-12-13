@@ -32,6 +32,26 @@ namespace Pulumiverse.Grafana
 
         private static readonly global::Pulumi.Config __config = new global::Pulumi.Config("grafana");
 
+        private static readonly __Value<string?> _adaptiveTracesAuth = new __Value<string?>(() => __config.Get("adaptiveTracesAuth"));
+        /// <summary>
+        /// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        /// </summary>
+        public static string? AdaptiveTracesAuth
+        {
+            get => _adaptiveTracesAuth.Get();
+            set => _adaptiveTracesAuth.Set(value);
+        }
+
+        private static readonly __Value<string?> _adaptiveTracesUrl = new __Value<string?>(() => __config.Get("adaptiveTracesUrl"));
+        /// <summary>
+        /// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `TracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        /// </summary>
+        public static string? AdaptiveTracesUrl
+        {
+            get => _adaptiveTracesUrl.Get();
+            set => _adaptiveTracesUrl.Set(value);
+        }
+
         private static readonly __Value<string?> _auth = new __Value<string?>(() => __config.Get("auth") ?? Utilities.GetEnv("GRAFANA_AUTH"));
         /// <summary>
         /// API token, basic auth in the `username:password` format or `Anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.

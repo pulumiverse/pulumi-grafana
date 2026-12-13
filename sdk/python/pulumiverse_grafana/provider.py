@@ -19,6 +19,8 @@ __all__ = ['ProviderArgs', 'Provider']
 @pulumi.input_type
 class ProviderArgs:
     def __init__(__self__, *,
+                 adaptive_traces_auth: pulumi.Input[Optional[_builtins.str]] = None,
+                 adaptive_traces_url: pulumi.Input[Optional[_builtins.str]] = None,
                  auth: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -51,6 +53,8 @@ class ProviderArgs:
         """
         The set of arguments for constructing a Provider resource.
 
+        :param pulumi.Input[_builtins.str] adaptive_traces_auth: A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        :param pulumi.Input[_builtins.str] adaptive_traces_url: The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `traces_url`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
         :param pulumi.Input[_builtins.str] auth: API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
         :param pulumi.Input[_builtins.str] ca_cert: Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
         :param pulumi.Input[_builtins.str] cloud_access_policy_token: Access Policy Token for Grafana Cloud. May alternatively be set via the `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` environment variable.
@@ -81,6 +85,10 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.str] tls_key: Client TLS key (file path or literal value) to use to authenticate to Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_TLS_KEY` environment variable.
         :param pulumi.Input[_builtins.str] url: The root URL of a Grafana server. May alternatively be set via the `GRAFANA_URL` environment variable.
         """
+        if adaptive_traces_auth is not None:
+            pulumi.set(__self__, "adaptive_traces_auth", adaptive_traces_auth)
+        if adaptive_traces_url is not None:
+            pulumi.set(__self__, "adaptive_traces_url", adaptive_traces_url)
         if auth is None:
             auth = _utilities.get_env('GRAFANA_AUTH')
         if auth is not None:
@@ -169,6 +177,30 @@ class ProviderArgs:
             url = _utilities.get_env('GRAFANA_URL')
         if url is not None:
             pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveTracesAuth")
+    def adaptive_traces_auth(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        """
+        return pulumi.get(self, "adaptive_traces_auth")
+
+    @adaptive_traces_auth.setter
+    def adaptive_traces_auth(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "adaptive_traces_auth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveTracesUrl")
+    def adaptive_traces_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `traces_url`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        """
+        return pulumi.get(self, "adaptive_traces_url")
+
+    @adaptive_traces_url.setter
+    def adaptive_traces_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "adaptive_traces_url", value)
 
     @_builtins.property
     @pulumi.getter
@@ -525,6 +557,8 @@ class Provider(pulumi.ProviderResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 adaptive_traces_auth: pulumi.Input[Optional[_builtins.str]] = None,
+                 adaptive_traces_url: pulumi.Input[Optional[_builtins.str]] = None,
                  auth: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -564,6 +598,8 @@ class Provider(pulumi.ProviderResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] adaptive_traces_auth: A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        :param pulumi.Input[_builtins.str] adaptive_traces_url: The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `traces_url`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
         :param pulumi.Input[_builtins.str] auth: API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
         :param pulumi.Input[_builtins.str] ca_cert: Certificate CA bundle (file path or literal value) to use to verify the certificates of Grafana and Grafana IRM. May alternatively be set via the `GRAFANA_CA_CERT` environment variable.
         :param pulumi.Input[_builtins.str] cloud_access_policy_token: Access Policy Token for Grafana Cloud. May alternatively be set via the `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` environment variable.
@@ -622,6 +658,8 @@ class Provider(pulumi.ProviderResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 adaptive_traces_auth: pulumi.Input[Optional[_builtins.str]] = None,
+                 adaptive_traces_url: pulumi.Input[Optional[_builtins.str]] = None,
                  auth: pulumi.Input[Optional[_builtins.str]] = None,
                  ca_cert: pulumi.Input[Optional[_builtins.str]] = None,
                  cloud_access_policy_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -660,6 +698,8 @@ class Provider(pulumi.ProviderResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProviderArgs.__new__(ProviderArgs)
 
+            __props__.__dict__["adaptive_traces_auth"] = None if adaptive_traces_auth is None else pulumi.Output.secret(adaptive_traces_auth)
+            __props__.__dict__["adaptive_traces_url"] = adaptive_traces_url
             if auth is None:
                 auth = _utilities.get_env('GRAFANA_AUTH')
             __props__.__dict__["auth"] = None if auth is None else pulumi.Output.secret(auth)
@@ -719,13 +759,29 @@ class Provider(pulumi.ProviderResource):
             if url is None:
                 url = _utilities.get_env('GRAFANA_URL')
             __props__.__dict__["url"] = url
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["auth", "cloudAccessPolicyToken", "cloudProviderAccessToken", "connectionsApiAccessToken", "fleetManagementAuth", "frontendO11yApiAccessToken", "k6AccessToken", "oncallAccessToken", "smAccessToken", "tlsKey"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["adaptiveTracesAuth", "auth", "cloudAccessPolicyToken", "cloudProviderAccessToken", "connectionsApiAccessToken", "fleetManagementAuth", "frontendO11yApiAccessToken", "k6AccessToken", "oncallAccessToken", "smAccessToken", "tlsKey"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Provider, __self__).__init__(
             'grafana',
             resource_name,
             __props__,
             opts)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveTracesAuth")
+    def adaptive_traces_auth(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        """
+        return pulumi.get(self, "adaptive_traces_auth")
+
+    @_builtins.property
+    @pulumi.getter(name="adaptiveTracesUrl")
+    def adaptive_traces_url(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `traces_url`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        """
+        return pulumi.get(self, "adaptive_traces_url")
 
     @_builtins.property
     @pulumi.getter

@@ -20,6 +20,18 @@ namespace Pulumiverse.Grafana
     public partial class Provider : global::Pulumi.ProviderResource
     {
         /// <summary>
+        /// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        /// </summary>
+        [Output("adaptiveTracesAuth")]
+        public Output<string?> AdaptiveTracesAuth { get; private set; } = null!;
+
+        /// <summary>
+        /// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `TracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        /// </summary>
+        [Output("adaptiveTracesUrl")]
+        public Output<string?> AdaptiveTracesUrl { get; private set; } = null!;
+
+        /// <summary>
         /// API token, basic auth in the `username:password` format or `Anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
         /// </summary>
         [Output("auth")]
@@ -166,6 +178,7 @@ namespace Pulumiverse.Grafana
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
                 AdditionalSecretOutputs =
                 {
+                    "adaptiveTracesAuth",
                     "auth",
                     "cloudAccessPolicyToken",
                     "cloudProviderAccessToken",
@@ -193,6 +206,28 @@ namespace Pulumiverse.Grafana
 
     public sealed class ProviderArgs : global::Pulumi.ResourceArgs
     {
+        [Input("adaptiveTracesAuth")]
+        private Input<string>? _adaptiveTracesAuth;
+
+        /// <summary>
+        /// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+        /// </summary>
+        public Input<string>? AdaptiveTracesAuth
+        {
+            get => _adaptiveTracesAuth;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _adaptiveTracesAuth = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `TracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+        /// </summary>
+        [Input("adaptiveTracesUrl")]
+        public Input<string>? AdaptiveTracesUrl { get; set; }
+
         [Input("auth")]
         private Input<string>? _auth;
 

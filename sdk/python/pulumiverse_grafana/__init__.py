@@ -6,6 +6,8 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .adaptive_traces_policy import *
+from .folder_owner import *
 from .provider import *
 
 # Make subpackages available:
@@ -774,6 +776,22 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.incident",
   "classes": {
    "grafana:incident/severity:Severity": "Severity"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "index/adaptiveTracesPolicy",
+  "fqn": "pulumiverse_grafana",
+  "classes": {
+   "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy": "AdaptiveTracesPolicy"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "index/folderOwner",
+  "fqn": "pulumiverse_grafana",
+  "classes": {
+   "grafana:index/folderOwner:FolderOwner": "FolderOwner"
   }
  },
  {
