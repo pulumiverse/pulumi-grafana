@@ -12,10 +12,147 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Alerting rule groups.
+//
+// * Official documentation
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#alert-rules)
+//
+// This resource requires Grafana 9.1.0 or later.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			ruleFolder, err := oss.NewFolder(ctx, "rule_folder", &oss.FolderArgs{
+//				Title: pulumi.String("My Alert Rule Folder"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"hide":          false,
+//				"intervalMs":    1000,
+//				"maxDataPoints": 43200,
+//				"refId":         "A",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = alerting.NewRuleGroup(ctx, "my_alert_rule", &alerting.RuleGroupArgs{
+//				Rules: alerting.RuleGroupRuleArray{
+//					&alerting.RuleGroupRuleArgs{
+//						Datas: alerting.RuleGroupRuleDataArray{
+//							&alerting.RuleGroupRuleDataArgs{
+//								RelativeTimeRange: &alerting.RuleGroupRuleDataRelativeTimeRangeArgs{
+//									From: pulumi.Int(600),
+//									To:   pulumi.Int(0),
+//								},
+//								RefId:         pulumi.String("A"),
+//								QueryType:     pulumi.String(""),
+//								DatasourceUid: pulumi.String("PD8C576611E62080A"),
+//								Model:         pulumi.String(json0),
+//							},
+//							&alerting.RuleGroupRuleDataArgs{
+//								RelativeTimeRange: &alerting.RuleGroupRuleDataRelativeTimeRangeArgs{
+//									From: pulumi.Int(0),
+//									To:   pulumi.Int(0),
+//								},
+//								RefId:         pulumi.String("B"),
+//								QueryType:     pulumi.String(""),
+//								DatasourceUid: pulumi.String("-100"),
+//								Model: pulumi.String(`{
+//	    \"conditions\": [
+//	        {
+//	        \"evaluator\": {
+//	            \"params\": [
+//	            3
+//	            ],
+//	            \"type\": \"gt\"
+//	        },
+//	        \"operator\": {
+//	            \"type\": \"and\"
+//	        },
+//	        \"query\": {
+//	            \"params\": [
+//	            \"A\"
+//	            ]
+//	        },
+//	        \"reducer\": {
+//	            \"params\": [],
+//	            \"type\": \"last\"
+//	        },
+//	        \"type\": \"query\"
+//	        }
+//	    ],
+//	    \"datasource\": {
+//	        \"type\": \"__expr__\",
+//	        \"uid\": \"-100\"
+//	    },
+//	    \"hide\": false,
+//	    \"intervalMs\": 1000,
+//	    \"maxDataPoints\": 43200,
+//	    \"refId\": \"B\",
+//	    \"type\": \"classic_conditions\"
+//	}
+//
+// `),
+//
+//							},
+//						},
+//						Name:         pulumi.String("My Alert Rule 1"),
+//						For:          pulumi.String("2m"),
+//						Condition:    pulumi.String("B"),
+//						NoDataState:  pulumi.String("NoData"),
+//						ExecErrState: pulumi.String("Alerting"),
+//						Annotations: pulumi.StringMap{
+//							"a": pulumi.String("b"),
+//							"c": pulumi.String("d"),
+//						},
+//						Labels: pulumi.StringMap{
+//							"e": pulumi.String("f"),
+//							"g": pulumi.String("h"),
+//						},
+//						IsPaused: pulumi.Bool(false),
+//					},
+//				},
+//				Name:            pulumi.String("My Rule Group"),
+//				FolderUid:       ruleFolder.Uid,
+//				IntervalSeconds: pulumi.Int(240),
+//				OrgId:           pulumi.String("1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_rule_group.name "{{ folderUID }}:{{ title }}"
+// terraform import grafana_rule_group.name "{{ orgID }}:{{ folderUID }}:{{ title }}"
+// ```
 type RuleGroup struct {
 	pulumi.CustomResourceState
 
-	// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+	// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance pulumi.BoolPtrOutput `pulumi:"disableProvenance"`
 	// The UID of the folder that the group belongs to.
 	FolderUid pulumi.StringOutput `pulumi:"folderUid"`
@@ -45,12 +182,6 @@ func NewRuleGroup(ctx *pulumi.Context,
 	if args.Rules == nil {
 		return nil, errors.New("invalid value for required argument 'Rules'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/ruleGroup:RuleGroup"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource RuleGroup
 	err := ctx.RegisterResource("grafana:alerting/ruleGroup:RuleGroup", name, args, &resource, opts...)
@@ -74,7 +205,7 @@ func GetRuleGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RuleGroup resources.
 type ruleGroupState struct {
-	// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+	// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The UID of the folder that the group belongs to.
 	FolderUid *string `pulumi:"folderUid"`
@@ -89,7 +220,7 @@ type ruleGroupState struct {
 }
 
 type RuleGroupState struct {
-	// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+	// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance pulumi.BoolPtrInput
 	// The UID of the folder that the group belongs to.
 	FolderUid pulumi.StringPtrInput
@@ -114,7 +245,7 @@ func RuleGroupExists(ctx *pulumi.Context,
 }
 
 type ruleGroupArgs struct {
-	// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+	// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
 	// The UID of the folder that the group belongs to.
 	FolderUid string `pulumi:"folderUid"`
@@ -130,7 +261,7 @@ type ruleGroupArgs struct {
 
 // The set of arguments for constructing a RuleGroup resource.
 type RuleGroupArgs struct {
-	// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+	// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 	DisableProvenance pulumi.BoolPtrInput
 	// The UID of the folder that the group belongs to.
 	FolderUid pulumi.StringInput
@@ -231,7 +362,7 @@ func (o RuleGroupOutput) ToRuleGroupOutputWithContext(ctx context.Context) RuleG
 	return o
 }
 
-// Allow modifying the rule group from other sources than Terraform or the Grafana API.
+// Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
 func (o RuleGroupOutput) DisableProvenance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *RuleGroup) pulumi.BoolPtrOutput { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }

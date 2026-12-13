@@ -12,6 +12,73 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a single permission item for a service account. Conflicts with the "oss.ServiceAccountPermission" resource which manages the entire set of permissions for a service account.
+// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			test, err := oss.NewServiceAccount(ctx, "test", &oss.ServiceAccountArgs{
+//				Name:       pulumi.String("terraform-sa"),
+//				Role:       pulumi.String("Editor"),
+//				IsDisabled: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			team, err := oss.NewTeam(ctx, "team", &oss.TeamArgs{
+//				Name: pulumi.String("Team Name"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			user, err := oss.NewUser(ctx, "user", &oss.UserArgs{
+//				Email:    pulumi.String("user.name@example.com"),
+//				Login:    pulumi.String("user.name"),
+//				Password: pulumi.String("my-password"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewServiceAccountPermissionItem(ctx, "on_team", &oss.ServiceAccountPermissionItemArgs{
+//				ServiceAccountId: test.ID(),
+//				Team:             team.ID(),
+//				Permission:       pulumi.String("Admin"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewServiceAccountPermissionItem(ctx, "on_user", &oss.ServiceAccountPermissionItemArgs{
+//				ServiceAccountId: test.ID(),
+//				User:             user.ID(),
+//				Permission:       pulumi.String("Admin"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_service_account_permission_item.name "{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// terraform import grafana_service_account_permission_item.name "{{ orgID }}:{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// ```
 type ServiceAccountPermissionItem struct {
 	pulumi.CustomResourceState
 
@@ -40,12 +107,6 @@ func NewServiceAccountPermissionItem(ctx *pulumi.Context,
 	if args.ServiceAccountId == nil {
 		return nil, errors.New("invalid value for required argument 'ServiceAccountId'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/serviceAccountPermissionItem:ServiceAccountPermissionItem"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ServiceAccountPermissionItem
 	err := ctx.RegisterResource("grafana:oss/serviceAccountPermissionItem:ServiceAccountPermissionItem", name, args, &resource, opts...)

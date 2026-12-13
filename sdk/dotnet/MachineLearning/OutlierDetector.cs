@@ -10,6 +10,93 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.MachineLearning
 {
+    /// <summary>
+    /// An outlier detector monitors the results of a query and reports when its values are outside normal bands.
+    /// 
+    /// The normal band is configured by choice of algorithm, its sensitivity and other configuration.
+    /// 
+    /// Visit https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for more details.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### DBSCAN Outlier Detector
+    /// 
+    /// This outlier detector uses the DBSCAN algorithm to detect outliers.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myDbscanOutlierDetector = new Grafana.MachineLearning.OutlierDetector("my_dbscan_outlier_detector", new()
+    ///     {
+    ///         Algorithm = new Grafana.MachineLearning.Inputs.OutlierDetectorAlgorithmArgs
+    ///         {
+    ///             Config = new Grafana.MachineLearning.Inputs.OutlierDetectorAlgorithmConfigArgs
+    ///             {
+    ///                 Epsilon = 1.0,
+    ///             },
+    ///             Name = "dbscan",
+    ///             Sensitivity = 0.5,
+    ///         },
+    ///         Name = "My DBSCAN outlier detector",
+    ///         Description = "My DBSCAN Outlier Detector",
+    ///         Metric = "tf_test_dbscan_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = "AbCd12345",
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///         Interval = 300,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### MAD Outlier Detector
+    /// 
+    /// This outlier detector uses the Median Absolute Deviation (MAD) algorithm to detect outliers.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myMadOutlierDetector = new Grafana.MachineLearning.OutlierDetector("my_mad_outlier_detector", new()
+    ///     {
+    ///         Algorithm = new Grafana.MachineLearning.Inputs.OutlierDetectorAlgorithmArgs
+    ///         {
+    ///             Name = "mad",
+    ///             Sensitivity = 0.7,
+    ///         },
+    ///         Name = "My MAD outlier detector",
+    ///         Description = "My MAD Outlier Detector",
+    ///         Metric = "tf_test_mad_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = "AbCd12345",
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///         Interval = 300,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_machine_learning_outlier_detector.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:machineLearning/outlierDetector:OutlierDetector")]
     public partial class OutlierDetector : global::Pulumi.CustomResource
     {

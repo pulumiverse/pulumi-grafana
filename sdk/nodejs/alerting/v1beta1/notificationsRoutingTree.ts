@@ -6,6 +6,61 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages the Grafana notification routing tree using the Grafana Alerting Notifications API.
+ *
+ * The routing tree determines which contact point an alert is routed to, based on its labels.
+ *
+ * Requires Grafana 13.1+ with the `alertingMultiplePolicies` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/) enabled.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/create-notification-policy/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.alerting.v1beta1.NotificationsRoutingTree("example", {
+ *     metadata: {
+ *         uid: "my-routing-tree",
+ *     },
+ *     spec: {
+ *         defaults: {
+ *             receiver: "empty",
+ *             groupBies: [
+ *                 "grafana_folder",
+ *                 "alertname",
+ *             ],
+ *             groupWait: "30s",
+ *             groupInterval: "5m",
+ *             repeatInterval: "4h",
+ *         },
+ *         routes: [{
+ *             routes: [{
+ *                 receiver: "empty",
+ *                 "continue": true,
+ *                 matchers: [{
+ *                     type: "=~",
+ *                     label: "team",
+ *                     value: "backend|platform",
+ *                 }],
+ *             }],
+ *             receiver: "empty",
+ *             "continue": false,
+ *             matchers: [{
+ *                 type: "=",
+ *                 label: "severity",
+ *                 value: "critical",
+ *             }],
+ *             muteTimeIntervals: [],
+ *             groupBies: ["alertname"],
+ *         }],
+ *         disableProvenance: false,
+ *     },
+ * });
+ * ```
+ */
 export class NotificationsRoutingTree extends pulumi.CustomResource {
     /**
      * Get an existing NotificationsRoutingTree resource's state with the given name, ID, and optional extra

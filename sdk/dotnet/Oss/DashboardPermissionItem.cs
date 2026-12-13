@@ -10,6 +10,72 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// Manages a single permission item for a dashboard. Conflicts with the "grafana.oss.DashboardPermission" resource which manages the entire set of permissions for a dashboard.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var team = new Grafana.Oss.Team("team", new()
+    ///     {
+    ///         Name = "Team Name",
+    ///     });
+    /// 
+    ///     var user = new Grafana.Oss.User("user", new()
+    ///     {
+    ///         Email = "user.name@example.com",
+    ///         Password = "my-password",
+    ///         Login = "user.name",
+    ///     });
+    /// 
+    ///     var dashboard = new Grafana.Oss.Dashboard("dashboard", new()
+    ///     {
+    ///         ConfigJson = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["title"] = "My Dashboard",
+    ///             ["uid"] = "my-dashboard-uid",
+    ///         }),
+    ///     });
+    /// 
+    ///     var role = new Grafana.Oss.DashboardPermissionItem("role", new()
+    ///     {
+    ///         DashboardUid = dashboard.Uid,
+    ///         Role = "Viewer",
+    ///         Permission = "View",
+    ///     });
+    /// 
+    ///     var userDashboardPermissionItem = new Grafana.Oss.DashboardPermissionItem("user", new()
+    ///     {
+    ///         DashboardUid = dashboard.Uid,
+    ///         User = user.Id,
+    ///         Permission = "Admin",
+    ///     });
+    /// 
+    ///     var teamDashboardPermissionItem = new Grafana.Oss.DashboardPermissionItem("team", new()
+    ///     {
+    ///         DashboardUid = dashboard.Uid,
+    ///         Team = team.Id,
+    ///         Permission = "Edit",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_dashboard_permission_item.name "{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+    /// terraform import grafana_dashboard_permission_item.name "{{ orgID }}:{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/dashboardPermissionItem:DashboardPermissionItem")]
     public partial class DashboardPermissionItem : global::Pulumi.CustomResource
     {
@@ -73,10 +139,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/dashboardPermissionItem:DashboardPermissionItem" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

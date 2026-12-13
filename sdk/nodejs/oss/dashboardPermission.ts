@@ -6,6 +6,53 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages the entire set of permissions for a dashboard. Permissions that aren't specified when applying this resource will be removed.
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_permissions/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const team = new grafana.oss.Team("team", {name: "Team Name"});
+ * const user = new grafana.oss.User("user", {
+ *     email: "user.name@example.com",
+ *     password: "my-password",
+ *     login: "user.name",
+ * });
+ * const metrics = new grafana.oss.Dashboard("metrics", {configJson: JSON.stringify({
+ *     title: "My Dashboard",
+ *     uid: "my-dashboard-uid",
+ * })});
+ * const collectionPermission = new grafana.oss.DashboardPermission("collectionPermission", {
+ *     permissions: [
+ *         {
+ *             role: "Editor",
+ *             permission: "Edit",
+ *         },
+ *         {
+ *             teamId: team.id,
+ *             permission: "View",
+ *         },
+ *         {
+ *             userId: user.id,
+ *             permission: "Admin",
+ *         },
+ *     ],
+ *     dashboardUid: metrics.uid,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_dashboard_permission.name "{{ dashboardUID }}"
+ * terraform import grafana_dashboard_permission.name "{{ orgID }}:{{ dashboardUID }}"
+ * ```
+ */
 export class DashboardPermission extends pulumi.CustomResource {
     /**
      * Get an existing DashboardPermission resource's state with the given name, ID, and optional extra
@@ -84,8 +131,6 @@ export class DashboardPermission extends pulumi.CustomResource {
             resourceInputs["permissions"] = args?.permissions;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/dashboardPermission:DashboardPermission" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(DashboardPermission.__pulumiType, name, resourceInputs, opts);
     }
 }

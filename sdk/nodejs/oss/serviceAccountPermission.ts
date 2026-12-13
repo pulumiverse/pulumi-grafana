@@ -6,6 +6,52 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
+ *
+ * **Note:** This resource is available from Grafana 9.2.4 onwards.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.ServiceAccount("test", {
+ *     name: "sa-terraform-test",
+ *     role: "Editor",
+ *     isDisabled: false,
+ * });
+ * const testTeam = new grafana.oss.Team("test_team", {name: "tf_test_team"});
+ * const testUser = new grafana.oss.User("test_user", {
+ *     email: "tf_user@test.com",
+ *     login: "tf_user@test.com",
+ *     password: "password",
+ * });
+ * const testPermissions = new grafana.oss.ServiceAccountPermission("test_permissions", {
+ *     permissions: [
+ *         {
+ *             userId: testUser.id,
+ *             permission: "Edit",
+ *         },
+ *         {
+ *             teamId: testTeam.id,
+ *             permission: "Admin",
+ *         },
+ *     ],
+ *     serviceAccountId: test.id,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_service_account_permission.name "{{ serviceAccountID }}"
+ * terraform import grafana_service_account_permission.name "{{ orgID }}:{{ serviceAccountID }}"
+ * ```
+ */
 export class ServiceAccountPermission extends pulumi.CustomResource {
     /**
      * Get an existing ServiceAccountPermission resource's state with the given name, ID, and optional extra
@@ -84,8 +130,6 @@ export class ServiceAccountPermission extends pulumi.CustomResource {
             resourceInputs["serviceAccountId"] = args?.serviceAccountId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/serviceAccountPermission:ServiceAccountPermission" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(ServiceAccountPermission.__pulumiType, name, resourceInputs, opts);
     }
 }

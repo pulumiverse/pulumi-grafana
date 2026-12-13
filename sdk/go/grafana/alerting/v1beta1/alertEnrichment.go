@@ -11,6 +11,171 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages [Grafana Cloud Alert Enrichment](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/configure-notifications/alert-enrichment/).
+//
+// Alert enrichment is generally available.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"datasource": map[string]string{
+//					"type": "prometheus",
+//					"uid":  "prometheus-uid-456",
+//				},
+//				"expr":          "rate(http_requests_total[5m])",
+//				"refId":         "A",
+//				"intervalMs":    1000,
+//				"maxDataPoints": 43200,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = alerting.NewAlertEnrichment(ctx, "enrichment", &alerting.AlertEnrichmentArgs{
+//				Metadata: &v1beta1.AlertEnrichmentMetadataArgs{
+//					Uid: pulumi.String("test_enrichment"),
+//				},
+//				Spec: &v1beta1.AlertEnrichmentSpecArgs{
+//					Steps: v1beta1.AlertEnrichmentSpecStepArray{
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							Assign: &v1beta1.AlertEnrichmentSpecStepAssignArgs{
+//								Timeout: pulumi.String("30s"),
+//								Annotations: pulumi.StringMap{
+//									"priority":    pulumi.String("high"),
+//									"runbook_url": pulumi.String("https://runbooks.grafana.com/alert-handling"),
+//								},
+//							},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							External: &v1beta1.AlertEnrichmentSpecStepExternalArgs{
+//								Url: pulumi.String("https://some-api.grafana.com/alert-enrichment"),
+//							},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							DataSource: &v1beta1.AlertEnrichmentSpecStepDataSourceArgs{
+//								LogsQuery: &v1beta1.AlertEnrichmentSpecStepDataSourceLogsQueryArgs{
+//									DataSourceType: pulumi.String("loki"),
+//									DataSourceUid:  pulumi.String("loki-uid-123"),
+//									Expr:           pulumi.String("{job=\"my-app\"} |= \"error\""),
+//									MaxLines:       pulumi.Int(5),
+//								},
+//								Timeout: pulumi.String("30s"),
+//							},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							DataSource: &v1beta1.AlertEnrichmentSpecStepDataSourceArgs{
+//								RawQuery: &v1beta1.AlertEnrichmentSpecStepDataSourceRawQueryArgs{
+//									RefId:   pulumi.String("A"),
+//									Request: pulumi.String(json0),
+//								},
+//								Timeout: pulumi.String("30s"),
+//							},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							Sift: &v1beta1.AlertEnrichmentSpecStepSiftArgs{},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							Explain: &v1beta1.AlertEnrichmentSpecStepExplainArgs{
+//								Annotation: pulumi.String("ai_explanation"),
+//							},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							AssistantInvestigations: &v1beta1.AlertEnrichmentSpecStepAssistantInvestigationsArgs{},
+//						},
+//						&v1beta1.AlertEnrichmentSpecStepArgs{
+//							Conditional: &v1beta1.AlertEnrichmentSpecStepConditionalArgs{
+//								If: &v1beta1.AlertEnrichmentSpecStepConditionalIfArgs{
+//									LabelMatchers: v1beta1.AlertEnrichmentSpecStepConditionalIfLabelMatcherArray{
+//										&v1beta1.AlertEnrichmentSpecStepConditionalIfLabelMatcherArgs{
+//											Type:  pulumi.String("="),
+//											Name:  pulumi.String("severity"),
+//											Value: pulumi.String("critical"),
+//										},
+//									},
+//								},
+//								Then: &v1beta1.AlertEnrichmentSpecStepConditionalThenArgs{
+//									Steps: v1beta1.AlertEnrichmentSpecStepConditionalThenStepArray{
+//										&v1beta1.AlertEnrichmentSpecStepConditionalThenStepArgs{
+//											Assign: &v1beta1.AlertEnrichmentSpecStepConditionalThenStepAssignArgs{
+//												Annotations: pulumi.StringMap{
+//													"escalation_level": pulumi.String("immediate"),
+//												},
+//											},
+//										},
+//										&v1beta1.AlertEnrichmentSpecStepConditionalThenStepArgs{
+//											External: &v1beta1.AlertEnrichmentSpecStepConditionalThenStepExternalArgs{
+//												Url: pulumi.String("https://irm.grafana.com/create-incident"),
+//											},
+//										},
+//									},
+//								},
+//								Else: &v1beta1.AlertEnrichmentSpecStepConditionalElseArgs{
+//									Steps: v1beta1.AlertEnrichmentSpecStepConditionalElseStepArray{
+//										&v1beta1.AlertEnrichmentSpecStepConditionalElseStepArgs{
+//											Assign: &v1beta1.AlertEnrichmentSpecStepConditionalElseStepAssignArgs{
+//												Annotations: pulumi.StringMap{
+//													"escalation_level": pulumi.String("standard"),
+//												},
+//											},
+//										},
+//									},
+//								},
+//							},
+//						},
+//					},
+//					Title:       pulumi.String("Comprehensive alert enrichment"),
+//					Description: pulumi.String("Demonstrates many enrichment steps and configurations"),
+//					AlertRuleUids: pulumi.StringArray{
+//						pulumi.String("alert-rule-1"),
+//						pulumi.String("alert-rule-2"),
+//					},
+//					Receivers: pulumi.StringArray{
+//						pulumi.String("webhook"),
+//						pulumi.String("slack-critical"),
+//					},
+//					LabelMatchers: v1beta1.AlertEnrichmentSpecLabelMatcherArray{
+//						&v1beta1.AlertEnrichmentSpecLabelMatcherArgs{
+//							Type:  pulumi.String("="),
+//							Name:  pulumi.String("severity"),
+//							Value: pulumi.String("critical"),
+//						},
+//						&v1beta1.AlertEnrichmentSpecLabelMatcherArgs{
+//							Type:  pulumi.String("=~"),
+//							Name:  pulumi.String("team"),
+//							Value: pulumi.String("alerting|alerting-team"),
+//						},
+//					},
+//					AnnotationMatchers: v1beta1.AlertEnrichmentSpecAnnotationMatcherArray{
+//						&v1beta1.AlertEnrichmentSpecAnnotationMatcherArgs{
+//							Type:  pulumi.String("!="),
+//							Name:  pulumi.String("runbook_url"),
+//							Value: pulumi.String(""),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type AlertEnrichment struct {
 	pulumi.CustomResourceState
 
@@ -29,12 +194,6 @@ func NewAlertEnrichment(ctx *pulumi.Context,
 		args = &AlertEnrichmentArgs{}
 	}
 
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:alerting/alertEnrichment:AlertEnrichment"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource AlertEnrichment
 	err := ctx.RegisterResource("grafana:alerting/v1beta1/alertEnrichment:AlertEnrichment", name, args, &resource, opts...)

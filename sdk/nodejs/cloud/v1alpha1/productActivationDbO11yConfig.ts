@@ -6,6 +6,38 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana Database Observability configurations using the Grafana APIs.
+ *
+ * This resource allows you to enable or disable database observability features.
+ *
+ * **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.cloud.v1alpha1.ProductActivationDbO11yConfig("example", {
+ *     metadata: {
+ *         uid: "global",
+ *     },
+ *     spec: {
+ *         enabled: true,
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * !/bin/bash
+ * Import an existing database observability config by its UID
+ *
+ * ```sh
+ * $ pulumi import grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig example my-db-o11y-config
+ * ```
+ */
 export class ProductActivationDbO11yConfig extends pulumi.CustomResource {
     /**
      * Get an existing ProductActivationDbO11yConfig resource's state with the given name, ID, and optional extra

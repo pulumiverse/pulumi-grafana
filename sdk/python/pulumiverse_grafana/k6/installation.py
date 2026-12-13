@@ -244,7 +244,56 @@ class Installation(pulumi.CustomResource):
                  stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Installation resource with the given unique name, props, and options.
+        Sets up the k6 App on a Grafana Cloud instance and generates a token.
+        Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install k6.
+        This resource cannot be imported but it can be used on an existing k6 App installation without issues.
+
+        **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/k6/)
+
+        The provider's `cloud_access_policy_token` needs the following scopes to manage the resources in the example below:
+
+        * stacks:read
+        * stacks:write
+        * stacks:delete
+        * stack-service-accounts:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
+        cloud_access_policy_token = config.require_object("cloudAccessPolicyToken")
+        stack_slug = config.require_object("stackSlug")
+        cloud_region = config.get("cloudRegion")
+        if cloud_region is None:
+            cloud_region = "us"
+        k6_stack = grafana.cloud.Stack("k6_stack",
+            name=stack_slug,
+            slug=stack_slug,
+            region_slug=cloud_region)
+        # Step 2: Create a Service Account and a token to install the k6 App
+        k6_sa = grafana.cloud.StackServiceAccount("k6_sa",
+            stack_slug=stack_slug,
+            name=f"{stack_slug}-k6-app",
+            role="Admin",
+            is_disabled=False)
+        k6_sa_token = grafana.cloud.StackServiceAccountToken("k6_sa_token",
+            stack_slug=stack_slug,
+            name=f"{stack_slug}-k6-app-token",
+            service_account_id=k6_sa.id)
+        # Step 3: Install the k6 App on the stack
+        k6_installation = grafana.k6.Installation("k6_installation",
+            stack_id=k6_stack.id,
+            grafana_sa_token=k6_sa_token.key,
+            grafana_user="admin")
+        my_k6_project = grafana.k6.Project("my_k6_project", name="k6 Project created with TF")
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -261,7 +310,56 @@ class Installation(pulumi.CustomResource):
                  args: InstallationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Installation resource with the given unique name, props, and options.
+        Sets up the k6 App on a Grafana Cloud instance and generates a token.
+        Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install k6.
+        This resource cannot be imported but it can be used on an existing k6 App installation without issues.
+
+        **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/k6/)
+
+        The provider's `cloud_access_policy_token` needs the following scopes to manage the resources in the example below:
+
+        * stacks:read
+        * stacks:write
+        * stacks:delete
+        * stack-service-accounts:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
+        cloud_access_policy_token = config.require_object("cloudAccessPolicyToken")
+        stack_slug = config.require_object("stackSlug")
+        cloud_region = config.get("cloudRegion")
+        if cloud_region is None:
+            cloud_region = "us"
+        k6_stack = grafana.cloud.Stack("k6_stack",
+            name=stack_slug,
+            slug=stack_slug,
+            region_slug=cloud_region)
+        # Step 2: Create a Service Account and a token to install the k6 App
+        k6_sa = grafana.cloud.StackServiceAccount("k6_sa",
+            stack_slug=stack_slug,
+            name=f"{stack_slug}-k6-app",
+            role="Admin",
+            is_disabled=False)
+        k6_sa_token = grafana.cloud.StackServiceAccountToken("k6_sa_token",
+            stack_slug=stack_slug,
+            name=f"{stack_slug}-k6-app-token",
+            service_account_id=k6_sa.id)
+        # Step 3: Install the k6 App on the stack
+        k6_installation = grafana.k6.Installation("k6_installation",
+            stack_id=k6_stack.id,
+            grafana_sa_token=k6_sa_token.key,
+            grafana_user="admin")
+        my_k6_project = grafana.k6.Project("my_k6_project", name="k6 Project created with TF")
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param InstallationArgs args: The arguments to use to populate this resource's properties.

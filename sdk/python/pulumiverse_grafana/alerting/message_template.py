@@ -173,7 +173,35 @@ class MessageTemplate(pulumi.CustomResource):
                  template: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a MessageTemplate resource with the given unique name, props, and options.
+        Manages Grafana Alerting notification template groups, including notification templates.
+
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
+        * Official documentation
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
+
+        This resource requires Grafana 9.1.0 or later.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_template = grafana.alerting.MessageTemplate("my_template",
+            name="My Notification Template Group",
+            template=\"\"\"{{define "custom.message" }}
+         template content
+        {{ end }}\"\"\")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_message_template.name "{{ name }}"
+        terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -189,7 +217,35 @@ class MessageTemplate(pulumi.CustomResource):
                  args: MessageTemplateArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a MessageTemplate resource with the given unique name, props, and options.
+        Manages Grafana Alerting notification template groups, including notification templates.
+
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
+        * Official documentation
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
+
+        This resource requires Grafana 9.1.0 or later.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_template = grafana.alerting.MessageTemplate("my_template",
+            name="My Notification Template Group",
+            template=\"\"\"{{define "custom.message" }}
+         template content
+        {{ end }}\"\"\")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_message_template.name "{{ name }}"
+        terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param MessageTemplateArgs args: The arguments to use to populate this resource's properties.
@@ -225,8 +281,6 @@ class MessageTemplate(pulumi.CustomResource):
             if template is None and not opts.urn:
                 raise TypeError("Missing required property 'template'")
             __props__.__dict__["template"] = template
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/messageTemplate:MessageTemplate")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(MessageTemplate, __self__).__init__(
             'grafana:alerting/messageTemplate:MessageTemplate',
             resource_name,

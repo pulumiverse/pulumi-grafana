@@ -4,6 +4,74 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
+ *
+ * **Note**: you must be running Grafana OnCall >= v1.8.0 to use this resource.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const myUser = grafana.oncall.getUser({
+ *     username: "my_username",
+ * });
+ * const myUserStep1 = new grafana.oncall.UserNotificationRule("my_user_step_1", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     position: 0,
+ *     type: "notify_by_mobile_app",
+ * });
+ * const myUserStep2 = new grafana.oncall.UserNotificationRule("my_user_step_2", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     position: 1,
+ *     duration: 600,
+ *     type: "wait",
+ * });
+ * const myUserStep3 = new grafana.oncall.UserNotificationRule("my_user_step_3", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     position: 2,
+ *     type: "notify_by_phone_call",
+ * });
+ * const myUserStep4 = new grafana.oncall.UserNotificationRule("my_user_step_4", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     position: 3,
+ *     duration: 300,
+ *     type: "wait",
+ * });
+ * const myUserStep5 = new grafana.oncall.UserNotificationRule("my_user_step_5", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     position: 4,
+ *     type: "notify_by_slack",
+ * });
+ * const myUserImportantStep1 = new grafana.oncall.UserNotificationRule("my_user_important_step_1", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     important: true,
+ *     position: 0,
+ *     type: "notify_by_mobile_app_critical",
+ * });
+ * const myUserImportantStep2 = new grafana.oncall.UserNotificationRule("my_user_important_step_2", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     important: true,
+ *     position: 1,
+ *     duration: 300,
+ *     type: "wait",
+ * });
+ * const myUserImportantStep3 = new grafana.oncall.UserNotificationRule("my_user_important_step_3", {
+ *     userId: myUser.then(myUser => myUser.id),
+ *     important: true,
+ *     position: 2,
+ *     type: "notify_by_mobile_app_critical",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_oncall_user_notification_rule.name "{{ id }}"
+ * ```
+ */
 export class UserNotificationRule extends pulumi.CustomResource {
     /**
      * Get an existing UserNotificationRule resource's state with the given name, ID, and optional extra
@@ -56,7 +124,7 @@ export class UserNotificationRule extends pulumi.CustomResource {
      */
     declare public readonly position: pulumi.Output<number>;
     /**
-     * The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+     * The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -118,7 +186,7 @@ export interface UserNotificationRuleState {
      */
     position?: pulumi.Input<number | undefined>;
     /**
-     * The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+     * The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -144,7 +212,7 @@ export interface UserNotificationRuleArgs {
      */
     position?: pulumi.Input<number | undefined>;
     /**
-     * The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
+     * The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notifyByMsteams` is only available for Grafana Cloud customers.
      */
     type: pulumi.Input<string>;
     /**

@@ -10,6 +10,79 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
+    /// <summary>
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+    /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * accesspolicies:read
+    /// * accesspolicies:write
+    /// * accesspolicies:delete
+    /// 
+    /// This is similar to the grafana.cloud.AccessPolicyToken resource, but it represents a token that will be rotated automatically over time.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var current = Grafana.Cloud.GetOrganization.Invoke(new()
+    ///     {
+    ///         Slug = "&lt;your org slug&gt;",
+    ///     });
+    /// 
+    ///     var test = new Grafana.Cloud.AccessPolicy("test", new()
+    ///     {
+    ///         Realms = new[]
+    ///         {
+    ///             new Grafana.Cloud.Inputs.AccessPolicyRealmArgs
+    ///             {
+    ///                 LabelPolicies = new[]
+    ///                 {
+    ///                     new Grafana.Cloud.Inputs.AccessPolicyRealmLabelPolicyArgs
+    ///                     {
+    ///                         Selector = "{namespace=\"default\"}",
+    ///                     },
+    ///                 },
+    ///                 Type = "org",
+    ///                 Identifier = current.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
+    ///             },
+    ///         },
+    ///         Region = "prod-us-east-0",
+    ///         Name = "my-policy",
+    ///         DisplayName = "My Policy",
+    ///         Scopes = new[]
+    ///         {
+    ///             "metrics:read",
+    ///             "logs:read",
+    ///         },
+    ///     });
+    /// 
+    ///     var testAccessPolicyRotatingToken = new Grafana.Cloud.AccessPolicyRotatingToken("test", new()
+    ///     {
+    ///         Region = "prod-us-east-0",
+    ///         AccessPolicyId = test.PolicyId,
+    ///         NamePrefix = "my-policy-rotating-token",
+    ///         DisplayName = "My Policy Rotating Token",
+    ///         ExpireAfter = "720h",
+    ///         EarlyRotationWindow = "24h",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_cloud_access_policy_rotating_token.name "{{ region }}:{{ tokenId }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/accessPolicyRotatingToken:AccessPolicyRotatingToken")]
     public partial class AccessPolicyRotatingToken : global::Pulumi.CustomResource
     {
@@ -26,7 +99,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> CreatedAt { get; private set; } = null!;
 
         /// <summary>
-        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Output("deleteOnDestroy")]
         public Output<bool?> DeleteOnDestroy { get; private set; } = null!;
@@ -62,7 +135,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '&lt;name_prefix&gt;-&lt;expiration_timestamp&gt;'
+        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '\n\n-\n\n'
         /// </summary>
         [Output("namePrefix")]
         public Output<string> NamePrefix { get; private set; } = null!;
@@ -146,7 +219,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string> AccessPolicyId { get; set; } = null!;
 
         /// <summary>
-        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }
@@ -170,7 +243,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string> ExpireAfter { get; set; } = null!;
 
         /// <summary>
-        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '&lt;name_prefix&gt;-&lt;expiration_timestamp&gt;'
+        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '\n\n-\n\n'
         /// </summary>
         [Input("namePrefix", required: true)]
         public Input<string> NamePrefix { get; set; } = null!;
@@ -202,7 +275,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? CreatedAt { get; set; }
 
         /// <summary>
-        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `ExpiresAt` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }
@@ -238,7 +311,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '&lt;name_prefix&gt;-&lt;expiration_timestamp&gt;'
+        /// Prefix for the name of the access policy token. The actual name will be stored in the computed field `Name`, which will be in the format '\n\n-\n\n'
         /// </summary>
         [Input("namePrefix")]
         public Input<string>? NamePrefix { get; set; }

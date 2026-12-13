@@ -415,141 +415,225 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="alertmanagerAllowlistUrl")
     def alertmanager_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
+        """
         return pulumi.get(self, "alertmanager_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerIpAllowListCname")
     def alertmanager_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
+        """
         return pulumi.get(self, "alertmanager_ip_allow_list_cname")
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerName")
     def alertmanager_name(self) -> _builtins.str:
+        """
+        Name of the Alertmanager instance configured for this stack.
+        """
         return pulumi.get(self, "alertmanager_name")
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerStatus")
     def alertmanager_status(self) -> _builtins.str:
+        """
+        Status of the Alertmanager instance configured for this stack.
+        """
         return pulumi.get(self, "alertmanager_status")
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerUrl")
     def alertmanager_url(self) -> _builtins.str:
+        """
+        Base URL of the Alertmanager instance configured for this stack.
+        """
         return pulumi.get(self, "alertmanager_url")
 
     @_builtins.property
     @pulumi.getter(name="alertmanagerUserId")
     def alertmanager_user_id(self) -> _builtins.int:
+        """
+        User ID of the Alertmanager instance configured for this stack.
+        """
         return pulumi.get(self, "alertmanager_user_id")
 
     @_builtins.property
     @pulumi.getter(name="cloudProviderUrl")
     def cloud_provider_url(self) -> _builtins.str:
+        """
+        Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloud_provider_url` provider config option to manage Cloud Provider resources for this stack.
+        """
         return pulumi.get(self, "cloud_provider_url")
 
     @_builtins.property
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
+        """
+        Name of the cluster where this stack resides.
+        """
         return pulumi.get(self, "cluster_name")
 
     @_builtins.property
     @pulumi.getter(name="clusterSlug")
     def cluster_slug(self) -> _builtins.str:
+        """
+        Slug of the cluster where this stack resides.
+        """
         return pulumi.get(self, "cluster_slug")
 
     @_builtins.property
     @pulumi.getter(name="connectionsApiUrl")
     def connections_api_url(self) -> _builtins.str:
+        """
+        Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
+        """
         return pulumi.get(self, "connections_api_url")
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> _builtins.bool:
+        """
+        Whether to enable delete protection for the stack, preventing accidental deletion.
+        """
         return pulumi.get(self, "delete_protection")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        Description of stack.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementAllowlistUrl")
     def fleet_management_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
+        """
         return pulumi.get(self, "fleet_management_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementName")
     def fleet_management_name(self) -> _builtins.str:
+        """
+        Name of the Fleet Management instance configured for this stack.
+        """
         return pulumi.get(self, "fleet_management_name")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoAvailabilityZoneIds")
     def fleet_management_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoAvailabilityZones")
     def fleet_management_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoDomainNames")
     def fleet_management_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoPrivateDns")
     def fleet_management_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoRegions")
     def fleet_management_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceAttachment")
     def fleet_management_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementPrivateConnectivityInfoServiceName")
     def fleet_management_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "fleet_management_private_connectivity_info_service_name")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementStatus")
     def fleet_management_status(self) -> _builtins.str:
+        """
+        Status of the Fleet Management instance configured for this stack.
+        """
         return pulumi.get(self, "fleet_management_status")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementUrl")
     def fleet_management_url(self) -> _builtins.str:
+        """
+        Base URL of the Fleet Management instance configured for this stack.
+        """
         return pulumi.get(self, "fleet_management_url")
 
     @_builtins.property
     @pulumi.getter(name="fleetManagementUserId")
     def fleet_management_user_id(self) -> _builtins.int:
+        """
+        User ID of the Fleet Management instance configured for this stack.
+        """
         return pulumi.get(self, "fleet_management_user_id")
 
     @_builtins.property
     @pulumi.getter(name="grafanasAllowlistUrl")
     def grafanas_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
+        """
         return pulumi.get(self, "grafanas_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="grafanasIpAllowListCname")
     def grafanas_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
+        """
         return pulumi.get(self, "grafanas_ip_allow_list_cname")
 
     @_builtins.property
     @pulumi.getter(name="graphiteAllowlistUrl")
     def graphite_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
+        """
         return pulumi.get(self, "graphite_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="graphiteIpAllowListCname")
     def graphite_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
+        """
         return pulumi.get(self, "graphite_ip_allow_list_cname")
 
     @_builtins.property
@@ -560,36 +644,57 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoAvailabilityZoneIds")
     def graphite_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoAvailabilityZones")
     def graphite_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoDomainNames")
     def graphite_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoPrivateDns")
     def graphite_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoRegions")
     def graphite_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoServiceAttachment")
     def graphite_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="graphitePrivateConnectivityInfoServiceName")
     def graphite_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "graphite_private_connectivity_info_service_name")
 
     @_builtins.property
@@ -610,26 +715,41 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The stack id assigned to this stack by Grafana.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="influxUrl")
     def influx_url(self) -> _builtins.str:
+        """
+        Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
+        """
         return pulumi.get(self, "influx_url")
 
     @_builtins.property
     @pulumi.getter
     def labels(self) -> Mapping[str, _builtins.str]:
+        """
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        """
         return pulumi.get(self, "labels")
 
     @_builtins.property
     @pulumi.getter(name="logsAllowlistUrl")
     def logs_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
+        """
         return pulumi.get(self, "logs_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="logsIpAllowListCname")
     def logs_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
+        """
         return pulumi.get(self, "logs_ip_allow_list_cname")
 
     @_builtins.property
@@ -640,36 +760,57 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoAvailabilityZoneIds")
     def logs_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "logs_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoAvailabilityZones")
     def logs_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "logs_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoDomainNames")
     def logs_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Logs (only for GCP stacks).
+        """
         return pulumi.get(self, "logs_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoPrivateDns")
     def logs_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "logs_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoRegions")
     def logs_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Logs when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "logs_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoServiceAttachment")
     def logs_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "logs_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="logsPrivateConnectivityInfoServiceName")
     def logs_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "logs_private_connectivity_info_service_name")
 
     @_builtins.property
@@ -690,146 +831,233 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="oncallApiUrl")
     def oncall_api_url(self) -> _builtins.str:
+        """
+        Base URL of the OnCall API instance configured for this stack.
+        """
         return pulumi.get(self, "oncall_api_url")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> _builtins.int:
+        """
+        Organization id to assign to this stack.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter(name="orgName")
     def org_name(self) -> _builtins.str:
+        """
+        Organization name to assign to this stack.
+        """
         return pulumi.get(self, "org_name")
 
     @_builtins.property
     @pulumi.getter(name="orgSlug")
     def org_slug(self) -> _builtins.str:
+        """
+        Organization slug to assign to this stack.
+        """
         return pulumi.get(self, "org_slug")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoAvailabilityZoneIds")
     def otlp_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoAvailabilityZones")
     def otlp_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoDomainNames")
     def otlp_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoPrivateDns")
     def otlp_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoRegions")
     def otlp_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoServiceAttachment")
     def otlp_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="otlpPrivateConnectivityInfoServiceName")
     def otlp_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "otlp_private_connectivity_info_service_name")
 
     @_builtins.property
     @pulumi.getter(name="otlpUrl")
     def otlp_url(self) -> _builtins.str:
+        """
+        Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
+        """
         return pulumi.get(self, "otlp_url")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoAvailabilityZoneIds")
     def pdc_api_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoAvailabilityZones")
     def pdc_api_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoDomainNames")
     def pdc_api_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoPrivateDns")
     def pdc_api_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoRegions")
     def pdc_api_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceAttachment")
     def pdc_api_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="pdcApiPrivateConnectivityInfoServiceName")
     def pdc_api_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_api_private_connectivity_info_service_name")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds")
     def pdc_gateway_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoAvailabilityZones")
     def pdc_gateway_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoDomainNames")
     def pdc_gateway_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoPrivateDns")
     def pdc_gateway_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoRegions")
     def pdc_gateway_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceAttachment")
     def pdc_gateway_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="pdcGatewayPrivateConnectivityInfoServiceName")
     def pdc_gateway_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "pdc_gateway_private_connectivity_info_service_name")
 
     @_builtins.property
     @pulumi.getter(name="profilesAllowlistUrl")
     def profiles_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
+        """
         return pulumi.get(self, "profiles_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="profilesIpAllowListCname")
     def profiles_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
+        """
         return pulumi.get(self, "profiles_ip_allow_list_cname")
 
     @_builtins.property
@@ -840,36 +1068,57 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoAvailabilityZoneIds")
     def profiles_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoAvailabilityZones")
     def profiles_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoDomainNames")
     def profiles_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoPrivateDns")
     def profiles_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoRegions")
     def profiles_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoServiceAttachment")
     def profiles_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="profilesPrivateConnectivityInfoServiceName")
     def profiles_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "profiles_private_connectivity_info_service_name")
 
     @_builtins.property
@@ -890,106 +1139,170 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="prometheusAllowlistUrl")
     def prometheus_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
+        """
         return pulumi.get(self, "prometheus_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="prometheusIpAllowListCname")
     def prometheus_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
+        """
         return pulumi.get(self, "prometheus_ip_allow_list_cname")
 
     @_builtins.property
     @pulumi.getter(name="prometheusName")
     def prometheus_name(self) -> _builtins.str:
+        """
+        Prometheus name for this instance.
+        """
         return pulumi.get(self, "prometheus_name")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoAvailabilityZoneIds")
     def prometheus_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoAvailabilityZones")
     def prometheus_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoDomainNames")
     def prometheus_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoPrivateDns")
     def prometheus_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoRegions")
     def prometheus_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceAttachment")
     def prometheus_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="prometheusPrivateConnectivityInfoServiceName")
     def prometheus_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "prometheus_private_connectivity_info_service_name")
 
     @_builtins.property
     @pulumi.getter(name="prometheusRemoteEndpoint")
     def prometheus_remote_endpoint(self) -> _builtins.str:
+        """
+        Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
+        """
         return pulumi.get(self, "prometheus_remote_endpoint")
 
     @_builtins.property
     @pulumi.getter(name="prometheusRemoteWriteEndpoint")
     def prometheus_remote_write_endpoint(self) -> _builtins.str:
+        """
+        Use this URL to send prometheus metrics to Grafana cloud
+        """
         return pulumi.get(self, "prometheus_remote_write_endpoint")
 
     @_builtins.property
     @pulumi.getter(name="prometheusStatus")
     def prometheus_status(self) -> _builtins.str:
+        """
+        Prometheus status for this instance.
+        """
         return pulumi.get(self, "prometheus_status")
 
     @_builtins.property
     @pulumi.getter(name="prometheusUrl")
     def prometheus_url(self) -> _builtins.str:
+        """
+        Prometheus url for this instance.
+        """
         return pulumi.get(self, "prometheus_url")
 
     @_builtins.property
     @pulumi.getter(name="prometheusUserId")
     def prometheus_user_id(self) -> _builtins.int:
+        """
+        Prometheus user ID. Used for e.g. remote_write.
+        """
         return pulumi.get(self, "prometheus_user_id")
 
     @_builtins.property
     @pulumi.getter(name="regionSlug")
     def region_slug(self) -> _builtins.str:
+        """
+        The region this stack is deployed to.
+        """
         return pulumi.get(self, "region_slug")
 
     @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
+        """
+        Subdomain that the Grafana instance will be available at (i.e. setting slug to “\\n\\n” will make the instance
+        available at “https://\\n\\n.grafana.net".
+        """
         return pulumi.get(self, "slug")
 
     @_builtins.property
     @pulumi.getter(name="smUrl")
     def sm_url(self) -> _builtins.str:
+        """
+        Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `sm_url` provider config option. Note: Synthetic Monitoring requires activation either via the `syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
+        """
         return pulumi.get(self, "sm_url")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
+        """
+        Status of the stack.
+        """
         return pulumi.get(self, "status")
 
     @_builtins.property
     @pulumi.getter(name="tracesAllowlistUrl")
     def traces_allowlist_url(self) -> _builtins.str:
+        """
+        Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
+        """
         return pulumi.get(self, "traces_allowlist_url")
 
     @_builtins.property
     @pulumi.getter(name="tracesIpAllowListCname")
     def traces_ip_allow_list_cname(self) -> _builtins.str:
+        """
+        Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
+        """
         return pulumi.get(self, "traces_ip_allow_list_cname")
 
     @_builtins.property
@@ -1000,36 +1313,57 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoAvailabilityZoneIds")
     def traces_private_connectivity_info_availability_zone_ids(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "traces_private_connectivity_info_availability_zone_ids")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoAvailabilityZones")
     def traces_private_connectivity_info_availability_zones(self) -> Sequence[_builtins.str]:
+        """
+        Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "traces_private_connectivity_info_availability_zones")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoDomainNames")
     def traces_private_connectivity_info_domain_names(self) -> Sequence[_builtins.str]:
+        """
+        GCP Private Service Connect domain names for Traces (only for GCP stacks).
+        """
         return pulumi.get(self, "traces_private_connectivity_info_domain_names")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoPrivateDns")
     def traces_private_connectivity_info_private_dns(self) -> _builtins.str:
+        """
+        Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "traces_private_connectivity_info_private_dns")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoRegions")
     def traces_private_connectivity_info_regions(self) -> Sequence[_builtins.str]:
+        """
+        Regions for Traces when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "traces_private_connectivity_info_regions")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoServiceAttachment")
     def traces_private_connectivity_info_service_attachment(self) -> _builtins.str:
+        """
+        GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+        """
         return pulumi.get(self, "traces_private_connectivity_info_service_attachment")
 
     @_builtins.property
     @pulumi.getter(name="tracesPrivateConnectivityInfoServiceName")
     def traces_private_connectivity_info_service_name(self) -> _builtins.str:
+        """
+        Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
+        """
         return pulumi.get(self, "traces_private_connectivity_info_service_name")
 
     @_builtins.property
@@ -1040,6 +1374,9 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter(name="tracesUrl")
     def traces_url(self) -> _builtins.str:
+        """
+        Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
+        """
         return pulumi.get(self, "traces_url")
 
     @_builtins.property
@@ -1050,6 +1387,9 @@ class GetStackResult:
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
+        """
         return pulumi.get(self, "url")
 
 
@@ -1192,7 +1532,26 @@ class AwaitableGetStackResult(GetStackResult):
 def get_stack(slug: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStackResult:
     """
-    Use this data source to access information about an existing resource.
+    Data source for Grafana Stack
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test_stack = grafana.cloud.Stack("test",
+        name="gcloudstacktest",
+        slug="gcloudstacktest",
+        region_slug="eu",
+        description="Test Grafana Cloud Stack")
+    test = grafana.cloud.get_stack_output(slug=test_stack.slug)
+    ```
+
+
+    :param _builtins.str slug: Subdomain that the Grafana instance will be available at (i.e. setting slug to “\\n\\n” will make the instance
+           available at “https://\\n\\n.grafana.net".
     """
     __args__ = dict()
     __args__['slug'] = slug
@@ -1331,7 +1690,26 @@ def get_stack(slug: Optional[_builtins.str] = None,
 def get_stack_output(slug: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStackResult]:
     """
-    Use this data source to access information about an existing resource.
+    Data source for Grafana Stack
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test_stack = grafana.cloud.Stack("test",
+        name="gcloudstacktest",
+        slug="gcloudstacktest",
+        region_slug="eu",
+        description="Test Grafana Cloud Stack")
+    test = grafana.cloud.get_stack_output(slug=test_stack.slug)
+    ```
+
+
+    :param _builtins.str slug: Subdomain that the Grafana instance will be available at (i.e. setting slug to “\\n\\n” will make the instance
+           available at “https://\\n\\n.grafana.net".
     """
     __args__ = dict()
     __args__['slug'] = slug

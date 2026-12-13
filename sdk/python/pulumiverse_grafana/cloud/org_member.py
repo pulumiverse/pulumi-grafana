@@ -171,7 +171,14 @@ class OrgMember(pulumi.CustomResource):
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a OrgMember resource with the given unique name, props, and options.
+        Manages the membership of a user in an organization.
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_org_member.name "{{ orgSlugOrID }}:{{ usernameOrID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -187,7 +194,14 @@ class OrgMember(pulumi.CustomResource):
                  args: OrgMemberArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a OrgMember resource with the given unique name, props, and options.
+        Manages the membership of a user in an organization.
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_org_member.name "{{ orgSlugOrID }}:{{ usernameOrID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param OrgMemberArgs args: The arguments to use to populate this resource's properties.

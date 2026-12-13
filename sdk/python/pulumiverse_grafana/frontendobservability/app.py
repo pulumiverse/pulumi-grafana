@@ -252,7 +252,36 @@ class App(pulumi.CustomResource):
                  stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a App resource with the given unique name, props, and options.
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+        test_app = grafana.frontendobservability.App("test-app",
+            stack_id=output(teststack.id).apply(lambda x: int(x)),
+            name="test-app",
+            allowed_origins=["https://grafana.com"],
+            extra_log_attributes={
+                "terraform": "true",
+            },
+            settings={
+                "combineLabData": "1",
+                "geolocation.enabled": "1",
+                "geolocation.level": "3",
+                "geolocation.country_denylist": "DE,GR",
+                "page_id_parsing.enabled": "0",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -270,7 +299,36 @@ class App(pulumi.CustomResource):
                  args: AppArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a App resource with the given unique name, props, and options.
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+        test_app = grafana.frontendobservability.App("test-app",
+            stack_id=output(teststack.id).apply(lambda x: int(x)),
+            name="test-app",
+            allowed_origins=["https://grafana.com"],
+            extra_log_attributes={
+                "terraform": "true",
+            },
+            settings={
+                "combineLabData": "1",
+                "geolocation.enabled": "1",
+                "geolocation.level": "3",
+                "geolocation.country_denylist": "DE,GR",
+                "page_id_parsing.enabled": "0",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AppArgs args: The arguments to use to populate this resource's properties.

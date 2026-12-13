@@ -735,7 +735,7 @@ class SLOQueryRatio(dict):
         """
         :param _builtins.str success_metric: Counter metric for success events (numerator)
         :param _builtins.str total_metric: Metric for total events (denominator)
-        :param Sequence[_builtins.str] group_by_labels: Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        :param Sequence[_builtins.str] group_by_labels: Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
         :param _builtins.str source_datasource_uid: Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.
         """
         pulumi.set(__self__, "success_metric", success_metric)
@@ -765,7 +765,7 @@ class SLOQueryRatio(dict):
     @pulumi.getter(name="groupByLabels")
     def group_by_labels(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        Defines Group By Labels used for per-label alerting. These appear as variables on SLO dashboards to enable filtering and aggregation. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
         """
         return pulumi.get(self, "group_by_labels")
 

@@ -40,14 +40,14 @@ class CheckArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
         :param pulumi.Input['CheckSettingsArgs'] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
-        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
-        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
+        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         :param pulumi.Input['CheckChannelsArgs'] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
-        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
-        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
-        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         pulumi.set(__self__, "job", job)
         pulumi.set(__self__, "probes", probes)
@@ -122,7 +122,7 @@ class CheckArgs:
     @pulumi.getter(name="alertSensitivity")
     def alert_sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         """
         return pulumi.get(self, "alert_sensitivity")
 
@@ -134,7 +134,7 @@ class CheckArgs:
     @pulumi.getter(name="basicMetricsOnly")
     def basic_metrics_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         """
         return pulumi.get(self, "basic_metrics_only")
 
@@ -158,7 +158,7 @@ class CheckArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable the check.
+        Whether to enable the check. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -182,7 +182,7 @@ class CheckArgs:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         """
         return pulumi.get(self, "frequency")
 
@@ -206,7 +206,7 @@ class CheckArgs:
     @pulumi.getter
     def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         return pulumi.get(self, "timeout")
 
@@ -234,19 +234,19 @@ class _CheckState:
         """
         Input properties used for looking up and filtering Check resources.
 
-        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
-        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
+        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         :param pulumi.Input['CheckChannelsArgs'] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
-        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
-        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[_builtins.str] job: Name used for job label.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
         :param pulumi.Input['CheckSettingsArgs'] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
         :param pulumi.Input[_builtins.int] tenant_id: The tenant ID of the check.
-        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         if alert_sensitivity is not None:
             pulumi.set(__self__, "alert_sensitivity", alert_sensitivity)
@@ -279,7 +279,7 @@ class _CheckState:
     @pulumi.getter(name="alertSensitivity")
     def alert_sensitivity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         """
         return pulumi.get(self, "alert_sensitivity")
 
@@ -291,7 +291,7 @@ class _CheckState:
     @pulumi.getter(name="basicMetricsOnly")
     def basic_metrics_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         """
         return pulumi.get(self, "basic_metrics_only")
 
@@ -315,7 +315,7 @@ class _CheckState:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable the check.
+        Whether to enable the check. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -339,7 +339,7 @@ class _CheckState:
     @pulumi.getter
     def frequency(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         """
         return pulumi.get(self, "frequency")
 
@@ -423,7 +423,7 @@ class _CheckState:
     @pulumi.getter
     def timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         return pulumi.get(self, "timeout")
 
@@ -452,22 +452,453 @@ class Check(pulumi.CustomResource):
                  timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a Check resource with the given unique name, props, and options.
+        Synthetic Monitoring checks are tests that run on selected probes at defined
+        intervals and report metrics and logs back to your Grafana Cloud account. The
+        target for checks can be a domain name, a server, or a website, depending on
+        what information you would like to gather about your endpoint. You can define
+        multiple checks for a single endpoint to check different capabilities.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/)
+
+        ## Example Usage
+
+        ### DNS Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        dns = grafana.syntheticmonitoring.Check("dns",
+            settings={
+                "dns": {},
+            },
+            job="DNS Defaults",
+            target="grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### DNS Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        dns = grafana.syntheticmonitoring.Check("dns",
+            settings={
+                "dns": {
+                    "validate_answer_rrs": {
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    },
+                    "validate_authority_rrs": {
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    },
+                    "validate_additional_rrs": [{
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    }],
+                    "ip_version": "Any",
+                    "server": "8.8.4.4",
+                    "port": 8600,
+                    "record_type": "CNAME",
+                    "protocol": "TCP",
+                    "valid_r_codes": [
+                        "NOERROR",
+                        "NOTAUTH",
+                    ],
+                },
+            },
+            job="DNS Updated",
+            target="grafana.net",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### HTTP Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {},
+            },
+            job="HTTP Defaults",
+            target="https://grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### HTTP Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {
+                    "tls_config": {
+                        "server_name": "grafana.org",
+                        "client_cert": \"\"\"-----BEGIN CERTIFICATE-----
+        MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+        RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+        MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+        0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+        h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+        BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+        iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+        a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+        FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+        qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+        FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+        Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+        6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+        UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+        yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+        e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+        XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+        tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+        QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+        tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+        prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+        5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+        l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+        7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+        vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+        -----END CERTIFICATE-----
+        \"\"\",
+                    },
+                    "basic_auth": {
+                        "username": "open",
+                        "password": "sesame",
+                    },
+                    "fail_if_header_matches_regexps": [
+                        {
+                            "header": "Content-Type",
+                            "regexp": "application/soap*",
+                            "allow_missing": True,
+                        },
+                        {
+                            "header": "Content-Type",
+                            "regexp": "application/json",
+                            "allow_missing": True,
+                        },
+                    ],
+                    "ip_version": "V6",
+                    "method": "TRACE",
+                    "body": "and spirit",
+                    "no_follow_redirects": True,
+                    "bearer_token": "asdfjkl;",
+                    "proxy_url": "https://almost-there",
+                    "fail_if_ssl": True,
+                    "fail_if_not_ssl": True,
+                    "compression": "deflate",
+                    "cache_busting_query_param_name": "pineapple",
+                    "headers": ["Content-Type: multipart/form-data; boundary=something"],
+                    "valid_status_codes": [
+                        200,
+                        201,
+                    ],
+                    "valid_http_versions": [
+                        "HTTP/1.0",
+                        "HTTP/1.1",
+                        "HTTP/2.0",
+                    ],
+                    "fail_if_body_matches_regexps": [".*bad stuff.*"],
+                    "fail_if_body_not_matches_regexps": [".*good stuff.*"],
+                },
+            },
+            job="HTTP Defaults",
+            target="https://grafana.org",
+            enabled=False,
+            folder_uid="test-folder-uid",
+            probes=[
+                main.probes["mumbai"],
+                main.probes["mumbai"],
+            ],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### HTTP with Secrets Manager
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {
+                    "basic_auth": {
+                        "username": "admin",
+                        "password": "${secrets.my-api-password}",
+                    },
+                    "ip_version": "V4",
+                    "method": "GET",
+                    "bearer_token": "${secrets.my-api-token}",
+                    "headers": [
+                        "Accept: application/json",
+                        "User-Agent: Terraform-Synthetic-Monitoring",
+                    ],
+                    "valid_status_codes": [
+                        200,
+                        201,
+                        202,
+                    ],
+                    "fail_if_ssl": False,
+                    "fail_if_not_ssl": True,
+                },
+            },
+            job="HTTP Secret Manager",
+            target="https://api.example.com",
+            enabled=True,
+            probes=[main.probes["mumbai"]],
+            labels={
+                "environment": "production",
+                "service": "api",
+            })
+        ```
+
+        ### Ping Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        ping = grafana.syntheticmonitoring.Check("ping",
+            settings={
+                "ping": {},
+            },
+            job="Ping Defaults",
+            target="grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### Ping Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        ping = grafana.syntheticmonitoring.Check("ping",
+            settings={
+                "ping": {
+                    "ip_version": "Any",
+                    "payload_size": 20,
+                    "dont_fragment": True,
+                },
+            },
+            job="Ping Updated",
+            target="grafana.net",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### TCP Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        tcp = grafana.syntheticmonitoring.Check("tcp",
+            settings={
+                "tcp": {},
+            },
+            job="TCP Defaults",
+            target="grafana.com:80",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### TCP Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        tcp = grafana.syntheticmonitoring.Check("tcp",
+            settings={
+                "tcp": {
+                    "tls_config": {
+                        "server_name": "grafana.com",
+                        "ca_cert": \"\"\"-----BEGIN CERTIFICATE-----
+        MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+        RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+        MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+        0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+        h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+        BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+        iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+        a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+        FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+        qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+        FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+        Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+        6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+        UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+        yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+        e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+        XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+        tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+        QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+        tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+        prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+        5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+        l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+        7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+        vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+        -----END CERTIFICATE-----
+        \"\"\",
+                    },
+                    "query_responses": [
+                        {
+                            "send": "howdy",
+                            "expect": "hi",
+                        },
+                        {
+                            "send": "like this",
+                            "expect": "like that",
+                            "start_tls": True,
+                        },
+                    ],
+                    "ip_version": "V6",
+                    "tls": True,
+                },
+            },
+            job="TCP Defaults",
+            target="grafana.com:443",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### Traceroute Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        traceroute = grafana.syntheticmonitoring.Check("traceroute",
+            settings={
+                "traceroute": {},
+            },
+            job="Traceroute defaults",
+            target="grafana.com",
+            enabled=False,
+            frequency=120000,
+            timeout=30000,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### Traceroute Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        traceroute = grafana.syntheticmonitoring.Check("traceroute",
+            settings={
+                "traceroute": {
+                    "max_hops": 25,
+                    "max_unknown_hops": 10,
+                    "ptr_lookup": False,
+                },
+            },
+            job="Traceroute complex",
+            target="grafana.net",
+            enabled=False,
+            frequency=120000,
+            timeout=30000,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_synthetic_monitoring_check.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
-        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
+        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
-        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
-        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[_builtins.str] job: Name used for job label.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
         :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
-        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         ...
     @overload
@@ -476,7 +907,438 @@ class Check(pulumi.CustomResource):
                  args: CheckArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Check resource with the given unique name, props, and options.
+        Synthetic Monitoring checks are tests that run on selected probes at defined
+        intervals and report metrics and logs back to your Grafana Cloud account. The
+        target for checks can be a domain name, a server, or a website, depending on
+        what information you would like to gather about your endpoint. You can define
+        multiple checks for a single endpoint to check different capabilities.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/)
+
+        ## Example Usage
+
+        ### DNS Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        dns = grafana.syntheticmonitoring.Check("dns",
+            settings={
+                "dns": {},
+            },
+            job="DNS Defaults",
+            target="grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### DNS Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        dns = grafana.syntheticmonitoring.Check("dns",
+            settings={
+                "dns": {
+                    "validate_answer_rrs": {
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    },
+                    "validate_authority_rrs": {
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    },
+                    "validate_additional_rrs": [{
+                        "fail_if_matches_regexps": [".+-bad-stuff*"],
+                        "fail_if_not_matches_regexps": [".+-good-stuff*"],
+                    }],
+                    "ip_version": "Any",
+                    "server": "8.8.4.4",
+                    "port": 8600,
+                    "record_type": "CNAME",
+                    "protocol": "TCP",
+                    "valid_r_codes": [
+                        "NOERROR",
+                        "NOTAUTH",
+                    ],
+                },
+            },
+            job="DNS Updated",
+            target="grafana.net",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### HTTP Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {},
+            },
+            job="HTTP Defaults",
+            target="https://grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### HTTP Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {
+                    "tls_config": {
+                        "server_name": "grafana.org",
+                        "client_cert": \"\"\"-----BEGIN CERTIFICATE-----
+        MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+        RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+        MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+        0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+        h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+        BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+        iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+        a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+        FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+        qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+        FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+        Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+        6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+        UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+        yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+        e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+        XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+        tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+        QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+        tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+        prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+        5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+        l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+        7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+        vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+        -----END CERTIFICATE-----
+        \"\"\",
+                    },
+                    "basic_auth": {
+                        "username": "open",
+                        "password": "sesame",
+                    },
+                    "fail_if_header_matches_regexps": [
+                        {
+                            "header": "Content-Type",
+                            "regexp": "application/soap*",
+                            "allow_missing": True,
+                        },
+                        {
+                            "header": "Content-Type",
+                            "regexp": "application/json",
+                            "allow_missing": True,
+                        },
+                    ],
+                    "ip_version": "V6",
+                    "method": "TRACE",
+                    "body": "and spirit",
+                    "no_follow_redirects": True,
+                    "bearer_token": "asdfjkl;",
+                    "proxy_url": "https://almost-there",
+                    "fail_if_ssl": True,
+                    "fail_if_not_ssl": True,
+                    "compression": "deflate",
+                    "cache_busting_query_param_name": "pineapple",
+                    "headers": ["Content-Type: multipart/form-data; boundary=something"],
+                    "valid_status_codes": [
+                        200,
+                        201,
+                    ],
+                    "valid_http_versions": [
+                        "HTTP/1.0",
+                        "HTTP/1.1",
+                        "HTTP/2.0",
+                    ],
+                    "fail_if_body_matches_regexps": [".*bad stuff.*"],
+                    "fail_if_body_not_matches_regexps": [".*good stuff.*"],
+                },
+            },
+            job="HTTP Defaults",
+            target="https://grafana.org",
+            enabled=False,
+            folder_uid="test-folder-uid",
+            probes=[
+                main.probes["mumbai"],
+                main.probes["mumbai"],
+            ],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### HTTP with Secrets Manager
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        http = grafana.syntheticmonitoring.Check("http",
+            settings={
+                "http": {
+                    "basic_auth": {
+                        "username": "admin",
+                        "password": "${secrets.my-api-password}",
+                    },
+                    "ip_version": "V4",
+                    "method": "GET",
+                    "bearer_token": "${secrets.my-api-token}",
+                    "headers": [
+                        "Accept: application/json",
+                        "User-Agent: Terraform-Synthetic-Monitoring",
+                    ],
+                    "valid_status_codes": [
+                        200,
+                        201,
+                        202,
+                    ],
+                    "fail_if_ssl": False,
+                    "fail_if_not_ssl": True,
+                },
+            },
+            job="HTTP Secret Manager",
+            target="https://api.example.com",
+            enabled=True,
+            probes=[main.probes["mumbai"]],
+            labels={
+                "environment": "production",
+                "service": "api",
+            })
+        ```
+
+        ### Ping Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        ping = grafana.syntheticmonitoring.Check("ping",
+            settings={
+                "ping": {},
+            },
+            job="Ping Defaults",
+            target="grafana.com",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### Ping Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        ping = grafana.syntheticmonitoring.Check("ping",
+            settings={
+                "ping": {
+                    "ip_version": "Any",
+                    "payload_size": 20,
+                    "dont_fragment": True,
+                },
+            },
+            job="Ping Updated",
+            target="grafana.net",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### TCP Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        tcp = grafana.syntheticmonitoring.Check("tcp",
+            settings={
+                "tcp": {},
+            },
+            job="TCP Defaults",
+            target="grafana.com:80",
+            enabled=False,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### TCP Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        tcp = grafana.syntheticmonitoring.Check("tcp",
+            settings={
+                "tcp": {
+                    "tls_config": {
+                        "server_name": "grafana.com",
+                        "ca_cert": \"\"\"-----BEGIN CERTIFICATE-----
+        MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+        RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+        MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+        0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+        h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+        BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+        iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+        a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+        FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+        qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+        FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+        Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+        6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+        UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+        yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+        e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+        XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+        tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+        QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+        tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+        prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+        5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+        l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+        7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+        vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+        -----END CERTIFICATE-----
+        \"\"\",
+                    },
+                    "query_responses": [
+                        {
+                            "send": "howdy",
+                            "expect": "hi",
+                        },
+                        {
+                            "send": "like this",
+                            "expect": "like that",
+                            "start_tls": True,
+                        },
+                    ],
+                    "ip_version": "V6",
+                    "tls": True,
+                },
+            },
+            job="TCP Defaults",
+            target="grafana.com:443",
+            enabled=False,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ### Traceroute Basic
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        traceroute = grafana.syntheticmonitoring.Check("traceroute",
+            settings={
+                "traceroute": {},
+            },
+            job="Traceroute defaults",
+            target="grafana.com",
+            enabled=False,
+            frequency=120000,
+            timeout=30000,
+            probes=[main.probes["ohio"]],
+            labels={
+                "foo": "bar",
+            })
+        ```
+
+        ### Traceroute Complex
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        main = grafana.syntheticmonitoring.get_probes()
+        traceroute = grafana.syntheticmonitoring.Check("traceroute",
+            settings={
+                "traceroute": {
+                    "max_hops": 25,
+                    "max_unknown_hops": 10,
+                    "ptr_lookup": False,
+                },
+            },
+            job="Traceroute complex",
+            target="grafana.net",
+            enabled=False,
+            frequency=120000,
+            timeout=30000,
+            probes=[
+                main.probes["frankfurt"],
+                main.probes["london"],
+            ],
+            labels={
+                "foo": "baz",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_synthetic_monitoring_check.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param CheckArgs args: The arguments to use to populate this resource's properties.
@@ -565,19 +1427,19 @@ class Check(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
-        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        :param pulumi.Input[_builtins.str] alert_sensitivity: Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
+        :param pulumi.Input[_builtins.bool] basic_metrics_only: Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         :param pulumi.Input[Union['CheckChannelsArgs', 'CheckChannelsArgsDict', 'outputs.CheckChannels']] channels: Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
-        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check.
+        :param pulumi.Input[_builtins.bool] enabled: Whether to enable the check. Defaults to `true`.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the Grafana folder to associate the check with.
-        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        :param pulumi.Input[_builtins.int] frequency: How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         :param pulumi.Input[_builtins.str] job: Name used for job label.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Custom labels to be included with collected metrics and logs. The maximum number of labels that can be specified per check is 5. These are applied, along with the probe-specific labels, to the outgoing metrics. The names and values of the labels cannot be empty, and the maximum length is 32 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] probes: List of probe location IDs where this target will be checked from.
         :param pulumi.Input[Union['CheckSettingsArgs', 'CheckSettingsArgsDict', 'outputs.CheckSettings']] settings: Check settings. Should contain exactly one nested block.
         :param pulumi.Input[_builtins.str] target: Hostname to ping.
         :param pulumi.Input[_builtins.int] tenant_id: The tenant ID of the check.
-        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        :param pulumi.Input[_builtins.int] timeout: Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -634,7 +1496,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="alertSensitivity")
     def alert_sensitivity(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+        Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
         """
         return pulumi.get(self, "alert_sensitivity")
 
@@ -642,7 +1504,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter(name="basicMetricsOnly")
     def basic_metrics_only(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+        Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
         """
         return pulumi.get(self, "basic_metrics_only")
 
@@ -658,7 +1520,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter
     def enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable the check.
+        Whether to enable the check. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -674,7 +1536,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter
     def frequency(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+        How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
         """
         return pulumi.get(self, "frequency")
 
@@ -730,7 +1592,7 @@ class Check(pulumi.CustomResource):
     @pulumi.getter
     def timeout(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+        Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
         """
         return pulumi.get(self, "timeout")
 

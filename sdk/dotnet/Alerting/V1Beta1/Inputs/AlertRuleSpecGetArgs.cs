@@ -80,7 +80,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         public Input<string> NoDataState { get; set; } = null!;
 
         /// <summary>
-        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of SimplifiedRouting or named_routing_tree.
+        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
         /// </summary>
         [Input("notificationSettings")]
         public Input<Inputs.AlertRuleSpecNotificationSettingsGetArgs>? NotificationSettings { get; set; }

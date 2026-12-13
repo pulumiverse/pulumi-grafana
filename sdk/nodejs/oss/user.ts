@@ -4,6 +4,36 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+ *
+ * This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+ * It does not work with API tokens or service accounts which are org-scoped.
+ * You must use basic auth.
+ * This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const staff = new grafana.oss.User("staff", {
+ *     email: "staff.name@example.com",
+ *     name: "Staff Name",
+ *     login: "staff",
+ *     password: "my-password",
+ *     isAdmin: false,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_user.name "{{ id }}"
+ * ```
+ */
 export class User extends pulumi.CustomResource {
     /**
      * Get an existing User resource's state with the given name, ID, and optional extra
@@ -48,7 +78,7 @@ export class User extends pulumi.CustomResource {
      */
     declare public readonly email: pulumi.Output<string>;
     /**
-     * Whether to make user an admin.
+     * Whether to make user an admin. Defaults to `false`.
      */
     declare public readonly isAdmin: pulumi.Output<boolean | undefined>;
     /**
@@ -103,8 +133,6 @@ export class User extends pulumi.CustomResource {
             resourceInputs["userId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/user:User" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         const secretOpts = { additionalSecretOutputs: ["password"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(User.__pulumiType, name, resourceInputs, opts);
@@ -120,7 +148,7 @@ export interface UserState {
      */
     email?: pulumi.Input<string | undefined>;
     /**
-     * Whether to make user an admin.
+     * Whether to make user an admin. Defaults to `false`.
      */
     isAdmin?: pulumi.Input<boolean | undefined>;
     /**
@@ -150,7 +178,7 @@ export interface UserArgs {
      */
     email: pulumi.Input<string>;
     /**
-     * Whether to make user an admin.
+     * Whether to make user an admin. Defaults to `false`.
      */
     isAdmin?: pulumi.Input<boolean | undefined>;
     /**

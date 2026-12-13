@@ -11,6 +11,51 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Application Observability configurations using the Grafana APIs.
+//
+// This resource allows you to enable or disable application observability features.
+//
+// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cloud.NewProductActivationAppO11yConfig(ctx, "example", &cloud.ProductActivationAppO11yConfigArgs{
+//				Metadata: &v1alpha1.ProductActivationAppO11yConfigMetadataArgs{
+//					Uid: pulumi.String("global"),
+//				},
+//				Spec: &v1alpha1.ProductActivationAppO11yConfigSpecArgs{
+//					Enabled: pulumi.Bool(true),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// !/bin/bash
+// Import an existing app observability config by its UID
+//
+// ```sh
+// $ pulumi import grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig example my-app-o11y-config
+// ```
 type ProductActivationAppO11yConfig struct {
 	pulumi.CustomResourceState
 
@@ -29,12 +74,6 @@ func NewProductActivationAppO11yConfig(ctx *pulumi.Context,
 		args = &ProductActivationAppO11yConfigArgs{}
 	}
 
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ProductActivationAppO11yConfig
 	err := ctx.RegisterResource("grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig", name, args, &resource, opts...)

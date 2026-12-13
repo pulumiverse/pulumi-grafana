@@ -10,6 +10,70 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// Manages the entire set of permissions for a service account. Permissions that aren't specified when applying this resource will be removed.
+    /// 
+    /// **Note:** This resource is available from Grafana 9.2.4 onwards.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Oss.ServiceAccount("test", new()
+    ///     {
+    ///         Name = "sa-terraform-test",
+    ///         Role = "Editor",
+    ///         IsDisabled = false,
+    ///     });
+    /// 
+    ///     var testTeam = new Grafana.Oss.Team("test_team", new()
+    ///     {
+    ///         Name = "tf_test_team",
+    ///     });
+    /// 
+    ///     var testUser = new Grafana.Oss.User("test_user", new()
+    ///     {
+    ///         Email = "tf_user@test.com",
+    ///         Login = "tf_user@test.com",
+    ///         Password = "password",
+    ///     });
+    /// 
+    ///     var testPermissions = new Grafana.Oss.ServiceAccountPermission("test_permissions", new()
+    ///     {
+    ///         Permissions = new[]
+    ///         {
+    ///             new Grafana.Oss.Inputs.ServiceAccountPermissionPermissionArgs
+    ///             {
+    ///                 UserId = testUser.Id,
+    ///                 Permission = "Edit",
+    ///             },
+    ///             new Grafana.Oss.Inputs.ServiceAccountPermissionPermissionArgs
+    ///             {
+    ///                 TeamId = testTeam.Id,
+    ///                 Permission = "Admin",
+    ///             },
+    ///         },
+    ///         ServiceAccountId = test.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_service_account_permission.name "{{ serviceAccountID }}"
+    /// terraform import grafana_service_account_permission.name "{{ orgID }}:{{ serviceAccountID }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/serviceAccountPermission:ServiceAccountPermission")]
     public partial class ServiceAccountPermission : global::Pulumi.CustomResource
     {
@@ -55,10 +119,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/serviceAccountPermission:ServiceAccountPermission" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

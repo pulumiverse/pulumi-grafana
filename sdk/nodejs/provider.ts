@@ -26,6 +26,14 @@ export class Provider extends pulumi.ProviderResource {
     }
 
     /**
+     * A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+     */
+    declare public readonly adaptiveTracesAuth: pulumi.Output<string | undefined>;
+    /**
+     * The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+     */
+    declare public readonly adaptiveTracesUrl: pulumi.Output<string | undefined>;
+    /**
      * API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
      */
     declare public readonly auth: pulumi.Output<string | undefined>;
@@ -121,6 +129,8 @@ export class Provider extends pulumi.ProviderResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         {
+            resourceInputs["adaptiveTracesAuth"] = args?.adaptiveTracesAuth ? pulumi.secret(args.adaptiveTracesAuth) : undefined;
+            resourceInputs["adaptiveTracesUrl"] = args?.adaptiveTracesUrl;
             resourceInputs["auth"] = (args?.auth ? pulumi.secret(args.auth) : undefined) ?? utilities.getEnv("GRAFANA_AUTH");
             resourceInputs["caCert"] = (args?.caCert) ?? utilities.getEnv("GRAFANA_CA_CERT");
             resourceInputs["cloudAccessPolicyToken"] = (args?.cloudAccessPolicyToken ? pulumi.secret(args.cloudAccessPolicyToken) : undefined) ?? utilities.getEnv("GRAFANA_CLOUD_ACCESS_POLICY_TOKEN");
@@ -152,7 +162,7 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["url"] = (args?.url) ?? utilities.getEnv("GRAFANA_URL");
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["auth", "cloudAccessPolicyToken", "cloudProviderAccessToken", "connectionsApiAccessToken", "fleetManagementAuth", "frontendO11yApiAccessToken", "k6AccessToken", "oncallAccessToken", "smAccessToken", "tlsKey"] };
+        const secretOpts = { additionalSecretOutputs: ["adaptiveTracesAuth", "auth", "cloudAccessPolicyToken", "cloudProviderAccessToken", "connectionsApiAccessToken", "fleetManagementAuth", "frontendO11yApiAccessToken", "k6AccessToken", "oncallAccessToken", "smAccessToken", "tlsKey"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Provider.__pulumiType, name, resourceInputs, opts);
     }
@@ -171,6 +181,14 @@ export class Provider extends pulumi.ProviderResource {
  * The set of arguments for constructing a Provider resource.
  */
 export interface ProviderArgs {
+    /**
+     * A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+     */
+    adaptiveTracesAuth?: pulumi.Input<string | undefined>;
+    /**
+     * The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+     */
+    adaptiveTracesUrl?: pulumi.Input<string | undefined>;
     /**
      * API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
      */

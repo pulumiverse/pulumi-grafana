@@ -12,12 +12,90 @@ namespace Pulumiverse.Grafana.FleetManagement
 {
     public static class GetCollectors
     {
+        /// <summary>
+        /// Represents a list of Grafana Fleet Management collectors.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+        /// * Step-by-step guide
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * fleet-management:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.FleetManagement.GetCollectors.Invoke();
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetCollectorsResult> InvokeAsync(InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCollectorsResult>("grafana:fleetManagement/getCollectors:getCollectors", InvokeArgs.Empty, options.WithDefaults());
 
+        /// <summary>
+        /// Represents a list of Grafana Fleet Management collectors.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+        /// * Step-by-step guide
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * fleet-management:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.FleetManagement.GetCollectors.Invoke();
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetCollectorsResult> Invoke(InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollectorsResult>("grafana:fleetManagement/getCollectors:getCollectors", InvokeArgs.Empty, options.WithDefaults());
 
+        /// <summary>
+        /// Represents a list of Grafana Fleet Management collectors.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+        /// * Step-by-step guide
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * fleet-management:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.FleetManagement.GetCollectors.Invoke();
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetCollectorsResult> Invoke(InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollectorsResult>("grafana:fleetManagement/getCollectors:getCollectors", InvokeArgs.Empty, options.WithDefaults());
     }
@@ -26,6 +104,9 @@ namespace Pulumiverse.Grafana.FleetManagement
     [OutputType]
     public sealed class GetCollectorsResult
     {
+        /// <summary>
+        /// List of collectors
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetCollectorsCollectorResult> Collectors;
 
         [OutputConstructor]

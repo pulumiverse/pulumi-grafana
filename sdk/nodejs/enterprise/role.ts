@@ -6,6 +6,47 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * **Note:** This resource is available only with Grafana Enterprise 8.+.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const superUser = new grafana.enterprise.Role("super_user", {
+ *     permissions: [
+ *         {
+ *             action: "org.users:add",
+ *             scope: "users:*",
+ *         },
+ *         {
+ *             action: "org.users:write",
+ *             scope: "users:*",
+ *         },
+ *         {
+ *             action: "org.users:read",
+ *             scope: "users:*",
+ *         },
+ *     ],
+ *     name: "Super User",
+ *     description: "My Super User description",
+ *     uid: "superuseruid",
+ *     global: true,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_role.name "{{ uid }}"
+ * terraform import grafana_role.name "{{ orgID }}:{{ uid }}"
+ * ```
+ */
 export class Role extends pulumi.CustomResource {
     /**
      * Get an existing Role resource's state with the given name, ID, and optional extra
@@ -60,7 +101,7 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string | undefined>;
     /**
-     * Boolean to state whether the role is available across all organizations or not.
+     * Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
      */
     declare public readonly global: pulumi.Output<boolean | undefined>;
     /**
@@ -68,7 +109,7 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly group: pulumi.Output<string | undefined>;
     /**
-     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
      */
     declare public readonly hidden: pulumi.Output<boolean | undefined>;
     /**
@@ -133,8 +174,6 @@ export class Role extends pulumi.CustomResource {
             resourceInputs["version"] = args?.version;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/role:Role" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Role.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -158,7 +197,7 @@ export interface RoleState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Boolean to state whether the role is available across all organizations or not.
+     * Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
      */
     global?: pulumi.Input<boolean | undefined>;
     /**
@@ -166,7 +205,7 @@ export interface RoleState {
      */
     group?: pulumi.Input<string | undefined>;
     /**
-     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
      */
     hidden?: pulumi.Input<boolean | undefined>;
     /**
@@ -212,7 +251,7 @@ export interface RoleArgs {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Boolean to state whether the role is available across all organizations or not.
+     * Boolean to state whether the role is available across all organizations or not. Defaults to `false`.
      */
     global?: pulumi.Input<boolean | undefined>;
     /**
@@ -220,7 +259,7 @@ export interface RoleArgs {
      */
     group?: pulumi.Input<string | undefined>;
     /**
-     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+     * Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `false`.
      */
     hidden?: pulumi.Input<boolean | undefined>;
     /**

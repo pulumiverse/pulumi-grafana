@@ -4,6 +4,40 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * To set the owning team without changing folder permissions, use the grafana.oss.FolderOwner resource.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testFolder = new grafana.oss.Folder("test_folder", {title: "Terraform Test Folder"});
+ * const testFolderDashboard = new grafana.oss.Dashboard("test_folder", {
+ *     folder: testFolder.id,
+ *     configJson: `{
+ *   \\"title\\": \\"Dashboard in folder\\",
+ *   \\"uid\\": \\"dashboard-in-folder\\"
+ * }
+ * `,
+ * });
+ * const testFolderWithUid = new grafana.oss.Folder("test_folder_with_uid", {
+ *     uid: "test-folder-uid",
+ *     title: "Terraform Test Folder With UID",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_folder.name "{{ uid }}"
+ * terraform import grafana_folder.name "{{ orgID }}:{{ uid }}"
+ * ```
+ */
 export class Folder extends pulumi.CustomResource {
     /**
      * Get an existing Folder resource's state with the given name, ID, and optional extra
@@ -52,7 +86,7 @@ export class Folder extends pulumi.CustomResource {
      */
     declare public readonly parentFolderUid: pulumi.Output<string | undefined>;
     /**
-     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
      */
     declare public readonly preventDestroyIfNotEmpty: pulumi.Output<boolean | undefined>;
     /**
@@ -100,8 +134,6 @@ export class Folder extends pulumi.CustomResource {
             resourceInputs["url"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/folder:Folder" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Folder.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -119,7 +151,7 @@ export interface FolderState {
      */
     parentFolderUid?: pulumi.Input<string | undefined>;
     /**
-     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
      */
     preventDestroyIfNotEmpty?: pulumi.Input<boolean | undefined>;
     /**
@@ -149,7 +181,7 @@ export interface FolderArgs {
      */
     parentFolderUid?: pulumi.Input<string | undefined>;
     /**
-     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+     * Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
      */
     preventDestroyIfNotEmpty?: pulumi.Input<boolean | undefined>;
     /**

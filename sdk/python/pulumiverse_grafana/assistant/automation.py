@@ -41,7 +41,7 @@ class AutomationArgs:
         :param pulumi.Input[_builtins.str] context_items: Context items attached to the prompt, as a JSON array string.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the automation runs on its schedule. Disabled automations can still be run manually.
-        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
         :param pulumi.Input['AutomationNotificationsArgs'] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
@@ -129,7 +129,7 @@ class AutomationArgs:
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         """
         return pulumi.get(self, "execution_mode")
 
@@ -257,7 +257,7 @@ class _AutomationState:
         :param pulumi.Input[_builtins.str] context_items: Context items attached to the prompt, as a JSON array string.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the automation runs on its schedule. Disabled automations can still be run manually.
-        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
         :param pulumi.Input[_builtins.str] next_run_at: Read-only timestamp calculated by Grafana for the next scheduled run. Refreshed when Terraform reads the automation; absent when there is no enabled schedule or no occurrence before its deadline. This is scheduling information, not confirmation that a run executed.
@@ -338,7 +338,7 @@ class _AutomationState:
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         """
         return pulumi.get(self, "execution_mode")
 
@@ -488,14 +488,91 @@ class Automation(pulumi.CustomResource):
                  triggers: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['AutomationTriggersArgs', 'AutomationTriggersArgsDict', 'outputs.AutomationTriggers']]]]] = None,
                  __props__=None):
         """
-        Create a Automation resource with the given unique name, props, and options.
+        Manages a Grafana Assistant Automation: a saved Assistant prompt that runs on
+        demand or on a cron schedule. Each run creates its own Assistant conversation.
+
+        Automations are a Grafana Cloud-only feature and require the Grafana Assistant app.
+
+        execution_mode selects the identity used for runs. The default user mode uses the creator's
+        Grafana permissions. service_account mode requires tenant scope and organization Admin
+        permission to configure. Authenticating Terraform with a service-account token does not
+        automatically select service_account execution. Runtime memory and run history remain backend-owned.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        daily_incident_report = grafana.assistant.Automation("daily_incident_report",
+            notifications={
+                "slack": {
+                    "target": {
+                        "type": "channel",
+                        "channel_id": "C0123456789",
+                    },
+                    "enabled": True,
+                    "notify_ons": [
+                        "completed",
+                        "failed",
+                    ],
+                },
+            },
+            name="Daily ecommerce incident report",
+            description="Every morning, summarize the alerts that fired for the ecommerce app.",
+            prompt=\"\"\"Produce a daily report on the incidents for the main alerts that fired in
+        the last 24 hours for the ecommerce app in the ecommerce-prod namespace.
+
+        For each alert: how long it fired, which services were affected, and
+        whether it correlates with a deploy. Close with the single most important
+        thing to look at today.
+        \"\"\",
+            scope="tenant",
+            enabled=True,
+            execution_mode="user",
+            labels={
+                "application": "ecommerce",
+                "managed_by": "terraform",
+            },
+            schedule_cron="0 9 * * *",
+            schedule_timezone="Europe/Paris")
+        # Event-only automation. Replace the watcher UUID with an existing Watcher.
+        # The backend must enable Watcher-to-Automation triggers. No events run while disabled.
+        on_critical_finding = grafana.assistant.Automation("on_critical_finding",
+            name="Investigate critical Watcher findings",
+            prompt="Investigate the critical finding supplied by the Watcher event.",
+            scope="tenant",
+            execution_mode="service_account",
+            enabled=False,
+            triggers={
+                "c971a626-703b-4472-8eb0-e92aaf705af9": {
+                    "type": "watcher_finding",
+                    "config": json.dumps({
+                        "watcherId": "52fcc709-4ab5-45c8-8f79-a1c1d6abef17",
+                    }),
+                },
+            })
+        # A manual-only automation needs neither schedule nor timezone.
+        manual_report = grafana.assistant.Automation("manual_report",
+            name="On-demand incident report",
+            prompt="Summarize the incidents from the past 24 hours.",
+            enabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_automation.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] context_items: Context items attached to the prompt, as a JSON array string.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the automation runs on its schedule. Disabled automations can still be run manually.
-        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
         :param pulumi.Input[Union['AutomationNotificationsArgs', 'AutomationNotificationsArgsDict', 'outputs.AutomationNotifications']] notifications: Where to send the result of each run. Webhook notifications are not supported by this resource because their URL and credentials are write-only secure settings the API never returns.
@@ -513,7 +590,84 @@ class Automation(pulumi.CustomResource):
                  args: AutomationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Automation resource with the given unique name, props, and options.
+        Manages a Grafana Assistant Automation: a saved Assistant prompt that runs on
+        demand or on a cron schedule. Each run creates its own Assistant conversation.
+
+        Automations are a Grafana Cloud-only feature and require the Grafana Assistant app.
+
+        execution_mode selects the identity used for runs. The default user mode uses the creator's
+        Grafana permissions. service_account mode requires tenant scope and organization Admin
+        permission to configure. Authenticating Terraform with a service-account token does not
+        automatically select service_account execution. Runtime memory and run history remain backend-owned.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        daily_incident_report = grafana.assistant.Automation("daily_incident_report",
+            notifications={
+                "slack": {
+                    "target": {
+                        "type": "channel",
+                        "channel_id": "C0123456789",
+                    },
+                    "enabled": True,
+                    "notify_ons": [
+                        "completed",
+                        "failed",
+                    ],
+                },
+            },
+            name="Daily ecommerce incident report",
+            description="Every morning, summarize the alerts that fired for the ecommerce app.",
+            prompt=\"\"\"Produce a daily report on the incidents for the main alerts that fired in
+        the last 24 hours for the ecommerce app in the ecommerce-prod namespace.
+
+        For each alert: how long it fired, which services were affected, and
+        whether it correlates with a deploy. Close with the single most important
+        thing to look at today.
+        \"\"\",
+            scope="tenant",
+            enabled=True,
+            execution_mode="user",
+            labels={
+                "application": "ecommerce",
+                "managed_by": "terraform",
+            },
+            schedule_cron="0 9 * * *",
+            schedule_timezone="Europe/Paris")
+        # Event-only automation. Replace the watcher UUID with an existing Watcher.
+        # The backend must enable Watcher-to-Automation triggers. No events run while disabled.
+        on_critical_finding = grafana.assistant.Automation("on_critical_finding",
+            name="Investigate critical Watcher findings",
+            prompt="Investigate the critical finding supplied by the Watcher event.",
+            scope="tenant",
+            execution_mode="service_account",
+            enabled=False,
+            triggers={
+                "c971a626-703b-4472-8eb0-e92aaf705af9": {
+                    "type": "watcher_finding",
+                    "config": json.dumps({
+                        "watcherId": "52fcc709-4ab5-45c8-8f79-a1c1d6abef17",
+                    }),
+                },
+            })
+        # A manual-only automation needs neither schedule nor timezone.
+        manual_report = grafana.assistant.Automation("manual_report",
+            name="On-demand incident report",
+            prompt="Summarize the incidents from the past 24 hours.",
+            enabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_automation.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AutomationArgs args: The arguments to use to populate this resource's properties.
@@ -602,7 +756,7 @@ class Automation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] context_items: Context items attached to the prompt, as a JSON array string.
         :param pulumi.Input[_builtins.str] description: Optional description.
         :param pulumi.Input[_builtins.bool] enabled: Whether the automation runs on its schedule. Disabled automations can still be run manually.
-        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        :param pulumi.Input[_builtins.str] execution_mode: Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Operator labels. Omit or use an empty map to remove managed labels.
         :param pulumi.Input[_builtins.str] name: Human-friendly automation name.
         :param pulumi.Input[_builtins.str] next_run_at: Read-only timestamp calculated by Grafana for the next scheduled run. Refreshed when Terraform reads the automation; absent when there is no enabled schedule or no occurrence before its deadline. This is scheduling information, not confirmation that a run executed.
@@ -696,7 +850,7 @@ class Automation(pulumi.CustomResource):
     @pulumi.getter(name="executionMode")
     def execution_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Run identity: user (default) or service_account. service_account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+        Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
         """
         return pulumi.get(self, "execution_mode")
 

@@ -4,6 +4,35 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * **Note:** This resource is available only with Grafana 9.1+.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.ServiceAccount("test", {
+ *     name: "test-service-account",
+ *     role: "Viewer",
+ * });
+ * const foo = new grafana.oss.ServiceAccountToken("foo", {
+ *     name: "key_foo",
+ *     serviceAccountId: test.id,
+ * });
+ * const bar = new grafana.oss.ServiceAccountToken("bar", {
+ *     name: "key_bar",
+ *     serviceAccountId: test.id,
+ *     secondsToLive: 30,
+ * });
+ * export const serviceAccountTokenFooKeyOnly = foo.key;
+ * export const serviceAccountTokenBar = bar;
+ * ```
+ */
 export class ServiceAccountToken extends pulumi.CustomResource {
     /**
      * Get an existing ServiceAccountToken resource's state with the given name, ID, and optional extra
@@ -100,8 +129,6 @@ export class ServiceAccountToken extends pulumi.CustomResource {
             resourceInputs["key"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/serviceAccountToken:ServiceAccountToken" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         const secretOpts = { additionalSecretOutputs: ["key"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(ServiceAccountToken.__pulumiType, name, resourceInputs, opts);

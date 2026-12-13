@@ -32,7 +32,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         }
 
         /// <summary>
-        /// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+        /// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies. Defaults to `False`.
         /// </summary>
         [Input("proxyFromEnvironment")]
         public Input<bool>? ProxyFromEnvironment { get; set; }

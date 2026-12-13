@@ -10,6 +10,154 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
+    /// <summary>
+    /// Manages Knowledge Graph Log Configuration through Grafana API.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var production = new Grafana.Assert.LogConfig("production", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "production",
+    ///                     "staging",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                     "us-west-2",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "production",
+    ///         Priority = 1000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "grafanacloud-logs",
+    ///         ErrorLabel = "error",
+    ///         EntityPropertyToLogLabelMapping = 
+    ///         {
+    ///             { "otel_namespace", "service_namespace" },
+    ///             { "otel_service", "service_name" },
+    ///             { "environment", "env" },
+    ///             { "site", "region" },
+    ///         },
+    ///         FilterBySpanId = true,
+    ///         FilterByTraceId = true,
+    ///     });
+    /// 
+    ///     var development = new Grafana.Assert.LogConfig("development", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "development",
+    ///                     "testing",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "service",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "api",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "development",
+    ///         Priority = 2000,
+    ///         DefaultConfig = true,
+    ///         DataSourceUid = "elasticsearch-dev",
+    ///         ErrorLabel = "error",
+    ///         EntityPropertyToLogLabelMapping = 
+    ///         {
+    ///             { "otel_namespace", "service_namespace" },
+    ///             { "otel_service", "service_name" },
+    ///             { "environment", "env" },
+    ///             { "site", "region" },
+    ///             { "service", "app" },
+    ///         },
+    ///         FilterBySpanId = true,
+    ///         FilterByTraceId = true,
+    ///     });
+    /// 
+    ///     var minimal = new Grafana.Assert.LogConfig("minimal", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.LogConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "IS NOT NULL",
+    ///                 Values = new() { },
+    ///             },
+    ///         },
+    ///         Name = "minimal",
+    ///         Priority = 3000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "loki-minimal",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_asserts_log_config.name "{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assert/logConfig:LogConfig")]
     public partial class LogConfig : global::Pulumi.CustomResource
     {

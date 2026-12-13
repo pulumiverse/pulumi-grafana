@@ -10,6 +10,40 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assistant
 {
+    /// <summary>
+    /// Manages a Grafana Assistant rule that is injected into the assistant system prompt.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Assistant.Rule("example", new()
+    ///     {
+    ///         Name = "Prefer RED metrics",
+    ///         RuleContent = "When summarizing service health, prefer RED metrics.",
+    ///         Scope = "tenant",
+    ///         Priority = 10,
+    ///         Applications = new[]
+    ///         {
+    ///             "assistant",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_assistant_rule.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assistant/rule:Rule")]
     public partial class Rule : global::Pulumi.CustomResource
     {

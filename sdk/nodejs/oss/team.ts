@@ -6,6 +6,43 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const viewer = new grafana.oss.User("viewer", {
+ *     name: "Viewer",
+ *     email: "viewer@example.com",
+ *     login: "viewer",
+ *     password: "my-password",
+ * });
+ * const teamAdmin = new grafana.oss.User("team_admin", {
+ *     name: "Team Admin",
+ *     email: "team-admin@example.com",
+ *     login: "team-admin",
+ *     password: "my-password-2",
+ * });
+ * const test_team = new grafana.oss.Team("test-team", {
+ *     name: "Test Team",
+ *     email: "teamemail@example.com",
+ *     members: [viewer.email],
+ *     admins: [teamAdmin.email],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_team.name "{{ id }}"
+ * terraform import grafana_team.name "{{ orgID }}:{{ id }}"
+ * ```
+ */
 export class Team extends pulumi.CustomResource {
     /**
      * Get an existing Team resource's state with the given name, ID, and optional extra
@@ -122,8 +159,6 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["teamUid"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/team:Team" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Team.__pulumiType, name, resourceInputs, opts);
     }
 }

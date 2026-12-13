@@ -10,7 +10,157 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting.V0Alpha1
 {
-    [Obsolete(@"This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RuleSequence instead")]
+    /// <summary>
+    /// Manages Grafana Rule Sequences.
+    /// 
+    /// &gt; **Deprecated:** This resource uses the `V0alpha1` API. Use `grafana.alerting/v1beta1.RuleSequence` instead.
+    /// 
+    /// A rule sequence groups existing alert rules and recording rules so they are evaluated in order, at a shared interval, within a single folder. All referenced rules must live in the same folder as the sequence (set `metadata.folder_uid`).
+    /// 
+    /// This resource is currently in alpha and is subject to change.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var rulesequenceFolder = new Grafana.Oss.Folder("rulesequence_folder", new()
+    ///     {
+    ///         Title = "Rule Sequence Folder",
+    ///     });
+    /// 
+    ///     var example = new Grafana.Alerting.V0Alpha1.RecordingRule("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V0Alpha1.Inputs.RecordingRuleMetadataArgs
+    ///         {
+    ///             Uid = "example-seq-recording-rule",
+    ///             FolderUid = rulesequenceFolder.Uid,
+    ///         },
+    ///         Spec = new Grafana.Alerting.V0Alpha1.Inputs.RecordingRuleSpecArgs
+    ///         {
+    ///             Trigger = new Grafana.Alerting.V0Alpha1.Inputs.RecordingRuleSpecTriggerArgs
+    ///             {
+    ///                 Interval = "1m",
+    ///             },
+    ///             Title = "Example Sequence Recording Rule",
+    ///             Expressions = 
+    ///             {
+    ///                 { "A", JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["model"] = new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["editorMode"] = "code",
+    ///                         ["expr"] = "count(up{})",
+    ///                         ["instant"] = true,
+    ///                         ["intervalMs"] = 1000,
+    ///                         ["legendFormat"] = "__auto",
+    ///                         ["maxDataPoints"] = 43200,
+    ///                         ["range"] = false,
+    ///                         ["refId"] = "A",
+    ///                     },
+    ///                     ["datasource_uid"] = "ds_uid",
+    ///                     ["relative_time_range"] = new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["from"] = "600s",
+    ///                         ["to"] = "0s",
+    ///                     },
+    ///                     ["query_type"] = "",
+    ///                     ["source"] = true,
+    ///                 }) },
+    ///             },
+    ///             TargetDatasourceUid = "target_ds_uid",
+    ///             Metric = "tf-seq-metric",
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleAlertRule = new Grafana.Alerting.V0Alpha1.AlertRule("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V0Alpha1.Inputs.AlertRuleMetadataArgs
+    ///         {
+    ///             Uid = "example-seq-alert-rule",
+    ///             FolderUid = rulesequenceFolder.Uid,
+    ///         },
+    ///         Spec = new Grafana.Alerting.V0Alpha1.Inputs.AlertRuleSpecArgs
+    ///         {
+    ///             Trigger = new Grafana.Alerting.V0Alpha1.Inputs.AlertRuleSpecTriggerArgs
+    ///             {
+    ///                 Interval = "1m",
+    ///             },
+    ///             Title = "Example Sequence Alert Rule",
+    ///             Expressions = 
+    ///             {
+    ///                 { "A", JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["model"] = new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["type"] = "prometheus",
+    ///                             ["uid"] = "ds_uid",
+    ///                         },
+    ///                         ["editorMode"] = "code",
+    ///                         ["expr"] = "count(up{})",
+    ///                         ["instant"] = true,
+    ///                         ["intervalMs"] = 1000,
+    ///                         ["legendFormat"] = "__auto",
+    ///                         ["maxDataPoints"] = 43200,
+    ///                         ["range"] = false,
+    ///                         ["refId"] = "A",
+    ///                     },
+    ///                     ["datasource_uid"] = "ds_uid",
+    ///                     ["relative_time_range"] = new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["from"] = "600s",
+    ///                         ["to"] = "0s",
+    ///                     },
+    ///                     ["query_type"] = "",
+    ///                     ["source"] = true,
+    ///                 }) },
+    ///             },
+    ///             NoDataState = "KeepLast",
+    ///             ExecErrState = "KeepLast",
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleRuleSequence = new Grafana.Alerting.V0Alpha1.RuleSequence("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V0Alpha1.Inputs.RuleSequenceMetadataArgs
+    ///         {
+    ///             Uid = "example-rule-sequence",
+    ///             FolderUid = rulesequenceFolder.Uid,
+    ///         },
+    ///         Spec = new Grafana.Alerting.V0Alpha1.Inputs.RuleSequenceSpecArgs
+    ///         {
+    ///             Trigger = new Grafana.Alerting.V0Alpha1.Inputs.RuleSequenceSpecTriggerArgs
+    ///             {
+    ///                 Interval = "1m",
+    ///             },
+    ///             RecordingRules = new[]
+    ///             {
+    ///                 new Grafana.Alerting.V0Alpha1.Inputs.RuleSequenceSpecRecordingRuleArgs
+    ///                 {
+    ///                     Name = example.Metadata.Apply(metadata =&gt; metadata[0]?.Uid).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+    ///                 },
+    ///             },
+    ///             AlertingRules = new[]
+    ///             {
+    ///                 new Grafana.Alerting.V0Alpha1.Inputs.RuleSequenceSpecAlertingRuleArgs
+    ///                 {
+    ///                     Name = exampleAlertRule.Metadata.Apply(metadata =&gt; metadata[0]?.Uid).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/v0alpha1/ruleSequence:RuleSequence")]
     public partial class RuleSequence : global::Pulumi.CustomResource
     {

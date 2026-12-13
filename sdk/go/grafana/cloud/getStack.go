@@ -11,6 +11,39 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Data source for Grafana Stack
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			testStack, err := cloud.NewStack(ctx, "test", &cloud.StackArgs{
+//				Name:        pulumi.String("gcloudstacktest"),
+//				Slug:        pulumi.String("gcloudstacktest"),
+//				RegionSlug:  pulumi.String("eu"),
+//				Description: pulumi.String("Test Grafana Cloud Stack"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = cloud.LookupStackOutput(ctx, cloud.GetStackOutputArgs{
+//				Slug: testStack.Slug,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupStack(ctx *pulumi.Context, args *LookupStackArgs, opts ...pulumi.InvokeOption) (*LookupStackResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupStackResult
@@ -23,139 +56,255 @@ func LookupStack(ctx *pulumi.Context, args *LookupStackArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getStack.
 type LookupStackArgs struct {
+	// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
+	// available at “https://\n\n.grafana.net".
 	Slug string `pulumi:"slug"`
 }
 
 // A collection of values returned by getStack.
 type LookupStackResult struct {
-	AlertmanagerAllowlistUrl                                  string            `pulumi:"alertmanagerAllowlistUrl"`
-	AlertmanagerIpAllowListCname                              string            `pulumi:"alertmanagerIpAllowListCname"`
-	AlertmanagerName                                          string            `pulumi:"alertmanagerName"`
-	AlertmanagerStatus                                        string            `pulumi:"alertmanagerStatus"`
-	AlertmanagerUrl                                           string            `pulumi:"alertmanagerUrl"`
-	AlertmanagerUserId                                        int               `pulumi:"alertmanagerUserId"`
-	CloudProviderUrl                                          string            `pulumi:"cloudProviderUrl"`
-	ClusterName                                               string            `pulumi:"clusterName"`
-	ClusterSlug                                               string            `pulumi:"clusterSlug"`
-	ConnectionsApiUrl                                         string            `pulumi:"connectionsApiUrl"`
-	DeleteProtection                                          bool              `pulumi:"deleteProtection"`
-	Description                                               string            `pulumi:"description"`
-	FleetManagementAllowlistUrl                               string            `pulumi:"fleetManagementAllowlistUrl"`
-	FleetManagementName                                       string            `pulumi:"fleetManagementName"`
-	FleetManagementPrivateConnectivityInfoAvailabilityZoneIds []string          `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"`
-	FleetManagementPrivateConnectivityInfoAvailabilityZones   []string          `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZones"`
-	FleetManagementPrivateConnectivityInfoDomainNames         []string          `pulumi:"fleetManagementPrivateConnectivityInfoDomainNames"`
-	FleetManagementPrivateConnectivityInfoPrivateDns          string            `pulumi:"fleetManagementPrivateConnectivityInfoPrivateDns"`
-	FleetManagementPrivateConnectivityInfoRegions             []string          `pulumi:"fleetManagementPrivateConnectivityInfoRegions"`
-	FleetManagementPrivateConnectivityInfoServiceAttachment   string            `pulumi:"fleetManagementPrivateConnectivityInfoServiceAttachment"`
-	FleetManagementPrivateConnectivityInfoServiceName         string            `pulumi:"fleetManagementPrivateConnectivityInfoServiceName"`
-	FleetManagementStatus                                     string            `pulumi:"fleetManagementStatus"`
-	FleetManagementUrl                                        string            `pulumi:"fleetManagementUrl"`
-	FleetManagementUserId                                     int               `pulumi:"fleetManagementUserId"`
-	GrafanasAllowlistUrl                                      string            `pulumi:"grafanasAllowlistUrl"`
-	GrafanasIpAllowListCname                                  string            `pulumi:"grafanasIpAllowListCname"`
-	GraphiteAllowlistUrl                                      string            `pulumi:"graphiteAllowlistUrl"`
-	GraphiteIpAllowListCname                                  string            `pulumi:"graphiteIpAllowListCname"`
-	GraphiteName                                              string            `pulumi:"graphiteName"`
-	GraphitePrivateConnectivityInfoAvailabilityZoneIds        []string          `pulumi:"graphitePrivateConnectivityInfoAvailabilityZoneIds"`
-	GraphitePrivateConnectivityInfoAvailabilityZones          []string          `pulumi:"graphitePrivateConnectivityInfoAvailabilityZones"`
-	GraphitePrivateConnectivityInfoDomainNames                []string          `pulumi:"graphitePrivateConnectivityInfoDomainNames"`
-	GraphitePrivateConnectivityInfoPrivateDns                 string            `pulumi:"graphitePrivateConnectivityInfoPrivateDns"`
-	GraphitePrivateConnectivityInfoRegions                    []string          `pulumi:"graphitePrivateConnectivityInfoRegions"`
-	GraphitePrivateConnectivityInfoServiceAttachment          string            `pulumi:"graphitePrivateConnectivityInfoServiceAttachment"`
-	GraphitePrivateConnectivityInfoServiceName                string            `pulumi:"graphitePrivateConnectivityInfoServiceName"`
-	GraphiteStatus                                            string            `pulumi:"graphiteStatus"`
-	GraphiteUrl                                               string            `pulumi:"graphiteUrl"`
-	GraphiteUserId                                            int               `pulumi:"graphiteUserId"`
-	Id                                                        string            `pulumi:"id"`
-	InfluxUrl                                                 string            `pulumi:"influxUrl"`
-	Labels                                                    map[string]string `pulumi:"labels"`
-	LogsAllowlistUrl                                          string            `pulumi:"logsAllowlistUrl"`
-	LogsIpAllowListCname                                      string            `pulumi:"logsIpAllowListCname"`
-	LogsName                                                  string            `pulumi:"logsName"`
-	LogsPrivateConnectivityInfoAvailabilityZoneIds            []string          `pulumi:"logsPrivateConnectivityInfoAvailabilityZoneIds"`
-	LogsPrivateConnectivityInfoAvailabilityZones              []string          `pulumi:"logsPrivateConnectivityInfoAvailabilityZones"`
-	LogsPrivateConnectivityInfoDomainNames                    []string          `pulumi:"logsPrivateConnectivityInfoDomainNames"`
-	LogsPrivateConnectivityInfoPrivateDns                     string            `pulumi:"logsPrivateConnectivityInfoPrivateDns"`
-	LogsPrivateConnectivityInfoRegions                        []string          `pulumi:"logsPrivateConnectivityInfoRegions"`
-	LogsPrivateConnectivityInfoServiceAttachment              string            `pulumi:"logsPrivateConnectivityInfoServiceAttachment"`
-	LogsPrivateConnectivityInfoServiceName                    string            `pulumi:"logsPrivateConnectivityInfoServiceName"`
-	LogsStatus                                                string            `pulumi:"logsStatus"`
-	LogsUrl                                                   string            `pulumi:"logsUrl"`
-	LogsUserId                                                int               `pulumi:"logsUserId"`
-	Name                                                      string            `pulumi:"name"`
-	OncallApiUrl                                              string            `pulumi:"oncallApiUrl"`
-	OrgId                                                     int               `pulumi:"orgId"`
-	OrgName                                                   string            `pulumi:"orgName"`
-	OrgSlug                                                   string            `pulumi:"orgSlug"`
-	OtlpPrivateConnectivityInfoAvailabilityZoneIds            []string          `pulumi:"otlpPrivateConnectivityInfoAvailabilityZoneIds"`
-	OtlpPrivateConnectivityInfoAvailabilityZones              []string          `pulumi:"otlpPrivateConnectivityInfoAvailabilityZones"`
-	OtlpPrivateConnectivityInfoDomainNames                    []string          `pulumi:"otlpPrivateConnectivityInfoDomainNames"`
-	OtlpPrivateConnectivityInfoPrivateDns                     string            `pulumi:"otlpPrivateConnectivityInfoPrivateDns"`
-	OtlpPrivateConnectivityInfoRegions                        []string          `pulumi:"otlpPrivateConnectivityInfoRegions"`
-	OtlpPrivateConnectivityInfoServiceAttachment              string            `pulumi:"otlpPrivateConnectivityInfoServiceAttachment"`
-	OtlpPrivateConnectivityInfoServiceName                    string            `pulumi:"otlpPrivateConnectivityInfoServiceName"`
-	OtlpUrl                                                   string            `pulumi:"otlpUrl"`
-	PdcApiPrivateConnectivityInfoAvailabilityZoneIds          []string          `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZoneIds"`
-	PdcApiPrivateConnectivityInfoAvailabilityZones            []string          `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZones"`
-	PdcApiPrivateConnectivityInfoDomainNames                  []string          `pulumi:"pdcApiPrivateConnectivityInfoDomainNames"`
-	PdcApiPrivateConnectivityInfoPrivateDns                   string            `pulumi:"pdcApiPrivateConnectivityInfoPrivateDns"`
-	PdcApiPrivateConnectivityInfoRegions                      []string          `pulumi:"pdcApiPrivateConnectivityInfoRegions"`
-	PdcApiPrivateConnectivityInfoServiceAttachment            string            `pulumi:"pdcApiPrivateConnectivityInfoServiceAttachment"`
-	PdcApiPrivateConnectivityInfoServiceName                  string            `pulumi:"pdcApiPrivateConnectivityInfoServiceName"`
-	PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds      []string          `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"`
-	PdcGatewayPrivateConnectivityInfoAvailabilityZones        []string          `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZones"`
-	PdcGatewayPrivateConnectivityInfoDomainNames              []string          `pulumi:"pdcGatewayPrivateConnectivityInfoDomainNames"`
-	PdcGatewayPrivateConnectivityInfoPrivateDns               string            `pulumi:"pdcGatewayPrivateConnectivityInfoPrivateDns"`
-	PdcGatewayPrivateConnectivityInfoRegions                  []string          `pulumi:"pdcGatewayPrivateConnectivityInfoRegions"`
-	PdcGatewayPrivateConnectivityInfoServiceAttachment        string            `pulumi:"pdcGatewayPrivateConnectivityInfoServiceAttachment"`
-	PdcGatewayPrivateConnectivityInfoServiceName              string            `pulumi:"pdcGatewayPrivateConnectivityInfoServiceName"`
-	ProfilesAllowlistUrl                                      string            `pulumi:"profilesAllowlistUrl"`
-	ProfilesIpAllowListCname                                  string            `pulumi:"profilesIpAllowListCname"`
-	ProfilesName                                              string            `pulumi:"profilesName"`
-	ProfilesPrivateConnectivityInfoAvailabilityZoneIds        []string          `pulumi:"profilesPrivateConnectivityInfoAvailabilityZoneIds"`
-	ProfilesPrivateConnectivityInfoAvailabilityZones          []string          `pulumi:"profilesPrivateConnectivityInfoAvailabilityZones"`
-	ProfilesPrivateConnectivityInfoDomainNames                []string          `pulumi:"profilesPrivateConnectivityInfoDomainNames"`
-	ProfilesPrivateConnectivityInfoPrivateDns                 string            `pulumi:"profilesPrivateConnectivityInfoPrivateDns"`
-	ProfilesPrivateConnectivityInfoRegions                    []string          `pulumi:"profilesPrivateConnectivityInfoRegions"`
-	ProfilesPrivateConnectivityInfoServiceAttachment          string            `pulumi:"profilesPrivateConnectivityInfoServiceAttachment"`
-	ProfilesPrivateConnectivityInfoServiceName                string            `pulumi:"profilesPrivateConnectivityInfoServiceName"`
-	ProfilesStatus                                            string            `pulumi:"profilesStatus"`
-	ProfilesUrl                                               string            `pulumi:"profilesUrl"`
-	ProfilesUserId                                            int               `pulumi:"profilesUserId"`
-	PrometheusAllowlistUrl                                    string            `pulumi:"prometheusAllowlistUrl"`
-	PrometheusIpAllowListCname                                string            `pulumi:"prometheusIpAllowListCname"`
-	PrometheusName                                            string            `pulumi:"prometheusName"`
-	PrometheusPrivateConnectivityInfoAvailabilityZoneIds      []string          `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZoneIds"`
-	PrometheusPrivateConnectivityInfoAvailabilityZones        []string          `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZones"`
-	PrometheusPrivateConnectivityInfoDomainNames              []string          `pulumi:"prometheusPrivateConnectivityInfoDomainNames"`
-	PrometheusPrivateConnectivityInfoPrivateDns               string            `pulumi:"prometheusPrivateConnectivityInfoPrivateDns"`
-	PrometheusPrivateConnectivityInfoRegions                  []string          `pulumi:"prometheusPrivateConnectivityInfoRegions"`
-	PrometheusPrivateConnectivityInfoServiceAttachment        string            `pulumi:"prometheusPrivateConnectivityInfoServiceAttachment"`
-	PrometheusPrivateConnectivityInfoServiceName              string            `pulumi:"prometheusPrivateConnectivityInfoServiceName"`
-	PrometheusRemoteEndpoint                                  string            `pulumi:"prometheusRemoteEndpoint"`
-	PrometheusRemoteWriteEndpoint                             string            `pulumi:"prometheusRemoteWriteEndpoint"`
-	PrometheusStatus                                          string            `pulumi:"prometheusStatus"`
-	PrometheusUrl                                             string            `pulumi:"prometheusUrl"`
-	PrometheusUserId                                          int               `pulumi:"prometheusUserId"`
-	RegionSlug                                                string            `pulumi:"regionSlug"`
-	Slug                                                      string            `pulumi:"slug"`
-	SmUrl                                                     string            `pulumi:"smUrl"`
-	Status                                                    string            `pulumi:"status"`
-	TracesAllowlistUrl                                        string            `pulumi:"tracesAllowlistUrl"`
-	TracesIpAllowListCname                                    string            `pulumi:"tracesIpAllowListCname"`
-	TracesName                                                string            `pulumi:"tracesName"`
-	TracesPrivateConnectivityInfoAvailabilityZoneIds          []string          `pulumi:"tracesPrivateConnectivityInfoAvailabilityZoneIds"`
-	TracesPrivateConnectivityInfoAvailabilityZones            []string          `pulumi:"tracesPrivateConnectivityInfoAvailabilityZones"`
-	TracesPrivateConnectivityInfoDomainNames                  []string          `pulumi:"tracesPrivateConnectivityInfoDomainNames"`
-	TracesPrivateConnectivityInfoPrivateDns                   string            `pulumi:"tracesPrivateConnectivityInfoPrivateDns"`
-	TracesPrivateConnectivityInfoRegions                      []string          `pulumi:"tracesPrivateConnectivityInfoRegions"`
-	TracesPrivateConnectivityInfoServiceAttachment            string            `pulumi:"tracesPrivateConnectivityInfoServiceAttachment"`
-	TracesPrivateConnectivityInfoServiceName                  string            `pulumi:"tracesPrivateConnectivityInfoServiceName"`
-	TracesStatus                                              string            `pulumi:"tracesStatus"`
-	TracesUrl                                                 string            `pulumi:"tracesUrl"`
-	TracesUserId                                              int               `pulumi:"tracesUserId"`
-	Url                                                       string            `pulumi:"url"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
+	AlertmanagerAllowlistUrl string `pulumi:"alertmanagerAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
+	AlertmanagerIpAllowListCname string `pulumi:"alertmanagerIpAllowListCname"`
+	// Name of the Alertmanager instance configured for this stack.
+	AlertmanagerName string `pulumi:"alertmanagerName"`
+	// Status of the Alertmanager instance configured for this stack.
+	AlertmanagerStatus string `pulumi:"alertmanagerStatus"`
+	// Base URL of the Alertmanager instance configured for this stack.
+	AlertmanagerUrl string `pulumi:"alertmanagerUrl"`
+	// User ID of the Alertmanager instance configured for this stack.
+	AlertmanagerUserId int `pulumi:"alertmanagerUserId"`
+	// Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloudProviderUrl` provider config option to manage Cloud Provider resources for this stack.
+	CloudProviderUrl string `pulumi:"cloudProviderUrl"`
+	// Name of the cluster where this stack resides.
+	ClusterName string `pulumi:"clusterName"`
+	// Slug of the cluster where this stack resides.
+	ClusterSlug string `pulumi:"clusterSlug"`
+	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
+	ConnectionsApiUrl string `pulumi:"connectionsApiUrl"`
+	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	DeleteProtection bool `pulumi:"deleteProtection"`
+	// Description of stack.
+	Description string `pulumi:"description"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
+	FleetManagementAllowlistUrl string `pulumi:"fleetManagementAllowlistUrl"`
+	// Name of the Fleet Management instance configured for this stack.
+	FleetManagementName string `pulumi:"fleetManagementName"`
+	// Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+	FleetManagementPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+	FleetManagementPrivateConnectivityInfoAvailabilityZones []string `pulumi:"fleetManagementPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
+	FleetManagementPrivateConnectivityInfoDomainNames []string `pulumi:"fleetManagementPrivateConnectivityInfoDomainNames"`
+	// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+	FleetManagementPrivateConnectivityInfoPrivateDns string `pulumi:"fleetManagementPrivateConnectivityInfoPrivateDns"`
+	// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+	FleetManagementPrivateConnectivityInfoRegions []string `pulumi:"fleetManagementPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
+	FleetManagementPrivateConnectivityInfoServiceAttachment string `pulumi:"fleetManagementPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
+	FleetManagementPrivateConnectivityInfoServiceName string `pulumi:"fleetManagementPrivateConnectivityInfoServiceName"`
+	// Status of the Fleet Management instance configured for this stack.
+	FleetManagementStatus string `pulumi:"fleetManagementStatus"`
+	// Base URL of the Fleet Management instance configured for this stack.
+	FleetManagementUrl string `pulumi:"fleetManagementUrl"`
+	// User ID of the Fleet Management instance configured for this stack.
+	FleetManagementUserId int `pulumi:"fleetManagementUserId"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
+	GrafanasAllowlistUrl string `pulumi:"grafanasAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
+	GrafanasIpAllowListCname string `pulumi:"grafanasIpAllowListCname"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
+	GraphiteAllowlistUrl string `pulumi:"graphiteAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
+	GraphiteIpAllowListCname string `pulumi:"graphiteIpAllowListCname"`
+	GraphiteName             string `pulumi:"graphiteName"`
+	// Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
+	GraphitePrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"graphitePrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
+	GraphitePrivateConnectivityInfoAvailabilityZones []string `pulumi:"graphitePrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
+	GraphitePrivateConnectivityInfoDomainNames []string `pulumi:"graphitePrivateConnectivityInfoDomainNames"`
+	// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
+	GraphitePrivateConnectivityInfoPrivateDns string `pulumi:"graphitePrivateConnectivityInfoPrivateDns"`
+	// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
+	GraphitePrivateConnectivityInfoRegions []string `pulumi:"graphitePrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
+	GraphitePrivateConnectivityInfoServiceAttachment string `pulumi:"graphitePrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
+	GraphitePrivateConnectivityInfoServiceName string `pulumi:"graphitePrivateConnectivityInfoServiceName"`
+	GraphiteStatus                             string `pulumi:"graphiteStatus"`
+	GraphiteUrl                                string `pulumi:"graphiteUrl"`
+	GraphiteUserId                             int    `pulumi:"graphiteUserId"`
+	// The stack id assigned to this stack by Grafana.
+	Id string `pulumi:"id"`
+	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
+	InfluxUrl string `pulumi:"influxUrl"`
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
+	Labels map[string]string `pulumi:"labels"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
+	LogsAllowlistUrl string `pulumi:"logsAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
+	LogsIpAllowListCname string `pulumi:"logsIpAllowListCname"`
+	LogsName             string `pulumi:"logsName"`
+	// Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
+	LogsPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"logsPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
+	LogsPrivateConnectivityInfoAvailabilityZones []string `pulumi:"logsPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Logs (only for GCP stacks).
+	LogsPrivateConnectivityInfoDomainNames []string `pulumi:"logsPrivateConnectivityInfoDomainNames"`
+	// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
+	LogsPrivateConnectivityInfoPrivateDns string `pulumi:"logsPrivateConnectivityInfoPrivateDns"`
+	// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
+	LogsPrivateConnectivityInfoRegions []string `pulumi:"logsPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
+	LogsPrivateConnectivityInfoServiceAttachment string `pulumi:"logsPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
+	LogsPrivateConnectivityInfoServiceName string `pulumi:"logsPrivateConnectivityInfoServiceName"`
+	LogsStatus                             string `pulumi:"logsStatus"`
+	LogsUrl                                string `pulumi:"logsUrl"`
+	LogsUserId                             int    `pulumi:"logsUserId"`
+	// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
+	Name string `pulumi:"name"`
+	// Base URL of the OnCall API instance configured for this stack.
+	OncallApiUrl string `pulumi:"oncallApiUrl"`
+	// Organization id to assign to this stack.
+	OrgId int `pulumi:"orgId"`
+	// Organization name to assign to this stack.
+	OrgName string `pulumi:"orgName"`
+	// Organization slug to assign to this stack.
+	OrgSlug string `pulumi:"orgSlug"`
+	// Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
+	OtlpPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"otlpPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
+	OtlpPrivateConnectivityInfoAvailabilityZones []string `pulumi:"otlpPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
+	OtlpPrivateConnectivityInfoDomainNames []string `pulumi:"otlpPrivateConnectivityInfoDomainNames"`
+	// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
+	OtlpPrivateConnectivityInfoPrivateDns string `pulumi:"otlpPrivateConnectivityInfoPrivateDns"`
+	// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
+	OtlpPrivateConnectivityInfoRegions []string `pulumi:"otlpPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
+	OtlpPrivateConnectivityInfoServiceAttachment string `pulumi:"otlpPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
+	OtlpPrivateConnectivityInfoServiceName string `pulumi:"otlpPrivateConnectivityInfoServiceName"`
+	// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
+	OtlpUrl string `pulumi:"otlpUrl"`
+	// Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
+	PdcApiPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
+	PdcApiPrivateConnectivityInfoAvailabilityZones []string `pulumi:"pdcApiPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
+	PdcApiPrivateConnectivityInfoDomainNames []string `pulumi:"pdcApiPrivateConnectivityInfoDomainNames"`
+	// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
+	PdcApiPrivateConnectivityInfoPrivateDns string `pulumi:"pdcApiPrivateConnectivityInfoPrivateDns"`
+	// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
+	PdcApiPrivateConnectivityInfoRegions []string `pulumi:"pdcApiPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
+	PdcApiPrivateConnectivityInfoServiceAttachment string `pulumi:"pdcApiPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
+	PdcApiPrivateConnectivityInfoServiceName string `pulumi:"pdcApiPrivateConnectivityInfoServiceName"`
+	// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+	PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+	PdcGatewayPrivateConnectivityInfoAvailabilityZones []string `pulumi:"pdcGatewayPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
+	PdcGatewayPrivateConnectivityInfoDomainNames []string `pulumi:"pdcGatewayPrivateConnectivityInfoDomainNames"`
+	// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+	PdcGatewayPrivateConnectivityInfoPrivateDns string `pulumi:"pdcGatewayPrivateConnectivityInfoPrivateDns"`
+	// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+	PdcGatewayPrivateConnectivityInfoRegions []string `pulumi:"pdcGatewayPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
+	PdcGatewayPrivateConnectivityInfoServiceAttachment string `pulumi:"pdcGatewayPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
+	PdcGatewayPrivateConnectivityInfoServiceName string `pulumi:"pdcGatewayPrivateConnectivityInfoServiceName"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
+	ProfilesAllowlistUrl string `pulumi:"profilesAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
+	ProfilesIpAllowListCname string `pulumi:"profilesIpAllowListCname"`
+	ProfilesName             string `pulumi:"profilesName"`
+	// Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
+	ProfilesPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"profilesPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
+	ProfilesPrivateConnectivityInfoAvailabilityZones []string `pulumi:"profilesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
+	ProfilesPrivateConnectivityInfoDomainNames []string `pulumi:"profilesPrivateConnectivityInfoDomainNames"`
+	// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
+	ProfilesPrivateConnectivityInfoPrivateDns string `pulumi:"profilesPrivateConnectivityInfoPrivateDns"`
+	// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
+	ProfilesPrivateConnectivityInfoRegions []string `pulumi:"profilesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
+	ProfilesPrivateConnectivityInfoServiceAttachment string `pulumi:"profilesPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
+	ProfilesPrivateConnectivityInfoServiceName string `pulumi:"profilesPrivateConnectivityInfoServiceName"`
+	ProfilesStatus                             string `pulumi:"profilesStatus"`
+	ProfilesUrl                                string `pulumi:"profilesUrl"`
+	ProfilesUserId                             int    `pulumi:"profilesUserId"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
+	PrometheusAllowlistUrl string `pulumi:"prometheusAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
+	PrometheusIpAllowListCname string `pulumi:"prometheusIpAllowListCname"`
+	// Prometheus name for this instance.
+	PrometheusName string `pulumi:"prometheusName"`
+	// Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
+	PrometheusPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
+	PrometheusPrivateConnectivityInfoAvailabilityZones []string `pulumi:"prometheusPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
+	PrometheusPrivateConnectivityInfoDomainNames []string `pulumi:"prometheusPrivateConnectivityInfoDomainNames"`
+	// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
+	PrometheusPrivateConnectivityInfoPrivateDns string `pulumi:"prometheusPrivateConnectivityInfoPrivateDns"`
+	// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
+	PrometheusPrivateConnectivityInfoRegions []string `pulumi:"prometheusPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
+	PrometheusPrivateConnectivityInfoServiceAttachment string `pulumi:"prometheusPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
+	PrometheusPrivateConnectivityInfoServiceName string `pulumi:"prometheusPrivateConnectivityInfoServiceName"`
+	// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
+	PrometheusRemoteEndpoint string `pulumi:"prometheusRemoteEndpoint"`
+	// Use this URL to send prometheus metrics to Grafana cloud
+	PrometheusRemoteWriteEndpoint string `pulumi:"prometheusRemoteWriteEndpoint"`
+	// Prometheus status for this instance.
+	PrometheusStatus string `pulumi:"prometheusStatus"`
+	// Prometheus url for this instance.
+	PrometheusUrl string `pulumi:"prometheusUrl"`
+	// Prometheus user ID. Used for e.g. remote_write.
+	PrometheusUserId int `pulumi:"prometheusUserId"`
+	// The region this stack is deployed to.
+	RegionSlug string `pulumi:"regionSlug"`
+	// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
+	// available at “https://\n\n.grafana.net".
+	Slug string `pulumi:"slug"`
+	// Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `smUrl` provider config option. Note: Synthetic Monitoring requires activation either via the `syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
+	SmUrl string `pulumi:"smUrl"`
+	// Status of the stack.
+	Status string `pulumi:"status"`
+	// Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
+	TracesAllowlistUrl string `pulumi:"tracesAllowlistUrl"`
+	// Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
+	TracesIpAllowListCname string `pulumi:"tracesIpAllowListCname"`
+	TracesName             string `pulumi:"tracesName"`
+	// Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
+	TracesPrivateConnectivityInfoAvailabilityZoneIds []string `pulumi:"tracesPrivateConnectivityInfoAvailabilityZoneIds"`
+	// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
+	TracesPrivateConnectivityInfoAvailabilityZones []string `pulumi:"tracesPrivateConnectivityInfoAvailabilityZones"`
+	// GCP Private Service Connect domain names for Traces (only for GCP stacks).
+	TracesPrivateConnectivityInfoDomainNames []string `pulumi:"tracesPrivateConnectivityInfoDomainNames"`
+	// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
+	TracesPrivateConnectivityInfoPrivateDns string `pulumi:"tracesPrivateConnectivityInfoPrivateDns"`
+	// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
+	TracesPrivateConnectivityInfoRegions []string `pulumi:"tracesPrivateConnectivityInfoRegions"`
+	// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
+	TracesPrivateConnectivityInfoServiceAttachment string `pulumi:"tracesPrivateConnectivityInfoServiceAttachment"`
+	// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
+	TracesPrivateConnectivityInfoServiceName string `pulumi:"tracesPrivateConnectivityInfoServiceName"`
+	TracesStatus                             string `pulumi:"tracesStatus"`
+	// Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
+	TracesUrl    string `pulumi:"tracesUrl"`
+	TracesUserId int    `pulumi:"tracesUserId"`
+	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
+	Url string `pulumi:"url"`
 }
 
 func LookupStackOutput(ctx *pulumi.Context, args LookupStackOutputArgs, opts ...pulumi.InvokeOption) LookupStackResultOutput {
@@ -165,6 +314,8 @@ func LookupStackOutput(ctx *pulumi.Context, args LookupStackOutputArgs, opts ...
 
 // A collection of arguments for invoking getStack.
 type LookupStackOutputArgs struct {
+	// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
+	// available at “https://\n\n.grafana.net".
 	Slug pulumi.StringInput `pulumi:"slug"`
 }
 
@@ -187,114 +338,142 @@ func (o LookupStackResultOutput) ToLookupStackResultOutputWithContext(ctx contex
 	return o
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.
 func (o LookupStackResultOutput) AlertmanagerAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.AlertmanagerAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)
 func (o LookupStackResultOutput) AlertmanagerIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.AlertmanagerIpAllowListCname }).(pulumi.StringOutput)
 }
 
+// Name of the Alertmanager instance configured for this stack.
 func (o LookupStackResultOutput) AlertmanagerName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.AlertmanagerName }).(pulumi.StringOutput)
 }
 
+// Status of the Alertmanager instance configured for this stack.
 func (o LookupStackResultOutput) AlertmanagerStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.AlertmanagerStatus }).(pulumi.StringOutput)
 }
 
+// Base URL of the Alertmanager instance configured for this stack.
 func (o LookupStackResultOutput) AlertmanagerUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.AlertmanagerUrl }).(pulumi.StringOutput)
 }
 
+// User ID of the Alertmanager instance configured for this stack.
 func (o LookupStackResultOutput) AlertmanagerUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.AlertmanagerUserId }).(pulumi.IntOutput)
 }
 
+// Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloudProviderUrl` provider config option to manage Cloud Provider resources for this stack.
 func (o LookupStackResultOutput) CloudProviderUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.CloudProviderUrl }).(pulumi.StringOutput)
 }
 
+// Name of the cluster where this stack resides.
 func (o LookupStackResultOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
+// Slug of the cluster where this stack resides.
 func (o LookupStackResultOutput) ClusterSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ClusterSlug }).(pulumi.StringOutput)
 }
 
+// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 func (o LookupStackResultOutput) ConnectionsApiUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ConnectionsApiUrl }).(pulumi.StringOutput)
 }
 
+// Whether to enable delete protection for the stack, preventing accidental deletion.
 func (o LookupStackResultOutput) DeleteProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupStackResult) bool { return v.DeleteProtection }).(pulumi.BoolOutput)
 }
 
+// Description of stack.
 func (o LookupStackResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
 func (o LookupStackResultOutput) FleetManagementAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Name of the Fleet Management instance configured for this stack.
 func (o LookupStackResultOutput) FleetManagementName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.FleetManagementPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.FleetManagementPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.FleetManagementPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.FleetManagementPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) FleetManagementPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
 
+// Status of the Fleet Management instance configured for this stack.
 func (o LookupStackResultOutput) FleetManagementStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementStatus }).(pulumi.StringOutput)
 }
 
+// Base URL of the Fleet Management instance configured for this stack.
 func (o LookupStackResultOutput) FleetManagementUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.FleetManagementUrl }).(pulumi.StringOutput)
 }
 
+// User ID of the Fleet Management instance configured for this stack.
 func (o LookupStackResultOutput) FleetManagementUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.FleetManagementUserId }).(pulumi.IntOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.
 func (o LookupStackResultOutput) GrafanasAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GrafanasAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)
 func (o LookupStackResultOutput) GrafanasIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GrafanasIpAllowListCname }).(pulumi.StringOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.
 func (o LookupStackResultOutput) GraphiteAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphiteAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Graphite instance (Optional)
 func (o LookupStackResultOutput) GraphiteIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphiteIpAllowListCname }).(pulumi.StringOutput)
 }
@@ -303,30 +482,37 @@ func (o LookupStackResultOutput) GraphiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphiteName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.GraphitePrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.GraphitePrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Graphite (only for GCP stacks).
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.GraphitePrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphitePrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.GraphitePrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphitePrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) GraphitePrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.GraphitePrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
@@ -343,22 +529,27 @@ func (o LookupStackResultOutput) GraphiteUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.GraphiteUserId }).(pulumi.IntOutput)
 }
 
+// The stack id assigned to this stack by Grafana.
 func (o LookupStackResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 func (o LookupStackResultOutput) InfluxUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.InfluxUrl }).(pulumi.StringOutput)
 }
 
+// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 func (o LookupStackResultOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupStackResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 func (o LookupStackResultOutput) LogsAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
 func (o LookupStackResultOutput) LogsIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsIpAllowListCname }).(pulumi.StringOutput)
 }
@@ -367,30 +558,37 @@ func (o LookupStackResultOutput) LogsName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.LogsPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.LogsPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Logs (only for GCP stacks).
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.LogsPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.LogsPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Logs when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) LogsPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.LogsPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
@@ -407,118 +605,147 @@ func (o LookupStackResultOutput) LogsUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.LogsUserId }).(pulumi.IntOutput)
 }
 
+// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
 func (o LookupStackResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Base URL of the OnCall API instance configured for this stack.
 func (o LookupStackResultOutput) OncallApiUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OncallApiUrl }).(pulumi.StringOutput)
 }
 
+// Organization id to assign to this stack.
 func (o LookupStackResultOutput) OrgId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.OrgId }).(pulumi.IntOutput)
 }
 
+// Organization name to assign to this stack.
 func (o LookupStackResultOutput) OrgName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OrgName }).(pulumi.StringOutput)
 }
 
+// Organization slug to assign to this stack.
 func (o LookupStackResultOutput) OrgSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OrgSlug }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.OtlpPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.OtlpPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for OTLP (only for GCP stacks).
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.OtlpPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OtlpPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.OtlpPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OtlpPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) OtlpPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OtlpPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
 
+// Base URL of the OTLP instance configured for this stack. The username is the stack's ID (`id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/ for docs on how to use this.
 func (o LookupStackResultOutput) OtlpUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.OtlpUrl }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcApiPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcApiPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for PDC's API (only for GCP stacks).
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcApiPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcApiPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcApiPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcApiPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcApiPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcApiPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcGatewayPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcGatewayPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcGatewayPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcGatewayPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PdcGatewayPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcGatewayPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PdcGatewayPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PdcGatewayPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.
 func (o LookupStackResultOutput) ProfilesAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Profiles instance (Optional)
 func (o LookupStackResultOutput) ProfilesIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesIpAllowListCname }).(pulumi.StringOutput)
 }
@@ -527,30 +754,37 @@ func (o LookupStackResultOutput) ProfilesName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.ProfilesPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.ProfilesPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Profiles (only for GCP stacks).
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.ProfilesPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.ProfilesPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) ProfilesPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.ProfilesPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
@@ -567,86 +801,108 @@ func (o LookupStackResultOutput) ProfilesUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.ProfilesUserId }).(pulumi.IntOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.
 func (o LookupStackResultOutput) PrometheusAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)
 func (o LookupStackResultOutput) PrometheusIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusIpAllowListCname }).(pulumi.StringOutput)
 }
 
+// Prometheus name for this instance.
 func (o LookupStackResultOutput) PrometheusName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PrometheusPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PrometheusPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Prometheus (only for GCP stacks).
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PrometheusPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.PrometheusPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) PrometheusPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
 
+// Use this URL to query hosted metrics data e.g. Prometheus data source in Grafana
 func (o LookupStackResultOutput) PrometheusRemoteEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusRemoteEndpoint }).(pulumi.StringOutput)
 }
 
+// Use this URL to send prometheus metrics to Grafana cloud
 func (o LookupStackResultOutput) PrometheusRemoteWriteEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusRemoteWriteEndpoint }).(pulumi.StringOutput)
 }
 
+// Prometheus status for this instance.
 func (o LookupStackResultOutput) PrometheusStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusStatus }).(pulumi.StringOutput)
 }
 
+// Prometheus url for this instance.
 func (o LookupStackResultOutput) PrometheusUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.PrometheusUrl }).(pulumi.StringOutput)
 }
 
+// Prometheus user ID. Used for e.g. remote_write.
 func (o LookupStackResultOutput) PrometheusUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.PrometheusUserId }).(pulumi.IntOutput)
 }
 
+// The region this stack is deployed to.
 func (o LookupStackResultOutput) RegionSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.RegionSlug }).(pulumi.StringOutput)
 }
 
+// Subdomain that the Grafana instance will be available at (i.e. setting slug to “\n\n” will make the instance
+// available at “https://\n\n.grafana.net".
 func (o LookupStackResultOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Slug }).(pulumi.StringOutput)
 }
 
+// Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `smUrl` provider config option. Note: Synthetic Monitoring requires activation either via the `syntheticMonitoring.Installation` resource or manually in the Grafana Cloud UI before it can be used.
 func (o LookupStackResultOutput) SmUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.SmUrl }).(pulumi.StringOutput)
 }
 
+// Status of the stack.
 func (o LookupStackResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.
 func (o LookupStackResultOutput) TracesAllowlistUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesAllowlistUrl }).(pulumi.StringOutput)
 }
 
+// Comma-separated list of CNAMEs that can be whitelisted to access the Traces instance (Optional)
 func (o LookupStackResultOutput) TracesIpAllowListCname() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesIpAllowListCname }).(pulumi.StringOutput)
 }
@@ -655,30 +911,37 @@ func (o LookupStackResultOutput) TracesName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesName }).(pulumi.StringOutput)
 }
 
+// Availability Zone IDs for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoAvailabilityZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.TracesPrivateConnectivityInfoAvailabilityZoneIds }).(pulumi.StringArrayOutput)
 }
 
+// Availability Zones for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoAvailabilityZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.TracesPrivateConnectivityInfoAvailabilityZones }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect domain names for Traces (only for GCP stacks).
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoDomainNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.TracesPrivateConnectivityInfoDomainNames }).(pulumi.StringArrayOutput)
 }
 
+// Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoPrivateDns() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesPrivateConnectivityInfoPrivateDns }).(pulumi.StringOutput)
 }
 
+// Regions for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackResult) []string { return v.TracesPrivateConnectivityInfoRegions }).(pulumi.StringArrayOutput)
 }
 
+// GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoServiceAttachment() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesPrivateConnectivityInfoServiceAttachment }).(pulumi.StringOutput)
 }
 
+// Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
 func (o LookupStackResultOutput) TracesPrivateConnectivityInfoServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesPrivateConnectivityInfoServiceName }).(pulumi.StringOutput)
 }
@@ -687,6 +950,7 @@ func (o LookupStackResultOutput) TracesStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesStatus }).(pulumi.StringOutput)
 }
 
+// Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
 func (o LookupStackResultOutput) TracesUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.TracesUrl }).(pulumi.StringOutput)
 }
@@ -695,6 +959,7 @@ func (o LookupStackResultOutput) TracesUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupStackResult) int { return v.TracesUserId }).(pulumi.IntOutput)
 }
 
+// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 func (o LookupStackResultOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackResult) string { return v.Url }).(pulumi.StringOutput)
 }

@@ -4,6 +4,56 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a single assignment for a role. Conflicts with the "grafana.enterprise.RoleAssignment" resource which manages the entire set of assignments for a role.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testRole = new grafana.enterprise.Role("test_role", {
+ *     permissions: [{
+ *         action: "org.users:add",
+ *         scope: "users:*",
+ *     }],
+ *     name: "Test Role",
+ *     uid: "testrole",
+ *     version: 1,
+ *     global: true,
+ * });
+ * const testTeam = new grafana.oss.Team("test_team", {name: "terraform_test_team"});
+ * const testUser = new grafana.oss.User("test_user", {
+ *     email: "terraform_user@test.com",
+ *     login: "terraform_user@test.com",
+ *     password: "password",
+ * });
+ * const testSa = new grafana.oss.ServiceAccount("test_sa", {
+ *     name: "terraform_test_sa",
+ *     role: "Viewer",
+ * });
+ * const user = new grafana.enterprise.RoleAssignmentItem("user", {
+ *     roleUid: testRole.uid,
+ *     userId: testUser.id,
+ * });
+ * const team = new grafana.enterprise.RoleAssignmentItem("team", {
+ *     roleUid: testRole.uid,
+ *     teamId: testTeam.id,
+ * });
+ * const serviceAccount = new grafana.enterprise.RoleAssignmentItem("service_account", {
+ *     roleUid: testRole.uid,
+ *     serviceAccountId: testSa.id,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_role_assignment_item.name "{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+ * terraform import grafana_role_assignment_item.name "{{ orgID }}:{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+ * ```
+ */
 export class RoleAssignmentItem extends pulumi.CustomResource {
     /**
      * Get an existing RoleAssignmentItem resource's state with the given name, ID, and optional extra
@@ -94,8 +144,6 @@ export class RoleAssignmentItem extends pulumi.CustomResource {
             resourceInputs["userId"] = args?.userId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/roleAssignmentItem:RoleAssignmentItem" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RoleAssignmentItem.__pulumiType, name, resourceInputs, opts);
     }
 }

@@ -4,6 +4,15 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages the membership of a user in an organization.
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_org_member.name "{{ orgSlugOrID }}:{{ usernameOrID }}"
+ * ```
+ */
 export class OrgMember extends pulumi.CustomResource {
     /**
      * Get an existing OrgMember resource's state with the given name, ID, and optional extra

@@ -19,6 +19,8 @@
         "skipLibCheck": true
     },
     "files": [
+        "adaptivetraces/index.ts",
+        "adaptivetraces/policy.ts",
         "agento11y/collection.ts",
         "agento11y/evaluationRule.ts",
         "agento11y/evaluator.ts",
@@ -195,6 +197,7 @@
         "oss/dataSource.ts",
         "oss/dataSourceConfig.ts",
         "oss/folder.ts",
+        "oss/folderOwner.ts",
         "oss/folderPermission.ts",
         "oss/folderPermissionItem.ts",
         "oss/getDashboard.ts",

@@ -420,7 +420,7 @@ class AlertEnrichmentMetadataArgs:
 class AlertEnrichmentOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -433,7 +433,7 @@ class AlertEnrichmentOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -445,7 +445,7 @@ class AlertEnrichmentOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -2974,7 +2974,7 @@ class AlertRuleMetadataArgs:
 class AlertRuleOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -2987,7 +2987,7 @@ class AlertRuleOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -2999,7 +2999,7 @@ class AlertRuleOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -3059,7 +3059,7 @@ class AlertRuleSpecArgsDict(TypedDict):
     """
     notification_settings: NotRequired[pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgsDict']]]
     """
-    Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified_routing or named_routing_tree.
+    Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
     """
     panel_ref: NotRequired[pulumi.Input[Optional['AlertRuleSpecPanelRefArgsDict']]]
     """
@@ -3100,7 +3100,7 @@ class AlertRuleSpecArgs:
         :param pulumi.Input[_builtins.str] keep_firing_for: The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
         :param pulumi.Input[_builtins.int] missing_series_evals_to_resolve: The number of missing series evaluations that must occur before the rule is considered to be resolved.
-        :param pulumi.Input['AlertRuleSpecNotificationSettingsArgs'] notification_settings: Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified_routing or named_routing_tree.
+        :param pulumi.Input['AlertRuleSpecNotificationSettingsArgs'] notification_settings: Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
         :param pulumi.Input['AlertRuleSpecPanelRefArgs'] panel_ref: Reference to the dashboard panel this alert rule is associated with.
         :param pulumi.Input[_builtins.bool] paused: Sets whether the rule should be paused or not.
         :param pulumi.Input['AlertRuleSpecTriggerArgs'] trigger: The trigger configuration for the alert rule.
@@ -3240,7 +3240,7 @@ class AlertRuleSpecArgs:
     @pulumi.getter(name="notificationSettings")
     def notification_settings(self) -> pulumi.Input[Optional['AlertRuleSpecNotificationSettingsArgs']]:
         """
-        Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified_routing or named_routing_tree.
+        Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
         """
         return pulumi.get(self, "notification_settings")
 
@@ -3893,7 +3893,7 @@ class NotificationsInhibitionRuleMetadataArgs:
 class NotificationsInhibitionRuleOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -3906,7 +3906,7 @@ class NotificationsInhibitionRuleOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -3918,7 +3918,7 @@ class NotificationsInhibitionRuleOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -4245,7 +4245,7 @@ class NotificationsReceiverMetadataArgs:
 class NotificationsReceiverOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -4258,7 +4258,7 @@ class NotificationsReceiverOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -4270,7 +4270,7 @@ class NotificationsReceiverOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -7972,7 +7972,7 @@ class NotificationsReceiverSpecSnsV1ArgsDict(TypedDict):
     """
     phone_number: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
+    Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
     """
     sigv4: NotRequired[pulumi.Input[Optional['NotificationsReceiverSpecSnsV1Sigv4ArgsDict']]]
     """
@@ -7984,11 +7984,11 @@ class NotificationsReceiverSpecSnsV1ArgsDict(TypedDict):
     """
     target_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic_arn or phone_number
+    The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
     """
     topic_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If you don't specify this value, you must specify a value for the phone_number or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+    If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
     """
 
 @pulumi.input_type
@@ -8010,11 +8010,11 @@ class NotificationsReceiverSpecSnsV1Args:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] attributes: SNS message attributes
         :param pulumi.Input[_builtins.bool] disable_resolve_message: Whether to disable sending resolve messages. Defaults to `false`.
         :param pulumi.Input[_builtins.str] message: Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
-        :param pulumi.Input[_builtins.str] phone_number: Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
+        :param pulumi.Input[_builtins.str] phone_number: Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
         :param pulumi.Input['NotificationsReceiverSpecSnsV1Sigv4Args'] sigv4: Configures AWS's Signature Verification 4 signing process to sign requests
         :param pulumi.Input[_builtins.str] subject: Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
-        :param pulumi.Input[_builtins.str] target_arn: The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic_arn or phone_number
-        :param pulumi.Input[_builtins.str] topic_arn: If you don't specify this value, you must specify a value for the phone_number or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+        :param pulumi.Input[_builtins.str] target_arn: The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
+        :param pulumi.Input[_builtins.str] topic_arn: If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
         """
         pulumi.set(__self__, "uid", uid)
         if api_url is not None:
@@ -8100,7 +8100,7 @@ class NotificationsReceiverSpecSnsV1Args:
     @pulumi.getter(name="phoneNumber")
     def phone_number(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic_arn or target_arn
+        Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
         """
         return pulumi.get(self, "phone_number")
 
@@ -8136,7 +8136,7 @@ class NotificationsReceiverSpecSnsV1Args:
     @pulumi.getter(name="targetArn")
     def target_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic_arn or phone_number
+        The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
         """
         return pulumi.get(self, "target_arn")
 
@@ -8148,7 +8148,7 @@ class NotificationsReceiverSpecSnsV1Args:
     @pulumi.getter(name="topicArn")
     def topic_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If you don't specify this value, you must specify a value for the phone_number or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+        If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
         """
         return pulumi.get(self, "topic_arn")
 
@@ -9578,7 +9578,7 @@ class NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgsDict(Type
     """
     proxy_from_environment: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+    Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
     """
     proxy_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -9595,7 +9595,7 @@ class NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs:
         """
         :param pulumi.Input[_builtins.str] no_proxy: Comma-separated list of addresses that should not use a proxy.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] proxy_connect_header: Optional headers to send to proxies during CONNECT requests.
-        :param pulumi.Input[_builtins.bool] proxy_from_environment: Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+        :param pulumi.Input[_builtins.bool] proxy_from_environment: Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
         :param pulumi.Input[_builtins.str] proxy_url: HTTP proxy server to use to connect to the targets.
         """
         if no_proxy is not None:
@@ -9635,7 +9635,7 @@ class NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs:
     @pulumi.getter(name="proxyFromEnvironment")
     def proxy_from_environment(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+        Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
         """
         return pulumi.get(self, "proxy_from_environment")
 
@@ -10113,7 +10113,7 @@ class NotificationsReceiverSpecWecomV1Args:
 class NotificationsRoutingTreeMetadataArgsDict(TypedDict):
     uid: pulumi.Input[_builtins.str]
     """
-    The unique identifier of the resource.
+    The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
     """
     annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -10125,7 +10125,7 @@ class NotificationsRoutingTreeMetadataArgsDict(TypedDict):
     """
     org_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
+    The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
     """
     url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -10151,10 +10151,10 @@ class NotificationsRoutingTreeMetadataArgs:
                  uuid: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] uid: The unique identifier of the resource.
+        :param pulumi.Input[_builtins.str] uid: The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations of the resource.
         :param pulumi.Input[_builtins.str] folder_uid: The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-        :param pulumi.Input[_builtins.int] org_id: The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
+        :param pulumi.Input[_builtins.int] org_id: The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         :param pulumi.Input[_builtins.str] url: The full URL of the resource.
         :param pulumi.Input[_builtins.str] uuid: The globally unique identifier of a resource, used by the API for tracking.
         :param pulumi.Input[_builtins.str] version: The version of the resource.
@@ -10177,7 +10177,7 @@ class NotificationsRoutingTreeMetadataArgs:
     @pulumi.getter
     def uid(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the resource.
+        The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
         """
         return pulumi.get(self, "uid")
 
@@ -10213,7 +10213,7 @@ class NotificationsRoutingTreeMetadataArgs:
     @pulumi.getter(name="orgId")
     def org_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
+        The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `org_id` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stack_id` instead). Changing this value forces the resource to be recreated in the new organization.
         """
         return pulumi.get(self, "org_id")
 
@@ -10261,7 +10261,7 @@ class NotificationsRoutingTreeMetadataArgs:
 class NotificationsRoutingTreeOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -10274,7 +10274,7 @@ class NotificationsRoutingTreeOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -10286,7 +10286,7 @@ class NotificationsRoutingTreeOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -10318,7 +10318,7 @@ class NotificationsRoutingTreeSpecArgsDict(TypedDict):
     """
     routes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteArgsDict']]]]]
     """
-    Child routes of this route.
+    Routing rules for specific label sets.
     """
 
 @pulumi.input_type
@@ -10330,7 +10330,7 @@ class NotificationsRoutingTreeSpecArgs:
         """
         :param pulumi.Input['NotificationsRoutingTreeSpecDefaultsArgs'] defaults: The default values applied to alerts that do not match any specific route.
         :param pulumi.Input[_builtins.bool] disable_provenance: Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
-        :param pulumi.Input[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteArgs']]] routes: Child routes of this route.
+        :param pulumi.Input[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteArgs']]] routes: Routing rules for specific label sets.
         """
         if defaults is not None:
             pulumi.set(__self__, "defaults", defaults)
@@ -10367,7 +10367,7 @@ class NotificationsRoutingTreeSpecArgs:
     @pulumi.getter
     def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteArgs']]]]:
         """
-        Child routes of this route.
+        Routing rules for specific label sets.
         """
         return pulumi.get(self, "routes")
 
@@ -10523,7 +10523,7 @@ class NotificationsRoutingTreeSpecRouteArgsDict(TypedDict):
     """
     routes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteRouteArgsDict']]]]]
     """
-    Child routes of this route.
+    Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
     """
 
 @pulumi.input_type
@@ -10549,7 +10549,7 @@ class NotificationsRoutingTreeSpecRouteArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] mute_time_intervals: A list of time interval names that mute this route during the specified times.
         :param pulumi.Input[_builtins.str] receiver: The contact point to route notifications that match this rule to. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
         :param pulumi.Input[_builtins.str] repeat_interval: Minimum time interval for re-sending a notification if an alert is still firing. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
-        :param pulumi.Input[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteRouteArgs']]] routes: Child routes of this route.
+        :param pulumi.Input[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteRouteArgs']]] routes: Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
         """
         if active_time_intervals is not None:
             pulumi.set(__self__, "active_time_intervals", active_time_intervals)
@@ -10684,7 +10684,7 @@ class NotificationsRoutingTreeSpecRouteArgs:
     @pulumi.getter
     def routes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationsRoutingTreeSpecRouteRouteArgs']]]]:
         """
-        Child routes of this route.
+        Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
         """
         return pulumi.get(self, "routes")
 
@@ -10695,8 +10695,17 @@ class NotificationsRoutingTreeSpecRouteArgs:
 
 class NotificationsRoutingTreeSpecRouteMatcherArgsDict(TypedDict):
     label: pulumi.Input[_builtins.str]
+    """
+    The name of the label to match against.
+    """
     type: pulumi.Input[_builtins.str]
+    """
+    The matching operator. One of `=`, `!=`, `=~`, `!~`.
+    """
     value: pulumi.Input[_builtins.str]
+    """
+    The label value to match against.
+    """
 
 @pulumi.input_type
 class NotificationsRoutingTreeSpecRouteMatcherArgs:
@@ -10704,6 +10713,11 @@ class NotificationsRoutingTreeSpecRouteMatcherArgs:
                  label: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] label: The name of the label to match against.
+        :param pulumi.Input[_builtins.str] type: The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        :param pulumi.Input[_builtins.str] value: The label value to match against.
+        """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -10711,6 +10725,9 @@ class NotificationsRoutingTreeSpecRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the label to match against.
+        """
         return pulumi.get(self, "label")
 
     @label.setter
@@ -10720,6 +10737,9 @@ class NotificationsRoutingTreeSpecRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -10729,6 +10749,9 @@ class NotificationsRoutingTreeSpecRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label value to match against.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -10947,8 +10970,17 @@ class NotificationsRoutingTreeSpecRouteRouteArgs:
 
 class NotificationsRoutingTreeSpecRouteRouteMatcherArgsDict(TypedDict):
     label: pulumi.Input[_builtins.str]
+    """
+    The name of the label to match against.
+    """
     type: pulumi.Input[_builtins.str]
+    """
+    The matching operator. One of `=`, `!=`, `=~`, `!~`.
+    """
     value: pulumi.Input[_builtins.str]
+    """
+    The label value to match against.
+    """
 
 @pulumi.input_type
 class NotificationsRoutingTreeSpecRouteRouteMatcherArgs:
@@ -10956,6 +10988,11 @@ class NotificationsRoutingTreeSpecRouteRouteMatcherArgs:
                  label: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] label: The name of the label to match against.
+        :param pulumi.Input[_builtins.str] type: The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        :param pulumi.Input[_builtins.str] value: The label value to match against.
+        """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -10963,6 +11000,9 @@ class NotificationsRoutingTreeSpecRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the label to match against.
+        """
         return pulumi.get(self, "label")
 
     @label.setter
@@ -10972,6 +11012,9 @@ class NotificationsRoutingTreeSpecRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -10981,6 +11024,9 @@ class NotificationsRoutingTreeSpecRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label value to match against.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -11199,8 +11245,17 @@ class NotificationsRoutingTreeSpecRouteRouteRouteArgs:
 
 class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgsDict(TypedDict):
     label: pulumi.Input[_builtins.str]
+    """
+    The name of the label to match against.
+    """
     type: pulumi.Input[_builtins.str]
+    """
+    The matching operator. One of `=`, `!=`, `=~`, `!~`.
+    """
     value: pulumi.Input[_builtins.str]
+    """
+    The label value to match against.
+    """
 
 @pulumi.input_type
 class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs:
@@ -11208,6 +11263,11 @@ class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs:
                  label: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] label: The name of the label to match against.
+        :param pulumi.Input[_builtins.str] type: The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        :param pulumi.Input[_builtins.str] value: The label value to match against.
+        """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -11215,6 +11275,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the label to match against.
+        """
         return pulumi.get(self, "label")
 
     @label.setter
@@ -11224,6 +11287,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -11233,6 +11299,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label value to match against.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -11451,8 +11520,17 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteArgs:
 
 class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgsDict(TypedDict):
     label: pulumi.Input[_builtins.str]
+    """
+    The name of the label to match against.
+    """
     type: pulumi.Input[_builtins.str]
+    """
+    The matching operator. One of `=`, `!=`, `=~`, `!~`.
+    """
     value: pulumi.Input[_builtins.str]
+    """
+    The label value to match against.
+    """
 
 @pulumi.input_type
 class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs:
@@ -11460,6 +11538,11 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs:
                  label: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] label: The name of the label to match against.
+        :param pulumi.Input[_builtins.str] type: The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        :param pulumi.Input[_builtins.str] value: The label value to match against.
+        """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -11467,6 +11550,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the label to match against.
+        """
         return pulumi.get(self, "label")
 
     @label.setter
@@ -11476,6 +11562,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -11485,6 +11574,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label value to match against.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -11683,8 +11775,17 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArgs:
 
 class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgsDict(TypedDict):
     label: pulumi.Input[_builtins.str]
+    """
+    The name of the label to match against.
+    """
     type: pulumi.Input[_builtins.str]
+    """
+    The matching operator. One of `=`, `!=`, `=~`, `!~`.
+    """
     value: pulumi.Input[_builtins.str]
+    """
+    The label value to match against.
+    """
 
 @pulumi.input_type
 class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs:
@@ -11692,6 +11793,11 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs:
                  label: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] label: The name of the label to match against.
+        :param pulumi.Input[_builtins.str] type: The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        :param pulumi.Input[_builtins.str] value: The label value to match against.
+        """
         pulumi.set(__self__, "label", label)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -11699,6 +11805,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def label(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the label to match against.
+        """
         return pulumi.get(self, "label")
 
     @label.setter
@@ -11708,6 +11817,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -11717,6 +11829,9 @@ class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The label value to match against.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -11875,7 +11990,7 @@ class NotificationsTemplateGroupMetadataArgs:
 class NotificationsTemplateGroupOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -11888,7 +12003,7 @@ class NotificationsTemplateGroupOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -11900,7 +12015,7 @@ class NotificationsTemplateGroupOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -12139,7 +12254,7 @@ class NotificationsTimeIntervalMetadataArgs:
 class NotificationsTimeIntervalOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -12152,7 +12267,7 @@ class NotificationsTimeIntervalOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -12164,7 +12279,7 @@ class NotificationsTimeIntervalOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -12564,7 +12679,7 @@ class RecordingRuleMetadataArgs:
 class RecordingRuleOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -12577,7 +12692,7 @@ class RecordingRuleOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -12589,7 +12704,7 @@ class RecordingRuleOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 
@@ -13089,7 +13204,7 @@ class RuleSequenceMetadataArgs:
 class RuleSequenceOptionsArgsDict(TypedDict):
     manager_identity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+    Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
     """
     overwrite: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -13102,7 +13217,7 @@ class RuleSequenceOptionsArgs:
                  manager_identity: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        :param pulumi.Input[_builtins.str] manager_identity: Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         :param pulumi.Input[_builtins.bool] overwrite: Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
         """
         if manager_identity is not None:
@@ -13114,7 +13229,7 @@ class RuleSequenceOptionsArgs:
     @pulumi.getter(name="managerIdentity")
     def manager_identity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         """
         return pulumi.get(self, "manager_identity")
 

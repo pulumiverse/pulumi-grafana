@@ -11,6 +11,35 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Looks up a single Grafana OnCall user by username. To look up many users at once, use `onCall.getUsers`.
+//
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := oncall.GetUser(ctx, &oncall.GetUserArgs{
+//				Username: "alex",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetUser(ctx *pulumi.Context, args *GetUserArgs, opts ...pulumi.InvokeOption) (*GetUserResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetUserResult
@@ -23,16 +52,22 @@ func GetUser(ctx *pulumi.Context, args *GetUserArgs, opts ...pulumi.InvokeOption
 
 // A collection of arguments for invoking getUser.
 type GetUserArgs struct {
+	// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
 	Username string `pulumi:"username"`
 }
 
 // A collection of values returned by getUser.
 type GetUserResult struct {
-	Email    string   `pulumi:"email"`
-	Id       string   `pulumi:"id"`
-	Role     string   `pulumi:"role"`
-	Teams    []string `pulumi:"teams"`
-	Username string   `pulumi:"username"`
+	// The email of the user.
+	Email string `pulumi:"email"`
+	// The ID of the user.
+	Id string `pulumi:"id"`
+	// The role of the user.
+	Role string `pulumi:"role"`
+	// The IDs of the teams the user belongs to, which are the IDs the `onCall.getTeam` data source returns. Empty when the user belongs to no team.
+	Teams []string `pulumi:"teams"`
+	// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
+	Username string `pulumi:"username"`
 }
 
 func GetUserOutput(ctx *pulumi.Context, args GetUserOutputArgs, opts ...pulumi.InvokeOption) GetUserResultOutput {
@@ -42,6 +77,7 @@ func GetUserOutput(ctx *pulumi.Context, args GetUserOutputArgs, opts ...pulumi.I
 
 // A collection of arguments for invoking getUser.
 type GetUserOutputArgs struct {
+	// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
 	Username pulumi.StringInput `pulumi:"username"`
 }
 
@@ -64,22 +100,27 @@ func (o GetUserResultOutput) ToGetUserResultOutputWithContext(ctx context.Contex
 	return o
 }
 
+// The email of the user.
 func (o GetUserResultOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserResult) string { return v.Email }).(pulumi.StringOutput)
 }
 
+// The ID of the user.
 func (o GetUserResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The role of the user.
 func (o GetUserResultOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserResult) string { return v.Role }).(pulumi.StringOutput)
 }
 
+// The IDs of the teams the user belongs to, which are the IDs the `onCall.getTeam` data source returns. Empty when the user belongs to no team.
 func (o GetUserResultOutput) Teams() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUserResult) []string { return v.Teams }).(pulumi.StringArrayOutput)
 }
 
+// The user's Grafana login, which can differ from their email address. Matching is case-insensitive.
 func (o GetUserResultOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserResult) string { return v.Username }).(pulumi.StringOutput)
 }

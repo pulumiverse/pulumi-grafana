@@ -159,7 +159,41 @@ class Playlist(pulumi.CustomResource):
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Playlist resource with the given unique name, props, and options.
+        Manages Grafana playlists.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/playlist/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Playlist("test",
+            items=[
+                {
+                    "order": 2,
+                    "type": "dashboard_by_tag",
+                    "value": "terraform",
+                },
+                {
+                    "order": 1,
+                    "type": "dashboard_by_uid",
+                    "value": "cIBgcSjkk",
+                },
+            ],
+            name="My Playlist!",
+            interval="5m")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_playlist.name "{{ uid }}"
+        terraform import grafana_playlist.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -173,7 +207,41 @@ class Playlist(pulumi.CustomResource):
                  args: PlaylistArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Playlist resource with the given unique name, props, and options.
+        Manages Grafana playlists.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/playlist/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Playlist("test",
+            items=[
+                {
+                    "order": 2,
+                    "type": "dashboard_by_tag",
+                    "value": "terraform",
+                },
+                {
+                    "order": 1,
+                    "type": "dashboard_by_uid",
+                    "value": "cIBgcSjkk",
+                },
+            ],
+            name="My Playlist!",
+            interval="5m")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_playlist.name "{{ uid }}"
+        terraform import grafana_playlist.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PlaylistArgs args: The arguments to use to populate this resource's properties.
@@ -209,8 +277,6 @@ class Playlist(pulumi.CustomResource):
             __props__.__dict__["items"] = items
             __props__.__dict__["name"] = name
             __props__.__dict__["org_id"] = org_id
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/playlist:Playlist")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Playlist, __self__).__init__(
             'grafana:oss/playlist:Playlist',
             resource_name,

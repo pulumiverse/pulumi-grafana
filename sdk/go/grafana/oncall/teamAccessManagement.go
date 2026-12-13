@@ -12,6 +12,56 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages the Team Access Management setting of a Grafana OnCall team.
+//
+// Destroying this resource resets the team's setting to the OnCall default (resources visible to all users).
+//
+// * [Official documentation](https://grafana.com/docs/oncall/latest/set-up/manage-access/teams/)
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/teams/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			exampleTeam, err := oss.NewTeam(ctx, "example", &oss.TeamArgs{
+//				Name: pulumi.String("Example team"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example := oncall.GetTeamOutput(ctx, oncall.GetTeamOutputArgs{
+//				Name: exampleTeam.Name,
+//			}, nil)
+//			// Restrict the team's OnCall resources to team members and admins
+//			_, err = oncall.NewTeamAccessManagement(ctx, "example", &oncall.TeamAccessManagementArgs{
+//				TeamId:                  example.Id(),
+//				IsSharingResourcesToAll: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_oncall_team_access_management.name "{{ id }}"
+// ```
 type TeamAccessManagement struct {
 	pulumi.CustomResourceState
 

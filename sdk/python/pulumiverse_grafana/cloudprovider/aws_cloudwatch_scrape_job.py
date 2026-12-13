@@ -355,7 +355,19 @@ class AwsCloudwatchScrapeJob(pulumi.CustomResource):
                  static_labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Create a AwsCloudwatchScrapeJob resource with the given unique name, props, and options.
+        This resource allows you to scrape AWS CloudWatch metrics in Grafana Cloud without needing to run your own infrastructure.
+
+        Refer to Configure authentication for the Grafana Provider
+        for information on authentication and required access policy scopes.
+
+        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_provider_aws_cloudwatch_scrape_job.name "{{ stack_id }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -376,7 +388,19 @@ class AwsCloudwatchScrapeJob(pulumi.CustomResource):
                  args: AwsCloudwatchScrapeJobArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AwsCloudwatchScrapeJob resource with the given unique name, props, and options.
+        This resource allows you to scrape AWS CloudWatch metrics in Grafana Cloud without needing to run your own infrastructure.
+
+        Refer to Configure authentication for the Grafana Provider
+        for information on authentication and required access policy scopes.
+
+        * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_provider_aws_cloudwatch_scrape_job.name "{{ stack_id }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AwsCloudwatchScrapeJobArgs args: The arguments to use to populate this resource's properties.

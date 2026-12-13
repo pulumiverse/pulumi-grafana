@@ -32,9 +32,9 @@ class AccessPolicyRotatingTokenArgs:
         :param pulumi.Input[_builtins.str] access_policy_id: ID of the access policy for which to create a token.
         :param pulumi.Input[_builtins.str] early_rotation_window: Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expire_after: Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
-        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         :param pulumi.Input[_builtins.str] region: Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name of the access policy token. Defaults to the name.
         """
         pulumi.set(__self__, "access_policy_id", access_policy_id)
@@ -87,7 +87,7 @@ class AccessPolicyRotatingTokenArgs:
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Input[_builtins.str]:
         """
-        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         """
         return pulumi.get(self, "name_prefix")
 
@@ -111,7 +111,7 @@ class AccessPolicyRotatingTokenArgs:
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
@@ -153,13 +153,13 @@ class _AccessPolicyRotatingTokenState:
 
         :param pulumi.Input[_builtins.str] access_policy_id: ID of the access policy for which to create a token.
         :param pulumi.Input[_builtins.str] created_at: Creation date of the access policy token.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name of the access policy token. Defaults to the name.
         :param pulumi.Input[_builtins.str] early_rotation_window: Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expire_after: Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expires_at: Expiration date of the access policy token.
         :param pulumi.Input[_builtins.str] name: Name of the access policy token.
-        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         :param pulumi.Input[_builtins.bool] ready_for_rotation: Signals that the token is either expired or within the period to be early rotated.
         :param pulumi.Input[_builtins.str] region: Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] updated_at: Last update date of the access policy token.
@@ -219,7 +219,7 @@ class _AccessPolicyRotatingTokenState:
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
@@ -291,7 +291,7 @@ class _AccessPolicyRotatingTokenState:
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         """
         return pulumi.get(self, "name_prefix")
 
@@ -360,16 +360,64 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a AccessPolicyRotatingToken resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
+
+        Required access policy scopes:
+
+        * accesspolicies:read
+        * accesspolicies:write
+        * accesspolicies:delete
+
+        This is similar to the cloud.AccessPolicyToken resource, but it represents a token that will be rotated automatically over time.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        current = grafana.cloud.get_organization(slug="<your org slug>")
+        test = grafana.cloud.AccessPolicy("test",
+            realms=[{
+                "label_policies": [{
+                    "selector": "{namespace=\\"default\\"}",
+                }],
+                "type": "org",
+                "identifier": current.id,
+            }],
+            region="prod-us-east-0",
+            name="my-policy",
+            display_name="My Policy",
+            scopes=[
+                "metrics:read",
+                "logs:read",
+            ])
+        test_access_policy_rotating_token = grafana.cloud.AccessPolicyRotatingToken("test",
+            region="prod-us-east-0",
+            access_policy_id=test.policy_id,
+            name_prefix="my-policy-rotating-token",
+            display_name="My Policy Rotating Token",
+            expire_after="720h",
+            early_rotation_window="24h")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_access_policy_rotating_token.name "{{ region }}:{{ tokenId }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_policy_id: ID of the access policy for which to create a token.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name of the access policy token. Defaults to the name.
         :param pulumi.Input[_builtins.str] early_rotation_window: Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expire_after: Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
-        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         :param pulumi.Input[_builtins.str] region: Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         """
         ...
@@ -379,7 +427,55 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
                  args: AccessPolicyRotatingTokenArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AccessPolicyRotatingToken resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
+
+        Required access policy scopes:
+
+        * accesspolicies:read
+        * accesspolicies:write
+        * accesspolicies:delete
+
+        This is similar to the cloud.AccessPolicyToken resource, but it represents a token that will be rotated automatically over time.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        current = grafana.cloud.get_organization(slug="<your org slug>")
+        test = grafana.cloud.AccessPolicy("test",
+            realms=[{
+                "label_policies": [{
+                    "selector": "{namespace=\\"default\\"}",
+                }],
+                "type": "org",
+                "identifier": current.id,
+            }],
+            region="prod-us-east-0",
+            name="my-policy",
+            display_name="My Policy",
+            scopes=[
+                "metrics:read",
+                "logs:read",
+            ])
+        test_access_policy_rotating_token = grafana.cloud.AccessPolicyRotatingToken("test",
+            region="prod-us-east-0",
+            access_policy_id=test.policy_id,
+            name_prefix="my-policy-rotating-token",
+            display_name="My Policy Rotating Token",
+            expire_after="720h",
+            early_rotation_window="24h")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_access_policy_rotating_token.name "{{ region }}:{{ tokenId }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AccessPolicyRotatingTokenArgs args: The arguments to use to populate this resource's properties.
@@ -469,13 +565,13 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_policy_id: ID of the access policy for which to create a token.
         :param pulumi.Input[_builtins.str] created_at: Creation date of the access policy token.
-        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        :param pulumi.Input[_builtins.bool] delete_on_destroy: Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         :param pulumi.Input[_builtins.str] display_name: Display name of the access policy token. Defaults to the name.
         :param pulumi.Input[_builtins.str] early_rotation_window: Duration of the window before expiring where the token can be rotated (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expire_after: Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
         :param pulumi.Input[_builtins.str] expires_at: Expiration date of the access policy token.
         :param pulumi.Input[_builtins.str] name: Name of the access policy token.
-        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        :param pulumi.Input[_builtins.str] name_prefix: Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         :param pulumi.Input[_builtins.bool] ready_for_rotation: Signals that the token is either expired or within the period to be early rotated.
         :param pulumi.Input[_builtins.str] region: Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] updated_at: Last update date of the access policy token.
@@ -551,7 +647,7 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
     @pulumi.getter(name="deleteOnDestroy")
     def delete_on_destroy(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted.
+        Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expires_at` time. Use it with `lifecycle { create_before_destroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
         """
         return pulumi.get(self, "delete_on_destroy")
 
@@ -599,7 +695,7 @@ class AccessPolicyRotatingToken(pulumi.CustomResource):
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Output[_builtins.str]:
         """
-        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+        Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\\n\\n-\\n\\n'
         """
         return pulumi.get(self, "name_prefix")
 

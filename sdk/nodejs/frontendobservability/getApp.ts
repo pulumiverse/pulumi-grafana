@@ -4,6 +4,22 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = teststack.then(teststack => grafana.frontendobservability.getApp({
+ *     stackId: Number(teststack.id),
+ *     name: "test-app",
+ * }));
+ * ```
+ */
 export function getApp(args: GetAppArgs, opts?: pulumi.InvokeOptions): Promise<GetAppResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:frontendObservability/getApp:getApp", {
@@ -16,7 +32,13 @@ export function getApp(args: GetAppArgs, opts?: pulumi.InvokeOptions): Promise<G
  * A collection of arguments for invoking getApp.
  */
 export interface GetAppArgs {
+    /**
+     * The name of the Frontend Observability App. Part of the Terraform Resource ID.
+     */
     name: string;
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     stackId: number;
 }
 
@@ -24,15 +46,55 @@ export interface GetAppArgs {
  * A collection of values returned by getApp.
  */
 export interface GetAppResult {
+    /**
+     * A list of allowed origins for CORS.
+     */
     readonly allowedOrigins: string[];
+    /**
+     * The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
+     */
     readonly collectorEndpoint: string;
+    /**
+     * The backend the Frontend Observability App's telemetry is queried from (`loki` or `pinot`).
+     */
     readonly datasource: string;
+    /**
+     * The extra attributes to append in each signal.
+     */
     readonly extraLogAttributes: {[key: string]: string};
+    /**
+     * The Terraform Resource ID. This auto-generated from Frontend Observability API.
+     */
     readonly id: number;
+    /**
+     * The name of the Frontend Observability App. Part of the Terraform Resource ID.
+     */
     readonly name: string;
+    /**
+     * The settings of the Frontend Observability App.
+     */
     readonly settings: {[key: string]: string};
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     readonly stackId: number;
 }
+/**
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = teststack.then(teststack => grafana.frontendobservability.getApp({
+ *     stackId: Number(teststack.id),
+ *     name: "test-app",
+ * }));
+ * ```
+ */
 export function getAppOutput(args: GetAppOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAppResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:frontendObservability/getApp:getApp", {
@@ -45,6 +107,12 @@ export function getAppOutput(args: GetAppOutputArgs, opts?: pulumi.InvokeOutputO
  * A collection of arguments for invoking getApp.
  */
 export interface GetAppOutputArgs {
+    /**
+     * The name of the Frontend Observability App. Part of the Terraform Resource ID.
+     */
     name: pulumi.Input<string>;
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     stackId: pulumi.Input<number>;
 }

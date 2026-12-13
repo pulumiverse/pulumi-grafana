@@ -10,15 +10,513 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Slo
 {
+    /// <summary>
+    /// Resource manages Grafana SLOs (Service Level Objectives).
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
+    /// * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
+    /// * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### Ratio
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var ratio = new Grafana.Slo.SLO("ratio", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Alerting = new Grafana.Slo.Inputs.SLOAlertingArgs
+    ///         {
+    ///             Fastburn = new Grafana.Slo.Inputs.SLOAlertingFastburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate Very High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///             },
+    ///             Slowburn = new Grafana.Slo.Inputs.SLOAlertingSlowburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 Ratio = new Grafana.Slo.Inputs.SLOQueryRatioArgs
+    ///                 {
+    ///                     SuccessMetric = "kubelet_http_requests_total{status!~\"5..\"}",
+    ///                     TotalMetric = "kubelet_http_requests_total",
+    ///                     GroupByLabels = new[]
+    ///                     {
+    ///                         "job",
+    ///                         "instance",
+    ///                     },
+    ///                 },
+    ///                 Type = "ratio",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing - Ratio Query",
+    ///         Description = "Terraform Description - Ratio Query",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Advanced
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Slo.SLO("test", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Alerting = new Grafana.Slo.Inputs.SLOAlertingArgs
+    ///         {
+    ///             Fastburn = new Grafana.Slo.Inputs.SLOAlertingFastburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate Very High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///                 Enrichments = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnEnrichmentArgs
+    ///                     {
+    ///                         Type = "assistantInvestigation",
+    ///                     },
+    ///                 },
+    ///             },
+    ///             Slowburn = new Grafana.Slo.Inputs.SLOAlertingSlowburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///                 Enrichments = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnEnrichmentArgs
+    ///                     {
+    ///                         Type = "assistantInvestigation",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 Freeform = new Grafana.Slo.Inputs.SLOQueryFreeformArgs
+    ///                 {
+    ///                     Query = "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+    ///                 },
+    ///                 Type = "freeform",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing",
+    ///         Description = "Terraform Description",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Separate source and destination datasources
+    /// 
+    /// By default the SLI query is evaluated against the datasource named in `DestinationDatasource`. Set `SourceDatasourceUid` on the `Freeform` or `Ratio` block to read the raw metrics from a different datasource while still writing the generated recording and alerting rules to the destination.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var sourcePrometheus = new Grafana.Oss.DataSource("source_prometheus", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "SLO Source Prometheus",
+    ///         Url = "https://prometheus.example.com/",
+    ///     });
+    /// 
+    ///     var sourceDatasource = new Grafana.Slo.SLO("source_datasource", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 Freeform = new Grafana.Slo.Inputs.SLOQueryFreeformArgs
+    ///                 {
+    ///                     Query = "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+    ///                     SourceDatasourceUid = sourcePrometheus.Uid,
+    ///                 },
+    ///                 Type = "freeform",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing - Separate Source Datasource",
+    ///         Description = "Terraform Description - Separate Source Datasource",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Grafana Queries - Any supported datasource
+    /// 
+    /// Grafana Queries use the GrafanaQueries field. It expects a JSON string list of valid grafana query JSON objects, the same as you'll find assigned to a Grafana Dashboard panel `Targets` field.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Slo.SLO("test", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Alerting = new Grafana.Slo.Inputs.SLOAlertingArgs
+    ///         {
+    ///             Fastburn = new Grafana.Slo.Inputs.SLOAlertingFastburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate Very High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingFastburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///             },
+    ///             Slowburn = new Grafana.Slo.Inputs.SLOAlertingSlowburnArgs
+    ///             {
+    ///                 Annotations = new[]
+    ///                 {
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "name",
+    ///                         Value = "SLO Burn Rate High",
+    ///                     },
+    ///                     new Grafana.Slo.Inputs.SLOAlertingSlowburnAnnotationArgs
+    ///                     {
+    ///                         Key = "description",
+    ///                         Value = "Error budget is burning too fast",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 GrafanaQueries = new Grafana.Slo.Inputs.SLOQueryGrafanaQueriesArgs
+    ///                 {
+    ///                     GrafanaQueries = JsonSerializer.Serialize(new[]
+    ///                     {
+    ///                         new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                             {
+    ///                                 ["type"] = "graphite",
+    ///                                 ["uid"] = "datasource-uid",
+    ///                             },
+    ///                             ["refId"] = "Success",
+    ///                             ["target"] = "groupByNode(perSecond(web.*.http.2xx_success.*.*), 3, 'avg')",
+    ///                         },
+    ///                         new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                             {
+    ///                                 ["type"] = "graphite",
+    ///                                 ["uid"] = "datasource-uid",
+    ///                             },
+    ///                             ["refId"] = "Total",
+    ///                             ["target"] = "groupByNode(perSecond(web.*.http.5xx_errors.*.*), 3, 'avg')",
+    ///                         },
+    ///                         new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                             {
+    ///                                 ["type"] = "__expr__",
+    ///                                 ["uid"] = "__expr__",
+    ///                             },
+    ///                             ["expression"] = "$Success / $Total",
+    ///                             ["refId"] = "Expression",
+    ///                             ["type"] = "math",
+    ///                         },
+    ///                     }),
+    ///                 },
+    ///                 Type = "grafana_queries",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing",
+    ///         Description = "Terraform Description",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// For a complete list, see [supported data sources](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/set-up/additionaldatasources/#supported-data-sources).
+    /// 
+    /// ### RCA workbench entities - Knowledge Graph search expression
+    /// 
+    /// Set `SearchExpression` to scope the SLO to a set of Knowledge Graph entities. The SLO then links to the Asserts RCA workbench from the SLO list and performance pages, and its generated burn-rate alert rules carry a `WorkbenchTroubleshootUrl` annotation pointing at those entities.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var searchExpression = new Grafana.Slo.SLO("search_expression", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 Freeform = new Grafana.Slo.Inputs.SLOQueryFreeformArgs
+    ///                 {
+    ///                     Query = "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+    ///                 },
+    ///                 Type = "freeform",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing - Entity Search Expression",
+    ///         Description = "Terraform Description - Entity Search Expression",
+    ///         SearchExpression = "shipping connected services",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// For the expression syntax, see [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches).
+    /// 
+    /// ### Custom dashboard
+    /// 
+    /// Set `CustomDashboardUid` to point the SLO at an existing Grafana dashboard instead of the dashboard generated for it. The SLO's dashboard links and its generated alert rule annotation URLs then use that dashboard. The dashboard is not created or managed by the SLO, and the UID is only checked for format, not existence.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var customDashboard = new Grafana.Slo.SLO("custom_dashboard", new()
+    ///     {
+    ///         DestinationDatasource = new Grafana.Slo.Inputs.SLODestinationDatasourceArgs
+    ///         {
+    ///             Uid = "grafanacloud-prom",
+    ///         },
+    ///         Labels = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOLabelArgs
+    ///             {
+    ///                 Key = "slo",
+    ///                 Value = "terraform",
+    ///             },
+    ///         },
+    ///         Objectives = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOObjectiveArgs
+    ///             {
+    ///                 Value = 0.995,
+    ///                 Window = "30d",
+    ///             },
+    ///         },
+    ///         Queries = new[]
+    ///         {
+    ///             new Grafana.Slo.Inputs.SLOQueryArgs
+    ///             {
+    ///                 Freeform = new Grafana.Slo.Inputs.SLOQueryFreeformArgs
+    ///                 {
+    ///                     Query = "sum(rate(apiserver_request_total{code!=\"500\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+    ///                 },
+    ///                 Type = "freeform",
+    ///             },
+    ///         },
+    ///         Name = "Terraform Testing - Custom Dashboard",
+    ///         Description = "Terraform Description - Custom Dashboard",
+    ///         CustomDashboardUid = "my-service-overview",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// For additional help with SLOs, view our [documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/).
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_slo.name "{{ uuid }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:slo/sLO:SLO")]
     public partial class SLO : global::Pulumi.CustomResource
     {
         /// <summary>
         /// Configures the alerting rules that will be generated for each
-        /// 				time window associated with the SLO. Grafana SLOs can generate
-        /// 				alerts when the short-term error budget burn is very high, the
-        /// 				long-term error budget burn rate is high, or when the remaining
-        /// 				error budget is below a certain threshold. Annotations and Labels support templating.
+        /// 			time window associated with the SLO. Grafana SLOs can generate
+        /// 			alerts when the short-term error budget burn is very high, the
+        /// 			long-term error budget burn rate is high, or when the remaining
+        /// 			error budget is below a certain threshold. Annotations and Labels support templating.
         /// </summary>
         [Output("alerting")]
         public Output<Outputs.SLOAlerting?> Alerting { get; private set; } = null!;
@@ -48,7 +546,7 @@ namespace Pulumiverse.Grafana.Slo
         public Output<string?> FolderUid { get; private set; } = null!;
 
         /// <summary>
-        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
         /// </summary>
         [Output("labels")]
         public Output<ImmutableArray<Outputs.SLOLabel>> Labels { get; private set; } = null!;
@@ -107,10 +605,6 @@ namespace Pulumiverse.Grafana.Slo
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/sLO:SLO" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -136,10 +630,10 @@ namespace Pulumiverse.Grafana.Slo
     {
         /// <summary>
         /// Configures the alerting rules that will be generated for each
-        /// 				time window associated with the SLO. Grafana SLOs can generate
-        /// 				alerts when the short-term error budget burn is very high, the
-        /// 				long-term error budget burn rate is high, or when the remaining
-        /// 				error budget is below a certain threshold. Annotations and Labels support templating.
+        /// 			time window associated with the SLO. Grafana SLOs can generate
+        /// 			alerts when the short-term error budget burn is very high, the
+        /// 			long-term error budget burn rate is high, or when the remaining
+        /// 			error budget is below a certain threshold. Annotations and Labels support templating.
         /// </summary>
         [Input("alerting")]
         public Input<Inputs.SLOAlertingArgs>? Alerting { get; set; }
@@ -172,7 +666,7 @@ namespace Pulumiverse.Grafana.Slo
         private InputList<Inputs.SLOLabelArgs>? _labels;
 
         /// <summary>
-        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
         /// </summary>
         public InputList<Inputs.SLOLabelArgs> Labels
         {
@@ -232,10 +726,10 @@ namespace Pulumiverse.Grafana.Slo
     {
         /// <summary>
         /// Configures the alerting rules that will be generated for each
-        /// 				time window associated with the SLO. Grafana SLOs can generate
-        /// 				alerts when the short-term error budget burn is very high, the
-        /// 				long-term error budget burn rate is high, or when the remaining
-        /// 				error budget is below a certain threshold. Annotations and Labels support templating.
+        /// 			time window associated with the SLO. Grafana SLOs can generate
+        /// 			alerts when the short-term error budget burn is very high, the
+        /// 			long-term error budget burn rate is high, or when the remaining
+        /// 			error budget is below a certain threshold. Annotations and Labels support templating.
         /// </summary>
         [Input("alerting")]
         public Input<Inputs.SLOAlertingGetArgs>? Alerting { get; set; }
@@ -268,7 +762,7 @@ namespace Pulumiverse.Grafana.Slo
         private InputList<Inputs.SLOLabelGetArgs>? _labels;
 
         /// <summary>
-        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        /// Additional labels that will be attached to all metrics generated from the query. These labels are useful for grouping SLOs in dashboard views that you create by hand. Labels must adhere to Prometheus label name schema - "^[a-zA-Z*][a-zA-Z0-9*]*$"
         /// </summary>
         public InputList<Inputs.SLOLabelGetArgs> Labels
         {

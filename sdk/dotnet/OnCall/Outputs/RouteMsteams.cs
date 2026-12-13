@@ -15,7 +15,7 @@ namespace Pulumiverse.Grafana.OnCall.Outputs
     public sealed class RouteMsteams
     {
         /// <summary>
-        /// Enable notification in MS teams.
+        /// Enable notification in MS teams. Defaults to `True`.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>

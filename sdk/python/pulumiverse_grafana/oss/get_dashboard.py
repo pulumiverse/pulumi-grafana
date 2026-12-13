@@ -64,16 +64,25 @@ class GetDashboardResult:
     @_builtins.property
     @pulumi.getter(name="configJson")
     def config_json(self) -> _builtins.str:
+        """
+        The complete dashboard model JSON.
+        """
         return pulumi.get(self, "config_json")
 
     @_builtins.property
     @pulumi.getter(name="dashboardId")
     def dashboard_id(self) -> Optional[_builtins.int]:
+        """
+        The numerical ID of the Grafana dashboard. Specify either this or `uid`. Defaults to `-1`.
+        """
         return pulumi.get(self, "dashboard_id")
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
     def folder_uid(self) -> _builtins.str:
+        """
+        The UID of the folder where the Grafana dashboard is found.
+        """
         return pulumi.get(self, "folder_uid")
 
     @_builtins.property
@@ -87,36 +96,57 @@ class GetDashboardResult:
     @_builtins.property
     @pulumi.getter(name="isStarred")
     def is_starred(self) -> _builtins.bool:
+        """
+        Whether or not the Grafana dashboard is starred. Starred Dashboards will show up on your own Home Dashboard by default, and are a convenient way to mark Dashboards that you’re interested in.
+        """
         return pulumi.get(self, "is_starred")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
+        """
+        The Organization ID. If not set, the Org ID defined in the provider block will be used.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
+        """
+        URL slug of the dashboard (deprecated).
+        """
         return pulumi.get(self, "slug")
 
     @_builtins.property
     @pulumi.getter
     def title(self) -> _builtins.str:
+        """
+        The title of the Grafana dashboard.
+        """
         return pulumi.get(self, "title")
 
     @_builtins.property
     @pulumi.getter
     def uid(self) -> Optional[_builtins.str]:
+        """
+        The uid of the Grafana dashboard. Specify either this or `dashboard_id`. Defaults to ``.
+        """
         return pulumi.get(self, "uid")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        The full URL of the dashboard.
+        """
         return pulumi.get(self, "url")
 
     @_builtins.property
     @pulumi.getter
     def version(self) -> _builtins.int:
+        """
+        The numerical version of the Grafana dashboard.
+        """
         return pulumi.get(self, "version")
 
 
@@ -144,7 +174,34 @@ def get_dashboard(dashboard_id: Optional[_builtins.int] = None,
                   uid: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDashboardResult:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+    * [Dashboard HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Dashboard("test", config_json=json.dumps({
+        "id": 12345,
+        "uid": "test-ds-dashboard-uid",
+        "title": "Production Overview",
+        "tags": ["templated"],
+        "timezone": "browser",
+        "schemaVersion": 16,
+        "version": 0,
+        "refresh": "25s",
+    }))
+    from_uid = grafana.oss.get_dashboard(uid="test-ds-dashboard-uid")
+    ```
+
+
+    :param _builtins.int dashboard_id: The numerical ID of the Grafana dashboard. Specify either this or `uid`. Defaults to `-1`.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param _builtins.str uid: The uid of the Grafana dashboard. Specify either this or `dashboard_id`. Defaults to ``.
     """
     __args__ = dict()
     __args__['dashboardId'] = dashboard_id
@@ -170,7 +227,34 @@ def get_dashboard_output(dashboard_id: pulumi.Input[Optional[Optional[_builtins.
                          uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+    * [Dashboard HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Dashboard("test", config_json=json.dumps({
+        "id": 12345,
+        "uid": "test-ds-dashboard-uid",
+        "title": "Production Overview",
+        "tags": ["templated"],
+        "timezone": "browser",
+        "schemaVersion": 16,
+        "version": 0,
+        "refresh": "25s",
+    }))
+    from_uid = grafana.oss.get_dashboard(uid="test-ds-dashboard-uid")
+    ```
+
+
+    :param _builtins.int dashboard_id: The numerical ID of the Grafana dashboard. Specify either this or `uid`. Defaults to `-1`.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param _builtins.str uid: The uid of the Grafana dashboard. Specify either this or `dashboard_id`. Defaults to ``.
     """
     __args__ = dict()
     __args__['dashboardId'] = dashboard_id

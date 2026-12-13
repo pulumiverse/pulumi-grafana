@@ -4,6 +4,41 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana library panels.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/manage-library-panels/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/library_element/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.LibraryPanel("test", {
+ *     name: "panel",
+ *     modelJson: JSON.stringify({
+ *         gridPos: {
+ *             x: 0,
+ *             y: 0,
+ *             h: 10,
+ *             w: 10,
+ *         },
+ *         title: "panel",
+ *         type: "text",
+ *         version: 0,
+ *     }),
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_library_panel.name "{{ uid }}"
+ * terraform import grafana_library_panel.name "{{ orgID }}:{{ uid }}"
+ * ```
+ */
 export class LibraryPanel extends pulumi.CustomResource {
     /**
      * Get an existing LibraryPanel resource's state with the given name, ID, and optional extra
@@ -142,8 +177,6 @@ export class LibraryPanel extends pulumi.CustomResource {
             resourceInputs["version"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/libraryPanel:LibraryPanel" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(LibraryPanel.__pulumiType, name, resourceInputs, opts);
     }
 }

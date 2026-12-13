@@ -6,6 +6,107 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana Alert Rules.
+ *
+ * This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const alertruleFolder = new grafana.oss.Folder("alertrule_folder", {title: "Alert Rule Folder"});
+ * const example = new grafana.alerting.v1beta1.AlertRule("example", {
+ *     metadata: {
+ *         uid: "example-alert-rule",
+ *         folderUid: alertruleFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         notificationSettings: {
+ *             simplifiedRouting: {
+ *                 contactPoint: "grafana-default-email",
+ *             },
+ *         },
+ *         title: "Example Alert Rule",
+ *         paused: true,
+ *         expressions: {
+ *             A: {
+ *                 model: JSON.stringify({
+ *                     datasource: {
+ *                         type: "prometheus",
+ *                         uid: "ds_uid",
+ *                     },
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 }),
+ *                 datasourceUid: "ds_uid",
+ *                 relativeTimeRange: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 source: true,
+ *             },
+ *             B: {
+ *                 model: JSON.stringify({
+ *                     conditions: [{
+ *                         evaluator: {
+ *                             params: [1],
+ *                             type: "gt",
+ *                         },
+ *                         operator: {
+ *                             type: "and",
+ *                         },
+ *                         query: {
+ *                             params: ["C"],
+ *                         },
+ *                         reducer: {
+ *                             params: [],
+ *                             type: "last",
+ *                         },
+ *                         type: "query",
+ *                     }],
+ *                     datasource: {
+ *                         type: "__expr__",
+ *                         uid: "__expr__",
+ *                     },
+ *                     expression: "A",
+ *                     intervalMs: 1000,
+ *                     maxDataPoints: 43200,
+ *                     refId: "C",
+ *                     type: "threshold",
+ *                 }),
+ *                 datasourceUid: "__expr__",
+ *             },
+ *         },
+ *         "for": "5m",
+ *         labels: {
+ *             severity: "critical",
+ *         },
+ *         annotations: {
+ *             runbook_url: "https://example.com",
+ *         },
+ *         noDataState: "KeepLast",
+ *         execErrState: "KeepLast",
+ *         missingSeriesEvalsToResolve: 5,
+ *         panelRef: {
+ *             dashboardUid: "dashboard123",
+ *             panelId: 5,
+ *         },
+ *     },
+ * });
+ * ```
+ */
 export class AlertRule extends pulumi.CustomResource {
     /**
      * Get an existing AlertRule resource's state with the given name, ID, and optional extra
@@ -81,8 +182,6 @@ export class AlertRule extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/v0alpha1/alertRule:AlertRule" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(AlertRule.__pulumiType, name, resourceInputs, opts);
     }
 }

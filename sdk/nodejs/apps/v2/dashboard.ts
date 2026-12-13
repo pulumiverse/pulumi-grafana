@@ -6,6 +6,48 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana dashboards using the v2 (Dynamic Dashboards) schema.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.apps.v2.Dashboard("example", {
+ *     metadata: {
+ *         uid: "example-dashboard-v2",
+ *     },
+ *     spec: {
+ *         title: "Example Dashboard V2",
+ *         json: JSON.stringify({
+ *             title: "Example Dashboard V2",
+ *             cursorSync: "Off",
+ *             elements: {},
+ *             layout: {
+ *                 kind: "GridLayout",
+ *                 spec: {
+ *                     items: [],
+ *                 },
+ *             },
+ *             links: [],
+ *             preload: false,
+ *             annotations: [],
+ *             variables: [],
+ *             timeSettings: {
+ *                 timezone: "browser",
+ *                 from: "now-6h",
+ *                 to: "now",
+ *             },
+ *         }),
+ *     },
+ * });
+ * ```
+ */
 export class Dashboard extends pulumi.CustomResource {
     /**
      * Get an existing Dashboard resource's state with the given name, ID, and optional extra

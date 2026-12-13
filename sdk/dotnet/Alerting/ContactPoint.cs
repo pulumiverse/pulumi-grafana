@@ -10,6 +10,56 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting
 {
+    /// <summary>
+    /// Manages Grafana Alerting contact points.
+    /// 
+    /// &gt; **Deprecated:** use `grafana.alerting/v1beta1.NotificationsReceiver` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+    /// 
+    /// * Official documentation
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#contact-points)
+    /// 
+    /// This resource requires Grafana 9.1.0 or later.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myContactPoint = new Grafana.Alerting.ContactPoint("my_contact_point", new()
+    ///     {
+    ///         Emails = new[]
+    ///         {
+    ///             new Grafana.Alerting.Inputs.ContactPointEmailArgs
+    ///             {
+    ///                 Addresses = new[]
+    ///                 {
+    ///                     "one@company.org",
+    ///                     "two@company.org",
+    ///                 },
+    ///                 Message = "{{ len .Alerts.Firing }} firing.",
+    ///                 Subject = "{{ template \"default.title\" .}}",
+    ///                 SingleEmail = true,
+    ///                 DisableResolveMessage = false,
+    ///             },
+    ///         },
+    ///         Name = "My Contact Point",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_contact_point.name "{{ name }}"
+    /// terraform import grafana_contact_point.name "{{ orgID }}:{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/contactPoint:ContactPoint")]
     public partial class ContactPoint : global::Pulumi.CustomResource
     {
@@ -26,7 +76,7 @@ namespace Pulumiverse.Grafana.Alerting
         public Output<ImmutableArray<Outputs.ContactPointDingding>> Dingdings { get; private set; } = null!;
 
         /// <summary>
-        /// Allow modifying the contact point from other sources than Terraform or the Grafana API.
+        /// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Output("disableProvenance")]
         public Output<bool?> DisableProvenance { get; private set; } = null!;
@@ -187,10 +237,6 @@ namespace Pulumiverse.Grafana.Alerting
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/contactPoint:ContactPoint" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -239,7 +285,7 @@ namespace Pulumiverse.Grafana.Alerting
         }
 
         /// <summary>
-        /// Allow modifying the contact point from other sources than Terraform or the Grafana API.
+        /// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }
@@ -529,7 +575,7 @@ namespace Pulumiverse.Grafana.Alerting
         }
 
         /// <summary>
-        /// Allow modifying the contact point from other sources than Terraform or the Grafana API.
+        /// Allow modifying the contact point from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }

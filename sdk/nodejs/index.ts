@@ -10,6 +10,7 @@ import { Provider } from "./provider";
 
 
 // Export sub-modules:
+import * as adaptivetraces from "./adaptivetraces";
 import * as agento11y from "./agento11y";
 import * as alerting from "./alerting";
 import * as apps from "./apps";
@@ -32,6 +33,7 @@ import * as syntheticmonitoring from "./syntheticmonitoring";
 import * as types from "./types";
 
 export {
+    adaptivetraces,
     agento11y,
     alerting,
     apps,

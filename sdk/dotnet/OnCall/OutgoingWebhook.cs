@@ -10,6 +10,54 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
+    /// <summary>
+    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myTeam = Grafana.Oss.GetTeam.Invoke(new()
+    ///     {
+    ///         Name = "my team",
+    ///     });
+    /// 
+    ///     var myTeamGetTeam = Grafana.OnCall.GetTeam.Invoke(new()
+    ///     {
+    ///         Name = myTeam.Apply(getTeamResult =&gt; getTeamResult.Name),
+    ///     });
+    /// 
+    ///     var test_acc_outgoingWebhook = new Grafana.OnCall.OutgoingWebhook("test-acc-outgoing_webhook", new()
+    ///     {
+    ///         Name = "my outgoing webhook",
+    ///         Url = "https://example.com/",
+    ///         TeamId = myTeamGetTeam.Apply(getTeamResult =&gt; getTeamResult.Id),
+    ///     });
+    /// 
+    ///     var test_acc_outgoingWebhook_incident = new Grafana.OnCall.OutgoingWebhook("test-acc-outgoing_webhook-incident", new()
+    ///     {
+    ///         Name = "my outgoing incident webhook",
+    ///         Preset = "incident_webhook",
+    ///         HttpMethod = "POST",
+    ///         Url = "https://example.com/",
+    ///         TriggerType = "incident declared",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_oncall_outgoing_webhook.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:onCall/outgoingWebhook:OutgoingWebhook")]
     public partial class OutgoingWebhook : global::Pulumi.CustomResource
     {
@@ -38,7 +86,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> Headers { get; private set; } = null!;
 
         /// <summary>
-        /// The HTTP method used in the request made by the outgoing webhook.
+        /// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         /// </summary>
         [Output("httpMethod")]
         public Output<string?> HttpMethod { get; private set; } = null!;
@@ -50,7 +98,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<ImmutableArray<string>> IntegrationFilters { get; private set; } = null!;
 
         /// <summary>
-        /// Controls whether the outgoing webhook will trigger or is ignored.
+        /// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `True`.
         /// </summary>
         [Output("isWebhookEnabled")]
         public Output<bool?> IsWebhookEnabled { get; private set; } = null!;
@@ -86,7 +134,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> TriggerTemplate { get; private set; } = null!;
 
         /// <summary>
-        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `Escalation`.
         /// </summary>
         [Output("triggerType")]
         public Output<string?> TriggerType { get; private set; } = null!;
@@ -190,7 +238,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? Headers { get; set; }
 
         /// <summary>
-        /// The HTTP method used in the request made by the outgoing webhook.
+        /// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         /// </summary>
         [Input("httpMethod")]
         public Input<string>? HttpMethod { get; set; }
@@ -208,7 +256,7 @@ namespace Pulumiverse.Grafana.OnCall
         }
 
         /// <summary>
-        /// Controls whether the outgoing webhook will trigger or is ignored.
+        /// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `True`.
         /// </summary>
         [Input("isWebhookEnabled")]
         public Input<bool>? IsWebhookEnabled { get; set; }
@@ -254,7 +302,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? TriggerTemplate { get; set; }
 
         /// <summary>
-        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `Escalation`.
         /// </summary>
         [Input("triggerType")]
         public Input<string>? TriggerType { get; set; }
@@ -314,7 +362,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? Headers { get; set; }
 
         /// <summary>
-        /// The HTTP method used in the request made by the outgoing webhook.
+        /// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         /// </summary>
         [Input("httpMethod")]
         public Input<string>? HttpMethod { get; set; }
@@ -332,7 +380,7 @@ namespace Pulumiverse.Grafana.OnCall
         }
 
         /// <summary>
-        /// Controls whether the outgoing webhook will trigger or is ignored.
+        /// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `True`.
         /// </summary>
         [Input("isWebhookEnabled")]
         public Input<bool>? IsWebhookEnabled { get; set; }
@@ -378,7 +426,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? TriggerTemplate { get; set; }
 
         /// <summary>
-        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        /// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `Escalation`, `alert group created`, `status change`, `Acknowledge`, `Resolve`, `Silence`, `Unsilence`, `Unresolve`, `Unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `Escalation`.
         /// </summary>
         [Input("triggerType")]
         public Input<string>? TriggerType { get; set; }

@@ -12,12 +12,72 @@ namespace Pulumiverse.Grafana.Connections
 {
     public static class GetMetricsEndpointScrapeJob
     {
+        /// <summary>
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var dsTest = Grafana.Connections.GetMetricsEndpointScrapeJob.Invoke(new()
+        ///     {
+        ///         StackId = "1",
+        ///         Name = "my-scrape-job",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetMetricsEndpointScrapeJobResult> InvokeAsync(GetMetricsEndpointScrapeJobArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetMetricsEndpointScrapeJobResult>("grafana:connections/getMetricsEndpointScrapeJob:getMetricsEndpointScrapeJob", args ?? new GetMetricsEndpointScrapeJobArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var dsTest = Grafana.Connections.GetMetricsEndpointScrapeJob.Invoke(new()
+        ///     {
+        ///         StackId = "1",
+        ///         Name = "my-scrape-job",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetMetricsEndpointScrapeJobResult> Invoke(GetMetricsEndpointScrapeJobInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetMetricsEndpointScrapeJobResult>("grafana:connections/getMetricsEndpointScrapeJob:getMetricsEndpointScrapeJob", args ?? new GetMetricsEndpointScrapeJobInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var dsTest = Grafana.Connections.GetMetricsEndpointScrapeJob.Invoke(new()
+        ///     {
+        ///         StackId = "1",
+        ///         Name = "my-scrape-job",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetMetricsEndpointScrapeJobResult> Invoke(GetMetricsEndpointScrapeJobInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetMetricsEndpointScrapeJobResult>("grafana:connections/getMetricsEndpointScrapeJob:getMetricsEndpointScrapeJob", args ?? new GetMetricsEndpointScrapeJobInvokeArgs(), options.WithDefaults());
     }
@@ -25,14 +85,24 @@ namespace Pulumiverse.Grafana.Connections
 
     public sealed class GetMetricsEndpointScrapeJobArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
+        /// <summary>
+        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        /// </summary>
         [Input("stackId", required: true)]
         public string StackId { get; set; } = null!;
 
         [Input("staticLabels")]
         private Dictionary<string, string>? _staticLabels;
+
+        /// <summary>
+        /// Extra labels to add to scraped series
+        /// </summary>
         public Dictionary<string, string> StaticLabels
         {
             get => _staticLabels ?? (_staticLabels = new Dictionary<string, string>());
@@ -47,14 +117,24 @@ namespace Pulumiverse.Grafana.Connections
 
     public sealed class GetMetricsEndpointScrapeJobInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
+        /// <summary>
+        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        /// </summary>
         [Input("stackId", required: true)]
         public Input<string> StackId { get; set; } = null!;
 
         [Input("staticLabels")]
         private InputMap<string>? _staticLabels;
+
+        /// <summary>
+        /// Extra labels to add to scraped series
+        /// </summary>
         public InputMap<string> StaticLabels
         {
             get => _staticLabels ?? (_staticLabels = new InputMap<string>());
@@ -71,16 +151,49 @@ namespace Pulumiverse.Grafana.Connections
     [OutputType]
     public sealed class GetMetricsEndpointScrapeJobResult
     {
+        /// <summary>
+        /// Password for basic authentication.
+        /// </summary>
         public readonly string AuthenticationBasicPassword;
+        /// <summary>
+        /// Username for basic authentication.
+        /// </summary>
         public readonly string AuthenticationBasicUsername;
+        /// <summary>
+        /// Token for authentication bearer.
+        /// </summary>
         public readonly string AuthenticationBearerToken;
+        /// <summary>
+        /// Method to pass authentication credentials: basic or bearer.
+        /// </summary>
         public readonly string AuthenticationMethod;
+        /// <summary>
+        /// Whether the metrics endpoint scrape job is enabled or not.
+        /// </summary>
         public readonly bool Enabled;
+        /// <summary>
+        /// The Terraform Resource ID. This has the format "{{ StackId }}:{{ name }}".
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
+        /// </summary>
         public readonly int ScrapeIntervalSeconds;
+        /// <summary>
+        /// The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        /// </summary>
         public readonly string StackId;
+        /// <summary>
+        /// Extra labels to add to scraped series
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? StaticLabels;
+        /// <summary>
+        /// The url to scrape metrics.
+        /// </summary>
         public readonly string Url;
 
         [OutputConstructor]

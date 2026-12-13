@@ -6,6 +6,9 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages a Secrets Management keeper.
+ */
 export class SecretKeeper extends pulumi.CustomResource {
     /**
      * Get an existing SecretKeeper resource's state with the given name, ID, and optional extra

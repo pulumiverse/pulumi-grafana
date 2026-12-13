@@ -4,6 +4,32 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * **Note:** This resource is available only with Grafana 9.1+.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const admin = new grafana.oss.ServiceAccount("admin", {
+ *     name: "admin sa",
+ *     role: "Admin",
+ *     isDisabled: false,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_service_account.name "{{ id }}"
+ * terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
+ * ```
+ */
 export class ServiceAccount extends pulumi.CustomResource {
     /**
      * Get an existing ServiceAccount resource's state with the given name, ID, and optional extra
@@ -88,8 +114,6 @@ export class ServiceAccount extends pulumi.CustomResource {
             resourceInputs["role"] = args?.role;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/serviceAccount:ServiceAccount" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(ServiceAccount.__pulumiType, name, resourceInputs, opts);
     }
 }

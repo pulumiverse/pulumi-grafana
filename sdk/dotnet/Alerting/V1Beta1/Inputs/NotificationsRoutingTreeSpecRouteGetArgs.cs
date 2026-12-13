@@ -95,7 +95,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
         private InputList<Inputs.NotificationsRoutingTreeSpecRouteRouteGetArgs>? _routes;
 
         /// <summary>
-        /// Child routes of this route.
+        /// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
         /// </summary>
         public InputList<Inputs.NotificationsRoutingTreeSpecRouteRouteGetArgs> Routes
         {

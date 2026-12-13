@@ -143,7 +143,43 @@ class Thresholds(pulumi.CustomResource):
                  resource_thresholds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ThresholdsResourceThresholdArgs', 'ThresholdsResourceThresholdArgsDict', 'outputs.ThresholdsResourceThreshold']]]]] = None,
                  __props__=None):
         """
-        Create a Thresholds resource with the given unique name, props, and options.
+        Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        basic = grafana.assert_.Thresholds("basic",
+            request_thresholds=[{
+                "entity_name": "payment-service",
+                "assertion_name": "ErrorRatioBreach",
+                "request_type": "inbound",
+                "request_context": "/charge",
+                "value": 0.01,
+            }],
+            resource_thresholds=[{
+                "assertion_name": "Saturation",
+                "resource_type": "container",
+                "container_name": "worker",
+                "source": "metrics",
+                "severity": "warning",
+                "value": float(75),
+            }],
+            health_thresholds=[{
+                "assertion_name": "ServiceDown",
+                "expression": "up < 1",
+                "entity_type": "Service",
+            }])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_thresholds.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +194,43 @@ class Thresholds(pulumi.CustomResource):
                  args: Optional[ThresholdsArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Thresholds resource with the given unique name, props, and options.
+        Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        basic = grafana.assert_.Thresholds("basic",
+            request_thresholds=[{
+                "entity_name": "payment-service",
+                "assertion_name": "ErrorRatioBreach",
+                "request_type": "inbound",
+                "request_context": "/charge",
+                "value": 0.01,
+            }],
+            resource_thresholds=[{
+                "assertion_name": "Saturation",
+                "resource_type": "container",
+                "container_name": "worker",
+                "source": "metrics",
+                "severity": "warning",
+                "value": float(75),
+            }],
+            health_thresholds=[{
+                "assertion_name": "ServiceDown",
+                "expression": "up < 1",
+                "entity_type": "Service",
+            }])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_thresholds.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ThresholdsArgs args: The arguments to use to populate this resource's properties.

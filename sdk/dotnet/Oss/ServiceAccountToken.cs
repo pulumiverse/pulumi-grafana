@@ -10,6 +10,49 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// **Note:** This resource is available only with Grafana 9.1+.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Oss.ServiceAccount("test", new()
+    ///     {
+    ///         Name = "test-service-account",
+    ///         Role = "Viewer",
+    ///     });
+    /// 
+    ///     var foo = new Grafana.Oss.ServiceAccountToken("foo", new()
+    ///     {
+    ///         Name = "key_foo",
+    ///         ServiceAccountId = test.Id,
+    ///     });
+    /// 
+    ///     var bar = new Grafana.Oss.ServiceAccountToken("bar", new()
+    ///     {
+    ///         Name = "key_bar",
+    ///         ServiceAccountId = test.Id,
+    ///         SecondsToLive = 30,
+    ///     });
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["serviceAccountTokenFooKeyOnly"] = foo.Key,
+    ///         ["serviceAccountTokenBar"] = bar,
+    ///     };
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/serviceAccountToken:ServiceAccountToken")]
     public partial class ServiceAccountToken : global::Pulumi.CustomResource
     {
@@ -73,10 +116,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/serviceAccountToken:ServiceAccountToken" },
-                },
                 AdditionalSecretOutputs =
                 {
                     "key",

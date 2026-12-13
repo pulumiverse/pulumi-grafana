@@ -6,6 +6,59 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana Recording Rules.
+ *
+ * This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const recordingruleFolder = new grafana.oss.Folder("recordingrule_folder", {title: "Recording Rule Folder"});
+ * const example = new grafana.alerting.v1beta1.RecordingRule("example", {
+ *     metadata: {
+ *         uid: "example-recording-rule",
+ *         folderUid: recordingruleFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         title: "Example Recording Rule",
+ *         paused: true,
+ *         expressions: {
+ *             A: {
+ *                 model: JSON.stringify({
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 }),
+ *                 datasourceUid: "ds_uid",
+ *                 relativeTimeRange: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 queryType: "",
+ *                 source: true,
+ *             },
+ *         },
+ *         targetDatasourceUid: "target_ds_uid",
+ *         metric: "tf-metric",
+ *         labels: {
+ *             foo: "bar",
+ *         },
+ *     },
+ * });
+ * ```
+ */
 export class RecordingRule extends pulumi.CustomResource {
     /**
      * Get an existing RecordingRule resource's state with the given name, ID, and optional extra
@@ -81,8 +134,6 @@ export class RecordingRule extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/v0alpha1/recordingRule:RecordingRule" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RecordingRule.__pulumiType, name, resourceInputs, opts);
     }
 }

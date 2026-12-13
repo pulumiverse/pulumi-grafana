@@ -4,6 +4,68 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana public dashboards.
+ *
+ * **Note:** This resource is available only with Grafana 10.2+.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/shared-dashboards/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_public/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * // Optional (On-premise, not supported in Grafana Cloud): Create an organization
+ * const myOrg = new grafana.oss.Organization("my_org", {name: "test 1"});
+ * // Create resources (optional: within the organization)
+ * const myFolder = new grafana.oss.Folder("my_folder", {
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
+ *     title: "test Folder",
+ * });
+ * const testDash = new grafana.oss.Dashboard("test_dash", {
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
+ *     folder: myFolder.id,
+ *     configJson: JSON.stringify({
+ *         title: "My Terraform Dashboard",
+ *         uid: "my-dashboard-uid",
+ *     }),
+ * });
+ * const myPublicDashboard = new grafana.oss.DashboardPublic("my_public_dashboard", {
+ *     orgId: myOrg.orgId.apply(x =>String(x)),
+ *     dashboardUid: testDash.uid,
+ *     uid: "my-custom-public-uid",
+ *     accessToken: "e99e4275da6f410d83760eefa934d8d2",
+ *     timeSelectionEnabled: true,
+ *     isEnabled: true,
+ *     annotationsEnabled: true,
+ *     share: "public",
+ * });
+ * // Optional (On-premise, not supported in Grafana Cloud): Create an organization
+ * const myOrg2 = new grafana.oss.Organization("my_org2", {name: "test 2"});
+ * const testDash2 = new grafana.oss.Dashboard("test_dash2", {
+ *     orgId: myOrg2.orgId.apply(x =>String(x)),
+ *     configJson: JSON.stringify({
+ *         title: "My Terraform Dashboard2",
+ *         uid: "my-dashboard-uid2",
+ *     }),
+ * });
+ * const myPublicDashboard2 = new grafana.oss.DashboardPublic("my_public_dashboard2", {
+ *     orgId: myOrg2.orgId.apply(x =>String(x)),
+ *     dashboardUid: testDash2.uid,
+ *     share: "public",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_dashboard_public.name "{{ dashboardUID }}:{{ publicDashboardUID }}"
+ * terraform import grafana_dashboard_public.name "{{ orgID }}:{{ dashboardUID }}:{{ publicDashboardUID }}"
+ * ```
+ */
 export class DashboardPublic extends pulumi.CustomResource {
     /**
      * Get an existing DashboardPublic resource's state with the given name, ID, and optional extra
@@ -112,8 +174,6 @@ export class DashboardPublic extends pulumi.CustomResource {
             resourceInputs["uid"] = args?.uid;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/dashboardPublic:DashboardPublic" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(DashboardPublic.__pulumiType, name, resourceInputs, opts);
     }
 }

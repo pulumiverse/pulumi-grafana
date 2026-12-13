@@ -14,6 +14,7 @@ from .dashboard_public import *
 from .data_source import *
 from .data_source_config import *
 from .folder import *
+from .folder_owner import *
 from .folder_permission import *
 from .folder_permission_item import *
 from .get_dashboard import *

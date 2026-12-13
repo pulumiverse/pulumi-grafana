@@ -11,6 +11,48 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana playlists using the new Grafana APIs.
+//
+// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := apps.NewPlaylist(ctx, "example", &apps.PlaylistArgs{
+//				Metadata: &v0alpha1.PlaylistMetadataArgs{
+//					Uid: pulumi.String("example-playlist"),
+//				},
+//				Spec: &v0alpha1.PlaylistSpecArgs{
+//					Title:    pulumi.String("Example Playlist"),
+//					Interval: pulumi.String("5m"),
+//					Items: v0alpha1.PlaylistSpecItemArray{
+//						&v0alpha1.PlaylistSpecItemArgs{
+//							Type:  pulumi.String("dashboard_by_uid"),
+//							Value: pulumi.String("example-dashboard"),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type Playlist struct {
 	pulumi.CustomResourceState
 
@@ -29,12 +71,6 @@ func NewPlaylist(ctx *pulumi.Context,
 		args = &PlaylistArgs{}
 	}
 
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Playlist
 	err := ctx.RegisterResource("grafana:apps/v0alpha1/playlist:Playlist", name, args, &resource, opts...)

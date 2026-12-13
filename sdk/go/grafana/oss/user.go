@@ -12,12 +12,55 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+//
+// This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+// It does not work with API tokens or service accounts which are org-scoped.
+// You must use basic auth.
+// This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := oss.NewUser(ctx, "staff", &oss.UserArgs{
+//				Email:    pulumi.String("staff.name@example.com"),
+//				Name:     pulumi.String("Staff Name"),
+//				Login:    pulumi.String("staff"),
+//				Password: pulumi.String("my-password"),
+//				IsAdmin:  pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_user.name "{{ id }}"
+// ```
 type User struct {
 	pulumi.CustomResourceState
 
 	// The email address of the Grafana user.
 	Email pulumi.StringOutput `pulumi:"email"`
-	// Whether to make user an admin.
+	// Whether to make user an admin. Defaults to `false`.
 	IsAdmin pulumi.BoolPtrOutput `pulumi:"isAdmin"`
 	// The username for the Grafana user.
 	Login pulumi.StringPtrOutput `pulumi:"login"`
@@ -42,12 +85,6 @@ func NewUser(ctx *pulumi.Context,
 	if args.Password == nil {
 		return nil, errors.New("invalid value for required argument 'Password'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/user:User"),
-		},
-	})
-	opts = append(opts, aliases)
 	if args.Password != nil {
 		args.Password = pulumi.ToSecret(args.Password).(pulumi.StringInput)
 	}
@@ -80,7 +117,7 @@ func GetUser(ctx *pulumi.Context,
 type userState struct {
 	// The email address of the Grafana user.
 	Email *string `pulumi:"email"`
-	// Whether to make user an admin.
+	// Whether to make user an admin. Defaults to `false`.
 	IsAdmin *bool `pulumi:"isAdmin"`
 	// The username for the Grafana user.
 	Login *string `pulumi:"login"`
@@ -95,7 +132,7 @@ type userState struct {
 type UserState struct {
 	// The email address of the Grafana user.
 	Email pulumi.StringPtrInput
-	// Whether to make user an admin.
+	// Whether to make user an admin. Defaults to `false`.
 	IsAdmin pulumi.BoolPtrInput
 	// The username for the Grafana user.
 	Login pulumi.StringPtrInput
@@ -120,7 +157,7 @@ func UserExists(ctx *pulumi.Context,
 type userArgs struct {
 	// The email address of the Grafana user.
 	Email string `pulumi:"email"`
-	// Whether to make user an admin.
+	// Whether to make user an admin. Defaults to `false`.
 	IsAdmin *bool `pulumi:"isAdmin"`
 	// The username for the Grafana user.
 	Login *string `pulumi:"login"`
@@ -134,7 +171,7 @@ type userArgs struct {
 type UserArgs struct {
 	// The email address of the Grafana user.
 	Email pulumi.StringInput
-	// Whether to make user an admin.
+	// Whether to make user an admin. Defaults to `false`.
 	IsAdmin pulumi.BoolPtrInput
 	// The username for the Grafana user.
 	Login pulumi.StringPtrInput
@@ -236,7 +273,7 @@ func (o UserOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Email }).(pulumi.StringOutput)
 }
 
-// Whether to make user an admin.
+// Whether to make user an admin. Defaults to `false`.
 func (o UserOutput) IsAdmin() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.BoolPtrOutput { return v.IsAdmin }).(pulumi.BoolPtrOutput)
 }

@@ -80,7 +80,7 @@ namespace Pulumiverse.Grafana.Alerting.V0Alpha1.Inputs
         public Input<string> NoDataState { get; set; } = null!;
 
         /// <summary>
-        /// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of NamedRoutingTree or simplified_routing
+        /// Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
         /// </summary>
         [Input("notificationSettings")]
         public Input<Inputs.AlertRuleSpecNotificationSettingsGetArgs>? NotificationSettings { get; set; }
@@ -89,7 +89,7 @@ namespace Pulumiverse.Grafana.Alerting.V0Alpha1.Inputs
         private InputMap<string>? _panelRef;
 
         /// <summary>
-        /// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard_uid' (string) and 'panel_id' (number) fields.
+        /// Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
         /// </summary>
         public InputMap<string> PanelRef
         {

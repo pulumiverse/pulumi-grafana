@@ -4,6 +4,20 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const exampleSlackChannel = grafana.oncall.getSlackChannel({
+ *     name: "example_slack_channel",
+ * });
+ * ```
+ */
 export function getSlackChannel(args: GetSlackChannelArgs, opts?: pulumi.InvokeOptions): Promise<GetSlackChannelResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getSlackChannel:getSlackChannel", {
@@ -15,6 +29,9 @@ export function getSlackChannel(args: GetSlackChannelArgs, opts?: pulumi.InvokeO
  * A collection of arguments for invoking getSlackChannel.
  */
 export interface GetSlackChannelArgs {
+    /**
+     * The Slack channel name.
+     */
     name: string;
 }
 
@@ -26,9 +43,29 @@ export interface GetSlackChannelResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * The Slack channel name.
+     */
     readonly name: string;
+    /**
+     * The Slack ID of the channel.
+     */
     readonly slackId: string;
 }
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const exampleSlackChannel = grafana.oncall.getSlackChannel({
+ *     name: "example_slack_channel",
+ * });
+ * ```
+ */
 export function getSlackChannelOutput(args: GetSlackChannelOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSlackChannelResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getSlackChannel:getSlackChannel", {
@@ -40,5 +77,8 @@ export function getSlackChannelOutput(args: GetSlackChannelOutputArgs, opts?: pu
  * A collection of arguments for invoking getSlackChannel.
  */
 export interface GetSlackChannelOutputArgs {
+    /**
+     * The Slack channel name.
+     */
     name: pulumi.Input<string>;
 }

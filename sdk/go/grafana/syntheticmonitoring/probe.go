@@ -12,14 +12,59 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Besides the public probes run by Grafana Labs, you can also install your
+// own private probes. These are only accessible to you and only write data to
+// your Grafana Cloud account. Private probes are instances of the open source
+// Grafana Synthetic Monitoring Agent.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/set-up-private-probes/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := syntheticmonitoring.NewProbe(ctx, "main", &syntheticmonitoring.ProbeArgs{
+//				Name:      pulumi.String("Mount Everest"),
+//				Latitude:  pulumi.Float64(27.98606),
+//				Longitude: pulumi.Float64(86.92262),
+//				Region:    pulumi.String("APAC"),
+//				Labels: pulumi.StringMap{
+//					"type": pulumi.String("mountain"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_synthetic_monitoring_probe.name "{{ id }}"
+// terraform import grafana_synthetic_monitoring_probe.name "{{ id }}:{{ authToken }}"
+// ```
 type Probe struct {
 	pulumi.CustomResourceState
 
 	// The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
 	AuthToken pulumi.StringOutput `pulumi:"authToken"`
-	// Disables browser checks for this probe.
+	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks pulumi.BoolPtrOutput `pulumi:"disableBrowserChecks"`
-	// Disables scripted checks for this probe.
+	// Disables scripted checks for this probe. Defaults to `false`.
 	DisableScriptedChecks pulumi.BoolPtrOutput `pulumi:"disableScriptedChecks"`
 	// Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
@@ -29,7 +74,7 @@ type Probe struct {
 	Longitude pulumi.Float64Output `pulumi:"longitude"`
 	// Name of the probe.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 	Public pulumi.BoolPtrOutput `pulumi:"public"`
 	// Region of the probe.
 	Region pulumi.StringOutput `pulumi:"region"`
@@ -82,9 +127,9 @@ func GetProbe(ctx *pulumi.Context,
 type probeState struct {
 	// The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
 	AuthToken *string `pulumi:"authToken"`
-	// Disables browser checks for this probe.
+	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks *bool `pulumi:"disableBrowserChecks"`
-	// Disables scripted checks for this probe.
+	// Disables scripted checks for this probe. Defaults to `false`.
 	DisableScriptedChecks *bool `pulumi:"disableScriptedChecks"`
 	// Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
 	Labels map[string]string `pulumi:"labels"`
@@ -94,7 +139,7 @@ type probeState struct {
 	Longitude *float64 `pulumi:"longitude"`
 	// Name of the probe.
 	Name *string `pulumi:"name"`
-	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 	Public *bool `pulumi:"public"`
 	// Region of the probe.
 	Region *string `pulumi:"region"`
@@ -105,9 +150,9 @@ type probeState struct {
 type ProbeState struct {
 	// The probe authentication token. Your probe must use this to authenticate with Grafana Cloud.
 	AuthToken pulumi.StringPtrInput
-	// Disables browser checks for this probe.
+	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks pulumi.BoolPtrInput
-	// Disables scripted checks for this probe.
+	// Disables scripted checks for this probe. Defaults to `false`.
 	DisableScriptedChecks pulumi.BoolPtrInput
 	// Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
 	Labels pulumi.StringMapInput
@@ -117,7 +162,7 @@ type ProbeState struct {
 	Longitude pulumi.Float64PtrInput
 	// Name of the probe.
 	Name pulumi.StringPtrInput
-	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 	Public pulumi.BoolPtrInput
 	// Region of the probe.
 	Region pulumi.StringPtrInput
@@ -136,9 +181,9 @@ func ProbeExists(ctx *pulumi.Context,
 }
 
 type probeArgs struct {
-	// Disables browser checks for this probe.
+	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks *bool `pulumi:"disableBrowserChecks"`
-	// Disables scripted checks for this probe.
+	// Disables scripted checks for this probe. Defaults to `false`.
 	DisableScriptedChecks *bool `pulumi:"disableScriptedChecks"`
 	// Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
 	Labels map[string]string `pulumi:"labels"`
@@ -148,7 +193,7 @@ type probeArgs struct {
 	Longitude float64 `pulumi:"longitude"`
 	// Name of the probe.
 	Name *string `pulumi:"name"`
-	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 	Public *bool `pulumi:"public"`
 	// Region of the probe.
 	Region string `pulumi:"region"`
@@ -156,9 +201,9 @@ type probeArgs struct {
 
 // The set of arguments for constructing a Probe resource.
 type ProbeArgs struct {
-	// Disables browser checks for this probe.
+	// Disables browser checks for this probe. Defaults to `false`.
 	DisableBrowserChecks pulumi.BoolPtrInput
-	// Disables scripted checks for this probe.
+	// Disables scripted checks for this probe. Defaults to `false`.
 	DisableScriptedChecks pulumi.BoolPtrInput
 	// Custom labels to be included with collected metrics and logs. The maximum number of labels for private probes is 3.
 	Labels pulumi.StringMapInput
@@ -168,7 +213,7 @@ type ProbeArgs struct {
 	Longitude pulumi.Float64Input
 	// Name of the probe.
 	Name pulumi.StringPtrInput
-	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 	Public pulumi.BoolPtrInput
 	// Region of the probe.
 	Region pulumi.StringInput
@@ -266,12 +311,12 @@ func (o ProbeOutput) AuthToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.AuthToken }).(pulumi.StringOutput)
 }
 
-// Disables browser checks for this probe.
+// Disables browser checks for this probe. Defaults to `false`.
 func (o ProbeOutput) DisableBrowserChecks() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Probe) pulumi.BoolPtrOutput { return v.DisableBrowserChecks }).(pulumi.BoolPtrOutput)
 }
 
-// Disables scripted checks for this probe.
+// Disables scripted checks for this probe. Defaults to `false`.
 func (o ProbeOutput) DisableScriptedChecks() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Probe) pulumi.BoolPtrOutput { return v.DisableScriptedChecks }).(pulumi.BoolPtrOutput)
 }
@@ -296,7 +341,7 @@ func (o ProbeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Probe) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`. Defaults to `false`.
 func (o ProbeOutput) Public() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Probe) pulumi.BoolPtrOutput { return v.Public }).(pulumi.BoolPtrOutput)
 }

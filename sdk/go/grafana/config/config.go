@@ -11,6 +11,16 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+func GetAdaptiveTracesAuth(ctx *pulumi.Context) string {
+	return config.Get(ctx, "grafana:adaptiveTracesAuth")
+}
+
+// The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+func GetAdaptiveTracesUrl(ctx *pulumi.Context) string {
+	return config.Get(ctx, "grafana:adaptiveTracesUrl")
+}
+
 // API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
 func GetAuth(ctx *pulumi.Context) string {
 	v, err := config.Try(ctx, "grafana:auth")

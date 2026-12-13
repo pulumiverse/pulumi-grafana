@@ -10,6 +10,48 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.FleetManagement
 {
+    /// <summary>
+    /// Manages Grafana Fleet Management collectors.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+    /// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+    /// * Step-by-step guide
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * fleet-management:read
+    /// * fleet-management:write
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.FleetManagement.Collector("test", new()
+    ///     {
+    ///         FleetManagementCollectorId = "my_collector",
+    ///         RemoteAttributes = 
+    ///         {
+    ///             { "env", "PROD" },
+    ///             { "owner", "TEAM-A" },
+    ///         },
+    ///         Enabled = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_fleet_management_collector.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:fleetManagement/collector:Collector")]
     public partial class Collector : global::Pulumi.CustomResource
     {

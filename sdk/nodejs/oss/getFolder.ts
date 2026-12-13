@@ -4,6 +4,25 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.Folder("test", {
+ *     title: "test-folder",
+ *     uid: "test-ds-folder-uid",
+ * });
+ * const fromTitle = grafana.oss.getFolderOutput({
+ *     title: test.title,
+ * });
+ * ```
+ */
 export function getFolder(args?: GetFolderArgs, opts?: pulumi.InvokeOptions): Promise<GetFolderResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -18,8 +37,17 @@ export function getFolder(args?: GetFolderArgs, opts?: pulumi.InvokeOptions): Pr
  * A collection of arguments for invoking getFolder.
  */
 export interface GetFolderArgs {
+    /**
+     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
+     */
     orgId?: string;
+    /**
+     * The title of the folder. If not set, only the uid is used to find the folder.
+     */
     title?: string;
+    /**
+     * The uid of the folder. If not set, only the title of the folder is used to find the folder.
+     */
     uid?: string;
 }
 
@@ -31,12 +59,46 @@ export interface GetFolderResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
+     */
     readonly orgId?: string;
+    /**
+     * The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
+     */
     readonly parentFolderUid: string;
+    /**
+     * The title of the folder. If not set, only the uid is used to find the folder.
+     */
     readonly title?: string;
+    /**
+     * The uid of the folder. If not set, only the title of the folder is used to find the folder.
+     */
     readonly uid: string;
+    /**
+     * The full URL of the folder.
+     */
     readonly url: string;
 }
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.Folder("test", {
+ *     title: "test-folder",
+ *     uid: "test-ds-folder-uid",
+ * });
+ * const fromTitle = grafana.oss.getFolderOutput({
+ *     title: test.title,
+ * });
+ * ```
+ */
 export function getFolderOutput(args?: GetFolderOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFolderResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -51,7 +113,16 @@ export function getFolderOutput(args?: GetFolderOutputArgs, opts?: pulumi.Invoke
  * A collection of arguments for invoking getFolder.
  */
 export interface GetFolderOutputArgs {
+    /**
+     * The Organization ID. If not set, the Org ID defined in the provider block will be used.
+     */
     orgId?: pulumi.Input<string | undefined>;
+    /**
+     * The title of the folder. If not set, only the uid is used to find the folder.
+     */
     title?: pulumi.Input<string | undefined>;
+    /**
+     * The uid of the folder. If not set, only the title of the folder is used to find the folder.
+     */
     uid?: pulumi.Input<string | undefined>;
 }

@@ -12,6 +12,75 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Knowledge Graph Custom Model Rules through the Grafana API.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assert"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := assert.NewCustomModelRules(ctx, "test", &assert.CustomModelRulesArgs{
+//				Rules: &assert.CustomModelRulesRulesArgs{
+//					Entities: assert.CustomModelRulesRulesEntityArray{
+//						&assert.CustomModelRulesRulesEntityArgs{
+//							DefinedBies: assert.CustomModelRulesRulesEntityDefinedByArray{
+//								&assert.CustomModelRulesRulesEntityDefinedByArgs{
+//									Query:    pulumi.String("up{job!=''}"),
+//									Disabled: pulumi.Bool(false),
+//									LabelValues: pulumi.StringMap{
+//										"service": pulumi.String("service"),
+//										"job":     pulumi.String("job"),
+//									},
+//									Literals: pulumi.StringMap{
+//										"_source": pulumi.String("up_query"),
+//									},
+//								},
+//								&assert.CustomModelRulesRulesEntityDefinedByArgs{
+//									Query:    pulumi.String("up{job='disabled'}"),
+//									Disabled: pulumi.Bool(true),
+//								},
+//							},
+//							Type: pulumi.String("Service"),
+//							Name: pulumi.String("workload | service | job"),
+//							Scope: pulumi.StringMap{
+//								"namespace": pulumi.String("namespace"),
+//								"env":       pulumi.String("asserts_env"),
+//								"site":      pulumi.String("asserts_site"),
+//							},
+//							Lookup: pulumi.StringMap{
+//								"workload":  pulumi.String("workload | deployment | statefulset | daemonset | replicaset"),
+//								"service":   pulumi.String("service"),
+//								"job":       pulumi.String("job"),
+//								"proxy_job": pulumi.String("job"),
+//							},
+//						},
+//					},
+//				},
+//				Name: pulumi.String("test-anything"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_asserts_custom_model_rules.name "{{ name }}"
+// ```
 type CustomModelRules struct {
 	pulumi.CustomResourceState
 

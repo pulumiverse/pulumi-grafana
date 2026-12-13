@@ -12,6 +12,42 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a Grafana Assistant skill.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := assistant.NewSkill(ctx, "example", &assistant.SkillArgs{
+//				Name:        pulumi.String("Deploy readiness check"),
+//				CommandName: pulumi.String("deploy-readiness"),
+//				Body:        pulumi.String("1. Check deployment pipeline status.\n2. Verify SLO error budget before promoting.\n"),
+//				Scope:       pulumi.String("tenant"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_assistant_skill.name "{{ id }}"
+// ```
 type Skill struct {
 	pulumi.CustomResourceState
 

@@ -12,6 +12,74 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a Grafana Assistant MCP server integration.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			mcpToken := cfg.Require("mcpToken")
+//			_, err := assistant.NewMcpServer(ctx, "example", &assistant.McpServerArgs{
+//				Configuration: &assistant.McpServerConfigurationArgs{
+//					Url: pulumi.String("https://example.com/mcp/"),
+//				},
+//				Name:  pulumi.String("Example MCP server"),
+//				Scope: pulumi.String("tenant"),
+//				Applications: pulumi.StringArray{
+//					pulumi.String("assistant"),
+//				},
+//				CustomHeaders: pulumi.StringMap{
+//					"Authorization": pulumi.Sprintf("Bearer %v", mcpToken),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			githubAppPrivateKey := cfg.Require("githubAppPrivateKey")
+//			// Authenticate a GitHub MCP server with a GitHub App installation instead of a personal access token.
+//			_, err = assistant.NewMcpServer(ctx, "github", &assistant.McpServerArgs{
+//				Configuration: &assistant.McpServerConfigurationArgs{
+//					Url: pulumi.String("https://api.githubcopilot.com/mcp/"),
+//				},
+//				GithubApp: &assistant.McpServerGithubAppArgs{
+//					AppId:          pulumi.Int(123456),
+//					InstallationId: pulumi.Int(12345678),
+//					PrivateKey:     pulumi.String(githubAppPrivateKey),
+//				},
+//				Name:  pulumi.String("GitHub"),
+//				Scope: pulumi.String("tenant"),
+//				Applications: pulumi.StringArray{
+//					pulumi.String("assistant"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_assistant_mcp_server.name "{{ id }}"
+// ```
+//
+// After importing a server that uses `githubApp`, the first plan shows an update to `github_app.private_key_hash`, because the write-only private key isn't stored in state. Applying it resends the key, which the Assistant treats as a credential change: it rebuilds the MCP client and clears the server's cached tool list.
 type McpServer struct {
 	pulumi.CustomResourceState
 

@@ -10,6 +10,82 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.SyntheticMonitoring
 {
+    /// <summary>
+    /// Sets up Synthetic Monitoring on a Grafana cloud stack and generates a token.
+    /// Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install synthetic monitoring.
+    /// This resource cannot be imported but it can be used on an existing Synthetic Monitoring installation without issues.
+    /// 
+    /// **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/)
+    /// * [API documentation](https://github.com/grafana/synthetic-monitoring-api-go-client/blob/main/docs/API.md#apiv1registerinstall)
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * stacks:read
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     // Cloud Access Policy token for Grafana Cloud with the following scopes: accesspolicies:read|write|delete, stacks:read|write|delete
+    ///     var cloudAccessPolicyToken = config.RequireObject&lt;dynamic&gt;("cloudAccessPolicyToken");
+    ///     var stackSlug = config.RequireObject&lt;dynamic&gt;("stackSlug");
+    ///     var cloudRegion = config.Get("cloudRegion") ?? "prod-us-east-0";
+    ///     var smStack = new Grafana.Cloud.Stack("sm_stack", new()
+    ///     {
+    ///         Name = stackSlug,
+    ///         Slug = stackSlug,
+    ///         RegionSlug = cloudRegion,
+    ///     });
+    /// 
+    ///     // Step 2: Install Synthetic Monitoring on the stack
+    ///     var smMetricsPublish = new Grafana.Cloud.AccessPolicy("sm_metrics_publish", new()
+    ///     {
+    ///         Realms = new[]
+    ///         {
+    ///             new Grafana.Cloud.Inputs.AccessPolicyRealmArgs
+    ///             {
+    ///                 Type = "stack",
+    ///                 Identifier = smStack.Id,
+    ///             },
+    ///         },
+    ///         Region = cloudRegion,
+    ///         Name = "metric-publisher-for-sm",
+    ///         Scopes = new[]
+    ///         {
+    ///             "metrics:write",
+    ///             "stacks:read",
+    ///             "logs:write",
+    ///             "traces:write",
+    ///         },
+    ///     });
+    /// 
+    ///     var smMetricsPublishAccessPolicyToken = new Grafana.Cloud.AccessPolicyToken("sm_metrics_publish", new()
+    ///     {
+    ///         Region = cloudRegion,
+    ///         AccessPolicyId = smMetricsPublish.PolicyId,
+    ///         Name = "metric-publisher-for-sm",
+    ///     });
+    /// 
+    ///     var smStackInstallation = new Grafana.SyntheticMonitoring.Installation("sm_stack", new()
+    ///     {
+    ///         StackId = smStack.Id,
+    ///         MetricsPublisherKey = smMetricsPublishAccessPolicyToken.Token,
+    ///     });
+    /// 
+    ///     var main = Grafana.SyntheticMonitoring.GetProbes.Invoke();
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:syntheticMonitoring/installation:Installation")]
     public partial class Installation : global::Pulumi.CustomResource
     {

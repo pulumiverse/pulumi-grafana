@@ -10,6 +10,47 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud.V1Alpha1
 {
+    /// <summary>
+    /// Manages Grafana Database Observability configurations using the Grafana APIs.
+    /// 
+    /// This resource allows you to enable or disable database observability features.
+    /// 
+    /// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Cloud.V1Alpha1.ProductActivationDbO11yConfig("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationDbO11yConfigMetadataArgs
+    ///         {
+    ///             Uid = "global",
+    ///         },
+    ///         Spec = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationDbO11yConfigSpecArgs
+    ///         {
+    ///             Enabled = true,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// !/bin/bash
+    /// Import an existing database observability config by its UID
+    /// 
+    /// ```sh
+    /// $ pulumi import grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig example my-db-o11y-config
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/v1alpha1/productActivationDbO11yConfig:ProductActivationDbO11yConfig")]
     public partial class ProductActivationDbO11yConfig : global::Pulumi.CustomResource
     {

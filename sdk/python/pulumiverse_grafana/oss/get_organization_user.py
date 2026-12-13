@@ -46,6 +46,9 @@ class GetOrganizationUserResult:
     @_builtins.property
     @pulumi.getter
     def email(self) -> Optional[_builtins.str]:
+        """
+        The email address of the Grafana user. Defaults to ``.
+        """
         return pulumi.get(self, "email")
 
     @_builtins.property
@@ -59,16 +62,25 @@ class GetOrganizationUserResult:
     @_builtins.property
     @pulumi.getter
     def login(self) -> Optional[_builtins.str]:
+        """
+        The username of the Grafana user. Defaults to ``.
+        """
         return pulumi.get(self, "login")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
+        """
+        The Organization ID. If not set, the Org ID defined in the provider block will be used.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.int:
+        """
+        The numerical ID of the Grafana user.
+        """
         return pulumi.get(self, "user_id")
 
 
@@ -90,7 +102,29 @@ def get_organization_user(email: Optional[_builtins.str] = None,
                           org_id: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOrganizationUserResult:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.User("test",
+        email="test.datasource@example.com",
+        name="Testing Datasource",
+        login="test-datasource",
+        password="my-password")
+    from_email = grafana.oss.get_organization_user_output(email=test.email)
+    from_login = grafana.oss.get_organization_user_output(login=test.login)
+    ```
+
+
+    :param _builtins.str email: The email address of the Grafana user. Defaults to ``.
+    :param _builtins.str login: The username of the Grafana user. Defaults to ``.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
     """
     __args__ = dict()
     __args__['email'] = email
@@ -110,7 +144,29 @@ def get_organization_user_output(email: pulumi.Input[Optional[Optional[_builtins
                                  org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUserResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/#get-all-users-within-the-current-organization-lookup)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.User("test",
+        email="test.datasource@example.com",
+        name="Testing Datasource",
+        login="test-datasource",
+        password="my-password")
+    from_email = grafana.oss.get_organization_user_output(email=test.email)
+    from_login = grafana.oss.get_organization_user_output(login=test.login)
+    ```
+
+
+    :param _builtins.str email: The email address of the Grafana user. Defaults to ``.
+    :param _builtins.str login: The username of the Grafana user. Defaults to ``.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
     """
     __args__ = dict()
     __args__['email'] = email

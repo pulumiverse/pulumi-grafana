@@ -12,6 +12,99 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a Grafana Incident custom field, which records extra information on every incident, such as the affected team or the customer impact.
+//
+// The Incident API enforces a few rules that affect Terraform:
+//
+// * The slug must be unique among the organization's incident custom fields, archived ones included. It can be changed without replacing the field.
+// * The type cannot be changed after the field is created, so changing `type` replaces the field. `createBeforeDestroy` cannot be used, because the new field would conflict with the old one's slug.
+// * A select option is identified by its value. Changing an option's label, description, color or icon updates it in place, but changing its value deletes the option and adds a new one. Option values must be unique within the field.
+// * **A field or select option that is a value on any incident, open or resolved, cannot be deleted**, archived or not. Deleting it, removing the option, or changing the option's value or the field's type, which deletes and creates it again, fails. To stop managing a field with Terraform without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
+// * To retire a field or a select option that incidents use, archive it instead: set `archived = true`. Archived fields and options can't be used on new incidents, but incidents that already use them keep them.
+// * Default values are not managed by this resource, since the Incident API does not expose them. A default set in the UI is kept.
+//
+// Only fields in the `incident` domain are supported. Fields synced with Grafana labels and system-managed fields cannot be imported.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
+// * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/incident"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := incident.NewCustomField(ctx, "affected_team", &incident.CustomFieldArgs{
+//				SelectOptions: incident.CustomFieldSelectOptionArray{
+//					&incident.CustomFieldSelectOptionArgs{
+//						Value: pulumi.String("payments"),
+//						Label: pulumi.String("Payments"),
+//					},
+//					&incident.CustomFieldSelectOptionArgs{
+//						Value:       pulumi.String("checkout"),
+//						Label:       pulumi.String("Checkout"),
+//						Description: pulumi.String("Cart, checkout and order confirmation."),
+//					},
+//					&incident.CustomFieldSelectOptionArgs{
+//						Value:    pulumi.String("billing"),
+//						Label:    pulumi.String("Billing"),
+//						Archived: pulumi.Bool(true),
+//					},
+//				},
+//				Name:        pulumi.String("Affected team"),
+//				Slug:        pulumi.String("affected_team"),
+//				Type:        pulumi.String("single-select"),
+//				Description: pulumi.String("The team that owns the affected service."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = incident.NewCustomField(ctx, "customer_ticket", &incident.CustomFieldArgs{
+//				Name:     pulumi.String("Customer ticket"),
+//				Slug:     pulumi.String("customer_ticket"),
+//				Type:     pulumi.String("string"),
+//				Required: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = incident.NewCustomField(ctx, "customer_impact", &incident.CustomFieldArgs{
+//				Name:        pulumi.String("Customer impact"),
+//				Slug:        pulumi.String("customer_impact"),
+//				Type:        pulumi.String("bool"),
+//				Description: pulumi.String("Whether customers were affected."),
+//				Required:    pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = incident.NewCustomField(ctx, "customers_notified_at", &incident.CustomFieldArgs{
+//				Name: pulumi.String("Customers notified at"),
+//				Slug: pulumi.String("customers_notified_at"),
+//				Type: pulumi.String("date"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_incident_custom_field.name "{{ id }}"
+// ```
 type CustomField struct {
 	pulumi.CustomResourceState
 

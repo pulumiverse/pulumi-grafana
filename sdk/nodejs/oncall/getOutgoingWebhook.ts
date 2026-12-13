@@ -4,6 +4,20 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const exampleOutgoingWebhook = grafana.oncall.getOutgoingWebhook({
+ *     name: "example_outgoing_webhook",
+ * });
+ * ```
+ */
 export function getOutgoingWebhook(args: GetOutgoingWebhookArgs, opts?: pulumi.InvokeOptions): Promise<GetOutgoingWebhookResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", {
@@ -15,6 +29,9 @@ export function getOutgoingWebhook(args: GetOutgoingWebhookArgs, opts?: pulumi.I
  * A collection of arguments for invoking getOutgoingWebhook.
  */
 export interface GetOutgoingWebhookArgs {
+    /**
+     * The outgoing webhook name.
+     */
     name: string;
 }
 
@@ -26,8 +43,25 @@ export interface GetOutgoingWebhookResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * The outgoing webhook name.
+     */
     readonly name: string;
 }
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const exampleOutgoingWebhook = grafana.oncall.getOutgoingWebhook({
+ *     name: "example_outgoing_webhook",
+ * });
+ * ```
+ */
 export function getOutgoingWebhookOutput(args: GetOutgoingWebhookOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetOutgoingWebhookResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getOutgoingWebhook:getOutgoingWebhook", {
@@ -39,5 +73,8 @@ export function getOutgoingWebhookOutput(args: GetOutgoingWebhookOutputArgs, opt
  * A collection of arguments for invoking getOutgoingWebhook.
  */
 export interface GetOutgoingWebhookOutputArgs {
+    /**
+     * The outgoing webhook name.
+     */
     name: pulumi.Input<string>;
 }

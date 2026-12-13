@@ -265,7 +265,7 @@ func (o AlertEnrichmentMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type AlertEnrichmentOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -283,7 +283,7 @@ type AlertEnrichmentOptionsInput interface {
 }
 
 type AlertEnrichmentOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -366,7 +366,7 @@ func (o AlertEnrichmentOptionsOutput) ToAlertEnrichmentOptionsPtrOutputWithConte
 	}).(AlertEnrichmentOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o AlertEnrichmentOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertEnrichmentOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -400,7 +400,7 @@ func (o AlertEnrichmentOptionsPtrOutput) Elem() AlertEnrichmentOptionsOutput {
 	}).(AlertEnrichmentOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o AlertEnrichmentOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertEnrichmentOptions) *string {
 		if v == nil {
@@ -6864,7 +6864,7 @@ func (o AlertRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type AlertRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -6882,7 +6882,7 @@ type AlertRuleOptionsInput interface {
 }
 
 type AlertRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -6965,7 +6965,7 @@ func (o AlertRuleOptionsOutput) ToAlertRuleOptionsPtrOutputWithContext(ctx conte
 	}).(AlertRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o AlertRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -6999,7 +6999,7 @@ func (o AlertRuleOptionsPtrOutput) Elem() AlertRuleOptionsOutput {
 	}).(AlertRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o AlertRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertRuleOptions) *string {
 		if v == nil {
@@ -7036,7 +7036,7 @@ type AlertRuleSpec struct {
 	MissingSeriesEvalsToResolve *int `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState string `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
+	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
 	NotificationSettings *AlertRuleSpecNotificationSettings `pulumi:"notificationSettings"`
 	// Reference to the dashboard panel this alert rule is associated with.
 	PanelRef *AlertRuleSpecPanelRef `pulumi:"panelRef"`
@@ -7076,7 +7076,7 @@ type AlertRuleSpecArgs struct {
 	MissingSeriesEvalsToResolve pulumi.IntPtrInput `pulumi:"missingSeriesEvalsToResolve"`
 	// Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
 	NoDataState pulumi.StringInput `pulumi:"noDataState"`
-	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
+	// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
 	NotificationSettings AlertRuleSpecNotificationSettingsPtrInput `pulumi:"notificationSettings"`
 	// Reference to the dashboard panel this alert rule is associated with.
 	PanelRef AlertRuleSpecPanelRefPtrInput `pulumi:"panelRef"`
@@ -7205,7 +7205,7 @@ func (o AlertRuleSpecOutput) NoDataState() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRuleSpec) string { return v.NoDataState }).(pulumi.StringOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
+// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
 func (o AlertRuleSpecOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v AlertRuleSpec) *AlertRuleSpecNotificationSettings { return v.NotificationSettings }).(AlertRuleSpecNotificationSettingsPtrOutput)
 }
@@ -7334,7 +7334,7 @@ func (o AlertRuleSpecPtrOutput) NoDataState() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplifiedRouting or named_routing_tree.
+// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
 func (o AlertRuleSpecPtrOutput) NotificationSettings() AlertRuleSpecNotificationSettingsPtrOutput {
 	return o.ApplyT(func(v *AlertRuleSpec) *AlertRuleSpecNotificationSettings {
 		if v == nil {
@@ -8768,7 +8768,7 @@ func (o NotificationsInhibitionRuleMetadataPtrOutput) Version() pulumi.StringPtr
 }
 
 type NotificationsInhibitionRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -8786,7 +8786,7 @@ type NotificationsInhibitionRuleOptionsInput interface {
 }
 
 type NotificationsInhibitionRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -8869,7 +8869,7 @@ func (o NotificationsInhibitionRuleOptionsOutput) ToNotificationsInhibitionRuleO
 	}).(NotificationsInhibitionRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsInhibitionRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsInhibitionRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -8903,7 +8903,7 @@ func (o NotificationsInhibitionRuleOptionsPtrOutput) Elem() NotificationsInhibit
 	}).(NotificationsInhibitionRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsInhibitionRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsInhibitionRuleOptions) *string {
 		if v == nil {
@@ -9566,7 +9566,7 @@ func (o NotificationsReceiverMetadataPtrOutput) Version() pulumi.StringPtrOutput
 }
 
 type NotificationsReceiverOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -9584,7 +9584,7 @@ type NotificationsReceiverOptionsInput interface {
 }
 
 type NotificationsReceiverOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -9667,7 +9667,7 @@ func (o NotificationsReceiverOptionsOutput) ToNotificationsReceiverOptionsPtrOut
 	}).(NotificationsReceiverOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsReceiverOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -9701,7 +9701,7 @@ func (o NotificationsReceiverOptionsPtrOutput) Elem() NotificationsReceiverOptio
 	}).(NotificationsReceiverOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsReceiverOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverOptions) *string {
 		if v == nil {
@@ -13161,15 +13161,15 @@ type NotificationsReceiverSpecSnsV1 struct {
 	DisableResolveMessage *bool `pulumi:"disableResolveMessage"`
 	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
 	Message *string `pulumi:"message"`
-	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
 	PhoneNumber *string `pulumi:"phoneNumber"`
 	// Configures AWS's Signature Verification 4 signing process to sign requests
 	Sigv4 *NotificationsReceiverSpecSnsV1Sigv4 `pulumi:"sigv4"`
 	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
 	Subject *string `pulumi:"subject"`
-	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
 	TargetArn *string `pulumi:"targetArn"`
-	// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 	TopicArn *string `pulumi:"topicArn"`
 	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
 	Uid string `pulumi:"uid"`
@@ -13195,15 +13195,15 @@ type NotificationsReceiverSpecSnsV1Args struct {
 	DisableResolveMessage pulumi.BoolPtrInput `pulumi:"disableResolveMessage"`
 	// Optional message. By default, this field uses the default message template and can be customized with templates and custom messages
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
+	// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
 	PhoneNumber pulumi.StringPtrInput `pulumi:"phoneNumber"`
 	// Configures AWS's Signature Verification 4 signing process to sign requests
 	Sigv4 NotificationsReceiverSpecSnsV1Sigv4PtrInput `pulumi:"sigv4"`
 	// Optional subject. By default, this field uses the default title template and can be customized with templates and custom messages. It cannot be an empty string
 	Subject pulumi.StringPtrInput `pulumi:"subject"`
-	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
+	// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
 	TargetArn pulumi.StringPtrInput `pulumi:"targetArn"`
-	// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+	// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 	TopicArn pulumi.StringPtrInput `pulumi:"topicArn"`
 	// The UID of the integration. It identifies the integration within the receiver and is unique across all receivers in the organization.
 	Uid pulumi.StringInput `pulumi:"uid"`
@@ -13280,7 +13280,7 @@ func (o NotificationsReceiverSpecSnsV1Output) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topicArn or target_arn
+// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
 func (o NotificationsReceiverSpecSnsV1Output) PhoneNumber() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.PhoneNumber }).(pulumi.StringPtrOutput)
 }
@@ -13295,12 +13295,12 @@ func (o NotificationsReceiverSpecSnsV1Output) Subject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.Subject }).(pulumi.StringPtrOutput)
 }
 
-// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topicArn or phone_number
+// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
 func (o NotificationsReceiverSpecSnsV1Output) TargetArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TargetArn }).(pulumi.StringPtrOutput)
 }
 
-// If you don't specify this value, you must specify a value for the phoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
 func (o NotificationsReceiverSpecSnsV1Output) TopicArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecSnsV1) *string { return v.TopicArn }).(pulumi.StringPtrOutput)
 }
@@ -15112,7 +15112,7 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig struct {
 	NoProxy *string `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader map[string]string `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment *bool `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl *string `pulumi:"proxyUrl"`
@@ -15134,7 +15134,7 @@ type NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigArgs struct {
 	NoProxy pulumi.StringPtrInput `pulumi:"noProxy"`
 	// Optional headers to send to proxies during CONNECT requests.
 	ProxyConnectHeader pulumi.StringMapInput `pulumi:"proxyConnectHeader"`
-	// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+	// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
 	ProxyFromEnvironment pulumi.BoolPtrInput `pulumi:"proxyFromEnvironment"`
 	// HTTP proxy server to use to connect to the targets.
 	ProxyUrl pulumi.StringPtrInput `pulumi:"proxyUrl"`
@@ -15229,7 +15229,7 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) Pro
 	}).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
 		return v.ProxyFromEnvironment
@@ -15285,7 +15285,7 @@ func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) 
 	}).(pulumi.StringMapOutput)
 }
 
-// Use environment HTTP_PROXY, HTTPS_PROXY and NO_PROXY to determine proxies.
+// Use environment HTTP*PROXY, HTTPS*PROXY and NO_PROXY to determine proxies.
 func (o NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfigPtrOutput) ProxyFromEnvironment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NotificationsReceiverSpecWebhookV1HttpConfigOauth2ProxyConfig) *bool {
 		if v == nil {
@@ -16043,9 +16043,9 @@ type NotificationsRoutingTreeMetadata struct {
 	Annotations map[string]string `pulumi:"annotations"`
 	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
 	FolderUid *string `pulumi:"folderUid"`
-	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgId *int `pulumi:"orgId"`
-	// The unique identifier of the resource.
+	// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
 	Uid string `pulumi:"uid"`
 	// The full URL of the resource.
 	Url *string `pulumi:"url"`
@@ -16071,9 +16071,9 @@ type NotificationsRoutingTreeMetadataArgs struct {
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
 	// The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
 	FolderUid pulumi.StringPtrInput `pulumi:"folderUid"`
-	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+	// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 	OrgId pulumi.IntPtrInput `pulumi:"orgId"`
-	// The unique identifier of the resource.
+	// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
 	Uid pulumi.StringInput `pulumi:"uid"`
 	// The full URL of the resource.
 	Url pulumi.StringPtrInput `pulumi:"url"`
@@ -16170,12 +16170,12 @@ func (o NotificationsRoutingTreeMetadataOutput) FolderUid() pulumi.StringPtrOutp
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) *string { return v.FolderUid }).(pulumi.StringPtrOutput)
 }
 
-// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 func (o NotificationsRoutingTreeMetadataOutput) OrgId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) *int { return v.OrgId }).(pulumi.IntPtrOutput)
 }
 
-// The unique identifier of the resource.
+// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
 func (o NotificationsRoutingTreeMetadataOutput) Uid() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeMetadata) string { return v.Uid }).(pulumi.StringOutput)
 }
@@ -16239,7 +16239,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) FolderUid() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
+// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
 func (o NotificationsRoutingTreeMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeMetadata) *int {
 		if v == nil {
@@ -16249,7 +16249,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) OrgId() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The unique identifier of the resource.
+// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `default`.
 func (o NotificationsRoutingTreeMetadataPtrOutput) Uid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeMetadata) *string {
 		if v == nil {
@@ -16290,7 +16290,7 @@ func (o NotificationsRoutingTreeMetadataPtrOutput) Version() pulumi.StringPtrOut
 }
 
 type NotificationsRoutingTreeOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -16308,7 +16308,7 @@ type NotificationsRoutingTreeOptionsInput interface {
 }
 
 type NotificationsRoutingTreeOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -16391,7 +16391,7 @@ func (o NotificationsRoutingTreeOptionsOutput) ToNotificationsRoutingTreeOptions
 	}).(NotificationsRoutingTreeOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsRoutingTreeOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -16425,7 +16425,7 @@ func (o NotificationsRoutingTreeOptionsPtrOutput) Elem() NotificationsRoutingTre
 	}).(NotificationsRoutingTreeOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsRoutingTreeOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeOptions) *string {
 		if v == nil {
@@ -16450,7 +16450,7 @@ type NotificationsRoutingTreeSpec struct {
 	Defaults *NotificationsRoutingTreeSpecDefaults `pulumi:"defaults"`
 	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
 	DisableProvenance *bool `pulumi:"disableProvenance"`
-	// Child routes of this route.
+	// Routing rules for specific label sets.
 	Routes []NotificationsRoutingTreeSpecRoute `pulumi:"routes"`
 }
 
@@ -16470,7 +16470,7 @@ type NotificationsRoutingTreeSpecArgs struct {
 	Defaults NotificationsRoutingTreeSpecDefaultsPtrInput `pulumi:"defaults"`
 	// Set to `true` to allow editing this resource from other sources (UI, API). Defaults to `false`, which locks the resource to Terraform management only.
 	DisableProvenance pulumi.BoolPtrInput `pulumi:"disableProvenance"`
-	// Child routes of this route.
+	// Routing rules for specific label sets.
 	Routes NotificationsRoutingTreeSpecRouteArrayInput `pulumi:"routes"`
 }
 
@@ -16561,7 +16561,7 @@ func (o NotificationsRoutingTreeSpecOutput) DisableProvenance() pulumi.BoolPtrOu
 	return o.ApplyT(func(v NotificationsRoutingTreeSpec) *bool { return v.DisableProvenance }).(pulumi.BoolPtrOutput)
 }
 
-// Child routes of this route.
+// Routing rules for specific label sets.
 func (o NotificationsRoutingTreeSpecOutput) Routes() NotificationsRoutingTreeSpecRouteArrayOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpec) []NotificationsRoutingTreeSpecRoute { return v.Routes }).(NotificationsRoutingTreeSpecRouteArrayOutput)
 }
@@ -16610,7 +16610,7 @@ func (o NotificationsRoutingTreeSpecPtrOutput) DisableProvenance() pulumi.BoolPt
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Child routes of this route.
+// Routing rules for specific label sets.
 func (o NotificationsRoutingTreeSpecPtrOutput) Routes() NotificationsRoutingTreeSpecRouteArrayOutput {
 	return o.ApplyT(func(v *NotificationsRoutingTreeSpec) []NotificationsRoutingTreeSpecRoute {
 		if v == nil {
@@ -16852,7 +16852,7 @@ type NotificationsRoutingTreeSpecRoute struct {
 	Receiver *string `pulumi:"receiver"`
 	// Minimum time interval for re-sending a notification if an alert is still firing. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
 	RepeatInterval *string `pulumi:"repeatInterval"`
-	// Child routes of this route.
+	// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
 	Routes []NotificationsRoutingTreeSpecRouteRoute `pulumi:"routes"`
 }
 
@@ -16886,7 +16886,7 @@ type NotificationsRoutingTreeSpecRouteArgs struct {
 	Receiver pulumi.StringPtrInput `pulumi:"receiver"`
 	// Minimum time interval for re-sending a notification if an alert is still firing. If not set, inherits from the nearest ancestor route that has it configured, ultimately falling back to `spec.defaults`.
 	RepeatInterval pulumi.StringPtrInput `pulumi:"repeatInterval"`
-	// Child routes of this route.
+	// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
 	Routes NotificationsRoutingTreeSpecRouteRouteArrayInput `pulumi:"routes"`
 }
 
@@ -16988,7 +16988,7 @@ func (o NotificationsRoutingTreeSpecRouteOutput) RepeatInterval() pulumi.StringP
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRoute) *string { return v.RepeatInterval }).(pulumi.StringPtrOutput)
 }
 
-// Child routes of this route.
+// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
 func (o NotificationsRoutingTreeSpecRouteOutput) Routes() NotificationsRoutingTreeSpecRouteRouteArrayOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRoute) []NotificationsRoutingTreeSpecRouteRoute { return v.Routes }).(NotificationsRoutingTreeSpecRouteRouteArrayOutput)
 }
@@ -17014,8 +17014,11 @@ func (o NotificationsRoutingTreeSpecRouteArrayOutput) Index(i pulumi.IntInput) N
 }
 
 type NotificationsRoutingTreeSpecRouteMatcher struct {
+	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	Type  string `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type string `pulumi:"type"`
+	// The label value to match against.
 	Value string `pulumi:"value"`
 }
 
@@ -17031,8 +17034,11 @@ type NotificationsRoutingTreeSpecRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteMatcherArgs struct {
+	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	Type  pulumi.StringInput `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The label value to match against.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17087,14 +17093,17 @@ func (o NotificationsRoutingTreeSpecRouteMatcherOutput) ToNotificationsRoutingTr
 	return o
 }
 
+// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
+// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17302,8 +17311,11 @@ func (o NotificationsRoutingTreeSpecRouteRouteArrayOutput) Index(i pulumi.IntInp
 }
 
 type NotificationsRoutingTreeSpecRouteRouteMatcher struct {
+	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	Type  string `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type string `pulumi:"type"`
+	// The label value to match against.
 	Value string `pulumi:"value"`
 }
 
@@ -17319,8 +17331,11 @@ type NotificationsRoutingTreeSpecRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteMatcherArgs struct {
+	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	Type  pulumi.StringInput `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The label value to match against.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17375,14 +17390,17 @@ func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) ToNotificationsRout
 	return o
 }
 
+// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
+// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17590,8 +17608,11 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteArrayOutput) Index(i pulumi.I
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteMatcher struct {
+	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	Type  string `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type string `pulumi:"type"`
+	// The label value to match against.
 	Value string `pulumi:"value"`
 }
 
@@ -17607,8 +17628,11 @@ type NotificationsRoutingTreeSpecRouteRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteMatcherArgs struct {
+	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	Type  pulumi.StringInput `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The label value to match against.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17663,14 +17687,17 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) ToNotification
 	return o
 }
 
+// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
+// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -17878,8 +17905,11 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteArrayOutput) Index(i pul
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher struct {
+	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	Type  string `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type string `pulumi:"type"`
+	// The label value to match against.
 	Value string `pulumi:"value"`
 }
 
@@ -17895,8 +17925,11 @@ type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherInput interface {
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherArgs struct {
+	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	Type  pulumi.StringInput `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The label value to match against.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -17951,14 +17984,17 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) ToNotific
 	return o
 }
 
+// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
+// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18155,8 +18191,11 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteArrayOutput) Index(
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher struct {
+	// The name of the label to match against.
 	Label string `pulumi:"label"`
-	Type  string `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type string `pulumi:"type"`
+	// The label value to match against.
 	Value string `pulumi:"value"`
 }
 
@@ -18172,8 +18211,11 @@ type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherInput interface
 }
 
 type NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherArgs struct {
+	// The name of the label to match against.
 	Label pulumi.StringInput `pulumi:"label"`
-	Type  pulumi.StringInput `pulumi:"type"`
+	// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// The label value to match against.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -18228,14 +18270,17 @@ func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) ToNo
 	return o
 }
 
+// The name of the label to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Label() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Label }).(pulumi.StringOutput)
 }
 
+// The matching operator. One of `=`, `!=`, `=~`, `!~`.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// The label value to match against.
 func (o NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcherOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -18512,7 +18557,7 @@ func (o NotificationsTemplateGroupMetadataPtrOutput) Version() pulumi.StringPtrO
 }
 
 type NotificationsTemplateGroupOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -18530,7 +18575,7 @@ type NotificationsTemplateGroupOptionsInput interface {
 }
 
 type NotificationsTemplateGroupOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -18613,7 +18658,7 @@ func (o NotificationsTemplateGroupOptionsOutput) ToNotificationsTemplateGroupOpt
 	}).(NotificationsTemplateGroupOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsTemplateGroupOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsTemplateGroupOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -18647,7 +18692,7 @@ func (o NotificationsTemplateGroupOptionsPtrOutput) Elem() NotificationsTemplate
 	}).(NotificationsTemplateGroupOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsTemplateGroupOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsTemplateGroupOptions) *string {
 		if v == nil {
@@ -19094,7 +19139,7 @@ func (o NotificationsTimeIntervalMetadataPtrOutput) Version() pulumi.StringPtrOu
 }
 
 type NotificationsTimeIntervalOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -19112,7 +19157,7 @@ type NotificationsTimeIntervalOptionsInput interface {
 }
 
 type NotificationsTimeIntervalOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -19195,7 +19240,7 @@ func (o NotificationsTimeIntervalOptionsOutput) ToNotificationsTimeIntervalOptio
 	}).(NotificationsTimeIntervalOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsTimeIntervalOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NotificationsTimeIntervalOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -19229,7 +19274,7 @@ func (o NotificationsTimeIntervalOptionsPtrOutput) Elem() NotificationsTimeInter
 	}).(NotificationsTimeIntervalOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o NotificationsTimeIntervalOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NotificationsTimeIntervalOptions) *string {
 		if v == nil {
@@ -19922,7 +19967,7 @@ func (o RecordingRuleMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RecordingRuleOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -19940,7 +19985,7 @@ type RecordingRuleOptionsInput interface {
 }
 
 type RecordingRuleOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -20023,7 +20068,7 @@ func (o RecordingRuleOptionsOutput) ToRecordingRuleOptionsPtrOutputWithContext(c
 	}).(RecordingRuleOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o RecordingRuleOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RecordingRuleOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -20057,7 +20102,7 @@ func (o RecordingRuleOptionsPtrOutput) Elem() RecordingRuleOptionsOutput {
 	}).(RecordingRuleOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o RecordingRuleOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RecordingRuleOptions) *string {
 		if v == nil {
@@ -21008,7 +21053,7 @@ func (o RuleSequenceMetadataPtrOutput) Version() pulumi.StringPtrOutput {
 }
 
 type RuleSequenceOptions struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity *string `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite *bool `pulumi:"overwrite"`
@@ -21026,7 +21071,7 @@ type RuleSequenceOptionsInput interface {
 }
 
 type RuleSequenceOptionsArgs struct {
-	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+	// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 	ManagerIdentity pulumi.StringPtrInput `pulumi:"managerIdentity"`
 	// Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
 	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
@@ -21109,7 +21154,7 @@ func (o RuleSequenceOptionsOutput) ToRuleSequenceOptionsPtrOutputWithContext(ctx
 	}).(RuleSequenceOptionsPtrOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o RuleSequenceOptionsOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleSequenceOptions) *string { return v.ManagerIdentity }).(pulumi.StringPtrOutput)
 }
@@ -21143,7 +21188,7 @@ func (o RuleSequenceOptionsPtrOutput) Elem() RuleSequenceOptionsOutput {
 	}).(RuleSequenceOptionsOutput)
 }
 
-// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
 func (o RuleSequenceOptionsPtrOutput) ManagerIdentity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RuleSequenceOptions) *string {
 		if v == nil {

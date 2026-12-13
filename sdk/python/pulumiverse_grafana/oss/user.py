@@ -29,7 +29,7 @@ class UserArgs:
 
         :param pulumi.Input[_builtins.str] email: The email address of the Grafana user.
         :param pulumi.Input[_builtins.str] password: The password for the Grafana user.
-        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin.
+        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin. Defaults to `false`.
         :param pulumi.Input[_builtins.str] login: The username for the Grafana user.
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana user.
         """
@@ -70,7 +70,7 @@ class UserArgs:
     @pulumi.getter(name="isAdmin")
     def is_admin(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to make user an admin.
+        Whether to make user an admin. Defaults to `false`.
         """
         return pulumi.get(self, "is_admin")
 
@@ -116,7 +116,7 @@ class _UserState:
         Input properties used for looking up and filtering User resources.
 
         :param pulumi.Input[_builtins.str] email: The email address of the Grafana user.
-        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin.
+        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin. Defaults to `false`.
         :param pulumi.Input[_builtins.str] login: The username for the Grafana user.
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana user.
         :param pulumi.Input[_builtins.str] password: The password for the Grafana user.
@@ -151,7 +151,7 @@ class _UserState:
     @pulumi.getter(name="isAdmin")
     def is_admin(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to make user an admin.
+        Whether to make user an admin. Defaults to `false`.
         """
         return pulumi.get(self, "is_admin")
 
@@ -221,12 +221,39 @@ class User(pulumi.CustomResource):
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a User resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+
+        This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+        It does not work with API tokens or service accounts which are org-scoped.
+        You must use basic auth.
+        This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        staff = grafana.oss.User("staff",
+            email="staff.name@example.com",
+            name="Staff Name",
+            login="staff",
+            password="my-password",
+            is_admin=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_user.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] email: The email address of the Grafana user.
-        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin.
+        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin. Defaults to `false`.
         :param pulumi.Input[_builtins.str] login: The username for the Grafana user.
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana user.
         :param pulumi.Input[_builtins.str] password: The password for the Grafana user.
@@ -238,7 +265,34 @@ class User(pulumi.CustomResource):
                  args: UserArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a User resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+
+        This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+        It does not work with API tokens or service accounts which are org-scoped.
+        You must use basic auth.
+        This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        staff = grafana.oss.User("staff",
+            email="staff.name@example.com",
+            name="Staff Name",
+            login="staff",
+            password="my-password",
+            is_admin=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_user.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param UserArgs args: The arguments to use to populate this resource's properties.
@@ -279,8 +333,6 @@ class User(pulumi.CustomResource):
                 raise TypeError("Missing required property 'password'")
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
             __props__.__dict__["user_id"] = None
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/user:User")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["password"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(User, __self__).__init__(
@@ -307,7 +359,7 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] email: The email address of the Grafana user.
-        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin.
+        :param pulumi.Input[_builtins.bool] is_admin: Whether to make user an admin. Defaults to `false`.
         :param pulumi.Input[_builtins.str] login: The username for the Grafana user.
         :param pulumi.Input[_builtins.str] name: The display name for the Grafana user.
         :param pulumi.Input[_builtins.str] password: The password for the Grafana user.
@@ -355,7 +407,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="isAdmin")
     def is_admin(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to make user an admin.
+        Whether to make user an admin. Defaults to `false`.
         """
         return pulumi.get(self, "is_admin")
 

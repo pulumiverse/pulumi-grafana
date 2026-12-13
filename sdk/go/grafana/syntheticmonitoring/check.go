@@ -12,20 +12,685 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Synthetic Monitoring checks are tests that run on selected probes at defined
+// intervals and report metrics and logs back to your Grafana Cloud account. The
+// target for checks can be a domain name, a server, or a website, depending on
+// what information you would like to gather about your endpoint. You can define
+// multiple checks for a single endpoint to check different capabilities.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/)
+//
+// ## Example Usage
+//
+// ### DNS Basic
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "dns", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Dns: &syntheticmonitoring.CheckSettingsDnsArgs{},
+//				},
+//				Job:     pulumi.String("DNS Defaults"),
+//				Target:  pulumi.String("grafana.com"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Ohio),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### DNS Complex
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "dns", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Dns: &syntheticmonitoring.CheckSettingsDnsArgs{
+//						ValidateAnswerRrs: &syntheticmonitoring.CheckSettingsDnsValidateAnswerRrsArgs{
+//							FailIfMatchesRegexps: pulumi.StringArray{
+//								pulumi.String(".+-bad-stuff*"),
+//							},
+//							FailIfNotMatchesRegexps: pulumi.StringArray{
+//								pulumi.String(".+-good-stuff*"),
+//							},
+//						},
+//						ValidateAuthorityRrs: &syntheticmonitoring.CheckSettingsDnsValidateAuthorityRrsArgs{
+//							FailIfMatchesRegexps: pulumi.StringArray{
+//								pulumi.String(".+-bad-stuff*"),
+//							},
+//							FailIfNotMatchesRegexps: pulumi.StringArray{
+//								pulumi.String(".+-good-stuff*"),
+//							},
+//						},
+//						ValidateAdditionalRrs: syntheticmonitoring.CheckSettingsDnsValidateAdditionalRrArray{
+//							&syntheticmonitoring.CheckSettingsDnsValidateAdditionalRrArgs{
+//								FailIfMatchesRegexps: pulumi.StringArray{
+//									pulumi.String(".+-bad-stuff*"),
+//								},
+//								FailIfNotMatchesRegexps: pulumi.StringArray{
+//									pulumi.String(".+-good-stuff*"),
+//								},
+//							},
+//						},
+//						IpVersion:  pulumi.String("Any"),
+//						Server:     pulumi.String("8.8.4.4"),
+//						Port:       pulumi.Int(8600),
+//						RecordType: pulumi.String("CNAME"),
+//						Protocol:   pulumi.String("TCP"),
+//						ValidRCodes: pulumi.StringArray{
+//							pulumi.String("NOERROR"),
+//							pulumi.String("NOTAUTH"),
+//						},
+//					},
+//				},
+//				Job:     pulumi.String("DNS Updated"),
+//				Target:  pulumi.String("grafana.net"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("baz"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### HTTP Basic
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "http", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Http: &syntheticmonitoring.CheckSettingsHttpArgs{},
+//				},
+//				Job:     pulumi.String("HTTP Defaults"),
+//				Target:  pulumi.String("https://grafana.com"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Ohio),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### HTTP Complex
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "http", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Http: &syntheticmonitoring.CheckSettingsHttpArgs{
+//						TlsConfig: &syntheticmonitoring.CheckSettingsHttpTlsConfigArgs{
+//							ServerName: pulumi.String("grafana.org"),
+//							ClientCert: pulumi.String(`-----BEGIN CERTIFICATE-----
+//
+// MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+// RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+// MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+// 0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+// h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+// BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+// iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+// a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+// FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+// qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+// FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+// Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+// 6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+// UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+// yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+// e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+// XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+// tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+// QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+// tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+// prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+// 5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+// l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+// 7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+// vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+// -----END CERTIFICATE-----
+// `),
+//
+//						},
+//						BasicAuth: &syntheticmonitoring.CheckSettingsHttpBasicAuthArgs{
+//							Username: pulumi.String("open"),
+//							Password: pulumi.String("sesame"),
+//						},
+//						FailIfHeaderMatchesRegexps: syntheticmonitoring.CheckSettingsHttpFailIfHeaderMatchesRegexpArray{
+//							&syntheticmonitoring.CheckSettingsHttpFailIfHeaderMatchesRegexpArgs{
+//								Header:       pulumi.String("Content-Type"),
+//								Regexp:       pulumi.String("application/soap*"),
+//								AllowMissing: pulumi.Bool(true),
+//							},
+//							&syntheticmonitoring.CheckSettingsHttpFailIfHeaderMatchesRegexpArgs{
+//								Header:       pulumi.String("Content-Type"),
+//								Regexp:       pulumi.String("application/json"),
+//								AllowMissing: pulumi.Bool(true),
+//							},
+//						},
+//						IpVersion:                  pulumi.String("V6"),
+//						Method:                     pulumi.String("TRACE"),
+//						Body:                       pulumi.String("and spirit"),
+//						NoFollowRedirects:          pulumi.Bool(true),
+//						BearerToken:                pulumi.String("asdfjkl;"),
+//						ProxyUrl:                   pulumi.String("https://almost-there"),
+//						FailIfSsl:                  pulumi.Bool(true),
+//						FailIfNotSsl:               pulumi.Bool(true),
+//						Compression:                pulumi.String("deflate"),
+//						CacheBustingQueryParamName: pulumi.String("pineapple"),
+//						Headers: pulumi.StringArray{
+//							pulumi.String("Content-Type: multipart/form-data; boundary=something"),
+//						},
+//						ValidStatusCodes: pulumi.IntArray{
+//							pulumi.Int(200),
+//							pulumi.Int(201),
+//						},
+//						ValidHttpVersions: pulumi.StringArray{
+//							pulumi.String("HTTP/1.0"),
+//							pulumi.String("HTTP/1.1"),
+//							pulumi.String("HTTP/2.0"),
+//						},
+//						FailIfBodyMatchesRegexps: pulumi.StringArray{
+//							pulumi.String(".*bad stuff.*"),
+//						},
+//						FailIfBodyNotMatchesRegexps: pulumi.StringArray{
+//							pulumi.String(".*good stuff.*"),
+//						},
+//					},
+//				},
+//				Job:       pulumi.String("HTTP Defaults"),
+//				Target:    pulumi.String("https://grafana.org"),
+//				Enabled:   pulumi.Bool(false),
+//				FolderUid: pulumi.String("test-folder-uid"),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Mumbai),
+//					pulumi.Int(main.Probes.Mumbai),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### HTTP with Secrets Manager
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "http", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Http: &syntheticmonitoring.CheckSettingsHttpArgs{
+//						BasicAuth: &syntheticmonitoring.CheckSettingsHttpBasicAuthArgs{
+//							Username: pulumi.String("admin"),
+//							Password: pulumi.String("${secrets.my-api-password}"),
+//						},
+//						IpVersion:   pulumi.String("V4"),
+//						Method:      pulumi.String("GET"),
+//						BearerToken: pulumi.String("${secrets.my-api-token}"),
+//						Headers: pulumi.StringArray{
+//							pulumi.String("Accept: application/json"),
+//							pulumi.String("User-Agent: Terraform-Synthetic-Monitoring"),
+//						},
+//						ValidStatusCodes: pulumi.IntArray{
+//							pulumi.Int(200),
+//							pulumi.Int(201),
+//							pulumi.Int(202),
+//						},
+//						FailIfSsl:    pulumi.Bool(false),
+//						FailIfNotSsl: pulumi.Bool(true),
+//					},
+//				},
+//				Job:     pulumi.String("HTTP Secret Manager"),
+//				Target:  pulumi.String("https://api.example.com"),
+//				Enabled: pulumi.Bool(true),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Mumbai),
+//				},
+//				Labels: pulumi.StringMap{
+//					"environment": pulumi.String("production"),
+//					"service":     pulumi.String("api"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Ping Basic
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "ping", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Ping: &syntheticmonitoring.CheckSettingsPingArgs{},
+//				},
+//				Job:     pulumi.String("Ping Defaults"),
+//				Target:  pulumi.String("grafana.com"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Ohio),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Ping Complex
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "ping", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Ping: &syntheticmonitoring.CheckSettingsPingArgs{
+//						IpVersion:    pulumi.String("Any"),
+//						PayloadSize:  pulumi.Int(20),
+//						DontFragment: pulumi.Bool(true),
+//					},
+//				},
+//				Job:     pulumi.String("Ping Updated"),
+//				Target:  pulumi.String("grafana.net"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("baz"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### TCP Basic
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "tcp", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Tcp: &syntheticmonitoring.CheckSettingsTcpArgs{},
+//				},
+//				Job:     pulumi.String("TCP Defaults"),
+//				Target:  pulumi.String("grafana.com:80"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Ohio),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### TCP Complex
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "tcp", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Tcp: &syntheticmonitoring.CheckSettingsTcpArgs{
+//						TlsConfig: &syntheticmonitoring.CheckSettingsTcpTlsConfigArgs{
+//							ServerName: pulumi.String("grafana.com"),
+//							CaCert: pulumi.String(`-----BEGIN CERTIFICATE-----
+//
+// MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+// RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+// MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+// 0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+// h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+// BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+// iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+// a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+// FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+// qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+// FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+// Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+// 6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+// UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+// yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+// e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+// XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+// tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+// QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+// tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+// prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+// 5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+// l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+// 7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+// vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+// -----END CERTIFICATE-----
+// `),
+//
+//						},
+//						QueryResponses: syntheticmonitoring.CheckSettingsTcpQueryResponseArray{
+//							&syntheticmonitoring.CheckSettingsTcpQueryResponseArgs{
+//								Send:   pulumi.String("howdy"),
+//								Expect: pulumi.String("hi"),
+//							},
+//							&syntheticmonitoring.CheckSettingsTcpQueryResponseArgs{
+//								Send:     pulumi.String("like this"),
+//								Expect:   pulumi.String("like that"),
+//								StartTls: pulumi.Bool(true),
+//							},
+//						},
+//						IpVersion: pulumi.String("V6"),
+//						Tls:       pulumi.Bool(true),
+//					},
+//				},
+//				Job:     pulumi.String("TCP Defaults"),
+//				Target:  pulumi.String("grafana.com:443"),
+//				Enabled: pulumi.Bool(false),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("baz"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Traceroute Basic
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "traceroute", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Traceroute: &syntheticmonitoring.CheckSettingsTracerouteArgs{},
+//				},
+//				Job:       pulumi.String("Traceroute defaults"),
+//				Target:    pulumi.String("grafana.com"),
+//				Enabled:   pulumi.Bool(false),
+//				Frequency: pulumi.Int(120000),
+//				Timeout:   pulumi.Int(30000),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Ohio),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("bar"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Traceroute Complex
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			main, err := syntheticmonitoring.GetProbes(ctx, &syntheticmonitoring.GetProbesArgs{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = syntheticmonitoring.NewCheck(ctx, "traceroute", &syntheticmonitoring.CheckArgs{
+//				Settings: &syntheticmonitoring.CheckSettingsArgs{
+//					Traceroute: &syntheticmonitoring.CheckSettingsTracerouteArgs{
+//						MaxHops:        pulumi.Int(25),
+//						MaxUnknownHops: pulumi.Int(10),
+//						PtrLookup:      pulumi.Bool(false),
+//					},
+//				},
+//				Job:       pulumi.String("Traceroute complex"),
+//				Target:    pulumi.String("grafana.net"),
+//				Enabled:   pulumi.Bool(false),
+//				Frequency: pulumi.Int(120000),
+//				Timeout:   pulumi.Int(30000),
+//				Probes: pulumi.IntArray{
+//					pulumi.Int(main.Probes.Frankfurt),
+//					pulumi.Int(main.Probes.London),
+//				},
+//				Labels: pulumi.StringMap{
+//					"foo": pulumi.String("baz"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_synthetic_monitoring_check.name "{{ id }}"
+// ```
 type Check struct {
 	pulumi.CustomResourceState
 
-	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 	AlertSensitivity pulumi.StringPtrOutput `pulumi:"alertSensitivity"`
-	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 	BasicMetricsOnly pulumi.BoolPtrOutput `pulumi:"basicMetricsOnly"`
 	// Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
 	Channels CheckChannelsOutput `pulumi:"channels"`
-	// Whether to enable the check.
+	// Whether to enable the check. Defaults to `true`.
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 	// The UID of the Grafana folder to associate the check with.
 	FolderUid pulumi.StringPtrOutput `pulumi:"folderUid"`
-	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 	Frequency pulumi.IntPtrOutput `pulumi:"frequency"`
 	// Name used for job label.
 	Job pulumi.StringOutput `pulumi:"job"`
@@ -39,7 +704,7 @@ type Check struct {
 	Target pulumi.StringOutput `pulumi:"target"`
 	// The tenant ID of the check.
 	TenantId pulumi.IntOutput `pulumi:"tenantId"`
-	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 	Timeout pulumi.IntPtrOutput `pulumi:"timeout"`
 }
 
@@ -85,17 +750,17 @@ func GetCheck(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Check resources.
 type checkState struct {
-	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 	AlertSensitivity *string `pulumi:"alertSensitivity"`
-	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 	BasicMetricsOnly *bool `pulumi:"basicMetricsOnly"`
 	// Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
 	Channels *CheckChannels `pulumi:"channels"`
-	// Whether to enable the check.
+	// Whether to enable the check. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The UID of the Grafana folder to associate the check with.
 	FolderUid *string `pulumi:"folderUid"`
-	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 	Frequency *int `pulumi:"frequency"`
 	// Name used for job label.
 	Job *string `pulumi:"job"`
@@ -109,22 +774,22 @@ type checkState struct {
 	Target *string `pulumi:"target"`
 	// The tenant ID of the check.
 	TenantId *int `pulumi:"tenantId"`
-	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 	Timeout *int `pulumi:"timeout"`
 }
 
 type CheckState struct {
-	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 	AlertSensitivity pulumi.StringPtrInput
-	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 	BasicMetricsOnly pulumi.BoolPtrInput
 	// Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
 	Channels CheckChannelsPtrInput
-	// Whether to enable the check.
+	// Whether to enable the check. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The UID of the Grafana folder to associate the check with.
 	FolderUid pulumi.StringPtrInput
-	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 	Frequency pulumi.IntPtrInput
 	// Name used for job label.
 	Job pulumi.StringPtrInput
@@ -138,7 +803,7 @@ type CheckState struct {
 	Target pulumi.StringPtrInput
 	// The tenant ID of the check.
 	TenantId pulumi.IntPtrInput
-	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 	Timeout pulumi.IntPtrInput
 }
 
@@ -153,17 +818,17 @@ func CheckExists(ctx *pulumi.Context,
 }
 
 type checkArgs struct {
-	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 	AlertSensitivity *string `pulumi:"alertSensitivity"`
-	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 	BasicMetricsOnly *bool `pulumi:"basicMetricsOnly"`
 	// Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
 	Channels *CheckChannels `pulumi:"channels"`
-	// Whether to enable the check.
+	// Whether to enable the check. Defaults to `true`.
 	Enabled *bool `pulumi:"enabled"`
 	// The UID of the Grafana folder to associate the check with.
 	FolderUid *string `pulumi:"folderUid"`
-	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 	Frequency *int `pulumi:"frequency"`
 	// Name used for job label.
 	Job string `pulumi:"job"`
@@ -175,23 +840,23 @@ type checkArgs struct {
 	Settings CheckSettings `pulumi:"settings"`
 	// Hostname to ping.
 	Target string `pulumi:"target"`
-	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 	Timeout *int `pulumi:"timeout"`
 }
 
 // The set of arguments for constructing a Check resource.
 type CheckArgs struct {
-	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+	// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 	AlertSensitivity pulumi.StringPtrInput
-	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+	// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 	BasicMetricsOnly pulumi.BoolPtrInput
 	// Channels to assign the check to. See [Manage k6 versions](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-k6-versions/) for details. If not specified for scripted/browser checks, the API assigns a default k6 channel.
 	Channels CheckChannelsPtrInput
-	// Whether to enable the check.
+	// Whether to enable the check. Defaults to `true`.
 	Enabled pulumi.BoolPtrInput
 	// The UID of the Grafana folder to associate the check with.
 	FolderUid pulumi.StringPtrInput
-	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+	// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 	Frequency pulumi.IntPtrInput
 	// Name used for job label.
 	Job pulumi.StringInput
@@ -203,7 +868,7 @@ type CheckArgs struct {
 	Settings CheckSettingsInput
 	// Hostname to ping.
 	Target pulumi.StringInput
-	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+	// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 	Timeout pulumi.IntPtrInput
 }
 
@@ -294,12 +959,12 @@ func (o CheckOutput) ToCheckOutputWithContext(ctx context.Context) CheckOutput {
 	return o
 }
 
-// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+// Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
 func (o CheckOutput) AlertSensitivity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.StringPtrOutput { return v.AlertSensitivity }).(pulumi.StringPtrOutput)
 }
 
-// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+// Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
 func (o CheckOutput) BasicMetricsOnly() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.BoolPtrOutput { return v.BasicMetricsOnly }).(pulumi.BoolPtrOutput)
 }
@@ -309,7 +974,7 @@ func (o CheckOutput) Channels() CheckChannelsOutput {
 	return o.ApplyT(func(v *Check) CheckChannelsOutput { return v.Channels }).(CheckChannelsOutput)
 }
 
-// Whether to enable the check.
+// Whether to enable the check. Defaults to `true`.
 func (o CheckOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.BoolPtrOutput { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
@@ -319,7 +984,7 @@ func (o CheckOutput) FolderUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.StringPtrOutput { return v.FolderUid }).(pulumi.StringPtrOutput)
 }
 
-// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+// How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
 func (o CheckOutput) Frequency() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.IntPtrOutput { return v.Frequency }).(pulumi.IntPtrOutput)
 }
@@ -354,7 +1019,7 @@ func (o CheckOutput) TenantId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Check) pulumi.IntOutput { return v.TenantId }).(pulumi.IntOutput)
 }
 
-// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+// Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
 func (o CheckOutput) Timeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Check) pulumi.IntPtrOutput { return v.Timeout }).(pulumi.IntPtrOutput)
 }

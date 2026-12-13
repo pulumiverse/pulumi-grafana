@@ -10,6 +10,133 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
+    /// <summary>
+    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// using Std = Pulumi.Std;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var alex = Grafana.OnCall.GetUser.Invoke(new()
+    ///     {
+    ///         Username = "alex",
+    ///     });
+    /// 
+    ///     var myTeam = Grafana.Oss.GetTeam.Invoke(new()
+    ///     {
+    ///         Name = "my team",
+    ///     });
+    /// 
+    ///     var myTeamGetTeam = Grafana.OnCall.GetTeam.Invoke(new()
+    ///     {
+    ///         Name = myTeam.Apply(getTeamResult =&gt; getTeamResult.Name),
+    ///     });
+    /// 
+    ///     var exampleShift = new Grafana.OnCall.OnCallShift("example_shift", new()
+    ///     {
+    ///         Name = "Example Shift",
+    ///         Type = "recurrent_event",
+    ///         Start = "2020-09-07T14:00:00",
+    ///         Duration = (int)(60 * 30),
+    ///         Frequency = "weekly",
+    ///         Interval = 2,
+    ///         ByDays = new[]
+    ///         {
+    ///             "MO",
+    ///             "FR",
+    ///         },
+    ///         WeekStart = "MO",
+    ///         Users = new[]
+    ///         {
+    ///             alex.Apply(getUserResult =&gt; getUserResult.Id),
+    ///         },
+    ///         TimeZone = "UTC",
+    ///         TeamId = myTeamGetTeam.Apply(getTeamResult =&gt; getTeamResult.Id),
+    ///     });
+    /// 
+    ///     ////////
+    ///     // Advanced example: a rotation built from a list of emails
+    ///     ////////
+    ///     // Reads every OnCall user once, instead of one function per person
+    ///     var all = Grafana.OnCall.GetUsers.Invoke();
+    /// 
+    ///     // The people in the rotation, in order. Each person takes one turn.
+    ///     var emeaRotation = new[]
+    ///     {
+    ///         "alfa@example.com",
+    ///         "bravo@example.com",
+    ///         "charlie@example.com",
+    ///     };
+    /// 
+    ///     // To list people by Grafana login instead, key this map by user.username
+    ///     var oncallUserIdsByEmail = Output.Tuple(all, Std.Lower.Invoke(new()
+    ///     {
+    ///         Input = user.Email,
+    ///     })).Apply(values =&gt;
+    ///     {
+    ///         var all = values.Item1;
+    ///         var invoke = values.Item2;
+    ///         return .ToDictionary(user =&gt; {
+    ///             return invoke.Result;
+    ///         }, user =&gt; {
+    ///             return user.Id;
+    ///         });
+    ///     });
+    /// 
+    ///     var emeaMissingEmails = emeaRotation.Where(email =&gt; {
+    ///         return !_arg0_.Result;
+    ///     }).Select(email =&gt; {
+    ///         return email;
+    ///     }).ToList();
+    /// 
+    ///     // A 12 hour shift on week days with the on-call person rotating weekly.
+    ///     var emeaWeekdayShift = new Grafana.OnCall.OnCallShift("emea_weekday_shift", new()
+    ///     {
+    ///         Name = "EMEA Weekday Shift",
+    ///         Type = "rolling_users",
+    ///         Start = "2022-02-28T03:00:00",
+    ///         Duration = (int)(60 * 60 * 12.0),
+    ///         Frequency = "weekly",
+    ///         Interval = 1,
+    ///         ByDays = new[]
+    ///         {
+    ///             "MO",
+    ///             "TU",
+    ///             "WE",
+    ///             "TH",
+    ///             "FR",
+    ///         },
+    ///         WeekStart = "MO",
+    ///         TimeZone = "UTC",
+    ///         RollingUsers = emeaRotation.Select(email =&gt; {
+    ///             return new[]
+    ///             {
+    ///                 Std.Lower.Invoke(new()
+    ///                 {
+    ///                     Input = email,
+    ///                 }).Apply(invoke =&gt; oncallUserIdsByEmail[invoke.Result]),
+    ///             };
+    ///         }).ToList(),
+    ///         StartRotationFromUserIndex = 0,
+    ///         TeamId = myTeamGetTeam.Apply(getTeamResult =&gt; getTeamResult.Id),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_oncall_on_call_shift.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:onCall/onCallShift:OnCallShift")]
     public partial class OnCallShift : global::Pulumi.CustomResource
     {
@@ -92,7 +219,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> TimeZone { get; private set; } = null!;
 
         /// <summary>
-        /// The shift's type. Can be rolling_users, recurrent_event, single_event
+        /// The shift's type. Can be rolling*users, recurrent*event, single_event
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -104,7 +231,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<string?> Until { get; private set; } = null!;
 
         /// <summary>
-        /// The list of on-call users (for SingleEvent and RecurrentEvent event type).
+        /// The list of on-call users (for single*event and recurrent*event event type).
         /// </summary>
         [Output("users")]
         public Output<ImmutableArray<string>> Users { get; private set; } = null!;
@@ -265,7 +392,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? TimeZone { get; set; }
 
         /// <summary>
-        /// The shift's type. Can be rolling_users, recurrent_event, single_event
+        /// The shift's type. Can be rolling*users, recurrent*event, single_event
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -280,7 +407,7 @@ namespace Pulumiverse.Grafana.OnCall
         private InputList<string>? _users;
 
         /// <summary>
-        /// The list of on-call users (for SingleEvent and RecurrentEvent event type).
+        /// The list of on-call users (for single*event and recurrent*event event type).
         /// </summary>
         public InputList<string> Users
         {
@@ -405,7 +532,7 @@ namespace Pulumiverse.Grafana.OnCall
         public Input<string>? TimeZone { get; set; }
 
         /// <summary>
-        /// The shift's type. Can be rolling_users, recurrent_event, single_event
+        /// The shift's type. Can be rolling*users, recurrent*event, single_event
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -420,7 +547,7 @@ namespace Pulumiverse.Grafana.OnCall
         private InputList<string>? _users;
 
         /// <summary>
-        /// The list of on-call users (for SingleEvent and RecurrentEvent event type).
+        /// The list of on-call users (for single*event and recurrent*event event type).
         /// </summary>
         public InputList<string> Users
         {

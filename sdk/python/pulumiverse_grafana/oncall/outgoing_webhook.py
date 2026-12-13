@@ -41,15 +41,15 @@ class OutgoingWebhookArgs:
         :param pulumi.Input[_builtins.str] data: The data of the webhook.
         :param pulumi.Input[_builtins.bool] forward_whole_payload: Toggle to send the entire webhook payload instead of using the values in the Data field.
         :param pulumi.Input[_builtins.str] headers: Headers to add to the outgoing webhook request.
-        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook.
+        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] integration_filters: Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
-        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored.
+        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the outgoing webhook.
         :param pulumi.Input[_builtins.str] password: The auth data of the webhook. Used for Basic authentication
         :param pulumi.Input[_builtins.str] preset: The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] trigger_template: A template used to dynamically determine whether the webhook should execute based on the content of the payload.
-        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         :param pulumi.Input[_builtins.str] url: The webhook URL. Required when not using a preset that controls this field.
         :param pulumi.Input[_builtins.str] user: Username to use when making the outgoing webhook request.
         """
@@ -136,7 +136,7 @@ class OutgoingWebhookArgs:
     @pulumi.getter(name="httpMethod")
     def http_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The HTTP method used in the request made by the outgoing webhook.
+        The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         """
         return pulumi.get(self, "http_method")
 
@@ -160,7 +160,7 @@ class OutgoingWebhookArgs:
     @pulumi.getter(name="isWebhookEnabled")
     def is_webhook_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Controls whether the outgoing webhook will trigger or is ignored.
+        Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         """
         return pulumi.get(self, "is_webhook_enabled")
 
@@ -232,7 +232,7 @@ class OutgoingWebhookArgs:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -290,15 +290,15 @@ class _OutgoingWebhookState:
         :param pulumi.Input[_builtins.str] data: The data of the webhook.
         :param pulumi.Input[_builtins.bool] forward_whole_payload: Toggle to send the entire webhook payload instead of using the values in the Data field.
         :param pulumi.Input[_builtins.str] headers: Headers to add to the outgoing webhook request.
-        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook.
+        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] integration_filters: Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
-        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored.
+        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the outgoing webhook.
         :param pulumi.Input[_builtins.str] password: The auth data of the webhook. Used for Basic authentication
         :param pulumi.Input[_builtins.str] preset: The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] trigger_template: A template used to dynamically determine whether the webhook should execute based on the content of the payload.
-        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         :param pulumi.Input[_builtins.str] url: The webhook URL. Required when not using a preset that controls this field.
         :param pulumi.Input[_builtins.str] user: Username to use when making the outgoing webhook request.
         """
@@ -385,7 +385,7 @@ class _OutgoingWebhookState:
     @pulumi.getter(name="httpMethod")
     def http_method(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The HTTP method used in the request made by the outgoing webhook.
+        The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         """
         return pulumi.get(self, "http_method")
 
@@ -409,7 +409,7 @@ class _OutgoingWebhookState:
     @pulumi.getter(name="isWebhookEnabled")
     def is_webhook_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Controls whether the outgoing webhook will trigger or is ignored.
+        Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         """
         return pulumi.get(self, "is_webhook_enabled")
 
@@ -481,7 +481,7 @@ class _OutgoingWebhookState:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -537,7 +537,35 @@ class OutgoingWebhook(pulumi.CustomResource):
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a OutgoingWebhook resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        my_team = grafana.oss.get_team(name="my team")
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
+        test_acc_outgoing_webhook = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook",
+            name="my outgoing webhook",
+            url="https://example.com/",
+            team_id=my_team_get_team.id)
+        test_acc_outgoing_webhook_incident = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook-incident",
+            name="my outgoing incident webhook",
+            preset="incident_webhook",
+            http_method="POST",
+            url="https://example.com/",
+            trigger_type="incident declared")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_outgoing_webhook.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -545,15 +573,15 @@ class OutgoingWebhook(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data: The data of the webhook.
         :param pulumi.Input[_builtins.bool] forward_whole_payload: Toggle to send the entire webhook payload instead of using the values in the Data field.
         :param pulumi.Input[_builtins.str] headers: Headers to add to the outgoing webhook request.
-        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook.
+        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] integration_filters: Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
-        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored.
+        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the outgoing webhook.
         :param pulumi.Input[_builtins.str] password: The auth data of the webhook. Used for Basic authentication
         :param pulumi.Input[_builtins.str] preset: The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] trigger_template: A template used to dynamically determine whether the webhook should execute based on the content of the payload.
-        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         :param pulumi.Input[_builtins.str] url: The webhook URL. Required when not using a preset that controls this field.
         :param pulumi.Input[_builtins.str] user: Username to use when making the outgoing webhook request.
         """
@@ -564,7 +592,35 @@ class OutgoingWebhook(pulumi.CustomResource):
                  args: Optional[OutgoingWebhookArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a OutgoingWebhook resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        my_team = grafana.oss.get_team(name="my team")
+        my_team_get_team = grafana.oncall.get_team(name=my_team.name)
+        test_acc_outgoing_webhook = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook",
+            name="my outgoing webhook",
+            url="https://example.com/",
+            team_id=my_team_get_team.id)
+        test_acc_outgoing_webhook_incident = grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook-incident",
+            name="my outgoing incident webhook",
+            preset="incident_webhook",
+            http_method="POST",
+            url="https://example.com/",
+            trigger_type="incident declared")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_outgoing_webhook.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param OutgoingWebhookArgs args: The arguments to use to populate this resource's properties.
@@ -658,15 +714,15 @@ class OutgoingWebhook(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] data: The data of the webhook.
         :param pulumi.Input[_builtins.bool] forward_whole_payload: Toggle to send the entire webhook payload instead of using the values in the Data field.
         :param pulumi.Input[_builtins.str] headers: Headers to add to the outgoing webhook request.
-        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook.
+        :param pulumi.Input[_builtins.str] http_method: The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] integration_filters: Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
-        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored.
+        :param pulumi.Input[_builtins.bool] is_webhook_enabled: Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the outgoing webhook.
         :param pulumi.Input[_builtins.str] password: The auth data of the webhook. Used for Basic authentication
         :param pulumi.Input[_builtins.str] preset: The preset of the outgoing webhook. Possible values are: `simple_webhook`, `advanced_webhook`, `grafana_sift`, `grafana_assistant`, `incident_webhook`. If no preset is set, the default preset is `advanced_webhook`.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
         :param pulumi.Input[_builtins.str] trigger_template: A template used to dynamically determine whether the webhook should execute based on the content of the payload.
-        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         :param pulumi.Input[_builtins.str] url: The webhook URL. Required when not using a preset that controls this field.
         :param pulumi.Input[_builtins.str] user: Username to use when making the outgoing webhook request.
         """
@@ -763,7 +819,7 @@ class OutgoingWebhook(pulumi.CustomResource):
     @pulumi.getter(name="httpMethod")
     def http_method(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The HTTP method used in the request made by the outgoing webhook.
+        The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
         """
         return pulumi.get(self, "http_method")
 
@@ -779,7 +835,7 @@ class OutgoingWebhook(pulumi.CustomResource):
     @pulumi.getter(name="isWebhookEnabled")
     def is_webhook_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Controls whether the outgoing webhook will trigger or is ignored.
+        Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
         """
         return pulumi.get(self, "is_webhook_enabled")
 
@@ -827,7 +883,7 @@ class OutgoingWebhook(pulumi.CustomResource):
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+        The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
         """
         return pulumi.get(self, "trigger_type")
 

@@ -10,6 +10,50 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Agento11y
 {
+    /// <summary>
+    /// Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
+    /// 
+    /// At least one of `EvaluatorIds`, `BlockedTools`, or `Redact` must be set. Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Agento11y.HookRule("example", new()
+    ///     {
+    ///         Redacts = new[]
+    ///         {
+    ///             new Grafana.Agento11y.Inputs.HookRuleRedactArgs
+    ///             {
+    ///                 Id = "emails",
+    ///                 Regex = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+",
+    ///             },
+    ///         },
+    ///         RuleId = "block_destructive_tools",
+    ///         Phase = "preflight",
+    ///         ActionOnFail = "deny",
+    ///         BlockedTools = new[]
+    ///         {
+    ///             "delete_*",
+    ///             "drop_*",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_agento11y_hook_rule.name "{{ rule_id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:agento11y/hookRule:HookRule")]
     public partial class HookRule : global::Pulumi.CustomResource
     {

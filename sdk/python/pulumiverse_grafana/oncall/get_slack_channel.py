@@ -48,11 +48,17 @@ class GetSlackChannelResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The Slack channel name.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="slackId")
     def slack_id(self) -> _builtins.str:
+        """
+        The Slack ID of the channel.
+        """
         return pulumi.get(self, "slack_id")
 
 
@@ -70,7 +76,19 @@ class AwaitableGetSlackChannelResult(GetSlackChannelResult):
 def get_slack_channel(name: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSlackChannelResult:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
+    ```
+
+
+    :param _builtins.str name: The Slack channel name.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -84,7 +102,19 @@ def get_slack_channel(name: Optional[_builtins.str] = None,
 def get_slack_channel_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSlackChannelResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/slack_channels/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
+    ```
+
+
+    :param _builtins.str name: The Slack channel name.
     """
     __args__ = dict()
     __args__['name'] = name

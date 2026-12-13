@@ -64,56 +64,89 @@ class GetMetricsEndpointScrapeJobResult:
     @_builtins.property
     @pulumi.getter(name="authenticationBasicPassword")
     def authentication_basic_password(self) -> _builtins.str:
+        """
+        Password for basic authentication.
+        """
         return pulumi.get(self, "authentication_basic_password")
 
     @_builtins.property
     @pulumi.getter(name="authenticationBasicUsername")
     def authentication_basic_username(self) -> _builtins.str:
+        """
+        Username for basic authentication.
+        """
         return pulumi.get(self, "authentication_basic_username")
 
     @_builtins.property
     @pulumi.getter(name="authenticationBearerToken")
     def authentication_bearer_token(self) -> _builtins.str:
+        """
+        Token for authentication bearer.
+        """
         return pulumi.get(self, "authentication_bearer_token")
 
     @_builtins.property
     @pulumi.getter(name="authenticationMethod")
     def authentication_method(self) -> _builtins.str:
+        """
+        Method to pass authentication credentials: basic or bearer.
+        """
         return pulumi.get(self, "authentication_method")
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Whether the metrics endpoint scrape job is enabled or not.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The Terraform Resource ID. This has the format "{{ stack_id }}:{{ name }}".
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="scrapeIntervalSeconds")
     def scrape_interval_seconds(self) -> _builtins.int:
+        """
+        Frequency for scraping the metrics endpoint: 30, 60, or 120 seconds.
+        """
         return pulumi.get(self, "scrape_interval_seconds")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
+        """
+        The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "stack_id")
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
     def static_labels(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Extra labels to add to scraped series
+        """
         return pulumi.get(self, "static_labels")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        The url to scrape metrics.
+        """
         return pulumi.get(self, "url")
 
 
@@ -141,7 +174,20 @@ def get_metrics_endpoint_scrape_job(name: Optional[_builtins.str] = None,
                                     static_labels: Optional[Mapping[str, _builtins.str]] = None,
                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMetricsEndpointScrapeJobResult:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    ds_test = grafana.connections.get_metrics_endpoint_scrape_job(stack_id="1",
+        name="my-scrape-job")
+    ```
+
+
+    :param _builtins.str name: The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    :param Mapping[str, _builtins.str] static_labels: Extra labels to add to scraped series
     """
     __args__ = dict()
     __args__['name'] = name
@@ -167,7 +213,20 @@ def get_metrics_endpoint_scrape_job_output(name: pulumi.Input[Optional[_builtins
                                            static_labels: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricsEndpointScrapeJobResult]:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    ds_test = grafana.connections.get_metrics_endpoint_scrape_job(stack_id="1",
+        name="my-scrape-job")
+    ```
+
+
+    :param _builtins.str name: The name of the Metrics Endpoint Scrape Job. Part of the Terraform Resource ID.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+    :param Mapping[str, _builtins.str] static_labels: Extra labels to add to scraped series
     """
     __args__ = dict()
     __args__['name'] = name

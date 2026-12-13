@@ -7,7 +7,57 @@ import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
 /**
- * @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead
+ * Manages Grafana Recording Rules.
+ *
+ * > **Deprecated:** This resource uses the `v0alpha1` API. Use `grafana.alerting/v1beta1.RecordingRule` instead.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const recordingruleFolder = new grafana.oss.Folder("recordingrule_folder", {title: "Alert Rule Folder"});
+ * const example = new grafana.alerting.v0alpha1.RecordingRule("example", {
+ *     metadata: {
+ *         uid: "example-recording-rule",
+ *         folderUid: recordingruleFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         title: "Example Recording Rule",
+ *         paused: true,
+ *         expressions: {
+ *             A: JSON.stringify({
+ *                 model: {
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 },
+ *                 datasource_uid: "ds_uid",
+ *                 relative_time_range: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 query_type: "",
+ *                 source: true,
+ *             }),
+ *         },
+ *         targetDatasourceUid: "target_ds_uid",
+ *         metric: "tf-metric",
+ *         labels: {
+ *             foo: "bar",
+ *         },
+ *     },
+ * });
+ * ```
  */
 export class RecordingRule extends pulumi.CustomResource {
     /**
@@ -20,7 +70,6 @@ export class RecordingRule extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: RecordingRuleState, opts?: pulumi.CustomResourceOptions): RecordingRule {
-        pulumi.log.warn("RecordingRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead")
         return new RecordingRule(name, <any>state, { ...opts, id: id });
     }
 
@@ -69,11 +118,8 @@ export class RecordingRule extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    /** @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead */
     constructor(name: string, args?: RecordingRuleArgs, opts?: pulumi.CustomResourceOptions)
-    /** @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead */
     constructor(name: string, argsOrState?: RecordingRuleArgs | RecordingRuleState, opts?: pulumi.CustomResourceOptions) {
-        pulumi.log.warn("RecordingRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead")
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
@@ -88,8 +134,6 @@ export class RecordingRule extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RecordingRule.__pulumiType, name, resourceInputs, opts);
     }
 }

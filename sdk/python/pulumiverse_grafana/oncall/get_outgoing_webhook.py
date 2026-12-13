@@ -45,6 +45,9 @@ class GetOutgoingWebhookResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The outgoing webhook name.
+        """
         return pulumi.get(self, "name")
 
 
@@ -61,7 +64,19 @@ class AwaitableGetOutgoingWebhookResult(GetOutgoingWebhookResult):
 def get_outgoing_webhook(name: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOutgoingWebhookResult:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    example_outgoing_webhook = grafana.oncall.get_outgoing_webhook(name="example_outgoing_webhook")
+    ```
+
+
+    :param _builtins.str name: The outgoing webhook name.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -74,7 +89,19 @@ def get_outgoing_webhook(name: Optional[_builtins.str] = None,
 def get_outgoing_webhook_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOutgoingWebhookResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    example_outgoing_webhook = grafana.oncall.get_outgoing_webhook(name="example_outgoing_webhook")
+    ```
+
+
+    :param _builtins.str name: The outgoing webhook name.
     """
     __args__ = dict()
     __args__['name'] = name

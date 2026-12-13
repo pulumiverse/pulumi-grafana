@@ -305,7 +305,63 @@ class DashboardPublic(pulumi.CustomResource):
                  uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a DashboardPublic resource with the given unique name, props, and options.
+        Manages Grafana public dashboards.
+
+        **Note:** This resource is available only with Grafana 10.2+.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/shared-dashboards/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_public/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        # Optional (On-premise, not supported in Grafana Cloud): Create an organization
+        my_org = grafana.oss.Organization("my_org", name="test 1")
+        # Create resources (optional: within the organization)
+        my_folder = grafana.oss.Folder("my_folder",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            title="test Folder")
+        test_dash = grafana.oss.Dashboard("test_dash",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            folder=my_folder.id,
+            config_json=json.dumps({
+                "title": "My Terraform Dashboard",
+                "uid": "my-dashboard-uid",
+            }))
+        my_public_dashboard = grafana.oss.DashboardPublic("my_public_dashboard",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            dashboard_uid=test_dash.uid,
+            uid="my-custom-public-uid",
+            access_token="e99e4275da6f410d83760eefa934d8d2",
+            time_selection_enabled=True,
+            is_enabled=True,
+            annotations_enabled=True,
+            share="public")
+        # Optional (On-premise, not supported in Grafana Cloud): Create an organization
+        my_org2 = grafana.oss.Organization("my_org2", name="test 2")
+        test_dash2 = grafana.oss.Dashboard("test_dash2",
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
+            config_json=json.dumps({
+                "title": "My Terraform Dashboard2",
+                "uid": "my-dashboard-uid2",
+            }))
+        my_public_dashboard2 = grafana.oss.DashboardPublic("my_public_dashboard2",
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
+            dashboard_uid=test_dash2.uid,
+            share="public")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_dashboard_public.name "{{ dashboardUID }}:{{ publicDashboardUID }}"
+        terraform import grafana_dashboard_public.name "{{ orgID }}:{{ dashboardUID }}:{{ publicDashboardUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -325,7 +381,63 @@ class DashboardPublic(pulumi.CustomResource):
                  args: DashboardPublicArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DashboardPublic resource with the given unique name, props, and options.
+        Manages Grafana public dashboards.
+
+        **Note:** This resource is available only with Grafana 10.2+.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/shared-dashboards/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/dashboard_public/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        # Optional (On-premise, not supported in Grafana Cloud): Create an organization
+        my_org = grafana.oss.Organization("my_org", name="test 1")
+        # Create resources (optional: within the organization)
+        my_folder = grafana.oss.Folder("my_folder",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            title="test Folder")
+        test_dash = grafana.oss.Dashboard("test_dash",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            folder=my_folder.id,
+            config_json=json.dumps({
+                "title": "My Terraform Dashboard",
+                "uid": "my-dashboard-uid",
+            }))
+        my_public_dashboard = grafana.oss.DashboardPublic("my_public_dashboard",
+            org_id=my_org.org_id.apply(lambda x: str(x)),
+            dashboard_uid=test_dash.uid,
+            uid="my-custom-public-uid",
+            access_token="e99e4275da6f410d83760eefa934d8d2",
+            time_selection_enabled=True,
+            is_enabled=True,
+            annotations_enabled=True,
+            share="public")
+        # Optional (On-premise, not supported in Grafana Cloud): Create an organization
+        my_org2 = grafana.oss.Organization("my_org2", name="test 2")
+        test_dash2 = grafana.oss.Dashboard("test_dash2",
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
+            config_json=json.dumps({
+                "title": "My Terraform Dashboard2",
+                "uid": "my-dashboard-uid2",
+            }))
+        my_public_dashboard2 = grafana.oss.DashboardPublic("my_public_dashboard2",
+            org_id=my_org2.org_id.apply(lambda x: str(x)),
+            dashboard_uid=test_dash2.uid,
+            share="public")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_dashboard_public.name "{{ dashboardUID }}:{{ publicDashboardUID }}"
+        terraform import grafana_dashboard_public.name "{{ orgID }}:{{ dashboardUID }}:{{ publicDashboardUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DashboardPublicArgs args: The arguments to use to populate this resource's properties.
@@ -369,8 +481,6 @@ class DashboardPublic(pulumi.CustomResource):
             __props__.__dict__["share"] = share
             __props__.__dict__["time_selection_enabled"] = time_selection_enabled
             __props__.__dict__["uid"] = uid
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/dashboardPublic:DashboardPublic")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(DashboardPublic, __self__).__init__(
             'grafana:oss/dashboardPublic:DashboardPublic',
             resource_name,

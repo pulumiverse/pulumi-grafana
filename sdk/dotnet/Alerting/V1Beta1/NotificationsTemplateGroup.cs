@@ -10,6 +10,190 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting.V1Beta1
 {
+    /// <summary>
+    /// Manages a Grafana Alerting notification template group containing one or more notification templates.
+    /// 
+    /// Requires Grafana 13.4.0 or later.
+    /// 
+    /// This resource replaces `grafana.alerting.MessageTemplate`, which uses the deprecated legacy provisioning API scheduled for removal in Grafana 14.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/template-notifications/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Alerting.V1Beta1.NotificationsTemplateGroup("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTemplateGroupMetadataArgs
+    ///         {
+    ///             Uid = "my-templates",
+    ///         },
+    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTemplateGroupSpecArgs
+    ///         {
+    ///             Title = "My Templates",
+    ///             Content = @"{{ define \""my_alert_summary\"" }}
+    /// {{ .CommonLabels.alertname }}: {{ len .Alerts.Firing }} firing, {{ len .Alerts.Resolved }} resolved
+    /// {{ end }}
+    /// ",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Migrating from `grafana.alerting.MessageTemplate`
+    /// 
+    /// `grafana.alerting.MessageTemplate` uses the legacy provisioning API scheduled for removal in Grafana 14. You can migrate to this resource without recreating the existing template group.
+    /// 
+    /// Requires Grafana 13.4.0 or later. Complete the migration before upgrading to Grafana 14.
+    /// 
+    /// &gt; **Do not destroy the legacy resource.** Follow the steps below to remove its Terraform state binding without deleting the template group. Prepare all configuration changes before applying.
+    /// 
+    /// ### 1. Find the existing UIDs
+    /// 
+    /// Identify the `grafana.alerting.MessageTemplate` resources you want to migrate:
+    /// 
+    /// ```sh
+    /// terraform state list
+    /// ```
+    /// 
+    /// Each template group has a **UID** that the legacy resource does not store. Retrieve it through the Grafana API.
+    /// 
+    /// For example, for self-hosted Grafana organization 1:
+    /// 
+    /// ```sh
+    /// curl -fsS \
+    ///   -H "Authorization: Bearer $GRAFANA_AUTH" \
+    ///   "$GRAFANA_URL/apis/notifications.alerting.grafana.app/v1beta1/namespaces/default/templategroups" \
+    ///   | jq '.items[] | {
+    ///       uid: .metadata.name,
+    ///       title: .spec.title,
+    ///       content: .spec.content
+    ///     }'
+    /// ```
+    /// 
+    /// `GRAFANA_AUTH` is a service account token for the target organization. Organization 1 uses the namespace `Default`; other self-hosted organizations use `org-&lt;id&gt;`. Adjust the namespace and authentication for your organization or Grafana Cloud stack.
+    /// 
+    /// Match each template group's `Title` to the legacy resource's `Name`, and keep its UID for the replacement configuration.
+    /// 
+    /// ### 2. Write the replacement configuration
+    /// 
+    /// Copy the legacy resource's configuration to a new `grafana.alerting/v1beta1.NotificationsTemplateGroup` resource:
+    /// 
+    /// - Set `metadata.uid` to the existing **UID**.
+    /// - Move `Name` to `spec.title`, keeping its value unchanged.
+    /// - Move `Template` to `spec.content`.
+    /// - Move `DisableProvenance` under `Spec`.
+    /// - Preserve the provider alias, variables and any `ForEach` or `Count` configuration.
+    /// 
+    /// For example:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// using Std = Pulumi.Std;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var greeting = new Grafana.Alerting.V1Beta1.NotificationsTemplateGroup("greeting", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTemplateGroupMetadataArgs
+    ///         {
+    ///             Uid = "existing-template-group-uid",
+    ///         },
+    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.NotificationsTemplateGroupSpecArgs
+    ///         {
+    ///             Title = "Greeting",
+    ///             Content = Std.Trimspace.Invoke(new()
+    ///             {
+    ///                 Input = @"{{ define \""greeting\"" }}Hello{{ end }}
+    /// ",
+    ///             }).Apply(invoke =&gt; invoke.Result),
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Keep your existing template definitions unchanged. The legacy resource trimmed leading and trailing whitespace before saving template content. The new resource preserves it. Wrap your existing template expression in `trimspace()` to preserve the legacy behavior, for example `content = trimspace(var.template_content)`. Compare any remaining differences with the API content returned in step 1.
+    /// 
+    /// Update references to the legacy resource:
+    /// 
+    /// ### 4. Review and apply
+    /// 
+    /// Run:
+    /// 
+    /// ```sh
+    /// pulumi preview
+    /// ```
+    /// 
+    /// Confirm that:
+    /// 
+    /// - Every template group being migrated is imported into its intended new resource address.
+    /// - Legacy resources are removed from state without being destroyed.
+    /// - No template group is created, destroyed or replaced.
+    /// - `spec.title`, `spec.content` and `spec.disable_provenance` match the existing template group.
+    /// 
+    /// Investigate any unexpected changes before applying.
+    /// 
+    /// Apply the migration, then confirm that a subsequent plan has no changes:
+    /// 
+    /// ```sh
+    /// pulumi up
+    /// pulumi preview
+    /// ```
+    /// 
+    /// You can remove the `Import` and `Removed` blocks after successful migration, or retain them as a record of the hand-off.
+    /// 
+    /// ### Using Terraform CLI commands
+    /// 
+    /// For Terraform versions earlier than 1.7, prepare the replacement configuration and update references as described above, then delete the legacy resource block. Do not add the `Removed` or `Import` blocks.
+    /// 
+    /// Remove the legacy state binding and import the template group into the new address:
+    /// 
+    /// ```sh
+    /// terraform state rm 'grafana_message_template.greeting'
+    /// terraform import \
+    ///   'grafana_apps_notifications_templategroup_v1beta1.greeting' \
+    ///   'existing-template-group-uid'
+    /// ```
+    /// 
+    /// If the new resource sets `metadata.org_id`, use `"&lt;orgID&gt;:&lt;uid&gt;"` as the import ID, with the same organization ID.
+    /// 
+    /// Do not apply between removing the legacy state binding and completing the import. Use full instance addresses for resources in modules or using `ForEach` or `Count`.
+    /// 
+    /// Then review and apply as described in step 4.
+    /// 
+    /// ### Field mapping
+    /// 
+    /// | `grafana.alerting.MessageTemplate` | `grafana.alerting/v1beta1.NotificationsTemplateGroup` |
+    /// | --- | --- |
+    /// | `Name` | `spec.title` |
+    /// | `Template` | `spec.content`, wrapped in `trimspace()` to preserve legacy whitespace handling |
+    /// | `DisableProvenance` | `spec.disable_provenance` |
+    /// | `OrgId` | `metadata.org_id` when using an explicit organization override; self-hosted Grafana with basic authentication only |
+    /// | Template group identified by name | `metadata.uid`: use the existing UID |
+    /// 
+    /// `spec.disable_provenance` keeps the legacy behavior: `True` allows editing from other sources, such as the Grafana UI; the default `False` locks the template group to Terraform management.
+    /// 
+    /// ## Import
+    /// 
+    /// Import using the template group UID (`metadata.name`), or `&lt;org id&gt;:&lt;template group uid&gt;` for an organization other than the
+    /// provider's default:
+    /// 
+    /// ```sh
+    /// terraform import grafana_apps_notifications_templategroup_v1beta1.name "&lt;template group uid&gt;"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/v1beta1/notificationsTemplateGroup:NotificationsTemplateGroup")]
     public partial class NotificationsTemplateGroup : global::Pulumi.CustomResource
     {

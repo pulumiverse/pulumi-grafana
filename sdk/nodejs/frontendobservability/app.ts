@@ -4,6 +4,39 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const teststack = grafana.cloud.getStack({
+ *     name: "gcloudstacktest",
+ * });
+ * const test_app = new grafana.frontendobservability.App("test-app", {
+ *     stackId: output(teststack.then(teststack => teststack.id)).apply(x =>Number(x)),
+ *     name: "test-app",
+ *     allowedOrigins: ["https://grafana.com"],
+ *     extraLogAttributes: {
+ *         terraform: "true",
+ *     },
+ *     settings: {
+ *         combineLabData: "1",
+ *         "geolocation.enabled": "1",
+ *         "geolocation.level": "3",
+ *         "geolocation.country_denylist": "DE,GR",
+ *         "page_id_parsing.enabled": "0",
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_frontend_o11y_app.name "{{ stack_id }}:{{ name }}"
+ * ```
+ */
 export class App extends pulumi.CustomResource {
     /**
      * Get an existing App resource's state with the given name, ID, and optional extra

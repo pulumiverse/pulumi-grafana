@@ -12,6 +12,62 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// **Note:** This resource is available only with Grafana Enterprise 7.+.
+//
+// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-reports/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/reporting/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/enterprise"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			test, err := oss.NewDashboard(ctx, "test", &oss.DashboardArgs{
+//				ConfigJson: pulumi.String("{\n  \\\"uid\\\": \\\"report-dashboard\\\",\n  \\\"title\\\": \\\"report-dashboard\\\"\n}\n"),
+//				Message:    pulumi.String("inital commit."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewReport(ctx, "test", &enterprise.ReportArgs{
+//				Schedule: &enterprise.ReportScheduleArgs{
+//					Frequency: pulumi.String("hourly"),
+//				},
+//				Dashboards: enterprise.ReportDashboardArray{
+//					&enterprise.ReportDashboardArgs{
+//						Uid: test.Uid,
+//					},
+//				},
+//				Name: pulumi.String("my report"),
+//				Recipients: pulumi.StringArray{
+//					pulumi.String("some@email.com"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_report.name "{{ id }}"
+// terraform import grafana_report.name "{{ orgID }}:{{ id }}"
+// ```
 type Report struct {
 	pulumi.CustomResourceState
 
@@ -51,12 +107,6 @@ func NewReport(ctx *pulumi.Context,
 	if args.Recipients == nil {
 		return nil, errors.New("invalid value for required argument 'Recipients'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/report:Report"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Report
 	err := ctx.RegisterResource("grafana:enterprise/report:Report", name, args, &resource, opts...)

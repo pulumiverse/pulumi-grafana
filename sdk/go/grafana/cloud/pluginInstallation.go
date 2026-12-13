@@ -12,6 +12,49 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Cloud Plugin Installations.
+//
+// * [Plugin management](https://grafana.com/docs/grafana/latest/administration/plugin-management/)
+//
+// Required access policy scopes:
+//
+// * stack-plugins:read
+// * stack-plugins:write
+// * stack-plugins:delete
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cloud.NewPluginInstallation(ctx, "test", &cloud.PluginInstallationArgs{
+//				StackSlug: pulumi.String("stackname"),
+//				Slug:      pulumi.String("some-plugin"),
+//				Version:   pulumi.String("1.2.3"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_cloud_plugin_installation.name "{{ stackSlug }}:{{ pluginSlug }}"
+// ```
 type PluginInstallation struct {
 	pulumi.CustomResourceState
 
@@ -19,7 +62,7 @@ type PluginInstallation struct {
 	Slug pulumi.StringOutput `pulumi:"slug"`
 	// The stack id to which the plugin should be installed.
 	StackSlug pulumi.StringOutput `pulumi:"stackSlug"`
-	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 	Version pulumi.StringPtrOutput `pulumi:"version"`
 }
 
@@ -63,7 +106,7 @@ type pluginInstallationState struct {
 	Slug *string `pulumi:"slug"`
 	// The stack id to which the plugin should be installed.
 	StackSlug *string `pulumi:"stackSlug"`
-	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 	Version *string `pulumi:"version"`
 }
 
@@ -72,7 +115,7 @@ type PluginInstallationState struct {
 	Slug pulumi.StringPtrInput
 	// The stack id to which the plugin should be installed.
 	StackSlug pulumi.StringPtrInput
-	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 	Version pulumi.StringPtrInput
 }
 
@@ -91,7 +134,7 @@ type pluginInstallationArgs struct {
 	Slug string `pulumi:"slug"`
 	// The stack id to which the plugin should be installed.
 	StackSlug string `pulumi:"stackSlug"`
-	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 	Version *string `pulumi:"version"`
 }
 
@@ -101,7 +144,7 @@ type PluginInstallationArgs struct {
 	Slug pulumi.StringInput
 	// The stack id to which the plugin should be installed.
 	StackSlug pulumi.StringInput
-	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+	// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 	Version pulumi.StringPtrInput
 }
 
@@ -202,7 +245,7 @@ func (o PluginInstallationOutput) StackSlug() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginInstallation) pulumi.StringOutput { return v.StackSlug }).(pulumi.StringOutput)
 }
 
-// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+// Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
 func (o PluginInstallationOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PluginInstallation) pulumi.StringPtrOutput { return v.Version }).(pulumi.StringPtrOutput)
 }

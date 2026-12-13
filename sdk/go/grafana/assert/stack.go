@@ -12,6 +12,174 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages the Asserts Stack configuration.
+//
+// This resource configures the Asserts stack with the required API tokens for integration
+// with Grafana Cloud services. It performs the full onboarding flow:
+// 1. Provisions API tokens
+// 2. Configures datasets (auto-detected or manually specified)
+// 3. Enables the stack
+//
+// By default, datasets are auto-configured based on detected metrics. To manually configure
+// datasets (e.g., when using non-standard label names), use the `dataset` block.
+//
+// The `cloudAccessPolicyToken` is used internally for GCom API access, Mimir metrics
+// authentication, and assertion detector webhook authentication. Create a Cloud Access Policy
+// with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`.
+// The `asserts-graph:write` scope permits graph instance creation during onboarding;
+// `stacks:read` alone does not permit this operation.
+//
+// The `grafanaToken` is a Grafana Service Account token used for installing dashboards
+// and Grafana Managed Alerts.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assert"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			// The Grafana Cloud stack ID
+//			stackId := cfg.Require("stackId")
+//			// Example: Asserts Stack with Cloud Access Policy Token
+//			//
+//			// This example shows how to configure the Asserts stack using existing
+//			// Pulumi resources to create the required tokens.
+//			//
+//			// The resource performs the full onboarding flow:
+//			// 1. Provisions API tokens
+//			// 2. Auto-configures datasets based on available metrics
+//			// 3. Enables the stack with the configured datasets
+//			// Step 1: Create a Cloud Access Policy with required scopes
+//			asserts, err := cloud.NewAccessPolicy(ctx, "asserts", &cloud.AccessPolicyArgs{
+//				Realms: cloud.AccessPolicyRealmArray{
+//					&cloud.AccessPolicyRealmArgs{
+//						Type:       pulumi.String("stack"),
+//						Identifier: pulumi.String(stackId),
+//					},
+//				},
+//				Name:        pulumi.String("asserts-stack-policy"),
+//				DisplayName: pulumi.String("Asserts Stack Policy"),
+//				Scopes: pulumi.StringArray{
+//					pulumi.String("stacks:read"),
+//					pulumi.String("asserts-graph:write"),
+//					pulumi.String("metrics:read"),
+//					pulumi.String("metrics:write"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Step 2: Create a token from the Cloud Access Policy
+//			assertsAccessPolicyToken, err := cloud.NewAccessPolicyToken(ctx, "asserts", &cloud.AccessPolicyTokenArgs{
+//				Name:           pulumi.String("asserts-stack-token"),
+//				AccessPolicyId: asserts.PolicyId,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// The Grafana Cloud stack slug
+//			stackSlug := cfg.Require("stackSlug")
+//			// Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
+//			// Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
+//			// functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+//			// alert.notifications:write, alert.rules:read/create/delete
+//			assertsStackServiceAccount, err := cloud.NewStackServiceAccount(ctx, "asserts", &cloud.StackServiceAccountArgs{
+//				StackSlug:  pulumi.String(stackSlug),
+//				Name:       pulumi.String("asserts-managed-alerts-sa"),
+//				Role:       pulumi.String("Admin"),
+//				IsDisabled: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			assertsStackServiceAccountToken, err := cloud.NewStackServiceAccountToken(ctx, "asserts", &cloud.StackServiceAccountTokenArgs{
+//				StackSlug:        pulumi.String(stackSlug),
+//				ServiceAccountId: assertsStackServiceAccount.ID(),
+//				Name:             pulumi.String("asserts-managed-alerts-token"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Step 4: Configure the Asserts Stack (auto-detect datasets)
+//			main, err := assert.NewStack(ctx, "main", &assert.StackArgs{
+//				CloudAccessPolicyToken: assertsAccessPolicyToken.Token,
+//				GrafanaToken:           assertsStackServiceAccountToken.Key,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Alternative: Configure the Asserts Stack with manual dataset configuration.
+//			// Use this when your metrics use non-standard labels (e.g., a custom environment label).
+//			_, err = assert.NewStack(ctx, "custom", &assert.StackArgs{
+//				Datasets: assert.StackDatasetArray{
+//					&assert.StackDatasetArgs{
+//						FilterGroups: assert.StackDatasetFilterGroupArray{
+//							&assert.StackDatasetFilterGroupArgs{
+//								EnvLabel:  pulumi.String("deployment_environment"),
+//								SiteLabel: pulumi.String("cluster"),
+//								EnvLabelValues: pulumi.StringArray{
+//									pulumi.String("production"),
+//									pulumi.String("staging"),
+//								},
+//								SiteLabelValues: pulumi.StringArray{
+//									pulumi.String("us-east-1"),
+//									pulumi.String("eu-west-1"),
+//								},
+//							},
+//						},
+//						Type: pulumi.String("kubernetes"),
+//					},
+//					&assert.StackDatasetArgs{
+//						FilterGroups: assert.StackDatasetFilterGroupArray{
+//							&assert.StackDatasetFilterGroupArgs{
+//								Filters: assert.StackDatasetFilterGroupFilterArray{
+//									&assert.StackDatasetFilterGroupFilterArgs{
+//										Name:     pulumi.String("region"),
+//										Operator: pulumi.String("=~"),
+//										Values: pulumi.StringArray{
+//											pulumi.String("us-.*"),
+//											pulumi.String("eu-.*"),
+//										},
+//									},
+//								},
+//								EnvLabel: pulumi.String("environment"),
+//								EnvName:  pulumi.String("prod"),
+//							},
+//						},
+//						Type: pulumi.String("prometheus"),
+//					},
+//				},
+//				CloudAccessPolicyToken: assertsAccessPolicyToken.Token,
+//				GrafanaToken:           assertsStackServiceAccountToken.Key,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("stackEnabled", main.Enabled)
+//			ctx.Export("stackStatus", main.Status)
+//			ctx.Export("stackVersion", main.Version)
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_asserts_stack.name "{{ id }}"
+// ```
 type Stack struct {
 	pulumi.CustomResourceState
 

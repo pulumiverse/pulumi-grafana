@@ -10,6 +10,81 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise
 {
+    /// <summary>
+    /// Manages a single assignment for a role. Conflicts with the "grafana.enterprise.RoleAssignment" resource which manages the entire set of assignments for a role.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var testRole = new Grafana.Enterprise.Role("test_role", new()
+    ///     {
+    ///         Permissions = new[]
+    ///         {
+    ///             new Grafana.Enterprise.Inputs.RolePermissionArgs
+    ///             {
+    ///                 Action = "org.users:add",
+    ///                 Scope = "users:*",
+    ///             },
+    ///         },
+    ///         Name = "Test Role",
+    ///         Uid = "testrole",
+    ///         Version = 1,
+    ///         Global = true,
+    ///     });
+    /// 
+    ///     var testTeam = new Grafana.Oss.Team("test_team", new()
+    ///     {
+    ///         Name = "terraform_test_team",
+    ///     });
+    /// 
+    ///     var testUser = new Grafana.Oss.User("test_user", new()
+    ///     {
+    ///         Email = "terraform_user@test.com",
+    ///         Login = "terraform_user@test.com",
+    ///         Password = "password",
+    ///     });
+    /// 
+    ///     var testSa = new Grafana.Oss.ServiceAccount("test_sa", new()
+    ///     {
+    ///         Name = "terraform_test_sa",
+    ///         Role = "Viewer",
+    ///     });
+    /// 
+    ///     var user = new Grafana.Enterprise.RoleAssignmentItem("user", new()
+    ///     {
+    ///         RoleUid = testRole.Uid,
+    ///         UserId = testUser.Id,
+    ///     });
+    /// 
+    ///     var team = new Grafana.Enterprise.RoleAssignmentItem("team", new()
+    ///     {
+    ///         RoleUid = testRole.Uid,
+    ///         TeamId = testTeam.Id,
+    ///     });
+    /// 
+    ///     var serviceAccount = new Grafana.Enterprise.RoleAssignmentItem("service_account", new()
+    ///     {
+    ///         RoleUid = testRole.Uid,
+    ///         ServiceAccountId = testSa.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_role_assignment_item.name "{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+    /// terraform import grafana_role_assignment_item.name "{{ orgID }}:{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:enterprise/roleAssignmentItem:RoleAssignmentItem")]
     public partial class RoleAssignmentItem : global::Pulumi.CustomResource
     {
@@ -67,10 +142,6 @@ namespace Pulumiverse.Grafana.Enterprise
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/roleAssignmentItem:RoleAssignmentItem" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

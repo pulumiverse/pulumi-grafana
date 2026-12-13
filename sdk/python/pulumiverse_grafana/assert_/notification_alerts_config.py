@@ -31,7 +31,7 @@ class NotificationAlertsConfigArgs:
         :param pulumi.Input[_builtins.str] duration: Duration for which the condition must be true before firing (e.g., '5m', '30s'). Maps to 'for' in Asserts API.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] match_labels: Labels to match for this alert configuration.
         :param pulumi.Input[_builtins.str] name: The name of the alert configuration.
-        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced.
+        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced. Defaults to `false`.
         """
         if alert_labels is not None:
             pulumi.set(__self__, "alert_labels", alert_labels)
@@ -96,7 +96,7 @@ class NotificationAlertsConfigArgs:
     @pulumi.getter
     def silenced(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether this alert configuration is silenced.
+        Whether this alert configuration is silenced. Defaults to `false`.
         """
         return pulumi.get(self, "silenced")
 
@@ -120,7 +120,7 @@ class _NotificationAlertsConfigState:
         :param pulumi.Input[_builtins.str] duration: Duration for which the condition must be true before firing (e.g., '5m', '30s'). Maps to 'for' in Asserts API.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] match_labels: Labels to match for this alert configuration.
         :param pulumi.Input[_builtins.str] name: The name of the alert configuration.
-        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced.
+        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced. Defaults to `false`.
         """
         if alert_labels is not None:
             pulumi.set(__self__, "alert_labels", alert_labels)
@@ -185,7 +185,7 @@ class _NotificationAlertsConfigState:
     @pulumi.getter
     def silenced(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether this alert configuration is silenced.
+        Whether this alert configuration is silenced. Defaults to `false`.
         """
         return pulumi.get(self, "silenced")
 
@@ -207,7 +207,87 @@ class NotificationAlertsConfig(pulumi.CustomResource):
                  silenced: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Create a NotificationAlertsConfig resource with the given unique name, props, and options.
+        Manages Knowledge Graph Alert Configurations through Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic alert configuration with silencing
+        prometheus_remote_storage_failures = grafana.assert_.NotificationAlertsConfig("prometheus_remote_storage_failures",
+            name="PrometheusRemoteStorageFailures",
+            match_labels={
+                "alertname": "PrometheusRemoteStorageFailures",
+                "alertgroup": "prometheus.alerts",
+                "asserts_env": "prod",
+            },
+            silenced=True)
+        # High severity alert with specific job and context matching
+        error_buildup_notify = grafana.assert_.NotificationAlertsConfig("error_buildup_notify",
+            name="ErrorBuildupNotify",
+            match_labels={
+                "alertname": "ErrorBuildup",
+                "job": "acai",
+                "asserts_request_type": "inbound",
+                "asserts_request_context": "/auth",
+            },
+            silenced=False)
+        # Alert with additional labels and custom duration
+        payment_test_alert = grafana.assert_.NotificationAlertsConfig("payment_test_alert",
+            name="PaymentTestAlert",
+            match_labels={
+                "alertname": "PaymentTestAlert",
+                "additional_labels": "asserts_severity=~\\"critical\\"",
+                "alertgroup": "alex-k8s-integration-test.alerts",
+            },
+            alert_labels={
+                "testing": "onetwothree",
+            },
+            duration="5m",
+            silenced=False)
+        # Latency alert for shipping service
+        high_shipping_latency = grafana.assert_.NotificationAlertsConfig("high_shipping_latency",
+            name="high shipping latency",
+            match_labels={
+                "alertname": "LatencyP99ErrorBuildup",
+                "job": "shipping",
+                "asserts_request_type": "inbound",
+            },
+            silenced=False)
+        # CPU throttling alert with warning severity
+        cpu_throttling_sustained = grafana.assert_.NotificationAlertsConfig("cpu_throttling_sustained",
+            name="CPUThrottlingSustained",
+            match_labels={
+                "alertname": "CPUThrottlingSustained",
+                "additional_labels": "asserts_severity=~\\"warning\\"",
+            },
+            silenced=True)
+        # Ingress error rate alert
+        ingress_error = grafana.assert_.NotificationAlertsConfig("ingress_error",
+            name="ingress error",
+            match_labels={
+                "alertname": "ErrorRatioBreach",
+                "job": "ingress-nginx-controller-metrics",
+                "asserts_request_type": "inbound",
+            },
+            silenced=False)
+        # MySQL Galera cluster alert
+        mysql_galera_not_ready = grafana.assert_.NotificationAlertsConfig("mysql_galera_not_ready",
+            name="MySQLGaleraNotReady",
+            match_labels={
+                "alertname": "MySQLGaleraNotReady",
+            },
+            silenced=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_notification_alerts_config.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -215,7 +295,7 @@ class NotificationAlertsConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] duration: Duration for which the condition must be true before firing (e.g., '5m', '30s'). Maps to 'for' in Asserts API.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] match_labels: Labels to match for this alert configuration.
         :param pulumi.Input[_builtins.str] name: The name of the alert configuration.
-        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced.
+        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced. Defaults to `false`.
         """
         ...
     @overload
@@ -224,7 +304,87 @@ class NotificationAlertsConfig(pulumi.CustomResource):
                  args: Optional[NotificationAlertsConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a NotificationAlertsConfig resource with the given unique name, props, and options.
+        Manages Knowledge Graph Alert Configurations through Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic alert configuration with silencing
+        prometheus_remote_storage_failures = grafana.assert_.NotificationAlertsConfig("prometheus_remote_storage_failures",
+            name="PrometheusRemoteStorageFailures",
+            match_labels={
+                "alertname": "PrometheusRemoteStorageFailures",
+                "alertgroup": "prometheus.alerts",
+                "asserts_env": "prod",
+            },
+            silenced=True)
+        # High severity alert with specific job and context matching
+        error_buildup_notify = grafana.assert_.NotificationAlertsConfig("error_buildup_notify",
+            name="ErrorBuildupNotify",
+            match_labels={
+                "alertname": "ErrorBuildup",
+                "job": "acai",
+                "asserts_request_type": "inbound",
+                "asserts_request_context": "/auth",
+            },
+            silenced=False)
+        # Alert with additional labels and custom duration
+        payment_test_alert = grafana.assert_.NotificationAlertsConfig("payment_test_alert",
+            name="PaymentTestAlert",
+            match_labels={
+                "alertname": "PaymentTestAlert",
+                "additional_labels": "asserts_severity=~\\"critical\\"",
+                "alertgroup": "alex-k8s-integration-test.alerts",
+            },
+            alert_labels={
+                "testing": "onetwothree",
+            },
+            duration="5m",
+            silenced=False)
+        # Latency alert for shipping service
+        high_shipping_latency = grafana.assert_.NotificationAlertsConfig("high_shipping_latency",
+            name="high shipping latency",
+            match_labels={
+                "alertname": "LatencyP99ErrorBuildup",
+                "job": "shipping",
+                "asserts_request_type": "inbound",
+            },
+            silenced=False)
+        # CPU throttling alert with warning severity
+        cpu_throttling_sustained = grafana.assert_.NotificationAlertsConfig("cpu_throttling_sustained",
+            name="CPUThrottlingSustained",
+            match_labels={
+                "alertname": "CPUThrottlingSustained",
+                "additional_labels": "asserts_severity=~\\"warning\\"",
+            },
+            silenced=True)
+        # Ingress error rate alert
+        ingress_error = grafana.assert_.NotificationAlertsConfig("ingress_error",
+            name="ingress error",
+            match_labels={
+                "alertname": "ErrorRatioBreach",
+                "job": "ingress-nginx-controller-metrics",
+                "asserts_request_type": "inbound",
+            },
+            silenced=False)
+        # MySQL Galera cluster alert
+        mysql_galera_not_ready = grafana.assert_.NotificationAlertsConfig("mysql_galera_not_ready",
+            name="MySQLGaleraNotReady",
+            match_labels={
+                "alertname": "MySQLGaleraNotReady",
+            },
+            silenced=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_notification_alerts_config.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param NotificationAlertsConfigArgs args: The arguments to use to populate this resource's properties.
@@ -286,7 +446,7 @@ class NotificationAlertsConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] duration: Duration for which the condition must be true before firing (e.g., '5m', '30s'). Maps to 'for' in Asserts API.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] match_labels: Labels to match for this alert configuration.
         :param pulumi.Input[_builtins.str] name: The name of the alert configuration.
-        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced.
+        :param pulumi.Input[_builtins.bool] silenced: Whether this alert configuration is silenced. Defaults to `false`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -351,7 +511,7 @@ class NotificationAlertsConfig(pulumi.CustomResource):
     @pulumi.getter
     def silenced(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether this alert configuration is silenced.
+        Whether this alert configuration is silenced. Defaults to `false`.
         """
         return pulumi.get(self, "silenced")
 

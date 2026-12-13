@@ -6,6 +6,9 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Sets the active keeper for a namespace. Only one keeper can be active at a time.
+ */
 export class SecretKeeperActivation extends pulumi.CustomResource {
     /**
      * Get an existing SecretKeeperActivation resource's state with the given name, ID, and optional extra

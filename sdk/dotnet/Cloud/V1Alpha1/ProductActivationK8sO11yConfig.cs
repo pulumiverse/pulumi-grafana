@@ -10,6 +10,47 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud.V1Alpha1
 {
+    /// <summary>
+    /// Manages Grafana Kubernetes Observability configurations using the Grafana APIs.
+    /// 
+    /// This resource allows you to enable or disable Kubernetes observability features.
+    /// 
+    /// **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Cloud.V1Alpha1.ProductActivationK8sO11yConfig("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationK8sO11yConfigMetadataArgs
+    ///         {
+    ///             Uid = "global",
+    ///         },
+    ///         Spec = new Grafana.Cloud.V1Alpha1.Inputs.ProductActivationK8sO11yConfigSpecArgs
+    ///         {
+    ///             Enabled = true,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// !/bin/bash
+    /// Import an existing Kubernetes observability config by its UID
+    /// 
+    /// ```sh
+    /// $ pulumi import grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig example my-k8s-o11y-config
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/v1alpha1/productActivationK8sO11yConfig:ProductActivationK8sO11yConfig")]
     public partial class ProductActivationK8sO11yConfig : global::Pulumi.CustomResource
     {
@@ -55,10 +96,6 @@ namespace Pulumiverse.Grafana.Cloud.V1Alpha1
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

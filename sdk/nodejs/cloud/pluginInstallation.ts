@@ -4,6 +4,36 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana Cloud Plugin Installations.
+ *
+ * * [Plugin management](https://grafana.com/docs/grafana/latest/administration/plugin-management/)
+ *
+ * Required access policy scopes:
+ *
+ * * stack-plugins:read
+ * * stack-plugins:write
+ * * stack-plugins:delete
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.cloud.PluginInstallation("test", {
+ *     stackSlug: "stackname",
+ *     slug: "some-plugin",
+ *     version: "1.2.3",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_plugin_installation.name "{{ stackSlug }}:{{ pluginSlug }}"
+ * ```
+ */
 export class PluginInstallation extends pulumi.CustomResource {
     /**
      * Get an existing PluginInstallation resource's state with the given name, ID, and optional extra
@@ -52,7 +82,7 @@ export class PluginInstallation extends pulumi.CustomResource {
      */
     declare public readonly stackSlug: pulumi.Output<string>;
     /**
-     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
      */
     declare public readonly version: pulumi.Output<string | undefined>;
 
@@ -102,7 +132,7 @@ export interface PluginInstallationState {
      */
     stackSlug?: pulumi.Input<string | undefined>;
     /**
-     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
      */
     version?: pulumi.Input<string | undefined>;
 }
@@ -120,7 +150,7 @@ export interface PluginInstallationArgs {
      */
     stackSlug: pulumi.Input<string>;
     /**
-     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+     * Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
      */
     version?: pulumi.Input<string | undefined>;
 }

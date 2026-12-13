@@ -4,6 +4,67 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a single permission item for a datasource. Conflicts with the "grafana.enterprise.DataSourcePermission" resource which manages the entire set of permissions for a datasource.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const team = new grafana.oss.Team("team", {name: "Team Name"});
+ * const foo = new grafana.oss.DataSource("foo", {
+ *     type: "cloudwatch",
+ *     name: "cw-example",
+ *     jsonDataEncoded: JSON.stringify({
+ *         defaultRegion: "us-east-1",
+ *         authType: "keys",
+ *     }),
+ *     secureJsonDataEncoded: JSON.stringify({
+ *         accessKey: "123",
+ *         secretKey: "456",
+ *     }),
+ * });
+ * const user = new grafana.oss.User("user", {
+ *     name: "test-ds-permissions",
+ *     email: "test-ds-permissions@example.com",
+ *     login: "test-ds-permissions",
+ *     password: "hunter2",
+ * });
+ * const sa = new grafana.oss.ServiceAccount("sa", {
+ *     name: "test-ds-permissions",
+ *     role: "Viewer",
+ * });
+ * const teamDataSourcePermissionItem = new grafana.enterprise.DataSourcePermissionItem("team", {
+ *     datasourceUid: foo.uid,
+ *     team: team.id,
+ *     permission: "Edit",
+ * });
+ * const userDataSourcePermissionItem = new grafana.enterprise.DataSourcePermissionItem("user", {
+ *     datasourceUid: foo.uid,
+ *     user: user.id,
+ *     permission: "Edit",
+ * });
+ * const role = new grafana.enterprise.DataSourcePermissionItem("role", {
+ *     datasourceUid: foo.uid,
+ *     role: "Viewer",
+ *     permission: "Query",
+ * });
+ * const serviceAccount = new grafana.enterprise.DataSourcePermissionItem("service_account", {
+ *     datasourceUid: foo.uid,
+ *     user: sa.id,
+ *     permission: "Query",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_data_source_permission_item.name "{{ datasourceUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+ * terraform import grafana_data_source_permission_item.name "{{ orgID }}:{{ datasourceUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+ * ```
+ */
 export class DataSourcePermissionItem extends pulumi.CustomResource {
     /**
      * Get an existing DataSourcePermissionItem resource's state with the given name, ID, and optional extra
@@ -109,8 +170,6 @@ export class DataSourcePermissionItem extends pulumi.CustomResource {
             resourceInputs["user"] = args?.user;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/dataSourcePermissionItem:DataSourcePermissionItem" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(DataSourcePermissionItem.__pulumiType, name, resourceInputs, opts);
     }
 }

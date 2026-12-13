@@ -6,6 +6,439 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Synthetic Monitoring checks are tests that run on selected probes at defined
+ * intervals and report metrics and logs back to your Grafana Cloud account. The
+ * target for checks can be a domain name, a server, or a website, depending on
+ * what information you would like to gather about your endpoint. You can define
+ * multiple checks for a single endpoint to check different capabilities.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/)
+ *
+ * ## Example Usage
+ *
+ * ### DNS Basic
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const dns = new grafana.syntheticmonitoring.Check("dns", {
+ *     settings: {
+ *         dns: {},
+ *     },
+ *     job: "DNS Defaults",
+ *     target: "grafana.com",
+ *     enabled: false,
+ *     probes: [main.then(main => main.probes?.ohio)],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### DNS Complex
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const dns = new grafana.syntheticmonitoring.Check("dns", {
+ *     settings: {
+ *         dns: {
+ *             validateAnswerRrs: {
+ *                 failIfMatchesRegexps: [".+-bad-stuff*"],
+ *                 failIfNotMatchesRegexps: [".+-good-stuff*"],
+ *             },
+ *             validateAuthorityRrs: {
+ *                 failIfMatchesRegexps: [".+-bad-stuff*"],
+ *                 failIfNotMatchesRegexps: [".+-good-stuff*"],
+ *             },
+ *             validateAdditionalRrs: [{
+ *                 failIfMatchesRegexps: [".+-bad-stuff*"],
+ *                 failIfNotMatchesRegexps: [".+-good-stuff*"],
+ *             }],
+ *             ipVersion: "Any",
+ *             server: "8.8.4.4",
+ *             port: 8600,
+ *             recordType: "CNAME",
+ *             protocol: "TCP",
+ *             validRCodes: [
+ *                 "NOERROR",
+ *                 "NOTAUTH",
+ *             ],
+ *         },
+ *     },
+ *     job: "DNS Updated",
+ *     target: "grafana.net",
+ *     enabled: false,
+ *     probes: [
+ *         main.then(main => main.probes?.frankfurt),
+ *         main.then(main => main.probes?.london),
+ *     ],
+ *     labels: {
+ *         foo: "baz",
+ *     },
+ * });
+ * ```
+ *
+ * ### HTTP Basic
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const http = new grafana.syntheticmonitoring.Check("http", {
+ *     settings: {
+ *         http: {},
+ *     },
+ *     job: "HTTP Defaults",
+ *     target: "https://grafana.com",
+ *     enabled: false,
+ *     probes: [main.then(main => main.probes?.ohio)],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### HTTP Complex
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const http = new grafana.syntheticmonitoring.Check("http", {
+ *     settings: {
+ *         http: {
+ *             tlsConfig: {
+ *                 serverName: "grafana.org",
+ *                 clientCert: `-----BEGIN CERTIFICATE-----
+ * MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+ * RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+ * MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+ * 0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+ * h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+ * BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+ * iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+ * a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+ * FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+ * qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+ * FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+ * Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+ * 6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+ * UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+ * yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+ * e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+ * XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+ * tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+ * QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+ * tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+ * prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+ * 5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+ * l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+ * 7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+ * vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+ * -----END CERTIFICATE-----
+ * `,
+ *             },
+ *             basicAuth: {
+ *                 username: "open",
+ *                 password: "sesame",
+ *             },
+ *             failIfHeaderMatchesRegexps: [
+ *                 {
+ *                     header: "Content-Type",
+ *                     regexp: "application/soap*",
+ *                     allowMissing: true,
+ *                 },
+ *                 {
+ *                     header: "Content-Type",
+ *                     regexp: "application/json",
+ *                     allowMissing: true,
+ *                 },
+ *             ],
+ *             ipVersion: "V6",
+ *             method: "TRACE",
+ *             body: "and spirit",
+ *             noFollowRedirects: true,
+ *             bearerToken: "asdfjkl;",
+ *             proxyUrl: "https://almost-there",
+ *             failIfSsl: true,
+ *             failIfNotSsl: true,
+ *             compression: "deflate",
+ *             cacheBustingQueryParamName: "pineapple",
+ *             headers: ["Content-Type: multipart/form-data; boundary=something"],
+ *             validStatusCodes: [
+ *                 200,
+ *                 201,
+ *             ],
+ *             validHttpVersions: [
+ *                 "HTTP/1.0",
+ *                 "HTTP/1.1",
+ *                 "HTTP/2.0",
+ *             ],
+ *             failIfBodyMatchesRegexps: [".*bad stuff.*"],
+ *             failIfBodyNotMatchesRegexps: [".*good stuff.*"],
+ *         },
+ *     },
+ *     job: "HTTP Defaults",
+ *     target: "https://grafana.org",
+ *     enabled: false,
+ *     folderUid: "test-folder-uid",
+ *     probes: [
+ *         main.then(main => main.probes?.mumbai),
+ *         main.then(main => main.probes?.mumbai),
+ *     ],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### HTTP with Secrets Manager
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const http = new grafana.syntheticmonitoring.Check("http", {
+ *     settings: {
+ *         http: {
+ *             basicAuth: {
+ *                 username: "admin",
+ *                 password: "${secrets.my-api-password}",
+ *             },
+ *             ipVersion: "V4",
+ *             method: "GET",
+ *             bearerToken: "${secrets.my-api-token}",
+ *             headers: [
+ *                 "Accept: application/json",
+ *                 "User-Agent: Terraform-Synthetic-Monitoring",
+ *             ],
+ *             validStatusCodes: [
+ *                 200,
+ *                 201,
+ *                 202,
+ *             ],
+ *             failIfSsl: false,
+ *             failIfNotSsl: true,
+ *         },
+ *     },
+ *     job: "HTTP Secret Manager",
+ *     target: "https://api.example.com",
+ *     enabled: true,
+ *     probes: [main.then(main => main.probes?.mumbai)],
+ *     labels: {
+ *         environment: "production",
+ *         service: "api",
+ *     },
+ * });
+ * ```
+ *
+ * ### Ping Basic
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const ping = new grafana.syntheticmonitoring.Check("ping", {
+ *     settings: {
+ *         ping: {},
+ *     },
+ *     job: "Ping Defaults",
+ *     target: "grafana.com",
+ *     enabled: false,
+ *     probes: [main.then(main => main.probes?.ohio)],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### Ping Complex
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const ping = new grafana.syntheticmonitoring.Check("ping", {
+ *     settings: {
+ *         ping: {
+ *             ipVersion: "Any",
+ *             payloadSize: 20,
+ *             dontFragment: true,
+ *         },
+ *     },
+ *     job: "Ping Updated",
+ *     target: "grafana.net",
+ *     enabled: false,
+ *     probes: [
+ *         main.then(main => main.probes?.frankfurt),
+ *         main.then(main => main.probes?.london),
+ *     ],
+ *     labels: {
+ *         foo: "baz",
+ *     },
+ * });
+ * ```
+ *
+ * ### TCP Basic
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const tcp = new grafana.syntheticmonitoring.Check("tcp", {
+ *     settings: {
+ *         tcp: {},
+ *     },
+ *     job: "TCP Defaults",
+ *     target: "grafana.com:80",
+ *     enabled: false,
+ *     probes: [main.then(main => main.probes?.ohio)],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### TCP Complex
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const tcp = new grafana.syntheticmonitoring.Check("tcp", {
+ *     settings: {
+ *         tcp: {
+ *             tlsConfig: {
+ *                 serverName: "grafana.com",
+ *                 caCert: `-----BEGIN CERTIFICATE-----
+ * MIIEljCCAn4CCQCKJPUQQxeO0zANBgkqhkiG9w0BAQsFADANMQswCQYDVQQGEwJT
+ * RTAeFw0yMTA1MjkxOTIyNTdaFw0yNDAzMTgxOTIyNTdaMA0xCzAJBgNVBAYTAlNF
+ * MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnmbazDNUT0rSI4BpGZK+
+ * 0AJ+9FDkIYWJUtRLJoxw8CF+AobMFploYA2L2Myt80cTA1w8FrewjC8qlqdnrPWr
+ * h1ely2zsUljgi1/niH0ndjFzliL7UkinXQiAsTtYOrOQmzyd/o5PNdu7dz0m7stD
+ * BN/Sz5TlXZnA1/eJbqV/kqMau6b1MaBx8SbRfUG9+cSmUobFJwuktDrPuwJhcEkl
+ * iDmhEqu1GuZzmKvzPacLTVia1vSlmCTCu89NiHI8iGiiLtqNrapup7f8j5m3a3SL
+ * a+vXhplFj2piNl7Nc0dfuVgtEliTI+qUL2/+4A7gzRWZpHy21/LxMMXmBhdJW9En
+ * FWkev97VZLgb5TR3+qpSWmXcodjPy4dibvwsOMpdd+Q4AYulwvlDw5idRPVgGvk7
+ * qq03+w9ppZ5Fugws9k2CD9F/75JX2mCbRpkuPe8XXZ7bqrMaQgQMLOrs68HuiiCk
+ * FTklglq4DMKxnf/Y/T/MgIa9Q1o28YSevh6A7FnfPGARj2H2T4rToi+bC1Vf7qNB
+ * Z18bDpz99tRUTbyiRUSBMWLCGhU6c4HAqUrfrkpperOKFBQ3i38a79838oFdXHBW
+ * 6rx1t5cC3XwtEoUyeBKAygez8G1LDXbN3607MxVhAjhHKtPkYvuBfysSNU6JrR0z
+ * UV1IURJANt2UMuKgSEkG/IMCAwEAATANBgkqhkiG9w0BAQsFAAOCAgEAcipMhp/w
+ * yzfPy61faVAw9SPaMNRlnW9FCDC3N9CGOjo2knjXpObPzyzsJiUURTjrA9eFMpRA
+ * e2Rgn2j+nvm2XdLAlC4Kh8jqv/wCL0X6BTQMdN5aOhXdSiXtpXOMvXYY/dQ4ebRZ
+ * XeRCVWQD79JbV6/uyx0nCV3FVcU7L1P4UjxroefVr0soLPMirgxHmOxLnkoVgdcB
+ * tqufP5kJx9CIeJXPx3QQsk1XfEtxtUvuw4ZaZkQnNUqvGl7V+AZpur5Eqfv3zBi8
+ * QxxL7qGkARNssNWH2Ju+tqpM/UZRnjlFrDR4SXUgT0coTduBalUY6qHkciHmRpiP
+ * tf3SgpDeiCSOV2iVFGdaR1mz3muWoAYWFstcWN3a3HjjVugIi23yLN8Gv8CNeoH4
+ * prulinFCLrFgAh8SLAF8mOAZanT06LH8jOIFYrdUxH+ZeRBR0rLoFjUF+JB7UKD9
+ * 5TA+B4EBzQ1tMbGFU1DX79MjAejq0IV0Nzq+GMfBvLHxEf4+Oz8nqhDXQcJ6TdtY
+ * l3Lyw5zBvOL80SBK+Mr0UP7d9U3VXgbGHCYVJU6Ot1TwiGwahtWALRALA3TWeGkq
+ * 7kyD1H+nm+9lfKhuyBRQnRGBVyze2lAp7oxwshJuhBwEXosXFxq1Cy6QhPN77r6N
+ * vuhxvtppolNnyOgGxwG4zquqq2V5/+vKjKY=
+ * -----END CERTIFICATE-----
+ * `,
+ *             },
+ *             queryResponses: [
+ *                 {
+ *                     send: "howdy",
+ *                     expect: "hi",
+ *                 },
+ *                 {
+ *                     send: "like this",
+ *                     expect: "like that",
+ *                     startTls: true,
+ *                 },
+ *             ],
+ *             ipVersion: "V6",
+ *             tls: true,
+ *         },
+ *     },
+ *     job: "TCP Defaults",
+ *     target: "grafana.com:443",
+ *     enabled: false,
+ *     probes: [
+ *         main.then(main => main.probes?.frankfurt),
+ *         main.then(main => main.probes?.london),
+ *     ],
+ *     labels: {
+ *         foo: "baz",
+ *     },
+ * });
+ * ```
+ *
+ * ### Traceroute Basic
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const traceroute = new grafana.syntheticmonitoring.Check("traceroute", {
+ *     settings: {
+ *         traceroute: {},
+ *     },
+ *     job: "Traceroute defaults",
+ *     target: "grafana.com",
+ *     enabled: false,
+ *     frequency: 120000,
+ *     timeout: 30000,
+ *     probes: [main.then(main => main.probes?.ohio)],
+ *     labels: {
+ *         foo: "bar",
+ *     },
+ * });
+ * ```
+ *
+ * ### Traceroute Complex
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * const traceroute = new grafana.syntheticmonitoring.Check("traceroute", {
+ *     settings: {
+ *         traceroute: {
+ *             maxHops: 25,
+ *             maxUnknownHops: 10,
+ *             ptrLookup: false,
+ *         },
+ *     },
+ *     job: "Traceroute complex",
+ *     target: "grafana.net",
+ *     enabled: false,
+ *     frequency: 120000,
+ *     timeout: 30000,
+ *     probes: [
+ *         main.then(main => main.probes?.frankfurt),
+ *         main.then(main => main.probes?.london),
+ *     ],
+ *     labels: {
+ *         foo: "baz",
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_synthetic_monitoring_check.name "{{ id }}"
+ * ```
+ */
 export class Check extends pulumi.CustomResource {
     /**
      * Get an existing Check resource's state with the given name, ID, and optional extra
@@ -46,11 +479,11 @@ export class Check extends pulumi.CustomResource {
     }
 
     /**
-     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
      */
     declare public readonly alertSensitivity: pulumi.Output<string | undefined>;
     /**
-     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
      */
     declare public readonly basicMetricsOnly: pulumi.Output<boolean | undefined>;
     /**
@@ -58,7 +491,7 @@ export class Check extends pulumi.CustomResource {
      */
     declare public readonly channels: pulumi.Output<outputs.syntheticMonitoring.CheckChannels>;
     /**
-     * Whether to enable the check.
+     * Whether to enable the check. Defaults to `true`.
      */
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
     /**
@@ -66,7 +499,7 @@ export class Check extends pulumi.CustomResource {
      */
     declare public readonly folderUid: pulumi.Output<string | undefined>;
     /**
-     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
      */
     declare public readonly frequency: pulumi.Output<number | undefined>;
     /**
@@ -94,7 +527,7 @@ export class Check extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly tenantId: pulumi.Output<number>;
     /**
-     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
      */
     declare public readonly timeout: pulumi.Output<number | undefined>;
 
@@ -162,11 +595,11 @@ export class Check extends pulumi.CustomResource {
  */
 export interface CheckState {
     /**
-     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
      */
     alertSensitivity?: pulumi.Input<string | undefined>;
     /**
-     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
      */
     basicMetricsOnly?: pulumi.Input<boolean | undefined>;
     /**
@@ -174,7 +607,7 @@ export interface CheckState {
      */
     channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels | undefined>;
     /**
-     * Whether to enable the check.
+     * Whether to enable the check. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -182,7 +615,7 @@ export interface CheckState {
      */
     folderUid?: pulumi.Input<string | undefined>;
     /**
-     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
      */
     frequency?: pulumi.Input<number | undefined>;
     /**
@@ -210,7 +643,7 @@ export interface CheckState {
      */
     tenantId?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
      */
     timeout?: pulumi.Input<number | undefined>;
 }
@@ -220,11 +653,11 @@ export interface CheckState {
  */
 export interface CheckArgs {
     /**
-     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/).
+     * Can be set to `none`, `low`, `medium`, or `high` to correspond to the check [alert levels](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/synthetic-monitoring-alerting/). Defaults to `none`.
      */
     alertSensitivity?: pulumi.Input<string | undefined>;
     /**
-     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each.
+     * Metrics are reduced by default. Set this to `false` if you'd like to publish all metrics. We maintain a [full list of metrics](https://github.com/grafana/synthetic-monitoring-agent/tree/main/internal/scraper/testdata) collected for each. Defaults to `true`.
      */
     basicMetricsOnly?: pulumi.Input<boolean | undefined>;
     /**
@@ -232,7 +665,7 @@ export interface CheckArgs {
      */
     channels?: pulumi.Input<inputs.syntheticMonitoring.CheckChannels | undefined>;
     /**
-     * Whether to enable the check.
+     * Whether to enable the check. Defaults to `true`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -240,7 +673,7 @@ export interface CheckArgs {
      */
     folderUid?: pulumi.Input<string | undefined>;
     /**
-     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms).
+     * How often the check runs in milliseconds (the value is not truly a "frequency" but a "period"). The minimum acceptable value is 1 second (1000 ms), and the maximum is 1 hour (3600000 ms). Defaults to `60000`.
      */
     frequency?: pulumi.Input<number | undefined>;
     /**
@@ -264,7 +697,7 @@ export interface CheckArgs {
      */
     target: pulumi.Input<string>;
     /**
-     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms).
+     * Specifies the maximum running time for the check in milliseconds. The minimum acceptable value is 1 second (1000 ms), and the maximum 180 seconds (180000 ms). Defaults to `3000`.
      */
     timeout?: pulumi.Input<number | undefined>;
 }

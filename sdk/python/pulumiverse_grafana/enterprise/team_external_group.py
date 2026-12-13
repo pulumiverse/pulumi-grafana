@@ -106,7 +106,30 @@ class TeamExternalGroup(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a TeamExternalGroup resource with the given unique name, props, and options.
+        Equivalent to the the `team_sync` attribute of the `oss.Team` resource. Use one or the other to configure a team's external groups syncing config.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_team = grafana.oss.Team("my_team", name="My Team")
+        test_team_group = grafana.enterprise.TeamExternalGroup("test-team-group",
+            team_id=my_team.id,
+            groups=[
+                "test-group-1",
+                "test-group-2",
+            ])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_team_external_group.name "{{ teamID }}"
+        terraform import grafana_team_external_group.name "{{ orgID }}:{{ teamID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +143,30 @@ class TeamExternalGroup(pulumi.CustomResource):
                  args: TeamExternalGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a TeamExternalGroup resource with the given unique name, props, and options.
+        Equivalent to the the `team_sync` attribute of the `oss.Team` resource. Use one or the other to configure a team's external groups syncing config.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_team = grafana.oss.Team("my_team", name="My Team")
+        test_team_group = grafana.enterprise.TeamExternalGroup("test-team-group",
+            team_id=my_team.id,
+            groups=[
+                "test-group-1",
+                "test-group-2",
+            ])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_team_external_group.name "{{ teamID }}"
+        terraform import grafana_team_external_group.name "{{ orgID }}:{{ teamID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param TeamExternalGroupArgs args: The arguments to use to populate this resource's properties.
@@ -154,8 +200,6 @@ class TeamExternalGroup(pulumi.CustomResource):
             if team_id is None and not opts.urn:
                 raise TypeError("Missing required property 'team_id'")
             __props__.__dict__["team_id"] = team_id
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/teamExternalGroup:TeamExternalGroup")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(TeamExternalGroup, __self__).__init__(
             'grafana:enterprise/teamExternalGroup:TeamExternalGroup',
             resource_name,

@@ -108,7 +108,44 @@ class SuppressedAssertionsConfig(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a SuppressedAssertionsConfig resource with the given unique name, props, and options.
+        Manages Knowledge Graph Disabled Alert Configurations through Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic suppressed alert configuration for maintenance
+        maintenance_window = grafana.assert_.SuppressedAssertionsConfig("maintenance_window",
+            name="MaintenanceWindow",
+            match_labels={
+                "service": "api-service",
+                "maintenance": "true",
+            })
+        # Suppress specific alertname during deployment
+        deployment_suppression = grafana.assert_.SuppressedAssertionsConfig("deployment_suppression",
+            name="DeploymentSuppression",
+            match_labels={
+                "alertname": "HighLatency",
+                "job": "web-service",
+                "env": "staging",
+            })
+        # Suppress alerts for specific test environment
+        test_environment_suppression = grafana.assert_.SuppressedAssertionsConfig("test_environment_suppression",
+            name="TestEnvironmentSuppression",
+            match_labels={
+                "alertgroup": "test.alerts",
+                "environment": "test",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_suppressed_assertions_config.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -122,7 +159,44 @@ class SuppressedAssertionsConfig(pulumi.CustomResource):
                  args: Optional[SuppressedAssertionsConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a SuppressedAssertionsConfig resource with the given unique name, props, and options.
+        Manages Knowledge Graph Disabled Alert Configurations through Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic suppressed alert configuration for maintenance
+        maintenance_window = grafana.assert_.SuppressedAssertionsConfig("maintenance_window",
+            name="MaintenanceWindow",
+            match_labels={
+                "service": "api-service",
+                "maintenance": "true",
+            })
+        # Suppress specific alertname during deployment
+        deployment_suppression = grafana.assert_.SuppressedAssertionsConfig("deployment_suppression",
+            name="DeploymentSuppression",
+            match_labels={
+                "alertname": "HighLatency",
+                "job": "web-service",
+                "env": "staging",
+            })
+        # Suppress alerts for specific test environment
+        test_environment_suppression = grafana.assert_.SuppressedAssertionsConfig("test_environment_suppression",
+            name="TestEnvironmentSuppression",
+            match_labels={
+                "alertgroup": "test.alerts",
+                "environment": "test",
+            })
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_suppressed_assertions_config.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param SuppressedAssertionsConfigArgs args: The arguments to use to populate this resource's properties.

@@ -74,7 +74,23 @@ class TermsAcceptance(pulumi.CustomResource):
                  accepted: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Create a TermsAcceptance resource with the given unique name, props, and options.
+        Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `accepted` to `true` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.assistant.TermsAcceptance("example", accepted=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_terms_acceptance.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -87,7 +103,23 @@ class TermsAcceptance(pulumi.CustomResource):
                  args: TermsAcceptanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a TermsAcceptance resource with the given unique name, props, and options.
+        Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `accepted` to `true` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.assistant.TermsAcceptance("example", accepted=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_terms_acceptance.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param TermsAcceptanceArgs args: The arguments to use to populate this resource's properties.

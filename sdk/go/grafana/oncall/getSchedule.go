@@ -11,6 +11,34 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := oncall.GetSchedule(ctx, &oncall.GetScheduleArgs{
+//				Name: "example_schedule",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupSchedule(ctx *pulumi.Context, args *LookupScheduleArgs, opts ...pulumi.InvokeOption) (*LookupScheduleResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupScheduleResult
@@ -23,14 +51,17 @@ func LookupSchedule(ctx *pulumi.Context, args *LookupScheduleArgs, opts ...pulum
 
 // A collection of arguments for invoking getSchedule.
 type LookupScheduleArgs struct {
+	// The schedule name.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getSchedule.
 type LookupScheduleResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id   string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// The schedule name.
 	Name string `pulumi:"name"`
+	// The schedule type.
 	Type string `pulumi:"type"`
 }
 
@@ -41,6 +72,7 @@ func LookupScheduleOutput(ctx *pulumi.Context, args LookupScheduleOutputArgs, op
 
 // A collection of arguments for invoking getSchedule.
 type LookupScheduleOutputArgs struct {
+	// The schedule name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -68,10 +100,12 @@ func (o LookupScheduleResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The schedule name.
 func (o LookupScheduleResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The schedule type.
 func (o LookupScheduleResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Type }).(pulumi.StringOutput)
 }

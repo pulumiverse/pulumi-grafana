@@ -28,7 +28,7 @@ class MuteTimingArgs:
         """
         The set of arguments for constructing a MuteTiming resource.
 
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -46,7 +46,7 @@ class MuteTimingArgs:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -101,7 +101,7 @@ class _MuteTimingState:
         """
         Input properties used for looking up and filtering MuteTiming resources.
 
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input['MuteTimingIntervalArgs']]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -119,7 +119,7 @@ class _MuteTimingState:
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 
@@ -176,11 +176,59 @@ class MuteTiming(pulumi.CustomResource):
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a MuteTiming resource with the given unique name, props, and options.
+        Manages Grafana Alerting mute timings.
+
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
+        * Official documentation
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
+
+        This resource requires Grafana 9.1.0 or later.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_mute_timing = grafana.alerting.MuteTiming("my_mute_timing",
+            intervals=[{
+                "times": [{
+                    "start": "04:56",
+                    "end": "14:17",
+                }],
+                "weekdays": [
+                    "monday",
+                    "tuesday:thursday",
+                ],
+                "days_of_months": [
+                    "1:7",
+                    "-1",
+                ],
+                "months": [
+                    "1:3",
+                    "december",
+                ],
+                "years": [
+                    "2030",
+                    "2025:2026",
+                ],
+                "location": "America/New_York",
+            }],
+            name="My Mute Timing")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_mute_timing.name "{{ name }}"
+        terraform import grafana_mute_timing.name "{{ orgID }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -192,7 +240,55 @@ class MuteTiming(pulumi.CustomResource):
                  args: Optional[MuteTimingArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a MuteTiming resource with the given unique name, props, and options.
+        Manages Grafana Alerting mute timings.
+
+        > **Deprecated:** use `alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+
+        * Official documentation
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
+
+        This resource requires Grafana 9.1.0 or later.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        my_mute_timing = grafana.alerting.MuteTiming("my_mute_timing",
+            intervals=[{
+                "times": [{
+                    "start": "04:56",
+                    "end": "14:17",
+                }],
+                "weekdays": [
+                    "monday",
+                    "tuesday:thursday",
+                ],
+                "days_of_months": [
+                    "1:7",
+                    "-1",
+                ],
+                "months": [
+                    "1:3",
+                    "december",
+                ],
+                "years": [
+                    "2030",
+                    "2025:2026",
+                ],
+                "location": "America/New_York",
+            }],
+            name="My Mute Timing")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_mute_timing.name "{{ name }}"
+        terraform import grafana_mute_timing.name "{{ orgID }}:{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param MuteTimingArgs args: The arguments to use to populate this resource's properties.
@@ -226,8 +322,6 @@ class MuteTiming(pulumi.CustomResource):
             __props__.__dict__["intervals"] = intervals
             __props__.__dict__["name"] = name
             __props__.__dict__["org_id"] = org_id
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/muteTiming:MuteTiming")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(MuteTiming, __self__).__init__(
             'grafana:alerting/muteTiming:MuteTiming',
             resource_name,
@@ -249,7 +343,7 @@ class MuteTiming(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        :param pulumi.Input[_builtins.bool] disable_provenance: Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MuteTimingIntervalArgs', 'MuteTimingIntervalArgsDict', 'outputs.MuteTimingInterval']]]] intervals: The time intervals at which to mute notifications. Use an empty block to mute all the time.
         :param pulumi.Input[_builtins.str] name: The name of the mute timing.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -282,7 +376,7 @@ class MuteTiming(pulumi.CustomResource):
     @pulumi.getter(name="disableProvenance")
     def disable_provenance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `false`.
         """
         return pulumi.get(self, "disable_provenance")
 

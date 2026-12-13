@@ -12,12 +12,147 @@ namespace Pulumiverse.Grafana.Oss
 {
     public static class GetUser
     {
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+        /// 
+        /// This data source uses Grafana's admin APIs for reading users which
+        /// does not currently work with API Tokens. You must use basic auth.
+        /// This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = new Grafana.Oss.User("test", new()
+        ///     {
+        ///         Email = "test.datasource@example.com",
+        ///         Name = "Testing Datasource",
+        ///         Login = "test-datasource",
+        ///         Password = "my-password",
+        ///         IsAdmin = true,
+        ///     });
+        /// 
+        ///     var fromId = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         UserId = test.UserId,
+        ///     });
+        /// 
+        ///     var fromEmail = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Email = test.Email,
+        ///     });
+        /// 
+        ///     var fromLogin = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Login = test.Login,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetUserResult> InvokeAsync(GetUserArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUserResult>("grafana:oss/getUser:getUser", args ?? new GetUserArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+        /// 
+        /// This data source uses Grafana's admin APIs for reading users which
+        /// does not currently work with API Tokens. You must use basic auth.
+        /// This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = new Grafana.Oss.User("test", new()
+        ///     {
+        ///         Email = "test.datasource@example.com",
+        ///         Name = "Testing Datasource",
+        ///         Login = "test-datasource",
+        ///         Password = "my-password",
+        ///         IsAdmin = true,
+        ///     });
+        /// 
+        ///     var fromId = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         UserId = test.UserId,
+        ///     });
+        /// 
+        ///     var fromEmail = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Email = test.Email,
+        ///     });
+        /// 
+        ///     var fromLogin = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Login = test.Login,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetUserResult> Invoke(GetUserInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetUserResult>("grafana:oss/getUser:getUser", args ?? new GetUserInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+        /// 
+        /// This data source uses Grafana's admin APIs for reading users which
+        /// does not currently work with API Tokens. You must use basic auth.
+        /// This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = new Grafana.Oss.User("test", new()
+        ///     {
+        ///         Email = "test.datasource@example.com",
+        ///         Name = "Testing Datasource",
+        ///         Login = "test-datasource",
+        ///         Password = "my-password",
+        ///         IsAdmin = true,
+        ///     });
+        /// 
+        ///     var fromId = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         UserId = test.UserId,
+        ///     });
+        /// 
+        ///     var fromEmail = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Email = test.Email,
+        ///     });
+        /// 
+        ///     var fromLogin = Grafana.Oss.GetUser.Invoke(new()
+        ///     {
+        ///         Login = test.Login,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetUserResult> Invoke(GetUserInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetUserResult>("grafana:oss/getUser:getUser", args ?? new GetUserInvokeArgs(), options.WithDefaults());
     }
@@ -25,12 +160,21 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetUserArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The email address of the Grafana user. Defaults to ``.
+        /// </summary>
         [Input("email")]
         public string? Email { get; set; }
 
+        /// <summary>
+        /// The username for the Grafana user. Defaults to ``.
+        /// </summary>
         [Input("login")]
         public string? Login { get; set; }
 
+        /// <summary>
+        /// The numerical ID of the Grafana user. Defaults to `-1`.
+        /// </summary>
         [Input("userId")]
         public int? UserId { get; set; }
 
@@ -42,12 +186,21 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetUserInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The email address of the Grafana user. Defaults to ``.
+        /// </summary>
         [Input("email")]
         public Input<string>? Email { get; set; }
 
+        /// <summary>
+        /// The username for the Grafana user. Defaults to ``.
+        /// </summary>
         [Input("login")]
         public Input<string>? Login { get; set; }
 
+        /// <summary>
+        /// The numerical ID of the Grafana user. Defaults to `-1`.
+        /// </summary>
         [Input("userId")]
         public Input<int>? UserId { get; set; }
 
@@ -61,14 +214,29 @@ namespace Pulumiverse.Grafana.Oss
     [OutputType]
     public sealed class GetUserResult
     {
+        /// <summary>
+        /// The email address of the Grafana user. Defaults to ``.
+        /// </summary>
         public readonly string? Email;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Whether the user is an admin.
+        /// </summary>
         public readonly bool IsAdmin;
+        /// <summary>
+        /// The username for the Grafana user. Defaults to ``.
+        /// </summary>
         public readonly string? Login;
+        /// <summary>
+        /// The display name for the Grafana user.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// The numerical ID of the Grafana user. Defaults to `-1`.
+        /// </summary>
         public readonly int? UserId;
 
         [OutputConstructor]

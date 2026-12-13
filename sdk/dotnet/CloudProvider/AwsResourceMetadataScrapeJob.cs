@@ -10,6 +10,22 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.CloudProvider
 {
+    /// <summary>
+    /// This resource allows you to scrape AWS resource metadata such as ARN and tags as info metrics in Grafana Cloud without needing to run your own infrastructure.
+    /// Use this resource if you aren't using `grafana.cloudProvider.AwsCloudwatchScrapeJob`, but still want to have AWS resource metadata available
+    /// in Grafana Cloud, for example for use with our AWS Metrics Streams integration and/or Knowledge Graph features.
+    /// 
+    /// Refer to Configure authentication for the Grafana Provider
+    /// for information on authentication and required access policy scopes.
+    /// 
+    /// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_cloud_provider_aws_resource_metadata_scrape_job.name "{{ stack_id }}:{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloudProvider/awsResourceMetadataScrapeJob:AwsResourceMetadataScrapeJob")]
     public partial class AwsResourceMetadataScrapeJob : global::Pulumi.CustomResource
     {

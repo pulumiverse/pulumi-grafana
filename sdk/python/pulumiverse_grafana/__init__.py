@@ -10,6 +10,8 @@ from .provider import *
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
+    import pulumiverse_grafana.adaptivetraces as __adaptivetraces
+    adaptivetraces = __adaptivetraces
     import pulumiverse_grafana.agento11y as __agento11y
     agento11y = __agento11y
     import pulumiverse_grafana.alerting as __alerting
@@ -49,6 +51,7 @@ if typing.TYPE_CHECKING:
     import pulumiverse_grafana.syntheticmonitoring as __syntheticmonitoring
     syntheticmonitoring = __syntheticmonitoring
 else:
+    adaptivetraces = _utilities.lazy_import('pulumiverse_grafana.adaptivetraces')
     agento11y = _utilities.lazy_import('pulumiverse_grafana.agento11y')
     alerting = _utilities.lazy_import('pulumiverse_grafana.alerting')
     apps = _utilities.lazy_import('pulumiverse_grafana.apps')
@@ -72,6 +75,14 @@ else:
 _utilities.register(
     resource_modules="""
 [
+ {
+  "pkg": "grafana",
+  "mod": "adaptiveTraces/policy",
+  "fqn": "pulumiverse_grafana.adaptivetraces",
+  "classes": {
+   "grafana:adaptiveTraces/policy:Policy": "Policy"
+  }
+ },
  {
   "pkg": "grafana",
   "mod": "agento11y/collection",
@@ -998,6 +1009,14 @@ _utilities.register(
   "fqn": "pulumiverse_grafana.oss",
   "classes": {
    "grafana:oss/folder:Folder": "Folder"
+  }
+ },
+ {
+  "pkg": "grafana",
+  "mod": "oss/folderOwner",
+  "fqn": "pulumiverse_grafana.oss",
+  "classes": {
+   "grafana:oss/folderOwner:FolderOwner": "FolderOwner"
   }
  },
  {

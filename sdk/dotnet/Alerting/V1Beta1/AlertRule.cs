@@ -10,6 +10,151 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting.V1Beta1
 {
+    /// <summary>
+    /// Manages Grafana Alert Rules.
+    /// 
+    /// This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var alertruleFolder = new Grafana.Oss.Folder("alertrule_folder", new()
+    ///     {
+    ///         Title = "Alert Rule Folder",
+    ///     });
+    /// 
+    ///     var example = new Grafana.Alerting.V1Beta1.AlertRule("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleMetadataArgs
+    ///         {
+    ///             Uid = "example-alert-rule",
+    ///             FolderUid = alertruleFolder.Uid,
+    ///         },
+    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecArgs
+    ///         {
+    ///             Trigger = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecTriggerArgs
+    ///             {
+    ///                 Interval = "1m",
+    ///             },
+    ///             NotificationSettings = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecNotificationSettingsArgs
+    ///             {
+    ///                 SimplifiedRouting = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs
+    ///                 {
+    ///                     ContactPoint = "grafana-default-email",
+    ///                 },
+    ///             },
+    ///             Title = "Example Alert Rule",
+    ///             Paused = true,
+    ///             Expressions = 
+    ///             {
+    ///                 { "A", new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecExpressionsArgs
+    ///                 {
+    ///                     Model = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["type"] = "prometheus",
+    ///                             ["uid"] = "ds_uid",
+    ///                         },
+    ///                         ["editorMode"] = "code",
+    ///                         ["expr"] = "count(up{})",
+    ///                         ["instant"] = true,
+    ///                         ["intervalMs"] = 1000,
+    ///                         ["legendFormat"] = "__auto",
+    ///                         ["maxDataPoints"] = 43200,
+    ///                         ["range"] = false,
+    ///                         ["refId"] = "A",
+    ///                     }),
+    ///                     DatasourceUid = "ds_uid",
+    ///                     RelativeTimeRange = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecExpressionsRelativeTimeRangeArgs
+    ///                     {
+    ///                         From = "600s",
+    ///                         To = "0s",
+    ///                     },
+    ///                     Source = true,
+    ///                 } },
+    ///                 { "B", new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecExpressionsArgs
+    ///                 {
+    ///                     Model = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["conditions"] = new[]
+    ///                         {
+    ///                             new Dictionary&lt;string, object?&gt;
+    ///                             {
+    ///                                 ["evaluator"] = new Dictionary&lt;string, object?&gt;
+    ///                                 {
+    ///                                     ["params"] = new[]
+    ///                                     {
+    ///                                         1,
+    ///                                     },
+    ///                                     ["type"] = "gt",
+    ///                                 },
+    ///                                 ["operator"] = new Dictionary&lt;string, object?&gt;
+    ///                                 {
+    ///                                     ["type"] = "and",
+    ///                                 },
+    ///                                 ["query"] = new Dictionary&lt;string, object?&gt;
+    ///                                 {
+    ///                                     ["params"] = new[]
+    ///                                     {
+    ///                                         "C",
+    ///                                     },
+    ///                                 },
+    ///                                 ["reducer"] = new Dictionary&lt;string, object?&gt;
+    ///                                 {
+    ///                                     ["params"] = new[]
+    ///                                     {
+    ///                                     },
+    ///                                     ["type"] = "last",
+    ///                                 },
+    ///                                 ["type"] = "query",
+    ///                             },
+    ///                         },
+    ///                         ["datasource"] = new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["type"] = "__expr__",
+    ///                             ["uid"] = "__expr__",
+    ///                         },
+    ///                         ["expression"] = "A",
+    ///                         ["intervalMs"] = 1000,
+    ///                         ["maxDataPoints"] = 43200,
+    ///                         ["refId"] = "C",
+    ///                         ["type"] = "threshold",
+    ///                     }),
+    ///                     DatasourceUid = "__expr__",
+    ///                 } },
+    ///             },
+    ///             For = "5m",
+    ///             Labels = 
+    ///             {
+    ///                 { "severity", "critical" },
+    ///             },
+    ///             Annotations = 
+    ///             {
+    ///                 { "runbook_url", "https://example.com" },
+    ///             },
+    ///             NoDataState = "KeepLast",
+    ///             ExecErrState = "KeepLast",
+    ///             MissingSeriesEvalsToResolve = 5,
+    ///             PanelRef = new Grafana.Alerting.V1Beta1.Inputs.AlertRuleSpecPanelRefArgs
+    ///             {
+    ///                 DashboardUid = "dashboard123",
+    ///                 PanelId = 5,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/v1beta1/alertRule:AlertRule")]
     public partial class AlertRule : global::Pulumi.CustomResource
     {
@@ -55,10 +200,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:alerting/v0alpha1/alertRule:AlertRule" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

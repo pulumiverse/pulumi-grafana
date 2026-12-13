@@ -15,7 +15,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
     public sealed class ContactPointGooglechat
     {
         /// <summary>
-        /// Whether to disable sending resolve messages.
+        /// Whether to disable sending resolve messages. Defaults to `False`.
         /// </summary>
         public readonly bool? DisableResolveMessage;
         /// <summary>
@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly bool? HideOpenButton;
         /// <summary>
-        /// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later.
+        /// Whether to hide the version info in the message. This feature requires Grafana 12.4.0 or later. Defaults to `False`.
         /// </summary>
         public readonly bool? HideVersionInfo;
         /// <summary>
@@ -31,7 +31,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly string? Message;
         /// <summary>
-        /// Additional custom properties to attach to the notifier.
+        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Settings;
         /// <summary>

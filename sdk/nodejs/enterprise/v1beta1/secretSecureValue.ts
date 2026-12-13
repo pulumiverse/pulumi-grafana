@@ -6,6 +6,9 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages a Secrets Management secure value.
+ */
 export class SecretSecureValue extends pulumi.CustomResource {
     /**
      * Get an existing SecretSecureValue resource's state with the given name, ID, and optional extra

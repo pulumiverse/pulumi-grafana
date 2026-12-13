@@ -12,10 +12,17 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_oncall_schedule.name "{{ id }}"
+// ```
 type Schedule struct {
 	pulumi.CustomResourceState
 
-	// Enable overrides via web UI (it will ignore ical_url_overrides).
+	// Enable overrides via web UI (it will ignore ical*url*overrides).
 	EnableWebOverrides pulumi.BoolPtrOutput `pulumi:"enableWebOverrides"`
 	// The URL of external iCal calendar which override primary events.
 	IcalUrlOverrides pulumi.StringPtrOutput `pulumi:"icalUrlOverrides"`
@@ -70,7 +77,7 @@ func GetSchedule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Schedule resources.
 type scheduleState struct {
-	// Enable overrides via web UI (it will ignore ical_url_overrides).
+	// Enable overrides via web UI (it will ignore ical*url*overrides).
 	EnableWebOverrides *bool `pulumi:"enableWebOverrides"`
 	// The URL of external iCal calendar which override primary events.
 	IcalUrlOverrides *string `pulumi:"icalUrlOverrides"`
@@ -93,7 +100,7 @@ type scheduleState struct {
 }
 
 type ScheduleState struct {
-	// Enable overrides via web UI (it will ignore ical_url_overrides).
+	// Enable overrides via web UI (it will ignore ical*url*overrides).
 	EnableWebOverrides pulumi.BoolPtrInput
 	// The URL of external iCal calendar which override primary events.
 	IcalUrlOverrides pulumi.StringPtrInput
@@ -126,7 +133,7 @@ func ScheduleExists(ctx *pulumi.Context,
 }
 
 type scheduleArgs struct {
-	// Enable overrides via web UI (it will ignore ical_url_overrides).
+	// Enable overrides via web UI (it will ignore ical*url*overrides).
 	EnableWebOverrides *bool `pulumi:"enableWebOverrides"`
 	// The URL of external iCal calendar which override primary events.
 	IcalUrlOverrides *string `pulumi:"icalUrlOverrides"`
@@ -150,7 +157,7 @@ type scheduleArgs struct {
 
 // The set of arguments for constructing a Schedule resource.
 type ScheduleArgs struct {
-	// Enable overrides via web UI (it will ignore ical_url_overrides).
+	// Enable overrides via web UI (it will ignore ical*url*overrides).
 	EnableWebOverrides pulumi.BoolPtrInput
 	// The URL of external iCal calendar which override primary events.
 	IcalUrlOverrides pulumi.StringPtrInput
@@ -259,7 +266,7 @@ func (o ScheduleOutput) ToScheduleOutputWithContext(ctx context.Context) Schedul
 	return o
 }
 
-// Enable overrides via web UI (it will ignore ical_url_overrides).
+// Enable overrides via web UI (it will ignore ical*url*overrides).
 func (o ScheduleOutput) EnableWebOverrides() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.BoolPtrOutput { return v.EnableWebOverrides }).(pulumi.BoolPtrOutput)
 }

@@ -3,7 +3,7 @@ module github.com/pulumiverse/pulumi-grafana/provider/v3
 go 1.27.3
 
 require (
-	github.com/grafana/terraform-provider-grafana/v5 v5.1.0
+	github.com/grafana/terraform-provider-grafana/v5 v5.2.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
 	github.com/pulumi/pulumi/sdk/v3 v3.280.0
 )

@@ -205,7 +205,41 @@ class ServiceAccountPermissionItem(pulumi.CustomResource):
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ServiceAccountPermissionItem resource with the given unique name, props, and options.
+        Manages a single permission item for a service account. Conflicts with the "oss.ServiceAccountPermission" resource which manages the entire set of permissions for a service account.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.ServiceAccount("test",
+            name="terraform-sa",
+            role="Editor",
+            is_disabled=False)
+        team = grafana.oss.Team("team", name="Team Name")
+        user = grafana.oss.User("user",
+            email="user.name@example.com",
+            login="user.name",
+            password="my-password")
+        on_team = grafana.oss.ServiceAccountPermissionItem("on_team",
+            service_account_id=test.id,
+            team=team.id,
+            permission="Admin")
+        on_user = grafana.oss.ServiceAccountPermissionItem("on_user",
+            service_account_id=test.id,
+            user=user.id,
+            permission="Admin")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_service_account_permission_item.name "{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+        terraform import grafana_service_account_permission_item.name "{{ orgID }}:{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -222,7 +256,41 @@ class ServiceAccountPermissionItem(pulumi.CustomResource):
                  args: ServiceAccountPermissionItemArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ServiceAccountPermissionItem resource with the given unique name, props, and options.
+        Manages a single permission item for a service account. Conflicts with the "oss.ServiceAccountPermission" resource which manages the entire set of permissions for a service account.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/#manage-users-and-teams-permissions-for-a-service-account-in-grafana)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.ServiceAccount("test",
+            name="terraform-sa",
+            role="Editor",
+            is_disabled=False)
+        team = grafana.oss.Team("team", name="Team Name")
+        user = grafana.oss.User("user",
+            email="user.name@example.com",
+            login="user.name",
+            password="my-password")
+        on_team = grafana.oss.ServiceAccountPermissionItem("on_team",
+            service_account_id=test.id,
+            team=team.id,
+            permission="Admin")
+        on_user = grafana.oss.ServiceAccountPermissionItem("on_user",
+            service_account_id=test.id,
+            user=user.id,
+            permission="Admin")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_service_account_permission_item.name "{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+        terraform import grafana_service_account_permission_item.name "{{ orgID }}:{{ serviceAccountID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountPermissionItemArgs args: The arguments to use to populate this resource's properties.
@@ -262,8 +330,6 @@ class ServiceAccountPermissionItem(pulumi.CustomResource):
             __props__.__dict__["service_account_id"] = service_account_id
             __props__.__dict__["team"] = team
             __props__.__dict__["user"] = user
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/serviceAccountPermissionItem:ServiceAccountPermissionItem")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(ServiceAccountPermissionItem, __self__).__init__(
             'grafana:oss/serviceAccountPermissionItem:ServiceAccountPermissionItem',
             resource_name,

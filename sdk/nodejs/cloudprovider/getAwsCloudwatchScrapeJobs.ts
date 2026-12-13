@@ -6,6 +6,28 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
+ *
+ * Refer to Configure authentication for the Grafana Provider
+ * for information on authentication and required access policy scopes.
+ *
+ * * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = grafana.cloud.getStack({
+ *     slug: "gcloudstacktest",
+ * });
+ * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudprovider.getAwsCloudwatchScrapeJobs({
+ *     stackId: test.id,
+ * }));
+ * ```
+ */
 export function getAwsCloudwatchScrapeJobs(args: GetAwsCloudwatchScrapeJobsArgs, opts?: pulumi.InvokeOptions): Promise<GetAwsCloudwatchScrapeJobsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:cloudProvider/getAwsCloudwatchScrapeJobs:getAwsCloudwatchScrapeJobs", {
@@ -18,7 +40,13 @@ export function getAwsCloudwatchScrapeJobs(args: GetAwsCloudwatchScrapeJobsArgs,
  * A collection of arguments for invoking getAwsCloudwatchScrapeJobs.
  */
 export interface GetAwsCloudwatchScrapeJobsArgs {
+    /**
+     * A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+     */
     scrapeJobs?: inputs.cloudProvider.GetAwsCloudwatchScrapeJobsScrapeJob[];
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     stackId: string;
 }
 
@@ -26,10 +54,41 @@ export interface GetAwsCloudwatchScrapeJobsArgs {
  * A collection of values returned by getAwsCloudwatchScrapeJobs.
  */
 export interface GetAwsCloudwatchScrapeJobsResult {
+    /**
+     * The Terraform Resource ID. This has the format "{{ stackId }}".
+     */
     readonly id: string;
+    /**
+     * A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+     */
     readonly scrapeJobs?: outputs.cloudProvider.GetAwsCloudwatchScrapeJobsScrapeJob[];
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     readonly stackId: string;
 }
+/**
+ * This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
+ *
+ * Refer to Configure authentication for the Grafana Provider
+ * for information on authentication and required access policy scopes.
+ *
+ * * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = grafana.cloud.getStack({
+ *     slug: "gcloudstacktest",
+ * });
+ * const testGetAwsCloudwatchScrapeJobs = test.then(test => grafana.cloudprovider.getAwsCloudwatchScrapeJobs({
+ *     stackId: test.id,
+ * }));
+ * ```
+ */
 export function getAwsCloudwatchScrapeJobsOutput(args: GetAwsCloudwatchScrapeJobsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAwsCloudwatchScrapeJobsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:cloudProvider/getAwsCloudwatchScrapeJobs:getAwsCloudwatchScrapeJobs", {
@@ -42,6 +101,12 @@ export function getAwsCloudwatchScrapeJobsOutput(args: GetAwsCloudwatchScrapeJob
  * A collection of arguments for invoking getAwsCloudwatchScrapeJobs.
  */
 export interface GetAwsCloudwatchScrapeJobsOutputArgs {
+    /**
+     * A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+     */
     scrapeJobs?: pulumi.Input<pulumi.Input<inputs.cloudProvider.GetAwsCloudwatchScrapeJobsScrapeJobArgs>[] | undefined>;
+    /**
+     * The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+     */
     stackId: pulumi.Input<string>;
 }

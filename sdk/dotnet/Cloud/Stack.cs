@@ -10,6 +10,42 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
+    /// <summary>
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * stacks:read
+    /// * stacks:write
+    /// * stacks:delete
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Cloud.Stack("test", new()
+    ///     {
+    ///         Name = "gcloudstacktest",
+    ///         Slug = "gcloudstacktest",
+    ///         RegionSlug = "eu",
+    ///         Description = "Test Grafana Cloud Stack",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/stack:Stack")]
     public partial class Stack : global::Pulumi.CustomResource
     {
@@ -74,7 +110,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> ConnectionsApiUrl { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
         /// </summary>
         [Output("deleteProtection")]
         public Output<bool?> DeleteProtection { get; private set; } = null!;
@@ -242,7 +278,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> InfluxUrl { get; private set; } = null!;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         [Output("labels")]
         public Output<ImmutableDictionary<string, string>?> Labels { get; private set; } = null!;
@@ -731,13 +767,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
         /// </summary>
         [Output("waitForReadiness")]
         public Output<bool?> WaitForReadiness { get; private set; } = null!;
 
         /// <summary>
-        /// How long to wait for readiness (if enabled).
+        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
         /// </summary>
         [Output("waitForReadinessTimeout")]
         public Output<string?> WaitForReadinessTimeout { get; private set; } = null!;
@@ -790,7 +826,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
         /// </summary>
         [Input("deleteProtection")]
         public Input<bool>? DeleteProtection { get; set; }
@@ -805,7 +841,7 @@ namespace Pulumiverse.Grafana.Cloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -838,13 +874,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
         /// </summary>
         [Input("waitForReadiness")]
         public Input<bool>? WaitForReadiness { get; set; }
 
         /// <summary>
-        /// How long to wait for readiness (if enabled).
+        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
         /// </summary>
         [Input("waitForReadinessTimeout")]
         public Input<string>? WaitForReadinessTimeout { get; set; }
@@ -918,7 +954,7 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? ConnectionsApiUrl { get; set; }
 
         /// <summary>
-        /// Whether to enable delete protection for the stack, preventing accidental deletion.
+        /// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `True`.
         /// </summary>
         [Input("deleteProtection")]
         public Input<bool>? DeleteProtection { get; set; }
@@ -1137,7 +1173,7 @@ namespace Pulumiverse.Grafana.Cloud
         private InputMap<string>? _labels;
 
         /// <summary>
-        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+        /// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
         /// </summary>
         public InputMap<string> Labels
         {
@@ -1797,13 +1833,13 @@ namespace Pulumiverse.Grafana.Cloud
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        /// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `True`.
         /// </summary>
         [Input("waitForReadiness")]
         public Input<bool>? WaitForReadiness { get; set; }
 
         /// <summary>
-        /// How long to wait for readiness (if enabled).
+        /// How long to wait for readiness (if enabled). Defaults to `10m0s`.
         /// </summary>
         [Input("waitForReadinessTimeout")]
         public Input<string>? WaitForReadinessTimeout { get; set; }

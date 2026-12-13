@@ -31,9 +31,9 @@ class DataSourceCacheConfigArgs:
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the data source to configure.
         :param pulumi.Input[_builtins.bool] enabled: Whether caching is enabled for this data source.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values.
+        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         pulumi.set(__self__, "datasource_uid", datasource_uid)
         if enabled is not None:
@@ -87,7 +87,7 @@ class DataSourceCacheConfigArgs:
     @pulumi.getter(name="ttlQueriesMs")
     def ttl_queries_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_queries_ms")
 
@@ -99,7 +99,7 @@ class DataSourceCacheConfigArgs:
     @pulumi.getter(name="ttlResourcesMs")
     def ttl_resources_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_resources_ms")
 
@@ -111,7 +111,7 @@ class DataSourceCacheConfigArgs:
     @pulumi.getter(name="useDefaultTtl")
     def use_default_ttl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If true, use Grafana's default TTLs instead of custom values.
+        If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         return pulumi.get(self, "use_default_ttl")
 
@@ -135,9 +135,9 @@ class _DataSourceCacheConfigState:
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the data source to configure.
         :param pulumi.Input[_builtins.bool] enabled: Whether caching is enabled for this data source.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values.
+        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         if datasource_uid is not None:
             pulumi.set(__self__, "datasource_uid", datasource_uid)
@@ -192,7 +192,7 @@ class _DataSourceCacheConfigState:
     @pulumi.getter(name="ttlQueriesMs")
     def ttl_queries_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_queries_ms")
 
@@ -204,7 +204,7 @@ class _DataSourceCacheConfigState:
     @pulumi.getter(name="ttlResourcesMs")
     def ttl_resources_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_resources_ms")
 
@@ -216,7 +216,7 @@ class _DataSourceCacheConfigState:
     @pulumi.getter(name="useDefaultTtl")
     def use_default_ttl(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If true, use Grafana's default TTLs instead of custom values.
+        If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         return pulumi.get(self, "use_default_ttl")
 
@@ -239,16 +239,46 @@ class DataSourceCacheConfig(pulumi.CustomResource):
                  use_default_ttl: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Create a DataSourceCacheConfig resource with the given unique name, props, and options.
+        Manages cache configuration for a data source (Grafana Enterprise).
+
+        Use this resource to enable or disable caching for a particular data source. You can also tune the TTL settings for the cache behaviour, or choose to use defaults.
+
+        Deleting this resource will cause the cache to be disabled for the target data source.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        loki = grafana.oss.DataSource("loki",
+            type="loki",
+            name="loki",
+            url="http://localhost:3100")
+        loki_cache = grafana.enterprise.DataSourceCacheConfig("loki_cache",
+            datasource_uid=loki.uid,
+            enabled=True,
+            use_default_ttl=False,
+            ttl_queries_ms=60000,
+            ttl_resources_ms=300000)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_cache_config.name "{{ datasource_uid }}"
+        terraform import grafana_data_source_cache_config.name "{{ orgID }}:{{ datasource_uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the data source to configure.
         :param pulumi.Input[_builtins.bool] enabled: Whether caching is enabled for this data source.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values.
+        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         ...
     @overload
@@ -257,7 +287,37 @@ class DataSourceCacheConfig(pulumi.CustomResource):
                  args: DataSourceCacheConfigArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DataSourceCacheConfig resource with the given unique name, props, and options.
+        Manages cache configuration for a data source (Grafana Enterprise).
+
+        Use this resource to enable or disable caching for a particular data source. You can also tune the TTL settings for the cache behaviour, or choose to use defaults.
+
+        Deleting this resource will cause the cache to be disabled for the target data source.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        loki = grafana.oss.DataSource("loki",
+            type="loki",
+            name="loki",
+            url="http://localhost:3100")
+        loki_cache = grafana.enterprise.DataSourceCacheConfig("loki_cache",
+            datasource_uid=loki.uid,
+            enabled=True,
+            use_default_ttl=False,
+            ttl_queries_ms=60000,
+            ttl_resources_ms=300000)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_cache_config.name "{{ datasource_uid }}"
+        terraform import grafana_data_source_cache_config.name "{{ orgID }}:{{ datasource_uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DataSourceCacheConfigArgs args: The arguments to use to populate this resource's properties.
@@ -323,9 +383,9 @@ class DataSourceCacheConfig(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] datasource_uid: UID of the data source to configure.
         :param pulumi.Input[_builtins.bool] enabled: Whether caching is enabled for this data source.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
-        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
-        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values.
+        :param pulumi.Input[_builtins.int] ttl_queries_ms: TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.int] ttl_resources_ms: TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
+        :param pulumi.Input[_builtins.bool] use_default_ttl: If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -385,7 +445,7 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     @pulumi.getter(name="ttlQueriesMs")
     def ttl_queries_ms(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        TTL for query caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_queries_ms")
 
@@ -393,7 +453,7 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     @pulumi.getter(name="ttlResourcesMs")
     def ttl_resources_ms(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        TTL for resource caching, in milliseconds. Ignored if use_default_ttl is true.
+        TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         """
         return pulumi.get(self, "ttl_resources_ms")
 
@@ -401,7 +461,7 @@ class DataSourceCacheConfig(pulumi.CustomResource):
     @pulumi.getter(name="useDefaultTtl")
     def use_default_ttl(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        If true, use Grafana's default TTLs instead of custom values.
+        If true, use Grafana's default TTLs instead of custom values. Defaults to `true`.
         """
         return pulumi.get(self, "use_default_ttl")
 

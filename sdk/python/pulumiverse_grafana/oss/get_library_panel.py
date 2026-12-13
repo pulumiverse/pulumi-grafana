@@ -73,26 +73,41 @@ class GetLibraryPanelResult:
     @_builtins.property
     @pulumi.getter
     def created(self) -> _builtins.str:
+        """
+        Timestamp when the library panel was created.
+        """
         return pulumi.get(self, "created")
 
     @_builtins.property
     @pulumi.getter(name="dashboardIds")
     def dashboard_ids(self) -> Sequence[_builtins.int]:
+        """
+        Numerical IDs of Grafana dashboards containing the library panel.
+        """
         return pulumi.get(self, "dashboard_ids")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        Description of the library panel.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="folderName")
     def folder_name(self) -> _builtins.str:
+        """
+        Name of the folder containing the library panel.
+        """
         return pulumi.get(self, "folder_name")
 
     @_builtins.property
     @pulumi.getter(name="folderUid")
     def folder_uid(self) -> _builtins.str:
+        """
+        Unique ID (UID) of the folder containing the library panel.
+        """
         return pulumi.get(self, "folder_uid")
 
     @_builtins.property
@@ -106,41 +121,65 @@ class GetLibraryPanelResult:
     @_builtins.property
     @pulumi.getter(name="modelJson")
     def model_json(self) -> _builtins.str:
+        """
+        The JSON model for the library panel.
+        """
         return pulumi.get(self, "model_json")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the library panel.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
+        """
+        The Organization ID. If not set, the Org ID defined in the provider block will be used.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter(name="panelId")
     def panel_id(self) -> _builtins.int:
+        """
+        The numeric ID of the library panel computed by Grafana.
+        """
         return pulumi.get(self, "panel_id")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        Type of the library panel (eg. text).
+        """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
     def uid(self) -> Optional[_builtins.str]:
+        """
+        The unique identifier (UID) of the library panel.
+        """
         return pulumi.get(self, "uid")
 
     @_builtins.property
     @pulumi.getter
     def updated(self) -> _builtins.str:
+        """
+        Timestamp when the library panel was last modified.
+        """
         return pulumi.get(self, "updated")
 
     @_builtins.property
     @pulumi.getter
     def version(self) -> _builtins.int:
+        """
+        Version of the library panel.
+        """
         return pulumi.get(self, "version")
 
 
@@ -171,7 +210,70 @@ def get_library_panel(name: Optional[_builtins.str] = None,
                       uid: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLibraryPanelResult:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving a single library panel by name or uid.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumi_std as std
+    import pulumiverse_grafana as grafana
+
+    # create a minimal library panel inside the General folder
+    test = grafana.oss.LibraryPanel("test",
+        name="test name",
+        model_json=json.dumps({
+            "title": "test name",
+            "type": "text",
+            "version": 0,
+        }))
+    from_name = grafana.oss.get_library_panel_output(name=test.name)
+    from_uid = grafana.oss.get_library_panel_output(uid=test.uid)
+    # create library panels to be added to a dashboard
+    dashboard = grafana.oss.LibraryPanel("dashboard",
+        name="panel",
+        model_json=json.dumps({
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "h": 10,
+                "w": 10,
+            },
+            "title": "panel",
+            "type": "text",
+            "version": 0,
+        }))
+    # create a dashboard using the library panel
+    # `merge()` will add `libraryPanel` attribute to each library panel JSON
+    # Grafana will then connect any library panels found in dashboard JSON
+    with_library_panel = grafana.oss.Dashboard("with_library_panel", config_json=pulumi.Output.json_dumps({
+        "id": 12345,
+        "panels": [std.merge_output(input=[
+            std.jsondecode_output(input=dashboard.model_json).result,
+            {
+                "libraryPanel": {
+                    "name": dashboard.name,
+                    "uid": dashboard.uid,
+                },
+            },
+        ]).result],
+        "title": "Production Overview",
+        "tags": ["templated"],
+        "timezone": "browser",
+        "schemaVersion": 16,
+        "version": 0,
+        "refresh": "25s",
+    }))
+    # dashboard_ids list attribute should contain dashboard id 12345
+    connected_to_dashboard = grafana.oss.get_library_panel_output(uid=dashboard.uid)
+    ```
+
+
+    :param _builtins.str name: Name of the library panel.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param _builtins.str uid: The unique identifier (UID) of the library panel.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -200,7 +302,70 @@ def get_library_panel_output(name: pulumi.Input[Optional[Optional[_builtins.str]
                              uid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLibraryPanelResult]:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving a single library panel by name or uid.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumi_std as std
+    import pulumiverse_grafana as grafana
+
+    # create a minimal library panel inside the General folder
+    test = grafana.oss.LibraryPanel("test",
+        name="test name",
+        model_json=json.dumps({
+            "title": "test name",
+            "type": "text",
+            "version": 0,
+        }))
+    from_name = grafana.oss.get_library_panel_output(name=test.name)
+    from_uid = grafana.oss.get_library_panel_output(uid=test.uid)
+    # create library panels to be added to a dashboard
+    dashboard = grafana.oss.LibraryPanel("dashboard",
+        name="panel",
+        model_json=json.dumps({
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "h": 10,
+                "w": 10,
+            },
+            "title": "panel",
+            "type": "text",
+            "version": 0,
+        }))
+    # create a dashboard using the library panel
+    # `merge()` will add `libraryPanel` attribute to each library panel JSON
+    # Grafana will then connect any library panels found in dashboard JSON
+    with_library_panel = grafana.oss.Dashboard("with_library_panel", config_json=pulumi.Output.json_dumps({
+        "id": 12345,
+        "panels": [std.merge_output(input=[
+            std.jsondecode_output(input=dashboard.model_json).result,
+            {
+                "libraryPanel": {
+                    "name": dashboard.name,
+                    "uid": dashboard.uid,
+                },
+            },
+        ]).result],
+        "title": "Production Overview",
+        "tags": ["templated"],
+        "timezone": "browser",
+        "schemaVersion": 16,
+        "version": 0,
+        "refresh": "25s",
+    }))
+    # dashboard_ids list attribute should contain dashboard id 12345
+    connected_to_dashboard = grafana.oss.get_library_panel_output(uid=dashboard.uid)
+    ```
+
+
+    :param _builtins.str name: Name of the library panel.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param _builtins.str uid: The unique identifier (UID) of the library panel.
     """
     __args__ = dict()
     __args__['name'] = name

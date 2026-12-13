@@ -7,7 +7,110 @@ import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
 /**
- * @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead
+ * Manages Grafana Alert Rules.
+ *
+ * > **Deprecated:** This resource uses the `v0alpha1` API. Use `grafana.alerting/v1beta1.AlertRule` instead.
+ *
+ * This resource is currently in alpha and is subject to change. Grafana 12.4+ users must enable the `kubernetesAlertingRules` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/).
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const alertruleFolder = new grafana.oss.Folder("alertrule_folder", {title: "Alert Rule Folder"});
+ * const example = new grafana.alerting.v0alpha1.AlertRule("example", {
+ *     metadata: {
+ *         uid: "example-alert-rule",
+ *         folderUid: alertruleFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         notificationSettings: {
+ *             simplifiedRouting: {
+ *                 contactPoint: "grafana-default-email",
+ *             },
+ *         },
+ *         title: "Example Alert Rule",
+ *         paused: true,
+ *         expressions: {
+ *             A: JSON.stringify({
+ *                 model: {
+ *                     datasource: {
+ *                         type: "prometheus",
+ *                         uid: "ds_uid",
+ *                     },
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 },
+ *                 datasource_uid: "ds_uid",
+ *                 relative_time_range: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 query_type: "",
+ *                 source: true,
+ *             }),
+ *             B: JSON.stringify({
+ *                 model: {
+ *                     conditions: [{
+ *                         evaluator: {
+ *                             params: [1],
+ *                             type: "gt",
+ *                         },
+ *                         operator: {
+ *                             type: "and",
+ *                         },
+ *                         query: {
+ *                             params: ["C"],
+ *                         },
+ *                         reducer: {
+ *                             params: [],
+ *                             type: "last",
+ *                         },
+ *                         type: "query",
+ *                     }],
+ *                     datasource: {
+ *                         type: "__expr__",
+ *                         uid: "__expr__",
+ *                     },
+ *                     expression: "A",
+ *                     intervalMs: 1000,
+ *                     maxDataPoints: 43200,
+ *                     refId: "C",
+ *                     type: "threshold",
+ *                 },
+ *                 datasource_uid: "__expr__",
+ *                 query_type: "",
+ *                 source: false,
+ *             }),
+ *         },
+ *         "for": "5m",
+ *         labels: {
+ *             severity: "critical",
+ *         },
+ *         annotations: {
+ *             runbook_url: "https://example.com",
+ *         },
+ *         noDataState: "KeepLast",
+ *         execErrState: "KeepLast",
+ *         missingSeriesEvalsToResolve: 5,
+ *         panelRef: {
+ *             dashboard_uid: "dashboard123",
+ *             panel_id: "5",
+ *         },
+ *     },
+ * });
+ * ```
  */
 export class AlertRule extends pulumi.CustomResource {
     /**
@@ -20,7 +123,6 @@ export class AlertRule extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: AlertRuleState, opts?: pulumi.CustomResourceOptions): AlertRule {
-        pulumi.log.warn("AlertRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead")
         return new AlertRule(name, <any>state, { ...opts, id: id });
     }
 
@@ -69,11 +171,8 @@ export class AlertRule extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    /** @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead */
     constructor(name: string, args?: AlertRuleArgs, opts?: pulumi.CustomResourceOptions)
-    /** @deprecated This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead */
     constructor(name: string, argsOrState?: AlertRuleArgs | AlertRuleState, opts?: pulumi.CustomResourceOptions) {
-        pulumi.log.warn("AlertRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead")
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
@@ -88,8 +187,6 @@ export class AlertRule extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(AlertRule.__pulumiType, name, resourceInputs, opts);
     }
 }

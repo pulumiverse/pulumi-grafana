@@ -38,11 +38,11 @@ class DataSourcePermissionPermissionArgsDict(TypedDict):
     """
     team_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the team to manage permissions for.
+    ID of the team to manage permissions for. Defaults to `0`.
     """
     user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the user or service account to manage permissions for.
+    ID of the user or service account to manage permissions for. Defaults to `0`.
     """
 
 @pulumi.input_type
@@ -55,8 +55,8 @@ class DataSourcePermissionPermissionArgs:
         """
         :param pulumi.Input[_builtins.str] permission: Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
         :param pulumi.Input[_builtins.str] built_in_role: Name of the basic role to manage permissions for. Options: `Viewer`, `Editor` or `Admin`.
-        :param pulumi.Input[_builtins.str] team_id: ID of the team to manage permissions for.
-        :param pulumi.Input[_builtins.str] user_id: ID of the user or service account to manage permissions for.
+        :param pulumi.Input[_builtins.str] team_id: ID of the team to manage permissions for. Defaults to `0`.
+        :param pulumi.Input[_builtins.str] user_id: ID of the user or service account to manage permissions for. Defaults to `0`.
         """
         pulumi.set(__self__, "permission", permission)
         if built_in_role is not None:
@@ -94,7 +94,7 @@ class DataSourcePermissionPermissionArgs:
     @pulumi.getter(name="teamId")
     def team_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the team to manage permissions for.
+        ID of the team to manage permissions for. Defaults to `0`.
         """
         return pulumi.get(self, "team_id")
 
@@ -106,7 +106,7 @@ class DataSourcePermissionPermissionArgs:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the user or service account to manage permissions for.
+        ID of the user or service account to manage permissions for. Defaults to `0`.
         """
         return pulumi.get(self, "user_id")
 
@@ -390,7 +390,7 @@ class RolePermissionArgsDict(TypedDict):
     """
     scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+    Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
     """
 
 @pulumi.input_type
@@ -400,7 +400,7 @@ class RolePermissionArgs:
                  scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Specific action users granted with the role will be allowed to perform (for example: `users:read`)
-        :param pulumi.Input[_builtins.str] scope: Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+        :param pulumi.Input[_builtins.str] scope: Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
         """
         pulumi.set(__self__, "action", action)
         if scope is not None:
@@ -422,7 +422,7 @@ class RolePermissionArgs:
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+        Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
         """
         return pulumi.get(self, "scope")
 

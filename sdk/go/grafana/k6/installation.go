@@ -12,6 +12,93 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Sets up the k6 App on a Grafana Cloud instance and generates a token.
+// Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install k6.
+// This resource cannot be imported but it can be used on an existing k6 App installation without issues.
+//
+// **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/k6/)
+//
+// The provider's `cloudAccessPolicyToken` needs the following scopes to manage the resources in the example below:
+//
+// * stacks:read
+// * stacks:write
+// * stacks:delete
+// * stack-service-accounts:write
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/k6"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			// Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
+//			var cloudAccessPolicyToken interface{}
+//			cfg.RequireObject("cloudAccessPolicyToken", &cloudAccessPolicyToken)
+//			var stackSlug interface{}
+//			cfg.RequireObject("stackSlug", &stackSlug)
+//			cloudRegion := "us"
+//			if param := cfg.Get("cloudRegion"); param != "" {
+//				cloudRegion = param
+//			}
+//			k6Stack, err := cloud.NewStack(ctx, "k6_stack", &cloud.StackArgs{
+//				Name:       pulumi.Any(stackSlug),
+//				Slug:       pulumi.Any(stackSlug),
+//				RegionSlug: pulumi.String(cloudRegion),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Step 2: Create a Service Account and a token to install the k6 App
+//			k6Sa, err := cloud.NewStackServiceAccount(ctx, "k6_sa", &cloud.StackServiceAccountArgs{
+//				StackSlug:  pulumi.Any(stackSlug),
+//				Name:       pulumi.Sprintf("%v-k6-app", stackSlug),
+//				Role:       pulumi.String("Admin"),
+//				IsDisabled: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			k6SaToken, err := cloud.NewStackServiceAccountToken(ctx, "k6_sa_token", &cloud.StackServiceAccountTokenArgs{
+//				StackSlug:        pulumi.Any(stackSlug),
+//				Name:             pulumi.Sprintf("%v-k6-app-token", stackSlug),
+//				ServiceAccountId: k6Sa.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Step 3: Install the k6 App on the stack
+//			_, err = k6.NewInstallation(ctx, "k6_installation", &k6.InstallationArgs{
+//				StackId:        k6Stack.ID(),
+//				GrafanaSaToken: k6SaToken.Key,
+//				GrafanaUser:    pulumi.String("admin"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = k6.NewProject(ctx, "my_k6_project", &k6.ProjectArgs{
+//				Name: pulumi.String("k6 Project created with TF"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type Installation struct {
 	pulumi.CustomResourceState
 

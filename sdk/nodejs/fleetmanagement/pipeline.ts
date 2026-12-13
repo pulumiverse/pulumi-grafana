@@ -4,6 +4,46 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana Fleet Management pipelines.
+ *
+ * Pipelines are always sent to the API with a Terraform pipeline source (SOURCE_TYPE_TERRAFORM) so Fleet Management can show them as Terraform-managed. Use the optional terraformSourceNamespace argument (defaults to the string "default") for a stable namespace per root or workspace.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+ * * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/pipeline-api/)
+ * * Step-by-step guide
+ *
+ * Required access policy scopes:
+ *
+ * * fleet-management:read
+ * * fleet-management:write
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ * import * as std from "@pulumi/std";
+ *
+ * const test = new grafana.fleetmanagement.Pipeline("test", {
+ *     name: "my_pipeline",
+ *     contents: std.file({
+ *         input: "config.alloy",
+ *     }).then(invoke => invoke.result),
+ *     matchers: [
+ *         "collector.os=~\".*\"",
+ *         "env=\"PROD\"",
+ *     ],
+ *     enabled: true,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_fleet_management_pipeline.name "{{ name }}"
+ * ```
+ */
 export class Pipeline extends pulumi.CustomResource {
     /**
      * Get an existing Pipeline resource's state with the given name, ID, and optional extra

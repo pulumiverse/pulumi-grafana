@@ -12,12 +12,42 @@ namespace Pulumiverse.Grafana.Cloud
 {
     public static class GetAccessPolicies
     {
+        /// <summary>
+        /// Fetches access policies from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Task<GetAccessPoliciesResult> InvokeAsync(GetAccessPoliciesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAccessPoliciesResult>("grafana:cloud/getAccessPolicies:getAccessPolicies", args ?? new GetAccessPoliciesArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches access policies from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Output<GetAccessPoliciesResult> Invoke(GetAccessPoliciesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAccessPoliciesResult>("grafana:cloud/getAccessPolicies:getAccessPolicies", args ?? new GetAccessPoliciesInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches access policies from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Output<GetAccessPoliciesResult> Invoke(GetAccessPoliciesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAccessPoliciesResult>("grafana:cloud/getAccessPolicies:getAccessPolicies", args ?? new GetAccessPoliciesInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +55,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetAccessPoliciesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("nameFilter")]
         public string? NameFilter { get; set; }
 
+        /// <summary>
+        /// If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
+        /// </summary>
         [Input("regionFilter")]
         public string? RegionFilter { get; set; }
 
@@ -39,9 +75,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetAccessPoliciesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("nameFilter")]
         public Input<string>? NameFilter { get; set; }
 
+        /// <summary>
+        /// If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
+        /// </summary>
         [Input("regionFilter")]
         public Input<string>? RegionFilter { get; set; }
 
@@ -56,8 +98,17 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class GetAccessPoliciesResult
     {
         public readonly ImmutableArray<Outputs.GetAccessPoliciesAccessPolicyResult> AccessPolicies;
+        /// <summary>
+        /// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         public readonly string? NameFilter;
+        /// <summary>
+        /// If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
+        /// </summary>
         public readonly string? RegionFilter;
 
         [OutputConstructor]

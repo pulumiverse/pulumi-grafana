@@ -34,6 +34,7 @@ class OrganizationArgs:
                Grafana adds the default admin user to all organizations automatically upon
                creation, and this parameter keeps Terraform from removing it from
                organizations.
+               Defaults to `admin`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] admins: A list of email addresses corresponding to users who should be given admin
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -43,6 +44,7 @@ class OrganizationArgs:
                and email set to the email of the user, and a random password. Setting this
                option to false will cause an error to be thrown for any users that do not
                already exist in Grafana.
+               Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] editors: A list of email addresses corresponding to users who should be given editor
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -78,6 +80,7 @@ class OrganizationArgs:
         Grafana adds the default admin user to all organizations automatically upon
         creation, and this parameter keeps Terraform from removing it from
         organizations.
+        Defaults to `admin`.
         """
         return pulumi.get(self, "admin_user")
 
@@ -109,6 +112,7 @@ class OrganizationArgs:
         and email set to the email of the user, and a random password. Setting this
         option to false will cause an error to be thrown for any users that do not
         already exist in Grafana.
+        Defaults to `true`.
         """
         return pulumi.get(self, "create_users")
 
@@ -190,6 +194,7 @@ class _OrganizationState:
                Grafana adds the default admin user to all organizations automatically upon
                creation, and this parameter keeps Terraform from removing it from
                organizations.
+               Defaults to `admin`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] admins: A list of email addresses corresponding to users who should be given admin
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -199,6 +204,7 @@ class _OrganizationState:
                and email set to the email of the user, and a random password. Setting this
                option to false will cause an error to be thrown for any users that do not
                already exist in Grafana.
+               Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] editors: A list of email addresses corresponding to users who should be given editor
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -237,6 +243,7 @@ class _OrganizationState:
         Grafana adds the default admin user to all organizations automatically upon
         creation, and this parameter keeps Terraform from removing it from
         organizations.
+        Defaults to `admin`.
         """
         return pulumi.get(self, "admin_user")
 
@@ -268,6 +275,7 @@ class _OrganizationState:
         and email set to the email of the user, and a random password. Setting this
         option to false will cause an error to be thrown for any users that do not
         already exist in Grafana.
+        Defaults to `true`.
         """
         return pulumi.get(self, "create_users")
 
@@ -357,7 +365,41 @@ class Organization(pulumi.CustomResource):
                  viewers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Create a Organization resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
+
+        This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+        It does not work with API tokens or service accounts which are org-scoped.
+        You must use basic auth.
+        This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Organization("test",
+            name="Test Organization",
+            admin_user="admin",
+            create_users=True,
+            admins=["admin@example.com"],
+            editors=[
+                "editor-01@example.com",
+                "editor-02@example.com",
+            ],
+            viewers=[
+                "viewer-01@example.com",
+                "viewer-02@example.com",
+            ])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_organization.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -366,6 +408,7 @@ class Organization(pulumi.CustomResource):
                Grafana adds the default admin user to all organizations automatically upon
                creation, and this parameter keeps Terraform from removing it from
                organizations.
+               Defaults to `admin`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] admins: A list of email addresses corresponding to users who should be given admin
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -375,6 +418,7 @@ class Organization(pulumi.CustomResource):
                and email set to the email of the user, and a random password. Setting this
                option to false will cause an error to be thrown for any users that do not
                already exist in Grafana.
+               Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] editors: A list of email addresses corresponding to users who should be given editor
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -393,7 +437,41 @@ class Organization(pulumi.CustomResource):
                  args: Optional[OrganizationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Organization resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/org/)
+
+        This resource represents an instance-scoped resource and uses Grafana's admin APIs.
+        It does not work with API tokens or service accounts which are org-scoped.
+        You must use basic auth.
+        This resource is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Organization("test",
+            name="Test Organization",
+            admin_user="admin",
+            create_users=True,
+            admins=["admin@example.com"],
+            editors=[
+                "editor-01@example.com",
+                "editor-02@example.com",
+            ],
+            viewers=[
+                "viewer-01@example.com",
+                "viewer-02@example.com",
+            ])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_organization.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param OrganizationArgs args: The arguments to use to populate this resource's properties.
@@ -434,8 +512,6 @@ class Organization(pulumi.CustomResource):
             __props__.__dict__["users_without_accesses"] = users_without_accesses
             __props__.__dict__["viewers"] = viewers
             __props__.__dict__["org_id"] = None
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/organization:Organization")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Organization, __self__).__init__(
             'grafana:oss/organization:Organization',
             resource_name,
@@ -466,6 +542,7 @@ class Organization(pulumi.CustomResource):
                Grafana adds the default admin user to all organizations automatically upon
                creation, and this parameter keeps Terraform from removing it from
                organizations.
+               Defaults to `admin`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] admins: A list of email addresses corresponding to users who should be given admin
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -475,6 +552,7 @@ class Organization(pulumi.CustomResource):
                and email set to the email of the user, and a random password. Setting this
                option to false will cause an error to be thrown for any users that do not
                already exist in Grafana.
+               Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] editors: A list of email addresses corresponding to users who should be given editor
                access to the organization. Note: users specified here must already exist in
                Grafana unless 'create_users' is set to true.
@@ -532,6 +610,7 @@ class Organization(pulumi.CustomResource):
         Grafana adds the default admin user to all organizations automatically upon
         creation, and this parameter keeps Terraform from removing it from
         organizations.
+        Defaults to `admin`.
         """
         return pulumi.get(self, "admin_user")
 
@@ -555,6 +634,7 @@ class Organization(pulumi.CustomResource):
         and email set to the email of the user, and a random password. Setting this
         option to false will cause an error to be thrown for any users that do not
         already exist in Grafana.
+        Defaults to `true`.
         """
         return pulumi.get(self, "create_users")
 

@@ -12,12 +12,78 @@ namespace Pulumiverse.Grafana.OnCall
 {
     public static class GetSchedule
     {
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedule = Grafana.OnCall.GetSchedule.Invoke(new()
+        ///     {
+        ///         Name = "example_schedule",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetScheduleResult> InvokeAsync(GetScheduleArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetScheduleResult>("grafana:onCall/getSchedule:getSchedule", args ?? new GetScheduleArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedule = Grafana.OnCall.GetSchedule.Invoke(new()
+        ///     {
+        ///         Name = "example_schedule",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetScheduleResult> Invoke(GetScheduleInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetScheduleResult>("grafana:onCall/getSchedule:getSchedule", args ?? new GetScheduleInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// * [Official documentation](https://grafana.com/docs/oncall/latest/manage/on-call-schedules/)
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedule = Grafana.OnCall.GetSchedule.Invoke(new()
+        ///     {
+        ///         Name = "example_schedule",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetScheduleResult> Invoke(GetScheduleInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetScheduleResult>("grafana:onCall/getSchedule:getSchedule", args ?? new GetScheduleInvokeArgs(), options.WithDefaults());
     }
@@ -25,6 +91,9 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetScheduleArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The schedule name.
+        /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
 
@@ -36,6 +105,9 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetScheduleInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The schedule name.
+        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
@@ -53,7 +125,13 @@ namespace Pulumiverse.Grafana.OnCall
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The schedule name.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// The schedule type.
+        /// </summary>
         public readonly string Type;
 
         [OutputConstructor]

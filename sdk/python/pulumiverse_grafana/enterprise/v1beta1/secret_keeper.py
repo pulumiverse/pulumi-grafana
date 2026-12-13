@@ -143,7 +143,8 @@ class SecretKeeper(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['SecretKeeperSpecArgs', 'SecretKeeperSpecArgsDict', 'outputs.SecretKeeperSpec']]] = None,
                  __props__=None):
         """
-        Create a SecretKeeper resource with the given unique name, props, and options.
+        Manages a Secrets Management keeper.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +159,8 @@ class SecretKeeper(pulumi.CustomResource):
                  args: Optional[SecretKeeperArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a SecretKeeper resource with the given unique name, props, and options.
+        Manages a Secrets Management keeper.
+
 
         :param str resource_name: The name of the resource.
         :param SecretKeeperArgs args: The arguments to use to populate this resource's properties.

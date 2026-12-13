@@ -27,7 +27,7 @@ class StackServiceAccountArgs:
         The set of arguments for constructing a StackServiceAccount resource.
 
         :param pulumi.Input[_builtins.str] role: The basic role of the service account in the organization.
-        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account.
+        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the service account.
         """
         pulumi.set(__self__, "role", role)
@@ -62,7 +62,7 @@ class StackServiceAccountArgs:
     @pulumi.getter(name="isDisabled")
     def is_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The disabled status for the service account.
+        The disabled status for the service account. Defaults to `false`.
         """
         return pulumi.get(self, "is_disabled")
 
@@ -93,7 +93,7 @@ class _StackServiceAccountState:
         """
         Input properties used for looking up and filtering StackServiceAccount resources.
 
-        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account.
+        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the service account.
         :param pulumi.Input[_builtins.str] role: The basic role of the service account in the organization.
         """
@@ -110,7 +110,7 @@ class _StackServiceAccountState:
     @pulumi.getter(name="isDisabled")
     def is_disabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The disabled status for the service account.
+        The disabled status for the service account. Defaults to `false`.
         """
         return pulumi.get(self, "is_disabled")
 
@@ -164,11 +164,40 @@ class StackServiceAccount(pulumi.CustomResource):
                  stack_slug: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a StackServiceAccount resource with the given unique name, props, and options.
+        Manages service accounts of a Grafana Cloud stack using the Cloud API
+        This can be used to bootstrap a management service account for a new stack
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+
+        Required access policy scopes:
+
+        * stacks:read
+        * stack-service-accounts:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        cloud_sa = grafana.cloud.StackServiceAccount("cloud_sa",
+            stack_slug="<your stack slug>",
+            name="cloud service account",
+            role="Admin",
+            is_disabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_stack_service_account.name "{{ stackSlug }}:{{ serviceAccountID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account.
+        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the service account.
         :param pulumi.Input[_builtins.str] role: The basic role of the service account in the organization.
         """
@@ -179,7 +208,36 @@ class StackServiceAccount(pulumi.CustomResource):
                  args: StackServiceAccountArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a StackServiceAccount resource with the given unique name, props, and options.
+        Manages service accounts of a Grafana Cloud stack using the Cloud API
+        This can be used to bootstrap a management service account for a new stack
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+
+        Required access policy scopes:
+
+        * stacks:read
+        * stack-service-accounts:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        cloud_sa = grafana.cloud.StackServiceAccount("cloud_sa",
+            stack_slug="<your stack slug>",
+            name="cloud service account",
+            role="Admin",
+            is_disabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_stack_service_account.name "{{ stackSlug }}:{{ serviceAccountID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param StackServiceAccountArgs args: The arguments to use to populate this resource's properties.
@@ -238,7 +296,7 @@ class StackServiceAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account.
+        :param pulumi.Input[_builtins.bool] is_disabled: The disabled status for the service account. Defaults to `false`.
         :param pulumi.Input[_builtins.str] name: The name of the service account.
         :param pulumi.Input[_builtins.str] role: The basic role of the service account in the organization.
         """
@@ -270,7 +328,7 @@ class StackServiceAccount(pulumi.CustomResource):
     @pulumi.getter(name="isDisabled")
     def is_disabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        The disabled status for the service account.
+        The disabled status for the service account. Defaults to `false`.
         """
         return pulumi.get(self, "is_disabled")
 

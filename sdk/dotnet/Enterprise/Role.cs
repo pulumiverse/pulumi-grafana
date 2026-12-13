@@ -10,6 +10,58 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise
 {
+    /// <summary>
+    /// **Note:** This resource is available only with Grafana Enterprise 8.+.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var superUser = new Grafana.Enterprise.Role("super_user", new()
+    ///     {
+    ///         Permissions = new[]
+    ///         {
+    ///             new Grafana.Enterprise.Inputs.RolePermissionArgs
+    ///             {
+    ///                 Action = "org.users:add",
+    ///                 Scope = "users:*",
+    ///             },
+    ///             new Grafana.Enterprise.Inputs.RolePermissionArgs
+    ///             {
+    ///                 Action = "org.users:write",
+    ///                 Scope = "users:*",
+    ///             },
+    ///             new Grafana.Enterprise.Inputs.RolePermissionArgs
+    ///             {
+    ///                 Action = "org.users:read",
+    ///                 Scope = "users:*",
+    ///             },
+    ///         },
+    ///         Name = "Super User",
+    ///         Description = "My Super User description",
+    ///         Uid = "superuseruid",
+    ///         Global = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_role.name "{{ uid }}"
+    /// terraform import grafana_role.name "{{ orgID }}:{{ uid }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:enterprise/role:Role")]
     public partial class Role : global::Pulumi.CustomResource
     {
@@ -33,7 +85,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Output<string?> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// Boolean to state whether the role is available across all organizations or not.
+        /// Boolean to state whether the role is available across all organizations or not. Defaults to `False`.
         /// </summary>
         [Output("global")]
         public Output<bool?> Global { get; private set; } = null!;
@@ -45,7 +97,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Output<string?> Group { get; private set; } = null!;
 
         /// <summary>
-        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `False`.
         /// </summary>
         [Output("hidden")]
         public Output<bool?> Hidden { get; private set; } = null!;
@@ -105,10 +157,6 @@ namespace Pulumiverse.Grafana.Enterprise
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/role:Role" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -152,7 +200,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// Boolean to state whether the role is available across all organizations or not.
+        /// Boolean to state whether the role is available across all organizations or not. Defaults to `False`.
         /// </summary>
         [Input("global")]
         public Input<bool>? Global { get; set; }
@@ -164,7 +212,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? Group { get; set; }
 
         /// <summary>
-        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `False`.
         /// </summary>
         [Input("hidden")]
         public Input<bool>? Hidden { get; set; }
@@ -234,7 +282,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// Boolean to state whether the role is available across all organizations or not.
+        /// Boolean to state whether the role is available across all organizations or not. Defaults to `False`.
         /// </summary>
         [Input("global")]
         public Input<bool>? Global { get; set; }
@@ -246,7 +294,7 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? Group { get; set; }
 
         /// <summary>
-        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+        /// Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+. Defaults to `False`.
         /// </summary>
         [Input("hidden")]
         public Input<bool>? Hidden { get; set; }

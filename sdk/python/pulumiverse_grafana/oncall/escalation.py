@@ -40,19 +40,19 @@ class EscalationArgs:
 
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain.
         :param pulumi.Input[_builtins.int] position: The position of the escalation step (starts from 0).
-        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         :param pulumi.Input[_builtins.str] action_to_trigger: The ID of an Action for trigger_webhook type step.
         :param pulumi.Input[_builtins.int] duration: The duration of delay for wait type step. (60-86400) seconds
-        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify_user_group type step.
-        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
-        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
-        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify_team_members or pause_until_team_hours type step.
-        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
-        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify*user*group type step.
+        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notifies: The list of ID's of users for notify_persons type step.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify_person_next_each_time type step.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify*person*next*each*time type step.
         :param pulumi.Input[_builtins.str] severity: The severity of the incident for declare_incident type step.
         """
         pulumi.set(__self__, "escalation_chain_id", escalation_chain_id)
@@ -113,7 +113,7 @@ class EscalationArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         return pulumi.get(self, "type")
 
@@ -149,7 +149,7 @@ class EscalationArgs:
     @pulumi.getter(name="groupToNotify")
     def group_to_notify(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of a User Group for notify_user_group type step.
+        The ID of a User Group for notify*user*group type step.
         """
         return pulumi.get(self, "group_to_notify")
 
@@ -161,7 +161,7 @@ class EscalationArgs:
     @pulumi.getter
     def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
+        Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
         """
         return pulumi.get(self, "important")
 
@@ -173,7 +173,7 @@ class EscalationArgs:
     @pulumi.getter(name="notifyIfTimeFrom")
     def notify_if_time_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
+        The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_from")
 
@@ -185,7 +185,7 @@ class EscalationArgs:
     @pulumi.getter(name="notifyIfTimeTo")
     def notify_if_time_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
+        The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_to")
 
@@ -197,7 +197,7 @@ class EscalationArgs:
     @pulumi.getter(name="notifyOnCallFromSchedule")
     def notify_on_call_from_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
+        ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
         """
         return pulumi.get(self, "notify_on_call_from_schedule")
 
@@ -209,7 +209,7 @@ class EscalationArgs:
     @pulumi.getter(name="notifyToTeamMembers")
     def notify_to_team_members(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+        The ID of a Team for a notify*team*members or pause*until*team_hours type step.
         """
         return pulumi.get(self, "notify_to_team_members")
 
@@ -221,7 +221,7 @@ class EscalationArgs:
     @pulumi.getter(name="numAlertsInWindow")
     def num_alerts_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
+        Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_alerts_in_window")
 
@@ -233,7 +233,7 @@ class EscalationArgs:
     @pulumi.getter(name="numMinutesInWindow")
     def num_minutes_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_minutes_in_window")
 
@@ -257,7 +257,7 @@ class EscalationArgs:
     @pulumi.getter(name="personsToNotifyNextEachTimes")
     def persons_to_notify_next_each_times(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of ID's of users for notify_person_next_each_time type step.
+        The list of ID's of users for notify*person*next*each*time type step.
         """
         return pulumi.get(self, "persons_to_notify_next_each_times")
 
@@ -303,19 +303,19 @@ class _EscalationState:
         :param pulumi.Input[_builtins.str] action_to_trigger: The ID of an Action for trigger_webhook type step.
         :param pulumi.Input[_builtins.int] duration: The duration of delay for wait type step. (60-86400) seconds
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain.
-        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify_user_group type step.
-        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
-        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
-        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify_team_members or pause_until_team_hours type step.
-        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
-        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify*user*group type step.
+        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notifies: The list of ID's of users for notify_persons type step.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify_person_next_each_time type step.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify*person*next*each*time type step.
         :param pulumi.Input[_builtins.int] position: The position of the escalation step (starts from 0).
         :param pulumi.Input[_builtins.str] severity: The severity of the incident for declare_incident type step.
-        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         if action_to_trigger is not None:
             pulumi.set(__self__, "action_to_trigger", action_to_trigger)
@@ -390,7 +390,7 @@ class _EscalationState:
     @pulumi.getter(name="groupToNotify")
     def group_to_notify(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of a User Group for notify_user_group type step.
+        The ID of a User Group for notify*user*group type step.
         """
         return pulumi.get(self, "group_to_notify")
 
@@ -402,7 +402,7 @@ class _EscalationState:
     @pulumi.getter
     def important(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
+        Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
         """
         return pulumi.get(self, "important")
 
@@ -414,7 +414,7 @@ class _EscalationState:
     @pulumi.getter(name="notifyIfTimeFrom")
     def notify_if_time_from(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
+        The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_from")
 
@@ -426,7 +426,7 @@ class _EscalationState:
     @pulumi.getter(name="notifyIfTimeTo")
     def notify_if_time_to(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
+        The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_to")
 
@@ -438,7 +438,7 @@ class _EscalationState:
     @pulumi.getter(name="notifyOnCallFromSchedule")
     def notify_on_call_from_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
+        ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
         """
         return pulumi.get(self, "notify_on_call_from_schedule")
 
@@ -450,7 +450,7 @@ class _EscalationState:
     @pulumi.getter(name="notifyToTeamMembers")
     def notify_to_team_members(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+        The ID of a Team for a notify*team*members or pause*until*team_hours type step.
         """
         return pulumi.get(self, "notify_to_team_members")
 
@@ -462,7 +462,7 @@ class _EscalationState:
     @pulumi.getter(name="numAlertsInWindow")
     def num_alerts_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
+        Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_alerts_in_window")
 
@@ -474,7 +474,7 @@ class _EscalationState:
     @pulumi.getter(name="numMinutesInWindow")
     def num_minutes_in_window(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_minutes_in_window")
 
@@ -498,7 +498,7 @@ class _EscalationState:
     @pulumi.getter(name="personsToNotifyNextEachTimes")
     def persons_to_notify_next_each_times(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of ID's of users for notify_person_next_each_time type step.
+        The list of ID's of users for notify*person*next*each*time type step.
         """
         return pulumi.get(self, "persons_to_notify_next_each_times")
 
@@ -534,7 +534,7 @@ class _EscalationState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         return pulumi.get(self, "type")
 
@@ -567,26 +567,34 @@ class Escalation(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Escalation resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/oncall/latest/configure/escalation-chains-and-routes/)
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_policies/)
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_escalation.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] action_to_trigger: The ID of an Action for trigger_webhook type step.
         :param pulumi.Input[_builtins.int] duration: The duration of delay for wait type step. (60-86400) seconds
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain.
-        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify_user_group type step.
-        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
-        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
-        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify_team_members or pause_until_team_hours type step.
-        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
-        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify*user*group type step.
+        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notifies: The list of ID's of users for notify_persons type step.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify_person_next_each_time type step.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify*person*next*each*time type step.
         :param pulumi.Input[_builtins.int] position: The position of the escalation step (starts from 0).
         :param pulumi.Input[_builtins.str] severity: The severity of the incident for declare_incident type step.
-        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         ...
     @overload
@@ -595,7 +603,15 @@ class Escalation(pulumi.CustomResource):
                  args: EscalationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Escalation resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/oncall/latest/configure/escalation-chains-and-routes/)
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_policies/)
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_escalation.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param EscalationArgs args: The arguments to use to populate this resource's properties.
@@ -695,19 +711,19 @@ class Escalation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] action_to_trigger: The ID of an Action for trigger_webhook type step.
         :param pulumi.Input[_builtins.int] duration: The duration of delay for wait type step. (60-86400) seconds
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain.
-        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify_user_group type step.
-        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
-        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
-        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
-        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify_team_members or pause_until_team_hours type step.
-        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
-        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        :param pulumi.Input[_builtins.str] group_to_notify: The ID of a User Group for notify*user*group type step.
+        :param pulumi.Input[_builtins.bool] important: Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
+        :param pulumi.Input[_builtins.str] notify_if_time_from: The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_if_time_to: The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
+        :param pulumi.Input[_builtins.str] notify_on_call_from_schedule: ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
+        :param pulumi.Input[_builtins.str] notify_to_team_members: The ID of a Team for a notify*team*members or pause*until*team_hours type step.
+        :param pulumi.Input[_builtins.int] num_alerts_in_window: Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
+        :param pulumi.Input[_builtins.int] num_minutes_in_window: Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notifies: The list of ID's of users for notify_persons type step.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify_person_next_each_time type step.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] persons_to_notify_next_each_times: The list of ID's of users for notify*person*next*each*time type step.
         :param pulumi.Input[_builtins.int] position: The position of the escalation step (starts from 0).
         :param pulumi.Input[_builtins.str] severity: The severity of the incident for declare_incident type step.
-        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        :param pulumi.Input[_builtins.str] type: The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -797,7 +813,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="groupToNotify")
     def group_to_notify(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of a User Group for notify_user_group type step.
+        The ID of a User Group for notify*user*group type step.
         """
         return pulumi.get(self, "group_to_notify")
 
@@ -805,7 +821,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter
     def important(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notify_user_group and notify_team_members
+        Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
         """
         return pulumi.get(self, "important")
 
@@ -813,7 +829,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="notifyIfTimeFrom")
     def notify_if_time_from(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The beginning of the time interval for notify_if_time_from_to type step in UTC (for example 08:00:00Z).
+        The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_from")
 
@@ -821,7 +837,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="notifyIfTimeTo")
     def notify_if_time_to(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The end of the time interval for notify_if_time_from_to type step in UTC (for example 18:00:00Z).
+        The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
         """
         return pulumi.get(self, "notify_if_time_to")
 
@@ -829,7 +845,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="notifyOnCallFromSchedule")
     def notify_on_call_from_schedule(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        ID of a Schedule for notify_on_call_from_schedule or notify_next_on_call_from_schedule type step.
+        ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
         """
         return pulumi.get(self, "notify_on_call_from_schedule")
 
@@ -837,7 +853,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="notifyToTeamMembers")
     def notify_to_team_members(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of a Team for a notify_team_members or pause_until_team_hours type step.
+        The ID of a Team for a notify*team*members or pause*until*team_hours type step.
         """
         return pulumi.get(self, "notify_to_team_members")
 
@@ -845,7 +861,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="numAlertsInWindow")
     def num_alerts_in_window(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Number of alerts that must occur within the time window to continue escalation for notify_if_num_alerts_in_window type step.
+        Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_alerts_in_window")
 
@@ -853,7 +869,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="numMinutesInWindow")
     def num_minutes_in_window(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Time window in minutes to count alerts for notify_if_num_alerts_in_window type step.
+        Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
         """
         return pulumi.get(self, "num_minutes_in_window")
 
@@ -869,7 +885,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter(name="personsToNotifyNextEachTimes")
     def persons_to_notify_next_each_times(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The list of ID's of users for notify_person_next_each_time type step.
+        The list of ID's of users for notify*person*next*each*time type step.
         """
         return pulumi.get(self, "persons_to_notify_next_each_times")
 
@@ -893,7 +909,7 @@ class Escalation(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+        The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
         """
         return pulumi.get(self, "type")
 

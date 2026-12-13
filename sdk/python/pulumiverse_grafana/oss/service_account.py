@@ -173,7 +173,30 @@ class ServiceAccount(pulumi.CustomResource):
                  role: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ServiceAccount resource with the given unique name, props, and options.
+        **Note:** This resource is available only with Grafana 9.1+.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        admin = grafana.oss.ServiceAccount("admin",
+            name="admin sa",
+            role="Admin",
+            is_disabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_service_account.name "{{ id }}"
+        terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -189,7 +212,30 @@ class ServiceAccount(pulumi.CustomResource):
                  args: ServiceAccountArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ServiceAccount resource with the given unique name, props, and options.
+        **Note:** This resource is available only with Grafana 9.1+.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        admin = grafana.oss.ServiceAccount("admin",
+            name="admin sa",
+            role="Admin",
+            is_disabled=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_service_account.name "{{ id }}"
+        terraform import grafana_service_account.name "{{ orgID }}:{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ServiceAccountArgs args: The arguments to use to populate this resource's properties.
@@ -225,8 +271,6 @@ class ServiceAccount(pulumi.CustomResource):
             if role is None and not opts.urn:
                 raise TypeError("Missing required property 'role'")
             __props__.__dict__["role"] = role
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/serviceAccount:ServiceAccount")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(ServiceAccount, __self__).__init__(
             'grafana:oss/serviceAccount:ServiceAccount',
             resource_name,

@@ -15,7 +15,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     public sealed class NotificationsInhibitionRuleOptions
     {
         /// <summary>
-        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         /// </summary>
         public readonly string? ManagerIdentity;
         /// <summary>

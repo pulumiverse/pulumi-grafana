@@ -10,6 +10,76 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.K6
 {
+    /// <summary>
+    /// Sets up the k6 App on a Grafana Cloud instance and generates a token.
+    /// Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install k6.
+    /// This resource cannot be imported but it can be used on an existing k6 App installation without issues.
+    /// 
+    /// **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/k6/)
+    /// 
+    /// The provider's `CloudAccessPolicyToken` needs the following scopes to manage the resources in the example below:
+    /// 
+    /// * stacks:read
+    /// * stacks:write
+    /// * stacks:delete
+    /// * stack-service-accounts:write
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     // Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
+    ///     var cloudAccessPolicyToken = config.RequireObject&lt;dynamic&gt;("cloudAccessPolicyToken");
+    ///     var stackSlug = config.RequireObject&lt;dynamic&gt;("stackSlug");
+    ///     var cloudRegion = config.Get("cloudRegion") ?? "us";
+    ///     var k6Stack = new Grafana.Cloud.Stack("k6_stack", new()
+    ///     {
+    ///         Name = stackSlug,
+    ///         Slug = stackSlug,
+    ///         RegionSlug = cloudRegion,
+    ///     });
+    /// 
+    ///     // Step 2: Create a Service Account and a token to install the k6 App
+    ///     var k6Sa = new Grafana.Cloud.StackServiceAccount("k6_sa", new()
+    ///     {
+    ///         StackSlug = stackSlug,
+    ///         Name = $"{stackSlug}-k6-app",
+    ///         Role = "Admin",
+    ///         IsDisabled = false,
+    ///     });
+    /// 
+    ///     var k6SaToken = new Grafana.Cloud.StackServiceAccountToken("k6_sa_token", new()
+    ///     {
+    ///         StackSlug = stackSlug,
+    ///         Name = $"{stackSlug}-k6-app-token",
+    ///         ServiceAccountId = k6Sa.Id,
+    ///     });
+    /// 
+    ///     // Step 3: Install the k6 App on the stack
+    ///     var k6Installation = new Grafana.K6.Installation("k6_installation", new()
+    ///     {
+    ///         StackId = k6Stack.Id,
+    ///         GrafanaSaToken = k6SaToken.Key,
+    ///         GrafanaUser = "admin",
+    ///     });
+    /// 
+    ///     var myK6Project = new Grafana.K6.Project("my_k6_project", new()
+    ///     {
+    ///         Name = "k6 Project created with TF",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:k6/installation:Installation")]
     public partial class Installation : global::Pulumi.CustomResource
     {

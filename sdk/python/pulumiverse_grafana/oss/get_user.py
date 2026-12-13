@@ -49,6 +49,9 @@ class GetUserResult:
     @_builtins.property
     @pulumi.getter
     def email(self) -> Optional[_builtins.str]:
+        """
+        The email address of the Grafana user. Defaults to ``.
+        """
         return pulumi.get(self, "email")
 
     @_builtins.property
@@ -62,21 +65,33 @@ class GetUserResult:
     @_builtins.property
     @pulumi.getter(name="isAdmin")
     def is_admin(self) -> _builtins.bool:
+        """
+        Whether the user is an admin.
+        """
         return pulumi.get(self, "is_admin")
 
     @_builtins.property
     @pulumi.getter
     def login(self) -> Optional[_builtins.str]:
+        """
+        The username for the Grafana user. Defaults to ``.
+        """
         return pulumi.get(self, "login")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The display name for the Grafana user.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="userId")
     def user_id(self) -> Optional[_builtins.int]:
+        """
+        The numerical ID of the Grafana user. Defaults to `-1`.
+        """
         return pulumi.get(self, "user_id")
 
 
@@ -99,7 +114,35 @@ def get_user(email: Optional[_builtins.str] = None,
              user_id: Optional[_builtins.int] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetUserResult:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+
+    This data source uses Grafana's admin APIs for reading users which
+    does not currently work with API Tokens. You must use basic auth.
+    This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.User("test",
+        email="test.datasource@example.com",
+        name="Testing Datasource",
+        login="test-datasource",
+        password="my-password",
+        is_admin=True)
+    from_id = grafana.oss.get_user_output(user_id=test.user_id)
+    from_email = grafana.oss.get_user_output(email=test.email)
+    from_login = grafana.oss.get_user_output(login=test.login)
+    ```
+
+
+    :param _builtins.str email: The email address of the Grafana user. Defaults to ``.
+    :param _builtins.str login: The username for the Grafana user. Defaults to ``.
+    :param _builtins.int user_id: The numerical ID of the Grafana user. Defaults to `-1`.
     """
     __args__ = dict()
     __args__['email'] = email
@@ -120,7 +163,35 @@ def get_user_output(email: pulumi.Input[Optional[Optional[_builtins.str]]] = Non
                     user_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/user-management/server-user-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/user/)
+
+    This data source uses Grafana's admin APIs for reading users which
+    does not currently work with API Tokens. You must use basic auth.
+    This data source is also not compatible with Grafana Cloud, as it does not allow basic auth.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.User("test",
+        email="test.datasource@example.com",
+        name="Testing Datasource",
+        login="test-datasource",
+        password="my-password",
+        is_admin=True)
+    from_id = grafana.oss.get_user_output(user_id=test.user_id)
+    from_email = grafana.oss.get_user_output(email=test.email)
+    from_login = grafana.oss.get_user_output(login=test.login)
+    ```
+
+
+    :param _builtins.str email: The email address of the Grafana user. Defaults to ``.
+    :param _builtins.str login: The username for the Grafana user. Defaults to ``.
+    :param _builtins.int user_id: The numerical ID of the Grafana user. Defaults to `-1`.
     """
     __args__ = dict()
     __args__['email'] = email

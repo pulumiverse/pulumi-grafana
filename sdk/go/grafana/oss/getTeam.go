@@ -11,6 +11,42 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			test, err := oss.NewTeam(ctx, "test", &oss.TeamArgs{
+//				Preferences: &oss.TeamPreferencesArgs{
+//					Theme:    pulumi.String("dark"),
+//					Timezone: pulumi.String("utc"),
+//				},
+//				Name:  pulumi.String("test-team"),
+//				Email: pulumi.String("test-team-email@test.com"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = oss.LookupTeamOutput(ctx, oss.GetTeamOutputArgs{
+//				Name: test.Name,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupTeam(ctx *pulumi.Context, args *LookupTeamArgs, opts ...pulumi.InvokeOption) (*LookupTeamResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupTeamResult
@@ -23,26 +59,42 @@ func LookupTeam(ctx *pulumi.Context, args *LookupTeamArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getTeam.
 type LookupTeamArgs struct {
-	Name         string              `pulumi:"name"`
-	OrgId        *string             `pulumi:"orgId"`
-	Preferences  []GetTeamPreference `pulumi:"preferences"`
-	ReadTeamSync *bool               `pulumi:"readTeamSync"`
-	TeamSyncs    []GetTeamTeamSync   `pulumi:"teamSyncs"`
+	// The name of the Grafana team.
+	Name string `pulumi:"name"`
+	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+	OrgId *string `pulumi:"orgId"`
+	// Team preferences.
+	Preferences []GetTeamPreference `pulumi:"preferences"`
+	// Whether to read the team sync settings. This is only available in Grafana Enterprise.
+	ReadTeamSync *bool `pulumi:"readTeamSync"`
+	// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+	TeamSyncs []GetTeamTeamSync `pulumi:"teamSyncs"`
 }
 
 // A collection of values returned by getTeam.
 type LookupTeamResult struct {
-	Admins       []string            `pulumi:"admins"`
-	Email        string              `pulumi:"email"`
-	Id           string              `pulumi:"id"`
-	Members      []string            `pulumi:"members"`
-	Name         string              `pulumi:"name"`
-	OrgId        string              `pulumi:"orgId"`
-	Preferences  []GetTeamPreference `pulumi:"preferences"`
-	ReadTeamSync *bool               `pulumi:"readTeamSync"`
-	TeamId       int                 `pulumi:"teamId"`
-	TeamSyncs    []GetTeamTeamSync   `pulumi:"teamSyncs"`
-	TeamUid      string              `pulumi:"teamUid"`
+	// A set of email addresses corresponding to users who are administrators of the team.
+	Admins []string `pulumi:"admins"`
+	// An email address for the team.
+	Email string `pulumi:"email"`
+	// The ID of this resource.
+	Id string `pulumi:"id"`
+	// A set of email addresses corresponding to users who are ordinary members of the team.
+	Members []string `pulumi:"members"`
+	// The name of the Grafana team.
+	Name string `pulumi:"name"`
+	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+	OrgId string `pulumi:"orgId"`
+	// Team preferences.
+	Preferences []GetTeamPreference `pulumi:"preferences"`
+	// Whether to read the team sync settings. This is only available in Grafana Enterprise.
+	ReadTeamSync *bool `pulumi:"readTeamSync"`
+	// The team id assigned to this team by Grafana.
+	TeamId int `pulumi:"teamId"`
+	// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+	TeamSyncs []GetTeamTeamSync `pulumi:"teamSyncs"`
+	// The team uid assigned to this team by Grafana.
+	TeamUid string `pulumi:"teamUid"`
 }
 
 func LookupTeamOutput(ctx *pulumi.Context, args LookupTeamOutputArgs, opts ...pulumi.InvokeOption) LookupTeamResultOutput {
@@ -52,11 +104,16 @@ func LookupTeamOutput(ctx *pulumi.Context, args LookupTeamOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getTeam.
 type LookupTeamOutputArgs struct {
-	Name         pulumi.StringInput          `pulumi:"name"`
-	OrgId        pulumi.StringPtrInput       `pulumi:"orgId"`
-	Preferences  GetTeamPreferenceArrayInput `pulumi:"preferences"`
-	ReadTeamSync pulumi.BoolPtrInput         `pulumi:"readTeamSync"`
-	TeamSyncs    GetTeamTeamSyncArrayInput   `pulumi:"teamSyncs"`
+	// The name of the Grafana team.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
+	// Team preferences.
+	Preferences GetTeamPreferenceArrayInput `pulumi:"preferences"`
+	// Whether to read the team sync settings. This is only available in Grafana Enterprise.
+	ReadTeamSync pulumi.BoolPtrInput `pulumi:"readTeamSync"`
+	// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+	TeamSyncs GetTeamTeamSyncArrayInput `pulumi:"teamSyncs"`
 }
 
 func (LookupTeamOutputArgs) ElementType() reflect.Type {
@@ -78,46 +135,57 @@ func (o LookupTeamResultOutput) ToLookupTeamResultOutputWithContext(ctx context.
 	return o
 }
 
+// A set of email addresses corresponding to users who are administrators of the team.
 func (o LookupTeamResultOutput) Admins() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupTeamResult) []string { return v.Admins }).(pulumi.StringArrayOutput)
 }
 
+// An email address for the team.
 func (o LookupTeamResultOutput) Email() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.Email }).(pulumi.StringOutput)
 }
 
+// The ID of this resource.
 func (o LookupTeamResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// A set of email addresses corresponding to users who are ordinary members of the team.
 func (o LookupTeamResultOutput) Members() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupTeamResult) []string { return v.Members }).(pulumi.StringArrayOutput)
 }
 
+// The name of the Grafana team.
 func (o LookupTeamResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
 func (o LookupTeamResultOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.OrgId }).(pulumi.StringOutput)
 }
 
+// Team preferences.
 func (o LookupTeamResultOutput) Preferences() GetTeamPreferenceArrayOutput {
 	return o.ApplyT(func(v LookupTeamResult) []GetTeamPreference { return v.Preferences }).(GetTeamPreferenceArrayOutput)
 }
 
+// Whether to read the team sync settings. This is only available in Grafana Enterprise.
 func (o LookupTeamResultOutput) ReadTeamSync() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupTeamResult) *bool { return v.ReadTeamSync }).(pulumi.BoolPtrOutput)
 }
 
+// The team id assigned to this team by Grafana.
 func (o LookupTeamResultOutput) TeamId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupTeamResult) int { return v.TeamId }).(pulumi.IntOutput)
 }
 
+// Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
 func (o LookupTeamResultOutput) TeamSyncs() GetTeamTeamSyncArrayOutput {
 	return o.ApplyT(func(v LookupTeamResult) []GetTeamTeamSync { return v.TeamSyncs }).(GetTeamTeamSyncArrayOutput)
 }
 
+// The team uid assigned to this team by Grafana.
 func (o LookupTeamResultOutput) TeamUid() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTeamResult) string { return v.TeamUid }).(pulumi.StringOutput)
 }

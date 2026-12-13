@@ -27,7 +27,7 @@ class UserNotificationRuleArgs:
         """
         The set of arguments for constructing a UserNotificationRule resource.
 
-        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         :param pulumi.Input[_builtins.str] user_id: User ID
         :param pulumi.Input[_builtins.int] duration: A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         :param pulumi.Input[_builtins.bool] important: Boolean value which indicates if a rule is “important”
@@ -46,7 +46,7 @@ class UserNotificationRuleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         """
         return pulumi.get(self, "type")
 
@@ -117,7 +117,7 @@ class _UserNotificationRuleState:
         :param pulumi.Input[_builtins.int] duration: A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         :param pulumi.Input[_builtins.bool] important: Boolean value which indicates if a rule is “important”
         :param pulumi.Input[_builtins.int] position: Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
-        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         :param pulumi.Input[_builtins.str] user_id: User ID
         """
         if duration is not None:
@@ -171,7 +171,7 @@ class _UserNotificationRuleState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         """
         return pulumi.get(self, "type")
 
@@ -205,14 +205,71 @@ class UserNotificationRule(pulumi.CustomResource):
                  user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a UserNotificationRule resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
+
+        **Note**: you must be running Grafana OnCall >= v1.8.0 to use this resource.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        my_user = grafana.oncall.get_user(username="my_username")
+        my_user_step1 = grafana.oncall.UserNotificationRule("my_user_step_1",
+            user_id=my_user.id,
+            position=0,
+            type="notify_by_mobile_app")
+        my_user_step2 = grafana.oncall.UserNotificationRule("my_user_step_2",
+            user_id=my_user.id,
+            position=1,
+            duration=600,
+            type="wait")
+        my_user_step3 = grafana.oncall.UserNotificationRule("my_user_step_3",
+            user_id=my_user.id,
+            position=2,
+            type="notify_by_phone_call")
+        my_user_step4 = grafana.oncall.UserNotificationRule("my_user_step_4",
+            user_id=my_user.id,
+            position=3,
+            duration=300,
+            type="wait")
+        my_user_step5 = grafana.oncall.UserNotificationRule("my_user_step_5",
+            user_id=my_user.id,
+            position=4,
+            type="notify_by_slack")
+        my_user_important_step1 = grafana.oncall.UserNotificationRule("my_user_important_step_1",
+            user_id=my_user.id,
+            important=True,
+            position=0,
+            type="notify_by_mobile_app_critical")
+        my_user_important_step2 = grafana.oncall.UserNotificationRule("my_user_important_step_2",
+            user_id=my_user.id,
+            important=True,
+            position=1,
+            duration=300,
+            type="wait")
+        my_user_important_step3 = grafana.oncall.UserNotificationRule("my_user_important_step_3",
+            user_id=my_user.id,
+            important=True,
+            position=2,
+            type="notify_by_mobile_app_critical")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_user_notification_rule.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] duration: A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         :param pulumi.Input[_builtins.bool] important: Boolean value which indicates if a rule is “important”
         :param pulumi.Input[_builtins.int] position: Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
-        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         :param pulumi.Input[_builtins.str] user_id: User ID
         """
         ...
@@ -222,7 +279,64 @@ class UserNotificationRule(pulumi.CustomResource):
                  args: UserNotificationRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a UserNotificationRule resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/personal_notification_rules/)
+
+        **Note**: you must be running Grafana OnCall >= v1.8.0 to use this resource.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        my_user = grafana.oncall.get_user(username="my_username")
+        my_user_step1 = grafana.oncall.UserNotificationRule("my_user_step_1",
+            user_id=my_user.id,
+            position=0,
+            type="notify_by_mobile_app")
+        my_user_step2 = grafana.oncall.UserNotificationRule("my_user_step_2",
+            user_id=my_user.id,
+            position=1,
+            duration=600,
+            type="wait")
+        my_user_step3 = grafana.oncall.UserNotificationRule("my_user_step_3",
+            user_id=my_user.id,
+            position=2,
+            type="notify_by_phone_call")
+        my_user_step4 = grafana.oncall.UserNotificationRule("my_user_step_4",
+            user_id=my_user.id,
+            position=3,
+            duration=300,
+            type="wait")
+        my_user_step5 = grafana.oncall.UserNotificationRule("my_user_step_5",
+            user_id=my_user.id,
+            position=4,
+            type="notify_by_slack")
+        my_user_important_step1 = grafana.oncall.UserNotificationRule("my_user_important_step_1",
+            user_id=my_user.id,
+            important=True,
+            position=0,
+            type="notify_by_mobile_app_critical")
+        my_user_important_step2 = grafana.oncall.UserNotificationRule("my_user_important_step_2",
+            user_id=my_user.id,
+            important=True,
+            position=1,
+            duration=300,
+            type="wait")
+        my_user_important_step3 = grafana.oncall.UserNotificationRule("my_user_important_step_3",
+            user_id=my_user.id,
+            important=True,
+            position=2,
+            type="notify_by_mobile_app_critical")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_user_notification_rule.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param UserNotificationRuleArgs args: The arguments to use to populate this resource's properties.
@@ -287,7 +401,7 @@ class UserNotificationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] duration: A time in seconds to wait (when `type=wait`). Can be 60, 300, 900, 1800, 3600
         :param pulumi.Input[_builtins.bool] important: Boolean value which indicates if a rule is “important”
         :param pulumi.Input[_builtins.int] position: Personal notification rules execute one after another starting from position=0. A new escalation policy created with a position of an existing escalation policy will move the old one (and all following) down on the list. When not set, the rule is added at the end of the list.
-        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        :param pulumi.Input[_builtins.str] type: The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         :param pulumi.Input[_builtins.str] user_id: User ID
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -345,7 +459,7 @@ class UserNotificationRule(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of notification rule. Can be wait, notify_by_slack, notify_by_msteams, notify_by_sms, notify_by_phone_call, notify_by_telegram, notify_by_email, notify_by_mobile_app, notify_by_mobile_app_critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
+        The type of notification rule. Can be wait, notify*by*slack, notify*by*msteams, notify*by*sms, notify*by*phone*call, notify*by*telegram, notify*by*email, notify*by*mobile*app, notify*by*mobile*app*critical. NOTE: `notify_by_msteams` is only available for Grafana Cloud customers.
         """
         return pulumi.get(self, "type")
 

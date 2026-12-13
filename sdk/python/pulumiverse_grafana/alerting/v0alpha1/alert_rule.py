@@ -132,13 +132,8 @@ class _AlertRuleState:
         pulumi.set(self, "spec", value)
 
 
-warnings.warn("""This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead""", DeprecationWarning)
-
-
 @pulumi.type_token("grafana:alerting/v0alpha1/alertRule:AlertRule")
 class AlertRule(pulumi.CustomResource):
-    warnings.warn("""This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead""", DeprecationWarning)
-
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -148,7 +143,111 @@ class AlertRule(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None,
                  __props__=None):
         """
-        Create a AlertRule resource with the given unique name, props, and options.
+        Manages Grafana Alert Rules.
+
+        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.AlertRule` instead.
+
+        This resource is currently in alpha and is subject to change. Grafana 12.4+ users must enable the `kubernetesAlertingRules` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/).
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        alertrule_folder = grafana.oss.Folder("alertrule_folder", title="Alert Rule Folder")
+        example = grafana.alerting.v0alpha1.AlertRule("example",
+            metadata={
+                "uid": "example-alert-rule",
+                "folder_uid": alertrule_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "notification_settings": {
+                    "simplified_routing": {
+                        "contact_point": "grafana-default-email",
+                    },
+                },
+                "title": "Example Alert Rule",
+                "paused": True,
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "datasource": {
+                                "type": "prometheus",
+                                "uid": "ds_uid",
+                            },
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                    "B": json.dumps({
+                        "model": {
+                            "conditions": [{
+                                "evaluator": {
+                                    "params": [1],
+                                    "type": "gt",
+                                },
+                                "operator": {
+                                    "type": "and",
+                                },
+                                "query": {
+                                    "params": ["C"],
+                                },
+                                "reducer": {
+                                    "params": [],
+                                    "type": "last",
+                                },
+                                "type": "query",
+                            }],
+                            "datasource": {
+                                "type": "__expr__",
+                                "uid": "__expr__",
+                            },
+                            "expression": "A",
+                            "intervalMs": 1000,
+                            "maxDataPoints": 43200,
+                            "refId": "C",
+                            "type": "threshold",
+                        },
+                        "datasource_uid": "__expr__",
+                        "query_type": "",
+                        "source": False,
+                    }),
+                },
+                "for_": "5m",
+                "labels": {
+                    "severity": "critical",
+                },
+                "annotations": {
+                    "runbook_url": "https://example.com",
+                },
+                "no_data_state": "KeepLast",
+                "exec_err_state": "KeepLast",
+                "missing_series_evals_to_resolve": 5,
+                "panel_ref": {
+                    "dashboard_uid": "dashboard123",
+                    "panel_id": "5",
+                },
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -163,7 +262,111 @@ class AlertRule(pulumi.CustomResource):
                  args: Optional[AlertRuleArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AlertRule resource with the given unique name, props, and options.
+        Manages Grafana Alert Rules.
+
+        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.AlertRule` instead.
+
+        This resource is currently in alpha and is subject to change. Grafana 12.4+ users must enable the `kubernetesAlertingRules` [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/).
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        alertrule_folder = grafana.oss.Folder("alertrule_folder", title="Alert Rule Folder")
+        example = grafana.alerting.v0alpha1.AlertRule("example",
+            metadata={
+                "uid": "example-alert-rule",
+                "folder_uid": alertrule_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "notification_settings": {
+                    "simplified_routing": {
+                        "contact_point": "grafana-default-email",
+                    },
+                },
+                "title": "Example Alert Rule",
+                "paused": True,
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "datasource": {
+                                "type": "prometheus",
+                                "uid": "ds_uid",
+                            },
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                    "B": json.dumps({
+                        "model": {
+                            "conditions": [{
+                                "evaluator": {
+                                    "params": [1],
+                                    "type": "gt",
+                                },
+                                "operator": {
+                                    "type": "and",
+                                },
+                                "query": {
+                                    "params": ["C"],
+                                },
+                                "reducer": {
+                                    "params": [],
+                                    "type": "last",
+                                },
+                                "type": "query",
+                            }],
+                            "datasource": {
+                                "type": "__expr__",
+                                "uid": "__expr__",
+                            },
+                            "expression": "A",
+                            "intervalMs": 1000,
+                            "maxDataPoints": 43200,
+                            "refId": "C",
+                            "type": "threshold",
+                        },
+                        "datasource_uid": "__expr__",
+                        "query_type": "",
+                        "source": False,
+                    }),
+                },
+                "for_": "5m",
+                "labels": {
+                    "severity": "critical",
+                },
+                "annotations": {
+                    "runbook_url": "https://example.com",
+                },
+                "no_data_state": "KeepLast",
+                "exec_err_state": "KeepLast",
+                "missing_series_evals_to_resolve": 5,
+                "panel_ref": {
+                    "dashboard_uid": "dashboard123",
+                    "panel_id": "5",
+                },
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AlertRuleArgs args: The arguments to use to populate this resource's properties.
@@ -184,7 +387,6 @@ class AlertRule(pulumi.CustomResource):
                  options: pulumi.Input[Optional[Union['AlertRuleOptionsArgs', 'AlertRuleOptionsArgsDict', 'outputs.AlertRuleOptions']]] = None,
                  spec: pulumi.Input[Optional[Union['AlertRuleSpecArgs', 'AlertRuleSpecArgsDict', 'outputs.AlertRuleSpec']]] = None,
                  __props__=None):
-        pulumi.log.warn("""AlertRule is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
             raise TypeError('Expected resource options to be a ResourceOptions instance')
@@ -196,8 +398,6 @@ class AlertRule(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["options"] = options
             __props__.__dict__["spec"] = spec
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(AlertRule, __self__).__init__(
             'grafana:alerting/v0alpha1/alertRule:AlertRule',
             resource_name,

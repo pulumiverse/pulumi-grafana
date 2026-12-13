@@ -10,6 +10,79 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
+    /// <summary>
+    /// Manages Knowledge Graph Custom Model Rules through the Grafana API.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Assert.CustomModelRules("test", new()
+    ///     {
+    ///         Rules = new Grafana.Assert.Inputs.CustomModelRulesRulesArgs
+    ///         {
+    ///             Entities = new[]
+    ///             {
+    ///                 new Grafana.Assert.Inputs.CustomModelRulesRulesEntityArgs
+    ///                 {
+    ///                     DefinedBies = new[]
+    ///                     {
+    ///                         new Grafana.Assert.Inputs.CustomModelRulesRulesEntityDefinedByArgs
+    ///                         {
+    ///                             Query = "up{job!=''}",
+    ///                             Disabled = false,
+    ///                             LabelValues = 
+    ///                             {
+    ///                                 { "service", "service" },
+    ///                                 { "job", "job" },
+    ///                             },
+    ///                             Literals = 
+    ///                             {
+    ///                                 { "_source", "up_query" },
+    ///                             },
+    ///                         },
+    ///                         new Grafana.Assert.Inputs.CustomModelRulesRulesEntityDefinedByArgs
+    ///                         {
+    ///                             Query = "up{job='disabled'}",
+    ///                             Disabled = true,
+    ///                         },
+    ///                     },
+    ///                     Type = "Service",
+    ///                     Name = "workload | service | job",
+    ///                     Scope = 
+    ///                     {
+    ///                         { "namespace", "namespace" },
+    ///                         { "env", "asserts_env" },
+    ///                         { "site", "asserts_site" },
+    ///                     },
+    ///                     Lookup = 
+    ///                     {
+    ///                         { "workload", "workload | deployment | statefulset | daemonset | replicaset" },
+    ///                         { "service", "service" },
+    ///                         { "job", "job" },
+    ///                         { "proxy_job", "job" },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "test-anything",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_asserts_custom_model_rules.name "{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assert/customModelRules:CustomModelRules")]
     public partial class CustomModelRules : global::Pulumi.CustomResource
     {

@@ -18,9 +18,9 @@ type DataSourcePermissionPermission struct {
 	BuiltInRole *string `pulumi:"builtInRole"`
 	// Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
 	Permission string `pulumi:"permission"`
-	// ID of the team to manage permissions for.
+	// ID of the team to manage permissions for. Defaults to `0`.
 	TeamId *string `pulumi:"teamId"`
-	// ID of the user or service account to manage permissions for.
+	// ID of the user or service account to manage permissions for. Defaults to `0`.
 	UserId *string `pulumi:"userId"`
 }
 
@@ -40,9 +40,9 @@ type DataSourcePermissionPermissionArgs struct {
 	BuiltInRole pulumi.StringPtrInput `pulumi:"builtInRole"`
 	// Permission to associate with item. Options: `Query`, `Edit` or `Admin` (`Admin` can only be used with Grafana v10.3.0+).
 	Permission pulumi.StringInput `pulumi:"permission"`
-	// ID of the team to manage permissions for.
+	// ID of the team to manage permissions for. Defaults to `0`.
 	TeamId pulumi.StringPtrInput `pulumi:"teamId"`
-	// ID of the user or service account to manage permissions for.
+	// ID of the user or service account to manage permissions for. Defaults to `0`.
 	UserId pulumi.StringPtrInput `pulumi:"userId"`
 }
 
@@ -107,12 +107,12 @@ func (o DataSourcePermissionPermissionOutput) Permission() pulumi.StringOutput {
 	return o.ApplyT(func(v DataSourcePermissionPermission) string { return v.Permission }).(pulumi.StringOutput)
 }
 
-// ID of the team to manage permissions for.
+// ID of the team to manage permissions for. Defaults to `0`.
 func (o DataSourcePermissionPermissionOutput) TeamId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataSourcePermissionPermission) *string { return v.TeamId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the user or service account to manage permissions for.
+// ID of the user or service account to manage permissions for. Defaults to `0`.
 func (o DataSourcePermissionPermissionOutput) UserId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DataSourcePermissionPermission) *string { return v.UserId }).(pulumi.StringPtrOutput)
 }
@@ -666,7 +666,7 @@ func (o ReportSchedulePtrOutput) WorkdaysOnly() pulumi.BoolPtrOutput {
 type RolePermission struct {
 	// Specific action users granted with the role will be allowed to perform (for example: `users:read`)
 	Action string `pulumi:"action"`
-	// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+	// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
 	Scope *string `pulumi:"scope"`
 }
 
@@ -684,7 +684,7 @@ type RolePermissionInput interface {
 type RolePermissionArgs struct {
 	// Specific action users granted with the role will be allowed to perform (for example: `users:read`)
 	Action pulumi.StringInput `pulumi:"action"`
-	// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+	// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to ``.
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 }
 
@@ -744,7 +744,7 @@ func (o RolePermissionOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v RolePermission) string { return v.Action }).(pulumi.StringOutput)
 }
 
-// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`)
+// Scope to restrict the action to a set of resources (for example: `users:*` or `roles:customrole1`) Defaults to “.
 func (o RolePermissionOutput) Scope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RolePermission) *string { return v.Scope }).(pulumi.StringPtrOutput)
 }

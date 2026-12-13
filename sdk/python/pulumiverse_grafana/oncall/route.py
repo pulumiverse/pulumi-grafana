@@ -37,7 +37,7 @@ class RouteArgs:
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
         :param pulumi.Input[_builtins.str] escalation_chain_id: The ID of the escalation chain. Omit or set to null for a route with no escalation chain.
         :param pulumi.Input['RouteMsteamsArgs'] msteams: MS teams-specific settings for a route.
-        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex
+        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
         :param pulumi.Input['RouteSlackArgs'] slack: Slack-specific settings for a route.
         :param pulumi.Input['RouteTelegramArgs'] telegram: Telegram-specific settings for a route.
         """
@@ -119,7 +119,7 @@ class RouteArgs:
     @pulumi.getter(name="routingType")
     def routing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of route. Can be jinja2, regex
+        The type of route. Can be jinja2, regex Defaults to `regex`.
         """
         return pulumi.get(self, "routing_type")
 
@@ -171,7 +171,7 @@ class _RouteState:
         :param pulumi.Input['RouteMsteamsArgs'] msteams: MS teams-specific settings for a route.
         :param pulumi.Input[_builtins.int] position: The position of the route (starts from 0).
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
-        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex
+        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
         :param pulumi.Input['RouteSlackArgs'] slack: Slack-specific settings for a route.
         :param pulumi.Input['RouteTelegramArgs'] telegram: Telegram-specific settings for a route.
         """
@@ -256,7 +256,7 @@ class _RouteState:
     @pulumi.getter(name="routingType")
     def routing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of route. Can be jinja2, regex
+        The type of route. Can be jinja2, regex Defaults to `regex`.
         """
         return pulumi.get(self, "routing_type")
 
@@ -305,7 +305,46 @@ class Route(pulumi.CustomResource):
                  telegram: pulumi.Input[Optional[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']]] = None,
                  __props__=None):
         """
-        Create a Route resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
+        default = grafana.oncall.EscalationChain("default", name="default")
+        example_integration = grafana.oncall.Integration("example_integration",
+            default_route={},
+            name="Grafana Integration",
+            type="grafana")
+        example_route = grafana.oncall.Route("example_route",
+            slack={
+                "channel_id": example_slack_channel.slack_id,
+                "enabled": True,
+            },
+            telegram={
+                "id": "ONCALLTELEGRAMID",
+                "enabled": True,
+            },
+            msteams={
+                "id": "ONCALLMSTEAMSID",
+                "enabled": False,
+            },
+            integration_id=example_integration.id,
+            escalation_chain_id=default.id,
+            routing_regex="us-(east|west)",
+            position=0)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_route.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -314,7 +353,7 @@ class Route(pulumi.CustomResource):
         :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']] msteams: MS teams-specific settings for a route.
         :param pulumi.Input[_builtins.int] position: The position of the route (starts from 0).
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
-        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex
+        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
         :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']] slack: Slack-specific settings for a route.
         :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']] telegram: Telegram-specific settings for a route.
         """
@@ -325,7 +364,46 @@ class Route(pulumi.CustomResource):
                  args: RouteArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Route resource with the given unique name, props, and options.
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/routes/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_slack_channel = grafana.oncall.get_slack_channel(name="example_slack_channel")
+        default = grafana.oncall.EscalationChain("default", name="default")
+        example_integration = grafana.oncall.Integration("example_integration",
+            default_route={},
+            name="Grafana Integration",
+            type="grafana")
+        example_route = grafana.oncall.Route("example_route",
+            slack={
+                "channel_id": example_slack_channel.slack_id,
+                "enabled": True,
+            },
+            telegram={
+                "id": "ONCALLTELEGRAMID",
+                "enabled": True,
+            },
+            msteams={
+                "id": "ONCALLMSTEAMSID",
+                "enabled": False,
+            },
+            integration_id=example_integration.id,
+            escalation_chain_id=default.id,
+            routing_regex="us-(east|west)",
+            position=0)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_route.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RouteArgs args: The arguments to use to populate this resource's properties.
@@ -403,7 +481,7 @@ class Route(pulumi.CustomResource):
         :param pulumi.Input[Union['RouteMsteamsArgs', 'RouteMsteamsArgsDict', 'outputs.RouteMsteams']] msteams: MS teams-specific settings for a route.
         :param pulumi.Input[_builtins.int] position: The position of the route (starts from 0).
         :param pulumi.Input[_builtins.str] routing_regex: Python Regex query. Route is chosen for an alert if there is a match inside the alert payload.
-        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex
+        :param pulumi.Input[_builtins.str] routing_type: The type of route. Can be jinja2, regex Defaults to `regex`.
         :param pulumi.Input[Union['RouteSlackArgs', 'RouteSlackArgsDict', 'outputs.RouteSlack']] slack: Slack-specific settings for a route.
         :param pulumi.Input[Union['RouteTelegramArgs', 'RouteTelegramArgsDict', 'outputs.RouteTelegram']] telegram: Telegram-specific settings for a route.
         """
@@ -487,7 +565,7 @@ class Route(pulumi.CustomResource):
     @pulumi.getter(name="routingType")
     def routing_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of route. Can be jinja2, regex
+        The type of route. Can be jinja2, regex Defaults to `regex`.
         """
         return pulumi.get(self, "routing_type")
 

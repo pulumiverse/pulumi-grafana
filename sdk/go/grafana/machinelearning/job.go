@@ -12,6 +12,310 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// A job defines the queries and model parameters for a machine learning task.
+//
+// See [the Grafana Cloud docs](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/config/) for more information
+// on available hyperparameters for use in the `hyperParams` field.
+//
+// ## Example Usage
+//
+// ### Basic Forecast
+//
+// This forecast uses a Prometheus datasource, where the source query is defined in the `expr` field of the `queryParams` attribute.
+//
+// Other datasources are supported, but the structure `queryParams` may differ.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"httpMethod":        "POST",
+//				"prometheusType":    "Mimir",
+//				"prometheusVersion": "2.4.0",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"basicAuthPassword": "password",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
+//				Type:                  pulumi.String("prometheus"),
+//				Name:                  pulumi.String("prometheus-ds-test"),
+//				Uid:                   pulumi.String("prom-ds-test-uid"),
+//				Url:                   pulumi.String("https://my-instance.com"),
+//				BasicAuthEnabled:      pulumi.Bool(true),
+//				BasicAuthUsername:     pulumi.String("username"),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = machinelearning.NewJob(ctx, "test_job", &machinelearning.JobArgs{
+//				Name:           pulumi.String("Test Job"),
+//				Metric:         pulumi.String("tf_test_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  foo.Uid,
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Tuned Forecast
+//
+// This forecast has tuned hyperparameters to improve the accuracy of the model.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"httpMethod":        "POST",
+//				"prometheusType":    "Mimir",
+//				"prometheusVersion": "2.4.0",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"basicAuthPassword": "password",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
+//				Type:                  pulumi.String("prometheus"),
+//				Name:                  pulumi.String("prometheus-ds-test"),
+//				Uid:                   pulumi.String("prom-ds-test-uid"),
+//				Url:                   pulumi.String("https://my-instance.com"),
+//				BasicAuthEnabled:      pulumi.Bool(true),
+//				BasicAuthUsername:     pulumi.String("username"),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = machinelearning.NewJob(ctx, "test_job", &machinelearning.JobArgs{
+//				Name:           pulumi.String("Test Job"),
+//				Metric:         pulumi.String("tf_test_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  foo.Uid,
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//				HyperParams: pulumi.StringMap{
+//					"daily_seasonality":  pulumi.String("15"),
+//					"weekly_seasonality": pulumi.String("10"),
+//				},
+//				CustomLabels: pulumi.StringMap{
+//					"example_label": pulumi.String("example_value"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Rescaled Forecast
+//
+// This forecast has had the data transformed using a power transformation in order to avoid negative lower predictions.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"httpMethod":        "POST",
+//				"prometheusType":    "Mimir",
+//				"prometheusVersion": "2.4.0",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"basicAuthPassword": "password",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
+//				Type:                  pulumi.String("prometheus"),
+//				Name:                  pulumi.String("prometheus-ds-test"),
+//				Uid:                   pulumi.String("prom-ds-test-uid"),
+//				Url:                   pulumi.String("https://my-instance.com"),
+//				BasicAuthEnabled:      pulumi.Bool(true),
+//				BasicAuthUsername:     pulumi.String("username"),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = machinelearning.NewJob(ctx, "test_job", &machinelearning.JobArgs{
+//				Name:           pulumi.String("Test Job"),
+//				Metric:         pulumi.String("tf_test_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  foo.Uid,
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//				HyperParams: pulumi.StringMap{
+//					"transformation_id": pulumi.String("power"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Forecast with Holidays
+//
+// This forecast has holidays which will be taken into account when training the model.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"httpMethod":        "POST",
+//				"prometheusType":    "Mimir",
+//				"prometheusVersion": "2.4.0",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"basicAuthPassword": "password",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
+//				Type:                  pulumi.String("prometheus"),
+//				Name:                  pulumi.String("prometheus-ds-test"),
+//				Uid:                   pulumi.String("prom-ds-test-uid"),
+//				Url:                   pulumi.String("https://my-instance.com"),
+//				BasicAuthEnabled:      pulumi.Bool(true),
+//				BasicAuthUsername:     pulumi.String("username"),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testHoliday, err := machinelearning.NewHoliday(ctx, "test_holiday", &machinelearning.HolidayArgs{
+//				CustomPeriods: machinelearning.HolidayCustomPeriodArray{
+//					&machinelearning.HolidayCustomPeriodArgs{
+//						Name:      pulumi.String("First of January"),
+//						StartTime: pulumi.String("2023-01-01T00:00:00Z"),
+//						EndTime:   pulumi.String("2023-01-02T00:00:00Z"),
+//					},
+//				},
+//				Name: pulumi.String("Test Holiday"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = machinelearning.NewJob(ctx, "test_job", &machinelearning.JobArgs{
+//				Name:           pulumi.String("Test Job"),
+//				Metric:         pulumi.String("tf_test_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  foo.Uid,
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//				Holidays: pulumi.StringArray{
+//					testHoliday.ID(),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_machine_learning_job.name "{{ id }}"
+// ```
 type Job struct {
 	pulumi.CustomResourceState
 

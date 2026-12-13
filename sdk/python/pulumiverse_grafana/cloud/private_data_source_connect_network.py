@@ -220,7 +220,41 @@ class PrivateDataSourceConnectNetwork(pulumi.CustomResource):
                  stack_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a PrivateDataSourceConnectNetwork resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
+
+        Required access policy scopes:
+
+        * accesspolicies:read
+        * accesspolicies:write
+        * accesspolicies:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        current = grafana.cloud.get_stack(slug="<your slug>")
+        test = grafana.cloud.PrivateDataSourceConnectNetwork("test",
+            region="prod-us-east-0",
+            name="my-pdc",
+            display_name="My PDC",
+            stack_identifier=current.id)
+        test_private_data_source_connect_network_token = grafana.cloud.PrivateDataSourceConnectNetworkToken("test",
+            pdc_network_id=test.pdc_network_id,
+            region=test.region,
+            name="my-pdc-token",
+            display_name="My PDC Token")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_private_data_source_connect_network.name "{{ region }}:{{ policyId }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -236,7 +270,41 @@ class PrivateDataSourceConnectNetwork(pulumi.CustomResource):
                  args: PrivateDataSourceConnectNetworkArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a PrivateDataSourceConnectNetwork resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
+
+        Required access policy scopes:
+
+        * accesspolicies:read
+        * accesspolicies:write
+        * accesspolicies:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        current = grafana.cloud.get_stack(slug="<your slug>")
+        test = grafana.cloud.PrivateDataSourceConnectNetwork("test",
+            region="prod-us-east-0",
+            name="my-pdc",
+            display_name="My PDC",
+            stack_identifier=current.id)
+        test_private_data_source_connect_network_token = grafana.cloud.PrivateDataSourceConnectNetworkToken("test",
+            pdc_network_id=test.pdc_network_id,
+            region=test.region,
+            name="my-pdc-token",
+            display_name="My PDC Token")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_private_data_source_connect_network.name "{{ region }}:{{ policyId }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PrivateDataSourceConnectNetworkArgs args: The arguments to use to populate this resource's properties.

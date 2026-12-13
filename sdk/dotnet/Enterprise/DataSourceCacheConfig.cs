@@ -10,6 +10,49 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise
 {
+    /// <summary>
+    /// Manages cache configuration for a data source (Grafana Enterprise).
+    /// 
+    /// Use this resource to enable or disable caching for a particular data source. You can also tune the TTL settings for the cache behaviour, or choose to use defaults.
+    /// 
+    /// Deleting this resource will cause the cache to be disabled for the target data source.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var loki = new Grafana.Oss.DataSource("loki", new()
+    ///     {
+    ///         Type = "loki",
+    ///         Name = "loki",
+    ///         Url = "http://localhost:3100",
+    ///     });
+    /// 
+    ///     var lokiCache = new Grafana.Enterprise.DataSourceCacheConfig("loki_cache", new()
+    ///     {
+    ///         DatasourceUid = loki.Uid,
+    ///         Enabled = true,
+    ///         UseDefaultTtl = false,
+    ///         TtlQueriesMs = 60000,
+    ///         TtlResourcesMs = 300000,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_data_source_cache_config.name "{{ datasource_uid }}"
+    /// terraform import grafana_data_source_cache_config.name "{{ orgID }}:{{ datasource_uid }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:enterprise/dataSourceCacheConfig:DataSourceCacheConfig")]
     public partial class DataSourceCacheConfig : global::Pulumi.CustomResource
     {
@@ -32,19 +75,19 @@ namespace Pulumiverse.Grafana.Enterprise
         public Output<string?> OrgId { get; private set; } = null!;
 
         /// <summary>
-        /// TTL for query caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Output("ttlQueriesMs")]
         public Output<int?> TtlQueriesMs { get; private set; } = null!;
 
         /// <summary>
-        /// TTL for resource caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Output("ttlResourcesMs")]
         public Output<int?> TtlResourcesMs { get; private set; } = null!;
 
         /// <summary>
-        /// If true, use Grafana's default TTLs instead of custom values.
+        /// If true, use Grafana's default TTLs instead of custom values. Defaults to `True`.
         /// </summary>
         [Output("useDefaultTtl")]
         public Output<bool?> UseDefaultTtl { get; private set; } = null!;
@@ -115,19 +158,19 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? OrgId { get; set; }
 
         /// <summary>
-        /// TTL for query caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Input("ttlQueriesMs")]
         public Input<int>? TtlQueriesMs { get; set; }
 
         /// <summary>
-        /// TTL for resource caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Input("ttlResourcesMs")]
         public Input<int>? TtlResourcesMs { get; set; }
 
         /// <summary>
-        /// If true, use Grafana's default TTLs instead of custom values.
+        /// If true, use Grafana's default TTLs instead of custom values. Defaults to `True`.
         /// </summary>
         [Input("useDefaultTtl")]
         public Input<bool>? UseDefaultTtl { get; set; }
@@ -159,19 +202,19 @@ namespace Pulumiverse.Grafana.Enterprise
         public Input<string>? OrgId { get; set; }
 
         /// <summary>
-        /// TTL for query caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for query caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Input("ttlQueriesMs")]
         public Input<int>? TtlQueriesMs { get; set; }
 
         /// <summary>
-        /// TTL for resource caching, in milliseconds. Ignored if UseDefaultTtl is true.
+        /// TTL for resource caching, in milliseconds. Ignored if use*default*ttl is true.
         /// </summary>
         [Input("ttlResourcesMs")]
         public Input<int>? TtlResourcesMs { get; set; }
 
         /// <summary>
-        /// If true, use Grafana's default TTLs instead of custom values.
+        /// If true, use Grafana's default TTLs instead of custom values. Defaults to `True`.
         /// </summary>
         [Input("useDefaultTtl")]
         public Input<bool>? UseDefaultTtl { get; set; }

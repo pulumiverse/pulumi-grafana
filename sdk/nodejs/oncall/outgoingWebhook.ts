@@ -4,6 +4,41 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const myTeam = grafana.oss.getTeam({
+ *     name: "my team",
+ * });
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
+ *     name: myTeam.name,
+ * }));
+ * const test_acc_outgoingWebhook = new grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook", {
+ *     name: "my outgoing webhook",
+ *     url: "https://example.com/",
+ *     teamId: myTeamGetTeam.then(myTeamGetTeam => myTeamGetTeam.id),
+ * });
+ * const test_acc_outgoingWebhook_incident = new grafana.oncall.OutgoingWebhook("test-acc-outgoing_webhook-incident", {
+ *     name: "my outgoing incident webhook",
+ *     preset: "incident_webhook",
+ *     httpMethod: "POST",
+ *     url: "https://example.com/",
+ *     triggerType: "incident declared",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_oncall_outgoing_webhook.name "{{ id }}"
+ * ```
+ */
 export class OutgoingWebhook extends pulumi.CustomResource {
     /**
      * Get an existing OutgoingWebhook resource's state with the given name, ID, and optional extra
@@ -60,7 +95,7 @@ export class OutgoingWebhook extends pulumi.CustomResource {
      */
     declare public readonly headers: pulumi.Output<string | undefined>;
     /**
-     * The HTTP method used in the request made by the outgoing webhook.
+     * The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
      */
     declare public readonly httpMethod: pulumi.Output<string | undefined>;
     /**
@@ -68,7 +103,7 @@ export class OutgoingWebhook extends pulumi.CustomResource {
      */
     declare public readonly integrationFilters: pulumi.Output<string[] | undefined>;
     /**
-     * Controls whether the outgoing webhook will trigger or is ignored.
+     * Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
      */
     declare public readonly isWebhookEnabled: pulumi.Output<boolean | undefined>;
     /**
@@ -92,7 +127,7 @@ export class OutgoingWebhook extends pulumi.CustomResource {
      */
     declare public readonly triggerTemplate: pulumi.Output<string | undefined>;
     /**
-     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
      */
     declare public readonly triggerType: pulumi.Output<string | undefined>;
     /**
@@ -178,7 +213,7 @@ export interface OutgoingWebhookState {
      */
     headers?: pulumi.Input<string | undefined>;
     /**
-     * The HTTP method used in the request made by the outgoing webhook.
+     * The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
      */
     httpMethod?: pulumi.Input<string | undefined>;
     /**
@@ -186,7 +221,7 @@ export interface OutgoingWebhookState {
      */
     integrationFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Controls whether the outgoing webhook will trigger or is ignored.
+     * Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
      */
     isWebhookEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -210,7 +245,7 @@ export interface OutgoingWebhookState {
      */
     triggerTemplate?: pulumi.Input<string | undefined>;
     /**
-     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
      */
     triggerType?: pulumi.Input<string | undefined>;
     /**
@@ -244,7 +279,7 @@ export interface OutgoingWebhookArgs {
      */
     headers?: pulumi.Input<string | undefined>;
     /**
-     * The HTTP method used in the request made by the outgoing webhook.
+     * The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
      */
     httpMethod?: pulumi.Input<string | undefined>;
     /**
@@ -252,7 +287,7 @@ export interface OutgoingWebhookArgs {
      */
     integrationFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Controls whether the outgoing webhook will trigger or is ignored.
+     * Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
      */
     isWebhookEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -276,7 +311,7 @@ export interface OutgoingWebhookArgs {
      */
     triggerTemplate?: pulumi.Input<string | undefined>;
     /**
-     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+     * The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
      */
     triggerType?: pulumi.Input<string | undefined>;
     /**

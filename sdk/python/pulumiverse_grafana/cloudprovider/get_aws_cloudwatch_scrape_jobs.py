@@ -42,16 +42,25 @@ class GetAwsCloudwatchScrapeJobsResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The Terraform Resource ID. This has the format "{{ stack_id }}".
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="scrapeJobs")
     def scrape_jobs(self) -> Optional[Sequence['outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']]:
+        """
+        A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+        """
         return pulumi.get(self, "scrape_jobs")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
+        """
+        The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "stack_id")
 
 
@@ -70,7 +79,26 @@ def get_aws_cloudwatch_scrape_jobs(scrape_jobs: Optional[Sequence[Union['GetAwsC
                                    stack_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsCloudwatchScrapeJobsResult:
     """
-    Use this data source to access information about an existing resource.
+    This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
+
+    Refer to Configure authentication for the Grafana Provider
+    for information on authentication and required access policy scopes.
+
+    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.cloud.get_stack(slug="gcloudstacktest")
+    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudprovider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
+    ```
+
+
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['scrapeJobs'] = scrape_jobs
@@ -86,7 +114,26 @@ def get_aws_cloudwatch_scrape_jobs_output(scrape_jobs: pulumi.Input[Optional[Opt
                                           stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsCloudwatchScrapeJobsResult]:
     """
-    Use this data source to access information about an existing resource.
+    This data source allows you to look up all existing Grafana Cloud AWS CloudWatch Scrape Job resources in your stack.
+
+    Refer to Configure authentication for the Grafana Provider
+    for information on authentication and required access policy scopes.
+
+    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.cloud.get_stack(slug="gcloudstacktest")
+    test_get_aws_cloudwatch_scrape_jobs = grafana.cloudprovider.get_aws_cloudwatch_scrape_jobs(stack_id=test.id)
+    ```
+
+
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobsScrapeJobArgs', 'GetAwsCloudwatchScrapeJobsScrapeJobArgsDict', 'outputs.GetAwsCloudwatchScrapeJobsScrapeJobResult']] scrape_jobs: A list of AWS CloudWatch Scrape Job objects associated with the given StackID.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['scrapeJobs'] = scrape_jobs

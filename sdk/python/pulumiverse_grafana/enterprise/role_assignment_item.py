@@ -206,7 +206,49 @@ class RoleAssignmentItem(pulumi.CustomResource):
                  user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a RoleAssignmentItem resource with the given unique name, props, and options.
+        Manages a single assignment for a role. Conflicts with the "enterprise.RoleAssignment" resource which manages the entire set of assignments for a role.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test_role = grafana.enterprise.Role("test_role",
+            permissions=[{
+                "action": "org.users:add",
+                "scope": "users:*",
+            }],
+            name="Test Role",
+            uid="testrole",
+            version=1,
+            global_=True)
+        test_team = grafana.oss.Team("test_team", name="terraform_test_team")
+        test_user = grafana.oss.User("test_user",
+            email="terraform_user@test.com",
+            login="terraform_user@test.com",
+            password="password")
+        test_sa = grafana.oss.ServiceAccount("test_sa",
+            name="terraform_test_sa",
+            role="Viewer")
+        user = grafana.enterprise.RoleAssignmentItem("user",
+            role_uid=test_role.uid,
+            user_id=test_user.id)
+        team = grafana.enterprise.RoleAssignmentItem("team",
+            role_uid=test_role.uid,
+            team_id=test_team.id)
+        service_account = grafana.enterprise.RoleAssignmentItem("service_account",
+            role_uid=test_role.uid,
+            service_account_id=test_sa.id)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_role_assignment_item.name "{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+        terraform import grafana_role_assignment_item.name "{{ orgID }}:{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -223,7 +265,49 @@ class RoleAssignmentItem(pulumi.CustomResource):
                  args: RoleAssignmentItemArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a RoleAssignmentItem resource with the given unique name, props, and options.
+        Manages a single assignment for a role. Conflicts with the "enterprise.RoleAssignment" resource which manages the entire set of assignments for a role.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test_role = grafana.enterprise.Role("test_role",
+            permissions=[{
+                "action": "org.users:add",
+                "scope": "users:*",
+            }],
+            name="Test Role",
+            uid="testrole",
+            version=1,
+            global_=True)
+        test_team = grafana.oss.Team("test_team", name="terraform_test_team")
+        test_user = grafana.oss.User("test_user",
+            email="terraform_user@test.com",
+            login="terraform_user@test.com",
+            password="password")
+        test_sa = grafana.oss.ServiceAccount("test_sa",
+            name="terraform_test_sa",
+            role="Viewer")
+        user = grafana.enterprise.RoleAssignmentItem("user",
+            role_uid=test_role.uid,
+            user_id=test_user.id)
+        team = grafana.enterprise.RoleAssignmentItem("team",
+            role_uid=test_role.uid,
+            team_id=test_team.id)
+        service_account = grafana.enterprise.RoleAssignmentItem("service_account",
+            role_uid=test_role.uid,
+            service_account_id=test_sa.id)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_role_assignment_item.name "{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+        terraform import grafana_role_assignment_item.name "{{ orgID }}:{{ roleUID }}:{{ type (user, team or service_account) }}:{{ identifier }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RoleAssignmentItemArgs args: The arguments to use to populate this resource's properties.
@@ -261,8 +345,6 @@ class RoleAssignmentItem(pulumi.CustomResource):
             __props__.__dict__["service_account_id"] = service_account_id
             __props__.__dict__["team_id"] = team_id
             __props__.__dict__["user_id"] = user_id
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/roleAssignmentItem:RoleAssignmentItem")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(RoleAssignmentItem, __self__).__init__(
             'grafana:enterprise/roleAssignmentItem:RoleAssignmentItem',
             resource_name,

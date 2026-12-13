@@ -106,7 +106,34 @@ class TeamAccessManagement(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a TeamAccessManagement resource with the given unique name, props, and options.
+        Manages the Team Access Management setting of a Grafana OnCall team.
+
+        Destroying this resource resets the team's setting to the OnCall default (resources visible to all users).
+
+        * [Official documentation](https://grafana.com/docs/oncall/latest/set-up/manage-access/teams/)
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/teams/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_team = grafana.oss.Team("example", name="Example team")
+        example = grafana.oncall.get_team_output(name=example_team.name)
+        # Restrict the team's OnCall resources to team members and admins
+        example_team_access_management = grafana.oncall.TeamAccessManagement("example",
+            team_id=example.id,
+            is_sharing_resources_to_all=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_team_access_management.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +147,34 @@ class TeamAccessManagement(pulumi.CustomResource):
                  args: TeamAccessManagementArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a TeamAccessManagement resource with the given unique name, props, and options.
+        Manages the Team Access Management setting of a Grafana OnCall team.
+
+        Destroying this resource resets the team's setting to the OnCall default (resources visible to all users).
+
+        * [Official documentation](https://grafana.com/docs/oncall/latest/set-up/manage-access/teams/)
+        * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/teams/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_team = grafana.oss.Team("example", name="Example team")
+        example = grafana.oncall.get_team_output(name=example_team.name)
+        # Restrict the team's OnCall resources to team members and admins
+        example_team_access_management = grafana.oncall.TeamAccessManagement("example",
+            team_id=example.id,
+            is_sharing_resources_to_all=False)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_team_access_management.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param TeamAccessManagementArgs args: The arguments to use to populate this resource's properties.

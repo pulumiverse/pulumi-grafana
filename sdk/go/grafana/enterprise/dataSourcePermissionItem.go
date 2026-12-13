@@ -12,6 +12,116 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a single permission item for a datasource. Conflicts with the "enterprise.DataSourcePermission" resource which manages the entire set of permissions for a datasource.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/enterprise"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			team, err := oss.NewTeam(ctx, "team", &oss.TeamArgs{
+//				Name: pulumi.String("Team Name"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"defaultRegion": "us-east-1",
+//				"authType":      "keys",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]string{
+//				"accessKey": "123",
+//				"secretKey": "456",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			foo, err := oss.NewDataSource(ctx, "foo", &oss.DataSourceArgs{
+//				Type:                  pulumi.String("cloudwatch"),
+//				Name:                  pulumi.String("cw-example"),
+//				JsonDataEncoded:       pulumi.String(json0),
+//				SecureJsonDataEncoded: pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			user, err := oss.NewUser(ctx, "user", &oss.UserArgs{
+//				Name:     pulumi.String("test-ds-permissions"),
+//				Email:    pulumi.String("test-ds-permissions@example.com"),
+//				Login:    pulumi.String("test-ds-permissions"),
+//				Password: pulumi.String("hunter2"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			sa, err := oss.NewServiceAccount(ctx, "sa", &oss.ServiceAccountArgs{
+//				Name: pulumi.String("test-ds-permissions"),
+//				Role: pulumi.String("Viewer"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewDataSourcePermissionItem(ctx, "team", &enterprise.DataSourcePermissionItemArgs{
+//				DatasourceUid: foo.Uid,
+//				Team:          team.ID(),
+//				Permission:    pulumi.String("Edit"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewDataSourcePermissionItem(ctx, "user", &enterprise.DataSourcePermissionItemArgs{
+//				DatasourceUid: foo.Uid,
+//				User:          user.ID(),
+//				Permission:    pulumi.String("Edit"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewDataSourcePermissionItem(ctx, "role", &enterprise.DataSourcePermissionItemArgs{
+//				DatasourceUid: foo.Uid,
+//				Role:          pulumi.String("Viewer"),
+//				Permission:    pulumi.String("Query"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewDataSourcePermissionItem(ctx, "service_account", &enterprise.DataSourcePermissionItemArgs{
+//				DatasourceUid: foo.Uid,
+//				User:          sa.ID(),
+//				Permission:    pulumi.String("Query"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_data_source_permission_item.name "{{ datasourceUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// terraform import grafana_data_source_permission_item.name "{{ orgID }}:{{ datasourceUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// ```
 type DataSourcePermissionItem struct {
 	pulumi.CustomResourceState
 
@@ -44,12 +154,6 @@ func NewDataSourcePermissionItem(ctx *pulumi.Context,
 	if args.Permission == nil {
 		return nil, errors.New("invalid value for required argument 'Permission'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/dataSourcePermissionItem:DataSourcePermissionItem"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DataSourcePermissionItem
 	err := ctx.RegisterResource("grafana:enterprise/dataSourcePermissionItem:DataSourcePermissionItem", name, args, &resource, opts...)

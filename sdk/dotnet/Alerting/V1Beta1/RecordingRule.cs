@@ -10,6 +10,79 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting.V1Beta1
 {
+    /// <summary>
+    /// Manages Grafana Recording Rules.
+    /// 
+    /// This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var recordingruleFolder = new Grafana.Oss.Folder("recordingrule_folder", new()
+    ///     {
+    ///         Title = "Recording Rule Folder",
+    ///     });
+    /// 
+    ///     var example = new Grafana.Alerting.V1Beta1.RecordingRule("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Alerting.V1Beta1.Inputs.RecordingRuleMetadataArgs
+    ///         {
+    ///             Uid = "example-recording-rule",
+    ///             FolderUid = recordingruleFolder.Uid,
+    ///         },
+    ///         Spec = new Grafana.Alerting.V1Beta1.Inputs.RecordingRuleSpecArgs
+    ///         {
+    ///             Trigger = new Grafana.Alerting.V1Beta1.Inputs.RecordingRuleSpecTriggerArgs
+    ///             {
+    ///                 Interval = "1m",
+    ///             },
+    ///             Title = "Example Recording Rule",
+    ///             Paused = true,
+    ///             Expressions = 
+    ///             {
+    ///                 { "A", new Grafana.Alerting.V1Beta1.Inputs.RecordingRuleSpecExpressionsArgs
+    ///                 {
+    ///                     Model = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["editorMode"] = "code",
+    ///                         ["expr"] = "count(up{})",
+    ///                         ["instant"] = true,
+    ///                         ["intervalMs"] = 1000,
+    ///                         ["legendFormat"] = "__auto",
+    ///                         ["maxDataPoints"] = 43200,
+    ///                         ["range"] = false,
+    ///                         ["refId"] = "A",
+    ///                     }),
+    ///                     DatasourceUid = "ds_uid",
+    ///                     RelativeTimeRange = new Grafana.Alerting.V1Beta1.Inputs.RecordingRuleSpecExpressionsRelativeTimeRangeArgs
+    ///                     {
+    ///                         From = "600s",
+    ///                         To = "0s",
+    ///                     },
+    ///                     QueryType = "",
+    ///                     Source = true,
+    ///                 } },
+    ///             },
+    ///             TargetDatasourceUid = "target_ds_uid",
+    ///             Metric = "tf-metric",
+    ///             Labels = 
+    ///             {
+    ///                 { "foo", "bar" },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/v1beta1/recordingRule:RecordingRule")]
     public partial class RecordingRule : global::Pulumi.CustomResource
     {
@@ -55,10 +128,6 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:alerting/v0alpha1/recordingRule:RecordingRule" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

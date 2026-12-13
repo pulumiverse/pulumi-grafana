@@ -8,6 +8,28 @@ declare var exports: any;
 const __config = new pulumi.Config("grafana");
 
 /**
+ * A Grafana Adaptive Traces basic auth in the `traces_user_id:token` format. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_AUTH` environment variable.
+ */
+export declare const adaptiveTracesAuth: string | undefined;
+Object.defineProperty(exports, "adaptiveTracesAuth", {
+    get() {
+        return __config.get("adaptiveTracesAuth");
+    },
+    enumerable: true,
+});
+
+/**
+ * The base URL of the stack's Grafana Cloud Traces instance, which is the stack's `tracesUrl`. Leave out the `/tempo` that the Grafana Cloud Portal shows at the end of this URL. May alternatively be set via the `GRAFANA_ADAPTIVE_TRACES_URL` environment variable.
+ */
+export declare const adaptiveTracesUrl: string | undefined;
+Object.defineProperty(exports, "adaptiveTracesUrl", {
+    get() {
+        return __config.get("adaptiveTracesUrl");
+    },
+    enumerable: true,
+});
+
+/**
  * API token, basic auth in the `username:password` format or `anonymous` (string literal). May alternatively be set via the `GRAFANA_AUTH` environment variable.
  */
 export declare const auth: string | undefined;

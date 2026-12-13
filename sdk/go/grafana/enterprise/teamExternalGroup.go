@@ -12,6 +12,51 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Equivalent to the the `teamSync` attribute of the `oss.Team` resource. Use one or the other to configure a team's external groups syncing config.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/enterprise"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			myTeam, err := oss.NewTeam(ctx, "my_team", &oss.TeamArgs{
+//				Name: pulumi.String("My Team"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewTeamExternalGroup(ctx, "test-team-group", &enterprise.TeamExternalGroupArgs{
+//				TeamId: myTeam.ID(),
+//				Groups: pulumi.StringArray{
+//					pulumi.String("test-group-1"),
+//					pulumi.String("test-group-2"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_team_external_group.name "{{ teamID }}"
+// terraform import grafana_team_external_group.name "{{ orgID }}:{{ teamID }}"
+// ```
 type TeamExternalGroup struct {
 	pulumi.CustomResourceState
 
@@ -34,12 +79,6 @@ func NewTeamExternalGroup(ctx *pulumi.Context,
 	if args.TeamId == nil {
 		return nil, errors.New("invalid value for required argument 'TeamId'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/teamExternalGroup:TeamExternalGroup"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource TeamExternalGroup
 	err := ctx.RegisterResource("grafana:enterprise/teamExternalGroup:TeamExternalGroup", name, args, &resource, opts...)

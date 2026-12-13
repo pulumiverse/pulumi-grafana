@@ -10,6 +10,46 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Apps.V0Alpha1
 {
+    /// <summary>
+    /// Manages Grafana playlists using the new Grafana APIs.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Apps.V0Alpha1.Playlist("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.PlaylistMetadataArgs
+    ///         {
+    ///             Uid = "example-playlist",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.PlaylistSpecArgs
+    ///         {
+    ///             Title = "Example Playlist",
+    ///             Interval = "5m",
+    ///             Items = new[]
+    ///             {
+    ///                 new Grafana.Apps.V0Alpha1.Inputs.PlaylistSpecItemArgs
+    ///                 {
+    ///                     Type = "dashboard_by_uid",
+    ///                     Value = "example-dashboard",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:apps/v0alpha1/playlist:Playlist")]
     public partial class Playlist : global::Pulumi.CustomResource
     {
@@ -55,10 +95,6 @@ namespace Pulumiverse.Grafana.Apps.V0Alpha1
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
