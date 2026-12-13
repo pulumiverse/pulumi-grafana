@@ -209,7 +209,56 @@ class Holiday(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Holiday resource with the given unique name, props, and options.
+        A holiday describes time periods where a time series is expected to behave differently to normal.
+
+        To use a holiday in a job, use its id in the `holidays` attribute of a `machineLearning.Job`:
+
+        ### iCal Holiday
+
+        This holiday uses an iCal file to define the holidays.
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        ical = grafana.machinelearning.Holiday("ical",
+            name="My iCal holiday",
+            description="My Holiday",
+            ical_url="https://calendar.google.com/calendar/ical/en.uk%23holiday%40group.v.calendar.google.com/public/basic.ics",
+            ical_timezone="Europe/London")
+        ```
+
+        ### Custom Periods Holiday
+
+        This holiday uses custom periods to define the holidays.
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        custom_periods = grafana.machinelearning.Holiday("custom_periods",
+            custom_periods=[
+                {
+                    "name": "First of January",
+                    "start_time": "2023-01-01T00:00:00Z",
+                    "end_time": "2023-01-02T00:00:00Z",
+                },
+                {
+                    "name": "First of Feburary",
+                    "start_time": "2023-02-01T00:00:00Z",
+                    "end_time": "2023-02-02T00:00:00Z",
+                },
+            ],
+            name="My custom periods holiday",
+            description="My Holiday")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_machine_learning_holiday.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -226,7 +275,56 @@ class Holiday(pulumi.CustomResource):
                  args: Optional[HolidayArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Holiday resource with the given unique name, props, and options.
+        A holiday describes time periods where a time series is expected to behave differently to normal.
+
+        To use a holiday in a job, use its id in the `holidays` attribute of a `machineLearning.Job`:
+
+        ### iCal Holiday
+
+        This holiday uses an iCal file to define the holidays.
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        ical = grafana.machinelearning.Holiday("ical",
+            name="My iCal holiday",
+            description="My Holiday",
+            ical_url="https://calendar.google.com/calendar/ical/en.uk%23holiday%40group.v.calendar.google.com/public/basic.ics",
+            ical_timezone="Europe/London")
+        ```
+
+        ### Custom Periods Holiday
+
+        This holiday uses custom periods to define the holidays.
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        custom_periods = grafana.machinelearning.Holiday("custom_periods",
+            custom_periods=[
+                {
+                    "name": "First of January",
+                    "start_time": "2023-01-01T00:00:00Z",
+                    "end_time": "2023-01-02T00:00:00Z",
+                },
+                {
+                    "name": "First of Feburary",
+                    "start_time": "2023-02-01T00:00:00Z",
+                    "end_time": "2023-02-02T00:00:00Z",
+                },
+            ],
+            name="My custom periods holiday",
+            description="My Holiday")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_machine_learning_holiday.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param HolidayArgs args: The arguments to use to populate this resource's properties.

@@ -11,6 +11,38 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			myTeam, err := oss.LookupTeam(ctx, &oss.LookupTeamArgs{
+//				Name: "my team",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oncall.GetTeam(ctx, &oncall.GetTeamArgs{
+//				Name: myTeam.Name,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetTeam(ctx *pulumi.Context, args *GetTeamArgs, opts ...pulumi.InvokeOption) (*GetTeamResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTeamResult
@@ -23,6 +55,7 @@ func GetTeam(ctx *pulumi.Context, args *GetTeamArgs, opts ...pulumi.InvokeOption
 
 // A collection of arguments for invoking getTeam.
 type GetTeamArgs struct {
+	// The team name.
 	Name string `pulumi:"name"`
 }
 
@@ -31,9 +64,11 @@ type GetTeamResult struct {
 	AvatarUrl string `pulumi:"avatarUrl"`
 	Email     string `pulumi:"email"`
 	// The provider-assigned unique ID for this managed resource.
-	Id                      string `pulumi:"id"`
-	IsSharingResourcesToAll bool   `pulumi:"isSharingResourcesToAll"`
-	Name                    string `pulumi:"name"`
+	Id string `pulumi:"id"`
+	// Whether the team's resources are visible to all users (true), or only to team members and admins (false).
+	IsSharingResourcesToAll bool `pulumi:"isSharingResourcesToAll"`
+	// The team name.
+	Name string `pulumi:"name"`
 }
 
 func GetTeamOutput(ctx *pulumi.Context, args GetTeamOutputArgs, opts ...pulumi.InvokeOption) GetTeamResultOutput {
@@ -43,6 +78,7 @@ func GetTeamOutput(ctx *pulumi.Context, args GetTeamOutputArgs, opts ...pulumi.I
 
 // A collection of arguments for invoking getTeam.
 type GetTeamOutputArgs struct {
+	// The team name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -78,10 +114,12 @@ func (o GetTeamResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTeamResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Whether the team's resources are visible to all users (true), or only to team members and admins (false).
 func (o GetTeamResultOutput) IsSharingResourcesToAll() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTeamResult) bool { return v.IsSharingResourcesToAll }).(pulumi.BoolOutput)
 }
 
+// The team name.
 func (o GetTeamResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTeamResult) string { return v.Name }).(pulumi.StringOutput)
 }

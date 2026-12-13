@@ -10,6 +10,36 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var test = new Grafana.Oss.OrganizationPreferences("test", new()
+    ///     {
+    ///         Theme = "light",
+    ///         Timezone = "utc",
+    ///         WeekStart = "sunday",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_organization_preferences.name "{{ orgID }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/organizationPreferences:OrganizationPreferences")]
     public partial class OrganizationPreferences : global::Pulumi.CustomResource
     {
@@ -38,7 +68,7 @@ namespace Pulumiverse.Grafana.Oss
         public Output<string?> Timezone { get; private set; } = null!;
 
         /// <summary>
-        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default.
+        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default. Defaults to ``.
         /// </summary>
         [Output("weekStart")]
         public Output<string?> WeekStart { get; private set; } = null!;
@@ -67,10 +97,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/organizationPreferences:OrganizationPreferences" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -119,7 +145,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default.
+        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default. Defaults to ``.
         /// </summary>
         [Input("weekStart")]
         public Input<string>? WeekStart { get; set; }
@@ -157,7 +183,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default.
+        /// The Organization week start day. Available values are `Sunday`, `Monday`, `Saturday`, or an empty string for the default. Defaults to ``.
         /// </summary>
         [Input("weekStart")]
         public Input<string>? WeekStart { get; set; }

@@ -4,6 +4,56 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages LBAC rules for a data source.
+ *
+ * > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
+ *
+ * This resource requires Grafana >=11.5.0.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const team = new grafana.oss.Team("team", {name: "Team Name"});
+ * const test = new grafana.oss.DataSource("test", {
+ *     type: "loki",
+ *     name: "loki-from-terraform",
+ *     url: "https://mylokiurl.net",
+ *     basicAuthEnabled: true,
+ *     basicAuthUsername: "username",
+ *     jsonDataEncoded: JSON.stringify({
+ *         authType: "default",
+ *         basicAuthPassword: "password",
+ *     }),
+ * });
+ * const testRule = new grafana.enterprise.DataSourceConfigLbacRules("test_rule", {
+ *     datasourceUid: test.uid,
+ *     rules: pulumi.jsonStringify(team.teamUid.apply(teamUid => {
+ *         [teamUid]: [
+ *             "{ cluster = \"dev-us-central-0\", namespace = \"hosted-grafana\" }",
+ *             "{ foo = \"qux\" }",
+ *         ],
+ *     })),
+ * }, {
+ *     dependsOn: [
+ *         team,
+ *         test,
+ *     ],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_data_source_config_lbac_rules.name "{{ datasource_uid }}"
+ * ```
+ */
 export class DataSourceConfigLbacRules extends pulumi.CustomResource {
     /**
      * Get an existing DataSourceConfigLbacRules resource's state with the given name, ID, and optional extra

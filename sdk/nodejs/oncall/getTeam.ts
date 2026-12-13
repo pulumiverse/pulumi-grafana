@@ -4,6 +4,21 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const myTeam = grafana.oss.getTeam({
+ *     name: "my team",
+ * });
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
+ *     name: myTeam.name,
+ * }));
+ * ```
+ */
 export function getTeam(args: GetTeamArgs, opts?: pulumi.InvokeOptions): Promise<GetTeamResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:onCall/getTeam:getTeam", {
@@ -15,6 +30,9 @@ export function getTeam(args: GetTeamArgs, opts?: pulumi.InvokeOptions): Promise
  * A collection of arguments for invoking getTeam.
  */
 export interface GetTeamArgs {
+    /**
+     * The team name.
+     */
     name: string;
 }
 
@@ -28,9 +46,30 @@ export interface GetTeamResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Whether the team's resources are visible to all users (true), or only to team members and admins (false).
+     */
     readonly isSharingResourcesToAll: boolean;
+    /**
+     * The team name.
+     */
     readonly name: string;
 }
+/**
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const myTeam = grafana.oss.getTeam({
+ *     name: "my team",
+ * });
+ * const myTeamGetTeam = myTeam.then(myTeam => grafana.oncall.getTeam({
+ *     name: myTeam.name,
+ * }));
+ * ```
+ */
 export function getTeamOutput(args: GetTeamOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTeamResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:onCall/getTeam:getTeam", {
@@ -42,5 +81,8 @@ export function getTeamOutput(args: GetTeamOutputArgs, opts?: pulumi.InvokeOutpu
  * A collection of arguments for invoking getTeam.
  */
 export interface GetTeamOutputArgs {
+    /**
+     * The team name.
+     */
     name: pulumi.Input<string>;
 }

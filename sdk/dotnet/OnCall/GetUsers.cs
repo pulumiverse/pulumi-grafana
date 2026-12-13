@@ -12,12 +12,45 @@ namespace Pulumiverse.Grafana.OnCall
 {
     public static class GetUsers
     {
+        /// <summary>
+        /// Lists Grafana OnCall users. Without `TeamId`, every plan reads the full user list from the API and stores it in state, so in organizations with many users every plan makes more API requests. To look up a single user, use `grafana.onCall.getUser`.
+        /// 
+        /// Each user's `Username` is their Grafana login, which can differ from their email address. To refer to users by email, build a map from `Email` to `Id`, as shown in the example.
+        /// 
+        /// Team membership is synced from Grafana and the sync is not immediate, so a user added to a team moments earlier can be missing from the first plan.
+        /// 
+        /// Users are returned in OnCall's own order, not by name. A rotation built from team membership therefore re-orders when the team changes: keep the order in the configuration and use membership to add and remove people, as shown in the example.
+        /// 
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
+        /// </summary>
         public static Task<GetUsersResult> InvokeAsync(GetUsersArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUsersResult>("grafana:onCall/getUsers:getUsers", args ?? new GetUsersArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Lists Grafana OnCall users. Without `TeamId`, every plan reads the full user list from the API and stores it in state, so in organizations with many users every plan makes more API requests. To look up a single user, use `grafana.onCall.getUser`.
+        /// 
+        /// Each user's `Username` is their Grafana login, which can differ from their email address. To refer to users by email, build a map from `Email` to `Id`, as shown in the example.
+        /// 
+        /// Team membership is synced from Grafana and the sync is not immediate, so a user added to a team moments earlier can be missing from the first plan.
+        /// 
+        /// Users are returned in OnCall's own order, not by name. A rotation built from team membership therefore re-orders when the team changes: keep the order in the configuration and use membership to add and remove people, as shown in the example.
+        /// 
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
+        /// </summary>
         public static Output<GetUsersResult> Invoke(GetUsersInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetUsersResult>("grafana:onCall/getUsers:getUsers", args ?? new GetUsersInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Lists Grafana OnCall users. Without `TeamId`, every plan reads the full user list from the API and stores it in state, so in organizations with many users every plan makes more API requests. To look up a single user, use `grafana.onCall.getUser`.
+        /// 
+        /// Each user's `Username` is their Grafana login, which can differ from their email address. To refer to users by email, build a map from `Email` to `Id`, as shown in the example.
+        /// 
+        /// Team membership is synced from Grafana and the sync is not immediate, so a user added to a team moments earlier can be missing from the first plan.
+        /// 
+        /// Users are returned in OnCall's own order, not by name. A rotation built from team membership therefore re-orders when the team changes: keep the order in the configuration and use membership to add and remove people, as shown in the example.
+        /// 
+        /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/users/)
+        /// </summary>
         public static Output<GetUsersResult> Invoke(GetUsersInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetUsersResult>("grafana:onCall/getUsers:getUsers", args ?? new GetUsersInvokeArgs(), options.WithDefaults());
     }
@@ -25,6 +58,9 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetUsersArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Return only the members of this team, using the ID from the `grafana.onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana.onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
+        /// </summary>
         [Input("teamId")]
         public string? TeamId { get; set; }
 
@@ -36,6 +72,9 @@ namespace Pulumiverse.Grafana.OnCall
 
     public sealed class GetUsersInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Return only the members of this team, using the ID from the `grafana.onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana.onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
+        /// </summary>
         [Input("teamId")]
         public Input<string>? TeamId { get; set; }
 
@@ -49,8 +88,17 @@ namespace Pulumiverse.Grafana.OnCall
     [OutputType]
     public sealed class GetUsersResult
     {
+        /// <summary>
+        /// The ID of this resource.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Return only the members of this team, using the ID from the `grafana.onCall.getTeam` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana.onCall.Integration`, this attribute does not accept `"null"`: there is no filter for users who belong to no team.
+        /// </summary>
         public readonly string? TeamId;
+        /// <summary>
+        /// Every matching OnCall user, with their ID, username (the Grafana login), email, and role. `Teams` holds the IDs of the teams the user belongs to, which are the IDs the `grafana.onCall.getTeam` data source returns.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetUsersUserResult> Users;
 
         [OutputConstructor]

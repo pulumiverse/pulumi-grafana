@@ -6,6 +6,113 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Knowledge Graph Log Configuration through Grafana API.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const production = new grafana.assert.LogConfig("production", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "environment",
+ *             op: "=",
+ *             values: [
+ *                 "production",
+ *                 "staging",
+ *             ],
+ *         },
+ *         {
+ *             property: "site",
+ *             op: "=",
+ *             values: [
+ *                 "us-east-1",
+ *                 "us-west-2",
+ *             ],
+ *         },
+ *     ],
+ *     name: "production",
+ *     priority: 1000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "grafanacloud-logs",
+ *     errorLabel: "error",
+ *     entityPropertyToLogLabelMapping: {
+ *         otel_namespace: "service_namespace",
+ *         otel_service: "service_name",
+ *         environment: "env",
+ *         site: "region",
+ *     },
+ *     filterBySpanId: true,
+ *     filterByTraceId: true,
+ * });
+ * const development = new grafana.assert.LogConfig("development", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "environment",
+ *             op: "=",
+ *             values: [
+ *                 "development",
+ *                 "testing",
+ *             ],
+ *         },
+ *         {
+ *             property: "site",
+ *             op: "=",
+ *             values: ["us-east-1"],
+ *         },
+ *         {
+ *             property: "service",
+ *             op: "=",
+ *             values: ["api"],
+ *         },
+ *     ],
+ *     name: "development",
+ *     priority: 2000,
+ *     defaultConfig: true,
+ *     dataSourceUid: "elasticsearch-dev",
+ *     errorLabel: "error",
+ *     entityPropertyToLogLabelMapping: {
+ *         otel_namespace: "service_namespace",
+ *         otel_service: "service_name",
+ *         environment: "env",
+ *         site: "region",
+ *         service: "app",
+ *     },
+ *     filterBySpanId: true,
+ *     filterByTraceId: true,
+ * });
+ * const minimal = new grafana.assert.LogConfig("minimal", {
+ *     matches: [{
+ *         property: "asserts_entity_type",
+ *         op: "IS NOT NULL",
+ *         values: [],
+ *     }],
+ *     name: "minimal",
+ *     priority: 3000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "loki-minimal",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_asserts_log_config.name "{{ name }}"
+ * ```
+ */
 export class LogConfig extends pulumi.CustomResource {
     /**
      * Get an existing LogConfig resource's state with the given name, ID, and optional extra

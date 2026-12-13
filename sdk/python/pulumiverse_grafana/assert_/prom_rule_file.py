@@ -28,7 +28,7 @@ class PromRuleFileArgs:
         The set of arguments for constructing a PromRuleFile resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['PromRuleFileGroupArgs']]] groups: List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
-        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated.
+        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         :param pulumi.Input[_builtins.str] name: The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
         """
         pulumi.set(__self__, "groups", groups)
@@ -53,7 +53,7 @@ class PromRuleFileArgs:
     @pulumi.getter
     def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the rules file is active. Inactive rules are not evaluated.
+        Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         """
         return pulumi.get(self, "active")
 
@@ -83,7 +83,7 @@ class _PromRuleFileState:
         """
         Input properties used for looking up and filtering PromRuleFile resources.
 
-        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated.
+        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input['PromRuleFileGroupArgs']]] groups: List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
         :param pulumi.Input[_builtins.str] name: The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
         """
@@ -98,7 +98,7 @@ class _PromRuleFileState:
     @pulumi.getter
     def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the rules file is active. Inactive rules are not evaluated.
+        Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         """
         return pulumi.get(self, "active")
 
@@ -142,11 +142,249 @@ class PromRuleFile(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a PromRuleFile resource with the given unique name, props, and options.
+        Manages Prometheus Rules configurations through Grafana Asserts API. Allows creation and management of custom Prometheus recording and alerting rules.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic recording rule for latency metrics
+        latency_metrics = grafana.assert_.PromRuleFile("latency_metrics",
+            groups=[{
+                "rules": [
+                    {
+                        "record": "custom:latency:p95",
+                        "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))",
+                        "labels": {
+                            "source": "custom_instrumentation",
+                            "severity": "info",
+                        },
+                    },
+                    {
+                        "record": "custom:latency:p99",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))",
+                        "labels": {
+                            "source": "custom_instrumentation",
+                            "severity": "info",
+                        },
+                    },
+                ],
+                "name": "latency_recording_rules",
+                "interval": "30s",
+            }],
+            name="custom-latency-metrics",
+            active=True)
+        # Alert rules for high latency
+        latency_alerts = grafana.assert_.PromRuleFile("latency_alerts",
+            groups=[{
+                "rules": [
+                    {
+                        "alert": "HighLatency",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 0.5",
+                        "duration": "5m",
+                        "labels": {
+                            "severity": "warning",
+                            "category": "Latency",
+                        },
+                        "annotations": {
+                            "summary": "High latency detected",
+                            "description": "P99 latency is above 500ms for 5 minutes",
+                        },
+                    },
+                    {
+                        "alert": "VeryHighLatency",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 1.0",
+                        "duration": "2m",
+                        "labels": {
+                            "severity": "critical",
+                            "category": "Latency",
+                        },
+                        "annotations": {
+                            "summary": "Very high latency detected",
+                            "description": "P99 latency is above 1 second",
+                        },
+                    },
+                ],
+                "name": "latency_alerting",
+                "interval": "30s",
+            }],
+            name="custom-latency-alerts",
+            active=True)
+        # Comprehensive monitoring rules with multiple groups
+        comprehensive_monitoring = grafana.assert_.PromRuleFile("comprehensive_monitoring",
+            groups=[
+                {
+                    "rules": [
+                        {
+                            "record": "custom:latency:p99",
+                            "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "HighLatency",
+                            "expr": "custom:latency:p99 > 0.5",
+                            "duration": "5m",
+                            "labels": {
+                                "severity": "warning",
+                            },
+                            "annotations": {
+                                "summary": "High latency detected",
+                            },
+                        },
+                    ],
+                    "name": "latency_monitoring",
+                    "interval": "30s",
+                },
+                {
+                    "rules": [
+                        {
+                            "record": "custom:error:rate",
+                            "expr": "rate(http_requests_total{status=~\\"5..\\"}[5m])",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "HighErrorRate",
+                            "expr": "custom:error:rate > 0.1",
+                            "duration": "10m",
+                            "labels": {
+                                "severity": "critical",
+                                "category": "Errors",
+                            },
+                            "annotations": {
+                                "summary": "High error rate detected",
+                                "description": "Error rate is above 10%",
+                            },
+                        },
+                    ],
+                    "name": "error_monitoring",
+                    "interval": "1m",
+                },
+                {
+                    "rules": [
+                        {
+                            "record": "custom:throughput:total",
+                            "expr": "sum(rate(http_requests_total[5m]))",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "LowThroughput",
+                            "expr": "custom:throughput:total < 10",
+                            "duration": "5m",
+                            "labels": {
+                                "severity": "warning",
+                                "category": "Throughput",
+                            },
+                            "annotations": {
+                                "summary": "Low throughput detected",
+                                "description": "Request throughput is below 10 requests/second",
+                            },
+                        },
+                    ],
+                    "name": "throughput_monitoring",
+                    "interval": "1m",
+                },
+            ],
+            name="custom-comprehensive-monitoring",
+            active=True)
+        # Rules with conditional enablement
+        conditional_rules = grafana.assert_.PromRuleFile("conditional_rules",
+            groups=[{
+                "rules": [
+                    {
+                        "alert": "TestAlert",
+                        "expr": "up == 0",
+                        "duration": "1m",
+                        "labels": {
+                            "severity": "info",
+                        },
+                        "annotations": {
+                            "summary": "Test alert that is disabled in production",
+                        },
+                        "disable_in_groups": ["production"],
+                    },
+                    {
+                        "alert": "CriticalAlert",
+                        "expr": "up == 0",
+                        "duration": "30s",
+                        "labels": {
+                            "severity": "critical",
+                        },
+                        "annotations": {
+                            "summary": "Critical alert that fires in all environments",
+                        },
+                    },
+                ],
+                "name": "environment_specific_rules",
+                "interval": "30s",
+            }],
+            name="custom-conditional-rules",
+            active=True)
+        # Inactive rules (for staging/testing)
+        staging_rules = grafana.assert_.PromRuleFile("staging_rules",
+            groups=[{
+                "rules": [{
+                    "record": "staging:test:metric",
+                    "expr": "up",
+                    "labels": {
+                        "environment": "staging",
+                    },
+                }],
+                "name": "staging_tests",
+                "interval": "1m",
+            }],
+            name="custom-staging-rules",
+            active=False)
+        # SLO-based alerting
+        slo_alerts = grafana.assert_.PromRuleFile("slo_alerts",
+            groups=[{
+                "rules": [
+                    {
+                        "record": "custom:slo:availability",
+                        "expr": "sum(rate(http_requests_total{status!~\\"5..\\"}[5m])) / sum(rate(http_requests_total[5m]))",
+                        "labels": {
+                            "slo_type": "availability",
+                        },
+                    },
+                    {
+                        "alert": "SLOAvailabilityBreach",
+                        "expr": "custom:slo:availability < 0.995",
+                        "duration": "5m",
+                        "labels": {
+                            "severity": "critical",
+                            "category": "SLO",
+                        },
+                        "annotations": {
+                            "summary": "SLO availability breach",
+                            "description": "Availability is below 99.5% SLO target",
+                            "runbook_url": "https://docs.example.com/runbooks/availability-breach",
+                        },
+                    },
+                ],
+                "name": "slo_monitoring",
+                "interval": "1m",
+            }],
+            name="custom-slo-alerts",
+            active=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_prom_rule_file.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated.
+        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PromRuleFileGroupArgs', 'PromRuleFileGroupArgsDict', 'outputs.PromRuleFileGroup']]]] groups: List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
         :param pulumi.Input[_builtins.str] name: The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
         """
@@ -157,7 +395,245 @@ class PromRuleFile(pulumi.CustomResource):
                  args: PromRuleFileArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a PromRuleFile resource with the given unique name, props, and options.
+        Manages Prometheus Rules configurations through Grafana Asserts API. Allows creation and management of custom Prometheus recording and alerting rules.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # Basic recording rule for latency metrics
+        latency_metrics = grafana.assert_.PromRuleFile("latency_metrics",
+            groups=[{
+                "rules": [
+                    {
+                        "record": "custom:latency:p95",
+                        "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))",
+                        "labels": {
+                            "source": "custom_instrumentation",
+                            "severity": "info",
+                        },
+                    },
+                    {
+                        "record": "custom:latency:p99",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))",
+                        "labels": {
+                            "source": "custom_instrumentation",
+                            "severity": "info",
+                        },
+                    },
+                ],
+                "name": "latency_recording_rules",
+                "interval": "30s",
+            }],
+            name="custom-latency-metrics",
+            active=True)
+        # Alert rules for high latency
+        latency_alerts = grafana.assert_.PromRuleFile("latency_alerts",
+            groups=[{
+                "rules": [
+                    {
+                        "alert": "HighLatency",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 0.5",
+                        "duration": "5m",
+                        "labels": {
+                            "severity": "warning",
+                            "category": "Latency",
+                        },
+                        "annotations": {
+                            "summary": "High latency detected",
+                            "description": "P99 latency is above 500ms for 5 minutes",
+                        },
+                    },
+                    {
+                        "alert": "VeryHighLatency",
+                        "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 1.0",
+                        "duration": "2m",
+                        "labels": {
+                            "severity": "critical",
+                            "category": "Latency",
+                        },
+                        "annotations": {
+                            "summary": "Very high latency detected",
+                            "description": "P99 latency is above 1 second",
+                        },
+                    },
+                ],
+                "name": "latency_alerting",
+                "interval": "30s",
+            }],
+            name="custom-latency-alerts",
+            active=True)
+        # Comprehensive monitoring rules with multiple groups
+        comprehensive_monitoring = grafana.assert_.PromRuleFile("comprehensive_monitoring",
+            groups=[
+                {
+                    "rules": [
+                        {
+                            "record": "custom:latency:p99",
+                            "expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "HighLatency",
+                            "expr": "custom:latency:p99 > 0.5",
+                            "duration": "5m",
+                            "labels": {
+                                "severity": "warning",
+                            },
+                            "annotations": {
+                                "summary": "High latency detected",
+                            },
+                        },
+                    ],
+                    "name": "latency_monitoring",
+                    "interval": "30s",
+                },
+                {
+                    "rules": [
+                        {
+                            "record": "custom:error:rate",
+                            "expr": "rate(http_requests_total{status=~\\"5..\\"}[5m])",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "HighErrorRate",
+                            "expr": "custom:error:rate > 0.1",
+                            "duration": "10m",
+                            "labels": {
+                                "severity": "critical",
+                                "category": "Errors",
+                            },
+                            "annotations": {
+                                "summary": "High error rate detected",
+                                "description": "Error rate is above 10%",
+                            },
+                        },
+                    ],
+                    "name": "error_monitoring",
+                    "interval": "1m",
+                },
+                {
+                    "rules": [
+                        {
+                            "record": "custom:throughput:total",
+                            "expr": "sum(rate(http_requests_total[5m]))",
+                            "labels": {
+                                "source": "custom",
+                            },
+                        },
+                        {
+                            "alert": "LowThroughput",
+                            "expr": "custom:throughput:total < 10",
+                            "duration": "5m",
+                            "labels": {
+                                "severity": "warning",
+                                "category": "Throughput",
+                            },
+                            "annotations": {
+                                "summary": "Low throughput detected",
+                                "description": "Request throughput is below 10 requests/second",
+                            },
+                        },
+                    ],
+                    "name": "throughput_monitoring",
+                    "interval": "1m",
+                },
+            ],
+            name="custom-comprehensive-monitoring",
+            active=True)
+        # Rules with conditional enablement
+        conditional_rules = grafana.assert_.PromRuleFile("conditional_rules",
+            groups=[{
+                "rules": [
+                    {
+                        "alert": "TestAlert",
+                        "expr": "up == 0",
+                        "duration": "1m",
+                        "labels": {
+                            "severity": "info",
+                        },
+                        "annotations": {
+                            "summary": "Test alert that is disabled in production",
+                        },
+                        "disable_in_groups": ["production"],
+                    },
+                    {
+                        "alert": "CriticalAlert",
+                        "expr": "up == 0",
+                        "duration": "30s",
+                        "labels": {
+                            "severity": "critical",
+                        },
+                        "annotations": {
+                            "summary": "Critical alert that fires in all environments",
+                        },
+                    },
+                ],
+                "name": "environment_specific_rules",
+                "interval": "30s",
+            }],
+            name="custom-conditional-rules",
+            active=True)
+        # Inactive rules (for staging/testing)
+        staging_rules = grafana.assert_.PromRuleFile("staging_rules",
+            groups=[{
+                "rules": [{
+                    "record": "staging:test:metric",
+                    "expr": "up",
+                    "labels": {
+                        "environment": "staging",
+                    },
+                }],
+                "name": "staging_tests",
+                "interval": "1m",
+            }],
+            name="custom-staging-rules",
+            active=False)
+        # SLO-based alerting
+        slo_alerts = grafana.assert_.PromRuleFile("slo_alerts",
+            groups=[{
+                "rules": [
+                    {
+                        "record": "custom:slo:availability",
+                        "expr": "sum(rate(http_requests_total{status!~\\"5..\\"}[5m])) / sum(rate(http_requests_total[5m]))",
+                        "labels": {
+                            "slo_type": "availability",
+                        },
+                    },
+                    {
+                        "alert": "SLOAvailabilityBreach",
+                        "expr": "custom:slo:availability < 0.995",
+                        "duration": "5m",
+                        "labels": {
+                            "severity": "critical",
+                            "category": "SLO",
+                        },
+                        "annotations": {
+                            "summary": "SLO availability breach",
+                            "description": "Availability is below 99.5% SLO target",
+                            "runbook_url": "https://docs.example.com/runbooks/availability-breach",
+                        },
+                    },
+                ],
+                "name": "slo_monitoring",
+                "interval": "1m",
+            }],
+            name="custom-slo-alerts",
+            active=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_prom_rule_file.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PromRuleFileArgs args: The arguments to use to populate this resource's properties.
@@ -211,7 +687,7 @@ class PromRuleFile(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated.
+        :param pulumi.Input[_builtins.bool] active: Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PromRuleFileGroupArgs', 'PromRuleFileGroupArgsDict', 'outputs.PromRuleFileGroup']]]] groups: List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
         :param pulumi.Input[_builtins.str] name: The name of the Prometheus rules file. This will be stored with a .custom extension. Must follow naming validation rules (alphanumeric, hyphens, underscores).
         """
@@ -240,7 +716,7 @@ class PromRuleFile(pulumi.CustomResource):
     @pulumi.getter
     def active(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether the rules file is active. Inactive rules are not evaluated.
+        Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
         """
         return pulumi.get(self, "active")
 

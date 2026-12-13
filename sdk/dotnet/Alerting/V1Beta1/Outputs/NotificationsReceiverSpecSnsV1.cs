@@ -31,7 +31,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string? Message;
         /// <summary>
-        /// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the TopicArn or target_arn
+        /// Phone number if message is delivered via SMS in E.164 format. If you don't specify this value, you must specify a value for the topic*arn or target*arn
         /// </summary>
         public readonly string? PhoneNumber;
         /// <summary>
@@ -43,11 +43,11 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string? Subject;
         /// <summary>
-        /// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the TopicArn or phone_number
+        /// The mobile platform endpoint ARN if message is delivered via mobile notifications. If you don't specify this value, you must specify a value for the topic*arn or phone*number
         /// </summary>
         public readonly string? TargetArn;
         /// <summary>
-        /// If you don't specify this value, you must specify a value for the PhoneNumber or target_arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
+        /// If you don't specify this value, you must specify a value for the phone*number or target*arn. If you are using a FIFO SNS topic you should set a message group interval longer than 5 minutes to prevent messages with the same group key being deduplicated by the SNS default deduplication window.
         /// </summary>
         public readonly string? TopicArn;
         /// <summary>

@@ -14,7 +14,7 @@ namespace Pulumiverse.Grafana.Cloud.V1Alpha1.Inputs
     public sealed class ProductActivationAppO11yConfigOptionsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Terraform workspaces targeting the same Grafana instance.
+        /// Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
         /// </summary>
         [Input("managerIdentity")]
         public Input<string>? ManagerIdentity { get; set; }

@@ -45,6 +45,11 @@ export type Folder = import("./folder").Folder;
 export const Folder: typeof import("./folder").Folder = null as any;
 utilities.lazyLoad(exports, ["Folder"], () => require("./folder"));
 
+export { FolderOwnerArgs, FolderOwnerState } from "./folderOwner";
+export type FolderOwner = import("./folderOwner").FolderOwner;
+export const FolderOwner: typeof import("./folderOwner").FolderOwner = null as any;
+utilities.lazyLoad(exports, ["FolderOwner"], () => require("./folderOwner"));
+
 export { FolderPermissionArgs, FolderPermissionState } from "./folderPermission";
 export type FolderPermission = import("./folderPermission").FolderPermission;
 export const FolderPermission: typeof import("./folderPermission").FolderPermission = null as any;
@@ -211,6 +216,8 @@ const _module = {
                 return new DataSourceConfig(name, <any>undefined, { urn })
             case "grafana:oss/folder:Folder":
                 return new Folder(name, <any>undefined, { urn })
+            case "grafana:oss/folderOwner:FolderOwner":
+                return new FolderOwner(name, <any>undefined, { urn })
             case "grafana:oss/folderPermission:FolderPermission":
                 return new FolderPermission(name, <any>undefined, { urn })
             case "grafana:oss/folderPermissionItem:FolderPermissionItem":
@@ -252,6 +259,7 @@ pulumi.runtime.registerResourceModule("grafana", "oss/dashboardPublic", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/dataSource", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/dataSourceConfig", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/folder", _module)
+pulumi.runtime.registerResourceModule("grafana", "oss/folderOwner", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/folderPermission", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/folderPermissionItem", _module)
 pulumi.runtime.registerResourceModule("grafana", "oss/libraryPanel", _module)

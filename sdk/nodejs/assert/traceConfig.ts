@@ -6,6 +6,112 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Knowledge Graph Trace Configuration through Grafana API.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const production = new grafana.assert.TraceConfig("production", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "deployment_environment",
+ *             op: "=",
+ *             values: [
+ *                 "production",
+ *                 "staging",
+ *             ],
+ *         },
+ *         {
+ *             property: "asserts_site",
+ *             op: "=",
+ *             values: [
+ *                 "us-east-1",
+ *                 "us-west-2",
+ *             ],
+ *         },
+ *     ],
+ *     name: "production",
+ *     priority: 1000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "grafanacloud-traces",
+ *     entityPropertyToTraceLabelMapping: {
+ *         cluster: "resource.k8s.cluster.name",
+ *         namespace: "resource.k8s.namespace",
+ *         container: "resource.container.name",
+ *         otel_service: "resource.service.name",
+ *         otel_namespace: "resource.service.namespace",
+ *     },
+ * });
+ * const development = new grafana.assert.TraceConfig("development", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "deployment_environment",
+ *             op: "=",
+ *             values: [
+ *                 "development",
+ *                 "testing",
+ *             ],
+ *         },
+ *         {
+ *             property: "asserts_site",
+ *             op: "=",
+ *             values: ["us-east-1"],
+ *         },
+ *         {
+ *             property: "service",
+ *             op: "=",
+ *             values: ["my sample api"],
+ *         },
+ *     ],
+ *     name: "development",
+ *     priority: 2000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "grafanacloud-traces",
+ *     entityPropertyToTraceLabelMapping: {
+ *         cluster: "resource.k8s.cluster.name",
+ *         namespace: "resource.k8s.namespace",
+ *         container: "resource.container.name",
+ *         otel_service: "resource.service.name",
+ *         otel_namespace: "resource.service.namespace",
+ *         pod: "span.k8s.pod.name",
+ *     },
+ * });
+ * const minimal = new grafana.assert.TraceConfig("minimal", {
+ *     matches: [{
+ *         property: "asserts_entity_type",
+ *         op: "IS NOT NULL",
+ *     }],
+ *     name: "minimal",
+ *     priority: 3000,
+ *     dataSourceUid: "tempo-minimal",
+ *     entityPropertyToTraceLabelMapping: {
+ *         cluster: "resource.k8s.cluster.name",
+ *         otel_service: "resource.service.name",
+ *         otel_namespace: "resource.service.namespace",
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_asserts_trace_config.name "{{ name }}"
+ * ```
+ */
 export class TraceConfig extends pulumi.CustomResource {
     /**
      * Get an existing TraceConfig resource's state with the given name, ID, and optional extra

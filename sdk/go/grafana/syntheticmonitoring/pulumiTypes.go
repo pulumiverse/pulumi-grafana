@@ -834,15 +834,15 @@ func (o CheckSettingsBrowserPtrOutput) Script() pulumi.StringPtrOutput {
 }
 
 type CheckSettingsDns struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
-	// Port to target.
+	// Port to target. Defaults to `53`.
 	Port *int `pulumi:"port"`
-	// `TCP` or `UDP`.
+	// `TCP` or `UDP`. Defaults to `UDP`.
 	Protocol *string `pulumi:"protocol"`
-	// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
+	// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
 	RecordType *string `pulumi:"recordType"`
-	// DNS server address to target.
+	// DNS server address to target. Defaults to `8.8.8.8`.
 	Server *string `pulumi:"server"`
 	// Source IP address.
 	SourceIpAddress *string `pulumi:"sourceIpAddress"`
@@ -868,15 +868,15 @@ type CheckSettingsDnsInput interface {
 }
 
 type CheckSettingsDnsArgs struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
-	// Port to target.
+	// Port to target. Defaults to `53`.
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// `TCP` or `UDP`.
+	// `TCP` or `UDP`. Defaults to `UDP`.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
-	// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
+	// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
 	RecordType pulumi.StringPtrInput `pulumi:"recordType"`
-	// DNS server address to target.
+	// DNS server address to target. Defaults to `8.8.8.8`.
 	Server pulumi.StringPtrInput `pulumi:"server"`
 	// Source IP address.
 	SourceIpAddress pulumi.StringPtrInput `pulumi:"sourceIpAddress"`
@@ -967,27 +967,27 @@ func (o CheckSettingsDnsOutput) ToCheckSettingsDnsPtrOutputWithContext(ctx conte
 	}).(CheckSettingsDnsPtrOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsDnsOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsDns) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
 
-// Port to target.
+// Port to target. Defaults to `53`.
 func (o CheckSettingsDnsOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CheckSettingsDns) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// `TCP` or `UDP`.
+// `TCP` or `UDP`. Defaults to `UDP`.
 func (o CheckSettingsDnsOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsDns) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
-// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
+// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
 func (o CheckSettingsDnsOutput) RecordType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsDns) *string { return v.RecordType }).(pulumi.StringPtrOutput)
 }
 
-// DNS server address to target.
+// DNS server address to target. Defaults to `8.8.8.8`.
 func (o CheckSettingsDnsOutput) Server() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsDns) *string { return v.Server }).(pulumi.StringPtrOutput)
 }
@@ -1041,7 +1041,7 @@ func (o CheckSettingsDnsPtrOutput) Elem() CheckSettingsDnsOutput {
 	}).(CheckSettingsDnsOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsDnsPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsDns) *string {
 		if v == nil {
@@ -1051,7 +1051,7 @@ func (o CheckSettingsDnsPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Port to target.
+// Port to target. Defaults to `53`.
 func (o CheckSettingsDnsPtrOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsDns) *int {
 		if v == nil {
@@ -1061,7 +1061,7 @@ func (o CheckSettingsDnsPtrOutput) Port() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// `TCP` or `UDP`.
+// `TCP` or `UDP`. Defaults to `UDP`.
 func (o CheckSettingsDnsPtrOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsDns) *string {
 		if v == nil {
@@ -1071,7 +1071,7 @@ func (o CheckSettingsDnsPtrOutput) Protocol() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`.
+// One of `ANY`, `A`, `AAAA`, `CNAME`, `MX`, `NS`, `PTR`, `SOA`, `SRV`, `TXT`. Defaults to `A`.
 func (o CheckSettingsDnsPtrOutput) RecordType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsDns) *string {
 		if v == nil {
@@ -1081,7 +1081,7 @@ func (o CheckSettingsDnsPtrOutput) RecordType() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// DNS server address to target.
+// DNS server address to target. Defaults to `8.8.8.8`.
 func (o CheckSettingsDnsPtrOutput) Server() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsDns) *string {
 		if v == nil {
@@ -1560,11 +1560,11 @@ func (o CheckSettingsDnsValidateAuthorityRrsPtrOutput) FailIfNotMatchesRegexps()
 }
 
 type CheckSettingsGrpc struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
 	// gRPC service.
 	Service *string `pulumi:"service"`
-	// Whether or not TLS is used when the connection is initiated.
+	// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 	Tls *bool `pulumi:"tls"`
 	// TLS config.
 	TlsConfig *CheckSettingsGrpcTlsConfig `pulumi:"tlsConfig"`
@@ -1582,11 +1582,11 @@ type CheckSettingsGrpcInput interface {
 }
 
 type CheckSettingsGrpcArgs struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
 	// gRPC service.
 	Service pulumi.StringPtrInput `pulumi:"service"`
-	// Whether or not TLS is used when the connection is initiated.
+	// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 	Tls pulumi.BoolPtrInput `pulumi:"tls"`
 	// TLS config.
 	TlsConfig CheckSettingsGrpcTlsConfigPtrInput `pulumi:"tlsConfig"`
@@ -1669,7 +1669,7 @@ func (o CheckSettingsGrpcOutput) ToCheckSettingsGrpcPtrOutputWithContext(ctx con
 	}).(CheckSettingsGrpcPtrOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsGrpcOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsGrpc) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
@@ -1679,7 +1679,7 @@ func (o CheckSettingsGrpcOutput) Service() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsGrpc) *string { return v.Service }).(pulumi.StringPtrOutput)
 }
 
-// Whether or not TLS is used when the connection is initiated.
+// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 func (o CheckSettingsGrpcOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsGrpc) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
 }
@@ -1713,7 +1713,7 @@ func (o CheckSettingsGrpcPtrOutput) Elem() CheckSettingsGrpcOutput {
 	}).(CheckSettingsGrpcOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsGrpcPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsGrpc) *string {
 		if v == nil {
@@ -1733,7 +1733,7 @@ func (o CheckSettingsGrpcPtrOutput) Service() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether or not TLS is used when the connection is initiated.
+// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 func (o CheckSettingsGrpcPtrOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsGrpc) *bool {
 		if v == nil {
@@ -1760,7 +1760,7 @@ type CheckSettingsGrpcTlsConfig struct {
 	ClientCert *string `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey *string `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName *string `pulumi:"serverName"`
@@ -1784,7 +1784,7 @@ type CheckSettingsGrpcTlsConfigArgs struct {
 	ClientCert pulumi.StringPtrInput `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName pulumi.StringPtrInput `pulumi:"serverName"`
@@ -1882,7 +1882,7 @@ func (o CheckSettingsGrpcTlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsGrpcTlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsGrpcTlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsGrpcTlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
 }
@@ -1946,7 +1946,7 @@ func (o CheckSettingsGrpcTlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsGrpcTlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsGrpcTlsConfig) *bool {
 		if v == nil {
@@ -1985,23 +1985,23 @@ type CheckSettingsHttp struct {
 	FailIfHeaderMatchesRegexps []CheckSettingsHttpFailIfHeaderMatchesRegexp `pulumi:"failIfHeaderMatchesRegexps"`
 	// Check fails if headers do not match.
 	FailIfHeaderNotMatchesRegexps []CheckSettingsHttpFailIfHeaderNotMatchesRegexp `pulumi:"failIfHeaderNotMatchesRegexps"`
-	// Fail if SSL is not present.
+	// Fail if SSL is not present. Defaults to `false`.
 	FailIfNotSsl *bool `pulumi:"failIfNotSsl"`
-	// Fail if SSL is present.
+	// Fail if SSL is present. Defaults to `false`.
 	FailIfSsl *bool `pulumi:"failIfSsl"`
 	// The HTTP headers set for the probe.
 	Headers []string `pulumi:"headers"`
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
-	// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+	// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
 	Method *string `pulumi:"method"`
-	// Do not follow redirects.
+	// Do not follow redirects. Defaults to `false`.
 	NoFollowRedirects *bool `pulumi:"noFollowRedirects"`
 	// The HTTP headers sent to the proxy URL
 	ProxyConnectHeaders []string `pulumi:"proxyConnectHeaders"`
 	// Proxy URL.
 	ProxyUrl *string `pulumi:"proxyUrl"`
-	// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
+	// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
 	//
 	// Deprecated: `secretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secretManagerEnabled` from your configuration.
 	SecretManagerEnabled *bool `pulumi:"secretManagerEnabled"`
@@ -2043,23 +2043,23 @@ type CheckSettingsHttpArgs struct {
 	FailIfHeaderMatchesRegexps CheckSettingsHttpFailIfHeaderMatchesRegexpArrayInput `pulumi:"failIfHeaderMatchesRegexps"`
 	// Check fails if headers do not match.
 	FailIfHeaderNotMatchesRegexps CheckSettingsHttpFailIfHeaderNotMatchesRegexpArrayInput `pulumi:"failIfHeaderNotMatchesRegexps"`
-	// Fail if SSL is not present.
+	// Fail if SSL is not present. Defaults to `false`.
 	FailIfNotSsl pulumi.BoolPtrInput `pulumi:"failIfNotSsl"`
-	// Fail if SSL is present.
+	// Fail if SSL is present. Defaults to `false`.
 	FailIfSsl pulumi.BoolPtrInput `pulumi:"failIfSsl"`
 	// The HTTP headers set for the probe.
 	Headers pulumi.StringArrayInput `pulumi:"headers"`
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
-	// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+	// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
 	Method pulumi.StringPtrInput `pulumi:"method"`
-	// Do not follow redirects.
+	// Do not follow redirects. Defaults to `false`.
 	NoFollowRedirects pulumi.BoolPtrInput `pulumi:"noFollowRedirects"`
 	// The HTTP headers sent to the proxy URL
 	ProxyConnectHeaders pulumi.StringArrayInput `pulumi:"proxyConnectHeaders"`
 	// Proxy URL.
 	ProxyUrl pulumi.StringPtrInput `pulumi:"proxyUrl"`
-	// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
+	// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
 	//
 	// Deprecated: `secretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secretManagerEnabled` from your configuration.
 	SecretManagerEnabled pulumi.BoolPtrInput `pulumi:"secretManagerEnabled"`
@@ -2197,12 +2197,12 @@ func (o CheckSettingsHttpOutput) FailIfHeaderNotMatchesRegexps() CheckSettingsHt
 	}).(CheckSettingsHttpFailIfHeaderNotMatchesRegexpArrayOutput)
 }
 
-// Fail if SSL is not present.
+// Fail if SSL is not present. Defaults to `false`.
 func (o CheckSettingsHttpOutput) FailIfNotSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *bool { return v.FailIfNotSsl }).(pulumi.BoolPtrOutput)
 }
 
-// Fail if SSL is present.
+// Fail if SSL is present. Defaults to `false`.
 func (o CheckSettingsHttpOutput) FailIfSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *bool { return v.FailIfSsl }).(pulumi.BoolPtrOutput)
 }
@@ -2212,17 +2212,17 @@ func (o CheckSettingsHttpOutput) Headers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) []string { return v.Headers }).(pulumi.StringArrayOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsHttpOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
 
-// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
 func (o CheckSettingsHttpOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
 
-// Do not follow redirects.
+// Do not follow redirects. Defaults to `false`.
 func (o CheckSettingsHttpOutput) NoFollowRedirects() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *bool { return v.NoFollowRedirects }).(pulumi.BoolPtrOutput)
 }
@@ -2237,7 +2237,7 @@ func (o CheckSettingsHttpOutput) ProxyUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttp) *string { return v.ProxyUrl }).(pulumi.StringPtrOutput)
 }
 
-// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
+// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
 //
 // Deprecated: `secretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secretManagerEnabled` from your configuration.
 func (o CheckSettingsHttpOutput) SecretManagerEnabled() pulumi.BoolPtrOutput {
@@ -2373,7 +2373,7 @@ func (o CheckSettingsHttpPtrOutput) FailIfHeaderNotMatchesRegexps() CheckSetting
 	}).(CheckSettingsHttpFailIfHeaderNotMatchesRegexpArrayOutput)
 }
 
-// Fail if SSL is not present.
+// Fail if SSL is not present. Defaults to `false`.
 func (o CheckSettingsHttpPtrOutput) FailIfNotSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttp) *bool {
 		if v == nil {
@@ -2383,7 +2383,7 @@ func (o CheckSettingsHttpPtrOutput) FailIfNotSsl() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Fail if SSL is present.
+// Fail if SSL is present. Defaults to `false`.
 func (o CheckSettingsHttpPtrOutput) FailIfSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttp) *bool {
 		if v == nil {
@@ -2403,7 +2403,7 @@ func (o CheckSettingsHttpPtrOutput) Headers() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsHttpPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttp) *string {
 		if v == nil {
@@ -2413,7 +2413,7 @@ func (o CheckSettingsHttpPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
 func (o CheckSettingsHttpPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttp) *string {
 		if v == nil {
@@ -2423,7 +2423,7 @@ func (o CheckSettingsHttpPtrOutput) Method() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Do not follow redirects.
+// Do not follow redirects. Defaults to `false`.
 func (o CheckSettingsHttpPtrOutput) NoFollowRedirects() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttp) *bool {
 		if v == nil {
@@ -2453,7 +2453,7 @@ func (o CheckSettingsHttpPtrOutput) ProxyUrl() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
+// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.<name>}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `false`.
 //
 // Deprecated: `secretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `secretManagerEnabled` from your configuration.
 func (o CheckSettingsHttpPtrOutput) SecretManagerEnabled() pulumi.BoolPtrOutput {
@@ -2652,7 +2652,7 @@ func (o CheckSettingsHttpBasicAuthPtrOutput) Username() pulumi.StringPtrOutput {
 }
 
 type CheckSettingsHttpFailIfHeaderMatchesRegexp struct {
-	// Allow header to be missing from responses.
+	// Allow header to be missing from responses. Defaults to `false`.
 	AllowMissing *bool `pulumi:"allowMissing"`
 	// Header name.
 	Header string `pulumi:"header"`
@@ -2672,7 +2672,7 @@ type CheckSettingsHttpFailIfHeaderMatchesRegexpInput interface {
 }
 
 type CheckSettingsHttpFailIfHeaderMatchesRegexpArgs struct {
-	// Allow header to be missing from responses.
+	// Allow header to be missing from responses. Defaults to `false`.
 	AllowMissing pulumi.BoolPtrInput `pulumi:"allowMissing"`
 	// Header name.
 	Header pulumi.StringInput `pulumi:"header"`
@@ -2731,7 +2731,7 @@ func (o CheckSettingsHttpFailIfHeaderMatchesRegexpOutput) ToCheckSettingsHttpFai
 	return o
 }
 
-// Allow header to be missing from responses.
+// Allow header to be missing from responses. Defaults to `false`.
 func (o CheckSettingsHttpFailIfHeaderMatchesRegexpOutput) AllowMissing() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttpFailIfHeaderMatchesRegexp) *bool { return v.AllowMissing }).(pulumi.BoolPtrOutput)
 }
@@ -2767,7 +2767,7 @@ func (o CheckSettingsHttpFailIfHeaderMatchesRegexpArrayOutput) Index(i pulumi.In
 }
 
 type CheckSettingsHttpFailIfHeaderNotMatchesRegexp struct {
-	// Allow header to be missing from responses.
+	// Allow header to be missing from responses. Defaults to `false`.
 	AllowMissing *bool `pulumi:"allowMissing"`
 	// Header name.
 	Header string `pulumi:"header"`
@@ -2787,7 +2787,7 @@ type CheckSettingsHttpFailIfHeaderNotMatchesRegexpInput interface {
 }
 
 type CheckSettingsHttpFailIfHeaderNotMatchesRegexpArgs struct {
-	// Allow header to be missing from responses.
+	// Allow header to be missing from responses. Defaults to `false`.
 	AllowMissing pulumi.BoolPtrInput `pulumi:"allowMissing"`
 	// Header name.
 	Header pulumi.StringInput `pulumi:"header"`
@@ -2846,7 +2846,7 @@ func (o CheckSettingsHttpFailIfHeaderNotMatchesRegexpOutput) ToCheckSettingsHttp
 	return o
 }
 
-// Allow header to be missing from responses.
+// Allow header to be missing from responses. Defaults to `false`.
 func (o CheckSettingsHttpFailIfHeaderNotMatchesRegexpOutput) AllowMissing() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttpFailIfHeaderNotMatchesRegexp) *bool { return v.AllowMissing }).(pulumi.BoolPtrOutput)
 }
@@ -2888,7 +2888,7 @@ type CheckSettingsHttpTlsConfig struct {
 	ClientCert *string `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey *string `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName *string `pulumi:"serverName"`
@@ -2912,7 +2912,7 @@ type CheckSettingsHttpTlsConfigArgs struct {
 	ClientCert pulumi.StringPtrInput `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName pulumi.StringPtrInput `pulumi:"serverName"`
@@ -3010,7 +3010,7 @@ func (o CheckSettingsHttpTlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttpTlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsHttpTlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsHttpTlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
 }
@@ -3074,7 +3074,7 @@ func (o CheckSettingsHttpTlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsHttpTlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsHttpTlsConfig) *bool {
 		if v == nil {
@@ -3343,13 +3343,13 @@ func (o CheckSettingsMultihttpEntryArrayOutput) Index(i pulumi.IntInput) CheckSe
 }
 
 type CheckSettingsMultihttpEntryAssertion struct {
-	// The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
+	// The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
 	Condition *string `pulumi:"condition"`
 	// The expression of the assertion. Should start with $.
 	Expression *string `pulumi:"expression"`
-	// The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
+	// The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
 	Subject *string `pulumi:"subject"`
-	// The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
+	// The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
 	Type string `pulumi:"type"`
 	// The value of the assertion
 	Value *string `pulumi:"value"`
@@ -3367,13 +3367,13 @@ type CheckSettingsMultihttpEntryAssertionInput interface {
 }
 
 type CheckSettingsMultihttpEntryAssertionArgs struct {
-	// The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
+	// The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
 	Condition pulumi.StringPtrInput `pulumi:"condition"`
 	// The expression of the assertion. Should start with $.
 	Expression pulumi.StringPtrInput `pulumi:"expression"`
-	// The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
+	// The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
 	Subject pulumi.StringPtrInput `pulumi:"subject"`
-	// The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
+	// The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
 	Type pulumi.StringInput `pulumi:"type"`
 	// The value of the assertion
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -3430,7 +3430,7 @@ func (o CheckSettingsMultihttpEntryAssertionOutput) ToCheckSettingsMultihttpEntr
 	return o
 }
 
-// The condition of the assertion: NOT_CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, TYPE_OF, CONTAINS
+// The condition of the assertion: NOT*CONTAINS, EQUALS, STARTS*WITH, ENDS*WITH, TYPE*OF, CONTAINS
 func (o CheckSettingsMultihttpEntryAssertionOutput) Condition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryAssertion) *string { return v.Condition }).(pulumi.StringPtrOutput)
 }
@@ -3440,12 +3440,12 @@ func (o CheckSettingsMultihttpEntryAssertionOutput) Expression() pulumi.StringPt
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryAssertion) *string { return v.Expression }).(pulumi.StringPtrOutput)
 }
 
-// The subject of the assertion: RESPONSE_HEADERS, HTTP_STATUS_CODE, RESPONSE_BODY
+// The subject of the assertion: RESPONSE*HEADERS, HTTP*STATUS*CODE, RESPONSE*BODY
 func (o CheckSettingsMultihttpEntryAssertionOutput) Subject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryAssertion) *string { return v.Subject }).(pulumi.StringPtrOutput)
 }
 
-// The type of assertion to make: TEXT, JSON_PATH_VALUE, JSON_PATH_ASSERTION, REGEX_ASSERTION
+// The type of assertion to make: TEXT, JSON*PATH*VALUE, JSON*PATH*ASSERTION, REGEX_ASSERTION
 func (o CheckSettingsMultihttpEntryAssertionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryAssertion) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4026,7 +4026,7 @@ type CheckSettingsMultihttpEntryVariable struct {
 	Expression *string `pulumi:"expression"`
 	// The name of the variable to extract
 	Name *string `pulumi:"name"`
-	// The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
+	// The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
 	Type string `pulumi:"type"`
 }
 
@@ -4048,7 +4048,7 @@ type CheckSettingsMultihttpEntryVariableArgs struct {
 	Expression pulumi.StringPtrInput `pulumi:"expression"`
 	// The name of the variable to extract
 	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
+	// The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -4118,7 +4118,7 @@ func (o CheckSettingsMultihttpEntryVariableOutput) Name() pulumi.StringPtrOutput
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryVariable) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-// The method of finding the variable value to extract. JSON_PATH, REGEX, CSS_SELECTOR
+// The method of finding the variable value to extract. JSON*PATH, REGEX, CSS*SELECTOR
 func (o CheckSettingsMultihttpEntryVariableOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v CheckSettingsMultihttpEntryVariable) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -4144,11 +4144,11 @@ func (o CheckSettingsMultihttpEntryVariableArrayOutput) Index(i pulumi.IntInput)
 }
 
 type CheckSettingsPing struct {
-	// Set the DF-bit in the IP-header. Only works with ipV4.
+	// Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
 	DontFragment *bool `pulumi:"dontFragment"`
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
-	// Payload size.
+	// Payload size. Defaults to `0`.
 	PayloadSize *int `pulumi:"payloadSize"`
 	// Source IP address.
 	SourceIpAddress *string `pulumi:"sourceIpAddress"`
@@ -4166,11 +4166,11 @@ type CheckSettingsPingInput interface {
 }
 
 type CheckSettingsPingArgs struct {
-	// Set the DF-bit in the IP-header. Only works with ipV4.
+	// Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
 	DontFragment pulumi.BoolPtrInput `pulumi:"dontFragment"`
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
-	// Payload size.
+	// Payload size. Defaults to `0`.
 	PayloadSize pulumi.IntPtrInput `pulumi:"payloadSize"`
 	// Source IP address.
 	SourceIpAddress pulumi.StringPtrInput `pulumi:"sourceIpAddress"`
@@ -4253,17 +4253,17 @@ func (o CheckSettingsPingOutput) ToCheckSettingsPingPtrOutputWithContext(ctx con
 	}).(CheckSettingsPingPtrOutput)
 }
 
-// Set the DF-bit in the IP-header. Only works with ipV4.
+// Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
 func (o CheckSettingsPingOutput) DontFragment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsPing) *bool { return v.DontFragment }).(pulumi.BoolPtrOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsPingOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsPing) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
 
-// Payload size.
+// Payload size. Defaults to `0`.
 func (o CheckSettingsPingOutput) PayloadSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CheckSettingsPing) *int { return v.PayloadSize }).(pulumi.IntPtrOutput)
 }
@@ -4297,7 +4297,7 @@ func (o CheckSettingsPingPtrOutput) Elem() CheckSettingsPingOutput {
 	}).(CheckSettingsPingOutput)
 }
 
-// Set the DF-bit in the IP-header. Only works with ipV4.
+// Set the DF-bit in the IP-header. Only works with ipV4. Defaults to `false`.
 func (o CheckSettingsPingPtrOutput) DontFragment() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsPing) *bool {
 		if v == nil {
@@ -4307,7 +4307,7 @@ func (o CheckSettingsPingPtrOutput) DontFragment() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsPingPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsPing) *string {
 		if v == nil {
@@ -4317,7 +4317,7 @@ func (o CheckSettingsPingPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Payload size.
+// Payload size. Defaults to `0`.
 func (o CheckSettingsPingPtrOutput) PayloadSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsPing) *int {
 		if v == nil {
@@ -4471,13 +4471,13 @@ func (o CheckSettingsScriptedPtrOutput) Script() pulumi.StringPtrOutput {
 }
 
 type CheckSettingsTcp struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
 	// The query sent in the TCP probe and the expected associated response.
 	QueryResponses []CheckSettingsTcpQueryResponse `pulumi:"queryResponses"`
 	// Source IP address.
 	SourceIpAddress *string `pulumi:"sourceIpAddress"`
-	// Whether or not TLS is used when the connection is initiated.
+	// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 	Tls *bool `pulumi:"tls"`
 	// TLS config.
 	TlsConfig *CheckSettingsTcpTlsConfig `pulumi:"tlsConfig"`
@@ -4495,13 +4495,13 @@ type CheckSettingsTcpInput interface {
 }
 
 type CheckSettingsTcpArgs struct {
-	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
 	// The query sent in the TCP probe and the expected associated response.
 	QueryResponses CheckSettingsTcpQueryResponseArrayInput `pulumi:"queryResponses"`
 	// Source IP address.
 	SourceIpAddress pulumi.StringPtrInput `pulumi:"sourceIpAddress"`
-	// Whether or not TLS is used when the connection is initiated.
+	// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 	Tls pulumi.BoolPtrInput `pulumi:"tls"`
 	// TLS config.
 	TlsConfig CheckSettingsTcpTlsConfigPtrInput `pulumi:"tlsConfig"`
@@ -4584,7 +4584,7 @@ func (o CheckSettingsTcpOutput) ToCheckSettingsTcpPtrOutputWithContext(ctx conte
 	}).(CheckSettingsTcpPtrOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsTcpOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcp) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
@@ -4599,7 +4599,7 @@ func (o CheckSettingsTcpOutput) SourceIpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcp) *string { return v.SourceIpAddress }).(pulumi.StringPtrOutput)
 }
 
-// Whether or not TLS is used when the connection is initiated.
+// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 func (o CheckSettingsTcpOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcp) *bool { return v.Tls }).(pulumi.BoolPtrOutput)
 }
@@ -4633,7 +4633,7 @@ func (o CheckSettingsTcpPtrOutput) Elem() CheckSettingsTcpOutput {
 	}).(CheckSettingsTcpOutput)
 }
 
-// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 func (o CheckSettingsTcpPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTcp) *string {
 		if v == nil {
@@ -4663,7 +4663,7 @@ func (o CheckSettingsTcpPtrOutput) SourceIpAddress() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether or not TLS is used when the connection is initiated.
+// Whether or not TLS is used when the connection is initiated. Defaults to `false`.
 func (o CheckSettingsTcpPtrOutput) Tls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTcp) *bool {
 		if v == nil {
@@ -4688,7 +4688,7 @@ type CheckSettingsTcpQueryResponse struct {
 	Expect string `pulumi:"expect"`
 	// Data to send.
 	Send string `pulumi:"send"`
-	// Upgrade TCP connection to TLS.
+	// Upgrade TCP connection to TLS. Defaults to `false`.
 	StartTls *bool `pulumi:"startTls"`
 }
 
@@ -4708,7 +4708,7 @@ type CheckSettingsTcpQueryResponseArgs struct {
 	Expect pulumi.StringInput `pulumi:"expect"`
 	// Data to send.
 	Send pulumi.StringInput `pulumi:"send"`
-	// Upgrade TCP connection to TLS.
+	// Upgrade TCP connection to TLS. Defaults to `false`.
 	StartTls pulumi.BoolPtrInput `pulumi:"startTls"`
 }
 
@@ -4773,7 +4773,7 @@ func (o CheckSettingsTcpQueryResponseOutput) Send() pulumi.StringOutput {
 	return o.ApplyT(func(v CheckSettingsTcpQueryResponse) string { return v.Send }).(pulumi.StringOutput)
 }
 
-// Upgrade TCP connection to TLS.
+// Upgrade TCP connection to TLS. Defaults to `false`.
 func (o CheckSettingsTcpQueryResponseOutput) StartTls() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcpQueryResponse) *bool { return v.StartTls }).(pulumi.BoolPtrOutput)
 }
@@ -4805,7 +4805,7 @@ type CheckSettingsTcpTlsConfig struct {
 	ClientCert *string `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey *string `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify *bool `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName *string `pulumi:"serverName"`
@@ -4829,7 +4829,7 @@ type CheckSettingsTcpTlsConfigArgs struct {
 	ClientCert pulumi.StringPtrInput `pulumi:"clientCert"`
 	// Client key in PEM format. In HTTP checks, it can hold a `${secrets.<name>}` reference, which is resolved from Grafana Secrets Manager at check time. In Terraform HCL, escape the leading `$` (`$${secrets.<name>}`) so Terraform doesn't interpolate it. All probes assigned to the check must support protocol secrets, otherwise the API rejects the check.
 	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
-	// Disable target certificate validation.
+	// Disable target certificate validation. Defaults to `false`.
 	InsecureSkipVerify pulumi.BoolPtrInput `pulumi:"insecureSkipVerify"`
 	// Used to verify the hostname for the targets.
 	ServerName pulumi.StringPtrInput `pulumi:"serverName"`
@@ -4927,7 +4927,7 @@ func (o CheckSettingsTcpTlsConfigOutput) ClientKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcpTlsConfig) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsTcpTlsConfigOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcpTlsConfig) *bool { return v.InsecureSkipVerify }).(pulumi.BoolPtrOutput)
 }
@@ -4991,7 +4991,7 @@ func (o CheckSettingsTcpTlsConfigPtrOutput) ClientKey() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Disable target certificate validation.
+// Disable target certificate validation. Defaults to `false`.
 func (o CheckSettingsTcpTlsConfigPtrOutput) InsecureSkipVerify() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTcpTlsConfig) *bool {
 		if v == nil {
@@ -5012,11 +5012,11 @@ func (o CheckSettingsTcpTlsConfigPtrOutput) ServerName() pulumi.StringPtrOutput 
 }
 
 type CheckSettingsTraceroute struct {
-	// Maximum TTL for the trace
+	// Maximum TTL for the trace Defaults to `64`.
 	MaxHops *int `pulumi:"maxHops"`
-	// Maximum number of hosts to travers that give no response
+	// Maximum number of hosts to travers that give no response Defaults to `15`.
 	MaxUnknownHops *int `pulumi:"maxUnknownHops"`
-	// Reverse lookup hostnames from IP addresses
+	// Reverse lookup hostnames from IP addresses Defaults to `true`.
 	PtrLookup *bool `pulumi:"ptrLookup"`
 }
 
@@ -5032,11 +5032,11 @@ type CheckSettingsTracerouteInput interface {
 }
 
 type CheckSettingsTracerouteArgs struct {
-	// Maximum TTL for the trace
+	// Maximum TTL for the trace Defaults to `64`.
 	MaxHops pulumi.IntPtrInput `pulumi:"maxHops"`
-	// Maximum number of hosts to travers that give no response
+	// Maximum number of hosts to travers that give no response Defaults to `15`.
 	MaxUnknownHops pulumi.IntPtrInput `pulumi:"maxUnknownHops"`
-	// Reverse lookup hostnames from IP addresses
+	// Reverse lookup hostnames from IP addresses Defaults to `true`.
 	PtrLookup pulumi.BoolPtrInput `pulumi:"ptrLookup"`
 }
 
@@ -5117,17 +5117,17 @@ func (o CheckSettingsTracerouteOutput) ToCheckSettingsTraceroutePtrOutputWithCon
 	}).(CheckSettingsTraceroutePtrOutput)
 }
 
-// Maximum TTL for the trace
+// Maximum TTL for the trace Defaults to `64`.
 func (o CheckSettingsTracerouteOutput) MaxHops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTraceroute) *int { return v.MaxHops }).(pulumi.IntPtrOutput)
 }
 
-// Maximum number of hosts to travers that give no response
+// Maximum number of hosts to travers that give no response Defaults to `15`.
 func (o CheckSettingsTracerouteOutput) MaxUnknownHops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTraceroute) *int { return v.MaxUnknownHops }).(pulumi.IntPtrOutput)
 }
 
-// Reverse lookup hostnames from IP addresses
+// Reverse lookup hostnames from IP addresses Defaults to `true`.
 func (o CheckSettingsTracerouteOutput) PtrLookup() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTraceroute) *bool { return v.PtrLookup }).(pulumi.BoolPtrOutput)
 }
@@ -5156,7 +5156,7 @@ func (o CheckSettingsTraceroutePtrOutput) Elem() CheckSettingsTracerouteOutput {
 	}).(CheckSettingsTracerouteOutput)
 }
 
-// Maximum TTL for the trace
+// Maximum TTL for the trace Defaults to `64`.
 func (o CheckSettingsTraceroutePtrOutput) MaxHops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTraceroute) *int {
 		if v == nil {
@@ -5166,7 +5166,7 @@ func (o CheckSettingsTraceroutePtrOutput) MaxHops() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Maximum number of hosts to travers that give no response
+// Maximum number of hosts to travers that give no response Defaults to `15`.
 func (o CheckSettingsTraceroutePtrOutput) MaxUnknownHops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTraceroute) *int {
 		if v == nil {
@@ -5176,7 +5176,7 @@ func (o CheckSettingsTraceroutePtrOutput) MaxUnknownHops() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Reverse lookup hostnames from IP addresses
+// Reverse lookup hostnames from IP addresses Defaults to `true`.
 func (o CheckSettingsTraceroutePtrOutput) PtrLookup() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CheckSettingsTraceroute) *bool {
 		if v == nil {

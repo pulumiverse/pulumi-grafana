@@ -19,7 +19,8 @@
         "skipLibCheck": true
     },
     "files": [
-        "adaptiveTracesPolicy.ts",
+        "adaptivetraces/index.ts",
+        "adaptivetraces/policy.ts",
         "agento11y/collection.ts",
         "agento11y/evaluationRule.ts",
         "agento11y/evaluator.ts",
@@ -138,7 +139,6 @@
         "fleetmanagement/getCollectors.ts",
         "fleetmanagement/index.ts",
         "fleetmanagement/pipeline.ts",
-        "folderOwner.ts",
         "frontendobservability/app.ts",
         "frontendobservability/getApp.ts",
         "frontendobservability/index.ts",
@@ -197,6 +197,7 @@
         "oss/dataSource.ts",
         "oss/dataSourceConfig.ts",
         "oss/folder.ts",
+        "oss/folderOwner.ts",
         "oss/folderPermission.ts",
         "oss/folderPermissionItem.ts",
         "oss/getDashboard.ts",

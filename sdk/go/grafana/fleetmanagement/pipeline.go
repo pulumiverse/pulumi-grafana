@@ -12,6 +12,63 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Fleet Management pipelines.
+//
+// Pipelines are always sent to the API with a Terraform pipeline source (SOURCE_TYPE_TERRAFORM) so Fleet Management can show them as Terraform-managed. Use the optional terraformSourceNamespace argument (defaults to the string "default") for a stable namespace per root or workspace.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/pipeline-api/)
+// * Step-by-step guide
+//
+// Required access policy scopes:
+//
+// * fleet-management:read
+// * fleet-management:write
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-std/sdk/v2/go/std"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/fleetmanagement"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			invokeFile, err := std.File(ctx, &std.FileArgs{
+//				Input: "config.alloy",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = fleetmanagement.NewPipeline(ctx, "test", &fleetmanagement.PipelineArgs{
+//				Name:     pulumi.String("my_pipeline"),
+//				Contents: pulumi.String(invokeFile.Result),
+//				Matchers: pulumi.StringArray{
+//					pulumi.String("collector.os=~\".*\""),
+//					pulumi.String("env=\"PROD\""),
+//				},
+//				Enabled: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_fleet_management_pipeline.name "{{ name }}"
+// ```
 type Pipeline struct {
 	pulumi.CustomResourceState
 

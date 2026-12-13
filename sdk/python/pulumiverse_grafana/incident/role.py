@@ -207,7 +207,40 @@ class Role(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Role resource with the given unique name, props, and options.
+        Manages a Grafana Incident role that can be assigned to people during an incident.
+
+        The Incident API enforces two limits that affect Terraform:
+
+        * Creating or unarchiving a role fails when the organization already has **5 active** (non-archived) roles.
+        * Deleting or archiving a role fails when the organization has **2 or fewer active** roles.
+
+        Terraform applies independent resources in parallel, so a configuration that frees an active slot and fills it in the same apply may fail depending on which call reaches the API first. Order the two with `depends_on`, putting the dependency on whichever role frees the slot:
+
+        * At the 5-active limit, the role being created or unarchived depends on the role being archived or deleted.
+        * At the 2-active limit, the role being archived or deleted depends on the role being created or unarchived.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        commander = grafana.incident.Role("commander",
+            name="Commander",
+            description="Coordinates the response and owns the incident.",
+            important=True,
+            mandatory=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_incident_role.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -224,7 +257,40 @@ class Role(pulumi.CustomResource):
                  args: Optional[RoleArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Role resource with the given unique name, props, and options.
+        Manages a Grafana Incident role that can be assigned to people during an incident.
+
+        The Incident API enforces two limits that affect Terraform:
+
+        * Creating or unarchiving a role fails when the organization already has **5 active** (non-archived) roles.
+        * Deleting or archiving a role fails when the organization has **2 or fewer active** roles.
+
+        Terraform applies independent resources in parallel, so a configuration that frees an active slot and fills it in the same apply may fail depending on which call reaches the API first. Order the two with `depends_on`, putting the dependency on whichever role frees the slot:
+
+        * At the 5-active limit, the role being created or unarchived depends on the role being archived or deleted.
+        * At the 2-active limit, the role being archived or deleted depends on the role being created or unarchived.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
+        * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        commander = grafana.incident.Role("commander",
+            name="Commander",
+            description="Coordinates the response and owns the incident.",
+            important=True,
+            mandatory=True)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_incident_role.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RoleArgs args: The arguments to use to populate this resource's properties.

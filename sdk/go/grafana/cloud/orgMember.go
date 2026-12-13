@@ -12,6 +12,13 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages the membership of a user in an organization.
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_cloud_org_member.name "{{ orgSlugOrID }}:{{ usernameOrID }}"
+// ```
 type OrgMember struct {
 	pulumi.CustomResourceState
 

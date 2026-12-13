@@ -4,6 +4,35 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
+ *
+ * Required access policy scopes:
+ *
+ * * stacks:read
+ * * stacks:write
+ * * stacks:delete
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.cloud.Stack("test", {
+ *     name: "gcloudstacktest",
+ *     slug: "gcloudstacktest",
+ *     regionSlug: "eu",
+ *     description: "Test Grafana Cloud Stack",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
+ * ```
+ */
 export class Stack extends pulumi.CustomResource {
     /**
      * Get an existing Stack resource's state with the given name, ID, and optional extra
@@ -84,7 +113,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly connectionsApiUrl: pulumi.Output<string>;
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion.
+     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
      */
     declare public readonly deleteProtection: pulumi.Output<boolean | undefined>;
     /**
@@ -192,7 +221,7 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly influxUrl: pulumi.Output<string>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
      */
     declare public readonly labels: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -507,11 +536,11 @@ export class Stack extends pulumi.CustomResource {
      */
     declare public readonly url: pulumi.Output<string>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
      */
     declare public readonly waitForReadiness: pulumi.Output<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled).
+     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
      */
     declare public readonly waitForReadinessTimeout: pulumi.Output<string | undefined>;
 
@@ -842,7 +871,7 @@ export interface StackState {
      */
     connectionsApiUrl?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion.
+     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -950,7 +979,7 @@ export interface StackState {
      */
     influxUrl?: pulumi.Input<string | undefined>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -1265,11 +1294,11 @@ export interface StackState {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
      */
     waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled).
+     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
      */
     waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }
@@ -1279,7 +1308,7 @@ export interface StackState {
  */
 export interface StackArgs {
     /**
-     * Whether to enable delete protection for the stack, preventing accidental deletion.
+     * Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
      */
     deleteProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -1287,7 +1316,7 @@ export interface StackArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+     * A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
      */
     labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -1307,11 +1336,11 @@ export interface StackArgs {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+     * Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
      */
     waitForReadiness?: pulumi.Input<boolean | undefined>;
     /**
-     * How long to wait for readiness (if enabled).
+     * How long to wait for readiness (if enabled). Defaults to `10m0s`.
      */
     waitForReadinessTimeout?: pulumi.Input<string | undefined>;
 }

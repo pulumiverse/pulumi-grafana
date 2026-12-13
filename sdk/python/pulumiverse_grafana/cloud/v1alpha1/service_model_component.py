@@ -143,7 +143,78 @@ class ServiceModelComponent(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['ServiceModelComponentSpecArgs', 'ServiceModelComponentSpecArgsDict', 'outputs.ServiceModelComponentSpec']]] = None,
                  __props__=None):
         """
-        Create a ServiceModelComponent resource with the given unique name, props, and options.
+        Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
+
+        Services are catalog components of type `service` (the default for `spec.type`). Service Center currently
+        displays components of type `service`; components of other types are stored but not shown.
+
+        **Availability**: Grafana Cloud. The API is **v1alpha1** and may evolve; the attributes exposed here are stable.
+
+        **Naming**: `metadata.uid` is the object name, e.g. `checkout-service`. It can only contain lowercase
+        letters, numbers and dashes, must start and end with a letter or number, and must be 2 to 63 characters long.
+        Changing `metadata.uid` replaces the resource (destroy and create). The uid is also the service identifier:
+        dashboards, alerts, SLOs and other resources are matched to the service when they carry a `service_name` label
+        or tag equal to it; the `identifiers` block can add further values to match.
+
+        **Backstage catalog sync**: services [imported from Backstage](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/)
+        must be managed there, not in Terraform; otherwise the two will repeatedly overwrite each other.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # A minimal service.
+        payments = grafana.cloud.v1alpha1.ServiceModelComponent("payments",
+            metadata={
+                "uid": "payments-api",
+            },
+            spec={
+                "title": "Payments API",
+            })
+        checkout = grafana.oss.Team("checkout", name="Checkout Team")
+        # A service with ownership, dependencies and links.
+        checkout_service_model_component = grafana.cloud.v1alpha1.ServiceModelComponent("checkout",
+            metadata={
+                "uid": "checkout-service",
+            },
+            spec={
+                "owner_ref": {
+                    "name": checkout.team_uid,
+                },
+                "depends_on_refs": [{
+                    "name": payments.metadata.uid,
+                }],
+                "identifiers": [
+                    {
+                        "key": "service_name",
+                        "value": "Checkout_Service",
+                    },
+                    {
+                        "key": "namespace",
+                        "value": "checkout-prod",
+                    },
+                ],
+                "links": [{
+                    "url": "https://github.com/example/checkout",
+                    "title": "Source code",
+                    "type": "repository",
+                }],
+                "title": "Checkout Service",
+                "description": "Handles checkout and payment orchestration.",
+            })
+        ```
+
+        ## Import
+
+        !/bin/bash
+        Import an existing Service Center component by its UID (the Kubernetes object name).
+
+        ```sh
+        $ pulumi import grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent checkout checkout-service
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +229,78 @@ class ServiceModelComponent(pulumi.CustomResource):
                  args: Optional[ServiceModelComponentArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ServiceModelComponent resource with the given unique name, props, and options.
+        Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
+
+        Services are catalog components of type `service` (the default for `spec.type`). Service Center currently
+        displays components of type `service`; components of other types are stored but not shown.
+
+        **Availability**: Grafana Cloud. The API is **v1alpha1** and may evolve; the attributes exposed here are stable.
+
+        **Naming**: `metadata.uid` is the object name, e.g. `checkout-service`. It can only contain lowercase
+        letters, numbers and dashes, must start and end with a letter or number, and must be 2 to 63 characters long.
+        Changing `metadata.uid` replaces the resource (destroy and create). The uid is also the service identifier:
+        dashboards, alerts, SLOs and other resources are matched to the service when they carry a `service_name` label
+        or tag equal to it; the `identifiers` block can add further values to match.
+
+        **Backstage catalog sync**: services [imported from Backstage](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/)
+        must be managed there, not in Terraform; otherwise the two will repeatedly overwrite each other.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        # A minimal service.
+        payments = grafana.cloud.v1alpha1.ServiceModelComponent("payments",
+            metadata={
+                "uid": "payments-api",
+            },
+            spec={
+                "title": "Payments API",
+            })
+        checkout = grafana.oss.Team("checkout", name="Checkout Team")
+        # A service with ownership, dependencies and links.
+        checkout_service_model_component = grafana.cloud.v1alpha1.ServiceModelComponent("checkout",
+            metadata={
+                "uid": "checkout-service",
+            },
+            spec={
+                "owner_ref": {
+                    "name": checkout.team_uid,
+                },
+                "depends_on_refs": [{
+                    "name": payments.metadata.uid,
+                }],
+                "identifiers": [
+                    {
+                        "key": "service_name",
+                        "value": "Checkout_Service",
+                    },
+                    {
+                        "key": "namespace",
+                        "value": "checkout-prod",
+                    },
+                ],
+                "links": [{
+                    "url": "https://github.com/example/checkout",
+                    "title": "Source code",
+                    "type": "repository",
+                }],
+                "title": "Checkout Service",
+                "description": "Handles checkout and payment orchestration.",
+            })
+        ```
+
+        ## Import
+
+        !/bin/bash
+        Import an existing Service Center component by its UID (the Kubernetes object name).
+
+        ```sh
+        $ pulumi import grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent checkout checkout-service
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ServiceModelComponentArgs args: The arguments to use to populate this resource's properties.

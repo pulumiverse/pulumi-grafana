@@ -10,6 +10,47 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Apps.V1Beta1
 {
+    /// <summary>
+    /// Manages Grafana dashboards using the new Grafana APIs.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/#new-dashboard-apis)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Apps.V1Beta1.Dashboard("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V1Beta1.Inputs.DashboardMetadataArgs
+    ///         {
+    ///             Uid = "example-dashboard",
+    ///         },
+    ///         Spec = new Grafana.Apps.V1Beta1.Inputs.DashboardSpecArgs
+    ///         {
+    ///             Title = "Example Dashboard",
+    ///             Json = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["title"] = "Example Dashboard",
+    ///                 ["uid"] = "example-dashboard",
+    ///                 ["panels"] = new[]
+    ///                 {
+    ///                 },
+    ///                 ["schemaVersion"] = 42,
+    ///             }),
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:apps/v1beta1/dashboard:Dashboard")]
     public partial class Dashboard : global::Pulumi.CustomResource
     {
@@ -55,10 +96,6 @@ namespace Pulumiverse.Grafana.Apps.V1Beta1
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:experimental/appsDashboard:AppsDashboard" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

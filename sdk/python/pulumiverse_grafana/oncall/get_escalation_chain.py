@@ -45,6 +45,9 @@ class GetEscalationChainResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The escalation chain name.
+        """
         return pulumi.get(self, "name")
 
 
@@ -61,7 +64,19 @@ class AwaitableGetEscalationChainResult(GetEscalationChainResult):
 def get_escalation_chain(name: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetEscalationChainResult:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    default = grafana.oncall.get_escalation_chain(name="default")
+    ```
+
+
+    :param _builtins.str name: The escalation chain name.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -74,7 +89,19 @@ def get_escalation_chain(name: Optional[_builtins.str] = None,
 def get_escalation_chain_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEscalationChainResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    default = grafana.oncall.get_escalation_chain(name="default")
+    ```
+
+
+    :param _builtins.str name: The escalation chain name.
     """
     __args__ = dict()
     __args__['name'] = name

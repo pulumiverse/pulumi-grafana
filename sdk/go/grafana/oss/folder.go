@@ -12,6 +12,57 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// To set the owning team without changing folder permissions, use the oss.FolderOwner resource.
+//
+// * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/folder/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			testFolder, err := oss.NewFolder(ctx, "test_folder", &oss.FolderArgs{
+//				Title: pulumi.String("Terraform Test Folder"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewDashboard(ctx, "test_folder", &oss.DashboardArgs{
+//				Folder:     testFolder.ID(),
+//				ConfigJson: pulumi.String("{\n  \\\"title\\\": \\\"Dashboard in folder\\\",\n  \\\"uid\\\": \\\"dashboard-in-folder\\\"\n}\n"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewFolder(ctx, "test_folder_with_uid", &oss.FolderArgs{
+//				Uid:   pulumi.String("test-folder-uid"),
+//				Title: pulumi.String("Terraform Test Folder With UID"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_folder.name "{{ uid }}"
+// terraform import grafana_folder.name "{{ orgID }}:{{ uid }}"
+// ```
 type Folder struct {
 	pulumi.CustomResourceState
 
@@ -19,7 +70,7 @@ type Folder struct {
 	OrgId pulumi.StringPtrOutput `pulumi:"orgId"`
 	// The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
 	ParentFolderUid pulumi.StringPtrOutput `pulumi:"parentFolderUid"`
-	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 	PreventDestroyIfNotEmpty pulumi.BoolPtrOutput `pulumi:"preventDestroyIfNotEmpty"`
 	// The title of the folder.
 	Title pulumi.StringOutput `pulumi:"title"`
@@ -39,12 +90,6 @@ func NewFolder(ctx *pulumi.Context,
 	if args.Title == nil {
 		return nil, errors.New("invalid value for required argument 'Title'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/folder:Folder"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Folder
 	err := ctx.RegisterResource("grafana:oss/folder:Folder", name, args, &resource, opts...)
@@ -72,7 +117,7 @@ type folderState struct {
 	OrgId *string `pulumi:"orgId"`
 	// The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
 	ParentFolderUid *string `pulumi:"parentFolderUid"`
-	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 	PreventDestroyIfNotEmpty *bool `pulumi:"preventDestroyIfNotEmpty"`
 	// The title of the folder.
 	Title *string `pulumi:"title"`
@@ -87,7 +132,7 @@ type FolderState struct {
 	OrgId pulumi.StringPtrInput
 	// The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
 	ParentFolderUid pulumi.StringPtrInput
-	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 	PreventDestroyIfNotEmpty pulumi.BoolPtrInput
 	// The title of the folder.
 	Title pulumi.StringPtrInput
@@ -112,7 +157,7 @@ type folderArgs struct {
 	OrgId *string `pulumi:"orgId"`
 	// The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
 	ParentFolderUid *string `pulumi:"parentFolderUid"`
-	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 	PreventDestroyIfNotEmpty *bool `pulumi:"preventDestroyIfNotEmpty"`
 	// The title of the folder.
 	Title string `pulumi:"title"`
@@ -126,7 +171,7 @@ type FolderArgs struct {
 	OrgId pulumi.StringPtrInput
 	// The uid of the parent folder. If set, the folder will be nested. If not set, the folder will be created in the root folder. Note: This requires the nestedFolders feature flag to be enabled on your Grafana instance.
 	ParentFolderUid pulumi.StringPtrInput
-	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+	// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 	PreventDestroyIfNotEmpty pulumi.BoolPtrInput
 	// The title of the folder.
 	Title pulumi.StringInput
@@ -231,7 +276,7 @@ func (o FolderOutput) ParentFolderUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Folder) pulumi.StringPtrOutput { return v.ParentFolderUid }).(pulumi.StringPtrOutput)
 }
 
-// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later.
+// Prevent deletion of the folder if it is not empty (contains dashboards or alert rules). This feature requires Grafana 10.2 or later. Defaults to `false`.
 func (o FolderOutput) PreventDestroyIfNotEmpty() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Folder) pulumi.BoolPtrOutput { return v.PreventDestroyIfNotEmpty }).(pulumi.BoolPtrOutput)
 }

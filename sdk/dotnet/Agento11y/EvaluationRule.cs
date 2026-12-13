@@ -10,6 +10,72 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Agento11y
 {
+    /// <summary>
+    /// Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
+    /// 
+    /// Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Agento11y.Evaluator("example", new()
+    ///     {
+    ///         EvaluatorId = "no_secrets",
+    ///         Version = "1",
+    ///         Kind = "regex",
+    ///         Config = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["pattern"] = "(?i)(api[_-]?key|password|secret)",
+    ///         }),
+    ///         OutputKeys = JsonSerializer.Serialize(new[]
+    ///         {
+    ///             new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["key"] = "clean",
+    ///                 ["type"] = "bool",
+    ///             },
+    ///         }),
+    ///     });
+    /// 
+    ///     var exampleEvaluationRule = new Grafana.Agento11y.EvaluationRule("example", new()
+    ///     {
+    ///         RuleId = "score_user_turns",
+    ///         Enabled = true,
+    ///         Selector = "user_visible_turn",
+    ///         SampleRate = 0.1,
+    ///         EvaluatorIds = new[]
+    ///         {
+    ///             example.EvaluatorId,
+    ///         },
+    ///         ExecutionMode = "parallel",
+    ///         FilterableTagKeys = new[]
+    ///         {
+    ///             "environment",
+    ///             "team",
+    ///         },
+    ///         Match = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["agent_name"] = "checkout-*",
+    ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_agento11y_evaluation_rule.name "{{ rule_id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:agento11y/evaluationRule:EvaluationRule")]
     public partial class EvaluationRule : global::Pulumi.CustomResource
     {

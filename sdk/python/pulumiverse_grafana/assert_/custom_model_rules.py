@@ -109,7 +109,58 @@ class CustomModelRules(pulumi.CustomResource):
                  rules: pulumi.Input[Optional[Union['CustomModelRulesRulesArgs', 'CustomModelRulesRulesArgsDict', 'outputs.CustomModelRulesRules']]] = None,
                  __props__=None):
         """
-        Create a CustomModelRules resource with the given unique name, props, and options.
+        Manages Knowledge Graph Custom Model Rules through the Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.assert_.CustomModelRules("test",
+            rules={
+                "entities": [{
+                    "defined_bies": [
+                        {
+                            "query": "up{job!=''}",
+                            "disabled": False,
+                            "label_values": {
+                                "service": "service",
+                                "job": "job",
+                            },
+                            "literals": {
+                                "_source": "up_query",
+                            },
+                        },
+                        {
+                            "query": "up{job='disabled'}",
+                            "disabled": True,
+                        },
+                    ],
+                    "type": "Service",
+                    "name": "workload | service | job",
+                    "scope": {
+                        "namespace": "namespace",
+                        "env": "asserts_env",
+                        "site": "asserts_site",
+                    },
+                    "lookup": {
+                        "workload": "workload | deployment | statefulset | daemonset | replicaset",
+                        "service": "service",
+                        "job": "job",
+                        "proxy_job": "job",
+                    },
+                }],
+            },
+            name="test-anything")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_custom_model_rules.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -123,7 +174,58 @@ class CustomModelRules(pulumi.CustomResource):
                  args: CustomModelRulesArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a CustomModelRules resource with the given unique name, props, and options.
+        Manages Knowledge Graph Custom Model Rules through the Grafana API.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.assert_.CustomModelRules("test",
+            rules={
+                "entities": [{
+                    "defined_bies": [
+                        {
+                            "query": "up{job!=''}",
+                            "disabled": False,
+                            "label_values": {
+                                "service": "service",
+                                "job": "job",
+                            },
+                            "literals": {
+                                "_source": "up_query",
+                            },
+                        },
+                        {
+                            "query": "up{job='disabled'}",
+                            "disabled": True,
+                        },
+                    ],
+                    "type": "Service",
+                    "name": "workload | service | job",
+                    "scope": {
+                        "namespace": "namespace",
+                        "env": "asserts_env",
+                        "site": "asserts_site",
+                    },
+                    "lookup": {
+                        "workload": "workload | deployment | statefulset | daemonset | replicaset",
+                        "service": "service",
+                        "job": "job",
+                        "proxy_job": "job",
+                    },
+                }],
+            },
+            name="test-anything")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_custom_model_rules.name "{{ name }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param CustomModelRulesArgs args: The arguments to use to populate this resource's properties.

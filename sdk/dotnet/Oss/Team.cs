@@ -10,6 +10,60 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var viewer = new Grafana.Oss.User("viewer", new()
+    ///     {
+    ///         Name = "Viewer",
+    ///         Email = "viewer@example.com",
+    ///         Login = "viewer",
+    ///         Password = "my-password",
+    ///     });
+    /// 
+    ///     var teamAdmin = new Grafana.Oss.User("team_admin", new()
+    ///     {
+    ///         Name = "Team Admin",
+    ///         Email = "team-admin@example.com",
+    ///         Login = "team-admin",
+    ///         Password = "my-password-2",
+    ///     });
+    /// 
+    ///     var test_team = new Grafana.Oss.Team("test-team", new()
+    ///     {
+    ///         Name = "Test Team",
+    ///         Email = "teamemail@example.com",
+    ///         Members = new[]
+    ///         {
+    ///             viewer.Email,
+    ///         },
+    ///         Admins = new[]
+    ///         {
+    ///             teamAdmin.Email,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_team.name "{{ id }}"
+    /// terraform import grafana_team.name "{{ orgID }}:{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/team:Team")]
     public partial class Team : global::Pulumi.CustomResource
     {
@@ -96,10 +150,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/team:Team" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

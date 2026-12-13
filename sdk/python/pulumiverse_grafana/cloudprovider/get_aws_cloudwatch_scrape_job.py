@@ -72,66 +72,105 @@ class GetAwsCloudwatchScrapeJobResult:
     @_builtins.property
     @pulumi.getter(name="awsAccountResourceId")
     def aws_account_resource_id(self) -> _builtins.str:
+        """
+        The ID assigned by the Grafana Cloud Provider API to an AWS Account resource that should be associated with this AWS CloudWatch Scrape Job. This can be provided by the `resource_id` attribute of the `cloudProvider.AwsAccount` resource.
+        """
         return pulumi.get(self, "aws_account_resource_id")
 
     @_builtins.property
     @pulumi.getter(name="customNamespaces")
     def custom_namespaces(self) -> Optional[Sequence['outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']]:
+        """
+        Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+        """
         return pulumi.get(self, "custom_namespaces")
 
     @_builtins.property
     @pulumi.getter(name="disabledReason")
     def disabled_reason(self) -> _builtins.str:
+        """
+        When the AWS CloudWatch Scrape Job is disabled, this will show the reason that it is in that state.
+        """
         return pulumi.get(self, "disabled_reason")
 
     @_builtins.property
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
+        """
+        Whether the AWS CloudWatch Scrape Job is enabled or not.
+        """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter(name="exportTags")
     def export_tags(self) -> _builtins.bool:
+        """
+        When enabled, AWS resource tags are exported as Prometheus labels to metrics formatted as `aws_<service_name>_info`.
+        """
         return pulumi.get(self, "export_tags")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The Terraform Resource ID. This has the format "{{ stack_id }}:{{ name }}".
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def regions(self) -> Sequence[_builtins.str]:
+        """
+        The set of AWS region names that this AWS CloudWatch Scrape Job is configured to scrape.
+        """
         return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter(name="regionsSubsetOverrideUsed")
     def regions_subset_override_used(self) -> _builtins.bool:
+        """
+        When true, the `regions` attribute will be the set of regions configured in the override. When false, the `regions` attribute will be the set of regions belonging to the AWS Account resource that is associated with this AWS CloudWatch Scrape Job.
+        """
         return pulumi.get(self, "regions_subset_override_used")
 
     @_builtins.property
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
+        """
+        The AWS ARN of the IAM role associated with the AWS Account resource that is being used by this AWS CloudWatch Scrape Job.
+        """
         return pulumi.get(self, "role_arn")
 
     @_builtins.property
     @pulumi.getter
     def services(self) -> Optional[Sequence['outputs.GetAwsCloudwatchScrapeJobServiceResult']]:
+        """
+        One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+        """
         return pulumi.get(self, "services")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.str:
+        """
+        The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "stack_id")
 
     @_builtins.property
     @pulumi.getter(name="staticLabels")
     def static_labels(self) -> Mapping[str, _builtins.str]:
+        """
+        A set of static labels to add to all metrics exported by this scrape job.
+        """
         return pulumi.get(self, "static_labels")
 
 
@@ -162,7 +201,18 @@ def get_aws_cloudwatch_scrape_job(custom_namespaces: Optional[Sequence[Union['Ge
                                   stack_id: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAwsCloudwatchScrapeJobResult:
     """
-    Use this data source to access information about an existing resource.
+    This data source allows you to look up an existing Grafana Cloud AWS CloudWatch Scrape Job resource in your stack.
+
+    Refer to Configure authentication for the Grafana Provider
+    for information on authentication and required access policy scopes.
+
+    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param _builtins.str name: The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['customNamespaces'] = custom_namespaces
@@ -192,7 +242,18 @@ def get_aws_cloudwatch_scrape_job_output(custom_namespaces: pulumi.Input[Optiona
                                          stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsCloudwatchScrapeJobResult]:
     """
-    Use this data source to access information about an existing resource.
+    This data source allows you to look up an existing Grafana Cloud AWS CloudWatch Scrape Job resource in your stack.
+
+    Refer to Configure authentication for the Grafana Provider
+    for information on authentication and required access policy scopes.
+
+    * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+
+
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobCustomNamespaceArgs', 'GetAwsCloudwatchScrapeJobCustomNamespaceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobCustomNamespaceResult']] custom_namespaces: Zero or more configuration blocks to configure custom namespaces for the AWS CloudWatch Scrape Job to scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param _builtins.str name: The name of the AWS CloudWatch Scrape Job. Part of the Terraform Resource ID.
+    :param Sequence[Union['GetAwsCloudwatchScrapeJobServiceArgs', 'GetAwsCloudwatchScrapeJobServiceArgsDict', 'outputs.GetAwsCloudwatchScrapeJobServiceResult']] services: One or more configuration blocks to dictate what this AWS CloudWatch Scrape Job should scrape. Each block must have a distinct `name` attribute. When accessing this as an attribute reference, it is a list of objects.
+    :param _builtins.str stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['customNamespaces'] = custom_namespaces

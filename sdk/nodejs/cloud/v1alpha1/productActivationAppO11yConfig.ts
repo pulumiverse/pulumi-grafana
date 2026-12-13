@@ -6,6 +6,38 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana Application Observability configurations using the Grafana APIs.
+ *
+ * This resource allows you to enable or disable application observability features.
+ *
+ * **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.cloud.v1alpha1.ProductActivationAppO11yConfig("example", {
+ *     metadata: {
+ *         uid: "global",
+ *     },
+ *     spec: {
+ *         enabled: true,
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * !/bin/bash
+ * Import an existing app observability config by its UID
+ *
+ * ```sh
+ * $ pulumi import grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig example my-app-o11y-config
+ * ```
+ */
 export class ProductActivationAppO11yConfig extends pulumi.CustomResource {
     /**
      * Get an existing ProductActivationAppO11yConfig resource's state with the given name, ID, and optional extra
@@ -81,8 +113,6 @@ export class ProductActivationAppO11yConfig extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(ProductActivationAppO11yConfig.__pulumiType, name, resourceInputs, opts);
     }
 }

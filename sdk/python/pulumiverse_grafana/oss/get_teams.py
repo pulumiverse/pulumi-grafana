@@ -44,21 +44,33 @@ class GetTeamsResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of this resource.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> _builtins.str:
+        """
+        The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def query(self) -> Optional[_builtins.str]:
+        """
+        A keyword to filter teams by name (substring match). If omitted, all teams are returned.
+        """
         return pulumi.get(self, "query")
 
     @_builtins.property
     @pulumi.getter
     def teams(self) -> Sequence['outputs.GetTeamsTeamResult']:
+        """
+        The list of matching Grafana teams.
+        """
         return pulumi.get(self, "teams")
 
 
@@ -78,7 +90,24 @@ def get_teams(org_id: Optional[_builtins.str] = None,
               query: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTeamsResult:
     """
-    Use this data source to access information about an existing resource.
+    Fetches a list of teams from Grafana, optionally filtered by a search keyword.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    all = grafana.oss.get_teams()
+    dev = grafana.oss.get_teams(query="dev")
+    ```
+
+
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+    :param _builtins.str query: A keyword to filter teams by name (substring match). If omitted, all teams are returned.
     """
     __args__ = dict()
     __args__['orgId'] = org_id
@@ -95,7 +124,24 @@ def get_teams_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = N
                      query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamsResult]:
     """
-    Use this data source to access information about an existing resource.
+    Fetches a list of teams from Grafana, optionally filtered by a search keyword.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    all = grafana.oss.get_teams()
+    dev = grafana.oss.get_teams(query="dev")
+    ```
+
+
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+    :param _builtins.str query: A keyword to filter teams by name (substring match). If omitted, all teams are returned.
     """
     __args__ = dict()
     __args__['orgId'] = org_id

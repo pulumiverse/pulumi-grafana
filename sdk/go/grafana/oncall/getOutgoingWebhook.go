@@ -11,6 +11,33 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := oncall.GetOutgoingWebhook(ctx, &oncall.GetOutgoingWebhookArgs{
+//				Name: "example_outgoing_webhook",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupOutgoingWebhook(ctx *pulumi.Context, args *LookupOutgoingWebhookArgs, opts ...pulumi.InvokeOption) (*LookupOutgoingWebhookResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupOutgoingWebhookResult
@@ -23,13 +50,15 @@ func LookupOutgoingWebhook(ctx *pulumi.Context, args *LookupOutgoingWebhookArgs,
 
 // A collection of arguments for invoking getOutgoingWebhook.
 type LookupOutgoingWebhookArgs struct {
+	// The outgoing webhook name.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getOutgoingWebhook.
 type LookupOutgoingWebhookResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id   string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// The outgoing webhook name.
 	Name string `pulumi:"name"`
 }
 
@@ -40,6 +69,7 @@ func LookupOutgoingWebhookOutput(ctx *pulumi.Context, args LookupOutgoingWebhook
 
 // A collection of arguments for invoking getOutgoingWebhook.
 type LookupOutgoingWebhookOutputArgs struct {
+	// The outgoing webhook name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -67,6 +97,7 @@ func (o LookupOutgoingWebhookResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOutgoingWebhookResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The outgoing webhook name.
 func (o LookupOutgoingWebhookResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOutgoingWebhookResult) string { return v.Name }).(pulumi.StringOutput)
 }

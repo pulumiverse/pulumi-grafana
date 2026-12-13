@@ -34,6 +34,7 @@ const (
 	// further modules follow the grouping of the upstream TF provider
 	// https://registry.terraform.io/providers/grafana/grafana/latest/docs
 	agento11yMod             = "agento11y"
+	adaptiveTraces           = "adaptiveTraces"
 	alertingMod              = "alerting"
 	appsMod                  = "apps"
 	assertsMod               = "assert"
@@ -139,7 +140,7 @@ func Provider() tfbridge.ProviderInfo {
 		Homepage:                "https://grafana.com",
 		Repository:              "https://github.com/pulumiverse/pulumi-grafana",
 		GitHubOrg:               providerName,
-		TFProviderModuleVersion: "v4",
+		TFProviderModuleVersion: "v5",
 		Config: map[string]*tfbridge.SchemaInfo{
 			"auth": {
 				Type:   stringType,
@@ -236,11 +237,6 @@ func Provider() tfbridge.ProviderInfo {
 			// Alerting
 			"grafana_apps_alertenrichment_alertenrichment_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "AlertEnrichment"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(alertingMod, "AlertEnrichment"),
-					},
-				},
 			},
 			"grafana_apps_notifications_inhibitionrule_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "NotificationsInhibitionRule"),
@@ -262,101 +258,48 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"grafana_apps_rules_alertrule_v0alpha1": {
 				Tok: grafanaVersionedResource(alertingMod, "v0alpha1", "AlertRule"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(alertingMod, "AlertRuleV0Alpha1"),
-					},
-				},
-				DeprecationMessage: "This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.AlertRule instead",
 			},
 			"grafana_apps_rules_alertrule_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "AlertRule"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaVersionedResourceAlias(alertingMod, "v0alpha1", "AlertRule"),
-					},
-				},
 			},
 			"grafana_apps_rules_recordingrule_v0alpha1": {
 				Tok: grafanaVersionedResource(alertingMod, "v0alpha1", "RecordingRule"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(alertingMod, "RecordingRuleV0Alpha1"),
-					},
-				},
-				DeprecationMessage: "This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RecordingRule instead",
 			},
 			"grafana_apps_rules_recordingrule_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "RecordingRule"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaVersionedResourceAlias(alertingMod, "v0alpha1", "RecordingRule"),
-					},
-				},
 			},
 			"grafana_apps_rules_rulesequence_v0alpha1": {
-				Tok:                grafanaVersionedResource(alertingMod, "v0alpha1", "RuleSequence"),
-				DeprecationMessage: "This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RuleSequence instead",
+				Tok: grafanaVersionedResource(alertingMod, "v0alpha1", "RuleSequence"),
 			},
 			"grafana_apps_rules_rulesequence_v1beta1": {
 				Tok: grafanaVersionedResource(alertingMod, "v1beta1", "RuleSequence"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaVersionedResourceAlias(alertingMod, "v0alpha1", "RuleSequence"),
-					},
-				},
 			},
 			"grafana_contact_point": {
 				Tok: grafanaResource(alertingMod, "ContactPoint"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "ContactPoint"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "contact_point.md",
 				},
 			},
 			"grafana_message_template": {
 				Tok: grafanaResource(alertingMod, "MessageTemplate"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "MessageTemplate"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "message_template.md",
 				},
 			},
 			"grafana_mute_timing": {
 				Tok: grafanaResource(alertingMod, "MuteTiming"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "MuteTiming"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "mute_timing.md",
 				},
 			},
 			"grafana_notification_policy": {
 				Tok: grafanaResource(alertingMod, "NotificationPolicy"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "NotificationPolicy"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "notification_policy.md",
 				},
 			},
 			"grafana_rule_group": {
 				Tok: grafanaResource(alertingMod, "RuleGroup"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "RuleGroup"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "rule_group.md",
 				},
@@ -365,11 +308,6 @@ func Provider() tfbridge.ProviderInfo {
 			// Apps
 			"grafana_apps_dashboard_dashboard_v1beta1": {
 				Tok: grafanaVersionedResource(appsMod, "v1beta1", "Dashboard"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(experimentalMod, "AppsDashboard"),
-					},
-				},
 			},
 			"grafana_apps_dashboard_dashboard_v2beta1": {
 				Tok: grafanaVersionedResource(appsMod, "v2beta1", "Dashboard"),
@@ -382,11 +320,6 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"grafana_apps_playlist_playlist_v0alpha1": {
 				Tok: grafanaVersionedResource(appsMod, "v0alpha1", "Playlist"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(experimentalMod, "AppsPlaylistV0Alpha1"),
-					},
-				},
 			},
 			"grafana_apps_playlist_playlist_v1": {
 				Tok: grafanaVersionedResource(appsMod, "v1", "Playlist"),
@@ -401,22 +334,12 @@ func Provider() tfbridge.ProviderInfo {
 			// Cloud
 			"grafana_apps_productactivation_appo11yconfig_v1alpha1": {
 				Tok: grafanaVersionedResource(cloudMod, "v1alpha1", "ProductActivationAppO11yConfig"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(cloudMod, "ProductActivationAppO11yConfigV1Alpha1"),
-					},
-				},
 			},
 			"grafana_apps_productactivation_dbo11yconfig_v1alpha1": {
 				Tok: grafanaVersionedResource(cloudMod, "v1alpha1", "ProductActivationDbO11yConfig"),
 			},
 			"grafana_apps_productactivation_k8so11yconfig_v1alpha1": {
 				Tok: grafanaVersionedResource(cloudMod, "v1alpha1", "ProductActivationK8sO11yConfig"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(cloudMod, "ProductActivationK8sO11yConfigV1Alpha1"),
-					},
-				},
 			},
 			"grafana_apps_servicemodel_component_v1alpha1": {
 				Tok: grafanaVersionedResource(cloudMod, "v1alpha1", "ServiceModelComponent"),
@@ -443,66 +366,36 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"grafana_data_source_permission": {
 				Tok: grafanaResource(enterpriseMod, "DataSourcePermission"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DataSourcePermission"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "data_source_permission.md",
 				},
 			},
 			"grafana_data_source_permission_item": {
 				Tok: grafanaResource(enterpriseMod, "DataSourcePermissionItem"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DataSourcePermissionItem"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "data_source_permission_item.md",
 				},
 			},
 			"grafana_report": {
 				Tok: grafanaResource(enterpriseMod, "Report"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Report"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "report.md",
 				},
 			},
 			"grafana_role": {
 				Tok: grafanaResource(enterpriseMod, "Role"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Role"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "role.md",
 				},
 			},
 			"grafana_role_assignment": {
 				Tok: grafanaResource(enterpriseMod, "RoleAssignment"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "RoleAssignment"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "role_assignment.md",
 				},
 			},
 			"grafana_role_assignment_item": {
 				Tok: grafanaResource(enterpriseMod, "RoleAssignmentItem"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "RoleAssignmentItem"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "role_assignment_item.md",
 				},
@@ -512,11 +405,6 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"grafana_team_external_group": {
 				Tok: grafanaResource(enterpriseMod, "TeamExternalGroup"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "TeamExternalGroup"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "team_external_group.md",
 				},
@@ -537,198 +425,111 @@ func Provider() tfbridge.ProviderInfo {
 			// OSS
 			"grafana_annotation": {
 				Tok: grafanaResource(ossMod, "Annotation"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Annotation"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "annotation.md",
 				},
 			},
 			"grafana_dashboard": {
 				Tok: grafanaResource(ossMod, "Dashboard"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Dashboard"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "dashboard.md",
 				},
 			},
 			"grafana_dashboard_permission": {
 				Tok: grafanaResource(ossMod, "DashboardPermission"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DashboardPermission"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "dashboard_permission.md",
 				},
 			},
 			"grafana_dashboard_permission_item": {
 				Tok: grafanaResource(ossMod, "DashboardPermissionItem"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DashboardPermissionItem"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "dashboard_permission_item.md",
 				},
 			},
 			"grafana_dashboard_public": {
 				Tok: grafanaResource(ossMod, "DashboardPublic"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DashboardPublic"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "dashboard_public.md",
 				},
 			},
 			"grafana_data_source": {
 				Tok: grafanaResource(ossMod, "DataSource"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DataSource"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "data_source.md",
 				},
 			},
 			"grafana_data_source_config": {
 				Tok: grafanaResource(ossMod, "DataSourceConfig"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "DataSourceConfig"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "data_source_config.md",
 				},
 			},
 			"grafana_folder": {
 				Tok: grafanaResource(ossMod, "Folder"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Folder"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "folder.md",
 				},
 			},
+			"grafana_folder_owner": {
+				Tok: grafanaResource(ossMod, "FolderOwner"),
+			},
 			"grafana_folder_permission": {
 				Tok: grafanaResource(ossMod, "FolderPermission"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "FolderPermission"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "folder_permission.md",
 				},
 			},
 			"grafana_folder_permission_item": {
 				Tok: grafanaResource(ossMod, "FolderPermissionItem"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "FolderPermissionItem"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "folder_permission_item.md",
 				},
 			},
 			"grafana_library_panel": {
 				Tok: grafanaResource(ossMod, "LibraryPanel"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "LibraryPanel"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "library_panel.md",
 				},
 			},
 			"grafana_organization": {
 				Tok: grafanaResource(ossMod, "Organization"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Organization"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "organization.md",
 				},
 			},
 			"grafana_organization_preferences": {
 				Tok: grafanaResource(ossMod, "OrganizationPreferences"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "OrganizationPreferences"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "organization_preferences.md",
 				},
 			},
 			"grafana_playlist": {
 				Tok: grafanaResource(ossMod, "Playlist"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Playlist"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "playlist.md",
 				},
 			},
 			"grafana_service_account": {
 				Tok: grafanaResource(ossMod, "ServiceAccount"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "ServiceAccount"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "service_account.md", //nolint:goconst
 				},
 			},
 			"grafana_service_account_permission": {
 				Tok: grafanaResource(ossMod, "ServiceAccountPermission"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "ServiceAccountPermission"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "service_account_permission.md",
 				},
 			},
 			"grafana_service_account_permission_item": {
 				Tok: grafanaResource(ossMod, "ServiceAccountPermissionItem"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "ServiceAccountPermissionItem"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "service_account_permission_item.md",
 				},
 			},
 			"grafana_service_account_token": {
 				Tok: grafanaResource(ossMod, "ServiceAccountToken"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "ServiceAccountToken"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "service_account.md",
 				},
@@ -738,33 +539,18 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"grafana_sso_settings": {
 				Tok: grafanaResource(ossMod, "SsoSettings"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "SsoSettings"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "sso_settings.md",
 				},
 			},
 			"grafana_team": {
 				Tok: grafanaResource(ossMod, "Team"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "Team"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "team.md",
 				},
 			},
 			"grafana_user": {
 				Tok: grafanaResource(ossMod, "User"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "User"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "user.md",
 				},
@@ -773,11 +559,6 @@ func Provider() tfbridge.ProviderInfo {
 			// SLO
 			"grafana_slo": {
 				Tok: grafanaResource(sloMod, "SLO"),
-				Aliases: []tfbridge.AliasInfo{
-					{
-						Type: grafanaResourceAlias(grafanaMod, "SLO"),
-					},
-				},
 				Docs: &tfbridge.DocInfo{
 					Source: "slo.md",
 				},
@@ -979,6 +760,7 @@ func Provider() tfbridge.ProviderInfo {
 			"index",
 			map[string]string{
 				"agento11y":            agento11yMod,
+				"adaptive_traces":      adaptiveTraces,
 				"alerting":             alertingMod,
 				"asserts":              assertsMod,
 				"assistant":            assistantMod,

@@ -51,7 +51,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string? RepeatInterval;
         /// <summary>
-        /// Child routes of this route.
+        /// Child routes. Each child route has the same schema as `spec.routes` and may be nested up to 5 levels deep.
         /// </summary>
         public readonly ImmutableArray<Outputs.NotificationsRoutingTreeSpecRouteRoute> Routes;
 

@@ -131,7 +131,7 @@ class IntegrationDefaultRouteMsteams(dict):
                  enabled: Optional[_builtins.bool] = None,
                  id: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Enable notification in MS teams.
+        :param _builtins.bool enabled: Enable notification in MS teams. Defaults to `true`.
         :param _builtins.str id: MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
         """
         if enabled is not None:
@@ -143,7 +143,7 @@ class IntegrationDefaultRouteMsteams(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in MS teams.
+        Enable notification in MS teams. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -180,7 +180,7 @@ class IntegrationDefaultRouteSlack(dict):
                  enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.str channel_id: Slack channel id. Alerts will be directed to this channel in Slack.
-        :param _builtins.bool enabled: Enable notification in Slack.
+        :param _builtins.bool enabled: Enable notification in Slack. Defaults to `true`.
         """
         if channel_id is not None:
             pulumi.set(__self__, "channel_id", channel_id)
@@ -199,7 +199,7 @@ class IntegrationDefaultRouteSlack(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in Slack.
+        Enable notification in Slack. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -210,7 +210,7 @@ class IntegrationDefaultRouteTelegram(dict):
                  enabled: Optional[_builtins.bool] = None,
                  id: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Enable notification in Telegram.
+        :param _builtins.bool enabled: Enable notification in Telegram. Defaults to `true`.
         :param _builtins.str id: Telegram channel id. Alerts will be directed to this channel in Telegram.
         """
         if enabled is not None:
@@ -222,7 +222,7 @@ class IntegrationDefaultRouteTelegram(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in Telegram.
+        Enable notification in Telegram. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -761,7 +761,7 @@ class RouteMsteams(dict):
                  enabled: Optional[_builtins.bool] = None,
                  id: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Enable notification in MS teams.
+        :param _builtins.bool enabled: Enable notification in MS teams. Defaults to `true`.
         :param _builtins.str id: MS teams channel id. Alerts will be directed to this channel in Microsoft teams.
         """
         if enabled is not None:
@@ -773,7 +773,7 @@ class RouteMsteams(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in MS teams.
+        Enable notification in MS teams. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -810,7 +810,7 @@ class RouteSlack(dict):
                  enabled: Optional[_builtins.bool] = None):
         """
         :param _builtins.str channel_id: Slack channel id. Alerts will be directed to this channel in Slack.
-        :param _builtins.bool enabled: Enable notification in Slack.
+        :param _builtins.bool enabled: Enable notification in Slack. Defaults to `true`.
         """
         if channel_id is not None:
             pulumi.set(__self__, "channel_id", channel_id)
@@ -829,7 +829,7 @@ class RouteSlack(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in Slack.
+        Enable notification in Slack. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 
@@ -840,7 +840,7 @@ class RouteTelegram(dict):
                  enabled: Optional[_builtins.bool] = None,
                  id: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enabled: Enable notification in Telegram.
+        :param _builtins.bool enabled: Enable notification in Telegram. Defaults to `true`.
         :param _builtins.str id: Telegram channel id. Alerts will be directed to this channel in Telegram.
         """
         if enabled is not None:
@@ -852,7 +852,7 @@ class RouteTelegram(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.bool]:
         """
-        Enable notification in Telegram.
+        Enable notification in Telegram. Defaults to `true`.
         """
         return pulumi.get(self, "enabled")
 

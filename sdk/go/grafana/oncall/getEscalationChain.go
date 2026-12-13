@@ -11,6 +11,33 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_chains/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := oncall.GetEscalationChain(ctx, &oncall.GetEscalationChainArgs{
+//				Name: "default",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupEscalationChain(ctx *pulumi.Context, args *LookupEscalationChainArgs, opts ...pulumi.InvokeOption) (*LookupEscalationChainResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupEscalationChainResult
@@ -23,13 +50,15 @@ func LookupEscalationChain(ctx *pulumi.Context, args *LookupEscalationChainArgs,
 
 // A collection of arguments for invoking getEscalationChain.
 type LookupEscalationChainArgs struct {
+	// The escalation chain name.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getEscalationChain.
 type LookupEscalationChainResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id   string `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// The escalation chain name.
 	Name string `pulumi:"name"`
 }
 
@@ -40,6 +69,7 @@ func LookupEscalationChainOutput(ctx *pulumi.Context, args LookupEscalationChain
 
 // A collection of arguments for invoking getEscalationChain.
 type LookupEscalationChainOutputArgs struct {
+	// The escalation chain name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -67,6 +97,7 @@ func (o LookupEscalationChainResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupEscalationChainResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The escalation chain name.
 func (o LookupEscalationChainResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupEscalationChainResult) string { return v.Name }).(pulumi.StringOutput)
 }

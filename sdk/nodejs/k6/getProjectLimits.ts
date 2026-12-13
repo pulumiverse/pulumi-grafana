@@ -4,6 +4,28 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Retrieves a k6 project limits.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testProjectLimits = new grafana.k6.Project("test_project_limits", {name: "Terraform Project Test Limits"});
+ * const testLimits = new grafana.k6.ProjectLimits("test_limits", {
+ *     projectId: testProjectLimits.id,
+ *     vuhMaxPerMonth: 10000,
+ *     vuMaxPerTest: 10000,
+ *     vuBrowserMaxPerTest: 1000,
+ *     durationMaxPerTest: 3600,
+ * });
+ * const fromProjectId = grafana.k6.getProjectLimitsOutput({
+ *     projectId: testProjectLimits.id,
+ * });
+ * ```
+ */
 export function getProjectLimits(args: GetProjectLimitsArgs, opts?: pulumi.InvokeOptions): Promise<GetProjectLimitsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("grafana:k6/getProjectLimits:getProjectLimits", {
@@ -15,6 +37,9 @@ export function getProjectLimits(args: GetProjectLimitsArgs, opts?: pulumi.Invok
  * A collection of arguments for invoking getProjectLimits.
  */
 export interface GetProjectLimitsArgs {
+    /**
+     * The identifier of the project to get limits for.
+     */
     projectId: string;
 }
 
@@ -22,13 +47,53 @@ export interface GetProjectLimitsArgs {
  * A collection of values returned by getProjectLimits.
  */
 export interface GetProjectLimitsResult {
+    /**
+     * Maximum duration of a test in seconds.
+     */
     readonly durationMaxPerTest: number;
+    /**
+     * The identifier of the project limits. This is set to the same as the project_id.
+     */
     readonly id: string;
+    /**
+     * The identifier of the project to get limits for.
+     */
     readonly projectId: string;
+    /**
+     * Maximum number of concurrent browser virtual users (VUs) used in one test.
+     */
     readonly vuBrowserMaxPerTest: number;
+    /**
+     * Maximum number of concurrent virtual users (VUs) used in one test.
+     */
     readonly vuMaxPerTest: number;
+    /**
+     * Maximum amount of virtual user hours (VU/h) used per one calendar month.
+     */
     readonly vuhMaxPerMonth: number;
 }
+/**
+ * Retrieves a k6 project limits.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testProjectLimits = new grafana.k6.Project("test_project_limits", {name: "Terraform Project Test Limits"});
+ * const testLimits = new grafana.k6.ProjectLimits("test_limits", {
+ *     projectId: testProjectLimits.id,
+ *     vuhMaxPerMonth: 10000,
+ *     vuMaxPerTest: 10000,
+ *     vuBrowserMaxPerTest: 1000,
+ *     durationMaxPerTest: 3600,
+ * });
+ * const fromProjectId = grafana.k6.getProjectLimitsOutput({
+ *     projectId: testProjectLimits.id,
+ * });
+ * ```
+ */
 export function getProjectLimitsOutput(args: GetProjectLimitsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProjectLimitsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("grafana:k6/getProjectLimits:getProjectLimits", {
@@ -40,5 +105,8 @@ export function getProjectLimitsOutput(args: GetProjectLimitsOutputArgs, opts?: 
  * A collection of arguments for invoking getProjectLimits.
  */
 export interface GetProjectLimitsOutputArgs {
+    /**
+     * The identifier of the project to get limits for.
+     */
     projectId: pulumi.Input<string>;
 }

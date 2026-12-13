@@ -171,7 +171,49 @@ class RuleAction(pulumi.CustomResource):
                  rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a RuleAction resource with the given unique name, props, and options.
+        Manages an action attached to a Grafana Agent Observability evaluation rule. When the rule's aggregate verdict matches the configured condition, matching conversations are added to one or more collections.
+
+        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        example = grafana.agento11y.Evaluator("example",
+            evaluator_id="no_secrets",
+            version="1",
+            kind="regex",
+            config=json.dumps({
+                "pattern": "(?i)(api[_-]?key|password|secret)",
+            }),
+            output_keys=json.dumps([{
+                "key": "clean",
+                "type": "bool",
+            }]))
+        example_evaluation_rule = grafana.agento11y.EvaluationRule("example",
+            rule_id="score_user_turns",
+            selector="user_visible_turn",
+            sample_rate=0.1,
+            evaluator_ids=[example.evaluator_id])
+        failed = grafana.agento11y.Collection("failed",
+            name="Failed evaluations",
+            description="Conversations where every evaluator failed.")
+        # Adds conversations to a collection when every evaluator on the rule fails.
+        example_rule_action = grafana.agento11y.RuleAction("example",
+            rule_id=example_evaluation_rule.rule_id,
+            condition="all_evaluators_fail",
+            collection_ids=[failed.id])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_agento11y_rule_action.name "{{ rule_id }}:{{ action_id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -187,7 +229,49 @@ class RuleAction(pulumi.CustomResource):
                  args: RuleActionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a RuleAction resource with the given unique name, props, and options.
+        Manages an action attached to a Grafana Agent Observability evaluation rule. When the rule's aggregate verdict matches the configured condition, matching conversations are added to one or more collections.
+
+        Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        example = grafana.agento11y.Evaluator("example",
+            evaluator_id="no_secrets",
+            version="1",
+            kind="regex",
+            config=json.dumps({
+                "pattern": "(?i)(api[_-]?key|password|secret)",
+            }),
+            output_keys=json.dumps([{
+                "key": "clean",
+                "type": "bool",
+            }]))
+        example_evaluation_rule = grafana.agento11y.EvaluationRule("example",
+            rule_id="score_user_turns",
+            selector="user_visible_turn",
+            sample_rate=0.1,
+            evaluator_ids=[example.evaluator_id])
+        failed = grafana.agento11y.Collection("failed",
+            name="Failed evaluations",
+            description="Conversations where every evaluator failed.")
+        # Adds conversations to a collection when every evaluator on the rule fails.
+        example_rule_action = grafana.agento11y.RuleAction("example",
+            rule_id=example_evaluation_rule.rule_id,
+            condition="all_evaluators_fail",
+            collection_ids=[failed.id])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_agento11y_rule_action.name "{{ rule_id }}:{{ action_id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RuleActionArgs args: The arguments to use to populate this resource's properties.

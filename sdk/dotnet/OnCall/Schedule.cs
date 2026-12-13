@@ -10,11 +10,20 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.OnCall
 {
+    /// <summary>
+    /// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/schedules/)
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_oncall_schedule.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:onCall/schedule:Schedule")]
     public partial class Schedule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Enable overrides via web UI (it will ignore ical_url_overrides).
+        /// Enable overrides via web UI (it will ignore ical*url*overrides).
         /// </summary>
         [Output("enableWebOverrides")]
         public Output<bool?> EnableWebOverrides { get; private set; } = null!;
@@ -121,7 +130,7 @@ namespace Pulumiverse.Grafana.OnCall
     public sealed class ScheduleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable overrides via web UI (it will ignore ical_url_overrides).
+        /// Enable overrides via web UI (it will ignore ical*url*overrides).
         /// </summary>
         [Input("enableWebOverrides")]
         public Input<bool>? EnableWebOverrides { get; set; }
@@ -201,7 +210,7 @@ namespace Pulumiverse.Grafana.OnCall
     public sealed class ScheduleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable overrides via web UI (it will ignore ical_url_overrides).
+        /// Enable overrides via web UI (it will ignore ical*url*overrides).
         /// </summary>
         [Input("enableWebOverrides")]
         public Input<bool>? EnableWebOverrides { get; set; }

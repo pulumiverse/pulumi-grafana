@@ -12,12 +12,90 @@ namespace Pulumiverse.Grafana.K6
 {
     public static class GetProjectAllowedLoadZones
     {
+        /// <summary>
+        /// Retrieves allowed private load zones for a k6 project.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testProjectAllowedLoadZones = new Grafana.K6.Project("test_project_allowed_load_zones", new()
+        ///     {
+        ///         Name = "Terraform Project Test Allowed Load Zones",
+        ///     });
+        /// 
+        ///     var fromProjectId = Grafana.K6.GetProjectAllowedLoadZones.Invoke(new()
+        ///     {
+        ///         ProjectId = testProjectAllowedLoadZones.Id,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetProjectAllowedLoadZonesResult> InvokeAsync(GetProjectAllowedLoadZonesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProjectAllowedLoadZonesResult>("grafana:k6/getProjectAllowedLoadZones:getProjectAllowedLoadZones", args ?? new GetProjectAllowedLoadZonesArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Retrieves allowed private load zones for a k6 project.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testProjectAllowedLoadZones = new Grafana.K6.Project("test_project_allowed_load_zones", new()
+        ///     {
+        ///         Name = "Terraform Project Test Allowed Load Zones",
+        ///     });
+        /// 
+        ///     var fromProjectId = Grafana.K6.GetProjectAllowedLoadZones.Invoke(new()
+        ///     {
+        ///         ProjectId = testProjectAllowedLoadZones.Id,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetProjectAllowedLoadZonesResult> Invoke(GetProjectAllowedLoadZonesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProjectAllowedLoadZonesResult>("grafana:k6/getProjectAllowedLoadZones:getProjectAllowedLoadZones", args ?? new GetProjectAllowedLoadZonesInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Retrieves allowed private load zones for a k6 project.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testProjectAllowedLoadZones = new Grafana.K6.Project("test_project_allowed_load_zones", new()
+        ///     {
+        ///         Name = "Terraform Project Test Allowed Load Zones",
+        ///     });
+        /// 
+        ///     var fromProjectId = Grafana.K6.GetProjectAllowedLoadZones.Invoke(new()
+        ///     {
+        ///         ProjectId = testProjectAllowedLoadZones.Id,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetProjectAllowedLoadZonesResult> Invoke(GetProjectAllowedLoadZonesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProjectAllowedLoadZonesResult>("grafana:k6/getProjectAllowedLoadZones:getProjectAllowedLoadZones", args ?? new GetProjectAllowedLoadZonesInvokeArgs(), options.WithDefaults());
     }
@@ -25,6 +103,9 @@ namespace Pulumiverse.Grafana.K6
 
     public sealed class GetProjectAllowedLoadZonesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The identifier of the project to retrieve private allowed load zones for.
+        /// </summary>
         [Input("projectId", required: true)]
         public string ProjectId { get; set; } = null!;
 
@@ -36,6 +117,9 @@ namespace Pulumiverse.Grafana.K6
 
     public sealed class GetProjectAllowedLoadZonesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The identifier of the project to retrieve private allowed load zones for.
+        /// </summary>
         [Input("projectId", required: true)]
         public Input<string> ProjectId { get; set; } = null!;
 
@@ -49,8 +133,17 @@ namespace Pulumiverse.Grafana.K6
     [OutputType]
     public sealed class GetProjectAllowedLoadZonesResult
     {
+        /// <summary>
+        /// List of allowed private k6 load zone IDs for this project.
+        /// </summary>
         public readonly ImmutableArray<string> AllowedLoadZones;
+        /// <summary>
+        /// The identifier of the project. This is set to the same as the project_id.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The identifier of the project to retrieve private allowed load zones for.
+        /// </summary>
         public readonly string ProjectId;
 
         [OutputConstructor]

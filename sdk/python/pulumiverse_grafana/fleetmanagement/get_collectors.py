@@ -35,6 +35,9 @@ class GetCollectorsResult:
     @_builtins.property
     @pulumi.getter
     def collectors(self) -> Sequence['outputs.GetCollectorsCollectorResult']:
+        """
+        List of collectors
+        """
         return pulumi.get(self, "collectors")
 
 
@@ -49,7 +52,24 @@ class AwaitableGetCollectorsResult(GetCollectorsResult):
 
 def get_collectors(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCollectorsResult:
     """
-    Use this data source to access information about an existing resource.
+    Represents a list of Grafana Fleet Management collectors.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+    * Step-by-step guide
+
+    Required access policy scopes:
+
+    * fleet-management:read
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.fleetmanagement.get_collectors()
+    ```
     """
     __args__ = dict()
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -59,7 +79,24 @@ def get_collectors(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetC
         collectors=pulumi.get(__ret__, 'collectors'))
 def get_collectors_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCollectorsResult]:
     """
-    Use this data source to access information about an existing resource.
+    Represents a list of Grafana Fleet Management collectors.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+    * Step-by-step guide
+
+    Required access policy scopes:
+
+    * fleet-management:read
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.fleetmanagement.get_collectors()
+    ```
     """
     __args__ = dict()
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)

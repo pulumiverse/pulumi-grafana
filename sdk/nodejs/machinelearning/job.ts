@@ -4,6 +4,181 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * A job defines the queries and model parameters for a machine learning task.
+ *
+ * See [the Grafana Cloud docs](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/config/) for more information
+ * on available hyperparameters for use in the `hyperParams` field.
+ *
+ * ## Example Usage
+ *
+ * ### Basic Forecast
+ *
+ * This forecast uses a Prometheus datasource, where the source query is defined in the `expr` field of the `queryParams` attribute.
+ *
+ * Other datasources are supported, but the structure `queryParams` may differ.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const foo = new grafana.oss.DataSource("foo", {
+ *     type: "prometheus",
+ *     name: "prometheus-ds-test",
+ *     uid: "prom-ds-test-uid",
+ *     url: "https://my-instance.com",
+ *     basicAuthEnabled: true,
+ *     basicAuthUsername: "username",
+ *     jsonDataEncoded: JSON.stringify({
+ *         httpMethod: "POST",
+ *         prometheusType: "Mimir",
+ *         prometheusVersion: "2.4.0",
+ *     }),
+ *     secureJsonDataEncoded: JSON.stringify({
+ *         basicAuthPassword: "password",
+ *     }),
+ * });
+ * const testJob = new grafana.machinelearning.Job("test_job", {
+ *     name: "Test Job",
+ *     metric: "tf_test_job",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: foo.uid,
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ * });
+ * ```
+ *
+ * ### Tuned Forecast
+ *
+ * This forecast has tuned hyperparameters to improve the accuracy of the model.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const foo = new grafana.oss.DataSource("foo", {
+ *     type: "prometheus",
+ *     name: "prometheus-ds-test",
+ *     uid: "prom-ds-test-uid",
+ *     url: "https://my-instance.com",
+ *     basicAuthEnabled: true,
+ *     basicAuthUsername: "username",
+ *     jsonDataEncoded: JSON.stringify({
+ *         httpMethod: "POST",
+ *         prometheusType: "Mimir",
+ *         prometheusVersion: "2.4.0",
+ *     }),
+ *     secureJsonDataEncoded: JSON.stringify({
+ *         basicAuthPassword: "password",
+ *     }),
+ * });
+ * const testJob = new grafana.machinelearning.Job("test_job", {
+ *     name: "Test Job",
+ *     metric: "tf_test_job",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: foo.uid,
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ *     hyperParams: {
+ *         daily_seasonality: "15",
+ *         weekly_seasonality: "10",
+ *     },
+ *     customLabels: {
+ *         example_label: "example_value",
+ *     },
+ * });
+ * ```
+ *
+ * ### Rescaled Forecast
+ *
+ * This forecast has had the data transformed using a power transformation in order to avoid negative lower predictions.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const foo = new grafana.oss.DataSource("foo", {
+ *     type: "prometheus",
+ *     name: "prometheus-ds-test",
+ *     uid: "prom-ds-test-uid",
+ *     url: "https://my-instance.com",
+ *     basicAuthEnabled: true,
+ *     basicAuthUsername: "username",
+ *     jsonDataEncoded: JSON.stringify({
+ *         httpMethod: "POST",
+ *         prometheusType: "Mimir",
+ *         prometheusVersion: "2.4.0",
+ *     }),
+ *     secureJsonDataEncoded: JSON.stringify({
+ *         basicAuthPassword: "password",
+ *     }),
+ * });
+ * const testJob = new grafana.machinelearning.Job("test_job", {
+ *     name: "Test Job",
+ *     metric: "tf_test_job",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: foo.uid,
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ *     hyperParams: {
+ *         transformation_id: "power",
+ *     },
+ * });
+ * ```
+ *
+ * ### Forecast with Holidays
+ *
+ * This forecast has holidays which will be taken into account when training the model.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const foo = new grafana.oss.DataSource("foo", {
+ *     type: "prometheus",
+ *     name: "prometheus-ds-test",
+ *     uid: "prom-ds-test-uid",
+ *     url: "https://my-instance.com",
+ *     basicAuthEnabled: true,
+ *     basicAuthUsername: "username",
+ *     jsonDataEncoded: JSON.stringify({
+ *         httpMethod: "POST",
+ *         prometheusType: "Mimir",
+ *         prometheusVersion: "2.4.0",
+ *     }),
+ *     secureJsonDataEncoded: JSON.stringify({
+ *         basicAuthPassword: "password",
+ *     }),
+ * });
+ * const testHoliday = new grafana.machinelearning.Holiday("test_holiday", {
+ *     customPeriods: [{
+ *         name: "First of January",
+ *         startTime: "2023-01-01T00:00:00Z",
+ *         endTime: "2023-01-02T00:00:00Z",
+ *     }],
+ *     name: "Test Holiday",
+ * });
+ * const testJob = new grafana.machinelearning.Job("test_job", {
+ *     name: "Test Job",
+ *     metric: "tf_test_job",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: foo.uid,
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ *     holidays: [testHoliday.id],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_machine_learning_job.name "{{ id }}"
+ * ```
+ */
 export class Job extends pulumi.CustomResource {
     /**
      * Get an existing Job resource's state with the given name, ID, and optional extra

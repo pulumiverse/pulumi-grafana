@@ -11,6 +11,39 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+//   - [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			adminServiceAccount, err := oss.NewServiceAccount(ctx, "admin", &oss.ServiceAccountArgs{
+//				Name:       pulumi.String("admin sa"),
+//				Role:       pulumi.String("Admin"),
+//				IsDisabled: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = oss.LookupServiceAccountOutput(ctx, oss.GetServiceAccountOutputArgs{
+//				Name: adminServiceAccount.Name,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupServiceAccount(ctx *pulumi.Context, args *LookupServiceAccountArgs, opts ...pulumi.InvokeOption) (*LookupServiceAccountResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupServiceAccountResult
@@ -23,17 +56,24 @@ func LookupServiceAccount(ctx *pulumi.Context, args *LookupServiceAccountArgs, o
 
 // A collection of arguments for invoking getServiceAccount.
 type LookupServiceAccountArgs struct {
-	Name  string  `pulumi:"name"`
+	// The name of the Service Account.
+	Name string `pulumi:"name"`
+	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId *string `pulumi:"orgId"`
 }
 
 // A collection of values returned by getServiceAccount.
 type LookupServiceAccountResult struct {
-	Id         string  `pulumi:"id"`
-	IsDisabled bool    `pulumi:"isDisabled"`
-	Name       string  `pulumi:"name"`
-	OrgId      *string `pulumi:"orgId"`
-	Role       string  `pulumi:"role"`
+	// The ID of this resource.
+	Id string `pulumi:"id"`
+	// The disabled status for the service account.
+	IsDisabled bool `pulumi:"isDisabled"`
+	// The name of the Service Account.
+	Name string `pulumi:"name"`
+	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
+	OrgId *string `pulumi:"orgId"`
+	// The basic role of the service account in the organization.
+	Role string `pulumi:"role"`
 }
 
 func LookupServiceAccountOutput(ctx *pulumi.Context, args LookupServiceAccountOutputArgs, opts ...pulumi.InvokeOption) LookupServiceAccountResultOutput {
@@ -43,7 +83,9 @@ func LookupServiceAccountOutput(ctx *pulumi.Context, args LookupServiceAccountOu
 
 // A collection of arguments for invoking getServiceAccount.
 type LookupServiceAccountOutputArgs struct {
-	Name  pulumi.StringInput    `pulumi:"name"`
+	// The name of the Service Account.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
 }
 
@@ -66,22 +108,27 @@ func (o LookupServiceAccountResultOutput) ToLookupServiceAccountResultOutputWith
 	return o
 }
 
+// The ID of this resource.
 func (o LookupServiceAccountResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// The disabled status for the service account.
 func (o LookupServiceAccountResultOutput) IsDisabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) bool { return v.IsDisabled }).(pulumi.BoolOutput)
 }
 
+// The name of the Service Account.
 func (o LookupServiceAccountResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// The Organization ID. If not set, the Org ID defined in the provider block will be used.
 func (o LookupServiceAccountResultOutput) OrgId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) *string { return v.OrgId }).(pulumi.StringPtrOutput)
 }
 
+// The basic role of the service account in the organization.
 func (o LookupServiceAccountResultOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) string { return v.Role }).(pulumi.StringOutput)
 }

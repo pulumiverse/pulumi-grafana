@@ -4,6 +4,74 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * ## Example Usage
+ *
+ * ### Forecast Alert
+ *
+ * This alert uses a forecast.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testAlertJob = new grafana.machinelearning.Job("test_alert_job", {
+ *     name: "Test Job",
+ *     metric: "tf_test_alert_job",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: "abcd12345",
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ * });
+ * const testJobAlert = new grafana.machinelearning.Alert("test_job_alert", {
+ *     jobId: testAlertJob.id,
+ *     title: "Test Alert",
+ *     anomalyCondition: "any",
+ *     threshold: ">0.8",
+ *     window: "15m",
+ *     noDataState: "OK",
+ * });
+ * ```
+ *
+ * ### Outlier Alert
+ *
+ * This alert uses an outlier detector.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testAlertOutlierDetector = new grafana.machinelearning.OutlierDetector("test_alert_outlier_detector", {
+ *     algorithm: {
+ *         config: {
+ *             epsilon: 1,
+ *         },
+ *         name: "dbscan",
+ *         sensitivity: 0.5,
+ *     },
+ *     name: "Test Outlier",
+ *     metric: "tf_test_alert_outlier",
+ *     datasourceType: "prometheus",
+ *     datasourceUid: "AbCd12345",
+ *     queryParams: {
+ *         expr: "grafanacloud_grafana_instance_active_user_count",
+ *     },
+ *     interval: 300,
+ * });
+ * const testOutlierAlert = new grafana.machinelearning.Alert("test_outlier_alert", {
+ *     outlierId: testAlertOutlierDetector.id,
+ *     title: "Test Alert",
+ *     window: "1h",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_machine_learning_alert.name "{{ id }}"
+ * ```
+ */
 export class Alert extends pulumi.CustomResource {
     /**
      * Get an existing Alert resource's state with the given name, ID, and optional extra

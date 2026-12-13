@@ -12,7 +12,7 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 
 __all__ = ['FolderOwnerArgs', 'FolderOwner']
 
@@ -144,7 +144,7 @@ class _FolderOwnerState:
         pulumi.set(self, "team_uid", value)
 
 
-@pulumi.type_token("grafana:index/folderOwner:FolderOwner")
+@pulumi.type_token("grafana:oss/folderOwner:FolderOwner")
 class FolderOwner(pulumi.CustomResource):
     @overload
     def __init__(__self__,
@@ -155,7 +155,33 @@ class FolderOwner(pulumi.CustomResource):
                  team_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a FolderOwner resource with the given unique name, props, and options.
+        Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the `folder.grafana.app/v1beta1` API and folder storage that persists owner references (legacy storage does not).
+
+        The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set `org_id` to the folder's `org_id` when managing a non-default organization.
+
+        Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A `Team` reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use `create_before_destroy` to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        security = grafana.oss.Team("security", name="Security")
+        security_folder = grafana.oss.Folder("security", title="Security dashboards")
+        security_folder_owner = grafana.oss.FolderOwner("security",
+            org_id=security_folder.org_id,
+            folder_uid=security_folder.uid,
+            team_uid=security.team_uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_folder_owner.name "{{ folderUID }}"
+        terraform import grafana_folder_owner.name "{{ orgID }}:{{ folderUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -170,7 +196,33 @@ class FolderOwner(pulumi.CustomResource):
                  args: FolderOwnerArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a FolderOwner resource with the given unique name, props, and options.
+        Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the `folder.grafana.app/v1beta1` API and folder storage that persists owner references (legacy storage does not).
+
+        The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set `org_id` to the folder's `org_id` when managing a non-default organization.
+
+        Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A `Team` reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use `create_before_destroy` to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        security = grafana.oss.Team("security", name="Security")
+        security_folder = grafana.oss.Folder("security", title="Security dashboards")
+        security_folder_owner = grafana.oss.FolderOwner("security",
+            org_id=security_folder.org_id,
+            folder_uid=security_folder.uid,
+            team_uid=security.team_uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_folder_owner.name "{{ folderUID }}"
+        terraform import grafana_folder_owner.name "{{ orgID }}:{{ folderUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param FolderOwnerArgs args: The arguments to use to populate this resource's properties.
@@ -208,7 +260,7 @@ class FolderOwner(pulumi.CustomResource):
             __props__.__dict__["team_uid"] = team_uid
             __props__.__dict__["namespace"] = None
         super(FolderOwner, __self__).__init__(
-            'grafana:index/folderOwner:FolderOwner',
+            'grafana:oss/folderOwner:FolderOwner',
             resource_name,
             __props__,
             opts)
@@ -255,7 +307,7 @@ class FolderOwner(pulumi.CustomResource):
         __props__["namespace"] = namespace
         __props__["orgId"] = org_id
         __props__["teamUid"] = team_uid
-        return pulumi.runtime.exists_resource(None, 'grafana:index/folderOwner:FolderOwner', id, __props__, opts or pulumi.ResourceOptions())
+        return pulumi.runtime.exists_resource(None, 'grafana:oss/folderOwner:FolderOwner', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="folderUid")

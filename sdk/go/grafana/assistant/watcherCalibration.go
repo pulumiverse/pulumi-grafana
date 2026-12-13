@@ -12,6 +12,49 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			alerts, err := assistant.NewWatcher(ctx, "alerts", &assistant.WatcherArgs{
+//				Name:   pulumi.String("Managed alerts"),
+//				Prompt: pulumi.String("Monitor Grafana-managed firing alerts. An empty result is an acceptable baseline."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Setup is separate so a timeout cannot taint or replace the Watcher itself.
+//			_, err = assistant.NewWatcherCalibration(ctx, "alerts", &assistant.WatcherCalibrationArgs{
+//				WatcherId:      alerts.ID(),
+//				Started:        pulumi.Bool(false),
+//				TimeoutSeconds: pulumi.Int(1200),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_assistant_watcher_calibration.name "{{ id }}"
+// ```
 type WatcherCalibration struct {
 	pulumi.CustomResourceState
 

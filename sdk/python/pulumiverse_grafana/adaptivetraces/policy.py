@@ -12,18 +12,18 @@ if sys.version_info >= (3, 11):
     from typing import NotRequired, TypedDict, TypeAlias
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
-from . import _utilities
+from .. import _utilities
 
-__all__ = ['AdaptiveTracesPolicyArgs', 'AdaptiveTracesPolicy']
+__all__ = ['PolicyArgs', 'Policy']
 
 @pulumi.input_type
-class AdaptiveTracesPolicyArgs:
+class PolicyArgs:
     def __init__(__self__, *,
                  body: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        The set of arguments for constructing a AdaptiveTracesPolicy resource.
+        The set of arguments for constructing a Policy resource.
 
         :param pulumi.Input[_builtins.str] body: The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one.
         :param pulumi.Input[_builtins.str] type: The type of the policy. It can be changed in place. Allowed values: `always_sample`, `and`, `boolean_attribute`, `bytes_limiting`, `composite`, `diversity`, `drop`, `latency`, `numeric_attribute`, `ottl_condition`, `probabilistic`, `rate_limiting`, `span_count`, `status_code`, `string_attribute`, `trace_flags`, `trace_state`, `volumetric`.
@@ -72,7 +72,7 @@ class AdaptiveTracesPolicyArgs:
 
 
 @pulumi.input_type
-class _AdaptiveTracesPolicyState:
+class _PolicyState:
     def __init__(__self__, *,
                  body: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -80,7 +80,7 @@ class _AdaptiveTracesPolicyState:
                  version_created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  version_created_by: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        Input properties used for looking up and filtering AdaptiveTracesPolicy resources.
+        Input properties used for looking up and filtering Policy resources.
 
         :param pulumi.Input[_builtins.str] body: The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one.
         :param pulumi.Input[_builtins.str] name: The name of the policy.
@@ -160,8 +160,8 @@ class _AdaptiveTracesPolicyState:
         pulumi.set(self, "version_created_by", value)
 
 
-@pulumi.type_token("grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy")
-class AdaptiveTracesPolicy(pulumi.CustomResource):
+@pulumi.type_token("grafana:adaptiveTraces/policy:Policy")
+class Policy(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -171,7 +171,86 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a AdaptiveTracesPolicy resource with the given unique name, props, and options.
+        Manages a Grafana Cloud Adaptive Traces sampling policy.
+
+        Each resource manages one policy, identified by the UUID that the API assigns, and can be imported with it. Policies that the API creates itself, such as those of type `anomaly`, are never read, adopted or deleted by this resource.
+
+        Notes:
+
+        * Creating the first policy on a stack starts Adaptive Traces filtering, and deleting the last one stops it.
+        * Only one active `diversity` policy and one active `volumetric` policy are allowed per stack.
+        * A `drop` policy discards the traces that match all of its sub-policies, where an `and` policy keeps them. The API accepts one only while a policy of another type, other than `anomaly`, exists. Use `depends_on` to create it after, and destroy it before, the policies it relies on.
+        * Expiring policies are not supported. A policy that has an expiry cannot be imported, and an expiry set outside Terraform is cleared the next time Terraform updates the policy.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/)
+
+        Required access policy scopes:
+
+        * adaptive-traces-policies:read
+        * adaptive-traces-policies:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        # Requires an access policy token with the adaptive-traces-policies:read and
+        # adaptive-traces-policies:write scopes, set as adaptive_traces_auth.
+        #
+        # Creating the first policy on a stack starts Adaptive Traces filtering, and
+        # deleting the last one stops it.
+        # The default policies that Adaptive Traces suggests as a starting point.
+        errors = grafana.adaptivetraces.Policy("errors",
+            name="Keep all traces with errors",
+            type="status_code",
+            body=json.dumps({
+                "status_codes": ["ERROR"],
+            }))
+        diversity = grafana.adaptivetraces.Policy("diversity",
+            name="Sample unique traces",
+            type="diversity",
+            body=json.dumps({}))
+        latency = grafana.adaptivetraces.Policy("latency",
+            name="Sample slow traces",
+            type="latency",
+            body=json.dumps({
+                "threshold_ms": 8000,
+            }))
+        volumetric = grafana.adaptivetraces.Policy("volumetric",
+            name="Sample 5 percent of traces by volume",
+            type="volumetric",
+            body=json.dumps({
+                "sampling_percentage": 5,
+            }))
+        # The API only accepts a drop policy while an active policy of another type
+        # exists, so make it depend on one to create it last and destroy it first.
+        drop_health_checks = grafana.adaptivetraces.Policy("drop_health_checks",
+            name="Drop health check traces",
+            type="drop",
+            body=json.dumps({
+                "drop_sub_policy": [{
+                    "name": "health-checks",
+                    "type": "string_attribute",
+                    "string_attribute": {
+                        "key": "url.path",
+                        "values": [
+                            "/health",
+                            "/metrics",
+                        ],
+                    },
+                }],
+            }),
+            opts = pulumi.ResourceOptions(depends_on=[errors]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_adaptive_traces_policy.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -183,18 +262,97 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: AdaptiveTracesPolicyArgs,
+                 args: PolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AdaptiveTracesPolicy resource with the given unique name, props, and options.
+        Manages a Grafana Cloud Adaptive Traces sampling policy.
+
+        Each resource manages one policy, identified by the UUID that the API assigns, and can be imported with it. Policies that the API creates itself, such as those of type `anomaly`, are never read, adopted or deleted by this resource.
+
+        Notes:
+
+        * Creating the first policy on a stack starts Adaptive Traces filtering, and deleting the last one stops it.
+        * Only one active `diversity` policy and one active `volumetric` policy are allowed per stack.
+        * A `drop` policy discards the traces that match all of its sub-policies, where an `and` policy keeps them. The API accepts one only while a policy of another type, other than `anomaly`, exists. Use `depends_on` to create it after, and destroy it before, the policies it relies on.
+        * Expiring policies are not supported. A policy that has an expiry cannot be imported, and an expiry set outside Terraform is cleared the next time Terraform updates the policy.
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/)
+
+        Required access policy scopes:
+
+        * adaptive-traces-policies:read
+        * adaptive-traces-policies:write
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        # Requires an access policy token with the adaptive-traces-policies:read and
+        # adaptive-traces-policies:write scopes, set as adaptive_traces_auth.
+        #
+        # Creating the first policy on a stack starts Adaptive Traces filtering, and
+        # deleting the last one stops it.
+        # The default policies that Adaptive Traces suggests as a starting point.
+        errors = grafana.adaptivetraces.Policy("errors",
+            name="Keep all traces with errors",
+            type="status_code",
+            body=json.dumps({
+                "status_codes": ["ERROR"],
+            }))
+        diversity = grafana.adaptivetraces.Policy("diversity",
+            name="Sample unique traces",
+            type="diversity",
+            body=json.dumps({}))
+        latency = grafana.adaptivetraces.Policy("latency",
+            name="Sample slow traces",
+            type="latency",
+            body=json.dumps({
+                "threshold_ms": 8000,
+            }))
+        volumetric = grafana.adaptivetraces.Policy("volumetric",
+            name="Sample 5 percent of traces by volume",
+            type="volumetric",
+            body=json.dumps({
+                "sampling_percentage": 5,
+            }))
+        # The API only accepts a drop policy while an active policy of another type
+        # exists, so make it depend on one to create it last and destroy it first.
+        drop_health_checks = grafana.adaptivetraces.Policy("drop_health_checks",
+            name="Drop health check traces",
+            type="drop",
+            body=json.dumps({
+                "drop_sub_policy": [{
+                    "name": "health-checks",
+                    "type": "string_attribute",
+                    "string_attribute": {
+                        "key": "url.path",
+                        "values": [
+                            "/health",
+                            "/metrics",
+                        ],
+                    },
+                }],
+            }),
+            opts = pulumi.ResourceOptions(depends_on=[errors]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_adaptive_traces_policy.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
-        :param AdaptiveTracesPolicyArgs args: The arguments to use to populate this resource's properties.
+        :param PolicyArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
         """
         ...
     def __init__(__self__, resource_name: str, *args, **kwargs):
-        resource_args, opts = _utilities.get_resource_args_opts(AdaptiveTracesPolicyArgs, pulumi.ResourceOptions, *args, **kwargs)
+        resource_args, opts = _utilities.get_resource_args_opts(PolicyArgs, pulumi.ResourceOptions, *args, **kwargs)
         if resource_args is not None:
             __self__._internal_init(resource_name, opts, **resource_args.__dict__)
         else:
@@ -213,7 +371,7 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
         if opts.id is None:
             if __props__ is not None:
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
-            __props__ = AdaptiveTracesPolicyArgs.__new__(AdaptiveTracesPolicyArgs)
+            __props__ = PolicyArgs.__new__(PolicyArgs)
 
             if body is None and not opts.urn:
                 raise TypeError("Missing required property 'body'")
@@ -224,8 +382,8 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
             __props__.__dict__["type"] = type
             __props__.__dict__["version_created_at"] = None
             __props__.__dict__["version_created_by"] = None
-        super(AdaptiveTracesPolicy, __self__).__init__(
-            'grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy',
+        super(Policy, __self__).__init__(
+            'grafana:adaptiveTraces/policy:Policy',
             resource_name,
             __props__,
             opts)
@@ -238,9 +396,9 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None,
             version_created_at: pulumi.Input[Optional[_builtins.str]] = None,
-            version_created_by: pulumi.Input[Optional[_builtins.str]] = None) -> 'AdaptiveTracesPolicy':
+            version_created_by: pulumi.Input[Optional[_builtins.str]] = None) -> 'Policy':
         """
-        Get an existing AdaptiveTracesPolicy resource's state with the given name, id, and optional extra
+        Get an existing Policy resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
 
         :param str resource_name: The unique name of the resulting resource.
@@ -254,14 +412,14 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
-        __props__ = _AdaptiveTracesPolicyState.__new__(_AdaptiveTracesPolicyState)
+        __props__ = _PolicyState.__new__(_PolicyState)
 
         __props__.__dict__["body"] = body
         __props__.__dict__["name"] = name
         __props__.__dict__["type"] = type
         __props__.__dict__["version_created_at"] = version_created_at
         __props__.__dict__["version_created_by"] = version_created_by
-        return AdaptiveTracesPolicy(resource_name, opts=opts, __props__=__props__)
+        return Policy(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
@@ -277,7 +435,7 @@ class AdaptiveTracesPolicy(pulumi.CustomResource):
         __props__["type"] = type
         __props__["versionCreatedAt"] = version_created_at
         __props__["versionCreatedBy"] = version_created_by
-        return pulumi.runtime.exists_resource(None, 'grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy', id, __props__, opts or pulumi.ResourceOptions())
+        return pulumi.runtime.exists_resource(None, 'grafana:adaptiveTraces/policy:Policy', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

@@ -4,6 +4,37 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages service account tokens of a Grafana Cloud stack using the Cloud API
+ * This can be used to bootstrap a management service account token for a new stack
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+ *
+ * Required access policy scopes:
+ *
+ * * stack-service-accounts:write
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const cloudSa = new grafana.cloud.StackServiceAccount("cloud_sa", {
+ *     stackSlug: "<your stack slug>",
+ *     name: "cloud service account",
+ *     role: "Admin",
+ *     isDisabled: false,
+ * });
+ * const foo = new grafana.cloud.StackServiceAccountToken("foo", {
+ *     stackSlug: "<your stack slug>",
+ *     name: "key_foo",
+ *     serviceAccountId: cloudSa.id,
+ * });
+ * export const serviceAccountTokenFooKey = foo.key;
+ * ```
+ */
 export class StackServiceAccountToken extends pulumi.CustomResource {
     /**
      * Get an existing StackServiceAccountToken resource's state with the given name, ID, and optional extra

@@ -10,11 +10,81 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting
 {
+    /// <summary>
+    /// Manages Grafana Alerting mute timings.
+    /// 
+    /// &gt; **Deprecated:** use `grafana.alerting/v1beta1.NotificationsTimeInterval` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+    /// 
+    /// * Official documentation
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#mute-timings)
+    /// 
+    /// This resource requires Grafana 9.1.0 or later.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myMuteTiming = new Grafana.Alerting.MuteTiming("my_mute_timing", new()
+    ///     {
+    ///         Intervals = new[]
+    ///         {
+    ///             new Grafana.Alerting.Inputs.MuteTimingIntervalArgs
+    ///             {
+    ///                 Times = new[]
+    ///                 {
+    ///                     new Grafana.Alerting.Inputs.MuteTimingIntervalTimeArgs
+    ///                     {
+    ///                         Start = "04:56",
+    ///                         End = "14:17",
+    ///                     },
+    ///                 },
+    ///                 Weekdays = new[]
+    ///                 {
+    ///                     "monday",
+    ///                     "tuesday:thursday",
+    ///                 },
+    ///                 DaysOfMonths = new[]
+    ///                 {
+    ///                     "1:7",
+    ///                     "-1",
+    ///                 },
+    ///                 Months = new[]
+    ///                 {
+    ///                     "1:3",
+    ///                     "december",
+    ///                 },
+    ///                 Years = new[]
+    ///                 {
+    ///                     "2030",
+    ///                     "2025:2026",
+    ///                 },
+    ///                 Location = "America/New_York",
+    ///             },
+    ///         },
+    ///         Name = "My Mute Timing",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_mute_timing.name "{{ name }}"
+    /// terraform import grafana_mute_timing.name "{{ orgID }}:{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/muteTiming:MuteTiming")]
     public partial class MuteTiming : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Output("disableProvenance")]
         public Output<bool?> DisableProvenance { get; private set; } = null!;
@@ -61,10 +131,6 @@ namespace Pulumiverse.Grafana.Alerting
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/muteTiming:MuteTiming" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -89,7 +155,7 @@ namespace Pulumiverse.Grafana.Alerting
     public sealed class MuteTimingArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }
@@ -127,7 +193,7 @@ namespace Pulumiverse.Grafana.Alerting
     public sealed class MuteTimingState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API.
+        /// Allow modifying the mute timing from other sources than Terraform or the Grafana API. Defaults to `False`.
         /// </summary>
         [Input("disableProvenance")]
         public Input<bool>? DisableProvenance { get; set; }

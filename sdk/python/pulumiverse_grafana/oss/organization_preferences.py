@@ -31,7 +31,7 @@ class OrganizationPreferencesArgs:
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[_builtins.str] theme: The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         :param pulumi.Input[_builtins.str] timezone: The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
-        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         if home_dashboard_uid is not None:
             pulumi.set(__self__, "home_dashboard_uid", home_dashboard_uid)
@@ -96,7 +96,7 @@ class OrganizationPreferencesArgs:
     @pulumi.getter(name="weekStart")
     def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         return pulumi.get(self, "week_start")
 
@@ -120,7 +120,7 @@ class _OrganizationPreferencesState:
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[_builtins.str] theme: The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         :param pulumi.Input[_builtins.str] timezone: The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
-        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         if home_dashboard_uid is not None:
             pulumi.set(__self__, "home_dashboard_uid", home_dashboard_uid)
@@ -185,7 +185,7 @@ class _OrganizationPreferencesState:
     @pulumi.getter(name="weekStart")
     def week_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         return pulumi.get(self, "week_start")
 
@@ -207,7 +207,27 @@ class OrganizationPreferences(pulumi.CustomResource):
                  week_start: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a OrganizationPreferences resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.OrganizationPreferences("test",
+            theme="light",
+            timezone="utc",
+            week_start="sunday")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_organization_preferences.name "{{ orgID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -215,7 +235,7 @@ class OrganizationPreferences(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[_builtins.str] theme: The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         :param pulumi.Input[_builtins.str] timezone: The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
-        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         ...
     @overload
@@ -224,7 +244,27 @@ class OrganizationPreferences(pulumi.CustomResource):
                  args: Optional[OrganizationPreferencesArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a OrganizationPreferences resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/organization-management/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/preferences/#get-current-org-prefs)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.OrganizationPreferences("test",
+            theme="light",
+            timezone="utc",
+            week_start="sunday")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_organization_preferences.name "{{ orgID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param OrganizationPreferencesArgs args: The arguments to use to populate this resource's properties.
@@ -260,8 +300,6 @@ class OrganizationPreferences(pulumi.CustomResource):
             __props__.__dict__["theme"] = theme
             __props__.__dict__["timezone"] = timezone
             __props__.__dict__["week_start"] = week_start
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/organizationPreferences:OrganizationPreferences")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(OrganizationPreferences, __self__).__init__(
             'grafana:oss/organizationPreferences:OrganizationPreferences',
             resource_name,
@@ -288,7 +326,7 @@ class OrganizationPreferences(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
         :param pulumi.Input[_builtins.str] theme: The Organization theme. Any string value is supported, including custom themes. Common values are `light`, `dark`, `system`, or an empty string for the default.
         :param pulumi.Input[_builtins.str] timezone: The Organization timezone. Any string value is supported, including IANA timezone names. Common values are `utc`, `browser`, or an empty string for the default.
-        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        :param pulumi.Input[_builtins.str] week_start: The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -353,7 +391,7 @@ class OrganizationPreferences(pulumi.CustomResource):
     @pulumi.getter(name="weekStart")
     def week_start(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default.
+        The Organization week start day. Available values are `sunday`, `monday`, `saturday`, or an empty string for the default. Defaults to ``.
         """
         return pulumi.get(self, "week_start")
 

@@ -11,6 +11,76 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Saved Queries, also known as the Query Library, using the Grafana App Platform API (`queries.grafana.app/v1`).
+//
+// The datasource query stored in each target, the target's variable replacements, and a variable's value list definition are passed as raw JSON strings (use `jsonencode()`) because their shape depends on the datasource.
+//
+// * [Query Library documentation](https://grafana.com/docs/grafana/latest/explore/query-management/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"refId": "A",
+//				"expr":  "rate(http_requests_total[$__rate_interval])",
+//				"datasource": map[string]string{
+//					"type": "prometheus",
+//					"uid":  "my-prometheus-uid",
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = apps.NewQuery(ctx, "example", &apps.QueryArgs{
+//				Metadata: &v1.QueryMetadataArgs{
+//					Uid: pulumi.String("example-saved-query"),
+//				},
+//				Spec: &v1.QuerySpecArgs{
+//					Targets: v1.QuerySpecTargetArray{
+//						&v1.QuerySpecTargetArgs{
+//							PropertiesJson: pulumi.String(json0),
+//						},
+//					},
+//					Title:       pulumi.String("Requests per second"),
+//					Description: pulumi.String("Prometheus rate of HTTP requests"),
+//					IsVisible:   pulumi.Bool(true),
+//					Tags: pulumi.StringArray{
+//						pulumi.String("http"),
+//						pulumi.String("prometheus"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// !/bin/bash
+// Import an existing saved query by its UID
+//
+// ```sh
+// $ pulumi import grafana:apps/v1/query:Query example example-saved-query
+// ```
 type Query struct {
 	pulumi.CustomResourceState
 

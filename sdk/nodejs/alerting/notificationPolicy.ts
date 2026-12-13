@@ -6,6 +6,109 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Sets the global notification policy for Grafana.
+ *
+ * > This resource manages the entire notification policy tree and overwrites its policies. However, it does not overwrite internal policies created when alert rules directly set a contact point for notifications.
+ *
+ * * Official documentation
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-policies)
+ *
+ * This resource requires Grafana 9.1.0 or later.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const aContactPoint = new grafana.alerting.ContactPoint("a_contact_point", {
+ *     emails: [{
+ *         addresses: [
+ *             "one@company.org",
+ *             "two@company.org",
+ *         ],
+ *         message: "{{ len .Alerts.Firing }} firing.",
+ *     }],
+ *     name: "A Contact Point",
+ * });
+ * const aMuteTiming = new grafana.alerting.MuteTiming("a_mute_timing", {
+ *     intervals: [{
+ *         weekdays: ["monday"],
+ *     }],
+ *     name: "Some Mute Timing",
+ * });
+ * const workingHours = new grafana.alerting.MuteTiming("working_hours", {
+ *     intervals: [{
+ *         times: [{
+ *             start: "09:00",
+ *             end: "18:00",
+ *         }],
+ *     }],
+ *     name: "Working Hours",
+ * });
+ * const myNotificationPolicy = new grafana.alerting.NotificationPolicy("my_notification_policy", {
+ *     policies: [
+ *         {
+ *             matchers: [
+ *                 {
+ *                     label: "mylabel",
+ *                     match: "=",
+ *                     value: "myvalue",
+ *                 },
+ *                 {
+ *                     label: "alertname",
+ *                     match: "=",
+ *                     value: "CPU Usage",
+ *                 },
+ *                 {
+ *                     label: "Name",
+ *                     match: "=~",
+ *                     value: "host.*|host-b.*",
+ *                 },
+ *             ],
+ *             policies: [{
+ *                 matchers: [{
+ *                     label: "sublabel",
+ *                     match: "=",
+ *                     value: "subvalue",
+ *                 }],
+ *                 contactPoint: aContactPoint.name,
+ *                 groupBies: ["..."],
+ *             }],
+ *             contactPoint: aContactPoint.name,
+ *             "continue": true,
+ *             muteTimings: [aMuteTiming.name],
+ *             activeTimings: [workingHours.name],
+ *             groupWait: "45s",
+ *             groupInterval: "6m",
+ *             repeatInterval: "3h",
+ *         },
+ *         {
+ *             matchers: [{
+ *                 label: "anotherlabel",
+ *                 match: "=~",
+ *                 value: "another value.*",
+ *             }],
+ *             contactPoint: aContactPoint.name,
+ *             groupBies: ["..."],
+ *         },
+ *     ],
+ *     groupBies: ["..."],
+ *     contactPoint: aContactPoint.name,
+ *     groupWait: "45s",
+ *     groupInterval: "6m",
+ *     repeatInterval: "3h",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_notification_policy.name "{{ anyString }}"
+ * terraform import grafana_notification_policy.name "{{ orgID }}:{{ anyString }}"
+ * ```
+ */
 export class NotificationPolicy extends pulumi.CustomResource {
     /**
      * Get an existing NotificationPolicy resource's state with the given name, ID, and optional extra
@@ -50,7 +153,7 @@ export class NotificationPolicy extends pulumi.CustomResource {
      */
     declare public readonly contactPoint: pulumi.Output<string>;
     /**
-     * Allow modifying the notification policy from other sources than Terraform or the Grafana API.
+     * Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     declare public readonly disableProvenance: pulumi.Output<boolean | undefined>;
     /**
@@ -117,8 +220,6 @@ export class NotificationPolicy extends pulumi.CustomResource {
             resourceInputs["repeatInterval"] = args?.repeatInterval;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/notificationPolicy:NotificationPolicy" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(NotificationPolicy.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -132,7 +233,7 @@ export interface NotificationPolicyState {
      */
     contactPoint?: pulumi.Input<string | undefined>;
     /**
-     * Allow modifying the notification policy from other sources than Terraform or the Grafana API.
+     * Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
@@ -170,7 +271,7 @@ export interface NotificationPolicyArgs {
      */
     contactPoint: pulumi.Input<string>;
     /**
-     * Allow modifying the notification policy from other sources than Terraform or the Grafana API.
+     * Allow modifying the notification policy from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**

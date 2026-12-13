@@ -307,7 +307,50 @@ class McpServer(pulumi.CustomResource):
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a McpServer resource with the given unique name, props, and options.
+        Manages a Grafana Assistant MCP server integration.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        mcp_token = config.require("mcpToken")
+        example = grafana.assistant.McpServer("example",
+            configuration={
+                "url": "https://example.com/mcp/",
+            },
+            name="Example MCP server",
+            scope="tenant",
+            applications=["assistant"],
+            custom_headers={
+                "Authorization": f"Bearer {mcp_token}",
+            })
+        github_app_private_key = config.require("githubAppPrivateKey")
+        # Authenticate a GitHub MCP server with a GitHub App installation instead of a personal access token.
+        github = grafana.assistant.McpServer("github",
+            configuration={
+                "url": "https://api.githubcopilot.com/mcp/",
+            },
+            github_app={
+                "app_id": 123456,
+                "installation_id": 12345678,
+                "private_key": github_app_private_key,
+            },
+            name="GitHub",
+            scope="tenant",
+            applications=["assistant"])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_mcp_server.name "{{ id }}"
+        ```
+
+        After importing a server that uses `github_app`, the first plan shows an update to `github_app.private_key_hash`, because the write-only private key isn't stored in state. Applying it resends the key, which the Assistant treats as a credential change: it rebuilds the MCP client and clears the server's cached tool list.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -327,7 +370,50 @@ class McpServer(pulumi.CustomResource):
                  args: McpServerArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a McpServer resource with the given unique name, props, and options.
+        Manages a Grafana Assistant MCP server integration.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        mcp_token = config.require("mcpToken")
+        example = grafana.assistant.McpServer("example",
+            configuration={
+                "url": "https://example.com/mcp/",
+            },
+            name="Example MCP server",
+            scope="tenant",
+            applications=["assistant"],
+            custom_headers={
+                "Authorization": f"Bearer {mcp_token}",
+            })
+        github_app_private_key = config.require("githubAppPrivateKey")
+        # Authenticate a GitHub MCP server with a GitHub App installation instead of a personal access token.
+        github = grafana.assistant.McpServer("github",
+            configuration={
+                "url": "https://api.githubcopilot.com/mcp/",
+            },
+            github_app={
+                "app_id": 123456,
+                "installation_id": 12345678,
+                "private_key": github_app_private_key,
+            },
+            name="GitHub",
+            scope="tenant",
+            applications=["assistant"])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_mcp_server.name "{{ id }}"
+        ```
+
+        After importing a server that uses `github_app`, the first plan shows an update to `github_app.private_key_hash`, because the write-only private key isn't stored in state. Applying it resends the key, which the Assistant treats as a credential change: it rebuilds the MCP client and clears the server's cached tool list.
+
 
         :param str resource_name: The name of the resource.
         :param McpServerArgs args: The arguments to use to populate this resource's properties.

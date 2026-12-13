@@ -49,16 +49,25 @@ class GetAccessPoliciesResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="nameFilter")
     def name_filter(self) -> Optional[_builtins.str]:
+        """
+        If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+        """
         return pulumi.get(self, "name_filter")
 
     @_builtins.property
     @pulumi.getter(name="regionFilter")
     def region_filter(self) -> Optional[_builtins.str]:
+        """
+        If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
+        """
         return pulumi.get(self, "region_filter")
 
 
@@ -78,7 +87,18 @@ def get_access_policies(name_filter: Optional[_builtins.str] = None,
                         region_filter: Optional[_builtins.str] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAccessPoliciesResult:
     """
-    Use this data source to access information about an existing resource.
+    Fetches access policies from Grafana Cloud.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+
+    Required access policy scopes:
+
+    * accesspolicies:read
+
+
+    :param _builtins.str name_filter: If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+    :param _builtins.str region_filter: If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
     """
     __args__ = dict()
     __args__['nameFilter'] = name_filter
@@ -95,7 +115,18 @@ def get_access_policies_output(name_filter: pulumi.Input[Optional[Optional[_buil
                                region_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessPoliciesResult]:
     """
-    Use this data source to access information about an existing resource.
+    Fetches access policies from Grafana Cloud.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+
+    Required access policy scopes:
+
+    * accesspolicies:read
+
+
+    :param _builtins.str name_filter: If set, only access policies with the specified name will be returned. This is faster than filtering in Terraform.
+    :param _builtins.str region_filter: If set, only access policies in the specified region will be returned. Otherwise, fetches from all available regions (more resource intensive).
     """
     __args__ = dict()
     __args__['nameFilter'] = name_filter

@@ -12,10 +12,298 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Prometheus Rules configurations through Grafana Asserts API. Allows creation and management of custom Prometheus recording and alerting rules.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assert"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Basic recording rule for latency metrics
+//			_, err := assert.NewPromRuleFile(ctx, "latency_metrics", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:latency:p95"),
+//								Expr:   pulumi.String("histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))"),
+//								Labels: pulumi.StringMap{
+//									"source":   pulumi.String("custom_instrumentation"),
+//									"severity": pulumi.String("info"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:latency:p99"),
+//								Expr:   pulumi.String("histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))"),
+//								Labels: pulumi.StringMap{
+//									"source":   pulumi.String("custom_instrumentation"),
+//									"severity": pulumi.String("info"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("latency_recording_rules"),
+//						Interval: pulumi.String("30s"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-latency-metrics"),
+//				Active: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Alert rules for high latency
+//			_, err = assert.NewPromRuleFile(ctx, "latency_alerts", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("HighLatency"),
+//								Expr:     pulumi.String("histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 0.5"),
+//								Duration: pulumi.String("5m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("warning"),
+//									"category": pulumi.String("Latency"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary":     pulumi.String("High latency detected"),
+//									"description": pulumi.String("P99 latency is above 500ms for 5 minutes"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("VeryHighLatency"),
+//								Expr:     pulumi.String("histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m])) > 1.0"),
+//								Duration: pulumi.String("2m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("critical"),
+//									"category": pulumi.String("Latency"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary":     pulumi.String("Very high latency detected"),
+//									"description": pulumi.String("P99 latency is above 1 second"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("latency_alerting"),
+//						Interval: pulumi.String("30s"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-latency-alerts"),
+//				Active: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Comprehensive monitoring rules with multiple groups
+//			_, err = assert.NewPromRuleFile(ctx, "comprehensive_monitoring", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:latency:p99"),
+//								Expr:   pulumi.String("histogram_quantile(0.99, rate(http_request_duration_seconds_bucket[5m]))"),
+//								Labels: pulumi.StringMap{
+//									"source": pulumi.String("custom"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("HighLatency"),
+//								Expr:     pulumi.String("custom:latency:p99 > 0.5"),
+//								Duration: pulumi.String("5m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("warning"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary": pulumi.String("High latency detected"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("latency_monitoring"),
+//						Interval: pulumi.String("30s"),
+//					},
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:error:rate"),
+//								Expr:   pulumi.String("rate(http_requests_total{status=~\"5..\"}[5m])"),
+//								Labels: pulumi.StringMap{
+//									"source": pulumi.String("custom"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("HighErrorRate"),
+//								Expr:     pulumi.String("custom:error:rate > 0.1"),
+//								Duration: pulumi.String("10m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("critical"),
+//									"category": pulumi.String("Errors"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary":     pulumi.String("High error rate detected"),
+//									"description": pulumi.String("Error rate is above 10%"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("error_monitoring"),
+//						Interval: pulumi.String("1m"),
+//					},
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:throughput:total"),
+//								Expr:   pulumi.String("sum(rate(http_requests_total[5m]))"),
+//								Labels: pulumi.StringMap{
+//									"source": pulumi.String("custom"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("LowThroughput"),
+//								Expr:     pulumi.String("custom:throughput:total < 10"),
+//								Duration: pulumi.String("5m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("warning"),
+//									"category": pulumi.String("Throughput"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary":     pulumi.String("Low throughput detected"),
+//									"description": pulumi.String("Request throughput is below 10 requests/second"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("throughput_monitoring"),
+//						Interval: pulumi.String("1m"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-comprehensive-monitoring"),
+//				Active: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Rules with conditional enablement
+//			_, err = assert.NewPromRuleFile(ctx, "conditional_rules", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("TestAlert"),
+//								Expr:     pulumi.String("up == 0"),
+//								Duration: pulumi.String("1m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("info"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary": pulumi.String("Test alert that is disabled in production"),
+//								},
+//								DisableInGroups: pulumi.StringArray{
+//									pulumi.String("production"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("CriticalAlert"),
+//								Expr:     pulumi.String("up == 0"),
+//								Duration: pulumi.String("30s"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("critical"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary": pulumi.String("Critical alert that fires in all environments"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("environment_specific_rules"),
+//						Interval: pulumi.String("30s"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-conditional-rules"),
+//				Active: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Inactive rules (for staging/testing)
+//			_, err = assert.NewPromRuleFile(ctx, "staging_rules", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("staging:test:metric"),
+//								Expr:   pulumi.String("up"),
+//								Labels: pulumi.StringMap{
+//									"environment": pulumi.String("staging"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("staging_tests"),
+//						Interval: pulumi.String("1m"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-staging-rules"),
+//				Active: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// SLO-based alerting
+//			_, err = assert.NewPromRuleFile(ctx, "slo_alerts", &assert.PromRuleFileArgs{
+//				Groups: assert.PromRuleFileGroupArray{
+//					&assert.PromRuleFileGroupArgs{
+//						Rules: assert.PromRuleFileGroupRuleArray{
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Record: pulumi.String("custom:slo:availability"),
+//								Expr:   pulumi.String("sum(rate(http_requests_total{status!~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))"),
+//								Labels: pulumi.StringMap{
+//									"slo_type": pulumi.String("availability"),
+//								},
+//							},
+//							&assert.PromRuleFileGroupRuleArgs{
+//								Alert:    pulumi.String("SLOAvailabilityBreach"),
+//								Expr:     pulumi.String("custom:slo:availability < 0.995"),
+//								Duration: pulumi.String("5m"),
+//								Labels: pulumi.StringMap{
+//									"severity": pulumi.String("critical"),
+//									"category": pulumi.String("SLO"),
+//								},
+//								Annotations: pulumi.StringMap{
+//									"summary":     pulumi.String("SLO availability breach"),
+//									"description": pulumi.String("Availability is below 99.5% SLO target"),
+//									"runbook_url": pulumi.String("https://docs.example.com/runbooks/availability-breach"),
+//								},
+//							},
+//						},
+//						Name:     pulumi.String("slo_monitoring"),
+//						Interval: pulumi.String("1m"),
+//					},
+//				},
+//				Name:   pulumi.String("custom-slo-alerts"),
+//				Active: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_asserts_prom_rule_file.name "{{ name }}"
+// ```
 type PromRuleFile struct {
 	pulumi.CustomResourceState
 
-	// Whether the rules file is active. Inactive rules are not evaluated.
+	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active pulumi.BoolPtrOutput `pulumi:"active"`
 	// List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
 	Groups PromRuleFileGroupArrayOutput `pulumi:"groups"`
@@ -56,7 +344,7 @@ func GetPromRuleFile(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PromRuleFile resources.
 type promRuleFileState struct {
-	// Whether the rules file is active. Inactive rules are not evaluated.
+	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active *bool `pulumi:"active"`
 	// List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
 	Groups []PromRuleFileGroup `pulumi:"groups"`
@@ -65,7 +353,7 @@ type promRuleFileState struct {
 }
 
 type PromRuleFileState struct {
-	// Whether the rules file is active. Inactive rules are not evaluated.
+	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active pulumi.BoolPtrInput
 	// List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
 	Groups PromRuleFileGroupArrayInput
@@ -84,7 +372,7 @@ func PromRuleFileExists(ctx *pulumi.Context,
 }
 
 type promRuleFileArgs struct {
-	// Whether the rules file is active. Inactive rules are not evaluated.
+	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active *bool `pulumi:"active"`
 	// List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
 	Groups []PromRuleFileGroup `pulumi:"groups"`
@@ -94,7 +382,7 @@ type promRuleFileArgs struct {
 
 // The set of arguments for constructing a PromRuleFile resource.
 type PromRuleFileArgs struct {
-	// Whether the rules file is active. Inactive rules are not evaluated.
+	// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 	Active pulumi.BoolPtrInput
 	// List of Prometheus rule groups. Each group contains one or more rules and can have its own evaluation interval.
 	Groups PromRuleFileGroupArrayInput
@@ -189,7 +477,7 @@ func (o PromRuleFileOutput) ToPromRuleFileOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Whether the rules file is active. Inactive rules are not evaluated.
+// Whether the rules file is active. Inactive rules are not evaluated. Defaults to `true`.
 func (o PromRuleFileOutput) Active() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *PromRuleFile) pulumi.BoolPtrOutput { return v.Active }).(pulumi.BoolPtrOutput)
 }

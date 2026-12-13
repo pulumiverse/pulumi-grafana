@@ -12,6 +12,53 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Fleet Management collectors.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/)
+// * [API documentation](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/api-reference/collector-api/)
+// * Step-by-step guide
+//
+// Required access policy scopes:
+//
+// * fleet-management:read
+// * fleet-management:write
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/fleetmanagement"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := fleetmanagement.NewCollector(ctx, "test", &fleetmanagement.CollectorArgs{
+//				FleetManagementCollectorId: pulumi.String("my_collector"),
+//				RemoteAttributes: pulumi.StringMap{
+//					"env":   pulumi.String("PROD"),
+//					"owner": pulumi.String("TEAM-A"),
+//				},
+//				Enabled: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_fleet_management_collector.name "{{ id }}"
+// ```
 type Collector struct {
 	pulumi.CustomResourceState
 

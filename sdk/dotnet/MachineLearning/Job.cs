@@ -10,6 +10,245 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.MachineLearning
 {
+    /// <summary>
+    /// A job defines the queries and model parameters for a machine learning task.
+    /// 
+    /// See [the Grafana Cloud docs](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/config/) for more information
+    /// on available hyperparameters for use in the `HyperParams` field.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### Basic Forecast
+    /// 
+    /// This forecast uses a Prometheus datasource, where the source query is defined in the `Expr` field of the `QueryParams` attribute.
+    /// 
+    /// Other datasources are supported, but the structure `QueryParams` may differ.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new Grafana.Oss.DataSource("foo", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "prometheus-ds-test",
+    ///         Uid = "prom-ds-test-uid",
+    ///         Url = "https://my-instance.com",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["prometheusType"] = "Mimir",
+    ///             ["prometheusVersion"] = "2.4.0",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["basicAuthPassword"] = "password",
+    ///         }),
+    ///     });
+    /// 
+    ///     var testJob = new Grafana.MachineLearning.Job("test_job", new()
+    ///     {
+    ///         Name = "Test Job",
+    ///         Metric = "tf_test_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = foo.Uid,
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Tuned Forecast
+    /// 
+    /// This forecast has tuned hyperparameters to improve the accuracy of the model.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new Grafana.Oss.DataSource("foo", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "prometheus-ds-test",
+    ///         Uid = "prom-ds-test-uid",
+    ///         Url = "https://my-instance.com",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["prometheusType"] = "Mimir",
+    ///             ["prometheusVersion"] = "2.4.0",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["basicAuthPassword"] = "password",
+    ///         }),
+    ///     });
+    /// 
+    ///     var testJob = new Grafana.MachineLearning.Job("test_job", new()
+    ///     {
+    ///         Name = "Test Job",
+    ///         Metric = "tf_test_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = foo.Uid,
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///         HyperParams = 
+    ///         {
+    ///             { "daily_seasonality", "15" },
+    ///             { "weekly_seasonality", "10" },
+    ///         },
+    ///         CustomLabels = 
+    ///         {
+    ///             { "example_label", "example_value" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Rescaled Forecast
+    /// 
+    /// This forecast has had the data transformed using a power transformation in order to avoid negative lower predictions.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new Grafana.Oss.DataSource("foo", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "prometheus-ds-test",
+    ///         Uid = "prom-ds-test-uid",
+    ///         Url = "https://my-instance.com",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["prometheusType"] = "Mimir",
+    ///             ["prometheusVersion"] = "2.4.0",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["basicAuthPassword"] = "password",
+    ///         }),
+    ///     });
+    /// 
+    ///     var testJob = new Grafana.MachineLearning.Job("test_job", new()
+    ///     {
+    ///         Name = "Test Job",
+    ///         Metric = "tf_test_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = foo.Uid,
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///         HyperParams = 
+    ///         {
+    ///             { "transformation_id", "power" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Forecast with Holidays
+    /// 
+    /// This forecast has holidays which will be taken into account when training the model.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new Grafana.Oss.DataSource("foo", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "prometheus-ds-test",
+    ///         Uid = "prom-ds-test-uid",
+    ///         Url = "https://my-instance.com",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["prometheusType"] = "Mimir",
+    ///             ["prometheusVersion"] = "2.4.0",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["basicAuthPassword"] = "password",
+    ///         }),
+    ///     });
+    /// 
+    ///     var testHoliday = new Grafana.MachineLearning.Holiday("test_holiday", new()
+    ///     {
+    ///         CustomPeriods = new[]
+    ///         {
+    ///             new Grafana.MachineLearning.Inputs.HolidayCustomPeriodArgs
+    ///             {
+    ///                 Name = "First of January",
+    ///                 StartTime = "2023-01-01T00:00:00Z",
+    ///                 EndTime = "2023-01-02T00:00:00Z",
+    ///             },
+    ///         },
+    ///         Name = "Test Holiday",
+    ///     });
+    /// 
+    ///     var testJob = new Grafana.MachineLearning.Job("test_job", new()
+    ///     {
+    ///         Name = "Test Job",
+    ///         Metric = "tf_test_job",
+    ///         DatasourceType = "prometheus",
+    ///         DatasourceUid = foo.Uid,
+    ///         QueryParams = 
+    ///         {
+    ///             { "expr", "grafanacloud_grafana_instance_active_user_count" },
+    ///         },
+    ///         Holidays = new[]
+    ///         {
+    ///             testHoliday.Id,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_machine_learning_job.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:machineLearning/job:Job")]
     public partial class Job : global::Pulumi.CustomResource
     {

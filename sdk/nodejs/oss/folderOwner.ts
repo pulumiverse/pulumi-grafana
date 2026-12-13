@@ -2,8 +2,37 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as utilities from "./utilities";
+import * as utilities from "../utilities";
 
+/**
+ * Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the `folder.grafana.app/v1beta1` API and folder storage that persists owner references (legacy storage does not).
+ *
+ * The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set `orgId` to the folder's `orgId` when managing a non-default organization.
+ *
+ * Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A `Team` reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use `createBeforeDestroy` to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const security = new grafana.oss.Team("security", {name: "Security"});
+ * const securityFolder = new grafana.oss.Folder("security", {title: "Security dashboards"});
+ * const securityFolderOwner = new grafana.oss.FolderOwner("security", {
+ *     orgId: securityFolder.orgId,
+ *     folderUid: securityFolder.uid,
+ *     teamUid: security.teamUid,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_folder_owner.name "{{ folderUID }}"
+ * terraform import grafana_folder_owner.name "{{ orgID }}:{{ folderUID }}"
+ * ```
+ */
 export class FolderOwner extends pulumi.CustomResource {
     /**
      * Get an existing FolderOwner resource's state with the given name, ID, and optional extra
@@ -26,11 +55,11 @@ export class FolderOwner extends pulumi.CustomResource {
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
     public static exists(id: pulumi.Input<string>, state?: FolderOwnerState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("grafana:index/folderOwner:FolderOwner", id, <any>state || {}, { ...opts }, undefined);
+        return pulumi.runtime.existsResource("grafana:oss/folderOwner:FolderOwner", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
-    public static readonly __pulumiType = 'grafana:index/folderOwner:FolderOwner';
+    public static readonly __pulumiType = 'grafana:oss/folderOwner:FolderOwner';
 
     /**
      * Returns true if the given object is an instance of FolderOwner.  This is designed to work even

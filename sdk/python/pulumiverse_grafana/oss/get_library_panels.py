@@ -41,11 +41,17 @@ class GetLibraryPanelsResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of this resource.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> _builtins.str:
+        """
+        The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
@@ -68,7 +74,44 @@ class AwaitableGetLibraryPanelsResult(GetLibraryPanelsResult):
 def get_library_panels(org_id: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLibraryPanelsResult:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.LibraryPanel("test",
+        name="panelname",
+        model_json=json.dumps({
+            "title": "test name",
+            "type": "text",
+            "version": 0,
+            "description": "test description",
+        }))
+    test_folder = grafana.oss.Folder("test",
+        title="Panel Folder",
+        uid="panelname-folder")
+    folder = grafana.oss.LibraryPanel("folder",
+        name="panelname In Folder",
+        folder_uid=test_folder.uid,
+        model_json=json.dumps({
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "h": 10,
+                "w": 10,
+            },
+            "title": "panel",
+            "type": "text",
+            "version": 0,
+        }))
+    all = grafana.oss.get_library_panels()
+    ```
+
+
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
     """
     __args__ = dict()
     __args__['orgId'] = org_id
@@ -82,7 +125,44 @@ def get_library_panels(org_id: Optional[_builtins.str] = None,
 def get_library_panels_output(org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLibraryPanelsResult]:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.LibraryPanel("test",
+        name="panelname",
+        model_json=json.dumps({
+            "title": "test name",
+            "type": "text",
+            "version": 0,
+            "description": "test description",
+        }))
+    test_folder = grafana.oss.Folder("test",
+        title="Panel Folder",
+        uid="panelname-folder")
+    folder = grafana.oss.LibraryPanel("folder",
+        name="panelname In Folder",
+        folder_uid=test_folder.uid,
+        model_json=json.dumps({
+            "gridPos": {
+                "x": 0,
+                "y": 0,
+                "h": 10,
+                "w": 10,
+            },
+            "title": "panel",
+            "type": "text",
+            "version": 0,
+        }))
+    all = grafana.oss.get_library_panels()
+    ```
+
+
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
     """
     __args__ = dict()
     __args__['orgId'] = org_id

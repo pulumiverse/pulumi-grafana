@@ -143,7 +143,31 @@ class Playlist(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['PlaylistSpecArgs', 'PlaylistSpecArgsDict', 'outputs.PlaylistSpec']]] = None,
                  __props__=None):
         """
-        Create a Playlist resource with the given unique name, props, and options.
+        Manages Grafana playlists using the new Grafana APIs.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.apps.v1.Playlist("example",
+            metadata={
+                "uid": "example-playlist",
+            },
+            spec={
+                "title": "Example Playlist",
+                "interval": "5m",
+                "items": [{
+                    "type": "dashboard_by_uid",
+                    "value": "example-dashboard",
+                }],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +182,31 @@ class Playlist(pulumi.CustomResource):
                  args: Optional[PlaylistArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Playlist resource with the given unique name, props, and options.
+        Manages Grafana playlists using the new Grafana APIs.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.apps.v1.Playlist("example",
+            metadata={
+                "uid": "example-playlist",
+            },
+            spec={
+                "title": "Example Playlist",
+                "interval": "5m",
+                "items": [{
+                    "type": "dashboard_by_uid",
+                    "value": "example-dashboard",
+                }],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PlaylistArgs args: The arguments to use to populate this resource's properties.

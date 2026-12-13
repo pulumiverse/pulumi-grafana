@@ -10,6 +10,284 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Apps.V0Alpha1
 {
+    /// <summary>
+    /// Manages Grafana Git Sync repositories for provisioning dashboards and related resources.
+    /// 
+    /// ## Provider Configuration
+    /// 
+    /// This is an App Platform resource and talks directly to the Grafana stack's API.
+    /// Configure the provider with `Url` and `Auth` (not `CloudApiUrl` /
+    /// `CloudAccessPolicyToken`), and set `StackId`:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    /// });
+    /// ```
+    /// 
+    /// Configuring only the Grafana Cloud arguments fails with
+    /// `Grafana App Platform API client not configured`.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### GitHub Repository with Token Authentication
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Apps.V0Alpha1.ProvisioningRepository("example", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositoryMetadataArgs
+    ///         {
+    ///             Uid = "my-github-folder-repo",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecArgs
+    ///         {
+    ///             Sync = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecSyncArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 Target = "folder",
+    ///                 IntervalSeconds = 60,
+    ///             },
+    ///             Github = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecGithubArgs
+    ///             {
+    ///                 Url = "https://github.com/example/grafana-dashboards",
+    ///                 Branch = "main",
+    ///                 Path = "grafanatftest",
+    ///             },
+    ///             Webhook = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecWebhookArgs
+    ///             {
+    ///                 BaseUrl = "https://grafana.example.com",
+    ///             },
+    ///             Title = "My GitHub Folder Repository",
+    ///             Description = "Folder-scoped GitHub repository authenticated directly with a token",
+    ///             Type = "github",
+    ///             Workflows = new[]
+    ///             {
+    ///                 "write",
+    ///                 "branch",
+    ///             },
+    ///         },
+    ///         Secure = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySecureArgs
+    ///         {
+    ///             Token = 
+    ///             {
+    ///                 { "create", "replace-me" },
+    ///             },
+    ///         },
+    ///         SecureVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Bitbucket Repository with Token Authentication - Enterprise/Cloud only
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var bitbucketToken = new Grafana.Apps.V0Alpha1.ProvisioningRepository("bitbucket_token", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositoryMetadataArgs
+    ///         {
+    ///             Uid = "my-bitbucket-folder-repo",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecArgs
+    ///         {
+    ///             Sync = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecSyncArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 Target = "folder",
+    ///                 IntervalSeconds = 60,
+    ///             },
+    ///             Bitbucket = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecBitbucketArgs
+    ///             {
+    ///                 Url = "https://bitbucket.org/example/grafana-dashboards",
+    ///                 Branch = "main",
+    ///                 Path = "grafanatftest",
+    ///                 TokenUser = "x-bitbucket-api-token-auth",
+    ///             },
+    ///             Title = "My Bitbucket Folder Repository",
+    ///             Description = "Folder-scoped Bitbucket repository authenticated directly with an Atlassian API token",
+    ///             Type = "bitbucket",
+    ///             Workflows = new[]
+    ///             {
+    ///                 "write",
+    ///                 "branch",
+    ///             },
+    ///         },
+    ///         Secure = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySecureArgs
+    ///         {
+    ///             Token = 
+    ///             {
+    ///                 { "create", "replace-me" },
+    ///             },
+    ///         },
+    ///         SecureVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### GitLab Repository with Token Authentication - Enterprise/Cloud only
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var gitlabToken = new Grafana.Apps.V0Alpha1.ProvisioningRepository("gitlab_token", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositoryMetadataArgs
+    ///         {
+    ///             Uid = "my-gitlab-folder-repo",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecArgs
+    ///         {
+    ///             Sync = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecSyncArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 Target = "folder",
+    ///                 IntervalSeconds = 60,
+    ///             },
+    ///             Gitlab = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecGitlabArgs
+    ///             {
+    ///                 Url = "https://gitlab.com/example/grafana-dashboards",
+    ///                 Branch = "main",
+    ///                 Path = "grafanatftest",
+    ///             },
+    ///             Title = "My GitLab Folder Repository",
+    ///             Description = "Folder-scoped GitLab repository authenticated directly with a token",
+    ///             Type = "gitlab",
+    ///             Workflows = new[]
+    ///             {
+    ///                 "write",
+    ///                 "branch",
+    ///             },
+    ///         },
+    ///         Secure = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySecureArgs
+    ///         {
+    ///             Token = 
+    ///             {
+    ///                 { "create", "replace-me" },
+    ///             },
+    ///         },
+    ///         SecureVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Generic Git Repository
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var pureGit = new Grafana.Apps.V0Alpha1.ProvisioningRepository("pure_git", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositoryMetadataArgs
+    ///         {
+    ///             Uid = "my-pure-git-folder-repo",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecArgs
+    ///         {
+    ///             Sync = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecSyncArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 Target = "folder",
+    ///                 IntervalSeconds = 60,
+    ///             },
+    ///             Git = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecGitArgs
+    ///             {
+    ///                 Url = "https://git.example.com/platform/dashboards.git",
+    ///                 Branch = "main",
+    ///                 Path = "grafanatftest",
+    ///                 TokenUser = "git",
+    ///             },
+    ///             Title = "My Pure Git Folder Repository",
+    ///             Description = "Folder-scoped generic Git repository authenticated with a token",
+    ///             Type = "git",
+    ///             Workflows = new[]
+    ///             {
+    ///                 "write",
+    ///             },
+    ///         },
+    ///         Secure = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySecureArgs
+    ///         {
+    ///             Token = 
+    ///             {
+    ///                 { "create", "replace-me" },
+    ///             },
+    ///         },
+    ///         SecureVersion = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Local Filesystem Repository
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var localRepo = new Grafana.Apps.V0Alpha1.ProvisioningRepository("local_repo", new()
+    ///     {
+    ///         Metadata = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositoryMetadataArgs
+    ///         {
+    ///             Uid = "my-local-folder-repo",
+    ///         },
+    ///         Spec = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecArgs
+    ///         {
+    ///             Sync = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecSyncArgs
+    ///             {
+    ///                 Enabled = true,
+    ///                 Target = "folder",
+    ///                 IntervalSeconds = 60,
+    ///             },
+    ///             Local = new Grafana.Apps.V0Alpha1.Inputs.ProvisioningRepositorySpecLocalArgs
+    ///             {
+    ///                 Path = "/usr/share/grafana/conf/provisioning/my-local-repo",
+    ///             },
+    ///             Title = "My Local Folder Repository",
+    ///             Description = "Folder-scoped local filesystem repository",
+    ///             Type = "local",
+    ///             Workflows = new[]
+    ///             {
+    ///                 "write",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:apps/v0alpha1/provisioningRepository:ProvisioningRepository")]
     public partial class ProvisioningRepository : global::Pulumi.CustomResource
     {

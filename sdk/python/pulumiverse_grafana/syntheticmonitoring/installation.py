@@ -155,7 +155,61 @@ class Installation(pulumi.CustomResource):
                  stack_sm_api_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Installation resource with the given unique name, props, and options.
+        Sets up Synthetic Monitoring on a Grafana cloud stack and generates a token.
+        Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install synthetic monitoring.
+        This resource cannot be imported but it can be used on an existing Synthetic Monitoring installation without issues.
+
+        **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/)
+        * [API documentation](https://github.com/grafana/synthetic-monitoring-api-go-client/blob/main/docs/API.md#apiv1registerinstall)
+
+        Required access policy scopes:
+
+        * stacks:read
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # Cloud Access Policy token for Grafana Cloud with the following scopes: accesspolicies:read|write|delete, stacks:read|write|delete
+        cloud_access_policy_token = config.require_object("cloudAccessPolicyToken")
+        stack_slug = config.require_object("stackSlug")
+        cloud_region = config.get("cloudRegion")
+        if cloud_region is None:
+            cloud_region = "prod-us-east-0"
+        sm_stack = grafana.cloud.Stack("sm_stack",
+            name=stack_slug,
+            slug=stack_slug,
+            region_slug=cloud_region)
+        # Step 2: Install Synthetic Monitoring on the stack
+        sm_metrics_publish = grafana.cloud.AccessPolicy("sm_metrics_publish",
+            realms=[{
+                "type": "stack",
+                "identifier": sm_stack.id,
+            }],
+            region=cloud_region,
+            name="metric-publisher-for-sm",
+            scopes=[
+                "metrics:write",
+                "stacks:read",
+                "logs:write",
+                "traces:write",
+            ])
+        sm_metrics_publish_access_policy_token = grafana.cloud.AccessPolicyToken("sm_metrics_publish",
+            region=cloud_region,
+            access_policy_id=sm_metrics_publish.policy_id,
+            name="metric-publisher-for-sm")
+        sm_stack_installation = grafana.syntheticmonitoring.Installation("sm_stack",
+            stack_id=sm_stack.id,
+            metrics_publisher_key=sm_metrics_publish_access_policy_token.token)
+        main = grafana.syntheticmonitoring.get_probes()
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -170,7 +224,61 @@ class Installation(pulumi.CustomResource):
                  args: InstallationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Installation resource with the given unique name, props, and options.
+        Sets up Synthetic Monitoring on a Grafana cloud stack and generates a token.
+        Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install synthetic monitoring.
+        This resource cannot be imported but it can be used on an existing Synthetic Monitoring installation without issues.
+
+        **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/set-up/)
+        * [API documentation](https://github.com/grafana/synthetic-monitoring-api-go-client/blob/main/docs/API.md#apiv1registerinstall)
+
+        Required access policy scopes:
+
+        * stacks:read
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # Cloud Access Policy token for Grafana Cloud with the following scopes: accesspolicies:read|write|delete, stacks:read|write|delete
+        cloud_access_policy_token = config.require_object("cloudAccessPolicyToken")
+        stack_slug = config.require_object("stackSlug")
+        cloud_region = config.get("cloudRegion")
+        if cloud_region is None:
+            cloud_region = "prod-us-east-0"
+        sm_stack = grafana.cloud.Stack("sm_stack",
+            name=stack_slug,
+            slug=stack_slug,
+            region_slug=cloud_region)
+        # Step 2: Install Synthetic Monitoring on the stack
+        sm_metrics_publish = grafana.cloud.AccessPolicy("sm_metrics_publish",
+            realms=[{
+                "type": "stack",
+                "identifier": sm_stack.id,
+            }],
+            region=cloud_region,
+            name="metric-publisher-for-sm",
+            scopes=[
+                "metrics:write",
+                "stacks:read",
+                "logs:write",
+                "traces:write",
+            ])
+        sm_metrics_publish_access_policy_token = grafana.cloud.AccessPolicyToken("sm_metrics_publish",
+            region=cloud_region,
+            access_policy_id=sm_metrics_publish.policy_id,
+            name="metric-publisher-for-sm")
+        sm_stack_installation = grafana.syntheticmonitoring.Installation("sm_stack",
+            stack_id=sm_stack.id,
+            metrics_publisher_key=sm_metrics_publish_access_policy_token.token)
+        main = grafana.syntheticmonitoring.get_probes()
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param InstallationArgs args: The arguments to use to populate this resource's properties.

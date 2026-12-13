@@ -4,6 +4,76 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/data_source/)
+ *
+ * The required arguments for this resource vary depending on the type of data
+ * source selected (via the 'type' argument).
+ *
+ * Use this resource for configuring multiple datasources, when that configuration (`jsonDataEncoded` field) requires circular references like in the example below.
+ *
+ * > When using the `grafana.oss.DataSourceConfig` resource, the corresponding `grafana.oss.DataSource` resources must have the `jsonDataEncoded` and `httpHeaders` fields ignored. Otherwise, an infinite update loop will occur. See the example below.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const loki = new grafana.oss.DataSource("loki", {
+ *     type: "loki",
+ *     name: "loki",
+ *     url: "http://localhost:3100",
+ * }, {
+ *     ignoreChanges: [
+ *         "jsonDataEncoded",
+ *         "httpHeaders",
+ *     ],
+ * });
+ * const tempo = new grafana.oss.DataSource("tempo", {
+ *     type: "tempo",
+ *     name: "tempo",
+ *     url: "http://localhost:3200",
+ * }, {
+ *     ignoreChanges: [
+ *         "jsonDataEncoded",
+ *         "httpHeaders",
+ *     ],
+ * });
+ * const lokiDataSourceConfig = new grafana.oss.DataSourceConfig("loki", {
+ *     uid: loki.uid,
+ *     jsonDataEncoded: pulumi.jsonStringify({
+ *         derivedFields: [{
+ *             datasourceUid: tempo.uid,
+ *             matcherRegex: "[tT]race_?[iI][dD]\"?[:=]\"?(\\w+)",
+ *             matcherType: "regex",
+ *             name: "traceID",
+ *             url: "${__value.raw}",
+ *         }],
+ *     }),
+ * });
+ * const tempoDataSourceConfig = new grafana.oss.DataSourceConfig("tempo", {
+ *     uid: tempo.uid,
+ *     jsonDataEncoded: pulumi.jsonStringify({
+ *         tracesToLogsV2: {
+ *             customQuery: true,
+ *             datasourceUid: loki.uid,
+ *             filterBySpanID: false,
+ *             filterByTraceID: false,
+ *             query: "|=\"${__trace.traceId}\" | json",
+ *         },
+ *     }),
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_data_source_config.name "{{ uid }}"
+ * terraform import grafana_data_source_config.name "{{ orgID }}:{{ uid }}"
+ * ```
+ */
 export class DataSourceConfig extends pulumi.CustomResource {
     /**
      * Get an existing DataSourceConfig resource's state with the given name, ID, and optional extra
@@ -91,8 +161,6 @@ export class DataSourceConfig extends pulumi.CustomResource {
             resourceInputs["uid"] = args?.uid;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/dataSourceConfig:DataSourceConfig" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         const secretOpts = { additionalSecretOutputs: ["httpHeaders", "secureJsonDataEncoded"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(DataSourceConfig.__pulumiType, name, resourceInputs, opts);

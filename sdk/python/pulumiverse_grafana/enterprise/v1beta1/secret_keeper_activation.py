@@ -77,7 +77,8 @@ class SecretKeeperActivation(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['SecretKeeperActivationMetadataArgs', 'SecretKeeperActivationMetadataArgsDict', 'outputs.SecretKeeperActivationMetadata']]] = None,
                  __props__=None):
         """
-        Create a SecretKeeperActivation resource with the given unique name, props, and options.
+        Sets the active keeper for a namespace. Only one keeper can be active at a time.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -90,7 +91,8 @@ class SecretKeeperActivation(pulumi.CustomResource):
                  args: Optional[SecretKeeperActivationArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a SecretKeeperActivation resource with the given unique name, props, and options.
+        Sets the active keeper for a namespace. Only one keeper can be active at a time.
+
 
         :param str resource_name: The name of the resource.
         :param SecretKeeperActivationArgs args: The arguments to use to populate this resource's properties.

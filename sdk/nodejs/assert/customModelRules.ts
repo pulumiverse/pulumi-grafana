@@ -6,6 +6,60 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Knowledge Graph Custom Model Rules through the Grafana API.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.assert.CustomModelRules("test", {
+ *     rules: {
+ *         entities: [{
+ *             definedBies: [
+ *                 {
+ *                     query: "up{job!=''}",
+ *                     disabled: false,
+ *                     labelValues: {
+ *                         service: "service",
+ *                         job: "job",
+ *                     },
+ *                     literals: {
+ *                         _source: "up_query",
+ *                     },
+ *                 },
+ *                 {
+ *                     query: "up{job='disabled'}",
+ *                     disabled: true,
+ *                 },
+ *             ],
+ *             type: "Service",
+ *             name: "workload | service | job",
+ *             scope: {
+ *                 namespace: "namespace",
+ *                 env: "asserts_env",
+ *                 site: "asserts_site",
+ *             },
+ *             lookup: {
+ *                 workload: "workload | deployment | statefulset | daemonset | replicaset",
+ *                 service: "service",
+ *                 job: "job",
+ *                 proxy_job: "job",
+ *             },
+ *         }],
+ *     },
+ *     name: "test-anything",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_asserts_custom_model_rules.name "{{ name }}"
+ * ```
+ */
 export class CustomModelRules extends pulumi.CustomResource {
     /**
      * Get an existing CustomModelRules resource's state with the given name, ID, and optional extra

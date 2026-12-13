@@ -190,7 +190,129 @@ class Stack(pulumi.CustomResource):
                  grafana_token: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Stack resource with the given unique name, props, and options.
+        Manages the Asserts Stack configuration.
+
+        This resource configures the Asserts stack with the required API tokens for integration
+        with Grafana Cloud services. It performs the full onboarding flow:
+        1. Provisions API tokens
+        2. Configures datasets (auto-detected or manually specified)
+        3. Enables the stack
+
+        By default, datasets are auto-configured based on detected metrics. To manually configure
+        datasets (e.g., when using non-standard label names), use the `dataset` block.
+
+        The `cloud_access_policy_token` is used internally for GCom API access, Mimir metrics
+        authentication, and assertion detector webhook authentication. Create a Cloud Access Policy
+        with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`.
+        The `asserts-graph:write` scope permits graph instance creation during onboarding;
+        `stacks:read` alone does not permit this operation.
+
+        The `grafana_token` is a Grafana Service Account token used for installing dashboards
+        and Grafana Managed Alerts.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # The Grafana Cloud stack ID
+        stack_id = config.require("stackId")
+        # Example: Asserts Stack with Cloud Access Policy Token
+        #
+        # This example shows how to configure the Asserts stack using existing
+        # Pulumi resources to create the required tokens.
+        #
+        # The resource performs the full onboarding flow:
+        # 1. Provisions API tokens
+        # 2. Auto-configures datasets based on available metrics
+        # 3. Enables the stack with the configured datasets
+        # Step 1: Create a Cloud Access Policy with required scopes
+        asserts = grafana.cloud.AccessPolicy("asserts",
+            realms=[{
+                "type": "stack",
+                "identifier": stack_id,
+            }],
+            name="asserts-stack-policy",
+            display_name="Asserts Stack Policy",
+            scopes=[
+                "stacks:read",
+                "asserts-graph:write",
+                "metrics:read",
+                "metrics:write",
+            ])
+        # Step 2: Create a token from the Cloud Access Policy
+        asserts_access_policy_token = grafana.cloud.AccessPolicyToken("asserts",
+            name="asserts-stack-token",
+            access_policy_id=asserts.policy_id)
+        # The Grafana Cloud stack slug
+        stack_slug = config.require("stackSlug")
+        # Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
+        # Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
+        # functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+        # alert.notifications:write, alert.rules:read/create/delete
+        asserts_stack_service_account = grafana.cloud.StackServiceAccount("asserts",
+            stack_slug=stack_slug,
+            name="asserts-managed-alerts-sa",
+            role="Admin",
+            is_disabled=False)
+        asserts_stack_service_account_token = grafana.cloud.StackServiceAccountToken("asserts",
+            stack_slug=stack_slug,
+            service_account_id=asserts_stack_service_account.id,
+            name="asserts-managed-alerts-token")
+        # Step 4: Configure the Asserts Stack (auto-detect datasets)
+        main = grafana.assert_.Stack("main",
+            cloud_access_policy_token=asserts_access_policy_token.token,
+            grafana_token=asserts_stack_service_account_token.key)
+        # Alternative: Configure the Asserts Stack with manual dataset configuration.
+        # Use this when your metrics use non-standard labels (e.g., a custom environment label).
+        custom = grafana.assert_.Stack("custom",
+            datasets=[
+                {
+                    "filter_groups": [{
+                        "env_label": "deployment_environment",
+                        "site_label": "cluster",
+                        "env_label_values": [
+                            "production",
+                            "staging",
+                        ],
+                        "site_label_values": [
+                            "us-east-1",
+                            "eu-west-1",
+                        ],
+                    }],
+                    "type": "kubernetes",
+                },
+                {
+                    "filter_groups": [{
+                        "filters": [{
+                            "name": "region",
+                            "operator": "=~",
+                            "values": [
+                                "us-.*",
+                                "eu-.*",
+                            ],
+                        }],
+                        "env_label": "environment",
+                        "env_name": "prod",
+                    }],
+                    "type": "prometheus",
+                },
+            ],
+            cloud_access_policy_token=asserts_access_policy_token.token,
+            grafana_token=asserts_stack_service_account_token.key)
+        pulumi.export("stackEnabled", main.enabled)
+        pulumi.export("stackStatus", main.status)
+        pulumi.export("stackVersion", main.version)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_stack.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -205,7 +327,129 @@ class Stack(pulumi.CustomResource):
                  args: StackArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Stack resource with the given unique name, props, and options.
+        Manages the Asserts Stack configuration.
+
+        This resource configures the Asserts stack with the required API tokens for integration
+        with Grafana Cloud services. It performs the full onboarding flow:
+        1. Provisions API tokens
+        2. Configures datasets (auto-detected or manually specified)
+        3. Enables the stack
+
+        By default, datasets are auto-configured based on detected metrics. To manually configure
+        datasets (e.g., when using non-standard label names), use the `dataset` block.
+
+        The `cloud_access_policy_token` is used internally for GCom API access, Mimir metrics
+        authentication, and assertion detector webhook authentication. Create a Cloud Access Policy
+        with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`.
+        The `asserts-graph:write` scope permits graph instance creation during onboarding;
+        `stacks:read` alone does not permit this operation.
+
+        The `grafana_token` is a Grafana Service Account token used for installing dashboards
+        and Grafana Managed Alerts.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        config = pulumi.Config()
+        # The Grafana Cloud stack ID
+        stack_id = config.require("stackId")
+        # Example: Asserts Stack with Cloud Access Policy Token
+        #
+        # This example shows how to configure the Asserts stack using existing
+        # Pulumi resources to create the required tokens.
+        #
+        # The resource performs the full onboarding flow:
+        # 1. Provisions API tokens
+        # 2. Auto-configures datasets based on available metrics
+        # 3. Enables the stack with the configured datasets
+        # Step 1: Create a Cloud Access Policy with required scopes
+        asserts = grafana.cloud.AccessPolicy("asserts",
+            realms=[{
+                "type": "stack",
+                "identifier": stack_id,
+            }],
+            name="asserts-stack-policy",
+            display_name="Asserts Stack Policy",
+            scopes=[
+                "stacks:read",
+                "asserts-graph:write",
+                "metrics:read",
+                "metrics:write",
+            ])
+        # Step 2: Create a token from the Cloud Access Policy
+        asserts_access_policy_token = grafana.cloud.AccessPolicyToken("asserts",
+            name="asserts-stack-token",
+            access_policy_id=asserts.policy_id)
+        # The Grafana Cloud stack slug
+        stack_slug = config.require("stackSlug")
+        # Step 3: Create a Grafana Service Account for dashboards and Grafana Managed Alerts
+        # Required permissions: dashboards:create/write/read, folders:create/write/read/delete,
+        # functions:read/query, alert.provisioning:write, alert.notifications.provisioning:write,
+        # alert.notifications:write, alert.rules:read/create/delete
+        asserts_stack_service_account = grafana.cloud.StackServiceAccount("asserts",
+            stack_slug=stack_slug,
+            name="asserts-managed-alerts-sa",
+            role="Admin",
+            is_disabled=False)
+        asserts_stack_service_account_token = grafana.cloud.StackServiceAccountToken("asserts",
+            stack_slug=stack_slug,
+            service_account_id=asserts_stack_service_account.id,
+            name="asserts-managed-alerts-token")
+        # Step 4: Configure the Asserts Stack (auto-detect datasets)
+        main = grafana.assert_.Stack("main",
+            cloud_access_policy_token=asserts_access_policy_token.token,
+            grafana_token=asserts_stack_service_account_token.key)
+        # Alternative: Configure the Asserts Stack with manual dataset configuration.
+        # Use this when your metrics use non-standard labels (e.g., a custom environment label).
+        custom = grafana.assert_.Stack("custom",
+            datasets=[
+                {
+                    "filter_groups": [{
+                        "env_label": "deployment_environment",
+                        "site_label": "cluster",
+                        "env_label_values": [
+                            "production",
+                            "staging",
+                        ],
+                        "site_label_values": [
+                            "us-east-1",
+                            "eu-west-1",
+                        ],
+                    }],
+                    "type": "kubernetes",
+                },
+                {
+                    "filter_groups": [{
+                        "filters": [{
+                            "name": "region",
+                            "operator": "=~",
+                            "values": [
+                                "us-.*",
+                                "eu-.*",
+                            ],
+                        }],
+                        "env_label": "environment",
+                        "env_name": "prod",
+                    }],
+                    "type": "prometheus",
+                },
+            ],
+            cloud_access_policy_token=asserts_access_policy_token.token,
+            grafana_token=asserts_stack_service_account_token.key)
+        pulumi.export("stackEnabled", main.enabled)
+        pulumi.export("stackStatus", main.status)
+        pulumi.export("stackVersion", main.version)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_asserts_stack.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param StackArgs args: The arguments to use to populate this resource's properties.

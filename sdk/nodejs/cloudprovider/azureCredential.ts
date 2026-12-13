@@ -6,6 +6,75 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
+ *
+ * Refer to Configure authentication for the Grafana Provider
+ * for information on authentication and required access policy scopes.
+ *
+ * * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/azure/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.cloudprovider.AzureCredential("test", {
+ *     autoDiscoveryConfigurations: [{
+ *         resourceTypeConfigurations: [
+ *             {
+ *                 metricConfiguration: [{
+ *                     name: "TotalCoresQuotaUsed",
+ *                 }],
+ *                 resourceTypeName: "Microsoft.App/containerApps",
+ *             },
+ *             {
+ *                 metricConfiguration: [{
+ *                     name: "Availability",
+ *                     dimensions: [
+ *                         "GeoType",
+ *                         "ApiName",
+ *                     ],
+ *                     aggregations: ["Average"],
+ *                 }],
+ *                 resourceTypeName: "Microsoft.Storage/storageAccounts/tableServices",
+ *             },
+ *         ],
+ *         subscriptionId: "my-subscription_id",
+ *     }],
+ *     resourceDiscoveryTagFilters: [
+ *         {
+ *             key: "key-1",
+ *             value: "value-1",
+ *         },
+ *         {
+ *             key: "key-2",
+ *             value: "value-2",
+ *         },
+ *     ],
+ *     stackId: "1",
+ *     name: "test-name",
+ *     clientId: "my-client-id",
+ *     clientSecret: "my-client-secret",
+ *     tenantId: "my-tenant-id",
+ *     resourceTagsToAddToMetrics: [
+ *         "tag1",
+ *         "tag2",
+ *     ],
+ *     staticLabels: {
+ *         label1: "value1",
+ *         label2: "value2",
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_provider_azure_credential.name "{{ stack_id }}:{{ resource_id }}"
+ * ```
+ */
 export class AzureCredential extends pulumi.CustomResource {
     /**
      * Get an existing AzureCredential resource's state with the given name, ID, and optional extra

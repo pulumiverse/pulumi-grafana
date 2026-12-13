@@ -10,6 +10,154 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
+    /// <summary>
+    /// Manages Knowledge Graph Trace Configuration through Grafana API.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var production = new Grafana.Assert.TraceConfig("production", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "deployment_environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "production",
+    ///                     "staging",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                     "us-west-2",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "production",
+    ///         Priority = 1000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "grafanacloud-traces",
+    ///         EntityPropertyToTraceLabelMapping = 
+    ///         {
+    ///             { "cluster", "resource.k8s.cluster.name" },
+    ///             { "namespace", "resource.k8s.namespace" },
+    ///             { "container", "resource.container.name" },
+    ///             { "otel_service", "resource.service.name" },
+    ///             { "otel_namespace", "resource.service.namespace" },
+    ///         },
+    ///     });
+    /// 
+    ///     var development = new Grafana.Assert.TraceConfig("development", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "deployment_environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "development",
+    ///                     "testing",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "service",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "my sample api",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "development",
+    ///         Priority = 2000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "grafanacloud-traces",
+    ///         EntityPropertyToTraceLabelMapping = 
+    ///         {
+    ///             { "cluster", "resource.k8s.cluster.name" },
+    ///             { "namespace", "resource.k8s.namespace" },
+    ///             { "container", "resource.container.name" },
+    ///             { "otel_service", "resource.service.name" },
+    ///             { "otel_namespace", "resource.service.namespace" },
+    ///             { "pod", "span.k8s.pod.name" },
+    ///         },
+    ///     });
+    /// 
+    ///     var minimal = new Grafana.Assert.TraceConfig("minimal", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.TraceConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "IS NOT NULL",
+    ///             },
+    ///         },
+    ///         Name = "minimal",
+    ///         Priority = 3000,
+    ///         DataSourceUid = "tempo-minimal",
+    ///         EntityPropertyToTraceLabelMapping = 
+    ///         {
+    ///             { "cluster", "resource.k8s.cluster.name" },
+    ///             { "otel_service", "resource.service.name" },
+    ///             { "otel_namespace", "resource.service.namespace" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_asserts_trace_config.name "{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assert/traceConfig:TraceConfig")]
     public partial class TraceConfig : global::Pulumi.CustomResource
     {

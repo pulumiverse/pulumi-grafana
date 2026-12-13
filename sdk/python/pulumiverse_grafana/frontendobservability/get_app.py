@@ -55,41 +55,65 @@ class GetAppResult:
     @_builtins.property
     @pulumi.getter(name="allowedOrigins")
     def allowed_origins(self) -> Sequence[_builtins.str]:
+        """
+        A list of allowed origins for CORS.
+        """
         return pulumi.get(self, "allowed_origins")
 
     @_builtins.property
     @pulumi.getter(name="collectorEndpoint")
     def collector_endpoint(self) -> _builtins.str:
+        """
+        The collector URL Grafana Cloud Frontend Observability. Use this endpoint to send your Telemetry.
+        """
         return pulumi.get(self, "collector_endpoint")
 
     @_builtins.property
     @pulumi.getter
     def datasource(self) -> _builtins.str:
+        """
+        The backend the Frontend Observability App's telemetry is queried from (`loki` or `pinot`).
+        """
         return pulumi.get(self, "datasource")
 
     @_builtins.property
     @pulumi.getter(name="extraLogAttributes")
     def extra_log_attributes(self) -> Mapping[str, _builtins.str]:
+        """
+        The extra attributes to append in each signal.
+        """
         return pulumi.get(self, "extra_log_attributes")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.int:
+        """
+        The Terraform Resource ID. This auto-generated from Frontend Observability API.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The name of the Frontend Observability App. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def settings(self) -> Mapping[str, _builtins.str]:
+        """
+        The settings of the Frontend Observability App.
+        """
         return pulumi.get(self, "settings")
 
     @_builtins.property
     @pulumi.getter(name="stackId")
     def stack_id(self) -> _builtins.int:
+        """
+        The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+        """
         return pulumi.get(self, "stack_id")
 
 
@@ -113,7 +137,20 @@ def get_app(name: Optional[_builtins.str] = None,
             stack_id: Optional[_builtins.int] = None,
             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAppResult:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
+        name="test-app")
+    ```
+
+
+    :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.
+    :param _builtins.int stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -134,7 +171,20 @@ def get_app_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                    stack_id: pulumi.Input[Optional[_builtins.int]] = None,
                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppResult]:
     """
-    Use this data source to access information about an existing resource.
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    teststack = grafana.cloud.get_stack(name="gcloudstacktest")
+    test_app = grafana.frontendobservability.get_app(stack_id=teststack.id,
+        name="test-app")
+    ```
+
+
+    :param _builtins.str name: The name of the Frontend Observability App. Part of the Terraform Resource ID.
+    :param _builtins.int stack_id: The Stack ID of the Grafana Cloud instance. Part of the Terraform Resource ID.
     """
     __args__ = dict()
     __args__['name'] = name

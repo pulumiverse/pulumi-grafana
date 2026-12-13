@@ -12,6 +12,88 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a single permission item for a dashboard. Conflicts with the "oss.DashboardPermission" resource which manages the entire set of permissions for a dashboard.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			team, err := oss.NewTeam(ctx, "team", &oss.TeamArgs{
+//				Name: pulumi.String("Team Name"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			user, err := oss.NewUser(ctx, "user", &oss.UserArgs{
+//				Email:    pulumi.String("user.name@example.com"),
+//				Password: pulumi.String("my-password"),
+//				Login:    pulumi.String("user.name"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"title": "My Dashboard",
+//				"uid":   "my-dashboard-uid",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			dashboard, err := oss.NewDashboard(ctx, "dashboard", &oss.DashboardArgs{
+//				ConfigJson: pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewDashboardPermissionItem(ctx, "role", &oss.DashboardPermissionItemArgs{
+//				DashboardUid: dashboard.Uid,
+//				Role:         pulumi.String("Viewer"),
+//				Permission:   pulumi.String("View"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewDashboardPermissionItem(ctx, "user", &oss.DashboardPermissionItemArgs{
+//				DashboardUid: dashboard.Uid,
+//				User:         user.ID(),
+//				Permission:   pulumi.String("Admin"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oss.NewDashboardPermissionItem(ctx, "team", &oss.DashboardPermissionItemArgs{
+//				DashboardUid: dashboard.Uid,
+//				Team:         team.ID(),
+//				Permission:   pulumi.String("Edit"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_dashboard_permission_item.name "{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// terraform import grafana_dashboard_permission_item.name "{{ orgID }}:{{ dashboardUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+// ```
 type DashboardPermissionItem struct {
 	pulumi.CustomResourceState
 
@@ -42,12 +124,6 @@ func NewDashboardPermissionItem(ctx *pulumi.Context,
 	if args.Permission == nil {
 		return nil, errors.New("invalid value for required argument 'Permission'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/dashboardPermissionItem:DashboardPermissionItem"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource DashboardPermissionItem
 	err := ctx.RegisterResource("grafana:oss/dashboardPermissionItem:DashboardPermissionItem", name, args, &resource, opts...)

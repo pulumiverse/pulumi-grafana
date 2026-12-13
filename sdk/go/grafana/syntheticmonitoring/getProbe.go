@@ -11,6 +11,33 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Data source for retrieving a single probe by name.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/syntheticmonitoring"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := syntheticmonitoring.GetProbe(ctx, &syntheticmonitoring.GetProbeArgs{
+//				Name: "Ohio",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupProbe(ctx *pulumi.Context, args *LookupProbeArgs, opts ...pulumi.InvokeOption) (*LookupProbeResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupProbeResult
@@ -23,21 +50,32 @@ func LookupProbe(ctx *pulumi.Context, args *LookupProbeArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getProbe.
 type LookupProbeArgs struct {
+	// Name of the probe.
 	Name string `pulumi:"name"`
 }
 
 // A collection of values returned by getProbe.
 type LookupProbeResult struct {
-	DisableBrowserChecks  bool              `pulumi:"disableBrowserChecks"`
-	DisableScriptedChecks bool              `pulumi:"disableScriptedChecks"`
-	Id                    string            `pulumi:"id"`
-	Labels                map[string]string `pulumi:"labels"`
-	Latitude              float64           `pulumi:"latitude"`
-	Longitude             float64           `pulumi:"longitude"`
-	Name                  string            `pulumi:"name"`
-	Public                bool              `pulumi:"public"`
-	Region                string            `pulumi:"region"`
-	TenantId              int               `pulumi:"tenantId"`
+	// Disables browser checks for this probe.
+	DisableBrowserChecks bool `pulumi:"disableBrowserChecks"`
+	// Disables scripted checks for this probe.
+	DisableScriptedChecks bool `pulumi:"disableScriptedChecks"`
+	// The ID of the probe.
+	Id string `pulumi:"id"`
+	// Custom labels to be included with collected metrics and logs.
+	Labels map[string]string `pulumi:"labels"`
+	// Latitude coordinates.
+	Latitude float64 `pulumi:"latitude"`
+	// Longitude coordinates.
+	Longitude float64 `pulumi:"longitude"`
+	// Name of the probe.
+	Name string `pulumi:"name"`
+	// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+	Public bool `pulumi:"public"`
+	// Region of the probe.
+	Region string `pulumi:"region"`
+	// The tenant ID of the probe.
+	TenantId int `pulumi:"tenantId"`
 }
 
 func LookupProbeOutput(ctx *pulumi.Context, args LookupProbeOutputArgs, opts ...pulumi.InvokeOption) LookupProbeResultOutput {
@@ -47,6 +85,7 @@ func LookupProbeOutput(ctx *pulumi.Context, args LookupProbeOutputArgs, opts ...
 
 // A collection of arguments for invoking getProbe.
 type LookupProbeOutputArgs struct {
+	// Name of the probe.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -69,42 +108,52 @@ func (o LookupProbeResultOutput) ToLookupProbeResultOutputWithContext(ctx contex
 	return o
 }
 
+// Disables browser checks for this probe.
 func (o LookupProbeResultOutput) DisableBrowserChecks() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProbeResult) bool { return v.DisableBrowserChecks }).(pulumi.BoolOutput)
 }
 
+// Disables scripted checks for this probe.
 func (o LookupProbeResultOutput) DisableScriptedChecks() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProbeResult) bool { return v.DisableScriptedChecks }).(pulumi.BoolOutput)
 }
 
+// The ID of the probe.
 func (o LookupProbeResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProbeResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Custom labels to be included with collected metrics and logs.
 func (o LookupProbeResultOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupProbeResult) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
 }
 
+// Latitude coordinates.
 func (o LookupProbeResultOutput) Latitude() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupProbeResult) float64 { return v.Latitude }).(pulumi.Float64Output)
 }
 
+// Longitude coordinates.
 func (o LookupProbeResultOutput) Longitude() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupProbeResult) float64 { return v.Longitude }).(pulumi.Float64Output)
 }
 
+// Name of the probe.
 func (o LookupProbeResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProbeResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
 func (o LookupProbeResultOutput) Public() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProbeResult) bool { return v.Public }).(pulumi.BoolOutput)
 }
 
+// Region of the probe.
 func (o LookupProbeResultOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProbeResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
+// The tenant ID of the probe.
 func (o LookupProbeResultOutput) TenantId() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupProbeResult) int { return v.TenantId }).(pulumi.IntOutput)
 }

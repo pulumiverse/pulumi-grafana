@@ -143,7 +143,36 @@ class NotificationsInhibitionRule(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['NotificationsInhibitionRuleSpecArgs', 'NotificationsInhibitionRuleSpecArgsDict', 'outputs.NotificationsInhibitionRuleSpec']]] = None,
                  __props__=None):
         """
-        Create a NotificationsInhibitionRule resource with the given unique name, props, and options.
+        Manages Grafana Inhibition Rules.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.alerting.v1beta1.NotificationsInhibitionRule("example",
+            metadata={
+                "uid": "example-inhibition-rule",
+            },
+            spec={
+                "source_matchers": [{
+                    "type": "=",
+                    "label": "alertname",
+                    "value": "TargetDown",
+                }],
+                "target_matchers": [{
+                    "type": "=",
+                    "label": "severity",
+                    "value": "warning",
+                }],
+                "equals": [
+                    "namespace",
+                    "pod",
+                ],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +187,36 @@ class NotificationsInhibitionRule(pulumi.CustomResource):
                  args: Optional[NotificationsInhibitionRuleArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a NotificationsInhibitionRule resource with the given unique name, props, and options.
+        Manages Grafana Inhibition Rules.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.alerting.v1beta1.NotificationsInhibitionRule("example",
+            metadata={
+                "uid": "example-inhibition-rule",
+            },
+            spec={
+                "source_matchers": [{
+                    "type": "=",
+                    "label": "alertname",
+                    "value": "TargetDown",
+                }],
+                "target_matchers": [{
+                    "type": "=",
+                    "label": "severity",
+                    "value": "warning",
+                }],
+                "equals": [
+                    "namespace",
+                    "pod",
+                ],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param NotificationsInhibitionRuleArgs args: The arguments to use to populate this resource's properties.

@@ -2,11 +2,97 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as utilities from "./utilities";
+import * as utilities from "../utilities";
 
-export class AdaptiveTracesPolicy extends pulumi.CustomResource {
+/**
+ * Manages a Grafana Cloud Adaptive Traces sampling policy.
+ *
+ * Each resource manages one policy, identified by the UUID that the API assigns, and can be imported with it. Policies that the API creates itself, such as those of type `anomaly`, are never read, adopted or deleted by this resource.
+ *
+ * Notes:
+ *
+ * * Creating the first policy on a stack starts Adaptive Traces filtering, and deleting the last one stops it.
+ * * Only one active `diversity` policy and one active `volumetric` policy are allowed per stack.
+ * * A `drop` policy discards the traces that match all of its sub-policies, where an `and` policy keeps them. The API accepts one only while a policy of another type, other than `anomaly`, exists. Use `dependsOn` to create it after, and destroy it before, the policies it relies on.
+ * * Expiring policies are not supported. A policy that has an expiry cannot be imported, and an expiry set outside Terraform is cleared the next time Terraform updates the policy.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/)
+ *
+ * Required access policy scopes:
+ *
+ * * adaptive-traces-policies:read
+ * * adaptive-traces-policies:write
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * // Requires an access policy token with the adaptive-traces-policies:read and
+ * // adaptive-traces-policies:write scopes, set as adaptive_traces_auth.
+ * //
+ * // Creating the first policy on a stack starts Adaptive Traces filtering, and
+ * // deleting the last one stops it.
+ * // The default policies that Adaptive Traces suggests as a starting point.
+ * const errors = new grafana.adaptivetraces.Policy("errors", {
+ *     name: "Keep all traces with errors",
+ *     type: "status_code",
+ *     body: JSON.stringify({
+ *         status_codes: ["ERROR"],
+ *     }),
+ * });
+ * const diversity = new grafana.adaptivetraces.Policy("diversity", {
+ *     name: "Sample unique traces",
+ *     type: "diversity",
+ *     body: JSON.stringify({}),
+ * });
+ * const latency = new grafana.adaptivetraces.Policy("latency", {
+ *     name: "Sample slow traces",
+ *     type: "latency",
+ *     body: JSON.stringify({
+ *         threshold_ms: 8000,
+ *     }),
+ * });
+ * const volumetric = new grafana.adaptivetraces.Policy("volumetric", {
+ *     name: "Sample 5 percent of traces by volume",
+ *     type: "volumetric",
+ *     body: JSON.stringify({
+ *         sampling_percentage: 5,
+ *     }),
+ * });
+ * // The API only accepts a drop policy while an active policy of another type
+ * // exists, so make it depend on one to create it last and destroy it first.
+ * const dropHealthChecks = new grafana.adaptivetraces.Policy("drop_health_checks", {
+ *     name: "Drop health check traces",
+ *     type: "drop",
+ *     body: JSON.stringify({
+ *         drop_sub_policy: [{
+ *             name: "health-checks",
+ *             type: "string_attribute",
+ *             string_attribute: {
+ *                 key: "url.path",
+ *                 values: [
+ *                     "/health",
+ *                     "/metrics",
+ *                 ],
+ *             },
+ *         }],
+ *     }),
+ * }, {
+ *     dependsOn: [errors],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_adaptive_traces_policy.name "{{ id }}"
+ * ```
+ */
+export class Policy extends pulumi.CustomResource {
     /**
-     * Get an existing AdaptiveTracesPolicy resource's state with the given name, ID, and optional extra
+     * Get an existing Policy resource's state with the given name, ID, and optional extra
      * properties used to qualify the lookup.
      *
      * @param name The _unique_ name of the resulting resource.
@@ -14,33 +100,33 @@ export class AdaptiveTracesPolicy extends pulumi.CustomResource {
      * @param state Any extra arguments used during the lookup.
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
-    public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: AdaptiveTracesPolicyState, opts?: pulumi.CustomResourceOptions): AdaptiveTracesPolicy {
-        return new AdaptiveTracesPolicy(name, <any>state, { ...opts, id: id });
+    public static get(name: string, id: pulumi.Input<pulumi.ID>, state?: PolicyState, opts?: pulumi.CustomResourceOptions): Policy {
+        return new Policy(name, <any>state, { ...opts, id: id });
     }
 
     /**
-     * Check whether an existing AdaptiveTracesPolicy resource with the given ID exists.
+     * Check whether an existing Policy resource with the given ID exists.
      *
      * @param id The _unique_ provider ID of the resource to check.
      * @param state Any extra arguments used during the lookup.
      * @param opts Optional settings to control the behavior of the CustomResource.
      */
-    public static exists(id: pulumi.Input<string>, state?: AdaptiveTracesPolicyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
-        return pulumi.runtime.existsResource("grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy", id, <any>state || {}, { ...opts }, undefined);
+    public static exists(id: pulumi.Input<string>, state?: PolicyState, opts?: pulumi.CustomResourceOptions): pulumi.Output<boolean> {
+        return pulumi.runtime.existsResource("grafana:adaptiveTraces/policy:Policy", id, <any>state || {}, { ...opts }, undefined);
     }
 
     /** @internal */
-    public static readonly __pulumiType = 'grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy';
+    public static readonly __pulumiType = 'grafana:adaptiveTraces/policy:Policy';
 
     /**
-     * Returns true if the given object is an instance of AdaptiveTracesPolicy.  This is designed to work even
+     * Returns true if the given object is an instance of Policy.  This is designed to work even
      * when multiple copies of the Pulumi SDK have been loaded into the same process.
      */
-    public static isInstance(obj: any): obj is AdaptiveTracesPolicy {
+    public static isInstance(obj: any): obj is Policy {
         if (obj === undefined || obj === null) {
             return false;
         }
-        return obj['__pulumiType'] === AdaptiveTracesPolicy.__pulumiType;
+        return obj['__pulumiType'] === Policy.__pulumiType;
     }
 
     /**
@@ -65,25 +151,25 @@ export class AdaptiveTracesPolicy extends pulumi.CustomResource {
     declare public /*out*/ readonly versionCreatedBy: pulumi.Output<string>;
 
     /**
-     * Create a AdaptiveTracesPolicy resource with the given unique name, arguments, and options.
+     * Create a Policy resource with the given unique name, arguments, and options.
      *
      * @param name The _unique_ name of the resource.
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args: AdaptiveTracesPolicyArgs, opts?: pulumi.CustomResourceOptions)
-    constructor(name: string, argsOrState?: AdaptiveTracesPolicyArgs | AdaptiveTracesPolicyState, opts?: pulumi.CustomResourceOptions) {
+    constructor(name: string, args: PolicyArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, argsOrState?: PolicyArgs | PolicyState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (opts.id) {
-            const state = argsOrState as AdaptiveTracesPolicyState | undefined;
+            const state = argsOrState as PolicyState | undefined;
             resourceInputs["body"] = state?.body;
             resourceInputs["name"] = state?.name;
             resourceInputs["type"] = state?.type;
             resourceInputs["versionCreatedAt"] = state?.versionCreatedAt;
             resourceInputs["versionCreatedBy"] = state?.versionCreatedBy;
         } else {
-            const args = argsOrState as AdaptiveTracesPolicyArgs | undefined;
+            const args = argsOrState as PolicyArgs | undefined;
             if (args?.body === undefined && !opts.urn) {
                 throw new Error("Missing required property 'body'");
             }
@@ -97,14 +183,14 @@ export class AdaptiveTracesPolicy extends pulumi.CustomResource {
             resourceInputs["versionCreatedBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        super(AdaptiveTracesPolicy.__pulumiType, name, resourceInputs, opts);
+        super(Policy.__pulumiType, name, resourceInputs, opts);
     }
 }
 
 /**
- * Input properties used for looking up and filtering AdaptiveTracesPolicy resources.
+ * Input properties used for looking up and filtering Policy resources.
  */
-export interface AdaptiveTracesPolicyState {
+export interface PolicyState {
     /**
      * The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one.
      */
@@ -128,9 +214,9 @@ export interface AdaptiveTracesPolicyState {
 }
 
 /**
- * The set of arguments for constructing a AdaptiveTracesPolicy resource.
+ * The set of arguments for constructing a Policy resource.
  */
-export interface AdaptiveTracesPolicyArgs {
+export interface PolicyArgs {
     /**
      * The type-specific body of the policy, as a JSON object string. Use `jsonencode()` to write it. The API validates the body when the policy is created or updated, and its error message is reported when it rejects one.
      */

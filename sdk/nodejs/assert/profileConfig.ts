@@ -6,6 +6,112 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Knowledge Graph Profile Configuration through Grafana API.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const production = new grafana.assert.ProfileConfig("production", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "deployment_environment",
+ *             op: "=",
+ *             values: [
+ *                 "production",
+ *                 "staging",
+ *             ],
+ *         },
+ *         {
+ *             property: "asserts_site",
+ *             op: "=",
+ *             values: [
+ *                 "us-east-1",
+ *                 "us-west-2",
+ *             ],
+ *         },
+ *     ],
+ *     name: "production",
+ *     priority: 1000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "grafanacloud-profiles",
+ *     entityPropertyToProfileLabelMapping: {
+ *         cluster: "k8s_cluster_name",
+ *         namespace: "k8s_namespace_name",
+ *         container: "k8s_container_name",
+ *         otel_service: "service_name",
+ *         otel_namespace: "service_namespace",
+ *     },
+ * });
+ * const development = new grafana.assert.ProfileConfig("development", {
+ *     matches: [
+ *         {
+ *             property: "asserts_entity_type",
+ *             op: "=",
+ *             values: ["Service"],
+ *         },
+ *         {
+ *             property: "deployment_environment",
+ *             op: "=",
+ *             values: [
+ *                 "development",
+ *                 "testing",
+ *             ],
+ *         },
+ *         {
+ *             property: "asserts_site",
+ *             op: "=",
+ *             values: ["us-east-1"],
+ *         },
+ *         {
+ *             property: "service",
+ *             op: "=",
+ *             values: ["my sample api"],
+ *         },
+ *     ],
+ *     name: "development",
+ *     priority: 2000,
+ *     defaultConfig: false,
+ *     dataSourceUid: "grafanacloud-profiles",
+ *     entityPropertyToProfileLabelMapping: {
+ *         cluster: "k8s_cluster_name",
+ *         namespace: "k8s_namespace_name",
+ *         container: "k8s_container_name",
+ *         otel_service: "service_name",
+ *         otel_namespace: "service_namespace",
+ *         pod: "k8s_pod_name",
+ *     },
+ * });
+ * const minimal = new grafana.assert.ProfileConfig("minimal", {
+ *     matches: [{
+ *         property: "asserts_entity_type",
+ *         op: "IS NOT NULL",
+ *     }],
+ *     name: "minimal",
+ *     priority: 3000,
+ *     dataSourceUid: "pyroscope-minimal",
+ *     entityPropertyToProfileLabelMapping: {
+ *         cluster: "k8s_cluster_name",
+ *         otel_service: "service_name",
+ *         otel_namespace: "service_namespace",
+ *     },
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_asserts_profile_config.name "{{ name }}"
+ * ```
+ */
 export class ProfileConfig extends pulumi.CustomResource {
     /**
      * Get an existing ProfileConfig resource's state with the given name, ID, and optional extra

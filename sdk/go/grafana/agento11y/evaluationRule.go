@@ -12,6 +12,89 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a Grafana Agent Observability online evaluation rule. Rules select which agent generations (or whole conversations) are sampled and scored by one or more evaluators.
+//
+// Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/agento11y"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"pattern": "(?i)(api[_-]?key|password|secret)",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal([]map[string]string{
+//				{
+//					"key":  "clean",
+//					"type": "bool",
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			example, err := agento11y.NewEvaluator(ctx, "example", &agento11y.EvaluatorArgs{
+//				EvaluatorId: pulumi.String("no_secrets"),
+//				Version:     pulumi.String("1"),
+//				Kind:        pulumi.String("regex"),
+//				Config:      pulumi.String(json0),
+//				OutputKeys:  pulumi.String(json1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON2, err := json.Marshal(map[string]string{
+//				"agent_name": "checkout-*",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json2 := string(tmpJSON2)
+//			_, err = agento11y.NewEvaluationRule(ctx, "example", &agento11y.EvaluationRuleArgs{
+//				RuleId:     pulumi.String("score_user_turns"),
+//				Enabled:    pulumi.Bool(true),
+//				Selector:   pulumi.String("user_visible_turn"),
+//				SampleRate: pulumi.Float64(0.1),
+//				EvaluatorIds: pulumi.StringArray{
+//					example.EvaluatorId,
+//				},
+//				ExecutionMode: pulumi.String("parallel"),
+//				FilterableTagKeys: pulumi.StringArray{
+//					pulumi.String("environment"),
+//					pulumi.String("team"),
+//				},
+//				Match: pulumi.String(json2),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_agento11y_evaluation_rule.name "{{ rule_id }}"
+// ```
 type EvaluationRule struct {
 	pulumi.CustomResourceState
 

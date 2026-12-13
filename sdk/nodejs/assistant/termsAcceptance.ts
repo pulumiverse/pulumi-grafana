@@ -4,6 +4,24 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `accepted` to `true` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.assistant.TermsAcceptance("example", {accepted: true});
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_assistant_terms_acceptance.name "{{ id }}"
+ * ```
+ */
 export class TermsAcceptance extends pulumi.CustomResource {
     /**
      * Get an existing TermsAcceptance resource's state with the given name, ID, and optional extra

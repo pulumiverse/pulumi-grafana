@@ -6,6 +6,56 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+ * * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-an-access-policy)
+ *
+ * Required access policy scopes:
+ *
+ * * accesspolicies:read
+ * * accesspolicies:write
+ * * accesspolicies:delete
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const current = grafana.cloud.getOrganization({
+ *     slug: "<your org slug>",
+ * });
+ * const test = new grafana.cloud.AccessPolicy("test", {
+ *     realms: [{
+ *         labelPolicies: [{
+ *             selector: "{namespace=\"default\"}",
+ *         }],
+ *         type: "org",
+ *         identifier: current.then(current => current.id),
+ *     }],
+ *     region: "prod-us-east-0",
+ *     name: "my-policy",
+ *     displayName: "My Policy",
+ *     scopes: [
+ *         "metrics:read",
+ *         "logs:read",
+ *     ],
+ * });
+ * const testAccessPolicyToken = new grafana.cloud.AccessPolicyToken("test", {
+ *     region: "prod-us-east-0",
+ *     accessPolicyId: test.policyId,
+ *     name: "my-policy-token",
+ *     displayName: "My Policy Token",
+ *     expiresAt: "2023-01-01T00:00:00Z",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_access_policy.name "{{ region }}:{{ policyId }}"
+ * ```
+ */
 export class AccessPolicy extends pulumi.CustomResource {
     /**
      * Get an existing AccessPolicy resource's state with the given name, ID, and optional extra

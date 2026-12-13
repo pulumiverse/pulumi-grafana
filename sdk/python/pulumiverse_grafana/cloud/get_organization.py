@@ -49,31 +49,49 @@ class GetOrganizationResult:
     @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
+        """
+        The date and time the organization was created.
+        """
         return pulumi.get(self, "created_at")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The organization ID.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The organization name.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def slug(self) -> _builtins.str:
+        """
+        The organization slug.
+        """
         return pulumi.get(self, "slug")
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
+        """
+        The date and time the organization was last updated.
+        """
         return pulumi.get(self, "updated_at")
 
     @_builtins.property
     @pulumi.getter
     def url(self) -> _builtins.str:
+        """
+        The organization URL.
+        """
         return pulumi.get(self, "url")
 
 
@@ -95,7 +113,27 @@ def get_organization(id: Optional[_builtins.str] = None,
                      slug: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetOrganizationResult:
     """
-    Use this data source to access information about an existing resource.
+    Fetches a Grafana Cloud organization.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#organizations)
+
+    Required access policy scopes:
+
+    * orgs:read
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.cloud.get_organization(slug="my-org")
+    ```
+
+
+    :param _builtins.str id: The organization ID.
+    :param _builtins.str slug: The organization slug.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -114,7 +152,27 @@ def get_organization_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] 
                             slug: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
-    Use this data source to access information about an existing resource.
+    Fetches a Grafana Cloud organization.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#organizations)
+
+    Required access policy scopes:
+
+    * orgs:read
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    test = grafana.cloud.get_organization(slug="my-org")
+    ```
+
+
+    :param _builtins.str id: The organization ID.
+    :param _builtins.str slug: The organization slug.
     """
     __args__ = dict()
     __args__['id'] = id

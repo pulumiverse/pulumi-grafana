@@ -65,26 +65,41 @@ class GetRoleResult:
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        Description of the role.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
+        """
+        Display name of the role. Available with Grafana 8.5+.
+        """
         return pulumi.get(self, "display_name")
 
     @_builtins.property
     @pulumi.getter(name="global")
     def global_(self) -> _builtins.bool:
+        """
+        Boolean to state whether the role is available across all organizations or not.
+        """
         return pulumi.get(self, "global_")
 
     @_builtins.property
     @pulumi.getter
     def group(self) -> _builtins.str:
+        """
+        Group of the role. Available with Grafana 8.5+.
+        """
         return pulumi.get(self, "group")
 
     @_builtins.property
     @pulumi.getter
     def hidden(self) -> _builtins.bool:
+        """
+        Boolean to state whether the role should be visible in the Grafana UI or not. Available with Grafana 8.5+.
+        """
         return pulumi.get(self, "hidden")
 
     @_builtins.property
@@ -98,27 +113,42 @@ class GetRoleResult:
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the role
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> _builtins.str:
+        """
+        The Organization ID. If not set, the Org ID defined in the provider block will be used.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def permissions(self) -> Sequence['outputs.GetRolePermissionResult']:
+        """
+        Specific set of actions granted by the role.
+        """
         return pulumi.get(self, "permissions")
 
     @_builtins.property
     @pulumi.getter
     def uid(self) -> _builtins.str:
+        """
+        Unique identifier of the role. Used for assignments.
+        """
         return pulumi.get(self, "uid")
 
     @_builtins.property
     @pulumi.getter
     @_utilities.deprecated("""This attribute is ignored. The server manages role versions automatically.""")
     def version(self) -> _builtins.int:
+        """
+        Version of the role. The server manages this automatically.
+        """
         return pulumi.get(self, "version")
 
 
@@ -144,7 +174,43 @@ class AwaitableGetRoleResult(GetRoleResult):
 def get_role(name: Optional[_builtins.str] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRoleResult:
     """
-    Use this data source to access information about an existing resource.
+    **Note:** This resource is available only with Grafana Enterprise 8.+.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.enterprise.Role("test",
+        permissions=[
+            {
+                "action": "org.users:add",
+                "scope": "users:*",
+            },
+            {
+                "action": "org.users:write",
+                "scope": "users:*",
+            },
+            {
+                "action": "org.users:read",
+                "scope": "users:*",
+            },
+        ],
+        name="test-role",
+        description="test-role description",
+        uid="test-ds-role-uid",
+        global_=True,
+        hidden=False)
+    from_name = grafana.enterprise.get_role_output(name=test.name)
+    ```
+
+
+    :param _builtins.str name: Name of the role
     """
     __args__ = dict()
     __args__['name'] = name
@@ -166,7 +232,43 @@ def get_role(name: Optional[_builtins.str] = None,
 def get_role_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleResult]:
     """
-    Use this data source to access information about an existing resource.
+    **Note:** This resource is available only with Grafana Enterprise 8.+.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.enterprise.Role("test",
+        permissions=[
+            {
+                "action": "org.users:add",
+                "scope": "users:*",
+            },
+            {
+                "action": "org.users:write",
+                "scope": "users:*",
+            },
+            {
+                "action": "org.users:read",
+                "scope": "users:*",
+            },
+        ],
+        name="test-role",
+        description="test-role description",
+        uid="test-ds-role-uid",
+        global_=True,
+        hidden=False)
+    from_name = grafana.enterprise.get_role_output(name=test.name)
+    ```
+
+
+    :param _builtins.str name: Name of the role
     """
     __args__ = dict()
     __args__['name'] = name

@@ -11,6 +11,107 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
+//
+// Services are catalog components of type `service` (the default for `spec.type`). Service Center currently
+// displays components of type `service`; components of other types are stored but not shown.
+//
+// **Availability**: Grafana Cloud. The API is **v1alpha1** and may evolve; the attributes exposed here are stable.
+//
+// **Naming**: `metadata.uid` is the object name, e.g. `checkout-service`. It can only contain lowercase
+// letters, numbers and dashes, must start and end with a letter or number, and must be 2 to 63 characters long.
+// Changing `metadata.uid` replaces the resource (destroy and create). The uid is also the service identifier:
+// dashboards, alerts, SLOs and other resources are matched to the service when they carry a `serviceName` label
+// or tag equal to it; the `identifiers` block can add further values to match.
+//
+// **Backstage catalog sync**: services [imported from Backstage](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/)
+// must be managed there, not in Terraform; otherwise the two will repeatedly overwrite each other.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// A minimal service.
+//			payments, err := cloud.NewServiceModelComponent(ctx, "payments", &cloud.ServiceModelComponentArgs{
+//				Metadata: &v1alpha1.ServiceModelComponentMetadataArgs{
+//					Uid: pulumi.String("payments-api"),
+//				},
+//				Spec: &v1alpha1.ServiceModelComponentSpecArgs{
+//					Title: pulumi.String("Payments API"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			checkout, err := oss.NewTeam(ctx, "checkout", &oss.TeamArgs{
+//				Name: pulumi.String("Checkout Team"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// A service with ownership, dependencies and links.
+//			_, err = cloud.NewServiceModelComponent(ctx, "checkout", &cloud.ServiceModelComponentArgs{
+//				Metadata: &v1alpha1.ServiceModelComponentMetadataArgs{
+//					Uid: pulumi.String("checkout-service"),
+//				},
+//				Spec: &v1alpha1.ServiceModelComponentSpecArgs{
+//					OwnerRef: &v1alpha1.ServiceModelComponentSpecOwnerRefArgs{
+//						Name: checkout.TeamUid,
+//					},
+//					DependsOnRefs: v1alpha1.ServiceModelComponentSpecDependsOnRefArray{
+//						&v1alpha1.ServiceModelComponentSpecDependsOnRefArgs{
+//							Name: payments.Metadata.Uid(),
+//						},
+//					},
+//					Identifiers: v1alpha1.ServiceModelComponentSpecIdentifierArray{
+//						&v1alpha1.ServiceModelComponentSpecIdentifierArgs{
+//							Key:   pulumi.String("service_name"),
+//							Value: pulumi.String("Checkout_Service"),
+//						},
+//						&v1alpha1.ServiceModelComponentSpecIdentifierArgs{
+//							Key:   pulumi.String("namespace"),
+//							Value: pulumi.String("checkout-prod"),
+//						},
+//					},
+//					Links: v1alpha1.ServiceModelComponentSpecLinkArray{
+//						&v1alpha1.ServiceModelComponentSpecLinkArgs{
+//							Url:   pulumi.String("https://github.com/example/checkout"),
+//							Title: pulumi.String("Source code"),
+//							Type:  pulumi.String("repository"),
+//						},
+//					},
+//					Title:       pulumi.String("Checkout Service"),
+//					Description: pulumi.String("Handles checkout and payment orchestration."),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// !/bin/bash
+// Import an existing Service Center component by its UID (the Kubernetes object name).
+//
+// ```sh
+// $ pulumi import grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent checkout checkout-service
+// ```
 type ServiceModelComponent struct {
 	pulumi.CustomResourceState
 

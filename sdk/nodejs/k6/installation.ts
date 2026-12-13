@@ -4,6 +4,59 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Sets up the k6 App on a Grafana Cloud instance and generates a token.
+ * Once a Grafana Cloud stack is created, a user can either use this resource or go into the UI to install k6.
+ * This resource cannot be imported but it can be used on an existing k6 App installation without issues.
+ *
+ * **Note that this resource must be used on a provider configured with Grafana Cloud credentials.**
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/testing/k6/)
+ *
+ * The provider's `cloudAccessPolicyToken` needs the following scopes to manage the resources in the example below:
+ *
+ * * stacks:read
+ * * stacks:write
+ * * stacks:delete
+ * * stack-service-accounts:write
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const config = new pulumi.Config();
+ * // Cloud Access Policy token for Grafana Cloud with the following scopes: stacks:read|write|delete, stack-service-accounts:write
+ * const cloudAccessPolicyToken = config.requireObject<any>("cloudAccessPolicyToken");
+ * const stackSlug = config.requireObject<any>("stackSlug");
+ * const cloudRegion = config.get("cloudRegion") || "us";
+ * const k6Stack = new grafana.cloud.Stack("k6_stack", {
+ *     name: stackSlug,
+ *     slug: stackSlug,
+ *     regionSlug: cloudRegion,
+ * });
+ * // Step 2: Create a Service Account and a token to install the k6 App
+ * const k6Sa = new grafana.cloud.StackServiceAccount("k6_sa", {
+ *     stackSlug: stackSlug,
+ *     name: `${stackSlug}-k6-app`,
+ *     role: "Admin",
+ *     isDisabled: false,
+ * });
+ * const k6SaToken = new grafana.cloud.StackServiceAccountToken("k6_sa_token", {
+ *     stackSlug: stackSlug,
+ *     name: `${stackSlug}-k6-app-token`,
+ *     serviceAccountId: k6Sa.id,
+ * });
+ * // Step 3: Install the k6 App on the stack
+ * const k6Installation = new grafana.k6.Installation("k6_installation", {
+ *     stackId: k6Stack.id,
+ *     grafanaSaToken: k6SaToken.key,
+ *     grafanaUser: "admin",
+ * });
+ * const myK6Project = new grafana.k6.Project("my_k6_project", {name: "k6 Project created with TF"});
+ * ```
+ */
 export class Installation extends pulumi.CustomResource {
     /**
      * Get an existing Installation resource's state with the given name, ID, and optional extra

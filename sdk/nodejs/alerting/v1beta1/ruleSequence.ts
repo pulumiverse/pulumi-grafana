@@ -6,6 +6,113 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana Rule Sequences.
+ *
+ * A rule sequence groups existing alert rules and recording rules so they are evaluated in order, at a shared interval, within a single folder. All referenced rules must live in the same folder as the sequence (set `metadata.folder_uid`).
+ *
+ * This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const rulesequenceFolder = new grafana.oss.Folder("rulesequence_folder", {title: "Rule Sequence Folder"});
+ * const example = new grafana.alerting.v1beta1.RecordingRule("example", {
+ *     metadata: {
+ *         uid: "example-seq-recording-rule",
+ *         folderUid: rulesequenceFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         title: "Example Sequence Recording Rule",
+ *         expressions: {
+ *             A: {
+ *                 model: JSON.stringify({
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 }),
+ *                 datasourceUid: "ds_uid",
+ *                 relativeTimeRange: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 queryType: "",
+ *                 source: true,
+ *             },
+ *         },
+ *         targetDatasourceUid: "target_ds_uid",
+ *         metric: "tf-seq-metric",
+ *     },
+ * });
+ * const exampleAlertRule = new grafana.alerting.v1beta1.AlertRule("example", {
+ *     metadata: {
+ *         uid: "example-seq-alert-rule",
+ *         folderUid: rulesequenceFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         title: "Example Sequence Alert Rule",
+ *         expressions: {
+ *             A: {
+ *                 model: JSON.stringify({
+ *                     datasource: {
+ *                         type: "prometheus",
+ *                         uid: "ds_uid",
+ *                     },
+ *                     editorMode: "code",
+ *                     expr: "count(up{})",
+ *                     instant: true,
+ *                     intervalMs: 1000,
+ *                     legendFormat: "__auto",
+ *                     maxDataPoints: 43200,
+ *                     range: false,
+ *                     refId: "A",
+ *                 }),
+ *                 datasourceUid: "ds_uid",
+ *                 relativeTimeRange: {
+ *                     from: "600s",
+ *                     to: "0s",
+ *                 },
+ *                 queryType: "",
+ *                 source: true,
+ *             },
+ *         },
+ *         noDataState: "KeepLast",
+ *         execErrState: "KeepLast",
+ *     },
+ * });
+ * const exampleRuleSequence = new grafana.alerting.v1beta1.RuleSequence("example", {
+ *     metadata: {
+ *         uid: "example-rule-sequence",
+ *         folderUid: rulesequenceFolder.uid,
+ *     },
+ *     spec: {
+ *         trigger: {
+ *             interval: "1m",
+ *         },
+ *         recordingRules: [{
+ *             name: example.metadata.apply(metadata => metadata?.[0]?.uid).apply(x =>String(x)),
+ *         }],
+ *         alertRules: [{
+ *             name: exampleAlertRule.metadata.apply(metadata => metadata?.[0]?.uid).apply(x =>String(x)),
+ *         }],
+ *     },
+ * });
+ * ```
+ */
 export class RuleSequence extends pulumi.CustomResource {
     /**
      * Get an existing RuleSequence resource's state with the given name, ID, and optional extra
@@ -81,8 +188,6 @@ export class RuleSequence extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/v0alpha1/ruleSequence:RuleSequence" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RuleSequence.__pulumiType, name, resourceInputs, opts);
     }
 }

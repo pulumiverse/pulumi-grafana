@@ -8,9 +8,53 @@ using System.Threading.Tasks;
 using Pulumi.Serialization;
 using Pulumi;
 
-namespace Pulumiverse.Grafana
+namespace Pulumiverse.Grafana.Oss
 {
-    [GrafanaResourceType("grafana:index/folderOwner:FolderOwner")]
+    /// <summary>
+    /// Manages the owning team of an existing Grafana folder, not its permissions or team membership. Requires the `folder.grafana.app/v1beta1` API and folder storage that persists owner references (legacy storage does not).
+    /// 
+    /// The folder and team must belong to the same organization or Cloud stack. On self-hosted Grafana, service accounts use their own organization. With basic auth, set `OrgId` to the folder's `OrgId` when managing a non-default organization.
+    /// 
+    /// Configure only one owner resource per folder. Import existing attachments. If a create fails, check whether Grafana attached the expected team before importing. A `Team` reference from another API group must be resolved first because Grafana's folder header does not distinguish API groups. Reassign the team in place; do not use `CreateBeforeDestroy` to replace an attachment on the same folder. Destroying this resource detaches the team last applied or imported, but leaves a team assigned outside Terraform in place. It does not delete the folder or team.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var security = new Grafana.Oss.Team("security", new()
+    ///     {
+    ///         Name = "Security",
+    ///     });
+    /// 
+    ///     var securityFolder = new Grafana.Oss.Folder("security", new()
+    ///     {
+    ///         Title = "Security dashboards",
+    ///     });
+    /// 
+    ///     var securityFolderOwner = new Grafana.Oss.FolderOwner("security", new()
+    ///     {
+    ///         OrgId = securityFolder.OrgId,
+    ///         FolderUid = securityFolder.Uid,
+    ///         TeamUid = security.TeamUid,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_folder_owner.name "{{ folderUID }}"
+    /// terraform import grafana_folder_owner.name "{{ orgID }}:{{ folderUID }}"
+    /// ```
+    /// </summary>
+    [GrafanaResourceType("grafana:oss/folderOwner:FolderOwner")]
     public partial class FolderOwner : global::Pulumi.CustomResource
     {
         /// <summary>
@@ -46,12 +90,12 @@ namespace Pulumiverse.Grafana
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
         public FolderOwner(string name, FolderOwnerArgs args, CustomResourceOptions? options = null)
-            : base("grafana:index/folderOwner:FolderOwner", name, args ?? new FolderOwnerArgs(), MakeResourceOptions(options, ""))
+            : base("grafana:oss/folderOwner:FolderOwner", name, args ?? new FolderOwnerArgs(), MakeResourceOptions(options, ""))
         {
         }
 
         private FolderOwner(string name, Input<string> id, FolderOwnerState? state = null, CustomResourceOptions? options = null)
-            : base("grafana:index/folderOwner:FolderOwner", name, state, MakeResourceOptions(options, id))
+            : base("grafana:oss/folderOwner:FolderOwner", name, state, MakeResourceOptions(options, id))
         {
         }
 

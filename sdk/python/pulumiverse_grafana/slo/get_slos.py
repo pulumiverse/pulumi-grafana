@@ -39,11 +39,17 @@ class GetSlosResult:
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of this datasource. This is a constant value.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def slos(self) -> Optional[Sequence['outputs.GetSlosSloResult']]:
+        """
+        List of all SLOs.
+        """
         return pulumi.get(self, "slos")
 
 
@@ -60,7 +66,66 @@ class AwaitableGetSlosResult(GetSlosResult):
 def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']]] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSlosResult:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving all SLOs.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
+    * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.slo.SLO("test",
+        destination_datasource={
+            "uid": "grafanacloud-prom",
+        },
+        alerting={
+            "fastburn": {
+                "annotations": [{
+                    "key": "name",
+                    "value": "Critical - SLO Burn Rate Alert",
+                }],
+                "labels": [{
+                    "key": "type",
+                    "value": "slo",
+                }],
+            },
+            "slowburn": {
+                "annotations": [{
+                    "key": "name",
+                    "value": "Warning - SLO Burn Rate Alert",
+                }],
+                "labels": [{
+                    "key": "type",
+                    "value": "slo",
+                }],
+            },
+        },
+        labels=[{
+            "key": "custom",
+            "value": "value",
+        }],
+        objectives=[{
+            "value": 0.995,
+            "window": "30d",
+        }],
+        queries=[{
+            "freeform": {
+                "query": "sum(rate(apiserver_request_total{code!=\\"500\\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+            },
+            "type": "freeform",
+        }],
+        name="Terraform Testing",
+        description="Terraform Description")
+    slos = grafana.slo.get_slos()
+    ```
+
+
+    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']] slos: List of all SLOs.
     """
     __args__ = dict()
     __args__['slos'] = slos
@@ -73,7 +138,66 @@ def get_slos(slos: Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict
 def get_slos_output(slos: pulumi.Input[Optional[Optional[Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSlosResult]:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving all SLOs.
+
+    * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/)
+    * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/api/)
+    * [Additional Information On Alerting Rule Annotations and Labels](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#templating/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.slo.SLO("test",
+        destination_datasource={
+            "uid": "grafanacloud-prom",
+        },
+        alerting={
+            "fastburn": {
+                "annotations": [{
+                    "key": "name",
+                    "value": "Critical - SLO Burn Rate Alert",
+                }],
+                "labels": [{
+                    "key": "type",
+                    "value": "slo",
+                }],
+            },
+            "slowburn": {
+                "annotations": [{
+                    "key": "name",
+                    "value": "Warning - SLO Burn Rate Alert",
+                }],
+                "labels": [{
+                    "key": "type",
+                    "value": "slo",
+                }],
+            },
+        },
+        labels=[{
+            "key": "custom",
+            "value": "value",
+        }],
+        objectives=[{
+            "value": 0.995,
+            "window": "30d",
+        }],
+        queries=[{
+            "freeform": {
+                "query": "sum(rate(apiserver_request_total{code!=\\"500\\"}[$__rate_interval])) / sum(rate(apiserver_request_total[$__rate_interval]))",
+            },
+            "type": "freeform",
+        }],
+        name="Terraform Testing",
+        description="Terraform Description")
+    slos = grafana.slo.get_slos()
+    ```
+
+
+    :param Sequence[Union['GetSlosSloArgs', 'GetSlosSloArgsDict', 'outputs.GetSlosSloResult']] slos: List of all SLOs.
     """
     __args__ = dict()
     __args__['slos'] = slos

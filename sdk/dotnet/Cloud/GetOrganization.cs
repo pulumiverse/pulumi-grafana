@@ -12,12 +12,96 @@ namespace Pulumiverse.Grafana.Cloud
 {
     public static class GetOrganization
     {
+        /// <summary>
+        /// Fetches a Grafana Cloud organization.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#organizations)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * orgs:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.Cloud.GetOrganization.Invoke(new()
+        ///     {
+        ///         Slug = "my-org",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetOrganizationResult> InvokeAsync(GetOrganizationArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOrganizationResult>("grafana:cloud/getOrganization:getOrganization", args ?? new GetOrganizationArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches a Grafana Cloud organization.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#organizations)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * orgs:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.Cloud.GetOrganization.Invoke(new()
+        ///     {
+        ///         Slug = "my-org",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetOrganizationResult> Invoke(GetOrganizationInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationResult>("grafana:cloud/getOrganization:getOrganization", args ?? new GetOrganizationInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches a Grafana Cloud organization.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#organizations)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * orgs:read
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var test = Grafana.Cloud.GetOrganization.Invoke(new()
+        ///     {
+        ///         Slug = "my-org",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetOrganizationResult> Invoke(GetOrganizationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetOrganizationResult>("grafana:cloud/getOrganization:getOrganization", args ?? new GetOrganizationInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +109,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetOrganizationArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The organization ID.
+        /// </summary>
         [Input("id")]
         public string? Id { get; set; }
 
+        /// <summary>
+        /// The organization slug.
+        /// </summary>
         [Input("slug")]
         public string? Slug { get; set; }
 
@@ -39,9 +129,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetOrganizationInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The organization ID.
+        /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
 
+        /// <summary>
+        /// The organization slug.
+        /// </summary>
         [Input("slug")]
         public Input<string>? Slug { get; set; }
 
@@ -55,11 +151,29 @@ namespace Pulumiverse.Grafana.Cloud
     [OutputType]
     public sealed class GetOrganizationResult
     {
+        /// <summary>
+        /// The date and time the organization was created.
+        /// </summary>
         public readonly string CreatedAt;
+        /// <summary>
+        /// The organization ID.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The organization name.
+        /// </summary>
         public readonly string Name;
+        /// <summary>
+        /// The organization slug.
+        /// </summary>
         public readonly string Slug;
+        /// <summary>
+        /// The date and time the organization was last updated.
+        /// </summary>
         public readonly string UpdatedAt;
+        /// <summary>
+        /// The organization URL.
+        /// </summary>
         public readonly string Url;
 
         [OutputConstructor]

@@ -36,7 +36,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         public Input<string>? AssumeRoleArn { get; set; }
 
         /// <summary>
-        /// The authentication provider to use. Valid values are `Default`, `Arn` and `Keys`. Default is `Default`.
+        /// The authentication provider to use. Valid values are `Default`, `Arn` and `Keys`. Default is `Default`. Defaults to `Default`.
         /// </summary>
         [Input("authProvider")]
         public Input<string>? AuthProvider { get; set; }
@@ -45,7 +45,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         public Input<string>? Body { get; set; }
 
         /// <summary>
-        /// Whether to disable sending resolve messages.
+        /// Whether to disable sending resolve messages. Defaults to `False`.
         /// </summary>
         [Input("disableResolveMessage")]
         public Input<bool>? DisableResolveMessage { get; set; }
@@ -57,7 +57,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         public Input<string>? ExternalId { get; set; }
 
         /// <summary>
-        /// The format of the message to send. Valid values are `Text`, `Body` and `Json`. Default is `Text`.
+        /// The format of the message to send. Valid values are `Text`, `Body` and `Json`. Default is `Text`. Defaults to `Text`.
         /// </summary>
         [Input("messageFormat")]
         public Input<string>? MessageFormat { get; set; }
@@ -82,7 +82,7 @@ namespace Pulumiverse.Grafana.Alerting.Inputs
         private InputMap<string>? _settings;
 
         /// <summary>
-        /// Additional custom properties to attach to the notifier.
+        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
         /// </summary>
         public InputMap<string> Settings
         {

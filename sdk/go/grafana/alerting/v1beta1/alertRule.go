@@ -11,6 +11,144 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Alert Rules.
+//
+// This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			alertruleFolder, err := oss.NewFolder(ctx, "alertrule_folder", &oss.FolderArgs{
+//				Title: pulumi.String("Alert Rule Folder"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"datasource": map[string]string{
+//					"type": "prometheus",
+//					"uid":  "ds_uid",
+//				},
+//				"editorMode":    "code",
+//				"expr":          "count(up{})",
+//				"instant":       true,
+//				"intervalMs":    1000,
+//				"legendFormat":  "__auto",
+//				"maxDataPoints": 43200,
+//				"range":         false,
+//				"refId":         "A",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			tmpJSON1, err := json.Marshal(map[string]interface{}{
+//				"conditions": []map[string]interface{}{
+//					map[string]interface{}{
+//						"evaluator": map[string]interface{}{
+//							"params": []int{
+//								1,
+//							},
+//							"type": "gt",
+//						},
+//						"operator": map[string]string{
+//							"type": "and",
+//						},
+//						"query": map[string][]string{
+//							"params": []string{
+//								"C",
+//							},
+//						},
+//						"reducer": map[string]interface{}{
+//							"params": []interface{}{},
+//							"type":   "last",
+//						},
+//						"type": "query",
+//					},
+//				},
+//				"datasource": map[string]string{
+//					"type": "__expr__",
+//					"uid":  "__expr__",
+//				},
+//				"expression":    "A",
+//				"intervalMs":    1000,
+//				"maxDataPoints": 43200,
+//				"refId":         "C",
+//				"type":          "threshold",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json1 := string(tmpJSON1)
+//			_, err = alerting.NewAlertRule(ctx, "example", &alerting.AlertRuleArgs{
+//				Metadata: &v1beta1.AlertRuleMetadataArgs{
+//					Uid:       pulumi.String("example-alert-rule"),
+//					FolderUid: alertruleFolder.Uid,
+//				},
+//				Spec: &v1beta1.AlertRuleSpecArgs{
+//					Trigger: &v1beta1.AlertRuleSpecTriggerArgs{
+//						Interval: pulumi.String("1m"),
+//					},
+//					NotificationSettings: &v1beta1.AlertRuleSpecNotificationSettingsArgs{
+//						SimplifiedRouting: &v1beta1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs{
+//							ContactPoint: pulumi.String("grafana-default-email"),
+//						},
+//					},
+//					Title:  pulumi.String("Example Alert Rule"),
+//					Paused: pulumi.Bool(true),
+//					Expressions: v1beta1.AlertRuleSpecExpressionsMap{
+//						"A": &v1beta1.AlertRuleSpecExpressionsArgs{
+//							Model:         pulumi.String(json0),
+//							DatasourceUid: pulumi.String("ds_uid"),
+//							RelativeTimeRange: &v1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
+//								From: pulumi.String("600s"),
+//								To:   pulumi.String("0s"),
+//							},
+//							Source: pulumi.Bool(true),
+//						},
+//						"B": &v1beta1.AlertRuleSpecExpressionsArgs{
+//							Model:         pulumi.String(json1),
+//							DatasourceUid: pulumi.String("__expr__"),
+//						},
+//					},
+//					For: pulumi.String("5m"),
+//					Labels: pulumi.StringMap{
+//						"severity": pulumi.String("critical"),
+//					},
+//					Annotations: pulumi.StringMap{
+//						"runbook_url": pulumi.String("https://example.com"),
+//					},
+//					NoDataState:                 pulumi.String("KeepLast"),
+//					ExecErrState:                pulumi.String("KeepLast"),
+//					MissingSeriesEvalsToResolve: pulumi.Int(5),
+//					PanelRef: &v1beta1.AlertRuleSpecPanelRefArgs{
+//						DashboardUid: pulumi.String("dashboard123"),
+//						PanelId:      pulumi.Int(5),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type AlertRule struct {
 	pulumi.CustomResourceState
 
@@ -29,12 +167,6 @@ func NewAlertRule(ctx *pulumi.Context,
 		args = &AlertRuleArgs{}
 	}
 
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:alerting/v0alpha1/alertRule:AlertRule"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource AlertRule
 	err := ctx.RegisterResource("grafana:alerting/v1beta1/alertRule:AlertRule", name, args, &resource, opts...)

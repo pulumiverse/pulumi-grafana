@@ -12,6 +12,82 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#create-a-token)
+//
+// Required access policy scopes:
+//
+// * accesspolicies:read
+// * accesspolicies:write
+// * accesspolicies:delete
+//
+// This is similar to the cloud.AccessPolicyToken resource, but it represents a token that will be rotated automatically over time.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			current, err := cloud.GetOrganization(ctx, &cloud.GetOrganizationArgs{
+//				Slug: pulumi.StringRef("<your org slug>"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			test, err := cloud.NewAccessPolicy(ctx, "test", &cloud.AccessPolicyArgs{
+//				Realms: cloud.AccessPolicyRealmArray{
+//					&cloud.AccessPolicyRealmArgs{
+//						LabelPolicies: cloud.AccessPolicyRealmLabelPolicyArray{
+//							&cloud.AccessPolicyRealmLabelPolicyArgs{
+//								Selector: pulumi.String("{namespace=\"default\"}"),
+//							},
+//						},
+//						Type:       pulumi.String("org"),
+//						Identifier: pulumi.String(current.Id),
+//					},
+//				},
+//				Region:      pulumi.String("prod-us-east-0"),
+//				Name:        pulumi.String("my-policy"),
+//				DisplayName: pulumi.String("My Policy"),
+//				Scopes: pulumi.StringArray{
+//					pulumi.String("metrics:read"),
+//					pulumi.String("logs:read"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cloud.NewAccessPolicyRotatingToken(ctx, "test", &cloud.AccessPolicyRotatingTokenArgs{
+//				Region:              pulumi.String("prod-us-east-0"),
+//				AccessPolicyId:      test.PolicyId,
+//				NamePrefix:          pulumi.String("my-policy-rotating-token"),
+//				DisplayName:         pulumi.String("My Policy Rotating Token"),
+//				ExpireAfter:         pulumi.String("720h"),
+//				EarlyRotationWindow: pulumi.String("24h"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_cloud_access_policy_rotating_token.name "{{ region }}:{{ tokenId }}"
+// ```
 type AccessPolicyRotatingToken struct {
 	pulumi.CustomResourceState
 
@@ -19,7 +95,7 @@ type AccessPolicyRotatingToken struct {
 	AccessPolicyId pulumi.StringOutput `pulumi:"accessPolicyId"`
 	// Creation date of the access policy token.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
-	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy pulumi.BoolPtrOutput `pulumi:"deleteOnDestroy"`
 	// Display name of the access policy token. Defaults to the name.
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
@@ -31,7 +107,7 @@ type AccessPolicyRotatingToken struct {
 	ExpiresAt pulumi.StringOutput `pulumi:"expiresAt"`
 	// Name of the access policy token.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 	NamePrefix pulumi.StringOutput `pulumi:"namePrefix"`
 	// Signals that the token is either expired or within the period to be early rotated.
 	ReadyForRotation pulumi.BoolOutput `pulumi:"readyForRotation"`
@@ -95,7 +171,7 @@ type accessPolicyRotatingTokenState struct {
 	AccessPolicyId *string `pulumi:"accessPolicyId"`
 	// Creation date of the access policy token.
 	CreatedAt *string `pulumi:"createdAt"`
-	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy *bool `pulumi:"deleteOnDestroy"`
 	// Display name of the access policy token. Defaults to the name.
 	DisplayName *string `pulumi:"displayName"`
@@ -107,7 +183,7 @@ type accessPolicyRotatingTokenState struct {
 	ExpiresAt *string `pulumi:"expiresAt"`
 	// Name of the access policy token.
 	Name *string `pulumi:"name"`
-	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 	NamePrefix *string `pulumi:"namePrefix"`
 	// Signals that the token is either expired or within the period to be early rotated.
 	ReadyForRotation *bool `pulumi:"readyForRotation"`
@@ -123,7 +199,7 @@ type AccessPolicyRotatingTokenState struct {
 	AccessPolicyId pulumi.StringPtrInput
 	// Creation date of the access policy token.
 	CreatedAt pulumi.StringPtrInput
-	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy pulumi.BoolPtrInput
 	// Display name of the access policy token. Defaults to the name.
 	DisplayName pulumi.StringPtrInput
@@ -135,7 +211,7 @@ type AccessPolicyRotatingTokenState struct {
 	ExpiresAt pulumi.StringPtrInput
 	// Name of the access policy token.
 	Name pulumi.StringPtrInput
-	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 	NamePrefix pulumi.StringPtrInput
 	// Signals that the token is either expired or within the period to be early rotated.
 	ReadyForRotation pulumi.BoolPtrInput
@@ -159,7 +235,7 @@ func AccessPolicyRotatingTokenExists(ctx *pulumi.Context,
 type accessPolicyRotatingTokenArgs struct {
 	// ID of the access policy for which to create a token.
 	AccessPolicyId string `pulumi:"accessPolicyId"`
-	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy *bool `pulumi:"deleteOnDestroy"`
 	// Display name of the access policy token. Defaults to the name.
 	DisplayName *string `pulumi:"displayName"`
@@ -167,7 +243,7 @@ type accessPolicyRotatingTokenArgs struct {
 	EarlyRotationWindow string `pulumi:"earlyRotationWindow"`
 	// Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
 	ExpireAfter string `pulumi:"expireAfter"`
-	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 	NamePrefix string `pulumi:"namePrefix"`
 	// Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
 	Region string `pulumi:"region"`
@@ -177,7 +253,7 @@ type accessPolicyRotatingTokenArgs struct {
 type AccessPolicyRotatingTokenArgs struct {
 	// ID of the access policy for which to create a token.
 	AccessPolicyId pulumi.StringInput
-	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+	// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 	DeleteOnDestroy pulumi.BoolPtrInput
 	// Display name of the access policy token. Defaults to the name.
 	DisplayName pulumi.StringPtrInput
@@ -185,7 +261,7 @@ type AccessPolicyRotatingTokenArgs struct {
 	EarlyRotationWindow pulumi.StringInput
 	// Duration after which the token will expire (e.g. '24h', '30m', '1h30m'). Valid units are 's' (seconds), 'm' (minutes) and 'h' (hours).
 	ExpireAfter pulumi.StringInput
-	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+	// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 	NamePrefix pulumi.StringInput
 	// Region of the access policy. Should be set to the same region as the access policy. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
 	Region pulumi.StringInput
@@ -288,7 +364,7 @@ func (o AccessPolicyRotatingTokenOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPolicyRotatingToken) pulumi.StringOutput { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+// Deletes the token in Grafana Cloud when the resource is destroyed in Terraform, instead of leaving it to expire at its `expiresAt` time. Use it with `lifecycle { createBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `false`.
 func (o AccessPolicyRotatingTokenOutput) DeleteOnDestroy() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AccessPolicyRotatingToken) pulumi.BoolPtrOutput { return v.DeleteOnDestroy }).(pulumi.BoolPtrOutput)
 }
@@ -318,7 +394,7 @@ func (o AccessPolicyRotatingTokenOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPolicyRotatingToken) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '<name_prefix>-<expiration_timestamp>'
+// Prefix for the name of the access policy token. The actual name will be stored in the computed field `name`, which will be in the format '\n\n-\n\n'
 func (o AccessPolicyRotatingTokenOutput) NamePrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPolicyRotatingToken) pulumi.StringOutput { return v.NamePrefix }).(pulumi.StringOutput)
 }

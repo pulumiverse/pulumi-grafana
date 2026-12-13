@@ -10,11 +10,50 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
+    /// <summary>
+    /// Manages service accounts of a Grafana Cloud stack using the Cloud API
+    /// This can be used to bootstrap a management service account for a new stack
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * stacks:read
+    /// * stack-service-accounts:write
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var cloudSa = new Grafana.Cloud.StackServiceAccount("cloud_sa", new()
+    ///     {
+    ///         StackSlug = "&lt;your stack slug&gt;",
+    ///         Name = "cloud service account",
+    ///         Role = "Admin",
+    ///         IsDisabled = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_cloud_stack_service_account.name "{{ stackSlug }}:{{ serviceAccountID }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/stackServiceAccount:StackServiceAccount")]
     public partial class StackServiceAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The disabled status for the service account.
+        /// The disabled status for the service account. Defaults to `False`.
         /// </summary>
         [Output("isDisabled")]
         public Output<bool?> IsDisabled { get; private set; } = null!;
@@ -82,7 +121,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackServiceAccountArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The disabled status for the service account.
+        /// The disabled status for the service account. Defaults to `False`.
         /// </summary>
         [Input("isDisabled")]
         public Input<bool>? IsDisabled { get; set; }
@@ -111,7 +150,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackServiceAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The disabled status for the service account.
+        /// The disabled status for the service account. Defaults to `False`.
         /// </summary>
         [Input("isDisabled")]
         public Input<bool>? IsDisabled { get; set; }

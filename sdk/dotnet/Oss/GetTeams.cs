@@ -12,12 +12,90 @@ namespace Pulumiverse.Grafana.Oss
 {
     public static class GetTeams
     {
+        /// <summary>
+        /// Fetches a list of teams from Grafana, optionally filtered by a search keyword.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var all = Grafana.Oss.GetTeams.Invoke();
+        /// 
+        ///     var dev = Grafana.Oss.GetTeams.Invoke(new()
+        ///     {
+        ///         Query = "dev",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Task<GetTeamsResult> InvokeAsync(GetTeamsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTeamsResult>("grafana:oss/getTeams:getTeams", args ?? new GetTeamsArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches a list of teams from Grafana, optionally filtered by a search keyword.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var all = Grafana.Oss.GetTeams.Invoke();
+        /// 
+        ///     var dev = Grafana.Oss.GetTeams.Invoke(new()
+        ///     {
+        ///         Query = "dev",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetTeamsResult> Invoke(GetTeamsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTeamsResult>("grafana:oss/getTeams:getTeams", args ?? new GetTeamsInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches a list of teams from Grafana, optionally filtered by a search keyword.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+        /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Grafana = Pulumiverse.Grafana;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var all = Grafana.Oss.GetTeams.Invoke();
+        /// 
+        ///     var dev = Grafana.Oss.GetTeams.Invoke(new()
+        ///     {
+        ///         Query = "dev",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
         public static Output<GetTeamsResult> Invoke(GetTeamsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTeamsResult>("grafana:oss/getTeams:getTeams", args ?? new GetTeamsInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +103,15 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetTeamsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        /// </summary>
         [Input("orgId")]
         public string? OrgId { get; set; }
 
+        /// <summary>
+        /// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
+        /// </summary>
         [Input("query")]
         public string? Query { get; set; }
 
@@ -39,9 +123,15 @@ namespace Pulumiverse.Grafana.Oss
 
     public sealed class GetTeamsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        /// </summary>
         [Input("orgId")]
         public Input<string>? OrgId { get; set; }
 
+        /// <summary>
+        /// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
+        /// </summary>
         [Input("query")]
         public Input<string>? Query { get; set; }
 
@@ -55,9 +145,21 @@ namespace Pulumiverse.Grafana.Oss
     [OutputType]
     public sealed class GetTeamsResult
     {
+        /// <summary>
+        /// The ID of this resource.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        /// </summary>
         public readonly string OrgId;
+        /// <summary>
+        /// A keyword to filter teams by name (substring match). If omitted, all teams are returned.
+        /// </summary>
         public readonly string? Query;
+        /// <summary>
+        /// The list of matching Grafana teams.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetTeamsTeamResult> Teams;
 
         [OutputConstructor]

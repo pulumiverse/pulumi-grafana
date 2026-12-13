@@ -4,6 +4,65 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana Cloud integrations.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/)
+ *
+ * This provider lets you manage Grafana Cloud Integrations.
+ * Alerts can optionally be disabled.
+ *
+ * Please note: Grafana Cloud Integrations do not support in-place upgrades, and require a teardown and reapply to resolve version drift.
+ * As such it is recommended to have a separate TF plan for integrations to cleanly destroy them as needed.
+ *
+ * Update, only triggered on config change, is implemented as a complete uninstall, then reinstall of the integration in question.
+ *
+ * Required access policy scopes:
+ *
+ * * folders:read
+ * * folders:write
+ * * dashboards:read
+ * * dashboards:write
+ * * rules:read
+ * * rules:write
+ *
+ * Based on: https://grafana.com/docs/grafana/latest/alerting/alerting-rules/alerting-migration/#import-rules-with-grafana-alerting
+ *
+ * **Note:** This resource creates folders and dashboards as part of the integration installation process, which requires additional permissions beyond the basic integration scopes.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * // install linux-node integration
+ * const linux_node = new grafana.cloud.Integration("linux-node", {slug: "linux-node"});
+ * // install kafka integration w. alerts disabled
+ * const kafka = new grafana.cloud.Integration("kafka", {
+ *     slug: "kafka",
+ *     alertsEnabled: false,
+ * });
+ * export const linuxNodeIntegration = {
+ *     name: linux_node.name,
+ *     latestVersion: linux_node.latestVersion,
+ *     installedVersion: linux_node.installedVersion,
+ *     dashboardFolder: linux_node.dashboardFolder,
+ * };
+ * export const kafkaIntegration = {
+ *     name: kafka.name,
+ *     latestVersion: kafka.latestVersion,
+ *     installedVersion: kafka.installedVersion,
+ *     dashboardFolder: kafka.dashboardFolder,
+ * };
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_integration.name "{{ slug }}"
+ * ```
+ */
 export class Integration extends pulumi.CustomResource {
     /**
      * Get an existing Integration resource's state with the given name, ID, and optional extra

@@ -55,6 +55,9 @@ class GetDashboardsResult:
     @_builtins.property
     @pulumi.getter(name="folderUids")
     def folder_uids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
+        """
         return pulumi.get(self, "folder_uids")
 
     @_builtins.property
@@ -68,16 +71,25 @@ class GetDashboardsResult:
     @_builtins.property
     @pulumi.getter
     def limit(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of dashboard search results to return. Defaults to `5000`.
+        """
         return pulumi.get(self, "limit")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> Optional[_builtins.str]:
+        """
+        The Organization ID. If not set, the Org ID defined in the provider block will be used.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -101,7 +113,60 @@ def get_dashboards(folder_uids: Optional[Sequence[_builtins.str]] = None,
                    tags: Optional[Sequence[_builtins.str]] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDashboardsResult:
     """
-    Use this data source to access information about an existing resource.
+    Datasource for retrieving all dashboards. Specify list of folder IDs to search in for dashboards.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+    * [Dashboard HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumi_std as std
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Organization("test", name="testing dashboards data source")
+    data_source_dashboards = grafana.oss.Folder("data_source_dashboards",
+        org_id=test.id,
+        title="test folder data_source_dashboards")
+    data_source_dashboards1 = grafana.oss.Dashboard("data_source_dashboards1",
+        org_id=test.id,
+        folder=data_source_dashboards.id,
+        config_json=json.dumps({
+            "uid": "data-source-dashboards-1",
+            "title": "data_source_dashboards 1",
+            "tags": ["dev"],
+        }))
+    data_source_dashboards2 = grafana.oss.Dashboard("data_source_dashboards2",
+        org_id=test.id,
+        config_json=json.dumps({
+            "uid": "data-source-dashboards-2",
+            "title": "data_source_dashboards 2",
+            "tags": ["prod"],
+        }))
+    tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    folder_uids = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder])
+    folder_uids_tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder],
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    # use depends_on to wait for dashboard resource to be created before searching
+    all = grafana.oss.get_dashboards_output(org_id=test.id)
+    # get only one result
+    limit_one = grafana.oss.get_dashboards_output(org_id=test.id,
+        limit=1)
+    # The dashboards are not in the default org so this should return an empty list
+    wrong_org = grafana.oss.get_dashboards()
+    ```
+
+
+    :param Sequence[_builtins.str] folder_uids: UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
+    :param _builtins.int limit: Maximum number of dashboard search results to return. Defaults to `5000`.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param Sequence[_builtins.str] tags: List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
     """
     __args__ = dict()
     __args__['folderUids'] = folder_uids
@@ -124,7 +189,60 @@ def get_dashboards_output(folder_uids: pulumi.Input[Optional[Optional[Sequence[_
                           tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardsResult]:
     """
-    Use this data source to access information about an existing resource.
+    Datasource for retrieving all dashboards. Specify list of folder IDs to search in for dashboards.
+
+    * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+    * [Dashboard HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_grafana as grafana
+    import pulumi_std as std
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Organization("test", name="testing dashboards data source")
+    data_source_dashboards = grafana.oss.Folder("data_source_dashboards",
+        org_id=test.id,
+        title="test folder data_source_dashboards")
+    data_source_dashboards1 = grafana.oss.Dashboard("data_source_dashboards1",
+        org_id=test.id,
+        folder=data_source_dashboards.id,
+        config_json=json.dumps({
+            "uid": "data-source-dashboards-1",
+            "title": "data_source_dashboards 1",
+            "tags": ["dev"],
+        }))
+    data_source_dashboards2 = grafana.oss.Dashboard("data_source_dashboards2",
+        org_id=test.id,
+        config_json=json.dumps({
+            "uid": "data-source-dashboards-2",
+            "title": "data_source_dashboards 2",
+            "tags": ["prod"],
+        }))
+    tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    folder_uids = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder])
+    folder_uids_tags = grafana.oss.get_dashboards_output(org_id=test.id,
+        folder_uids=[data_source_dashboards1.folder],
+        tags=std.jsondecode_output(input=data_source_dashboards1.config_json).result["tags"])
+    # use depends_on to wait for dashboard resource to be created before searching
+    all = grafana.oss.get_dashboards_output(org_id=test.id)
+    # get only one result
+    limit_one = grafana.oss.get_dashboards_output(org_id=test.id,
+        limit=1)
+    # The dashboards are not in the default org so this should return an empty list
+    wrong_org = grafana.oss.get_dashboards()
+    ```
+
+
+    :param Sequence[_builtins.str] folder_uids: UIDs of Grafana folders containing dashboards. Specify to filter for dashboards by folder (eg. `["General"]` for General folder), or leave blank to get all dashboards in all folders.
+    :param _builtins.int limit: Maximum number of dashboard search results to return. Defaults to `5000`.
+    :param _builtins.str org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
+    :param Sequence[_builtins.str] tags: List of string Grafana dashboard tags to search for, eg. `["prod"]`. Used only as search input, i.e., attribute value will remain unchanged.
     """
     __args__ = dict()
     __args__['folderUids'] = folder_uids

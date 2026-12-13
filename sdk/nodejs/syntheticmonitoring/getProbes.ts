@@ -4,6 +4,18 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Data source for retrieving all probes.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * ```
+ */
 export function getProbes(args?: GetProbesArgs, opts?: pulumi.InvokeOptions): Promise<GetProbesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -16,6 +28,9 @@ export function getProbes(args?: GetProbesArgs, opts?: pulumi.InvokeOptions): Pr
  * A collection of arguments for invoking getProbes.
  */
 export interface GetProbesArgs {
+    /**
+     * If true, only probes that are not deprecated will be returned. Defaults to `true`.
+     */
     filterDeprecated?: boolean;
 }
 
@@ -23,10 +38,31 @@ export interface GetProbesArgs {
  * A collection of values returned by getProbes.
  */
 export interface GetProbesResult {
+    /**
+     * If true, only probes that are not deprecated will be returned. Defaults to `true`.
+     */
     readonly filterDeprecated?: boolean;
+    /**
+     * The ID of this resource.
+     */
     readonly id: string;
+    /**
+     * Map of probes with their names as keys and IDs as values.
+     */
     readonly probes: {[key: string]: number};
 }
+/**
+ * Data source for retrieving all probes.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const main = grafana.syntheticmonitoring.getProbes({});
+ * ```
+ */
 export function getProbesOutput(args?: GetProbesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProbesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -39,5 +75,8 @@ export function getProbesOutput(args?: GetProbesOutputArgs, opts?: pulumi.Invoke
  * A collection of arguments for invoking getProbes.
  */
 export interface GetProbesOutputArgs {
+    /**
+     * If true, only probes that are not deprecated will be returned. Defaults to `true`.
+     */
     filterDeprecated?: pulumi.Input<boolean | undefined>;
 }

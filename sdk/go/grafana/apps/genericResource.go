@@ -11,6 +11,97 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages arbitrary Grafana App Platform resources when a typed Terraform resource is not yet available. The resource is still experimental; diffing semantics are subject to change - feedback welcome in https://github.com/grafana/terraform-provider-grafana/issues.
+//
+// This resource accepts a Kubernetes-style `manifest` as the single source of truth for the resource definition. Use HCL `merge()` if you need to inject Terraform variables into a static manifest file.
+//
+// Only namespaced App Platform kinds are supported. The provider autodiscovers the namespace from `/bootdata` on every operation. If autodiscovery does not find a cloud stack namespace, the provider falls back to the explicit `stackId` and then `orgId` provider settings.
+//
+// Top-level manifest fields are limited to `apiVersion`, `kind`, `metadata`, `spec`, and the ignored `status` field. If `metadata.namespace` is configured, it must match the provider-selected namespace.
+//
+// Inside `manifest.metadata`, both Kubernetes `name` and `uid` are accepted as input aliases for the object identifier.
+//
+// The top-level `secure` argument is write-only and requires Terraform 1.11 or later. Each configured key must set exactly one of `create` or `name`, and Terraform only re-sends those secure values when `secureVersion` changes.
+//
+// Reads refresh managed drift from the API. Metadata drift is limited to the metadata keys you configured; `spec` is authoritative, so extra remote spec fields are refreshed into state and will drift until Terraform restores the configured object.
+//
+// Import format:
+//
+// Import stores a normalized manifest without noisy server-managed metadata such as `resourceVersion` or `managedFields`. Because `secure` is write-only, imported configurations still need you to add `secure` and `secureVersion` manually afterward.
+//
+// ## Example Usage
+//
+// ### Repository with Secure Fields
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Repository with secure fields.
+//			// Secure values are top-level because `secure` is write-only and cannot live in the manifest.
+//			_, err := apps.NewGenericResource(ctx, "repository", &apps.GenericResourceArgs{
+//				Manifest: pulumi.Any(map[string]interface{}{
+//					"apiVersion": "provisioning.grafana.app/v1beta1",
+//					"kind":       "Repository",
+//					"metadata": map[string]string{
+//						"name": "platform-repo",
+//					},
+//					"spec": map[string]interface{}{
+//						"title":       "Platform Repository",
+//						"description": "Repository managed through the generic resource",
+//						"type":        "github",
+//						"workflows": []string{
+//							"write",
+//						},
+//						"sync": map[string]interface{}{
+//							"enabled":         false,
+//							"target":          "folder",
+//							"intervalSeconds": 300,
+//						},
+//						"github": map[string]interface{}{
+//							"url":                       "https://github.com/example/grafana-dashboards",
+//							"branch":                    "main",
+//							"path":                      "grafana",
+//							"generateDashboardPreviews": false,
+//						},
+//					},
+//				}),
+//				Secure: pulumi.Any(map[string]interface{}{
+//					"token": map[string]interface{}{
+//						"create": githubToken,
+//					},
+//					"webhookSecret": map[string]interface{}{
+//						"create": webhookSecret,
+//					},
+//				}),
+//				SecureVersion: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// Import uses the format `<api_group>/<version>/<kind>/<object_name>`:
+//
+// ```sh
+// $ pulumi import grafana:apps/genericResource:GenericResource example provisioning.grafana.app/v1beta1/Repository/platform-repo
+// ```
+//
+// After import, add `secure` and `secureVersion` back manually because write-only arguments are not stored in state.
 type GenericResource struct {
 	pulumi.CustomResourceState
 

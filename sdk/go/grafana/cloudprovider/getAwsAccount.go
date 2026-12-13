@@ -11,6 +11,54 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// This data source allows you to look up an existing Grafana Cloud AWS Account resource in your stack.
+//
+// Refer to Configure authentication for the Grafana Provider
+// for information on authentication and required access policy scopes.
+//
+// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloudprovider"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			test, err := cloud.LookupStack(ctx, &cloud.LookupStackArgs{
+//				Slug: "gcloudstacktest",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			testAwsAccount, err := cloudprovider.NewAwsAccount(ctx, "test", &cloudprovider.AwsAccountArgs{
+//				StackId: pulumi.String(test.Id),
+//				RoleArn: pulumi.Any(testAwsIamRole.Arn),
+//				Regions: pulumi.StringArray{
+//					pulumi.String("us-east-2"),
+//					pulumi.String("eu-west-3"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = cloudprovider.GetAwsAccountOutput(ctx, cloudprovider.GetAwsAccountOutputArgs{
+//				StackId:    pulumi.String(test.Id),
+//				ResourceId: testAwsAccount.ResourceId,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
 func LookupAwsAccount(ctx *pulumi.Context, args *LookupAwsAccountArgs, opts ...pulumi.InvokeOption) (*LookupAwsAccountResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAwsAccountResult
@@ -23,18 +71,26 @@ func LookupAwsAccount(ctx *pulumi.Context, args *LookupAwsAccountArgs, opts ...p
 
 // A collection of arguments for invoking getAwsAccount.
 type LookupAwsAccountArgs struct {
+	// The ID given by the Grafana Cloud Provider API to this AWS Account resource.
 	ResourceId string `pulumi:"resourceId"`
-	StackId    string `pulumi:"stackId"`
+	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+	StackId string `pulumi:"stackId"`
 }
 
 // A collection of values returned by getAwsAccount.
 type LookupAwsAccountResult struct {
-	Id         string   `pulumi:"id"`
-	Name       string   `pulumi:"name"`
-	Regions    []string `pulumi:"regions"`
-	ResourceId string   `pulumi:"resourceId"`
-	RoleArn    string   `pulumi:"roleArn"`
-	StackId    string   `pulumi:"stackId"`
+	// The Terraform Resource ID. This has the format "{{ stack*id }}:{{ resource*id }}".
+	Id string `pulumi:"id"`
+	// An optional human-readable name for this AWS Account resource.
+	Name string `pulumi:"name"`
+	// A set of regions that this AWS Account resource applies to.
+	Regions []string `pulumi:"regions"`
+	// The ID given by the Grafana Cloud Provider API to this AWS Account resource.
+	ResourceId string `pulumi:"resourceId"`
+	// An IAM Role ARN string to represent with this AWS Account resource.
+	RoleArn string `pulumi:"roleArn"`
+	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+	StackId string `pulumi:"stackId"`
 }
 
 func LookupAwsAccountOutput(ctx *pulumi.Context, args LookupAwsAccountOutputArgs, opts ...pulumi.InvokeOption) LookupAwsAccountResultOutput {
@@ -44,8 +100,10 @@ func LookupAwsAccountOutput(ctx *pulumi.Context, args LookupAwsAccountOutputArgs
 
 // A collection of arguments for invoking getAwsAccount.
 type LookupAwsAccountOutputArgs struct {
+	// The ID given by the Grafana Cloud Provider API to this AWS Account resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	StackId    pulumi.StringInput `pulumi:"stackId"`
+	// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
+	StackId pulumi.StringInput `pulumi:"stackId"`
 }
 
 func (LookupAwsAccountOutputArgs) ElementType() reflect.Type {
@@ -67,26 +125,32 @@ func (o LookupAwsAccountResultOutput) ToLookupAwsAccountResultOutputWithContext(
 	return o
 }
 
+// The Terraform Resource ID. This has the format "{{ stack*id }}:{{ resource*id }}".
 func (o LookupAwsAccountResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// An optional human-readable name for this AWS Account resource.
 func (o LookupAwsAccountResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// A set of regions that this AWS Account resource applies to.
 func (o LookupAwsAccountResultOutput) Regions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) []string { return v.Regions }).(pulumi.StringArrayOutput)
 }
 
+// The ID given by the Grafana Cloud Provider API to this AWS Account resource.
 func (o LookupAwsAccountResultOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
+// An IAM Role ARN string to represent with this AWS Account resource.
 func (o LookupAwsAccountResultOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
+// The StackID of the Grafana Cloud instance. Part of the Terraform Resource ID.
 func (o LookupAwsAccountResultOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAwsAccountResult) string { return v.StackId }).(pulumi.StringOutput)
 }

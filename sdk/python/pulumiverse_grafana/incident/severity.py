@@ -271,7 +271,36 @@ class Severity(pulumi.CustomResource):
                  light_color: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Severity resource with the given unique name, props, and options.
+        Manages a Grafana Incident severity, which expresses the impact of an incident.
+
+        The Incident API enforces a few rules that affect Terraform:
+
+        * Severities can be created at levels `1` to `5`, and labels and levels must be unique within the organization, **including archived severities**. Besides Pending, an organization can therefore hold at most 5 severities, archived or not. A new organization starts with Pending, Critical, Major and Minor, which leaves two levels free. When a new severity's level or label is already taken, the error names the severity that holds it.
+        * An archived severity keeps its label and level, so neither can be reused until it is deleted. Archiving a severity does not free its level for another one.
+        * The level cannot be changed after the severity is created, so changing `level` replaces the severity. The plan is refused when another severity, archived or not, already holds the new level or label, since the replacement would otherwise delete the severity and then fail to create it. `create_before_destroy` cannot be used, because the new severity would conflict with the old one's level or label.
+        * A severity that any incident uses, open or closed, cannot be deleted, and that includes the delete a replacement makes. Set `archived = true` to retire it instead, which keeps the incident history intact. To stop managing it without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        informational = grafana.incident.Severity("informational",
+            label="Informational",
+            level=4,
+            description="No customer impact, tracked for awareness.",
+            icon="angle-double-down",
+            dark_color="rgba(110, 159, 255, 1)",
+            light_color="rgba(31, 98, 224, 1)")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_incident_severity.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -290,7 +319,36 @@ class Severity(pulumi.CustomResource):
                  args: SeverityArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Severity resource with the given unique name, props, and options.
+        Manages a Grafana Incident severity, which expresses the impact of an incident.
+
+        The Incident API enforces a few rules that affect Terraform:
+
+        * Severities can be created at levels `1` to `5`, and labels and levels must be unique within the organization, **including archived severities**. Besides Pending, an organization can therefore hold at most 5 severities, archived or not. A new organization starts with Pending, Critical, Major and Minor, which leaves two levels free. When a new severity's level or label is already taken, the error names the severity that holds it.
+        * An archived severity keeps its label and level, so neither can be reused until it is deleted. Archiving a severity does not free its level for another one.
+        * The level cannot be changed after the severity is created, so changing `level` replaces the severity. The plan is refused when another severity, archived or not, already holds the new level or label, since the replacement would otherwise delete the severity and then fail to create it. `create_before_destroy` cannot be used, because the new severity would conflict with the old one's level or label.
+        * A severity that any incident uses, open or closed, cannot be deleted, and that includes the delete a replacement makes. Set `archived = true` to retire it instead, which keeps the incident history intact. To stop managing it without deleting it, use a `removed` block with `lifecycle { destroy = false }`.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        informational = grafana.incident.Severity("informational",
+            label="Informational",
+            level=4,
+            description="No customer impact, tracked for awareness.",
+            icon="angle-double-down",
+            dark_color="rgba(110, 159, 255, 1)",
+            light_color="rgba(31, 98, 224, 1)")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_incident_severity.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param SeverityArgs args: The arguments to use to populate this resource's properties.

@@ -47,7 +47,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string NoDataState;
         /// <summary>
-        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of SimplifiedRouting or named_routing_tree.
+        /// Notification settings for the rule. If specified, it overrides the notification policies. Specify exactly one of simplified*routing or named*routing*tree.
         /// </summary>
         public readonly Outputs.AlertRuleSpecNotificationSettings? NotificationSettings;
         /// <summary>

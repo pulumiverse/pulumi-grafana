@@ -10,6 +10,33 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assistant
 {
+    /// <summary>
+    /// Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `Accepted` to `True` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Assistant.TermsAcceptance("example", new()
+    ///     {
+    ///         Accepted = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_assistant_terms_acceptance.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assistant/termsAcceptance:TermsAcceptance")]
     public partial class TermsAcceptance : global::Pulumi.CustomResource
     {

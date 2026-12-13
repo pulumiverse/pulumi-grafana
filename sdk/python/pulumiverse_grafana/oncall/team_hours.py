@@ -124,7 +124,81 @@ class TeamHours(pulumi.CustomResource):
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a TeamHours resource with the given unique name, props, and options.
+        Manages the team hours of a Grafana IRM (OnCall) team.
+
+        A team has up to three named intervals, each with up to three time ranges per weekday. The team is within its hours when the current time falls in any range of any interval. Use them with the `pause_until_team_hours` step of the `onCall.Escalation` resource.
+
+        Times are read in the team's timezone, which cannot be set with this resource: it is set in **IRM** > **Settings** > **Teams** and defaults to UTC.
+
+        Destroying this resource removes all of the team's intervals, so IRM treats the team as always within its hours.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_team = grafana.oss.Team("example", name="Example team")
+        example = grafana.oncall.get_team_output(name=example_team.name)
+        # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
+        # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
+        example_team_hours = grafana.oncall.TeamHours("example",
+            intervals=[
+                {
+                    "fridays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "mondays": [
+                        {
+                            "start": "09:00",
+                            "end": "12:00",
+                        },
+                        {
+                            "start": "13:00",
+                            "end": "17:00",
+                        },
+                    ],
+                    "thursdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "tuesdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "wednesdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "name": "Business hours",
+                },
+                {
+                    "saturdays": [{
+                        "start": "10:00",
+                        "end": "14:00",
+                    }],
+                    "name": "Weekend coverage",
+                },
+            ],
+            team_id=example.id)
+        # Hold escalation until the team is in its hours
+        example_escalation_chain = grafana.oncall.EscalationChain("example", name="Example chain")
+        wait_for_team_hours = grafana.oncall.Escalation("wait_for_team_hours",
+            escalation_chain_id=example_escalation_chain.id,
+            type="pause_until_team_hours",
+            notify_to_team_members=example.id,
+            position=0,
+            opts = pulumi.ResourceOptions(depends_on=[example_team_hours]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_team_hours.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -138,7 +212,81 @@ class TeamHours(pulumi.CustomResource):
                  args: TeamHoursArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a TeamHours resource with the given unique name, props, and options.
+        Manages the team hours of a Grafana IRM (OnCall) team.
+
+        A team has up to three named intervals, each with up to three time ranges per weekday. The team is within its hours when the current time falls in any range of any interval. Use them with the `pause_until_team_hours` step of the `onCall.Escalation` resource.
+
+        Times are read in the team's timezone, which cannot be set with this resource: it is set in **IRM** > **Settings** > **Teams** and defaults to UTC.
+
+        Destroying this resource removes all of the team's intervals, so IRM treats the team as always within its hours.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_grafana as grafana
+        import pulumiverse_grafana as grafana
+
+        example_team = grafana.oss.Team("example", name="Example team")
+        example = grafana.oncall.get_team_output(name=example_team.name)
+        # Up to three named intervals. The team is in hours when the current time is in any range of any interval.
+        # Times are read in the team's timezone (set in IRM > Settings > Teams, UTC by default).
+        example_team_hours = grafana.oncall.TeamHours("example",
+            intervals=[
+                {
+                    "fridays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "mondays": [
+                        {
+                            "start": "09:00",
+                            "end": "12:00",
+                        },
+                        {
+                            "start": "13:00",
+                            "end": "17:00",
+                        },
+                    ],
+                    "thursdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "tuesdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "wednesdays": [{
+                        "start": "09:00",
+                        "end": "17:00",
+                    }],
+                    "name": "Business hours",
+                },
+                {
+                    "saturdays": [{
+                        "start": "10:00",
+                        "end": "14:00",
+                    }],
+                    "name": "Weekend coverage",
+                },
+            ],
+            team_id=example.id)
+        # Hold escalation until the team is in its hours
+        example_escalation_chain = grafana.oncall.EscalationChain("example", name="Example chain")
+        wait_for_team_hours = grafana.oncall.Escalation("wait_for_team_hours",
+            escalation_chain_id=example_escalation_chain.id,
+            type="pause_until_team_hours",
+            notify_to_team_members=example.id,
+            position=0,
+            opts = pulumi.ResourceOptions(depends_on=[example_team_hours]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_oncall_team_hours.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param TeamHoursArgs args: The arguments to use to populate this resource's properties.

@@ -10,6 +10,42 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assistant
 {
+    /// <summary>
+    /// Ensures a Watcher has completed initial calibration without interactive questions. Separate setup state means a calibration failure or timeout cannot taint or replace the Watcher configuration resource. Reapplying resumes an existing attempt or accepts completed calibration, including calibration performed in Assistant. This resource does not enforce generated checks or rerun calibration after UI edits. Changing the monitoring goal or datasource scope replaces the parent Watcher. Removing this resource forgets setup state; it does not delete or pause the Watcher.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var alerts = new Grafana.Assistant.Watcher("alerts", new()
+    ///     {
+    ///         Name = "Managed alerts",
+    ///         Prompt = "Monitor Grafana-managed firing alerts. An empty result is an acceptable baseline.",
+    ///     });
+    /// 
+    ///     // Setup is separate so a timeout cannot taint or replace the Watcher itself.
+    ///     var alertsWatcherCalibration = new Grafana.Assistant.WatcherCalibration("alerts", new()
+    ///     {
+    ///         WatcherId = alerts.Id,
+    ///         Started = false,
+    ///         TimeoutSeconds = 1200,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_assistant_watcher_calibration.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assistant/watcherCalibration:WatcherCalibration")]
     public partial class WatcherCalibration : global::Pulumi.CustomResource
     {

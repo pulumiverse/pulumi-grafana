@@ -10,6 +10,64 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
+    /// <summary>
+    /// Manages Knowledge Graph Thresholds configuration (request, resource, health) via bulk endpoints.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var basic = new Grafana.Assert.Thresholds("basic", new()
+    ///     {
+    ///         RequestThresholds = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ThresholdsRequestThresholdArgs
+    ///             {
+    ///                 EntityName = "payment-service",
+    ///                 AssertionName = "ErrorRatioBreach",
+    ///                 RequestType = "inbound",
+    ///                 RequestContext = "/charge",
+    ///                 Value = 0.01,
+    ///             },
+    ///         },
+    ///         ResourceThresholds = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ThresholdsResourceThresholdArgs
+    ///             {
+    ///                 AssertionName = "Saturation",
+    ///                 ResourceType = "container",
+    ///                 ContainerName = "worker",
+    ///                 Source = "metrics",
+    ///                 Severity = "warning",
+    ///                 Value = 75.0,
+    ///             },
+    ///         },
+    ///         HealthThresholds = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ThresholdsHealthThresholdArgs
+    ///             {
+    ///                 AssertionName = "ServiceDown",
+    ///                 Expression = "up &lt; 1",
+    ///                 EntityType = "Service",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_asserts_thresholds.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assert/thresholds:Thresholds")]
     public partial class Thresholds : global::Pulumi.CustomResource
     {

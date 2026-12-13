@@ -12,6 +12,142 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Knowledge Graph Log Configuration through Grafana API.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assert"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := assert.NewLogConfig(ctx, "production", &assert.LogConfigArgs{
+//				Matches: assert.LogConfigMatchArray{
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("asserts_entity_type"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("Service"),
+//						},
+//					},
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("environment"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("production"),
+//							pulumi.String("staging"),
+//						},
+//					},
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("site"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("us-east-1"),
+//							pulumi.String("us-west-2"),
+//						},
+//					},
+//				},
+//				Name:          pulumi.String("production"),
+//				Priority:      pulumi.Int(1000),
+//				DefaultConfig: pulumi.Bool(false),
+//				DataSourceUid: pulumi.String("grafanacloud-logs"),
+//				ErrorLabel:    pulumi.String("error"),
+//				EntityPropertyToLogLabelMapping: pulumi.StringMap{
+//					"otel_namespace": pulumi.String("service_namespace"),
+//					"otel_service":   pulumi.String("service_name"),
+//					"environment":    pulumi.String("env"),
+//					"site":           pulumi.String("region"),
+//				},
+//				FilterBySpanId:  pulumi.Bool(true),
+//				FilterByTraceId: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = assert.NewLogConfig(ctx, "development", &assert.LogConfigArgs{
+//				Matches: assert.LogConfigMatchArray{
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("asserts_entity_type"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("Service"),
+//						},
+//					},
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("environment"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("development"),
+//							pulumi.String("testing"),
+//						},
+//					},
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("site"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("us-east-1"),
+//						},
+//					},
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("service"),
+//						Op:       pulumi.String("="),
+//						Values: pulumi.StringArray{
+//							pulumi.String("api"),
+//						},
+//					},
+//				},
+//				Name:          pulumi.String("development"),
+//				Priority:      pulumi.Int(2000),
+//				DefaultConfig: pulumi.Bool(true),
+//				DataSourceUid: pulumi.String("elasticsearch-dev"),
+//				ErrorLabel:    pulumi.String("error"),
+//				EntityPropertyToLogLabelMapping: pulumi.StringMap{
+//					"otel_namespace": pulumi.String("service_namespace"),
+//					"otel_service":   pulumi.String("service_name"),
+//					"environment":    pulumi.String("env"),
+//					"site":           pulumi.String("region"),
+//					"service":        pulumi.String("app"),
+//				},
+//				FilterBySpanId:  pulumi.Bool(true),
+//				FilterByTraceId: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = assert.NewLogConfig(ctx, "minimal", &assert.LogConfigArgs{
+//				Matches: assert.LogConfigMatchArray{
+//					&assert.LogConfigMatchArgs{
+//						Property: pulumi.String("asserts_entity_type"),
+//						Op:       pulumi.String("IS NOT NULL"),
+//						Values:   pulumi.StringArray{},
+//					},
+//				},
+//				Name:          pulumi.String("minimal"),
+//				Priority:      pulumi.Int(3000),
+//				DefaultConfig: pulumi.Bool(false),
+//				DataSourceUid: pulumi.String("loki-minimal"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_asserts_log_config.name "{{ name }}"
+// ```
 type LogConfig struct {
 	pulumi.CustomResourceState
 

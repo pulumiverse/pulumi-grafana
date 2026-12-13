@@ -4,6 +4,42 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a Grafana Incident role that can be assigned to people during an incident.
+ *
+ * The Incident API enforces two limits that affect Terraform:
+ *
+ * * Creating or unarchiving a role fails when the organization already has **5 active** (non-archived) roles.
+ * * Deleting or archiving a role fails when the organization has **2 or fewer active** roles.
+ *
+ * Terraform applies independent resources in parallel, so a configuration that frees an active slot and fills it in the same apply may fail depending on which call reaches the API first. Order the two with `dependsOn`, putting the dependency on whichever role frees the slot:
+ *
+ * * At the 5-active limit, the role being created or unarchived depends on the role being archived or deleted.
+ * * At the 2-active limit, the role being archived or deleted depends on the role being created or unarchived.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/)
+ * * [API documentation](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/incident/api/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const commander = new grafana.incident.Role("commander", {
+ *     name: "Commander",
+ *     description: "Coordinates the response and owns the incident.",
+ *     important: true,
+ *     mandatory: true,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_incident_role.name "{{ id }}"
+ * ```
+ */
 export class Role extends pulumi.CustomResource {
     /**
      * Get an existing Role resource's state with the given name, ID, and optional extra

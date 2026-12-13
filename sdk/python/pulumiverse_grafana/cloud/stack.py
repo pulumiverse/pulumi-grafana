@@ -32,14 +32,14 @@ class StackArgs:
         The set of arguments for constructing a Stack resource.
 
         :param pulumi.Input[_builtins.str] slug: Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         :param pulumi.Input[_builtins.str] description: Description of stack.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] region_slug: Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         pulumi.set(__self__, "slug", slug)
         if delete_protection is not None:
@@ -75,7 +75,7 @@ class StackArgs:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion.
+        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -99,7 +99,7 @@ class StackArgs:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -147,7 +147,7 @@ class StackArgs:
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -159,7 +159,7 @@ class StackArgs:
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled).
+        How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
@@ -313,7 +313,7 @@ class _StackState:
         :param pulumi.Input[_builtins.str] cluster_name: Name of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] cluster_slug: Slug of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] connections_api_url: Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         :param pulumi.Input[_builtins.str] description: Description of stack.
         :param pulumi.Input[_builtins.str] fleet_management_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
         :param pulumi.Input[_builtins.str] fleet_management_name: Name of the Fleet Management instance configured for this stack.
@@ -339,7 +339,7 @@ class _StackState:
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_name: Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] influx_url: Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] logs_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
         :param pulumi.Input[_builtins.str] logs_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
@@ -415,8 +415,8 @@ class _StackState:
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_name: Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] traces_url: Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         if alertmanager_allowlist_url is not None:
             pulumi.set(__self__, "alertmanager_allowlist_url", alertmanager_allowlist_url)
@@ -801,7 +801,7 @@ class _StackState:
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion.
+        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -1149,7 +1149,7 @@ class _StackState:
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -2160,7 +2160,7 @@ class _StackState:
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -2172,7 +2172,7 @@ class _StackState:
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled).
+        How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 
@@ -2198,19 +2198,45 @@ class Stack(pulumi.CustomResource):
                  wait_for_readiness_timeout: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Stack resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
+
+        Required access policy scopes:
+
+        * stacks:read
+        * stacks:write
+        * stacks:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.cloud.Stack("test",
+            name="gcloudstacktest",
+            slug="gcloudstacktest",
+            region_slug="eu",
+            description="Test Grafana Cloud Stack")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         :param pulumi.Input[_builtins.str] description: Description of stack.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] name: Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
         :param pulumi.Input[_builtins.str] region_slug: Region slug to assign to this stack. Changing region will destroy the existing stack and create a new one in the desired region. Use the region list API to get the list of available regions: https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-regions.
         :param pulumi.Input[_builtins.str] slug: Subdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         ...
     @overload
@@ -2219,7 +2245,33 @@ class Stack(pulumi.CustomResource):
                  args: StackArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Stack resource with the given unique name, props, and options.
+        * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
+
+        Required access policy scopes:
+
+        * stacks:read
+        * stacks:write
+        * stacks:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.cloud.Stack("test",
+            name="gcloudstacktest",
+            slug="gcloudstacktest",
+            region_slug="eu",
+            description="Test Grafana Cloud Stack")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param StackArgs args: The arguments to use to populate this resource's properties.
@@ -2541,7 +2593,7 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_name: Name of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] cluster_slug: Slug of the cluster where this stack resides.
         :param pulumi.Input[_builtins.str] connections_api_url: Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.
-        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion.
+        :param pulumi.Input[_builtins.bool] delete_protection: Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         :param pulumi.Input[_builtins.str] description: Description of stack.
         :param pulumi.Input[_builtins.str] fleet_management_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.
         :param pulumi.Input[_builtins.str] fleet_management_name: Name of the Fleet Management instance configured for this stack.
@@ -2567,7 +2619,7 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_attachment: GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.
         :param pulumi.Input[_builtins.str] graphite_private_connectivity_info_service_name: Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] influx_url: Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheus_user_id` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         :param pulumi.Input[_builtins.str] logs_allowlist_url: Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
         :param pulumi.Input[_builtins.str] logs_ip_allow_list_cname: Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] logs_private_connectivity_info_availability_zone_ids: Availability Zone IDs for Logs when using AWS PrivateLink (only for AWS stacks)
@@ -2643,8 +2695,8 @@ class Stack(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] traces_private_connectivity_info_service_name: Service Name for Traces when using AWS PrivateLink (only for AWS stacks)
         :param pulumi.Input[_builtins.str] traces_url: Base URL of the Traces instance configured for this stack. To use this in the Tempo data source in Grafana, append `/tempo` to the URL.
         :param pulumi.Input[_builtins.str] url: Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
-        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
-        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled).
+        :param pulumi.Input[_builtins.bool] wait_for_readiness: Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
+        :param pulumi.Input[_builtins.str] wait_for_readiness_timeout: How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -3129,7 +3181,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="deleteProtection")
     def delete_protection(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable delete protection for the stack, preventing accidental deletion.
+        Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
         """
         return pulumi.get(self, "delete_protection")
 
@@ -3357,7 +3409,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter
     def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\\\-._]+$" and stacks cannot have more than 10 labels.
+        A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
         """
         return pulumi.get(self, "labels")
 
@@ -4020,7 +4072,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="waitForReadiness")
     def wait_for_readiness(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+        Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
         """
         return pulumi.get(self, "wait_for_readiness")
 
@@ -4028,7 +4080,7 @@ class Stack(pulumi.CustomResource):
     @pulumi.getter(name="waitForReadinessTimeout")
     def wait_for_readiness_timeout(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        How long to wait for readiness (if enabled).
+        How long to wait for readiness (if enabled). Defaults to `10m0s`.
         """
         return pulumi.get(self, "wait_for_readiness_timeout")
 

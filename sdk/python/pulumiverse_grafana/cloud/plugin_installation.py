@@ -27,7 +27,7 @@ class PluginInstallationArgs:
 
         :param pulumi.Input[_builtins.str] slug: Slug of the plugin to be installed.
         :param pulumi.Input[_builtins.str] stack_slug: The stack id to which the plugin should be installed.
-        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         pulumi.set(__self__, "slug", slug)
         pulumi.set(__self__, "stack_slug", stack_slug)
@@ -62,7 +62,7 @@ class PluginInstallationArgs:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         return pulumi.get(self, "version")
 
@@ -82,7 +82,7 @@ class _PluginInstallationState:
 
         :param pulumi.Input[_builtins.str] slug: Slug of the plugin to be installed.
         :param pulumi.Input[_builtins.str] stack_slug: The stack id to which the plugin should be installed.
-        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         if slug is not None:
             pulumi.set(__self__, "slug", slug)
@@ -119,7 +119,7 @@ class _PluginInstallationState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         return pulumi.get(self, "version")
 
@@ -139,13 +139,40 @@ class PluginInstallation(pulumi.CustomResource):
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a PluginInstallation resource with the given unique name, props, and options.
+        Manages Grafana Cloud Plugin Installations.
+
+        * [Plugin management](https://grafana.com/docs/grafana/latest/administration/plugin-management/)
+
+        Required access policy scopes:
+
+        * stack-plugins:read
+        * stack-plugins:write
+        * stack-plugins:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.cloud.PluginInstallation("test",
+            stack_slug="stackname",
+            slug="some-plugin",
+            version="1.2.3")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_plugin_installation.name "{{ stackSlug }}:{{ pluginSlug }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] slug: Slug of the plugin to be installed.
         :param pulumi.Input[_builtins.str] stack_slug: The stack id to which the plugin should be installed.
-        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         ...
     @overload
@@ -154,7 +181,34 @@ class PluginInstallation(pulumi.CustomResource):
                  args: PluginInstallationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a PluginInstallation resource with the given unique name, props, and options.
+        Manages Grafana Cloud Plugin Installations.
+
+        * [Plugin management](https://grafana.com/docs/grafana/latest/administration/plugin-management/)
+
+        Required access policy scopes:
+
+        * stack-plugins:read
+        * stack-plugins:write
+        * stack-plugins:delete
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.cloud.PluginInstallation("test",
+            stack_slug="stackname",
+            slug="some-plugin",
+            version="1.2.3")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_cloud_plugin_installation.name "{{ stackSlug }}:{{ pluginSlug }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PluginInstallationArgs args: The arguments to use to populate this resource's properties.
@@ -212,7 +266,7 @@ class PluginInstallation(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] slug: Slug of the plugin to be installed.
         :param pulumi.Input[_builtins.str] stack_slug: The stack id to which the plugin should be installed.
-        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        :param pulumi.Input[_builtins.str] version: Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -255,7 +309,7 @@ class PluginInstallation(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply.
+        Version of the plugin to be installed. Defaults to 'latest' and installs the most recent version. Terraform will detect new version as drift for plan/apply. Defaults to `latest`.
         """
         return pulumi.get(self, "version")
 

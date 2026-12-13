@@ -4,6 +4,48 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a single permission item for a folder. Conflicts with the "grafana.oss.FolderPermission" resource which manages the entire set of permissions for a folder.
+ * 		* [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+ * 		* [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const team = new grafana.oss.Team("team", {name: "Team Name"});
+ * const user = new grafana.oss.User("user", {
+ *     email: "user.name@example.com",
+ *     login: "user.name",
+ *     password: "my-password",
+ * });
+ * const collection = new grafana.oss.Folder("collection", {title: "Folder Title"});
+ * const onRole = new grafana.oss.FolderPermissionItem("on_role", {
+ *     folderUid: collection.uid,
+ *     role: "Viewer",
+ *     permission: "Edit",
+ * });
+ * const onTeam = new grafana.oss.FolderPermissionItem("on_team", {
+ *     folderUid: collection.uid,
+ *     team: team.id,
+ *     permission: "View",
+ * });
+ * const onUser = new grafana.oss.FolderPermissionItem("on_user", {
+ *     folderUid: collection.uid,
+ *     user: user.id,
+ *     permission: "Admin",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_folder_permission_item.name "{{ folderUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+ * terraform import grafana_folder_permission_item.name "{{ orgID }}:{{ folderUID }}:{{ type (role, team, or user) }}:{{ identifier }}"
+ * ```
+ */
 export class FolderPermissionItem extends pulumi.CustomResource {
     /**
      * Get an existing FolderPermissionItem resource's state with the given name, ID, and optional extra
@@ -103,8 +145,6 @@ export class FolderPermissionItem extends pulumi.CustomResource {
             resourceInputs["user"] = args?.user;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/folderPermissionItem:FolderPermissionItem" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(FolderPermissionItem.__pulumiType, name, resourceInputs, opts);
     }
 }

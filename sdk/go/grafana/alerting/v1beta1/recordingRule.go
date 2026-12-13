@@ -11,6 +11,85 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages Grafana Recording Rules.
+//
+// This resource uses the `rules.alerting.grafana.app/v1beta1` API, which requires Grafana 13.3 or later.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			recordingruleFolder, err := oss.NewFolder(ctx, "recordingrule_folder", &oss.FolderArgs{
+//				Title: pulumi.String("Recording Rule Folder"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"editorMode":    "code",
+//				"expr":          "count(up{})",
+//				"instant":       true,
+//				"intervalMs":    1000,
+//				"legendFormat":  "__auto",
+//				"maxDataPoints": 43200,
+//				"range":         false,
+//				"refId":         "A",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = alerting.NewRecordingRule(ctx, "example", &alerting.RecordingRuleArgs{
+//				Metadata: &v1beta1.RecordingRuleMetadataArgs{
+//					Uid:       pulumi.String("example-recording-rule"),
+//					FolderUid: recordingruleFolder.Uid,
+//				},
+//				Spec: &v1beta1.RecordingRuleSpecArgs{
+//					Trigger: &v1beta1.RecordingRuleSpecTriggerArgs{
+//						Interval: pulumi.String("1m"),
+//					},
+//					Title:  pulumi.String("Example Recording Rule"),
+//					Paused: pulumi.Bool(true),
+//					Expressions: v1beta1.RecordingRuleSpecExpressionsMap{
+//						"A": &v1beta1.RecordingRuleSpecExpressionsArgs{
+//							Model:         pulumi.String(json0),
+//							DatasourceUid: pulumi.String("ds_uid"),
+//							RelativeTimeRange: &v1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
+//								From: pulumi.String("600s"),
+//								To:   pulumi.String("0s"),
+//							},
+//							QueryType: pulumi.String(""),
+//							Source:    pulumi.Bool(true),
+//						},
+//					},
+//					TargetDatasourceUid: pulumi.String("target_ds_uid"),
+//					Metric:              pulumi.String("tf-metric"),
+//					Labels: pulumi.StringMap{
+//						"foo": pulumi.String("bar"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 type RecordingRule struct {
 	pulumi.CustomResourceState
 
@@ -29,12 +108,6 @@ func NewRecordingRule(ctx *pulumi.Context,
 		args = &RecordingRuleArgs{}
 	}
 
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:alerting/v0alpha1/recordingRule:RecordingRule"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource RecordingRule
 	err := ctx.RegisterResource("grafana:alerting/v1beta1/recordingRule:RecordingRule", name, args, &resource, opts...)

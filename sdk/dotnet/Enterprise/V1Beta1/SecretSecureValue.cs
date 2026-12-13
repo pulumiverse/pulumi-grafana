@@ -10,6 +10,9 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Enterprise.V1Beta1
 {
+    /// <summary>
+    /// Manages a Secrets Management secure value.
+    /// </summary>
     [GrafanaResourceType("grafana:enterprise/v1beta1/secretSecureValue:SecretSecureValue")]
     public partial class SecretSecureValue : global::Pulumi.CustomResource
     {

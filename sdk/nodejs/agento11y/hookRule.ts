@@ -6,6 +6,38 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a Grafana Agent Observability hook (guard) rule. Hook rules run synchronously on the request path and can deny or warn on matching generations, block tool calls, or redact content.
+ *
+ * At least one of `evaluatorIds`, `blockedTools`, or `redact` must be set. Requires a Grafana instance with the `grafana-agento11y-app` plugin installed. Writes require a user or service account with the `grafana-agento11y-app.eval:write` permission, which only the Admin basic role grants by default.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.agento11y.HookRule("example", {
+ *     redacts: [{
+ *         id: "emails",
+ *         regex: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+",
+ *     }],
+ *     ruleId: "block_destructive_tools",
+ *     phase: "preflight",
+ *     actionOnFail: "deny",
+ *     blockedTools: [
+ *         "delete_*",
+ *         "drop_*",
+ *     ],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_agento11y_hook_rule.name "{{ rule_id }}"
+ * ```
+ */
 export class HookRule extends pulumi.CustomResource {
     /**
      * Get an existing HookRule resource's state with the given name, ID, and optional extra

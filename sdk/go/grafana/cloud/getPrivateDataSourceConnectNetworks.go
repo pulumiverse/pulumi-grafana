@@ -11,6 +11,14 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Fetches Private Data source Connect networks from Grafana Cloud.
+//
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+//
+// Required access policy scopes:
+//
+// * accesspolicies:read
 func GetPrivateDataSourceConnectNetworks(ctx *pulumi.Context, args *GetPrivateDataSourceConnectNetworksArgs, opts ...pulumi.InvokeOption) (*GetPrivateDataSourceConnectNetworksResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetPrivateDataSourceConnectNetworksResult
@@ -23,16 +31,21 @@ func GetPrivateDataSourceConnectNetworks(ctx *pulumi.Context, args *GetPrivateDa
 
 // A collection of arguments for invoking getPrivateDataSourceConnectNetworks.
 type GetPrivateDataSourceConnectNetworksArgs struct {
-	NameFilter   *string `pulumi:"nameFilter"`
+	// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
+	NameFilter *string `pulumi:"nameFilter"`
+	// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
 	RegionFilter *string `pulumi:"regionFilter"`
 }
 
 // A collection of values returned by getPrivateDataSourceConnectNetworks.
 type GetPrivateDataSourceConnectNetworksResult struct {
-	Id                               string                                                               `pulumi:"id"`
+	// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
+	Id string `pulumi:"id"`
+	// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
 	NameFilter                       *string                                                              `pulumi:"nameFilter"`
 	PrivateDataSourceConnectNetworks []GetPrivateDataSourceConnectNetworksPrivateDataSourceConnectNetwork `pulumi:"privateDataSourceConnectNetworks"`
-	RegionFilter                     *string                                                              `pulumi:"regionFilter"`
+	// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
+	RegionFilter *string `pulumi:"regionFilter"`
 }
 
 func GetPrivateDataSourceConnectNetworksOutput(ctx *pulumi.Context, args GetPrivateDataSourceConnectNetworksOutputArgs, opts ...pulumi.InvokeOption) GetPrivateDataSourceConnectNetworksResultOutput {
@@ -42,7 +55,9 @@ func GetPrivateDataSourceConnectNetworksOutput(ctx *pulumi.Context, args GetPriv
 
 // A collection of arguments for invoking getPrivateDataSourceConnectNetworks.
 type GetPrivateDataSourceConnectNetworksOutputArgs struct {
-	NameFilter   pulumi.StringPtrInput `pulumi:"nameFilter"`
+	// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
+	NameFilter pulumi.StringPtrInput `pulumi:"nameFilter"`
+	// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
 	RegionFilter pulumi.StringPtrInput `pulumi:"regionFilter"`
 }
 
@@ -65,10 +80,12 @@ func (o GetPrivateDataSourceConnectNetworksResultOutput) ToGetPrivateDataSourceC
 	return o
 }
 
+// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
 func (o GetPrivateDataSourceConnectNetworksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateDataSourceConnectNetworksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
 func (o GetPrivateDataSourceConnectNetworksResultOutput) NameFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrivateDataSourceConnectNetworksResult) *string { return v.NameFilter }).(pulumi.StringPtrOutput)
 }
@@ -79,6 +96,7 @@ func (o GetPrivateDataSourceConnectNetworksResultOutput) PrivateDataSourceConnec
 	}).(GetPrivateDataSourceConnectNetworksPrivateDataSourceConnectNetworkArrayOutput)
 }
 
+// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
 func (o GetPrivateDataSourceConnectNetworksResultOutput) RegionFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrivateDataSourceConnectNetworksResult) *string { return v.RegionFilter }).(pulumi.StringPtrOutput)
 }

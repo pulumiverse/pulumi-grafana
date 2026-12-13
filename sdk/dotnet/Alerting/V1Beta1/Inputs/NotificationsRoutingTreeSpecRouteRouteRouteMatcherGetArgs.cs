@@ -13,12 +13,21 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Inputs
 
     public sealed class NotificationsRoutingTreeSpecRouteRouteRouteMatcherGetArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The name of the label to match against.
+        /// </summary>
         [Input("label", required: true)]
         public Input<string> Label { get; set; } = null!;
 
+        /// <summary>
+        /// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
 
+        /// <summary>
+        /// The label value to match against.
+        /// </summary>
         [Input("value", required: true)]
         public Input<string> Value { get; set; } = null!;
 

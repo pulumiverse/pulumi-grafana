@@ -5,21 +5,12 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
-export { AdaptiveTracesPolicyArgs, AdaptiveTracesPolicyState } from "./adaptiveTracesPolicy";
-export type AdaptiveTracesPolicy = import("./adaptiveTracesPolicy").AdaptiveTracesPolicy;
-export const AdaptiveTracesPolicy: typeof import("./adaptiveTracesPolicy").AdaptiveTracesPolicy = null as any;
-utilities.lazyLoad(exports, ["AdaptiveTracesPolicy"], () => require("./adaptiveTracesPolicy"));
-
-export { FolderOwnerArgs, FolderOwnerState } from "./folderOwner";
-export type FolderOwner = import("./folderOwner").FolderOwner;
-export const FolderOwner: typeof import("./folderOwner").FolderOwner = null as any;
-utilities.lazyLoad(exports, ["FolderOwner"], () => require("./folderOwner"));
-
 export * from "./provider";
 import { Provider } from "./provider";
 
 
 // Export sub-modules:
+import * as adaptivetraces from "./adaptivetraces";
 import * as agento11y from "./agento11y";
 import * as alerting from "./alerting";
 import * as apps from "./apps";
@@ -42,6 +33,7 @@ import * as syntheticmonitoring from "./syntheticmonitoring";
 import * as types from "./types";
 
 export {
+    adaptivetraces,
     agento11y,
     alerting,
     apps,
@@ -63,22 +55,6 @@ export {
     syntheticmonitoring,
     types,
 };
-
-const _module = {
-    version: utilities.getVersion(),
-    construct: (name: string, type: string, urn: string): pulumi.Resource => {
-        switch (type) {
-            case "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy":
-                return new AdaptiveTracesPolicy(name, <any>undefined, { urn })
-            case "grafana:index/folderOwner:FolderOwner":
-                return new FolderOwner(name, <any>undefined, { urn })
-            default:
-                throw new Error(`unknown resource type ${type}`);
-        }
-    },
-};
-pulumi.runtime.registerResourceModule("grafana", "index/adaptiveTracesPolicy", _module)
-pulumi.runtime.registerResourceModule("grafana", "index/folderOwner", _module)
 pulumi.runtime.registerResourcePackage("grafana", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

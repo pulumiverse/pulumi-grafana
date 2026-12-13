@@ -12,6 +12,91 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages the entire set of assignments for a role. Assignments that aren't specified when applying this resource will be removed.
+// **Note:** This resource is available only with Grafana Enterprise 9.2+.
+// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"strconv"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/enterprise"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			testRole, err := enterprise.NewRole(ctx, "test_role", &enterprise.RoleArgs{
+//				Permissions: enterprise.RolePermissionArray{
+//					&enterprise.RolePermissionArgs{
+//						Action: pulumi.String("org.users:add"),
+//						Scope:  pulumi.String("users:*"),
+//					},
+//				},
+//				Name:    pulumi.String("Test Role"),
+//				Uid:     pulumi.String("testrole"),
+//				Version: pulumi.Int(1),
+//				Global:  pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testTeam, err := oss.NewTeam(ctx, "test_team", &oss.TeamArgs{
+//				Name: pulumi.String("terraform_test_team"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testUser, err := oss.NewUser(ctx, "test_user", &oss.UserArgs{
+//				Email:    pulumi.String("terraform_user@test.com"),
+//				Login:    pulumi.String("terraform_user@test.com"),
+//				Password: pulumi.String("password"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			testSa, err := oss.NewServiceAccount(ctx, "test_sa", &oss.ServiceAccountArgs{
+//				Name: pulumi.String("terraform_test_sa"),
+//				Role: pulumi.String("Viewer"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = enterprise.NewRoleAssignment(ctx, "test", &enterprise.RoleAssignmentArgs{
+//				RoleUid: testRole.Uid,
+//				Users: pulumi.IntArray{
+//					testUser.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
+//				},
+//				Teams: pulumi.StringArray{
+//					testTeam.ID(),
+//				},
+//				ServiceAccounts: pulumi.StringArray{
+//					testSa.ID(),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_role_assignment.name "{{ roleUID }}"
+// terraform import grafana_role_assignment.name "{{ orgID }}:{{ roleUID }}"
+// ```
 type RoleAssignment struct {
 	pulumi.CustomResourceState
 
@@ -37,12 +122,6 @@ func NewRoleAssignment(ctx *pulumi.Context,
 	if args.RoleUid == nil {
 		return nil, errors.New("invalid value for required argument 'RoleUid'")
 	}
-	aliases := pulumi.Aliases([]pulumi.Alias{
-		{
-			Type: pulumi.String("grafana:index/roleAssignment:RoleAssignment"),
-		},
-	})
-	opts = append(opts, aliases)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource RoleAssignment
 	err := ctx.RegisterResource("grafana:enterprise/roleAssignment:RoleAssignment", name, args, &resource, opts...)

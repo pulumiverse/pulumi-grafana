@@ -4,6 +4,32 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages a k6 load test.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const loadTestProject = new grafana.k6.Project("load_test_project", {name: "Terraform Load Test Project"});
+ * const testLoadTest = new grafana.k6.LoadTest("test_load_test", {
+ *     projectId: loadTestProject.id,
+ *     name: "Terraform Test Load Test",
+ *     script: `export default function() {
+ *   console.log('Hello from k6!');
+ * }
+ * `,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_k6_load_test.name "{{ id }}"
+ * ```
+ */
 export class LoadTest extends pulumi.CustomResource {
     /**
      * Get an existing LoadTest resource's state with the given name, ID, and optional extra

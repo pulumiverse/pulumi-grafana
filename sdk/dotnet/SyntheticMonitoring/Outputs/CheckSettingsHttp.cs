@@ -51,11 +51,11 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.CheckSettingsHttpFailIfHeaderNotMatchesRegexp> FailIfHeaderNotMatchesRegexps;
         /// <summary>
-        /// Fail if SSL is not present.
+        /// Fail if SSL is not present. Defaults to `False`.
         /// </summary>
         public readonly bool? FailIfNotSsl;
         /// <summary>
-        /// Fail if SSL is present.
+        /// Fail if SSL is present. Defaults to `False`.
         /// </summary>
         public readonly bool? FailIfSsl;
         /// <summary>
@@ -63,15 +63,15 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Outputs
         /// </summary>
         public readonly ImmutableArray<string> Headers;
         /// <summary>
-        /// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available.
+        /// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
         /// </summary>
         public readonly string? IpVersion;
         /// <summary>
-        /// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE`
+        /// Request method. One of `GET`, `CONNECT`, `DELETE`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `TRACE` Defaults to `GET`.
         /// </summary>
         public readonly string? Method;
         /// <summary>
-        /// Do not follow redirects.
+        /// Do not follow redirects. Defaults to `False`.
         /// </summary>
         public readonly bool? NoFollowRedirects;
         /// <summary>
@@ -83,7 +83,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Outputs
         /// </summary>
         public readonly string? ProxyUrl;
         /// <summary>
-        /// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.&lt;name&gt;}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff.
+        /// The API ignores this value. It turns on secret manager by itself when the bearer token, basic auth password, or TLS certificate/key fields hold `${secrets.&lt;name&gt;}` references. On refresh, the provider keeps the value from state, so changes made outside Terraform don't show a diff. Defaults to `False`.
         /// </summary>
         [Obsolete(@"`SecretManagerEnabled` has no effect: the API turns on secret manager from the `${secrets.<name>}` references in the check settings. Remove `SecretManagerEnabled` from your configuration.")]
         public readonly bool? SecretManagerEnabled;

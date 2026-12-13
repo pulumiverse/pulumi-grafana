@@ -245,7 +245,30 @@ class LoadTest(pulumi.CustomResource):
                  script: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a LoadTest resource with the given unique name, props, and options.
+        Manages a k6 load test.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
+        test_load_test = grafana.k6.LoadTest("test_load_test",
+            project_id=load_test_project.id,
+            name="Terraform Test Load Test",
+            script=\"\"\"export default function() {
+          console.log('Hello from k6!');
+        }
+        \"\"\")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_k6_load_test.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -262,7 +285,30 @@ class LoadTest(pulumi.CustomResource):
                  args: LoadTestArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a LoadTest resource with the given unique name, props, and options.
+        Manages a k6 load test.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
+        test_load_test = grafana.k6.LoadTest("test_load_test",
+            project_id=load_test_project.id,
+            name="Terraform Test Load Test",
+            script=\"\"\"export default function() {
+          console.log('Hello from k6!');
+        }
+        \"\"\")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_k6_load_test.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param LoadTestArgs args: The arguments to use to populate this resource's properties.

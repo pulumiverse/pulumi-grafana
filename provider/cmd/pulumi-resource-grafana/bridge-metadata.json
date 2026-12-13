@@ -2,7 +2,7 @@
     "auto-aliasing": {
         "resources": {
             "grafana_adaptive_traces_policy": {
-                "current": "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy",
+                "current": "grafana:adaptiveTraces/policy:Policy",
                 "majorVersion": 3
             },
             "grafana_agento11y_collection": {
@@ -1409,7 +1409,7 @@
                 "majorVersion": 3
             },
             "grafana_folder_owner": {
-                "current": "grafana:index/folderOwner:FolderOwner",
+                "current": "grafana:oss/folderOwner:FolderOwner",
                 "majorVersion": 3
             },
             "grafana_folder_permission": {
@@ -3200,6 +3200,7 @@
     },
     "mux": {
         "resources": {
+            "grafana:adaptiveTraces/policy:Policy": 1,
             "grafana:agento11y/collection:Collection": 1,
             "grafana:agento11y/evaluationRule:EvaluationRule": 1,
             "grafana:agento11y/evaluator:Evaluator": 1,
@@ -3288,8 +3289,6 @@
             "grafana:incident/customField:CustomField": 1,
             "grafana:incident/role:Role": 1,
             "grafana:incident/severity:Severity": 1,
-            "grafana:index/adaptiveTracesPolicy:AdaptiveTracesPolicy": 1,
-            "grafana:index/folderOwner:FolderOwner": 1,
             "grafana:k6/installation:Installation": 0,
             "grafana:k6/loadTest:LoadTest": 1,
             "grafana:k6/project:Project": 1,
@@ -3318,6 +3317,7 @@
             "grafana:oss/dataSource:DataSource": 0,
             "grafana:oss/dataSourceConfig:DataSourceConfig": 0,
             "grafana:oss/folder:Folder": 0,
+            "grafana:oss/folderOwner:FolderOwner": 1,
             "grafana:oss/folderPermission:FolderPermission": 1,
             "grafana:oss/folderPermissionItem:FolderPermissionItem": 1,
             "grafana:oss/libraryPanel:LibraryPanel": 0,

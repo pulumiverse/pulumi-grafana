@@ -14,8 +14,17 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
     [OutputType]
     public sealed class NotificationsRoutingTreeSpecRouteRouteRouteRouteRouteMatcher
     {
+        /// <summary>
+        /// The name of the label to match against.
+        /// </summary>
         public readonly string Label;
+        /// <summary>
+        /// The matching operator. One of `=`, `!=`, `=~`, `!~`.
+        /// </summary>
         public readonly string Type;
+        /// <summary>
+        /// The label value to match against.
+        /// </summary>
         public readonly string Value;
 
         [OutputConstructor]

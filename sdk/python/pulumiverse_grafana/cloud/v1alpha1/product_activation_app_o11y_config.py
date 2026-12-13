@@ -143,7 +143,36 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['ProductActivationAppO11yConfigSpecArgs', 'ProductActivationAppO11yConfigSpecArgsDict', 'outputs.ProductActivationAppO11yConfigSpec']]] = None,
                  __props__=None):
         """
-        Create a ProductActivationAppO11yConfig resource with the given unique name, props, and options.
+        Manages Grafana Application Observability configurations using the Grafana APIs.
+
+        This resource allows you to enable or disable application observability features.
+
+        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.cloud.v1alpha1.ProductActivationAppO11yConfig("example",
+            metadata={
+                "uid": "global",
+            },
+            spec={
+                "enabled": True,
+            })
+        ```
+
+        ## Import
+
+        !/bin/bash
+        Import an existing app observability config by its UID
+
+        ```sh
+        $ pulumi import grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig example my-app-o11y-config
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +187,36 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
                  args: Optional[ProductActivationAppO11yConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ProductActivationAppO11yConfig resource with the given unique name, props, and options.
+        Manages Grafana Application Observability configurations using the Grafana APIs.
+
+        This resource allows you to enable or disable application observability features.
+
+        **Note**: This is a singleton resource. The UID is automatically set to "global" and there can only be one per namespace.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.cloud.v1alpha1.ProductActivationAppO11yConfig("example",
+            metadata={
+                "uid": "global",
+            },
+            spec={
+                "enabled": True,
+            })
+        ```
+
+        ## Import
+
+        !/bin/bash
+        Import an existing app observability config by its UID
+
+        ```sh
+        $ pulumi import grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig example my-app-o11y-config
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ProductActivationAppO11yConfigArgs args: The arguments to use to populate this resource's properties.
@@ -190,8 +248,6 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["options"] = options
             __props__.__dict__["spec"] = spec
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(ProductActivationAppO11yConfig, __self__).__init__(
             'grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig',
             resource_name,

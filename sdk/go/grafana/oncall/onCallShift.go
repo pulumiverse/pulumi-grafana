@@ -12,6 +12,15 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/on_call_shifts/)
+//
+// ## Example Usage
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_oncall_on_call_shift.name "{{ id }}"
+// ```
 type OnCallShift struct {
 	pulumi.CustomResourceState
 
@@ -41,11 +50,11 @@ type OnCallShift struct {
 	TeamId pulumi.StringPtrOutput `pulumi:"teamId"`
 	// The shift's timezone.  Overrides schedule's timezone.
 	TimeZone pulumi.StringPtrOutput `pulumi:"timeZone"`
-	// The shift's type. Can be rolling_users, recurrent_event, single_event
+	// The shift's type. Can be rolling*users, recurrent*event, single_event
 	Type pulumi.StringOutput `pulumi:"type"`
 	// The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
 	Until pulumi.StringPtrOutput `pulumi:"until"`
-	// The list of on-call users (for singleEvent and recurrentEvent event type).
+	// The list of on-call users (for single*event and recurrent*event event type).
 	Users pulumi.StringArrayOutput `pulumi:"users"`
 	// Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	WeekStart pulumi.StringPtrOutput `pulumi:"weekStart"`
@@ -116,11 +125,11 @@ type onCallShiftState struct {
 	TeamId *string `pulumi:"teamId"`
 	// The shift's timezone.  Overrides schedule's timezone.
 	TimeZone *string `pulumi:"timeZone"`
-	// The shift's type. Can be rolling_users, recurrent_event, single_event
+	// The shift's type. Can be rolling*users, recurrent*event, single_event
 	Type *string `pulumi:"type"`
 	// The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
 	Until *string `pulumi:"until"`
-	// The list of on-call users (for singleEvent and recurrentEvent event type).
+	// The list of on-call users (for single*event and recurrent*event event type).
 	Users []string `pulumi:"users"`
 	// Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	WeekStart *string `pulumi:"weekStart"`
@@ -153,11 +162,11 @@ type OnCallShiftState struct {
 	TeamId pulumi.StringPtrInput
 	// The shift's timezone.  Overrides schedule's timezone.
 	TimeZone pulumi.StringPtrInput
-	// The shift's type. Can be rolling_users, recurrent_event, single_event
+	// The shift's type. Can be rolling*users, recurrent*event, single_event
 	Type pulumi.StringPtrInput
 	// The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
 	Until pulumi.StringPtrInput
-	// The list of on-call users (for singleEvent and recurrentEvent event type).
+	// The list of on-call users (for single*event and recurrent*event event type).
 	Users pulumi.StringArrayInput
 	// Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	WeekStart pulumi.StringPtrInput
@@ -200,11 +209,11 @@ type onCallShiftArgs struct {
 	TeamId *string `pulumi:"teamId"`
 	// The shift's timezone.  Overrides schedule's timezone.
 	TimeZone *string `pulumi:"timeZone"`
-	// The shift's type. Can be rolling_users, recurrent_event, single_event
+	// The shift's type. Can be rolling*users, recurrent*event, single_event
 	Type string `pulumi:"type"`
 	// The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
 	Until *string `pulumi:"until"`
-	// The list of on-call users (for singleEvent and recurrentEvent event type).
+	// The list of on-call users (for single*event and recurrent*event event type).
 	Users []string `pulumi:"users"`
 	// Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	WeekStart *string `pulumi:"weekStart"`
@@ -238,11 +247,11 @@ type OnCallShiftArgs struct {
 	TeamId pulumi.StringPtrInput
 	// The shift's timezone.  Overrides schedule's timezone.
 	TimeZone pulumi.StringPtrInput
-	// The shift's type. Can be rolling_users, recurrent_event, single_event
+	// The shift's type. Can be rolling*users, recurrent*event, single_event
 	Type pulumi.StringInput
 	// The end time of recurrent on-call shifts (endless if null). This parameter takes a date format as yyyy-MM-dd'T'HH:mm:ss (for example "2020-09-05T08:00:00")
 	Until pulumi.StringPtrInput
-	// The list of on-call users (for singleEvent and recurrentEvent event type).
+	// The list of on-call users (for single*event and recurrent*event event type).
 	Users pulumi.StringArrayInput
 	// Start day of the week in iCal format. Can be MO, TU, WE, TH, FR, SA, SU
 	WeekStart pulumi.StringPtrInput
@@ -400,7 +409,7 @@ func (o OnCallShiftOutput) TimeZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OnCallShift) pulumi.StringPtrOutput { return v.TimeZone }).(pulumi.StringPtrOutput)
 }
 
-// The shift's type. Can be rolling_users, recurrent_event, single_event
+// The shift's type. Can be rolling*users, recurrent*event, single_event
 func (o OnCallShiftOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *OnCallShift) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
@@ -410,7 +419,7 @@ func (o OnCallShiftOutput) Until() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OnCallShift) pulumi.StringPtrOutput { return v.Until }).(pulumi.StringPtrOutput)
 }
 
-// The list of on-call users (for singleEvent and recurrentEvent event type).
+// The list of on-call users (for single*event and recurrent*event event type).
 func (o OnCallShiftOutput) Users() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OnCallShift) pulumi.StringArrayOutput { return v.Users }).(pulumi.StringArrayOutput)
 }

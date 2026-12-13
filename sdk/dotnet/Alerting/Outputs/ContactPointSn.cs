@@ -23,12 +23,12 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly string? AssumeRoleArn;
         /// <summary>
-        /// The authentication provider to use. Valid values are `Default`, `Arn` and `Keys`. Default is `Default`.
+        /// The authentication provider to use. Valid values are `Default`, `Arn` and `Keys`. Default is `Default`. Defaults to `Default`.
         /// </summary>
         public readonly string? AuthProvider;
         public readonly string? Body;
         /// <summary>
-        /// Whether to disable sending resolve messages.
+        /// Whether to disable sending resolve messages. Defaults to `False`.
         /// </summary>
         public readonly bool? DisableResolveMessage;
         /// <summary>
@@ -36,7 +36,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly string? ExternalId;
         /// <summary>
-        /// The format of the message to send. Valid values are `Text`, `Body` and `Json`. Default is `Text`.
+        /// The format of the message to send. Valid values are `Text`, `Body` and `Json`. Default is `Text`. Defaults to `Text`.
         /// </summary>
         public readonly string? MessageFormat;
         /// <summary>
@@ -44,7 +44,7 @@ namespace Pulumiverse.Grafana.Alerting.Outputs
         /// </summary>
         public readonly string? SecretKey;
         /// <summary>
-        /// Additional custom properties to attach to the notifier.
+        /// Additional custom properties to attach to the notifier. Defaults to `map[]`.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Settings;
         public readonly string? Subject;

@@ -10,11 +10,56 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
+    /// <summary>
+    /// Manages and rotates service account tokens of a Grafana Cloud stack using the Cloud API
+    /// This can be used to bootstrap a management service account token for a new stack
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * stack-service-accounts:write
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var cloudSa = new Grafana.Cloud.StackServiceAccount("cloud_sa", new()
+    ///     {
+    ///         StackSlug = "&lt;your stack slug&gt;",
+    ///         Name = "cloud service account",
+    ///         Role = "Admin",
+    ///         IsDisabled = false,
+    ///     });
+    /// 
+    ///     var foo = new Grafana.Cloud.StackServiceAccountRotatingToken("foo", new()
+    ///     {
+    ///         StackSlug = "&lt;your stack slug&gt;",
+    ///         NamePrefix = "key_foo",
+    ///         ServiceAccountId = cloudSa.Id,
+    ///         SecondsToLive = 7776000,
+    ///         EarlyRotationWindowSeconds = 604800,
+    ///     });
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["serviceAccountTokenFooKey"] = fooGrafanaCloudStackServiceAccountToken.Key,
+    ///     };
+    /// });
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/stackServiceAccountRotatingToken:StackServiceAccountRotatingToken")]
     public partial class StackServiceAccountRotatingToken : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Output("deleteOnDestroy")]
         public Output<bool?> DeleteOnDestroy { get; private set; } = null!;
@@ -128,7 +173,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackServiceAccountRotatingTokenArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }
@@ -169,7 +214,7 @@ namespace Pulumiverse.Grafana.Cloud
     public sealed class StackServiceAccountRotatingTokenState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted.
+        /// Deletes the service account token in Grafana when the resource is destroyed in Terraform, instead of leaving it to expire at its `Expiration` time. Use it with `lifecycle { CreateBeforeDestroy = true }` to make sure that the new token is created before the old one is deleted. Defaults to `False`.
         /// </summary>
         [Input("deleteOnDestroy")]
         public Input<bool>? DeleteOnDestroy { get; set; }

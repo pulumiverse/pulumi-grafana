@@ -10,6 +10,44 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Alerting
 {
+    /// <summary>
+    /// Manages Grafana Alerting notification template groups, including notification templates.
+    /// 
+    /// &gt; **Deprecated:** use `grafana.alerting/v1beta1.NotificationsTemplateGroup` instead. This resource uses the deprecated legacy provisioning API, which is scheduled for removal in Grafana 14.
+    /// 
+    /// * Official documentation
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#notification-template-groups)
+    /// 
+    /// This resource requires Grafana 9.1.0 or later.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myTemplate = new Grafana.Alerting.MessageTemplate("my_template", new()
+    ///     {
+    ///         Name = "My Notification Template Group",
+    ///         Template = @"{{define ""custom.message"" }}
+    ///  template content
+    /// {{ end }}",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_message_template.name "{{ name }}"
+    /// terraform import grafana_message_template.name "{{ orgID }}:{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:alerting/messageTemplate:MessageTemplate")]
     public partial class MessageTemplate : global::Pulumi.CustomResource
     {
@@ -61,10 +99,6 @@ namespace Pulumiverse.Grafana.Alerting
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/messageTemplate:MessageTemplate" },
-                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.

@@ -334,7 +334,40 @@ class LibraryPanel(pulumi.CustomResource):
                  uid: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a LibraryPanel resource with the given unique name, props, and options.
+        Manages Grafana library panels.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/manage-library-panels/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/library_element/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.LibraryPanel("test",
+            name="panel",
+            model_json=json.dumps({
+                "gridPos": {
+                    "x": 0,
+                    "y": 0,
+                    "h": 10,
+                    "w": 10,
+                },
+                "title": "panel",
+                "type": "text",
+                "version": 0,
+            }))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_library_panel.name "{{ uid }}"
+        terraform import grafana_library_panel.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -351,7 +384,40 @@ class LibraryPanel(pulumi.CustomResource):
                  args: LibraryPanelArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a LibraryPanel resource with the given unique name, props, and options.
+        Manages Grafana library panels.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/manage-library-panels/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/library_element/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.LibraryPanel("test",
+            name="panel",
+            model_json=json.dumps({
+                "gridPos": {
+                    "x": 0,
+                    "y": 0,
+                    "h": 10,
+                    "w": 10,
+                },
+                "title": "panel",
+                "type": "text",
+                "version": 0,
+            }))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_library_panel.name "{{ uid }}"
+        terraform import grafana_library_panel.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param LibraryPanelArgs args: The arguments to use to populate this resource's properties.
@@ -397,8 +463,6 @@ class LibraryPanel(pulumi.CustomResource):
             __props__.__dict__["type"] = None
             __props__.__dict__["updated"] = None
             __props__.__dict__["version"] = None
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/libraryPanel:LibraryPanel")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(LibraryPanel, __self__).__init__(
             'grafana:oss/libraryPanel:LibraryPanel',
             resource_name,

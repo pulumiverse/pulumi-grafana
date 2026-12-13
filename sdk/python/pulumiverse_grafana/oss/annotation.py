@@ -272,7 +272,27 @@ class Annotation(pulumi.CustomResource):
                  time_end: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Annotation resource with the given unique name, props, and options.
+        Manages Grafana annotations.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/annotations/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Annotation("test", text="basic text")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_annotation.name "{{ id }}"
+        terraform import grafana_annotation.name "{{ orgID }}:{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -291,7 +311,27 @@ class Annotation(pulumi.CustomResource):
                  args: AnnotationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Annotation resource with the given unique name, props, and options.
+        Manages Grafana annotations.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/annotations/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Annotation("test", text="basic text")
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_annotation.name "{{ id }}"
+        terraform import grafana_annotation.name "{{ orgID }}:{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AnnotationArgs args: The arguments to use to populate this resource's properties.
@@ -333,8 +373,6 @@ class Annotation(pulumi.CustomResource):
             __props__.__dict__["text"] = text
             __props__.__dict__["time"] = time
             __props__.__dict__["time_end"] = time_end
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/annotation:Annotation")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Annotation, __self__).__init__(
             'grafana:oss/annotation:Annotation',
             resource_name,

@@ -28,12 +28,6 @@ class DashboardArgs:
         The set of arguments for constructing a Dashboard resource.
 
         :param pulumi.Input[_builtins.str] config_json: The complete dashboard model JSON.
-               
-               Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-               
-               If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-               - In Grafana v12, provide the "spec" field of the dashboard definition.
-               - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         :param pulumi.Input[_builtins.str] folder: The id or UID of the folder to save the dashboard in.
         :param pulumi.Input[_builtins.str] message: Set a commit message for the version history.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -54,12 +48,6 @@ class DashboardArgs:
     def config_json(self) -> pulumi.Input[_builtins.str]:
         """
         The complete dashboard model JSON.
-
-        Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-
-        If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-        - In Grafana v12, provide the "spec" field of the dashboard definition.
-        - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         """
         return pulumi.get(self, "config_json")
 
@@ -132,12 +120,6 @@ class _DashboardState:
         Input properties used for looking up and filtering Dashboard resources.
 
         :param pulumi.Input[_builtins.str] config_json: The complete dashboard model JSON.
-               
-               Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-               
-               If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-               - In Grafana v12, provide the "spec" field of the dashboard definition.
-               - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         :param pulumi.Input[_builtins.int] dashboard_id: The numeric ID of the dashboard computed by Grafana.
         :param pulumi.Input[_builtins.str] folder: The id or UID of the folder to save the dashboard in.
         :param pulumi.Input[_builtins.str] message: Set a commit message for the version history.
@@ -171,12 +153,6 @@ class _DashboardState:
     def config_json(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The complete dashboard model JSON.
-
-        Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-
-        If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-        - In Grafana v12, provide the "spec" field of the dashboard definition.
-        - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         """
         return pulumi.get(self, "config_json")
 
@@ -294,17 +270,41 @@ class Dashboard(pulumi.CustomResource):
                  overwrite: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
-        Create a Dashboard resource with the given unique name, props, and options.
+        Manages Grafana dashboards.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+        * [HTTP API (legacy API, recommended for Grafana 12 or earlier)](https://grafana.com/docs/grafana/v11.6/developers/http_api/dashboard/)
+        * [HTTP API (new Kubernetes-style API, recommended for Grafana 13 and later)](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Folder("test",
+            title="My Folder",
+            uid="my-folder-uid")
+        test_dashboard = grafana.oss.Dashboard("test",
+            folder=test.uid,
+            config_json=json.dumps({
+                "title": "My Dashboard",
+                "uid": "my-dashboard-uid",
+            }))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_dashboard.name "{{ uid }}"
+        terraform import grafana_dashboard.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_json: The complete dashboard model JSON.
-               
-               Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-               
-               If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-               - In Grafana v12, provide the "spec" field of the dashboard definition.
-               - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         :param pulumi.Input[_builtins.str] folder: The id or UID of the folder to save the dashboard in.
         :param pulumi.Input[_builtins.str] message: Set a commit message for the version history.
         :param pulumi.Input[_builtins.str] org_id: The Organization ID. If not set, the Org ID defined in the provider block will be used.
@@ -317,7 +317,37 @@ class Dashboard(pulumi.CustomResource):
                  args: DashboardArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Dashboard resource with the given unique name, props, and options.
+        Manages Grafana dashboards.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/)
+        * [HTTP API (legacy API, recommended for Grafana 12 or earlier)](https://grafana.com/docs/grafana/v11.6/developers/http_api/dashboard/)
+        * [HTTP API (new Kubernetes-style API, recommended for Grafana 13 and later)](https://grafana.com/docs/grafana/latest/developers/http_api/dashboard/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        test = grafana.oss.Folder("test",
+            title="My Folder",
+            uid="my-folder-uid")
+        test_dashboard = grafana.oss.Dashboard("test",
+            folder=test.uid,
+            config_json=json.dumps({
+                "title": "My Dashboard",
+                "uid": "my-dashboard-uid",
+            }))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_dashboard.name "{{ uid }}"
+        terraform import grafana_dashboard.name "{{ orgID }}:{{ uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DashboardArgs args: The arguments to use to populate this resource's properties.
@@ -359,8 +389,6 @@ class Dashboard(pulumi.CustomResource):
             __props__.__dict__["uid"] = None
             __props__.__dict__["url"] = None
             __props__.__dict__["version"] = None
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/dashboard:Dashboard")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Dashboard, __self__).__init__(
             'grafana:oss/dashboard:Dashboard',
             resource_name,
@@ -388,12 +416,6 @@ class Dashboard(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] config_json: The complete dashboard model JSON.
-               
-               Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-               
-               If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-               - In Grafana v12, provide the "spec" field of the dashboard definition.
-               - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         :param pulumi.Input[_builtins.int] dashboard_id: The numeric ID of the dashboard computed by Grafana.
         :param pulumi.Input[_builtins.str] folder: The id or UID of the folder to save the dashboard in.
         :param pulumi.Input[_builtins.str] message: Set a commit message for the version history.
@@ -447,12 +469,6 @@ class Dashboard(pulumi.CustomResource):
     def config_json(self) -> pulumi.Output[_builtins.str]:
         """
         The complete dashboard model JSON.
-
-        Starting with Grafana v13, use the resource corresponding to your dashboard's API version for Kubernetes-style dashboards.
-
-        If you decide to use this legacy resource with a Kubernetes-style dashboard definition:
-        - In Grafana v12, provide the "spec" field of the dashboard definition.
-        - In Grafana v13 and later, provide the full Kubernetes-style dashboard JSON (including "apiVersion", "kind", "metadata", and "spec").
         """
         return pulumi.get(self, "config_json")
 

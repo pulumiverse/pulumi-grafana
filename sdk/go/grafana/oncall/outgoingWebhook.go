@@ -11,6 +11,64 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/outgoing_webhooks/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oncall"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			myTeam, err := oss.LookupTeam(ctx, &oss.LookupTeamArgs{
+//				Name: "my team",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			myTeamGetTeam, err := oncall.GetTeam(ctx, &oncall.GetTeamArgs{
+//				Name: myTeam.Name,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oncall.NewOutgoingWebhook(ctx, "test-acc-outgoing_webhook", &oncall.OutgoingWebhookArgs{
+//				Name:   pulumi.String("my outgoing webhook"),
+//				Url:    pulumi.String("https://example.com/"),
+//				TeamId: pulumi.String(myTeamGetTeam.Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = oncall.NewOutgoingWebhook(ctx, "test-acc-outgoing_webhook-incident", &oncall.OutgoingWebhookArgs{
+//				Name:        pulumi.String("my outgoing incident webhook"),
+//				Preset:      pulumi.String("incident_webhook"),
+//				HttpMethod:  pulumi.String("POST"),
+//				Url:         pulumi.String("https://example.com/"),
+//				TriggerType: pulumi.String("incident declared"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_oncall_outgoing_webhook.name "{{ id }}"
+// ```
 type OutgoingWebhook struct {
 	pulumi.CustomResourceState
 
@@ -22,11 +80,11 @@ type OutgoingWebhook struct {
 	ForwardWholePayload pulumi.BoolPtrOutput `pulumi:"forwardWholePayload"`
 	// Headers to add to the outgoing webhook request.
 	Headers pulumi.StringPtrOutput `pulumi:"headers"`
-	// The HTTP method used in the request made by the outgoing webhook.
+	// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 	HttpMethod pulumi.StringPtrOutput `pulumi:"httpMethod"`
 	// Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
 	IntegrationFilters pulumi.StringArrayOutput `pulumi:"integrationFilters"`
-	// Controls whether the outgoing webhook will trigger or is ignored.
+	// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 	IsWebhookEnabled pulumi.BoolPtrOutput `pulumi:"isWebhookEnabled"`
 	// The name of the outgoing webhook.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -38,7 +96,7 @@ type OutgoingWebhook struct {
 	TeamId pulumi.StringPtrOutput `pulumi:"teamId"`
 	// A template used to dynamically determine whether the webhook should execute based on the content of the payload.
 	TriggerTemplate pulumi.StringPtrOutput `pulumi:"triggerTemplate"`
-	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 	TriggerType pulumi.StringPtrOutput `pulumi:"triggerType"`
 	// The webhook URL. Required when not using a preset that controls this field.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
@@ -95,11 +153,11 @@ type outgoingWebhookState struct {
 	ForwardWholePayload *bool `pulumi:"forwardWholePayload"`
 	// Headers to add to the outgoing webhook request.
 	Headers *string `pulumi:"headers"`
-	// The HTTP method used in the request made by the outgoing webhook.
+	// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 	HttpMethod *string `pulumi:"httpMethod"`
 	// Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
 	IntegrationFilters []string `pulumi:"integrationFilters"`
-	// Controls whether the outgoing webhook will trigger or is ignored.
+	// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 	IsWebhookEnabled *bool `pulumi:"isWebhookEnabled"`
 	// The name of the outgoing webhook.
 	Name *string `pulumi:"name"`
@@ -111,7 +169,7 @@ type outgoingWebhookState struct {
 	TeamId *string `pulumi:"teamId"`
 	// A template used to dynamically determine whether the webhook should execute based on the content of the payload.
 	TriggerTemplate *string `pulumi:"triggerTemplate"`
-	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 	TriggerType *string `pulumi:"triggerType"`
 	// The webhook URL. Required when not using a preset that controls this field.
 	Url *string `pulumi:"url"`
@@ -128,11 +186,11 @@ type OutgoingWebhookState struct {
 	ForwardWholePayload pulumi.BoolPtrInput
 	// Headers to add to the outgoing webhook request.
 	Headers pulumi.StringPtrInput
-	// The HTTP method used in the request made by the outgoing webhook.
+	// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 	HttpMethod pulumi.StringPtrInput
 	// Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
 	IntegrationFilters pulumi.StringArrayInput
-	// Controls whether the outgoing webhook will trigger or is ignored.
+	// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 	IsWebhookEnabled pulumi.BoolPtrInput
 	// The name of the outgoing webhook.
 	Name pulumi.StringPtrInput
@@ -144,7 +202,7 @@ type OutgoingWebhookState struct {
 	TeamId pulumi.StringPtrInput
 	// A template used to dynamically determine whether the webhook should execute based on the content of the payload.
 	TriggerTemplate pulumi.StringPtrInput
-	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 	TriggerType pulumi.StringPtrInput
 	// The webhook URL. Required when not using a preset that controls this field.
 	Url pulumi.StringPtrInput
@@ -171,11 +229,11 @@ type outgoingWebhookArgs struct {
 	ForwardWholePayload *bool `pulumi:"forwardWholePayload"`
 	// Headers to add to the outgoing webhook request.
 	Headers *string `pulumi:"headers"`
-	// The HTTP method used in the request made by the outgoing webhook.
+	// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 	HttpMethod *string `pulumi:"httpMethod"`
 	// Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
 	IntegrationFilters []string `pulumi:"integrationFilters"`
-	// Controls whether the outgoing webhook will trigger or is ignored.
+	// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 	IsWebhookEnabled *bool `pulumi:"isWebhookEnabled"`
 	// The name of the outgoing webhook.
 	Name *string `pulumi:"name"`
@@ -187,7 +245,7 @@ type outgoingWebhookArgs struct {
 	TeamId *string `pulumi:"teamId"`
 	// A template used to dynamically determine whether the webhook should execute based on the content of the payload.
 	TriggerTemplate *string `pulumi:"triggerTemplate"`
-	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 	TriggerType *string `pulumi:"triggerType"`
 	// The webhook URL. Required when not using a preset that controls this field.
 	Url *string `pulumi:"url"`
@@ -205,11 +263,11 @@ type OutgoingWebhookArgs struct {
 	ForwardWholePayload pulumi.BoolPtrInput
 	// Headers to add to the outgoing webhook request.
 	Headers pulumi.StringPtrInput
-	// The HTTP method used in the request made by the outgoing webhook.
+	// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 	HttpMethod pulumi.StringPtrInput
 	// Restricts the outgoing webhook to only trigger if the event came from a selected integration. If no integrations are selected the outgoing webhook will trigger for any integration.
 	IntegrationFilters pulumi.StringArrayInput
-	// Controls whether the outgoing webhook will trigger or is ignored.
+	// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 	IsWebhookEnabled pulumi.BoolPtrInput
 	// The name of the outgoing webhook.
 	Name pulumi.StringPtrInput
@@ -221,7 +279,7 @@ type OutgoingWebhookArgs struct {
 	TeamId pulumi.StringPtrInput
 	// A template used to dynamically determine whether the webhook should execute based on the content of the payload.
 	TriggerTemplate pulumi.StringPtrInput
-	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+	// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 	TriggerType pulumi.StringPtrInput
 	// The webhook URL. Required when not using a preset that controls this field.
 	Url pulumi.StringPtrInput
@@ -336,7 +394,7 @@ func (o OutgoingWebhookOutput) Headers() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.StringPtrOutput { return v.Headers }).(pulumi.StringPtrOutput)
 }
 
-// The HTTP method used in the request made by the outgoing webhook.
+// The HTTP method used in the request made by the outgoing webhook. Defaults to `POST`.
 func (o OutgoingWebhookOutput) HttpMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.StringPtrOutput { return v.HttpMethod }).(pulumi.StringPtrOutput)
 }
@@ -346,7 +404,7 @@ func (o OutgoingWebhookOutput) IntegrationFilters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.StringArrayOutput { return v.IntegrationFilters }).(pulumi.StringArrayOutput)
 }
 
-// Controls whether the outgoing webhook will trigger or is ignored.
+// Controls whether the outgoing webhook will trigger or is ignored. Defaults to `true`.
 func (o OutgoingWebhookOutput) IsWebhookEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.BoolPtrOutput { return v.IsWebhookEnabled }).(pulumi.BoolPtrOutput)
 }
@@ -376,7 +434,7 @@ func (o OutgoingWebhookOutput) TriggerTemplate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.StringPtrOutput { return v.TriggerTemplate }).(pulumi.StringPtrOutput)
 }
 
-// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`.
+// The type of event that will cause this outgoing webhook to execute. The events available will depend on the preset used. For alert group webhooks, the possible triggers are: `escalation`, `alert group created`, `status change`, `acknowledge`, `resolve`, `silence`, `unsilence`, `unresolve`, `unacknowledge`, `resolution note added`, `personal notification`; for incident webhooks: `incident declared`, `incident changed`, `incident resolved`. Defaults to `escalation`.
 func (o OutgoingWebhookOutput) TriggerType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OutgoingWebhook) pulumi.StringPtrOutput { return v.TriggerType }).(pulumi.StringPtrOutput)
 }

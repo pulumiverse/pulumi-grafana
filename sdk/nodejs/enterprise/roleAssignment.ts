@@ -4,6 +4,53 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages the entire set of assignments for a role. Assignments that aren't specified when applying this resource will be removed.
+ * **Note:** This resource is available only with Grafana Enterprise 9.2+.
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/access_control/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testRole = new grafana.enterprise.Role("test_role", {
+ *     permissions: [{
+ *         action: "org.users:add",
+ *         scope: "users:*",
+ *     }],
+ *     name: "Test Role",
+ *     uid: "testrole",
+ *     version: 1,
+ *     global: true,
+ * });
+ * const testTeam = new grafana.oss.Team("test_team", {name: "terraform_test_team"});
+ * const testUser = new grafana.oss.User("test_user", {
+ *     email: "terraform_user@test.com",
+ *     login: "terraform_user@test.com",
+ *     password: "password",
+ * });
+ * const testSa = new grafana.oss.ServiceAccount("test_sa", {
+ *     name: "terraform_test_sa",
+ *     role: "Viewer",
+ * });
+ * const test = new grafana.enterprise.RoleAssignment("test", {
+ *     roleUid: testRole.uid,
+ *     users: [testUser.id.apply(x =>Number(x))],
+ *     teams: [testTeam.id],
+ *     serviceAccounts: [testSa.id],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_role_assignment.name "{{ roleUID }}"
+ * terraform import grafana_role_assignment.name "{{ orgID }}:{{ roleUID }}"
+ * ```
+ */
 export class RoleAssignment extends pulumi.CustomResource {
     /**
      * Get an existing RoleAssignment resource's state with the given name, ID, and optional extra
@@ -94,8 +141,6 @@ export class RoleAssignment extends pulumi.CustomResource {
             resourceInputs["users"] = args?.users;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/roleAssignment:RoleAssignment" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RoleAssignment.__pulumiType, name, resourceInputs, opts);
     }
 }

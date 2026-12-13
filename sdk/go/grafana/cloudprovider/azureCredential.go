@@ -12,6 +12,96 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
+//
+// Refer to Configure authentication for the Grafana Provider
+// for information on authentication and required access policy scopes.
+//
+// * [Official Grafana Cloud documentation](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/azure/)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloudprovider"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cloudprovider.NewAzureCredential(ctx, "test", &cloudprovider.AzureCredentialArgs{
+//				AutoDiscoveryConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationArray{
+//					&cloudprovider.AzureCredentialAutoDiscoveryConfigurationArgs{
+//						ResourceTypeConfigurations: cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArray{
+//							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
+//								MetricConfiguration: []map[string]string{
+//									{
+//										"name": "TotalCoresQuotaUsed",
+//									},
+//								},
+//								ResourceTypeName: pulumi.String("Microsoft.App/containerApps"),
+//							},
+//							&cloudprovider.AzureCredentialAutoDiscoveryConfigurationResourceTypeConfigurationArgs{
+//								MetricConfiguration: []map[string]interface{}{
+//									map[string]interface{}{
+//										"name": "Availability",
+//										"dimensions": []string{
+//											"GeoType",
+//											"ApiName",
+//										},
+//										"aggregations": []string{
+//											"Average",
+//										},
+//									},
+//								},
+//								ResourceTypeName: pulumi.String("Microsoft.Storage/storageAccounts/tableServices"),
+//							},
+//						},
+//						SubscriptionId: pulumi.String("my-subscription_id"),
+//					},
+//				},
+//				ResourceDiscoveryTagFilters: cloudprovider.AzureCredentialResourceDiscoveryTagFilterArray{
+//					&cloudprovider.AzureCredentialResourceDiscoveryTagFilterArgs{
+//						Key:   pulumi.String("key-1"),
+//						Value: pulumi.String("value-1"),
+//					},
+//					&cloudprovider.AzureCredentialResourceDiscoveryTagFilterArgs{
+//						Key:   pulumi.String("key-2"),
+//						Value: pulumi.String("value-2"),
+//					},
+//				},
+//				StackId:      pulumi.String("1"),
+//				Name:         pulumi.String("test-name"),
+//				ClientId:     pulumi.String("my-client-id"),
+//				ClientSecret: pulumi.String("my-client-secret"),
+//				TenantId:     pulumi.String("my-tenant-id"),
+//				ResourceTagsToAddToMetrics: pulumi.StringArray{
+//					pulumi.String("tag1"),
+//					pulumi.String("tag2"),
+//				},
+//				StaticLabels: pulumi.StringMap{
+//					"label1": pulumi.String("value1"),
+//					"label2": pulumi.String("value2"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_cloud_provider_azure_credential.name "{{ stack_id }}:{{ resource_id }}"
+// ```
 type AzureCredential struct {
 	pulumi.CustomResourceState
 

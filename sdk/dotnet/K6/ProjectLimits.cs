@@ -10,6 +10,42 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.K6
 {
+    /// <summary>
+    /// Manages limits for a k6 project.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var testProjectLimits = new Grafana.K6.Project("test_project_limits", new()
+    ///     {
+    ///         Name = "Terraform Project Test Limits",
+    ///     });
+    /// 
+    ///     var testLimits = new Grafana.K6.ProjectLimits("test_limits", new()
+    ///     {
+    ///         ProjectId = testProjectLimits.Id,
+    ///         VuhMaxPerMonth = 1000,
+    ///         VuMaxPerTest = 100,
+    ///         VuBrowserMaxPerTest = 10,
+    ///         DurationMaxPerTest = 3600,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_k6_project_limits.name "{{ project_id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:k6/projectLimits:ProjectLimits")]
     public partial class ProjectLimits : global::Pulumi.CustomResource
     {

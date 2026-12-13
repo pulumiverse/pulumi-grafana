@@ -61,51 +61,81 @@ class GetProbeResult:
     @_builtins.property
     @pulumi.getter(name="disableBrowserChecks")
     def disable_browser_checks(self) -> _builtins.bool:
+        """
+        Disables browser checks for this probe.
+        """
         return pulumi.get(self, "disable_browser_checks")
 
     @_builtins.property
     @pulumi.getter(name="disableScriptedChecks")
     def disable_scripted_checks(self) -> _builtins.bool:
+        """
+        Disables scripted checks for this probe.
+        """
         return pulumi.get(self, "disable_scripted_checks")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of the probe.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def labels(self) -> Mapping[str, _builtins.str]:
+        """
+        Custom labels to be included with collected metrics and logs.
+        """
         return pulumi.get(self, "labels")
 
     @_builtins.property
     @pulumi.getter
     def latitude(self) -> _builtins.float:
+        """
+        Latitude coordinates.
+        """
         return pulumi.get(self, "latitude")
 
     @_builtins.property
     @pulumi.getter
     def longitude(self) -> _builtins.float:
+        """
+        Longitude coordinates.
+        """
         return pulumi.get(self, "longitude")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the probe.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def public(self) -> _builtins.bool:
+        """
+        Public probes are run by Grafana Labs and can be used by all users. Only Grafana Labs managed public probes will be set to `true`.
+        """
         return pulumi.get(self, "public")
 
     @_builtins.property
     @pulumi.getter
     def region(self) -> _builtins.str:
+        """
+        Region of the probe.
+        """
         return pulumi.get(self, "region")
 
     @_builtins.property
     @pulumi.getter(name="tenantId")
     def tenant_id(self) -> _builtins.int:
+        """
+        The tenant ID of the probe.
+        """
         return pulumi.get(self, "tenant_id")
 
 
@@ -130,7 +160,19 @@ class AwaitableGetProbeResult(GetProbeResult):
 def get_probe(name: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProbeResult:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving a single probe by name.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    ohio = grafana.syntheticmonitoring.get_probe(name="Ohio")
+    ```
+
+
+    :param _builtins.str name: Name of the probe.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -151,7 +193,19 @@ def get_probe(name: Optional[_builtins.str] = None,
 def get_probe_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProbeResult]:
     """
-    Use this data source to access information about an existing resource.
+    Data source for retrieving a single probe by name.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+
+    ohio = grafana.syntheticmonitoring.get_probe(name="Ohio")
+    ```
+
+
+    :param _builtins.str name: Name of the probe.
     """
     __args__ = dict()
     __args__['name'] = name

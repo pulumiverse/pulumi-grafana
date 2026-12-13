@@ -56,41 +56,65 @@ class GetLoadTestResult:
     @pulumi.getter(name="baselineTestRunId")
     @_utilities.deprecated("""This attribute is deprecated and will be removed in a future release.""")
     def baseline_test_run_id(self) -> _builtins.str:
+        """
+        Identifier of a baseline test run used for results comparison.
+        """
         return pulumi.get(self, "baseline_test_run_id")
 
     @_builtins.property
     @pulumi.getter
     def created(self) -> _builtins.str:
+        """
+        The date when the load test was created.
+        """
         return pulumi.get(self, "created")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        Numeric identifier of the load test.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="k6Version")
     def k6_version(self) -> _builtins.str:
+        """
+        Identifier of the k6 version used to run the test.
+        """
         return pulumi.get(self, "k6_version")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Human-friendly identifier of the load test.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.str:
+        """
+        The identifier of the project this load test belongs to.
+        """
         return pulumi.get(self, "project_id")
 
     @_builtins.property
     @pulumi.getter
     def script(self) -> _builtins.str:
+        """
+        The k6 test script content.
+        """
         return pulumi.get(self, "script")
 
     @_builtins.property
     @pulumi.getter
     def updated(self) -> _builtins.str:
+        """
+        The date when the load test was last updated.
+        """
         return pulumi.get(self, "updated")
 
 
@@ -113,7 +137,28 @@ class AwaitableGetLoadTestResult(GetLoadTestResult):
 def get_load_test(id: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLoadTestResult:
     """
-    Use this data source to access information about an existing resource.
+    Retrieves a k6 load test.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
+    test_load_test = grafana.k6.LoadTest("test_load_test",
+        project_id=load_test_project.id,
+        name="Terraform Test Load Test",
+        script=\"\"\"export default function() {
+      console.log('Hello from k6!');
+    }
+    \"\"\")
+    from_id = grafana.k6.get_load_test_output(id=test_load_test.id)
+    ```
+
+
+    :param _builtins.str id: Numeric identifier of the load test.
     """
     __args__ = dict()
     __args__['id'] = id
@@ -132,7 +177,28 @@ def get_load_test(id: Optional[_builtins.str] = None,
 def get_load_test_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadTestResult]:
     """
-    Use this data source to access information about an existing resource.
+    Retrieves a k6 load test.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    load_test_project = grafana.k6.Project("load_test_project", name="Terraform Load Test Project")
+    test_load_test = grafana.k6.LoadTest("test_load_test",
+        project_id=load_test_project.id,
+        name="Terraform Test Load Test",
+        script=\"\"\"export default function() {
+      console.log('Hello from k6!');
+    }
+    \"\"\")
+    from_id = grafana.k6.get_load_test_output(id=test_load_test.id)
+    ```
+
+
+    :param _builtins.str id: Numeric identifier of the load test.
     """
     __args__ = dict()
     __args__['id'] = id

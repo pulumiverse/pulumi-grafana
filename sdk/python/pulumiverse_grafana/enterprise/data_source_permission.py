@@ -175,7 +175,65 @@ class DataSourcePermission(pulumi.CustomResource):
                  permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DataSourcePermissionPermissionArgs', 'DataSourcePermissionPermissionArgsDict', 'outputs.DataSourcePermissionPermission']]]]] = None,
                  __props__=None):
         """
-        Create a DataSourcePermission resource with the given unique name, props, and options.
+        Manages the entire set of permissions for a datasource. Permissions that aren't specified when applying this resource will be removed.
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_permissions/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        foo = grafana.oss.DataSource("foo",
+            type="cloudwatch",
+            name="cw-example",
+            json_data_encoded=json.dumps({
+                "defaultRegion": "us-east-1",
+                "authType": "keys",
+            }),
+            secure_json_data_encoded=json.dumps({
+                "accessKey": "123",
+                "secretKey": "456",
+            }))
+        user = grafana.oss.User("user",
+            name="test-ds-permissions",
+            email="test-ds-permissions@example.com",
+            login="test-ds-permissions",
+            password="hunter2")
+        sa = grafana.oss.ServiceAccount("sa",
+            name="test-ds-permissions",
+            role="Viewer")
+        foo_permissions = grafana.enterprise.DataSourcePermission("fooPermissions",
+            permissions=[
+                {
+                    "team_id": team.id,
+                    "permission": "Edit",
+                },
+                {
+                    "user_id": user.id,
+                    "permission": "Edit",
+                },
+                {
+                    "built_in_role": "Viewer",
+                    "permission": "Query",
+                },
+                {
+                    "user_id": sa.id,
+                    "permission": "Query",
+                },
+            ],
+            datasource_uid=foo.uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_permission.name "{{ datasourceID }}"
+        terraform import grafana_data_source_permission.name "{{ orgID }}:{{ datasourceID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -191,7 +249,65 @@ class DataSourcePermission(pulumi.CustomResource):
                  args: DataSourcePermissionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DataSourcePermission resource with the given unique name, props, and options.
+        Manages the entire set of permissions for a datasource. Permissions that aren't specified when applying this resource will be removed.
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_permissions/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        foo = grafana.oss.DataSource("foo",
+            type="cloudwatch",
+            name="cw-example",
+            json_data_encoded=json.dumps({
+                "defaultRegion": "us-east-1",
+                "authType": "keys",
+            }),
+            secure_json_data_encoded=json.dumps({
+                "accessKey": "123",
+                "secretKey": "456",
+            }))
+        user = grafana.oss.User("user",
+            name="test-ds-permissions",
+            email="test-ds-permissions@example.com",
+            login="test-ds-permissions",
+            password="hunter2")
+        sa = grafana.oss.ServiceAccount("sa",
+            name="test-ds-permissions",
+            role="Viewer")
+        foo_permissions = grafana.enterprise.DataSourcePermission("fooPermissions",
+            permissions=[
+                {
+                    "team_id": team.id,
+                    "permission": "Edit",
+                },
+                {
+                    "user_id": user.id,
+                    "permission": "Edit",
+                },
+                {
+                    "built_in_role": "Viewer",
+                    "permission": "Query",
+                },
+                {
+                    "user_id": sa.id,
+                    "permission": "Query",
+                },
+            ],
+            datasource_uid=foo.uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_permission.name "{{ datasourceID }}"
+        terraform import grafana_data_source_permission.name "{{ orgID }}:{{ datasourceID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DataSourcePermissionArgs args: The arguments to use to populate this resource's properties.
@@ -227,8 +343,6 @@ class DataSourcePermission(pulumi.CustomResource):
             __props__.__dict__["datasource_uid"] = datasource_uid
             __props__.__dict__["org_id"] = org_id
             __props__.__dict__["permissions"] = permissions
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/dataSourcePermission:DataSourcePermission")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(DataSourcePermission, __self__).__init__(
             'grafana:enterprise/dataSourcePermission:DataSourcePermission',
             resource_name,

@@ -10,6 +10,74 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assistant
 {
+    /// <summary>
+    /// Manages a Grafana Assistant quickstart prompt shown to users.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Grafana.Assistant.Quickstart("example", new()
+    ///     {
+    ///         Scope = "tenant",
+    ///         Title = "SLO health",
+    ///         Prompt = "How healthy are my SLOs right now?",
+    ///     });
+    /// 
+    ///     // A quickstart with a context item pre-attached. `context_items` is a
+    ///     // JSON-encoded array of Assistant `ChatContextItem` objects. The example below
+    ///     // attaches a Prometheus function so the Assistant starts the conversation
+    ///     // with that function already in context.
+    ///     //
+    ///     // This is an advanced, internal-format field. The most reliable way to obtain a
+    ///     // valid value is to create the quickstart with the desired context through the
+    ///     // Assistant UI and copy the resulting `contextItems` JSON into `jsonencode(...)`.
+    ///     var withContext = new Grafana.Assistant.Quickstart("with_context", new()
+    ///     {
+    ///         Scope = "tenant",
+    ///         Title = "Investigate Prometheus alerts",
+    ///         Prompt = "Which alerts are firing right now and why?",
+    ///         ContextItems = JsonSerializer.Serialize(new[]
+    ///         {
+    ///             new Dictionary&lt;string, object?&gt;
+    ///             {
+    ///                 ["node"] = new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["id"] = "prometheus-uid",
+    ///                     ["name"] = "Prometheus",
+    ///                     ["icon"] = "database",
+    ///                     ["data"] = new Dictionary&lt;string, object?&gt;
+    ///                     {
+    ///                         ["type"] = "datasource",
+    ///                         ["data"] = new Dictionary&lt;string, object?&gt;
+    ///                         {
+    ///                             ["name"] = "Prometheus",
+    ///                             ["uid"] = "prometheus-uid",
+    ///                             ["type"] = "prometheus",
+    ///                             ["text"] = "Prometheus",
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_assistant_quickstart.name "{{ id }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assistant/quickstart:Quickstart")]
     public partial class Quickstart : global::Pulumi.CustomResource
     {

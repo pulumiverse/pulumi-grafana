@@ -12,6 +12,115 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// Manages a Grafana Assistant Automation: a saved Assistant prompt that runs on
+// demand or on a cron schedule. Each run creates its own Assistant conversation.
+//
+// Automations are a Grafana Cloud-only feature and require the Grafana Assistant app.
+//
+// executionMode selects the identity used for runs. The default user mode uses the creator's
+// Grafana permissions. serviceAccount mode requires tenant scope and organization Admin
+// permission to configure. Authenticating Terraform with a service-account token does not
+// automatically select serviceAccount execution. Runtime memory and run history remain backend-owned.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := assistant.NewAutomation(ctx, "daily_incident_report", &assistant.AutomationArgs{
+//				Notifications: &assistant.AutomationNotificationsArgs{
+//					Slack: &assistant.AutomationNotificationsSlackArgs{
+//						Target: &assistant.AutomationNotificationsSlackTargetArgs{
+//							Type:      pulumi.String("channel"),
+//							ChannelId: pulumi.String("C0123456789"),
+//						},
+//						Enabled: pulumi.Bool(true),
+//						NotifyOns: pulumi.StringArray{
+//							pulumi.String("completed"),
+//							pulumi.String("failed"),
+//						},
+//					},
+//				},
+//				Name:        pulumi.String("Daily ecommerce incident report"),
+//				Description: pulumi.String("Every morning, summarize the alerts that fired for the ecommerce app."),
+//				Prompt: pulumi.String(`Produce a daily report on the incidents for the main alerts that fired in
+//
+// the last 24 hours for the ecommerce app in the ecommerce-prod namespace.
+//
+// For each alert: how long it fired, which services were affected, and
+// whether it correlates with a deploy. Close with the single most important
+// thing to look at today.
+// `),
+//
+//				Scope:         pulumi.String("tenant"),
+//				Enabled:       pulumi.Bool(true),
+//				ExecutionMode: pulumi.String("user"),
+//				Labels: pulumi.StringMap{
+//					"application": pulumi.String("ecommerce"),
+//					"managed_by":  pulumi.String("terraform"),
+//				},
+//				ScheduleCron:     pulumi.String("0 9 * * *"),
+//				ScheduleTimezone: pulumi.String("Europe/Paris"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"watcherId": "52fcc709-4ab5-45c8-8f79-a1c1d6abef17",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			// Event-only automation. Replace the watcher UUID with an existing Watcher.
+//			// The backend must enable Watcher-to-Automation triggers. No events run while disabled.
+//			_, err = assistant.NewAutomation(ctx, "on_critical_finding", &assistant.AutomationArgs{
+//				Name:          pulumi.String("Investigate critical Watcher findings"),
+//				Prompt:        pulumi.String("Investigate the critical finding supplied by the Watcher event."),
+//				Scope:         pulumi.String("tenant"),
+//				ExecutionMode: pulumi.String("service_account"),
+//				Enabled:       pulumi.Bool(false),
+//				Triggers: assistant.AutomationTriggersMap{
+//					"c971a626-703b-4472-8eb0-e92aaf705af9": &assistant.AutomationTriggersArgs{
+//						Type:   pulumi.String("watcher_finding"),
+//						Config: pulumi.String(json0),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// A manual-only automation needs neither schedule nor timezone.
+//			_, err = assistant.NewAutomation(ctx, "manual_report", &assistant.AutomationArgs{
+//				Name:    pulumi.String("On-demand incident report"),
+//				Prompt:  pulumi.String("Summarize the incidents from the past 24 hours."),
+//				Enabled: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_assistant_automation.name "{{ id }}"
+// ```
 type Automation struct {
 	pulumi.CustomResourceState
 
@@ -21,7 +130,7 @@ type Automation struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Whether the automation runs on its schedule. Disabled automations can still be run manually.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+	// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 	ExecutionMode pulumi.StringOutput `pulumi:"executionMode"`
 	// Operator labels. Omit or use an empty map to remove managed labels.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
@@ -84,7 +193,7 @@ type automationState struct {
 	Description *string `pulumi:"description"`
 	// Whether the automation runs on its schedule. Disabled automations can still be run manually.
 	Enabled *bool `pulumi:"enabled"`
-	// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+	// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 	ExecutionMode *string `pulumi:"executionMode"`
 	// Operator labels. Omit or use an empty map to remove managed labels.
 	Labels map[string]string `pulumi:"labels"`
@@ -115,7 +224,7 @@ type AutomationState struct {
 	Description pulumi.StringPtrInput
 	// Whether the automation runs on its schedule. Disabled automations can still be run manually.
 	Enabled pulumi.BoolPtrInput
-	// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+	// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 	ExecutionMode pulumi.StringPtrInput
 	// Operator labels. Omit or use an empty map to remove managed labels.
 	Labels pulumi.StringMapInput
@@ -156,7 +265,7 @@ type automationArgs struct {
 	Description *string `pulumi:"description"`
 	// Whether the automation runs on its schedule. Disabled automations can still be run manually.
 	Enabled *bool `pulumi:"enabled"`
-	// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+	// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 	ExecutionMode *string `pulumi:"executionMode"`
 	// Operator labels. Omit or use an empty map to remove managed labels.
 	Labels map[string]string `pulumi:"labels"`
@@ -186,7 +295,7 @@ type AutomationArgs struct {
 	Description pulumi.StringPtrInput
 	// Whether the automation runs on its schedule. Disabled automations can still be run manually.
 	Enabled pulumi.BoolPtrInput
-	// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+	// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 	ExecutionMode pulumi.StringPtrInput
 	// Operator labels. Omit or use an empty map to remove managed labels.
 	Labels pulumi.StringMapInput
@@ -310,7 +419,7 @@ func (o AutomationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Automation) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Run identity: user (default) or service_account. serviceAccount requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
+// Run identity: user (default) or service*account. service*account requires scope = tenant and Grafana organization Admin permission, including updates to an existing service-account automation.
 func (o AutomationOutput) ExecutionMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Automation) pulumi.StringOutput { return v.ExecutionMode }).(pulumi.StringOutput)
 }

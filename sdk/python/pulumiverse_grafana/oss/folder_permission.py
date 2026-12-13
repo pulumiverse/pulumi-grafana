@@ -142,7 +142,47 @@ class FolderPermission(pulumi.CustomResource):
                  permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FolderPermissionPermissionArgs', 'FolderPermissionPermissionArgsDict', 'outputs.FolderPermissionPermission']]]]] = None,
                  __props__=None):
         """
-        Create a FolderPermission resource with the given unique name, props, and options.
+        Manages the entire set of permissions for a folder. Permissions that aren't specified when applying this resource will be removed.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        user = grafana.oss.User("user",
+            email="user.name@example.com",
+            login="user.name",
+            password="my-password")
+        collection = grafana.oss.Folder("collection", title="Folder Title")
+        collection_permission = grafana.oss.FolderPermission("collectionPermission",
+            permissions=[
+                {
+                    "role": "Editor",
+                    "permission": "Edit",
+                },
+                {
+                    "team_id": team.id,
+                    "permission": "View",
+                },
+                {
+                    "user_id": user.id,
+                    "permission": "Admin",
+                },
+            ],
+            folder_uid=collection.uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_folder_permission.name "{{ folderUID }}"
+        terraform import grafana_folder_permission.name "{{ orgID }}:{{ folderUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -157,7 +197,47 @@ class FolderPermission(pulumi.CustomResource):
                  args: FolderPermissionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a FolderPermission resource with the given unique name, props, and options.
+        Manages the entire set of permissions for a folder. Permissions that aren't specified when applying this resource will be removed.
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/folder_permissions/)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        user = grafana.oss.User("user",
+            email="user.name@example.com",
+            login="user.name",
+            password="my-password")
+        collection = grafana.oss.Folder("collection", title="Folder Title")
+        collection_permission = grafana.oss.FolderPermission("collectionPermission",
+            permissions=[
+                {
+                    "role": "Editor",
+                    "permission": "Edit",
+                },
+                {
+                    "team_id": team.id,
+                    "permission": "View",
+                },
+                {
+                    "user_id": user.id,
+                    "permission": "Admin",
+                },
+            ],
+            folder_uid=collection.uid)
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_folder_permission.name "{{ folderUID }}"
+        terraform import grafana_folder_permission.name "{{ orgID }}:{{ folderUID }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param FolderPermissionArgs args: The arguments to use to populate this resource's properties.
@@ -191,8 +271,6 @@ class FolderPermission(pulumi.CustomResource):
             __props__.__dict__["folder_uid"] = folder_uid
             __props__.__dict__["org_id"] = org_id
             __props__.__dict__["permissions"] = permissions
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:index/folderPermission:FolderPermission")])
-        opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(FolderPermission, __self__).__init__(
             'grafana:oss/folderPermission:FolderPermission',
             resource_name,

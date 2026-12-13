@@ -4,6 +4,32 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Equivalent to the the `teamSync` attribute of the `grafana.oss.Team` resource. Use one or the other to configure a team's external groups syncing config.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const myTeam = new grafana.oss.Team("my_team", {name: "My Team"});
+ * const test_team_group = new grafana.enterprise.TeamExternalGroup("test-team-group", {
+ *     teamId: myTeam.id,
+ *     groups: [
+ *         "test-group-1",
+ *         "test-group-2",
+ *     ],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_team_external_group.name "{{ teamID }}"
+ * terraform import grafana_team_external_group.name "{{ orgID }}:{{ teamID }}"
+ * ```
+ */
 export class TeamExternalGroup extends pulumi.CustomResource {
     /**
      * Get an existing TeamExternalGroup resource's state with the given name, ID, and optional extra
@@ -79,8 +105,6 @@ export class TeamExternalGroup extends pulumi.CustomResource {
             resourceInputs["teamId"] = args?.teamId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/teamExternalGroup:TeamExternalGroup" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(TeamExternalGroup.__pulumiType, name, resourceInputs, opts);
     }
 }

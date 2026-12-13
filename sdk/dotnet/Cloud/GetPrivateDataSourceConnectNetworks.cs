@@ -12,12 +12,42 @@ namespace Pulumiverse.Grafana.Cloud
 {
     public static class GetPrivateDataSourceConnectNetworks
     {
+        /// <summary>
+        /// Fetches Private Data source Connect networks from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Task<GetPrivateDataSourceConnectNetworksResult> InvokeAsync(GetPrivateDataSourceConnectNetworksArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPrivateDataSourceConnectNetworksResult>("grafana:cloud/getPrivateDataSourceConnectNetworks:getPrivateDataSourceConnectNetworks", args ?? new GetPrivateDataSourceConnectNetworksArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches Private Data source Connect networks from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Output<GetPrivateDataSourceConnectNetworksResult> Invoke(GetPrivateDataSourceConnectNetworksInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetPrivateDataSourceConnectNetworksResult>("grafana:cloud/getPrivateDataSourceConnectNetworks:getPrivateDataSourceConnectNetworks", args ?? new GetPrivateDataSourceConnectNetworksInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Fetches Private Data source Connect networks from Grafana Cloud.
+        /// 
+        /// * [Official documentation](https://grafana.com/docs/grafana-cloud/security-and-account-management/authentication-and-permissions/access-policies/)
+        /// * [API documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#list-access-policies)
+        /// 
+        /// Required access policy scopes:
+        /// 
+        /// * accesspolicies:read
+        /// </summary>
         public static Output<GetPrivateDataSourceConnectNetworksResult> Invoke(GetPrivateDataSourceConnectNetworksInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetPrivateDataSourceConnectNetworksResult>("grafana:cloud/getPrivateDataSourceConnectNetworks:getPrivateDataSourceConnectNetworks", args ?? new GetPrivateDataSourceConnectNetworksInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +55,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetPrivateDataSourceConnectNetworksArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("nameFilter")]
         public string? NameFilter { get; set; }
 
+        /// <summary>
+        /// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("regionFilter")]
         public string? RegionFilter { get; set; }
 
@@ -39,9 +75,15 @@ namespace Pulumiverse.Grafana.Cloud
 
     public sealed class GetPrivateDataSourceConnectNetworksInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("nameFilter")]
         public Input<string>? NameFilter { get; set; }
 
+        /// <summary>
+        /// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         [Input("regionFilter")]
         public Input<string>? RegionFilter { get; set; }
 
@@ -55,9 +97,18 @@ namespace Pulumiverse.Grafana.Cloud
     [OutputType]
     public sealed class GetPrivateDataSourceConnectNetworksResult
     {
+        /// <summary>
+        /// The ID of this datasource. This is an internal identifier used by the provider to track this datasource.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// If set, only private data source connect networks with the specified name will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         public readonly string? NameFilter;
         public readonly ImmutableArray<Outputs.GetPrivateDataSourceConnectNetworksPrivateDataSourceConnectNetworkResult> PrivateDataSourceConnectNetworks;
+        /// <summary>
+        /// If set, only private data source connect networks in the specified region will be returned. This is faster than filtering in Terraform.
+        /// </summary>
         public readonly string? RegionFilter;
 
         [OutputConstructor]

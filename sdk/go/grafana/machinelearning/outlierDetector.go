@@ -12,6 +12,102 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// An outlier detector monitors the results of a query and reports when its values are outside normal bands.
+//
+// The normal band is configured by choice of algorithm, its sensitivity and other configuration.
+//
+// Visit https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/ for more details.
+//
+// ## Example Usage
+//
+// ### DBSCAN Outlier Detector
+//
+// This outlier detector uses the DBSCAN algorithm to detect outliers.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := machinelearning.NewOutlierDetector(ctx, "my_dbscan_outlier_detector", &machinelearning.OutlierDetectorArgs{
+//				Algorithm: &machinelearning.OutlierDetectorAlgorithmArgs{
+//					Config: &machinelearning.OutlierDetectorAlgorithmConfigArgs{
+//						Epsilon: pulumi.Float64(1),
+//					},
+//					Name:        pulumi.String("dbscan"),
+//					Sensitivity: pulumi.Float64(0.5),
+//				},
+//				Name:           pulumi.String("My DBSCAN outlier detector"),
+//				Description:    pulumi.String("My DBSCAN Outlier Detector"),
+//				Metric:         pulumi.String("tf_test_dbscan_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  pulumi.String("AbCd12345"),
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//				Interval: pulumi.Int(300),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### MAD Outlier Detector
+//
+// This outlier detector uses the Median Absolute Deviation (MAD) algorithm to detect outliers.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := machinelearning.NewOutlierDetector(ctx, "my_mad_outlier_detector", &machinelearning.OutlierDetectorArgs{
+//				Algorithm: &machinelearning.OutlierDetectorAlgorithmArgs{
+//					Name:        pulumi.String("mad"),
+//					Sensitivity: pulumi.Float64(0.7),
+//				},
+//				Name:           pulumi.String("My MAD outlier detector"),
+//				Description:    pulumi.String("My MAD Outlier Detector"),
+//				Metric:         pulumi.String("tf_test_mad_job"),
+//				DatasourceType: pulumi.String("prometheus"),
+//				DatasourceUid:  pulumi.String("AbCd12345"),
+//				QueryParams: pulumi.StringMap{
+//					"expr": pulumi.String("grafanacloud_grafana_instance_active_user_count"),
+//				},
+//				Interval: pulumi.Int(300),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_machine_learning_outlier_detector.name "{{ id }}"
+// ```
 type OutlierDetector struct {
 	pulumi.CustomResourceState
 

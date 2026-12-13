@@ -12,6 +12,48 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/#stacks/)
+//
+// Required access policy scopes:
+//
+// * stacks:read
+// * stacks:write
+// * stacks:delete
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cloud.NewStack(ctx, "test", &cloud.StackArgs{
+//				Name:        pulumi.String("gcloudstacktest"),
+//				Slug:        pulumi.String("gcloudstacktest"),
+//				RegionSlug:  pulumi.String("eu"),
+//				Description: pulumi.String("Test Grafana Cloud Stack"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_cloud_stack.name "{{ stackSlugOrID }}"
+// ```
 type Stack struct {
 	pulumi.CustomResourceState
 
@@ -35,7 +77,7 @@ type Stack struct {
 	ClusterSlug pulumi.StringOutput `pulumi:"clusterSlug"`
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl pulumi.StringOutput `pulumi:"connectionsApiUrl"`
-	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection pulumi.BoolPtrOutput `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -91,7 +133,7 @@ type Stack struct {
 	GraphiteUserId                             pulumi.IntOutput    `pulumi:"graphiteUserId"`
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl pulumi.StringOutput `pulumi:"influxUrl"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapOutput `pulumi:"labels"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl pulumi.StringOutput `pulumi:"logsAllowlistUrl"`
@@ -254,9 +296,9 @@ type Stack struct {
 	TracesUserId pulumi.IntOutput    `pulumi:"tracesUserId"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringOutput `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 	WaitForReadiness pulumi.BoolPtrOutput `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled).
+	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 	WaitForReadinessTimeout pulumi.StringPtrOutput `pulumi:"waitForReadinessTimeout"`
 }
 
@@ -313,7 +355,7 @@ type stackState struct {
 	ClusterSlug *string `pulumi:"clusterSlug"`
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl *string `pulumi:"connectionsApiUrl"`
-	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description *string `pulumi:"description"`
@@ -369,7 +411,7 @@ type stackState struct {
 	GraphiteUserId                             *int    `pulumi:"graphiteUserId"`
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl *string `pulumi:"influxUrl"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 	Labels map[string]string `pulumi:"labels"`
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl *string `pulumi:"logsAllowlistUrl"`
@@ -532,9 +574,9 @@ type stackState struct {
 	TracesUserId *int    `pulumi:"tracesUserId"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url *string `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 	WaitForReadiness *bool `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled).
+	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 	WaitForReadinessTimeout *string `pulumi:"waitForReadinessTimeout"`
 }
 
@@ -559,7 +601,7 @@ type StackState struct {
 	ClusterSlug pulumi.StringPtrInput
 	// Base URL of the Connections API for this stack's cluster. This can be used with the `connectionsApiUrl` provider config option to manage Connections resources for this stack.
 	ConnectionsApiUrl pulumi.StringPtrInput
-	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of stack.
 	Description pulumi.StringPtrInput
@@ -615,7 +657,7 @@ type StackState struct {
 	GraphiteUserId                             pulumi.IntPtrInput
 	// Base URL of the InfluxDB instance configured for this stack. The username is the same as the metrics' (`prometheusUserId` attribute of this resource). See https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/ for docs on how to use this.
 	InfluxUrl pulumi.StringPtrInput
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapInput
 	// Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.
 	LogsAllowlistUrl pulumi.StringPtrInput
@@ -778,9 +820,9 @@ type StackState struct {
 	TracesUserId pulumi.IntPtrInput
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringPtrInput
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 	WaitForReadiness pulumi.BoolPtrInput
-	// How long to wait for readiness (if enabled).
+	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 	WaitForReadinessTimeout pulumi.StringPtrInput
 }
 
@@ -795,11 +837,11 @@ func StackExists(ctx *pulumi.Context,
 }
 
 type stackArgs struct {
-	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// Description of stack.
 	Description *string `pulumi:"description"`
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 	Labels map[string]string `pulumi:"labels"`
 	// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
 	Name *string `pulumi:"name"`
@@ -809,19 +851,19 @@ type stackArgs struct {
 	Slug string `pulumi:"slug"`
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url *string `pulumi:"url"`
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 	WaitForReadiness *bool `pulumi:"waitForReadiness"`
-	// How long to wait for readiness (if enabled).
+	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 	WaitForReadinessTimeout *string `pulumi:"waitForReadinessTimeout"`
 }
 
 // The set of arguments for constructing a Stack resource.
 type StackArgs struct {
-	// Whether to enable delete protection for the stack, preventing accidental deletion.
+	// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 	DeleteProtection pulumi.BoolPtrInput
 	// Description of stack.
 	Description pulumi.StringPtrInput
-	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+	// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 	Labels pulumi.StringMapInput
 	// Name of stack. Conventionally matches the url of the instance (e.g. `<stack_slug>.grafana.net`).
 	Name pulumi.StringPtrInput
@@ -831,9 +873,9 @@ type StackArgs struct {
 	Slug pulumi.StringInput
 	// Custom URL for the Grafana instance. Must have a CNAME setup to point to `.grafana.net` before creating the stack
 	Url pulumi.StringPtrInput
-	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+	// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 	WaitForReadiness pulumi.BoolPtrInput
-	// How long to wait for readiness (if enabled).
+	// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 	WaitForReadinessTimeout pulumi.StringPtrInput
 }
 
@@ -974,7 +1016,7 @@ func (o StackOutput) ConnectionsApiUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.ConnectionsApiUrl }).(pulumi.StringOutput)
 }
 
-// Whether to enable delete protection for the stack, preventing accidental deletion.
+// Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.
 func (o StackOutput) DeleteProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.BoolPtrOutput { return v.DeleteProtection }).(pulumi.BoolPtrOutput)
 }
@@ -1124,7 +1166,7 @@ func (o StackOutput) InfluxUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.InfluxUrl }).(pulumi.StringOutput)
 }
 
-// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\\-._]+$" and stacks cannot have more than 10 labels.
+// A map of labels to assign to the stack. Label keys and values must match the following regexp: "^[a-zA-Z0-9/\-._]+$" and stacks cannot have more than 10 labels.
 func (o StackOutput) Labels() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringMapOutput { return v.Labels }).(pulumi.StringMapOutput)
 }
@@ -1548,12 +1590,12 @@ func (o StackOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringOutput { return v.Url }).(pulumi.StringOutput)
 }
 
-// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance).
+// Whether to wait for readiness of the stack after creating it. The check is a HEAD request to the stack URL (Grafana instance). Defaults to `true`.
 func (o StackOutput) WaitForReadiness() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.BoolPtrOutput { return v.WaitForReadiness }).(pulumi.BoolPtrOutput)
 }
 
-// How long to wait for readiness (if enabled).
+// How long to wait for readiness (if enabled). Defaults to `10m0s`.
 func (o StackOutput) WaitForReadinessTimeout() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Stack) pulumi.StringPtrOutput { return v.WaitForReadinessTimeout }).(pulumi.StringPtrOutput)
 }

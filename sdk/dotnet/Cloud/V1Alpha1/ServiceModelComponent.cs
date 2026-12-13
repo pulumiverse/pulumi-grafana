@@ -10,6 +10,110 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud.V1Alpha1
 {
+    /// <summary>
+    /// Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
+    /// 
+    /// Services are catalog components of type `Service` (the default for `spec.type`). Service Center currently
+    /// displays components of type `Service`; components of other types are stored but not shown.
+    /// 
+    /// **Availability**: Grafana Cloud. The API is **v1alpha1** and may evolve; the attributes exposed here are stable.
+    /// 
+    /// **Naming**: `metadata.uid` is the object name, e.g. `checkout-service`. It can only contain lowercase
+    /// letters, numbers and dashes, must start and end with a letter or number, and must be 2 to 63 characters long.
+    /// Changing `metadata.uid` replaces the resource (destroy and create). The uid is also the service identifier:
+    /// dashboards, alerts, SLOs and other resources are matched to the service when they carry a `ServiceName` label
+    /// or tag equal to it; the `Identifiers` block can add further values to match.
+    /// 
+    /// **Backstage catalog sync**: services [imported from Backstage](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/)
+    /// must be managed there, not in Terraform; otherwise the two will repeatedly overwrite each other.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // A minimal service.
+    ///     var payments = new Grafana.Cloud.V1Alpha1.ServiceModelComponent("payments", new()
+    ///     {
+    ///         Metadata = new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentMetadataArgs
+    ///         {
+    ///             Uid = "payments-api",
+    ///         },
+    ///         Spec = new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecArgs
+    ///         {
+    ///             Title = "Payments API",
+    ///         },
+    ///     });
+    /// 
+    ///     var checkout = new Grafana.Oss.Team("checkout", new()
+    ///     {
+    ///         Name = "Checkout Team",
+    ///     });
+    /// 
+    ///     // A service with ownership, dependencies and links.
+    ///     var checkoutServiceModelComponent = new Grafana.Cloud.V1Alpha1.ServiceModelComponent("checkout", new()
+    ///     {
+    ///         Metadata = new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentMetadataArgs
+    ///         {
+    ///             Uid = "checkout-service",
+    ///         },
+    ///         Spec = new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecArgs
+    ///         {
+    ///             OwnerRef = new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecOwnerRefArgs
+    ///             {
+    ///                 Name = checkout.TeamUid,
+    ///             },
+    ///             DependsOnRefs = new[]
+    ///             {
+    ///                 new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecDependsOnRefArgs
+    ///                 {
+    ///                     Name = payments.Metadata.Apply(metadata =&gt; metadata?.Uid),
+    ///                 },
+    ///             },
+    ///             Identifiers = new[]
+    ///             {
+    ///                 new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecIdentifierArgs
+    ///                 {
+    ///                     Key = "service_name",
+    ///                     Value = "Checkout_Service",
+    ///                 },
+    ///                 new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecIdentifierArgs
+    ///                 {
+    ///                     Key = "namespace",
+    ///                     Value = "checkout-prod",
+    ///                 },
+    ///             },
+    ///             Links = new[]
+    ///             {
+    ///                 new Grafana.Cloud.V1Alpha1.Inputs.ServiceModelComponentSpecLinkArgs
+    ///                 {
+    ///                     Url = "https://github.com/example/checkout",
+    ///                     Title = "Source code",
+    ///                     Type = "repository",
+    ///                 },
+    ///             },
+    ///             Title = "Checkout Service",
+    ///             Description = "Handles checkout and payment orchestration.",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// !/bin/bash
+    /// Import an existing Service Center component by its UID (the Kubernetes object name).
+    /// 
+    /// ```sh
+    /// $ pulumi import grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent checkout checkout-service
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/v1alpha1/serviceModelComponent:ServiceModelComponent")]
     public partial class ServiceModelComponent : global::Pulumi.CustomResource
     {

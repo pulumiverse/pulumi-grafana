@@ -10,29 +10,161 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Oss
 {
+    /// <summary>
+    /// * [Official documentation](https://grafana.com/docs/grafana/latest/datasources/)
+    /// * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/data_source/)
+    /// 
+    /// The required arguments for this resource vary depending on the type of data
+    /// source selected (via the 'type' argument).
+    /// 
+    /// This resource should generally not be used for Grafana Cloud provisioned data sources since the configuration in these
+    /// data sources is bound to work inside the Grafana Cloud platform only.  Use the grafana.cloud.Stack
+    /// resource fields instead.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var arbitrary_data = new Grafana.Oss.DataSource("arbitrary-data", new()
+    ///     {
+    ///         Type = "stackdriver",
+    ///         Name = "sd-arbitrary-data",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["tokenUri"] = "https://oauth2.googleapis.com/token",
+    ///             ["authenticationType"] = "jwt",
+    ///             ["defaultProject"] = "default-project",
+    ///             ["clientEmail"] = "client-email@default-project.iam.gserviceaccount.com",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["privateKey"] = @"-----BEGIN PRIVATE KEY-----
+    /// private-key
+    /// -----END PRIVATE KEY-----
+    /// ",
+    ///         }),
+    ///     });
+    /// 
+    ///     var influxdb = new Grafana.Oss.DataSource("influxdb", new()
+    ///     {
+    ///         Type = "influxdb",
+    ///         Name = "myapp-metrics",
+    ///         Url = "http://influxdb.example.net:8086/",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         DatabaseName = "dbname",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["authType"] = "default",
+    ///             ["basicAuthPassword"] = "mypassword",
+    ///         }),
+    ///     });
+    /// 
+    ///     var cloudwatch = new Grafana.Oss.DataSource("cloudwatch", new()
+    ///     {
+    ///         Type = "cloudwatch",
+    ///         Name = "cw-example",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["defaultRegion"] = "us-east-1",
+    ///             ["authType"] = "keys",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["accessKey"] = "123",
+    ///             ["secretKey"] = "456",
+    ///         }),
+    ///     });
+    /// 
+    ///     var cloudwatchAssumeARN = new Grafana.Oss.DataSource("cloudwatch_assumeARN", new()
+    ///     {
+    ///         Type = "cloudwatch",
+    ///         Name = "cw-assumeARN-example",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["defaultRegion"] = "us-east-1",
+    ///             ["authType"] = "grafana_assume_role",
+    ///             ["assumeRoleArn"] = "arn:aws:iam::123456789012:root",
+    ///         }),
+    ///     });
+    /// 
+    ///     var prometheus = new Grafana.Oss.DataSource("prometheus", new()
+    ///     {
+    ///         Type = "prometheus",
+    ///         Name = "mimir",
+    ///         Url = "https://my-instances.com",
+    ///         BasicAuthEnabled = true,
+    ///         BasicAuthUsername = "username",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["prometheusType"] = "Mimir",
+    ///             ["prometheusVersion"] = "2.4.0",
+    ///         }),
+    ///         SecureJsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["basicAuthPassword"] = "password",
+    ///         }),
+    ///     });
+    /// 
+    ///     // Amazon Managed Service for Prometheus (AMP) using the dedicated plugin.
+    ///     // Use the grafana-amazonprometheus-function type with assumeRoleArn.
+    ///     // Note: the core 'prometheus' type does not support IAM role assumption
+    ///     // ('assumeRoleArn' or 'sigV4AssumeRoleArn') — use this AMP plugin type instead.
+    ///     var amp = new Grafana.Oss.DataSource("amp", new()
+    ///     {
+    ///         Type = "grafana-amazonprometheus-datasource",
+    ///         Name = "amp",
+    ///         Url = "https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-example",
+    ///         JsonDataEncoded = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["httpMethod"] = "POST",
+    ///             ["authType"] = "default",
+    ///             ["defaultRegion"] = "us-east-1",
+    ///             ["assumeRoleArn"] = "arn:aws:iam::123456789012:role/my-grafana-role",
+    ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_data_source.name "{{ uid }}"
+    /// terraform import grafana_data_source.name "{{ orgID }}:{{ uid }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:oss/dataSource:DataSource")]
     public partial class DataSource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The method by which Grafana will access the data source: `Proxy` or `Direct`.
+        /// The method by which Grafana will access the data source: `Proxy` or `Direct`. Defaults to `Proxy`.
         /// </summary>
         [Output("accessMode")]
         public Output<string?> AccessMode { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable basic auth for the data source.
+        /// Whether to enable basic auth for the data source. Defaults to `False`.
         /// </summary>
         [Output("basicAuthEnabled")]
         public Output<bool?> BasicAuthEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Basic auth username.
+        /// Basic auth username. Defaults to ``.
         /// </summary>
         [Output("basicAuthUsername")]
         public Output<string?> BasicAuthUsername { get; private set; } = null!;
 
         /// <summary>
-        /// (Required by some data source types) The name of the database to use on the selected data source server.
+        /// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
         /// </summary>
         [Output("databaseName")]
         public Output<string?> DatabaseName { get; private set; } = null!;
@@ -44,7 +176,7 @@ namespace Pulumiverse.Grafana.Oss
         public Output<ImmutableDictionary<string, string>?> HttpHeaders { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to set the data source as default. This should only be `True` to a single data source.
+        /// Whether to set the data source as default. This should only be `True` to a single data source. Defaults to `False`.
         /// </summary>
         [Output("isDefault")]
         public Output<bool?> IsDefault { get; private set; } = null!;
@@ -68,7 +200,7 @@ namespace Pulumiverse.Grafana.Oss
         public Output<string?> OrgId { get; private set; } = null!;
 
         /// <summary>
-        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
+        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
         /// </summary>
         [Output("privateDataSourceConnectNetworkId")]
         public Output<string?> PrivateDataSourceConnectNetworkId { get; private set; } = null!;
@@ -92,13 +224,13 @@ namespace Pulumiverse.Grafana.Oss
         public Output<string> Uid { get; private set; } = null!;
 
         /// <summary>
-        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana.cloud.Stack resource in this case.
+        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
         /// </summary>
         [Output("url")]
         public Output<string?> Url { get; private set; } = null!;
 
         /// <summary>
-        /// (Required by some data source types) The username to use to authenticate to the data source.
+        /// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
         /// </summary>
         [Output("username")]
         public Output<string?> Username { get; private set; } = null!;
@@ -127,10 +259,6 @@ namespace Pulumiverse.Grafana.Oss
             {
                 Version = Utilities.Version,
                 PluginDownloadURL = "github://api.github.com/pulumiverse",
-                Aliases =
-                {
-                    new global::Pulumi.Alias { Type = "grafana:index/dataSource:DataSource" },
-                },
                 AdditionalSecretOutputs =
                 {
                     "httpHeaders",
@@ -160,25 +288,25 @@ namespace Pulumiverse.Grafana.Oss
     public sealed class DataSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The method by which Grafana will access the data source: `Proxy` or `Direct`.
+        /// The method by which Grafana will access the data source: `Proxy` or `Direct`. Defaults to `Proxy`.
         /// </summary>
         [Input("accessMode")]
         public Input<string>? AccessMode { get; set; }
 
         /// <summary>
-        /// Whether to enable basic auth for the data source.
+        /// Whether to enable basic auth for the data source. Defaults to `False`.
         /// </summary>
         [Input("basicAuthEnabled")]
         public Input<bool>? BasicAuthEnabled { get; set; }
 
         /// <summary>
-        /// Basic auth username.
+        /// Basic auth username. Defaults to ``.
         /// </summary>
         [Input("basicAuthUsername")]
         public Input<string>? BasicAuthUsername { get; set; }
 
         /// <summary>
-        /// (Required by some data source types) The name of the database to use on the selected data source server.
+        /// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
         /// </summary>
         [Input("databaseName")]
         public Input<string>? DatabaseName { get; set; }
@@ -200,7 +328,7 @@ namespace Pulumiverse.Grafana.Oss
         }
 
         /// <summary>
-        /// Whether to set the data source as default. This should only be `True` to a single data source.
+        /// Whether to set the data source as default. This should only be `True` to a single data source. Defaults to `False`.
         /// </summary>
         [Input("isDefault")]
         public Input<bool>? IsDefault { get; set; }
@@ -224,7 +352,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? OrgId { get; set; }
 
         /// <summary>
-        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
+        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
         /// </summary>
         [Input("privateDataSourceConnectNetworkId")]
         public Input<string>? PrivateDataSourceConnectNetworkId { get; set; }
@@ -258,13 +386,13 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? Uid { get; set; }
 
         /// <summary>
-        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana.cloud.Stack resource in this case.
+        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// (Required by some data source types) The username to use to authenticate to the data source.
+        /// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }
@@ -278,25 +406,25 @@ namespace Pulumiverse.Grafana.Oss
     public sealed class DataSourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The method by which Grafana will access the data source: `Proxy` or `Direct`.
+        /// The method by which Grafana will access the data source: `Proxy` or `Direct`. Defaults to `Proxy`.
         /// </summary>
         [Input("accessMode")]
         public Input<string>? AccessMode { get; set; }
 
         /// <summary>
-        /// Whether to enable basic auth for the data source.
+        /// Whether to enable basic auth for the data source. Defaults to `False`.
         /// </summary>
         [Input("basicAuthEnabled")]
         public Input<bool>? BasicAuthEnabled { get; set; }
 
         /// <summary>
-        /// Basic auth username.
+        /// Basic auth username. Defaults to ``.
         /// </summary>
         [Input("basicAuthUsername")]
         public Input<string>? BasicAuthUsername { get; set; }
 
         /// <summary>
-        /// (Required by some data source types) The name of the database to use on the selected data source server.
+        /// (Required by some data source types) The name of the database to use on the selected data source server. Defaults to ``.
         /// </summary>
         [Input("databaseName")]
         public Input<string>? DatabaseName { get; set; }
@@ -318,7 +446,7 @@ namespace Pulumiverse.Grafana.Oss
         }
 
         /// <summary>
-        /// Whether to set the data source as default. This should only be `True` to a single data source.
+        /// Whether to set the data source as default. This should only be `True` to a single data source. Defaults to `False`.
         /// </summary>
         [Input("isDefault")]
         public Input<bool>? IsDefault { get; set; }
@@ -342,7 +470,7 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? OrgId { get; set; }
 
         /// <summary>
-        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source.
+        /// (Can only be used with data sources in Grafana Cloud) The ID of the Private Data source Connect network to use with this data source. Defaults to ``.
         /// </summary>
         [Input("privateDataSourceConnectNetworkId")]
         public Input<string>? PrivateDataSourceConnectNetworkId { get; set; }
@@ -376,13 +504,13 @@ namespace Pulumiverse.Grafana.Oss
         public Input<string>? Uid { get; set; }
 
         /// <summary>
-        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana.cloud.Stack resource in this case.
+        /// The URL for the data source. The type of URL required varies depending on the chosen data source type. The URL might not be publicly accessible for Grafana Cloud provisioned data sources, so use the grafana*cloud*stack resource in this case.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }
 
         /// <summary>
-        /// (Required by some data source types) The username to use to authenticate to the data source.
+        /// (Required by some data source types) The username to use to authenticate to the data source. Defaults to ``.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }

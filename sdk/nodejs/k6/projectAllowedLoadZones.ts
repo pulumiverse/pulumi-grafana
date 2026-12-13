@@ -4,6 +4,31 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages allowed private load zones for a k6 project.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const testProjectAllowedLoadZones = new grafana.k6.Project("test_project_allowed_load_zones", {name: "Terraform Project Test Allowed Load Zones"});
+ * const testAllowedZones = new grafana.k6.ProjectAllowedLoadZones("test_allowed_zones", {
+ *     projectId: testProjectAllowedLoadZones.id,
+ *     allowedLoadZones: [
+ *         "my-load-zone-1",
+ *         "other-load-zone",
+ *     ],
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_k6_project_allowed_load_zones.name "{{ project_id }}"
+ * ```
+ */
 export class ProjectAllowedLoadZones extends pulumi.CustomResource {
     /**
      * Get an existing ProjectAllowedLoadZones resource's state with the given name, ID, and optional extra

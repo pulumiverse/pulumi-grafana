@@ -4,6 +4,38 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages service accounts of a Grafana Cloud stack using the Cloud API
+ * This can be used to bootstrap a management service account for a new stack
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/serviceaccount/#service-account-api)
+ *
+ * Required access policy scopes:
+ *
+ * * stacks:read
+ * * stack-service-accounts:write
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const cloudSa = new grafana.cloud.StackServiceAccount("cloud_sa", {
+ *     stackSlug: "<your stack slug>",
+ *     name: "cloud service account",
+ *     role: "Admin",
+ *     isDisabled: false,
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_cloud_stack_service_account.name "{{ stackSlug }}:{{ serviceAccountID }}"
+ * ```
+ */
 export class StackServiceAccount extends pulumi.CustomResource {
     /**
      * Get an existing StackServiceAccount resource's state with the given name, ID, and optional extra
@@ -44,7 +76,7 @@ export class StackServiceAccount extends pulumi.CustomResource {
     }
 
     /**
-     * The disabled status for the service account.
+     * The disabled status for the service account. Defaults to `false`.
      */
     declare public readonly isDisabled: pulumi.Output<boolean | undefined>;
     /**
@@ -97,7 +129,7 @@ export class StackServiceAccount extends pulumi.CustomResource {
  */
 export interface StackServiceAccountState {
     /**
-     * The disabled status for the service account.
+     * The disabled status for the service account. Defaults to `false`.
      */
     isDisabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -116,7 +148,7 @@ export interface StackServiceAccountState {
  */
 export interface StackServiceAccountArgs {
     /**
-     * The disabled status for the service account.
+     * The disabled status for the service account. Defaults to `false`.
      */
     isDisabled?: pulumi.Input<boolean | undefined>;
     /**

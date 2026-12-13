@@ -66,56 +66,89 @@ class GetTeamResult:
     @_builtins.property
     @pulumi.getter
     def admins(self) -> Sequence[_builtins.str]:
+        """
+        A set of email addresses corresponding to users who are administrators of the team.
+        """
         return pulumi.get(self, "admins")
 
     @_builtins.property
     @pulumi.getter
     def email(self) -> _builtins.str:
+        """
+        An email address for the team.
+        """
         return pulumi.get(self, "email")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        The ID of this resource.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def members(self) -> Sequence[_builtins.str]:
+        """
+        A set of email addresses corresponding to users who are ordinary members of the team.
+        """
         return pulumi.get(self, "members")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        The name of the Grafana team.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="orgId")
     def org_id(self) -> _builtins.str:
+        """
+        The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+        """
         return pulumi.get(self, "org_id")
 
     @_builtins.property
     @pulumi.getter
     def preferences(self) -> Optional[Sequence['outputs.GetTeamPreferenceResult']]:
+        """
+        Team preferences.
+        """
         return pulumi.get(self, "preferences")
 
     @_builtins.property
     @pulumi.getter(name="readTeamSync")
     def read_team_sync(self) -> Optional[_builtins.bool]:
+        """
+        Whether to read the team sync settings. This is only available in Grafana Enterprise.
+        """
         return pulumi.get(self, "read_team_sync")
 
     @_builtins.property
     @pulumi.getter(name="teamId")
     def team_id(self) -> _builtins.int:
+        """
+        The team id assigned to this team by Grafana.
+        """
         return pulumi.get(self, "team_id")
 
     @_builtins.property
     @pulumi.getter(name="teamSyncs")
     def team_syncs(self) -> Optional[Sequence['outputs.GetTeamTeamSyncResult']]:
+        """
+        Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
+        """
         return pulumi.get(self, "team_syncs")
 
     @_builtins.property
     @pulumi.getter(name="teamUid")
     def team_uid(self) -> _builtins.str:
+        """
+        The team uid assigned to this team by Grafana.
+        """
         return pulumi.get(self, "team_uid")
 
 
@@ -145,7 +178,32 @@ def get_team(name: Optional[_builtins.str] = None,
              team_syncs: Optional[Sequence[Union['GetTeamTeamSyncArgs', 'GetTeamTeamSyncArgsDict', 'outputs.GetTeamTeamSyncResult']]] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTeamResult:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Team("test",
+        preferences={
+            "theme": "dark",
+            "timezone": "utc",
+        },
+        name="test-team",
+        email="test-team-email@test.com")
+    from_name = grafana.oss.get_team_output(name=test.name)
+    ```
+
+
+    :param _builtins.str name: The name of the Grafana team.
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+    :param Sequence[Union['GetTeamPreferenceArgs', 'GetTeamPreferenceArgsDict', 'outputs.GetTeamPreferenceResult']] preferences: Team preferences.
+    :param _builtins.bool read_team_sync: Whether to read the team sync settings. This is only available in Grafana Enterprise.
+    :param Sequence[Union['GetTeamTeamSyncArgs', 'GetTeamTeamSyncArgsDict', 'outputs.GetTeamTeamSyncResult']] team_syncs: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
     """
     __args__ = dict()
     __args__['name'] = name
@@ -175,7 +233,32 @@ def get_team_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                     team_syncs: pulumi.Input[Optional[Optional[Sequence[Union['GetTeamTeamSyncArgs', 'GetTeamTeamSyncArgsDict', 'outputs.GetTeamTeamSyncResult']]]]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTeamResult]:
     """
-    Use this data source to access information about an existing resource.
+    * [Official documentation](https://grafana.com/docs/grafana/latest/administration/team-management/)
+    * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/team/)
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_grafana as grafana
+    import pulumiverse_grafana as grafana
+
+    test = grafana.oss.Team("test",
+        preferences={
+            "theme": "dark",
+            "timezone": "utc",
+        },
+        name="test-team",
+        email="test-team-email@test.com")
+    from_name = grafana.oss.get_team_output(name=test.name)
+    ```
+
+
+    :param _builtins.str name: The name of the Grafana team.
+    :param _builtins.str org_id: The Organization ID. If not set, the default organization is used for basic authentication, or the one that owns your service account for token authentication.
+    :param Sequence[Union['GetTeamPreferenceArgs', 'GetTeamPreferenceArgsDict', 'outputs.GetTeamPreferenceResult']] preferences: Team preferences.
+    :param _builtins.bool read_team_sync: Whether to read the team sync settings. This is only available in Grafana Enterprise.
+    :param Sequence[Union['GetTeamTeamSyncArgs', 'GetTeamTeamSyncArgsDict', 'outputs.GetTeamTeamSyncResult']] team_syncs: Sync external auth provider groups with this Grafana team. Only available in Grafana Enterprise.
     """
     __args__ = dict()
     __args__['name'] = name

@@ -4,6 +4,28 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana annotations.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/annotations/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const test = new grafana.oss.Annotation("test", {text: "basic text"});
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_annotation.name "{{ id }}"
+ * terraform import grafana_annotation.name "{{ orgID }}:{{ id }}"
+ * ```
+ */
 export class Annotation extends pulumi.CustomResource {
     /**
      * Get an existing Annotation resource's state with the given name, ID, and optional extra
@@ -106,8 +128,6 @@ export class Annotation extends pulumi.CustomResource {
             resourceInputs["timeEnd"] = args?.timeEnd;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/annotation:Annotation" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Annotation.__pulumiType, name, resourceInputs, opts);
     }
 }

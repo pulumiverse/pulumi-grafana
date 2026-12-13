@@ -23,11 +23,11 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1.Outputs
         /// </summary>
         public readonly string? FolderUid;
         /// <summary>
-        /// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `OrgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `StackId` instead). Changing this value forces the resource to be recreated in the new organization.
+        /// The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `OrgId` for this resource only, so a single provider configuration can manage resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `StackId` instead). Changing this value forces the resource to be recreated in the new organization.
         /// </summary>
         public readonly int? OrgId;
         /// <summary>
-        /// The unique identifier of the resource.
+        /// The unique identifier (Kubernetes name) of the routing tree. The default routing tree is named `Default`.
         /// </summary>
         public readonly string Uid;
         /// <summary>

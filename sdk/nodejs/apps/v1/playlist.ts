@@ -6,6 +6,33 @@ import * as inputs from "../../types/input";
 import * as outputs from "../../types/output";
 import * as utilities from "../../utilities";
 
+/**
+ * Manages Grafana playlists using the new Grafana APIs.
+ *
+ * * [Official documentation](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/)
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/apis/)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const example = new grafana.apps.v1.Playlist("example", {
+ *     metadata: {
+ *         uid: "example-playlist",
+ *     },
+ *     spec: {
+ *         title: "Example Playlist",
+ *         interval: "5m",
+ *         items: [{
+ *             type: "dashboard_by_uid",
+ *             value: "example-dashboard",
+ *         }],
+ *     },
+ * });
+ * ```
+ */
 export class Playlist extends pulumi.CustomResource {
     /**
      * Get an existing Playlist resource's state with the given name, ID, and optional extra

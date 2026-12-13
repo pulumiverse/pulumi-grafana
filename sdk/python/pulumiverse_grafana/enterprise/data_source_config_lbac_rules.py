@@ -106,7 +106,53 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
                  rules: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a DataSourceConfigLbacRules resource with the given unique name, props, and options.
+        Manages LBAC rules for a data source.
+
+        > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
+
+        This resource requires Grafana >=11.5.0.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        test = grafana.oss.DataSource("test",
+            type="loki",
+            name="loki-from-terraform",
+            url="https://mylokiurl.net",
+            basic_auth_enabled=True,
+            basic_auth_username="username",
+            json_data_encoded=json.dumps({
+                "authType": "default",
+                "basicAuthPassword": "password",
+            }))
+        test_rule = grafana.enterprise.DataSourceConfigLbacRules("test_rule",
+            datasource_uid=test.uid,
+            rules=pulumi.Output.json_dumps(team.team_uid.apply(lambda team_uid: {
+                team_uid: [
+                    "{ cluster = \\"dev-us-central-0\\", namespace = \\"hosted-grafana\\" }",
+                    "{ foo = \\"qux\\" }",
+                ],
+            })),
+            opts = pulumi.ResourceOptions(depends_on=[
+                    team,
+                    test,
+                ]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_config_lbac_rules.name "{{ datasource_uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +166,53 @@ class DataSourceConfigLbacRules(pulumi.CustomResource):
                  args: DataSourceConfigLbacRulesArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DataSourceConfigLbacRules resource with the given unique name, props, and options.
+        Manages LBAC rules for a data source.
+
+        > Warning: This resource manages the entire LBAC rules tree, and will overwrite any existing rules.
+
+        * [Official documentation](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/)
+        * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/datasource_lbac_rules/)
+
+        This resource requires Grafana >=11.5.0.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        team = grafana.oss.Team("team", name="Team Name")
+        test = grafana.oss.DataSource("test",
+            type="loki",
+            name="loki-from-terraform",
+            url="https://mylokiurl.net",
+            basic_auth_enabled=True,
+            basic_auth_username="username",
+            json_data_encoded=json.dumps({
+                "authType": "default",
+                "basicAuthPassword": "password",
+            }))
+        test_rule = grafana.enterprise.DataSourceConfigLbacRules("test_rule",
+            datasource_uid=test.uid,
+            rules=pulumi.Output.json_dumps(team.team_uid.apply(lambda team_uid: {
+                team_uid: [
+                    "{ cluster = \\"dev-us-central-0\\", namespace = \\"hosted-grafana\\" }",
+                    "{ foo = \\"qux\\" }",
+                ],
+            })),
+            opts = pulumi.ResourceOptions(depends_on=[
+                    team,
+                    test,
+                ]))
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_data_source_config_lbac_rules.name "{{ datasource_uid }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DataSourceConfigLbacRulesArgs args: The arguments to use to populate this resource's properties.

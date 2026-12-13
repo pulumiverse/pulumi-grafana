@@ -132,13 +132,8 @@ class _RuleSequenceState:
         pulumi.set(self, "spec", value)
 
 
-warnings.warn("""This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RuleSequence instead""", DeprecationWarning)
-
-
 @pulumi.type_token("grafana:alerting/v0alpha1/ruleSequence:RuleSequence")
 class RuleSequence(pulumi.CustomResource):
-    warnings.warn("""This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RuleSequence instead""", DeprecationWarning)
-
     @overload
     def __init__(__self__,
                  resource_name: str,
@@ -148,7 +143,112 @@ class RuleSequence(pulumi.CustomResource):
                  spec: pulumi.Input[Optional[Union['RuleSequenceSpecArgs', 'RuleSequenceSpecArgsDict', 'outputs.RuleSequenceSpec']]] = None,
                  __props__=None):
         """
-        Create a RuleSequence resource with the given unique name, props, and options.
+        Manages Grafana Rule Sequences.
+
+        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.RuleSequence` instead.
+
+        A rule sequence groups existing alert rules and recording rules so they are evaluated in order, at a shared interval, within a single folder. All referenced rules must live in the same folder as the sequence (set `metadata.folder_uid`).
+
+        This resource is currently in alpha and is subject to change.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        rulesequence_folder = grafana.oss.Folder("rulesequence_folder", title="Rule Sequence Folder")
+        example = grafana.alerting.v0alpha1.RecordingRule("example",
+            metadata={
+                "uid": "example-seq-recording-rule",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "title": "Example Sequence Recording Rule",
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                },
+                "target_datasource_uid": "target_ds_uid",
+                "metric": "tf-seq-metric",
+            })
+        example_alert_rule = grafana.alerting.v0alpha1.AlertRule("example",
+            metadata={
+                "uid": "example-seq-alert-rule",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "title": "Example Sequence Alert Rule",
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "datasource": {
+                                "type": "prometheus",
+                                "uid": "ds_uid",
+                            },
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                },
+                "no_data_state": "KeepLast",
+                "exec_err_state": "KeepLast",
+            })
+        example_rule_sequence = grafana.alerting.v0alpha1.RuleSequence("example",
+            metadata={
+                "uid": "example-rule-sequence",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "recording_rules": [{
+                    "name": example.metadata[0]["uid"].apply(lambda x: str(x)),
+                }],
+                "alerting_rules": [{
+                    "name": example_alert_rule.metadata[0]["uid"].apply(lambda x: str(x)),
+                }],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -163,7 +263,112 @@ class RuleSequence(pulumi.CustomResource):
                  args: Optional[RuleSequenceArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a RuleSequence resource with the given unique name, props, and options.
+        Manages Grafana Rule Sequences.
+
+        > **Deprecated:** This resource uses the `v0alpha1` API. Use `alerting/v1beta1.RuleSequence` instead.
+
+        A rule sequence groups existing alert rules and recording rules so they are evaluated in order, at a shared interval, within a single folder. All referenced rules must live in the same folder as the sequence (set `metadata.folder_uid`).
+
+        This resource is currently in alpha and is subject to change.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import pulumiverse_grafana as grafana
+
+        rulesequence_folder = grafana.oss.Folder("rulesequence_folder", title="Rule Sequence Folder")
+        example = grafana.alerting.v0alpha1.RecordingRule("example",
+            metadata={
+                "uid": "example-seq-recording-rule",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "title": "Example Sequence Recording Rule",
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                },
+                "target_datasource_uid": "target_ds_uid",
+                "metric": "tf-seq-metric",
+            })
+        example_alert_rule = grafana.alerting.v0alpha1.AlertRule("example",
+            metadata={
+                "uid": "example-seq-alert-rule",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "title": "Example Sequence Alert Rule",
+                "expressions": {
+                    "A": json.dumps({
+                        "model": {
+                            "datasource": {
+                                "type": "prometheus",
+                                "uid": "ds_uid",
+                            },
+                            "editorMode": "code",
+                            "expr": "count(up{})",
+                            "instant": True,
+                            "intervalMs": 1000,
+                            "legendFormat": "__auto",
+                            "maxDataPoints": 43200,
+                            "range": False,
+                            "refId": "A",
+                        },
+                        "datasource_uid": "ds_uid",
+                        "relative_time_range": {
+                            "from": "600s",
+                            "to": "0s",
+                        },
+                        "query_type": "",
+                        "source": True,
+                    }),
+                },
+                "no_data_state": "KeepLast",
+                "exec_err_state": "KeepLast",
+            })
+        example_rule_sequence = grafana.alerting.v0alpha1.RuleSequence("example",
+            metadata={
+                "uid": "example-rule-sequence",
+                "folder_uid": rulesequence_folder.uid,
+            },
+            spec={
+                "trigger": {
+                    "interval": "1m",
+                },
+                "recording_rules": [{
+                    "name": example.metadata[0]["uid"].apply(lambda x: str(x)),
+                }],
+                "alerting_rules": [{
+                    "name": example_alert_rule.metadata[0]["uid"].apply(lambda x: str(x)),
+                }],
+            })
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RuleSequenceArgs args: The arguments to use to populate this resource's properties.
@@ -184,7 +389,6 @@ class RuleSequence(pulumi.CustomResource):
                  options: pulumi.Input[Optional[Union['RuleSequenceOptionsArgs', 'RuleSequenceOptionsArgsDict', 'outputs.RuleSequenceOptions']]] = None,
                  spec: pulumi.Input[Optional[Union['RuleSequenceSpecArgs', 'RuleSequenceSpecArgsDict', 'outputs.RuleSequenceSpec']]] = None,
                  __props__=None):
-        pulumi.log.warn("""RuleSequence is deprecated: This resource uses the v0alpha1 API. Use grafana.alerting.v1beta1.RuleSequence instead""")
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
             raise TypeError('Expected resource options to be a ResourceOptions instance')

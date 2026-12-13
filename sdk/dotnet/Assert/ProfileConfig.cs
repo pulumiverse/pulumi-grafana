@@ -10,6 +10,154 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Assert
 {
+    /// <summary>
+    /// Manages Knowledge Graph Profile Configuration through Grafana API.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var production = new Grafana.Assert.ProfileConfig("production", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "deployment_environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "production",
+    ///                     "staging",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                     "us-west-2",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "production",
+    ///         Priority = 1000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "grafanacloud-profiles",
+    ///         EntityPropertyToProfileLabelMapping = 
+    ///         {
+    ///             { "cluster", "k8s_cluster_name" },
+    ///             { "namespace", "k8s_namespace_name" },
+    ///             { "container", "k8s_container_name" },
+    ///             { "otel_service", "service_name" },
+    ///             { "otel_namespace", "service_namespace" },
+    ///         },
+    ///     });
+    /// 
+    ///     var development = new Grafana.Assert.ProfileConfig("development", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "Service",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "deployment_environment",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "development",
+    ///                     "testing",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_site",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "us-east-1",
+    ///                 },
+    ///             },
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "service",
+    ///                 Op = "=",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "my sample api",
+    ///                 },
+    ///             },
+    ///         },
+    ///         Name = "development",
+    ///         Priority = 2000,
+    ///         DefaultConfig = false,
+    ///         DataSourceUid = "grafanacloud-profiles",
+    ///         EntityPropertyToProfileLabelMapping = 
+    ///         {
+    ///             { "cluster", "k8s_cluster_name" },
+    ///             { "namespace", "k8s_namespace_name" },
+    ///             { "container", "k8s_container_name" },
+    ///             { "otel_service", "service_name" },
+    ///             { "otel_namespace", "service_namespace" },
+    ///             { "pod", "k8s_pod_name" },
+    ///         },
+    ///     });
+    /// 
+    ///     var minimal = new Grafana.Assert.ProfileConfig("minimal", new()
+    ///     {
+    ///         Matches = new[]
+    ///         {
+    ///             new Grafana.Assert.Inputs.ProfileConfigMatchArgs
+    ///             {
+    ///                 Property = "asserts_entity_type",
+    ///                 Op = "IS NOT NULL",
+    ///             },
+    ///         },
+    ///         Name = "minimal",
+    ///         Priority = 3000,
+    ///         DataSourceUid = "pyroscope-minimal",
+    ///         EntityPropertyToProfileLabelMapping = 
+    ///         {
+    ///             { "cluster", "k8s_cluster_name" },
+    ///             { "otel_service", "service_name" },
+    ///             { "otel_namespace", "service_namespace" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_asserts_profile_config.name "{{ name }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:assert/profileConfig:ProfileConfig")]
     public partial class ProfileConfig : global::Pulumi.CustomResource
     {

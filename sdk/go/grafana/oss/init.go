@@ -37,6 +37,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DataSourceConfig{}
 	case "grafana:oss/folder:Folder":
 		r = &Folder{}
+	case "grafana:oss/folderOwner:FolderOwner":
+		r = &FolderOwner{}
 	case "grafana:oss/folderPermission:FolderPermission":
 		r = &FolderPermission{}
 	case "grafana:oss/folderPermissionItem:FolderPermissionItem":
@@ -116,6 +118,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"grafana",
 		"oss/folder",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"grafana",
+		"oss/folderOwner",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

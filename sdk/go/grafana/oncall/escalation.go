@@ -12,6 +12,14 @@ import (
 	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
+// * [Official documentation](https://grafana.com/docs/oncall/latest/configure/escalation-chains-and-routes/)
+// * [HTTP API](https://grafana.com/docs/oncall/latest/oncall-api-reference/escalation_policies/)
+//
+// ## Import
+//
+// ```sh
+// terraform import grafana_oncall_escalation.name "{{ id }}"
+// ```
 type Escalation struct {
 	pulumi.CustomResourceState
 
@@ -21,31 +29,31 @@ type Escalation struct {
 	Duration pulumi.IntPtrOutput `pulumi:"duration"`
 	// The ID of the escalation chain.
 	EscalationChainId pulumi.StringOutput `pulumi:"escalationChainId"`
-	// The ID of a User Group for notifyUserGroup type step.
+	// The ID of a User Group for notify*user*group type step.
 	GroupToNotify pulumi.StringPtrOutput `pulumi:"groupToNotify"`
-	// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+	// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 	Important pulumi.BoolPtrOutput `pulumi:"important"`
-	// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+	// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 	NotifyIfTimeFrom pulumi.StringPtrOutput `pulumi:"notifyIfTimeFrom"`
-	// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+	// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 	NotifyIfTimeTo pulumi.StringPtrOutput `pulumi:"notifyIfTimeTo"`
-	// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+	// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 	NotifyOnCallFromSchedule pulumi.StringPtrOutput `pulumi:"notifyOnCallFromSchedule"`
-	// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+	// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 	NotifyToTeamMembers pulumi.StringPtrOutput `pulumi:"notifyToTeamMembers"`
-	// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+	// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 	NumAlertsInWindow pulumi.IntPtrOutput `pulumi:"numAlertsInWindow"`
-	// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+	// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 	NumMinutesInWindow pulumi.IntPtrOutput `pulumi:"numMinutesInWindow"`
 	// The list of ID's of users for notifyPersons type step.
 	PersonsToNotifies pulumi.StringArrayOutput `pulumi:"personsToNotifies"`
-	// The list of ID's of users for notifyPersonNextEachTime type step.
+	// The list of ID's of users for notify*person*next*each*time type step.
 	PersonsToNotifyNextEachTimes pulumi.StringArrayOutput `pulumi:"personsToNotifyNextEachTimes"`
 	// The position of the escalation step (starts from 0).
 	Position pulumi.IntOutput `pulumi:"position"`
 	// The severity of the incident for declareIncident type step.
 	Severity pulumi.StringPtrOutput `pulumi:"severity"`
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -94,31 +102,31 @@ type escalationState struct {
 	Duration *int `pulumi:"duration"`
 	// The ID of the escalation chain.
 	EscalationChainId *string `pulumi:"escalationChainId"`
-	// The ID of a User Group for notifyUserGroup type step.
+	// The ID of a User Group for notify*user*group type step.
 	GroupToNotify *string `pulumi:"groupToNotify"`
-	// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+	// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 	Important *bool `pulumi:"important"`
-	// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+	// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 	NotifyIfTimeFrom *string `pulumi:"notifyIfTimeFrom"`
-	// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+	// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 	NotifyIfTimeTo *string `pulumi:"notifyIfTimeTo"`
-	// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+	// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 	NotifyOnCallFromSchedule *string `pulumi:"notifyOnCallFromSchedule"`
-	// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+	// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 	NotifyToTeamMembers *string `pulumi:"notifyToTeamMembers"`
-	// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+	// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 	NumAlertsInWindow *int `pulumi:"numAlertsInWindow"`
-	// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+	// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 	NumMinutesInWindow *int `pulumi:"numMinutesInWindow"`
 	// The list of ID's of users for notifyPersons type step.
 	PersonsToNotifies []string `pulumi:"personsToNotifies"`
-	// The list of ID's of users for notifyPersonNextEachTime type step.
+	// The list of ID's of users for notify*person*next*each*time type step.
 	PersonsToNotifyNextEachTimes []string `pulumi:"personsToNotifyNextEachTimes"`
 	// The position of the escalation step (starts from 0).
 	Position *int `pulumi:"position"`
 	// The severity of the incident for declareIncident type step.
 	Severity *string `pulumi:"severity"`
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 	Type *string `pulumi:"type"`
 }
 
@@ -129,31 +137,31 @@ type EscalationState struct {
 	Duration pulumi.IntPtrInput
 	// The ID of the escalation chain.
 	EscalationChainId pulumi.StringPtrInput
-	// The ID of a User Group for notifyUserGroup type step.
+	// The ID of a User Group for notify*user*group type step.
 	GroupToNotify pulumi.StringPtrInput
-	// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+	// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 	Important pulumi.BoolPtrInput
-	// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+	// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 	NotifyIfTimeFrom pulumi.StringPtrInput
-	// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+	// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 	NotifyIfTimeTo pulumi.StringPtrInput
-	// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+	// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 	NotifyOnCallFromSchedule pulumi.StringPtrInput
-	// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+	// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 	NotifyToTeamMembers pulumi.StringPtrInput
-	// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+	// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 	NumAlertsInWindow pulumi.IntPtrInput
-	// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+	// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 	NumMinutesInWindow pulumi.IntPtrInput
 	// The list of ID's of users for notifyPersons type step.
 	PersonsToNotifies pulumi.StringArrayInput
-	// The list of ID's of users for notifyPersonNextEachTime type step.
+	// The list of ID's of users for notify*person*next*each*time type step.
 	PersonsToNotifyNextEachTimes pulumi.StringArrayInput
 	// The position of the escalation step (starts from 0).
 	Position pulumi.IntPtrInput
 	// The severity of the incident for declareIncident type step.
 	Severity pulumi.StringPtrInput
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 	Type pulumi.StringPtrInput
 }
 
@@ -174,31 +182,31 @@ type escalationArgs struct {
 	Duration *int `pulumi:"duration"`
 	// The ID of the escalation chain.
 	EscalationChainId string `pulumi:"escalationChainId"`
-	// The ID of a User Group for notifyUserGroup type step.
+	// The ID of a User Group for notify*user*group type step.
 	GroupToNotify *string `pulumi:"groupToNotify"`
-	// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+	// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 	Important *bool `pulumi:"important"`
-	// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+	// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 	NotifyIfTimeFrom *string `pulumi:"notifyIfTimeFrom"`
-	// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+	// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 	NotifyIfTimeTo *string `pulumi:"notifyIfTimeTo"`
-	// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+	// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 	NotifyOnCallFromSchedule *string `pulumi:"notifyOnCallFromSchedule"`
-	// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+	// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 	NotifyToTeamMembers *string `pulumi:"notifyToTeamMembers"`
-	// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+	// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 	NumAlertsInWindow *int `pulumi:"numAlertsInWindow"`
-	// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+	// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 	NumMinutesInWindow *int `pulumi:"numMinutesInWindow"`
 	// The list of ID's of users for notifyPersons type step.
 	PersonsToNotifies []string `pulumi:"personsToNotifies"`
-	// The list of ID's of users for notifyPersonNextEachTime type step.
+	// The list of ID's of users for notify*person*next*each*time type step.
 	PersonsToNotifyNextEachTimes []string `pulumi:"personsToNotifyNextEachTimes"`
 	// The position of the escalation step (starts from 0).
 	Position int `pulumi:"position"`
 	// The severity of the incident for declareIncident type step.
 	Severity *string `pulumi:"severity"`
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 	Type string `pulumi:"type"`
 }
 
@@ -210,31 +218,31 @@ type EscalationArgs struct {
 	Duration pulumi.IntPtrInput
 	// The ID of the escalation chain.
 	EscalationChainId pulumi.StringInput
-	// The ID of a User Group for notifyUserGroup type step.
+	// The ID of a User Group for notify*user*group type step.
 	GroupToNotify pulumi.StringPtrInput
-	// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+	// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 	Important pulumi.BoolPtrInput
-	// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+	// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 	NotifyIfTimeFrom pulumi.StringPtrInput
-	// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+	// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 	NotifyIfTimeTo pulumi.StringPtrInput
-	// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+	// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 	NotifyOnCallFromSchedule pulumi.StringPtrInput
-	// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+	// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 	NotifyToTeamMembers pulumi.StringPtrInput
-	// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+	// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 	NumAlertsInWindow pulumi.IntPtrInput
-	// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+	// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 	NumMinutesInWindow pulumi.IntPtrInput
 	// The list of ID's of users for notifyPersons type step.
 	PersonsToNotifies pulumi.StringArrayInput
-	// The list of ID's of users for notifyPersonNextEachTime type step.
+	// The list of ID's of users for notify*person*next*each*time type step.
 	PersonsToNotifyNextEachTimes pulumi.StringArrayInput
 	// The position of the escalation step (starts from 0).
 	Position pulumi.IntInput
 	// The severity of the incident for declareIncident type step.
 	Severity pulumi.StringPtrInput
-	// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+	// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 	Type pulumi.StringInput
 }
 
@@ -340,42 +348,42 @@ func (o EscalationOutput) EscalationChainId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringOutput { return v.EscalationChainId }).(pulumi.StringOutput)
 }
 
-// The ID of a User Group for notifyUserGroup type step.
+// The ID of a User Group for notify*user*group type step.
 func (o EscalationOutput) GroupToNotify() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.GroupToNotify }).(pulumi.StringPtrOutput)
 }
 
-// Will activate "important" personal notification rules. Actual for steps: notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, notifyUserGroup and notify_team_members
+// Will activate "important" personal notification rules. Actual for steps: notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, notify*user*group and notify*team*members
 func (o EscalationOutput) Important() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.BoolPtrOutput { return v.Important }).(pulumi.BoolPtrOutput)
 }
 
-// The beginning of the time interval for notifyIfTimeFromTo type step in UTC (for example 08:00:00Z).
+// The beginning of the time interval for notify*if*time*from*to type step in UTC (for example 08:00:00Z).
 func (o EscalationOutput) NotifyIfTimeFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.NotifyIfTimeFrom }).(pulumi.StringPtrOutput)
 }
 
-// The end of the time interval for notifyIfTimeFromTo type step in UTC (for example 18:00:00Z).
+// The end of the time interval for notify*if*time*from*to type step in UTC (for example 18:00:00Z).
 func (o EscalationOutput) NotifyIfTimeTo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.NotifyIfTimeTo }).(pulumi.StringPtrOutput)
 }
 
-// ID of a Schedule for notifyOnCallFromSchedule or notifyNextOnCallFromSchedule type step.
+// ID of a Schedule for notify*on*call*from*schedule or notify*next*on*call*from_schedule type step.
 func (o EscalationOutput) NotifyOnCallFromSchedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.NotifyOnCallFromSchedule }).(pulumi.StringPtrOutput)
 }
 
-// The ID of a Team for a notifyTeamMembers or pauseUntilTeamHours type step.
+// The ID of a Team for a notify*team*members or pause*until*team_hours type step.
 func (o EscalationOutput) NotifyToTeamMembers() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.NotifyToTeamMembers }).(pulumi.StringPtrOutput)
 }
 
-// Number of alerts that must occur within the time window to continue escalation for notifyIfNumAlertsInWindow type step.
+// Number of alerts that must occur within the time window to continue escalation for notify*if*num*alerts*in_window type step.
 func (o EscalationOutput) NumAlertsInWindow() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.IntPtrOutput { return v.NumAlertsInWindow }).(pulumi.IntPtrOutput)
 }
 
-// Time window in minutes to count alerts for notifyIfNumAlertsInWindow type step.
+// Time window in minutes to count alerts for notify*if*num*alerts*in_window type step.
 func (o EscalationOutput) NumMinutesInWindow() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.IntPtrOutput { return v.NumMinutesInWindow }).(pulumi.IntPtrOutput)
 }
@@ -385,7 +393,7 @@ func (o EscalationOutput) PersonsToNotifies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringArrayOutput { return v.PersonsToNotifies }).(pulumi.StringArrayOutput)
 }
 
-// The list of ID's of users for notifyPersonNextEachTime type step.
+// The list of ID's of users for notify*person*next*each*time type step.
 func (o EscalationOutput) PersonsToNotifyNextEachTimes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringArrayOutput { return v.PersonsToNotifyNextEachTimes }).(pulumi.StringArrayOutput)
 }
@@ -400,7 +408,7 @@ func (o EscalationOutput) Severity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringPtrOutput { return v.Severity }).(pulumi.StringPtrOutput)
 }
 
-// The type of escalation policy. Can be wait, notify_persons, notify_person_next_each_time, notify_on_call_from_schedule, notify_next_on_call_from_schedule, trigger_webhook, notify_user_group, resolve, notify_whole_channel, notify_if_time_from_to, notify_if_num_alerts_in_window, repeat_escalation, notify_team_members, declare_incident, pause_until_team_hours
+// The type of escalation policy. Can be wait, notify*persons, notify*person*next*each*time, notify*on*call*from*schedule, notify*next*on*call*from*schedule, trigger*webhook, notify*user*group, resolve, notify*whole*channel, notify*if*time*from*to, notify*if*num*alerts*in*window, repeat*escalation, notify*team*members, declare*incident, pause*until*team_hours
 func (o EscalationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Escalation) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

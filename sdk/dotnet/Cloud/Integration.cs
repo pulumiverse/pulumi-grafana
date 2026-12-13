@@ -10,6 +10,81 @@ using Pulumi;
 
 namespace Pulumiverse.Grafana.Cloud
 {
+    /// <summary>
+    /// Manages Grafana Cloud integrations.
+    /// 
+    /// * [Official documentation](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/)
+    /// 
+    /// This provider lets you manage Grafana Cloud Integrations.
+    /// Alerts can optionally be disabled.
+    /// 
+    /// Please note: Grafana Cloud Integrations do not support in-place upgrades, and require a teardown and reapply to resolve version drift.
+    /// As such it is recommended to have a separate TF plan for integrations to cleanly destroy them as needed.
+    /// 
+    /// Update, only triggered on config change, is implemented as a complete uninstall, then reinstall of the integration in question.
+    /// 
+    /// Required access policy scopes:
+    /// 
+    /// * folders:read
+    /// * folders:write
+    /// * dashboards:read
+    /// * dashboards:write
+    /// * rules:read
+    /// * rules:write
+    /// 
+    /// Based on: https://grafana.com/docs/grafana/latest/alerting/alerting-rules/alerting-migration/#import-rules-with-grafana-alerting
+    /// 
+    /// **Note:** This resource creates folders and dashboards as part of the integration installation process, which requires additional permissions beyond the basic integration scopes.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Grafana = Pulumiverse.Grafana;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // install linux-node integration
+    ///     var linux_node = new Grafana.Cloud.Integration("linux-node", new()
+    ///     {
+    ///         Slug = "linux-node",
+    ///     });
+    /// 
+    ///     // install kafka integration w. alerts disabled
+    ///     var kafka = new Grafana.Cloud.Integration("kafka", new()
+    ///     {
+    ///         Slug = "kafka",
+    ///         AlertsEnabled = false,
+    ///     });
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["linuxNodeIntegration"] = new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["name"] = linux_node.Name,
+    ///             ["latestVersion"] = linux_node.LatestVersion,
+    ///             ["installedVersion"] = linux_node.InstalledVersion,
+    ///             ["dashboardFolder"] = linux_node.DashboardFolder,
+    ///         },
+    ///         ["kafkaIntegration"] = new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["name"] = kafka.Name,
+    ///             ["latestVersion"] = kafka.LatestVersion,
+    ///             ["installedVersion"] = kafka.InstalledVersion,
+    ///             ["dashboardFolder"] = kafka.DashboardFolder,
+    ///         },
+    ///     };
+    /// });
+    /// ```
+    /// 
+    /// ## Import
+    /// 
+    /// ```sh
+    /// terraform import grafana_cloud_integration.name "{{ slug }}"
+    /// ```
+    /// </summary>
     [GrafanaResourceType("grafana:cloud/integration:Integration")]
     public partial class Integration : global::Pulumi.CustomResource
     {

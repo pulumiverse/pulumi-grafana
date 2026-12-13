@@ -6,6 +6,113 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Manages Grafana Alerting rule groups.
+ *
+ * * Official documentation
+ * * [HTTP API](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/api-legacy/alerting_provisioning/#alert-rules)
+ *
+ * This resource requires Grafana 9.1.0 or later.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as grafana from "@pulumiverse/grafana";
+ *
+ * const ruleFolder = new grafana.oss.Folder("rule_folder", {title: "My Alert Rule Folder"});
+ * const myAlertRule = new grafana.alerting.RuleGroup("my_alert_rule", {
+ *     rules: [{
+ *         datas: [
+ *             {
+ *                 relativeTimeRange: {
+ *                     from: 600,
+ *                     to: 0,
+ *                 },
+ *                 refId: "A",
+ *                 queryType: "",
+ *                 datasourceUid: "PD8C576611E62080A",
+ *                 model: JSON.stringify({
+ *                     hide: false,
+ *                     intervalMs: 1000,
+ *                     maxDataPoints: 43200,
+ *                     refId: "A",
+ *                 }),
+ *             },
+ *             {
+ *                 relativeTimeRange: {
+ *                     from: 0,
+ *                     to: 0,
+ *                 },
+ *                 refId: "B",
+ *                 queryType: "",
+ *                 datasourceUid: "-100",
+ *                 model: `{
+ *     \\"conditions\\": [
+ *         {
+ *         \\"evaluator\\": {
+ *             \\"params\\": [
+ *             3
+ *             ],
+ *             \\"type\\": \\"gt\\"
+ *         },
+ *         \\"operator\\": {
+ *             \\"type\\": \\"and\\"
+ *         },
+ *         \\"query\\": {
+ *             \\"params\\": [
+ *             \\"A\\"
+ *             ]
+ *         },
+ *         \\"reducer\\": {
+ *             \\"params\\": [],
+ *             \\"type\\": \\"last\\"
+ *         },
+ *         \\"type\\": \\"query\\"
+ *         }
+ *     ],
+ *     \\"datasource\\": {
+ *         \\"type\\": \\"__expr__\\",
+ *         \\"uid\\": \\"-100\\"
+ *     },
+ *     \\"hide\\": false,
+ *     \\"intervalMs\\": 1000,
+ *     \\"maxDataPoints\\": 43200,
+ *     \\"refId\\": \\"B\\",
+ *     \\"type\\": \\"classic_conditions\\"
+ * }
+ * `,
+ *             },
+ *         ],
+ *         name: "My Alert Rule 1",
+ *         "for": "2m",
+ *         condition: "B",
+ *         noDataState: "NoData",
+ *         execErrState: "Alerting",
+ *         annotations: {
+ *             a: "b",
+ *             c: "d",
+ *         },
+ *         labels: {
+ *             e: "f",
+ *             g: "h",
+ *         },
+ *         isPaused: false,
+ *     }],
+ *     name: "My Rule Group",
+ *     folderUid: ruleFolder.uid,
+ *     intervalSeconds: 240,
+ *     orgId: "1",
+ * });
+ * ```
+ *
+ * ## Import
+ *
+ * ```sh
+ * terraform import grafana_rule_group.name "{{ folderUID }}:{{ title }}"
+ * terraform import grafana_rule_group.name "{{ orgID }}:{{ folderUID }}:{{ title }}"
+ * ```
+ */
 export class RuleGroup extends pulumi.CustomResource {
     /**
      * Get an existing RuleGroup resource's state with the given name, ID, and optional extra
@@ -46,7 +153,7 @@ export class RuleGroup extends pulumi.CustomResource {
     }
 
     /**
-     * Allow modifying the rule group from other sources than Terraform or the Grafana API.
+     * Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     declare public readonly disableProvenance: pulumi.Output<boolean | undefined>;
     /**
@@ -108,8 +215,6 @@ export class RuleGroup extends pulumi.CustomResource {
             resourceInputs["rules"] = args?.rules;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:index/ruleGroup:RuleGroup" }] };
-        opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RuleGroup.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -119,7 +224,7 @@ export class RuleGroup extends pulumi.CustomResource {
  */
 export interface RuleGroupState {
     /**
-     * Allow modifying the rule group from other sources than Terraform or the Grafana API.
+     * Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**
@@ -149,7 +254,7 @@ export interface RuleGroupState {
  */
 export interface RuleGroupArgs {
     /**
-     * Allow modifying the rule group from other sources than Terraform or the Grafana API.
+     * Allow modifying the rule group from other sources than Terraform or the Grafana API. Defaults to `false`.
      */
     disableProvenance?: pulumi.Input<boolean | undefined>;
     /**

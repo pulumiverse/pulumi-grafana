@@ -271,7 +271,28 @@ class Rule(pulumi.CustomResource):
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Rule resource with the given unique name, props, and options.
+        Manages a Grafana Assistant rule that is injected into the assistant system prompt.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.assistant.Rule("example",
+            name="Prefer RED metrics",
+            rule_content="When summarizing service health, prefer RED metrics.",
+            scope="tenant",
+            priority=10,
+            applications=["assistant"])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_rule.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -290,7 +311,28 @@ class Rule(pulumi.CustomResource):
                  args: RuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Rule resource with the given unique name, props, and options.
+        Manages a Grafana Assistant rule that is injected into the assistant system prompt.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumiverse_grafana as grafana
+
+        example = grafana.assistant.Rule("example",
+            name="Prefer RED metrics",
+            rule_content="When summarizing service health, prefer RED metrics.",
+            scope="tenant",
+            priority=10,
+            applications=["assistant"])
+        ```
+
+        ## Import
+
+        ```sh
+        terraform import grafana_assistant_rule.name "{{ id }}"
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RuleArgs args: The arguments to use to populate this resource's properties.
