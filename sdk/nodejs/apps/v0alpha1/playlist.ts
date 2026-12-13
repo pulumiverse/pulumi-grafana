@@ -108,7 +108,7 @@ export class Playlist extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" }] };
+        const aliasOpts = { aliases: [{ type: "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" }, { type: "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Playlist.__pulumiType, name, resourceInputs, opts);
     }

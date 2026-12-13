@@ -238,7 +238,7 @@ class Playlist(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["options"] = options
             __props__.__dict__["spec"] = spec
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1")])
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1"), pulumi.Alias(type_="grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(Playlist, __self__).__init__(
             'grafana:apps/v0alpha1/playlist:Playlist',

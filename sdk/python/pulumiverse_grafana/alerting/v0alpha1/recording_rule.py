@@ -298,7 +298,7 @@ class RecordingRule(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["options"] = options
             __props__.__dict__["spec"] = spec
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1")])
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1"), pulumi.Alias(type_="grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(RecordingRule, __self__).__init__(
             'grafana:alerting/v0alpha1/recordingRule:RecordingRule',

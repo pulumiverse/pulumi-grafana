@@ -9,7 +9,7 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // An outlier detector monitors the results of a query and reports when its values are outside normal bands.
@@ -30,7 +30,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
 //
 // )
 //
@@ -73,7 +73,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/machinelearning"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/machinelearning"
 //
 // )
 //

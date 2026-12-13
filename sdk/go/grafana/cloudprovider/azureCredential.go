@@ -9,7 +9,7 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // This resource allows you to autodiscover resources in your Azure tenant and scrape Azure Monitor metrics for those resources in Grafana Cloud without needing to run your own infrastructure.
@@ -27,7 +27,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloudprovider"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloudprovider"
 //
 // )
 //

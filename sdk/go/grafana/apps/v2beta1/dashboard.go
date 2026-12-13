@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana dashboards using the v2beta1 (Dynamic Dashboards) schema.
@@ -26,8 +26,7 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv2beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v2beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
@@ -58,10 +57,10 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = apps.NewDashboard(ctx, "example", &apps.DashboardArgs{
-//				Metadata: &appsv2beta1.DashboardMetadataArgs{
+//				Metadata: &v2beta1.DashboardMetadataArgs{
 //					Uid: pulumi.String("example-dashboard-v2"),
 //				},
-//				Spec: &appsv2beta1.DashboardSpecArgs{
+//				Spec: &v2beta1.DashboardSpecArgs{
 //					Title: pulumi.String("Example Dashboard V2"),
 //					Json:  pulumi.String(json0),
 //				},

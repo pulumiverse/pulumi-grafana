@@ -9,7 +9,7 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Assistant terms acceptance for the stack configured by the provider. Setting `accepted` to `true` constitutes acceptance of the current Assistant terms for the stack. The authenticated identity must have the `grafana-assistant-app.settings.terms:write` permission.
@@ -22,7 +22,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/assistant"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/assistant"
 //
 // )
 //

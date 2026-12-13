@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Recording Rules.
@@ -25,9 +25,8 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 //
@@ -54,21 +53,21 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = alerting.NewRecordingRule(ctx, "example", &alerting.RecordingRuleArgs{
-//				Metadata: &alertingv1beta1.RecordingRuleMetadataArgs{
+//				Metadata: &v1beta1.RecordingRuleMetadataArgs{
 //					Uid:       pulumi.String("example-recording-rule"),
 //					FolderUid: recordingruleFolder.Uid,
 //				},
-//				Spec: &alertingv1beta1.RecordingRuleSpecArgs{
-//					Trigger: &alertingv1beta1.RecordingRuleSpecTriggerArgs{
+//				Spec: &v1beta1.RecordingRuleSpecArgs{
+//					Trigger: &v1beta1.RecordingRuleSpecTriggerArgs{
 //						Interval: pulumi.String("1m"),
 //					},
 //					Title:  pulumi.String("Example Recording Rule"),
 //					Paused: pulumi.Bool(true),
-//					Expressions: alertingv1beta1.RecordingRuleSpecExpressionsMap{
-//						"A": &alertingv1beta1.RecordingRuleSpecExpressionsArgs{
+//					Expressions: v1beta1.RecordingRuleSpecExpressionsMap{
+//						"A": &v1beta1.RecordingRuleSpecExpressionsArgs{
 //							Model:         pulumi.String(json0),
 //							DatasourceUid: pulumi.String("ds_uid"),
-//							RelativeTimeRange: &alertingv1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
+//							RelativeTimeRange: &v1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
 //								From: pulumi.String("600s"),
 //								To:   pulumi.String("0s"),
 //							},

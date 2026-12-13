@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Alert Rules.
@@ -25,9 +25,8 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 //
@@ -96,33 +95,33 @@ import (
 //			}
 //			json1 := string(tmpJSON1)
 //			_, err = alerting.NewAlertRule(ctx, "example", &alerting.AlertRuleArgs{
-//				Metadata: &alertingv1beta1.AlertRuleMetadataArgs{
+//				Metadata: &v1beta1.AlertRuleMetadataArgs{
 //					Uid:       pulumi.String("example-alert-rule"),
 //					FolderUid: alertruleFolder.Uid,
 //				},
-//				Spec: &alertingv1beta1.AlertRuleSpecArgs{
-//					Trigger: &alertingv1beta1.AlertRuleSpecTriggerArgs{
+//				Spec: &v1beta1.AlertRuleSpecArgs{
+//					Trigger: &v1beta1.AlertRuleSpecTriggerArgs{
 //						Interval: pulumi.String("1m"),
 //					},
-//					NotificationSettings: &alertingv1beta1.AlertRuleSpecNotificationSettingsArgs{
-//						SimplifiedRouting: &alertingv1beta1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs{
+//					NotificationSettings: &v1beta1.AlertRuleSpecNotificationSettingsArgs{
+//						SimplifiedRouting: &v1beta1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs{
 //							ContactPoint: pulumi.String("grafana-default-email"),
 //						},
 //					},
 //					Title:  pulumi.String("Example Alert Rule"),
 //					Paused: pulumi.Bool(true),
-//					Expressions: alertingv1beta1.AlertRuleSpecExpressionsMap{
-//						"A": &alertingv1beta1.AlertRuleSpecExpressionsArgs{
+//					Expressions: v1beta1.AlertRuleSpecExpressionsMap{
+//						"A": &v1beta1.AlertRuleSpecExpressionsArgs{
 //							Model:         pulumi.String(json0),
 //							DatasourceUid: pulumi.String("ds_uid"),
-//							RelativeTimeRange: &alertingv1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
+//							RelativeTimeRange: &v1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
 //								From: pulumi.String("600s"),
 //								To:   pulumi.String("0s"),
 //							},
 //							QueryType: pulumi.String(""),
 //							Source:    pulumi.Bool(true),
 //						},
-//						"B": &alertingv1beta1.AlertRuleSpecExpressionsArgs{
+//						"B": &v1beta1.AlertRuleSpecExpressionsArgs{
 //							Model:             pulumi.String(json1),
 //							DatasourceUid:     pulumi.String("__expr__"),
 //							RelativeTimeRange: nil,
@@ -140,7 +139,7 @@ import (
 //					NoDataState:                 pulumi.String("KeepLast"),
 //					ExecErrState:                pulumi.String("KeepLast"),
 //					MissingSeriesEvalsToResolve: pulumi.Int(5),
-//					PanelRef: &alertingv1beta1.AlertRuleSpecPanelRefArgs{
+//					PanelRef: &v1beta1.AlertRuleSpecPanelRefArgs{
 //						DashboardUid: pulumi.String("dashboard123"),
 //						PanelId:      pulumi.Int(5),
 //					},

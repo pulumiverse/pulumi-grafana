@@ -3,7 +3,7 @@ package main
 import (
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfgen"
 
-	grafana "github.com/pulumiverse/pulumi-grafana/provider/v2"
+	grafana "github.com/pulumiverse/pulumi-grafana/provider/v3"
 )
 
 func main() {

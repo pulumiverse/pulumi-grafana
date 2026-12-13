@@ -13,11 +13,17 @@ namespace Pulumiverse.Grafana.Slo.Inputs
 
     public sealed class GetSlosSloAlertingArgs : global::Pulumi.InvokeArgs
     {
+        [Input("advancedOptions")]
+        private List<Inputs.GetSlosSloAlertingAdvancedOptionArgs>? _advancedOptions;
+
         /// <summary>
         /// Advanced alerting options.
         /// </summary>
-        [Input("advancedOptions")]
-        public Inputs.GetSlosSloAlertingAdvancedOptionsArgs? AdvancedOptions { get; set; }
+        public List<Inputs.GetSlosSloAlertingAdvancedOptionArgs> AdvancedOptions
+        {
+            get => _advancedOptions ?? (_advancedOptions = new List<Inputs.GetSlosSloAlertingAdvancedOptionArgs>());
+            set => _advancedOptions = value;
+        }
 
         [Input("annotations")]
         private List<Inputs.GetSlosSloAlertingAnnotationArgs>? _annotations;
@@ -31,11 +37,17 @@ namespace Pulumiverse.Grafana.Slo.Inputs
             set => _annotations = value;
         }
 
+        [Input("fastburns")]
+        private List<Inputs.GetSlosSloAlertingFastburnArgs>? _fastburns;
+
         /// <summary>
         /// Fast burn alert configuration.
         /// </summary>
-        [Input("fastburn")]
-        public Inputs.GetSlosSloAlertingFastburnArgs? Fastburn { get; set; }
+        public List<Inputs.GetSlosSloAlertingFastburnArgs> Fastburns
+        {
+            get => _fastburns ?? (_fastburns = new List<Inputs.GetSlosSloAlertingFastburnArgs>());
+            set => _fastburns = value;
+        }
 
         [Input("labels")]
         private List<Inputs.GetSlosSloAlertingLabelArgs>? _labels;
@@ -49,11 +61,17 @@ namespace Pulumiverse.Grafana.Slo.Inputs
             set => _labels = value;
         }
 
+        [Input("slowburns")]
+        private List<Inputs.GetSlosSloAlertingSlowburnArgs>? _slowburns;
+
         /// <summary>
         /// Slow burn alert configuration.
         /// </summary>
-        [Input("slowburn")]
-        public Inputs.GetSlosSloAlertingSlowburnArgs? Slowburn { get; set; }
+        public List<Inputs.GetSlosSloAlertingSlowburnArgs> Slowburns
+        {
+            get => _slowburns ?? (_slowburns = new List<Inputs.GetSlosSloAlertingSlowburnArgs>());
+            set => _slowburns = value;
+        }
 
         public GetSlosSloAlertingArgs()
         {

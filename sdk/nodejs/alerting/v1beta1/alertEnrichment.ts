@@ -220,7 +220,7 @@ export class AlertEnrichment extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/alertEnrichment:AlertEnrichment" }] };
+        const aliasOpts = { aliases: [{ type: "grafana:alerting/alertEnrichment:AlertEnrichment" }, { type: "grafana:alerting/alertEnrichment:AlertEnrichment" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
         super(AlertEnrichment.__pulumiType, name, resourceInputs, opts);
     }

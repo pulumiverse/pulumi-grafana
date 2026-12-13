@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages services in Grafana Service Center via the Service Model API (`servicemodel.ext.grafana.com/v1alpha1`, kind `Component`).
@@ -35,9 +35,8 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//	cloudv1alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud/v1alpha1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 //
@@ -45,10 +44,10 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// A minimal service.
 //			payments, err := cloud.NewServiceModelComponent(ctx, "payments", &cloud.ServiceModelComponentArgs{
-//				Metadata: &cloudv1alpha1.ServiceModelComponentMetadataArgs{
+//				Metadata: &v1alpha1.ServiceModelComponentMetadataArgs{
 //					Uid: pulumi.String("payments-api"),
 //				},
-//				Spec: &cloudv1alpha1.ServiceModelComponentSpecArgs{
+//				Spec: &v1alpha1.ServiceModelComponentSpecArgs{
 //					Title: pulumi.String("Payments API"),
 //				},
 //			})
@@ -63,30 +62,30 @@ import (
 //			}
 //			// A service with ownership, dependencies and links.
 //			_, err = cloud.NewServiceModelComponent(ctx, "checkout", &cloud.ServiceModelComponentArgs{
-//				Metadata: &cloudv1alpha1.ServiceModelComponentMetadataArgs{
+//				Metadata: &v1alpha1.ServiceModelComponentMetadataArgs{
 //					Uid: pulumi.String("checkout-service"),
 //				},
-//				Spec: &cloudv1alpha1.ServiceModelComponentSpecArgs{
-//					OwnerRef: &cloudv1alpha1.ServiceModelComponentSpecOwnerRefArgs{
+//				Spec: &v1alpha1.ServiceModelComponentSpecArgs{
+//					OwnerRef: &v1alpha1.ServiceModelComponentSpecOwnerRefArgs{
 //						Name: checkout.TeamUid,
 //					},
-//					DependsOnRefs: cloudv1alpha1.ServiceModelComponentSpecDependsOnRefArray{
-//						&cloudv1alpha1.ServiceModelComponentSpecDependsOnRefArgs{
+//					DependsOnRefs: v1alpha1.ServiceModelComponentSpecDependsOnRefArray{
+//						&v1alpha1.ServiceModelComponentSpecDependsOnRefArgs{
 //							Name: payments.Metadata.Uid(),
 //						},
 //					},
-//					Identifiers: cloudv1alpha1.ServiceModelComponentSpecIdentifierArray{
-//						&cloudv1alpha1.ServiceModelComponentSpecIdentifierArgs{
+//					Identifiers: v1alpha1.ServiceModelComponentSpecIdentifierArray{
+//						&v1alpha1.ServiceModelComponentSpecIdentifierArgs{
 //							Key:   pulumi.String("service_name"),
 //							Value: pulumi.String("Checkout_Service"),
 //						},
-//						&cloudv1alpha1.ServiceModelComponentSpecIdentifierArgs{
+//						&v1alpha1.ServiceModelComponentSpecIdentifierArgs{
 //							Key:   pulumi.String("namespace"),
 //							Value: pulumi.String("checkout-prod"),
 //						},
 //					},
-//					Links: cloudv1alpha1.ServiceModelComponentSpecLinkArray{
-//						&cloudv1alpha1.ServiceModelComponentSpecLinkArgs{
+//					Links: v1alpha1.ServiceModelComponentSpecLinkArray{
+//						&v1alpha1.ServiceModelComponentSpecLinkArgs{
 //							Url:   pulumi.String("https://github.com/example/checkout"),
 //							Title: pulumi.String("Source code"),
 //							Type:  pulumi.String("repository"),

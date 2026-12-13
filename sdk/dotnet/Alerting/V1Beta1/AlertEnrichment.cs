@@ -255,6 +255,7 @@ namespace Pulumiverse.Grafana.Alerting.V1Beta1
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "grafana:alerting/alertEnrichment:AlertEnrichment" },
+                    new global::Pulumi.Alias { Type = "grafana:alerting/alertEnrichment:AlertEnrichment" },
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);

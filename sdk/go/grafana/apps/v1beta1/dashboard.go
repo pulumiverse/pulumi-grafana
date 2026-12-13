@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana dashboards using the new Grafana APIs.
@@ -26,8 +26,7 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
@@ -44,10 +43,10 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = apps.NewDashboard(ctx, "example", &apps.DashboardArgs{
-//				Metadata: &appsv1beta1.DashboardMetadataArgs{
+//				Metadata: &v1beta1.DashboardMetadataArgs{
 //					Uid: pulumi.String("example-dashboard"),
 //				},
-//				Spec: &appsv1beta1.DashboardSpecArgs{
+//				Spec: &v1beta1.DashboardSpecArgs{
 //					Title: pulumi.String("Example Dashboard"),
 //					Json:  pulumi.String(json0),
 //				},
@@ -79,6 +78,9 @@ func NewDashboard(ctx *pulumi.Context,
 	}
 
 	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("grafana:experimental/appsDashboard:AppsDashboard"),
+		},
 		{
 			Type: pulumi.String("grafana:experimental/appsDashboard:AppsDashboard"),
 		},

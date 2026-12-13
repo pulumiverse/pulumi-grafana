@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages the Grafana notification routing tree using the Grafana Alerting Notifications API.
@@ -27,19 +27,18 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewNotificationsRoutingTree(ctx, "example", &alerting.NotificationsRoutingTreeArgs{
-//				Metadata: &alertingv1beta1.NotificationsRoutingTreeMetadataArgs{
+//				Metadata: &v1beta1.NotificationsRoutingTreeMetadataArgs{
 //					Uid: pulumi.String("my-routing-tree"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsRoutingTreeSpecArgs{
-//					Defaults: &alertingv1beta1.NotificationsRoutingTreeSpecDefaultsArgs{
+//				Spec: &v1beta1.NotificationsRoutingTreeSpecArgs{
+//					Defaults: &v1beta1.NotificationsRoutingTreeSpecDefaultsArgs{
 //						Receiver: pulumi.String("empty"),
 //						GroupBies: pulumi.StringArray{
 //							pulumi.String("grafana_folder"),
@@ -49,14 +48,14 @@ import (
 //						GroupInterval:  pulumi.String("5m"),
 //						RepeatInterval: pulumi.String("4h"),
 //					},
-//					Routes: alertingv1beta1.NotificationsRoutingTreeSpecRouteArray{
-//						&alertingv1beta1.NotificationsRoutingTreeSpecRouteArgs{
-//							Routes: alertingv1beta1.NotificationsRoutingTreeSpecRouteRouteArray{
-//								&alertingv1beta1.NotificationsRoutingTreeSpecRouteRouteArgs{
+//					Routes: v1beta1.NotificationsRoutingTreeSpecRouteArray{
+//						&v1beta1.NotificationsRoutingTreeSpecRouteArgs{
+//							Routes: v1beta1.NotificationsRoutingTreeSpecRouteRouteArray{
+//								&v1beta1.NotificationsRoutingTreeSpecRouteRouteArgs{
 //									Receiver: pulumi.String("empty"),
 //									Continue: pulumi.Bool(true),
-//									Matchers: alertingv1beta1.NotificationsRoutingTreeSpecRouteRouteMatcherArray{
-//										&alertingv1beta1.NotificationsRoutingTreeSpecRouteRouteMatcherArgs{
+//									Matchers: v1beta1.NotificationsRoutingTreeSpecRouteRouteMatcherArray{
+//										&v1beta1.NotificationsRoutingTreeSpecRouteRouteMatcherArgs{
 //											Type:  pulumi.String("=~"),
 //											Label: pulumi.String("team"),
 //											Value: pulumi.String("backend|platform"),
@@ -66,8 +65,8 @@ import (
 //							},
 //							Receiver: pulumi.String("empty"),
 //							Continue: pulumi.Bool(false),
-//							Matchers: alertingv1beta1.NotificationsRoutingTreeSpecRouteMatcherArray{
-//								&alertingv1beta1.NotificationsRoutingTreeSpecRouteMatcherArgs{
+//							Matchers: v1beta1.NotificationsRoutingTreeSpecRouteMatcherArray{
+//								&v1beta1.NotificationsRoutingTreeSpecRouteMatcherArgs{
 //									Type:  pulumi.String("="),
 //									Label: pulumi.String("severity"),
 //									Value: pulumi.String("critical"),

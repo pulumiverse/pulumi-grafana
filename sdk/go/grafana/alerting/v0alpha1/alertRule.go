@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Alert Rules.
@@ -27,9 +27,8 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v0alpha1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 //
@@ -112,16 +111,16 @@ import (
 //			}
 //			json1 := string(tmpJSON1)
 //			_, err = alerting.NewAlertRule(ctx, "example", &alerting.AlertRuleArgs{
-//				Metadata: &alertingv0alpha1.AlertRuleMetadataArgs{
+//				Metadata: &v0alpha1.AlertRuleMetadataArgs{
 //					Uid:       pulumi.String("example-alert-rule"),
 //					FolderUid: alertruleFolder.Uid,
 //				},
-//				Spec: &alertingv0alpha1.AlertRuleSpecArgs{
-//					Trigger: &alertingv0alpha1.AlertRuleSpecTriggerArgs{
+//				Spec: &v0alpha1.AlertRuleSpecArgs{
+//					Trigger: &v0alpha1.AlertRuleSpecTriggerArgs{
 //						Interval: pulumi.String("1m"),
 //					},
-//					NotificationSettings: &alertingv0alpha1.AlertRuleSpecNotificationSettingsArgs{
-//						SimplifiedRouting: &alertingv0alpha1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs{
+//					NotificationSettings: &v0alpha1.AlertRuleSpecNotificationSettingsArgs{
+//						SimplifiedRouting: &v0alpha1.AlertRuleSpecNotificationSettingsSimplifiedRoutingArgs{
 //							ContactPoint: pulumi.String("grafana-default-email"),
 //						},
 //					},
@@ -176,6 +175,9 @@ func NewAlertRule(ctx *pulumi.Context,
 	}
 
 	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1"),
+		},
 		{
 			Type: pulumi.String("grafana:alerting/alertRuleV0Alpha1:AlertRuleV0Alpha1"),
 		},

@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages a Grafana Alerting notification template group containing one or more notification templates.
@@ -27,18 +27,17 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewNotificationsTemplateGroup(ctx, "example", &alerting.NotificationsTemplateGroupArgs{
-//				Metadata: &alertingv1beta1.NotificationsTemplateGroupMetadataArgs{
+//				Metadata: &v1beta1.NotificationsTemplateGroupMetadataArgs{
 //					Uid: pulumi.String("my-templates"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsTemplateGroupSpecArgs{
+//				Spec: &v1beta1.NotificationsTemplateGroupSpecArgs{
 //					Title:   pulumi.String("My Templates"),
 //					Content: pulumi.String("{{ define \\\"my_alert_summary\\\" }}\n{{ .CommonLabels.alertname }}: {{ len .Alerts.Firing }} firing, {{ len .Alerts.Resolved }} resolved\n{{ end }}\n"),
 //				},
@@ -108,8 +107,7 @@ import (
 //
 //	"github.com/pulumi/pulumi-std/sdk/v2/go/std"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
@@ -122,10 +120,10 @@ import (
 //				return err
 //			}
 //			_, err = alerting.NewNotificationsTemplateGroup(ctx, "greeting", &alerting.NotificationsTemplateGroupArgs{
-//				Metadata: &alertingv1beta1.NotificationsTemplateGroupMetadataArgs{
+//				Metadata: &v1beta1.NotificationsTemplateGroupMetadataArgs{
 //					Uid: pulumi.String("existing-template-group-uid"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsTemplateGroupSpecArgs{
+//				Spec: &v1beta1.NotificationsTemplateGroupSpecArgs{
 //					Title:   pulumi.String("Greeting"),
 //					Content: pulumi.String(invokeTrimspace.Result),
 //				},

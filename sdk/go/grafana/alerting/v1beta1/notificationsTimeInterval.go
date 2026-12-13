@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Alerting time intervals, which define when notifications are muted or active.
@@ -27,25 +27,24 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewNotificationsTimeInterval(ctx, "example", &alerting.NotificationsTimeIntervalArgs{
-//				Metadata: &alertingv1beta1.NotificationsTimeIntervalMetadataArgs{
+//				Metadata: &v1beta1.NotificationsTimeIntervalMetadataArgs{
 //					Uid: pulumi.String("business-hours"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsTimeIntervalSpecArgs{
-//					TimeIntervals: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
-//						&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
+//				Spec: &v1beta1.NotificationsTimeIntervalSpecArgs{
+//					TimeIntervals: v1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
+//						&v1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
 //							Weekdays: pulumi.StringArray{
 //								pulumi.String("monday:friday"),
 //							},
-//							Times: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArray{
-//								&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArgs{
+//							Times: v1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArray{
+//								&v1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArgs{
 //									StartTime: pulumi.String("09:00"),
 //									EndTime:   pulumi.String("17:00"),
 //								},
@@ -120,8 +119,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
@@ -155,14 +153,14 @@ import (
 //			}
 //			// After
 //			_, err = alerting.NewNotificationsTimeInterval(ctx, "weekend", &alerting.NotificationsTimeIntervalArgs{
-//				Metadata: &alertingv1beta1.NotificationsTimeIntervalMetadataArgs{
+//				Metadata: &v1beta1.NotificationsTimeIntervalMetadataArgs{
 //					Uid: pulumi.String("existing-time-interval-uid"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsTimeIntervalSpecArgs{
-//					TimeIntervals: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
-//						&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
-//							Times: alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArray{
-//								&alertingv1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArgs{
+//				Spec: &v1beta1.NotificationsTimeIntervalSpecArgs{
+//					TimeIntervals: v1beta1.NotificationsTimeIntervalSpecTimeIntervalArray{
+//						&v1beta1.NotificationsTimeIntervalSpecTimeIntervalArgs{
+//							Times: v1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArray{
+//								&v1beta1.NotificationsTimeIntervalSpecTimeIntervalTimeArgs{
 //									StartTime: pulumi.String("04:56"),
 //									EndTime:   pulumi.String("14:17"),
 //								},

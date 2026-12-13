@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Application Observability configurations using the Grafana APIs.
@@ -25,18 +25,17 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud"
-//	cloudv1alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/cloud/v1alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/cloud"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := cloud.NewProductActivationAppO11yConfig(ctx, "example", &cloud.ProductActivationAppO11yConfigArgs{
-//				Metadata: &cloudv1alpha1.ProductActivationAppO11yConfigMetadataArgs{
+//				Metadata: &v1alpha1.ProductActivationAppO11yConfigMetadataArgs{
 //					Uid: pulumi.String("global"),
 //				},
-//				Spec: &cloudv1alpha1.ProductActivationAppO11yConfigSpecArgs{
+//				Spec: &v1alpha1.ProductActivationAppO11yConfigSpecArgs{
 //					Enabled: pulumi.Bool(true),
 //				},
 //			})
@@ -76,6 +75,9 @@ func NewProductActivationAppO11yConfig(ctx *pulumi.Context,
 	}
 
 	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1"),
+		},
 		{
 			Type: pulumi.String("grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1"),
 		},

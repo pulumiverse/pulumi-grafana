@@ -248,7 +248,7 @@ class ProductActivationAppO11yConfig(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["options"] = options
             __props__.__dict__["spec"] = spec
-        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1")])
+        alias_opts = pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1"), pulumi.Alias(type_="grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1")])
         opts = pulumi.ResourceOptions.merge(opts, alias_opts)
         super(ProductActivationAppO11yConfig, __self__).__init__(
             'grafana:cloud/v1alpha1/productActivationAppO11yConfig:ProductActivationAppO11yConfig',

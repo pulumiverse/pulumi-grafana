@@ -20,7 +20,6 @@ import * as cloudprovider from "./cloudprovider";
 import * as config from "./config";
 import * as connections from "./connections";
 import * as enterprise from "./enterprise";
-import * as experimental from "./experimental";
 import * as fleetmanagement from "./fleetmanagement";
 import * as frontendobservability from "./frontendobservability";
 import * as incident from "./incident";
@@ -43,7 +42,6 @@ export {
     config,
     connections,
     enterprise,
-    experimental,
     fleetmanagement,
     frontendobservability,
     incident,

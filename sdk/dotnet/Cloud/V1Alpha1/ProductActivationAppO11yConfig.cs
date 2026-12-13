@@ -99,6 +99,7 @@ namespace Pulumiverse.Grafana.Cloud.V1Alpha1
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1" },
+                    new global::Pulumi.Alias { Type = "grafana:cloud/productActivationAppO11yConfigV1Alpha1:ProductActivationAppO11yConfigV1Alpha1" },
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);

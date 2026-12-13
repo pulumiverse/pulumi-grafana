@@ -19,745 +19,6 @@ export namespace agento11y {
 }
 
 export namespace alerting {
-    export interface AlertEnrichmentMetadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentOptions {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface AlertEnrichmentSpec {
-        /**
-         * UIDs of alert rules this enrichment applies to. If empty, applies to all alert rules.
-         */
-        alertRuleUids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Annotation matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, annotation key to match), 'value' (string, annotation value to compare against, supports regex for =~/!~ operators).
-         */
-        annotationMatchers?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecAnnotationMatcher>[] | undefined>;
-        /**
-         * Description of the alert enrichment.
-         */
-        description?: pulumi.Input<string | undefined>;
-        /**
-         * Allow modifying alert enrichment outside of Terraform
-         */
-        disableProvenance?: pulumi.Input<boolean | undefined>;
-        /**
-         * Label matchers that an alert must satisfy for this enrichment to apply. Each matcher is an object with: 'type' (string, one of: =, !=, =~, !~), 'name' (string, label key to match), 'value' (string, label value to compare against, supports regex for =~/!~ operators).
-         */
-        labelMatchers?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecLabelMatcher>[] | undefined>;
-        /**
-         * Receiver names to match. If empty, applies to all receivers.
-         */
-        receivers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Enrichment step. Can be repeated multiple times to define a sequence of steps. Each step must contain exactly one enrichment block.
-         */
-        steps?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecStep>[] | undefined>;
-        /**
-         * The title of the alert enrichment.
-         */
-        title: pulumi.Input<string>;
-    }
-
-    export interface AlertEnrichmentSpecAnnotationMatcher {
-        name: pulumi.Input<string>;
-        type: pulumi.Input<string>;
-        value: pulumi.Input<string>;
-    }
-
-    export interface AlertEnrichmentSpecLabelMatcher {
-        name: pulumi.Input<string>;
-        type: pulumi.Input<string>;
-        value: pulumi.Input<string>;
-    }
-
-    export interface AlertEnrichmentSpecStep {
-        /**
-         * Integrate with Grafana Asserts for enrichment.
-         */
-        asserts?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepAsserts | undefined>;
-        /**
-         * Assign annotations to an alert.
-         */
-        assign?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepAssign | undefined>;
-        /**
-         * Use AI assistant to investigate alerts and add insights.
-         */
-        assistantInvestigations?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepAssistantInvestigations | undefined>;
-        /**
-         * Conditional step with if/then/else.
-         */
-        conditional?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditional | undefined>;
-        /**
-         * Query Grafana data sources and add results to alerts.
-         */
-        dataSource?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepDataSource | undefined>;
-        /**
-         * Generate AI explanation and store in an annotation.
-         */
-        explain?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepExplain | undefined>;
-        /**
-         * Call an external HTTP service for enrichment.
-         */
-        external?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepExternal | undefined>;
-        /**
-         * Analyze alerts for patterns and insights.
-         */
-        sift?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepSift | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepAsserts {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepAssign {
-        /**
-         * Map of annotation names to values to set on matching alerts.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepAssistantInvestigations {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditional {
-        /**
-         * Steps when condition is false.
-         */
-        else?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElse | undefined>;
-        /**
-         * Condition to evaluate.
-         */
-        if?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalIf | undefined>;
-        /**
-         * Steps when condition is true.
-         */
-        then?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThen | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElse {
-        steps?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStep>[] | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStep {
-        /**
-         * Integrate with Grafana Asserts for enrichment.
-         */
-        asserts?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepAsserts | undefined>;
-        /**
-         * Assign annotations to an alert.
-         */
-        assign?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepAssign | undefined>;
-        /**
-         * Use AI assistant to investigate alerts and add insights.
-         */
-        assistantInvestigations?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigations | undefined>;
-        /**
-         * Query Grafana data sources and add results to alerts.
-         */
-        dataSource?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepDataSource | undefined>;
-        /**
-         * Generate AI explanation and store in an annotation.
-         */
-        explain?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepExplain | undefined>;
-        /**
-         * Call an external HTTP service for enrichment.
-         */
-        external?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepExternal | undefined>;
-        /**
-         * Analyze alerts for patterns and insights.
-         */
-        sift?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepSift | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepAsserts {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepAssign {
-        /**
-         * Map of annotation names to values to set on matching alerts.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepAssistantInvestigations {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepDataSource {
-        /**
-         * Logs query configuration for querying log data sources.
-         */
-        logsQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQuery | undefined>;
-        /**
-         * Raw query configuration for advanced data source queries.
-         */
-        rawQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQuery | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepDataSourceLogsQuery {
-        /**
-         * Data source type (e.g., 'loki').
-         */
-        dataSourceType?: pulumi.Input<string | undefined>;
-        /**
-         * UID of the data source to query.
-         */
-        dataSourceUid?: pulumi.Input<string | undefined>;
-        /**
-         * Log query expression to execute.
-         */
-        expr?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum number of log lines to include. Defaults to 3.
-         */
-        maxLines?: pulumi.Input<number | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepDataSourceRawQuery {
-        /**
-         * Reference ID for correlating queries.
-         */
-        refId?: pulumi.Input<string | undefined>;
-        /**
-         * Raw request payload for the data source query.
-         */
-        request?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepExplain {
-        /**
-         * Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-         */
-        annotation?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepExternal {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-        /**
-         * HTTP endpoint URL to call for enrichment
-         */
-        url?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalElseStepSift {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalIf {
-        /**
-         * Annotation matchers for the condition.
-         */
-        annotationMatchers?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalIfAnnotationMatcher>[] | undefined>;
-        /**
-         * Data source condition.
-         */
-        dataSourceCondition?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalIfDataSourceCondition | undefined>;
-        /**
-         * Label matchers for the condition.
-         */
-        labelMatchers?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalIfLabelMatcher>[] | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalIfAnnotationMatcher {
-        name: pulumi.Input<string>;
-        type: pulumi.Input<string>;
-        value: pulumi.Input<string>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalIfDataSourceCondition {
-        /**
-         * Data source request payload.
-         */
-        request?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalIfLabelMatcher {
-        name: pulumi.Input<string>;
-        type: pulumi.Input<string>;
-        value: pulumi.Input<string>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThen {
-        steps?: pulumi.Input<pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStep>[] | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStep {
-        /**
-         * Integrate with Grafana Asserts for enrichment.
-         */
-        asserts?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepAsserts | undefined>;
-        /**
-         * Assign annotations to an alert.
-         */
-        assign?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepAssign | undefined>;
-        /**
-         * Use AI assistant to investigate alerts and add insights.
-         */
-        assistantInvestigations?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigations | undefined>;
-        /**
-         * Query Grafana data sources and add results to alerts.
-         */
-        dataSource?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepDataSource | undefined>;
-        /**
-         * Generate AI explanation and store in an annotation.
-         */
-        explain?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepExplain | undefined>;
-        /**
-         * Call an external HTTP service for enrichment.
-         */
-        external?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepExternal | undefined>;
-        /**
-         * Analyze alerts for patterns and insights.
-         */
-        sift?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepSift | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepAsserts {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepAssign {
-        /**
-         * Map of annotation names to values to set on matching alerts.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepAssistantInvestigations {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepDataSource {
-        /**
-         * Logs query configuration for querying log data sources.
-         */
-        logsQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQuery | undefined>;
-        /**
-         * Raw query configuration for advanced data source queries.
-         */
-        rawQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQuery | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepDataSourceLogsQuery {
-        /**
-         * Data source type (e.g., 'loki').
-         */
-        dataSourceType?: pulumi.Input<string | undefined>;
-        /**
-         * UID of the data source to query.
-         */
-        dataSourceUid?: pulumi.Input<string | undefined>;
-        /**
-         * Log query expression to execute.
-         */
-        expr?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum number of log lines to include. Defaults to 3.
-         */
-        maxLines?: pulumi.Input<number | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepDataSourceRawQuery {
-        /**
-         * Reference ID for correlating queries.
-         */
-        refId?: pulumi.Input<string | undefined>;
-        /**
-         * Raw request payload for the data source query.
-         */
-        request?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepExplain {
-        /**
-         * Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-         */
-        annotation?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepExternal {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-        /**
-         * HTTP endpoint URL to call for enrichment
-         */
-        url?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepConditionalThenStepSift {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepDataSource {
-        /**
-         * Logs query configuration for querying log data sources.
-         */
-        logsQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepDataSourceLogsQuery | undefined>;
-        /**
-         * Raw query configuration for advanced data source queries.
-         */
-        rawQuery?: pulumi.Input<inputs.alerting.AlertEnrichmentSpecStepDataSourceRawQuery | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepDataSourceLogsQuery {
-        /**
-         * Data source type (e.g., 'loki').
-         */
-        dataSourceType?: pulumi.Input<string | undefined>;
-        /**
-         * UID of the data source to query.
-         */
-        dataSourceUid?: pulumi.Input<string | undefined>;
-        /**
-         * Log query expression to execute.
-         */
-        expr?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum number of log lines to include. Defaults to 3.
-         */
-        maxLines?: pulumi.Input<number | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepDataSourceRawQuery {
-        /**
-         * Reference ID for correlating queries.
-         */
-        refId?: pulumi.Input<string | undefined>;
-        /**
-         * Raw request payload for the data source query.
-         */
-        request?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepExplain {
-        /**
-         * Annotation name to set the explanation in. Defaults to 'ai_explanation'.
-         */
-        annotation?: pulumi.Input<string | undefined>;
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepExternal {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-        /**
-         * HTTP endpoint URL to call for enrichment
-         */
-        url?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertEnrichmentSpecStepSift {
-        /**
-         * Maximum execution time (e.g., '30s', '1m')
-         */
-        timeout?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1Metadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1Options {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1Spec {
-        /**
-         * Key-value pairs of metadata to attach to the alert rule. They add additional information, such as a `summary` or `runbookUrl`, to help identify and investigate alerts.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * Describes what state to enter when the rule's query is invalid and the rule cannot be executed. Options are OK, Error, KeepLast, and Alerting.
-         */
-        execErrState: pulumi.Input<string>;
-        /**
-         * A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-         */
-        expressions: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-        /**
-         * The amount of time for which the rule must be breached for the rule to be considered to be Firing. Before this time has elapsed, the rule is only considered to be Pending.
-         */
-        for?: pulumi.Input<string | undefined>;
-        /**
-         * The amount of time for which the rule will considered to be Recovering after initially Firing. Before this time has elapsed, the rule will continue to fire once it's been triggered.
-         */
-        keepFiringFor?: pulumi.Input<string | undefined>;
-        /**
-         * Key-value pairs to attach to the alert rule that can be used in matching, grouping, and routing.
-         */
-        labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The number of missing series evaluations that must occur before the rule is considered to be resolved.
-         */
-        missingSeriesEvalsToResolve?: pulumi.Input<number | undefined>;
-        /**
-         * Describes what state to enter when the rule's query returns No Data. Options are OK, NoData, KeepLast, and Alerting.
-         */
-        noDataState: pulumi.Input<string>;
-        /**
-         * Notification settings for the rule. If specified, it overrides the notification policies. The flat configuration is deprecated, please specify one of named*routing*tree or simplified*routing
-         */
-        notificationSettings?: pulumi.Input<inputs.alerting.AlertRuleV0Alpha1SpecNotificationSettings | undefined>;
-        /**
-         * Reference to a panel that this alert rule is associated with. Should be an object with 'dashboard*uid' (string) and 'panel*id' (number) fields.
-         */
-        panelRef?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * Sets whether the rule should be paused or not.
-         */
-        paused?: pulumi.Input<boolean | undefined>;
-        /**
-         * The title of the alert rule.
-         */
-        title: pulumi.Input<string>;
-        /**
-         * The trigger configuration for the alert rule.
-         */
-        trigger?: pulumi.Input<inputs.alerting.AlertRuleV0Alpha1SpecTrigger | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1SpecNotificationSettings {
-        /**
-         * Deprecated. A list of time interval names to apply to alerts that match this policy.
-         *
-         * @deprecated Use `simplified_routing.active_timings` instead.
-         */
-        activeTimings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Deprecated. The contact point to route notifications that match this rule to.
-         *
-         * @deprecated Use `simplified_routing.contact_point` instead.
-         */
-        contactPoint?: pulumi.Input<string | undefined>;
-        /**
-         * Deprecated. A list of alert labels to group alerts into notifications by.
-         *
-         * @deprecated Use `simplified_routing.group_by` instead.
-         */
-        groupBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Deprecated. Minimum time interval between two notifications for the same group.
-         *
-         * @deprecated Use `simplified_routing.group_interval` instead.
-         */
-        groupInterval?: pulumi.Input<string | undefined>;
-        /**
-         * Deprecated. Time to wait to buffer alerts of the same group before sending a notification.
-         *
-         * @deprecated Use `simplified_routing.group_wait` instead.
-         */
-        groupWait?: pulumi.Input<string | undefined>;
-        /**
-         * Deprecated. A list of mute timing names to apply to alerts that match this policy.
-         *
-         * @deprecated Use `simplified_routing.mute_timings` instead.
-         */
-        muteTimings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Route notifications to a specific routing tree.
-         */
-        namedRoutingTree?: pulumi.Input<inputs.alerting.AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTree | undefined>;
-        /**
-         * Deprecated. Minimum time interval for re-sending a notification if an alert is still firing.
-         *
-         * @deprecated Use `simplified_routing.repeat_interval` instead.
-         */
-        repeatInterval?: pulumi.Input<string | undefined>;
-        /**
-         * Simplified routing to a contact point with optional grouping and timing overrides.
-         */
-        simplifiedRouting?: pulumi.Input<inputs.alerting.AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRouting | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1SpecNotificationSettingsNamedRoutingTree {
-        /**
-         * The name of the routing tree to use.
-         */
-        routingTree?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1SpecNotificationSettingsSimplifiedRouting {
-        /**
-         * A list of time interval names to apply to alerts that match this policy to suppress them unless they are sent at the specified time.
-         */
-        activeTimings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * The contact point to route notifications that match this rule to.
-         */
-        contactPoint?: pulumi.Input<string | undefined>;
-        /**
-         * A list of alert labels to group alerts into notifications by.
-         */
-        groupBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Minimum time interval between two notifications for the same group.
-         */
-        groupInterval?: pulumi.Input<string | undefined>;
-        /**
-         * Time to wait to buffer alerts of the same group before sending a notification.
-         */
-        groupWait?: pulumi.Input<string | undefined>;
-        /**
-         * A list of mute timing names to apply to alerts that match this policy.
-         */
-        muteTimings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * Minimum time interval for re-sending a notification if an alert is still firing.
-         */
-        repeatInterval?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AlertRuleV0Alpha1SpecTrigger {
-        /**
-         * The interval at which the alert rule should be evaluated.
-         */
-        interval: pulumi.Input<string>;
-    }
-
     export interface ContactPointAlertmanager {
         /**
          * The password component of the basic auth credentials to use.
@@ -2181,86 +1442,6 @@ export namespace alerting {
          * The label value to match against.
          */
         value: pulumi.Input<string>;
-    }
-
-    export interface RecordingRuleV0Alpha1Metadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface RecordingRuleV0Alpha1Options {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface RecordingRuleV0Alpha1Spec {
-        /**
-         * A sequence of stages that describe the contents of the rule. Each value is a JSON string representing an expression object.
-         */
-        expressions: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
-        /**
-         * Key-value pairs to attach to the recorded metric.
-         */
-        labels?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The name of the metric to write to.
-         */
-        metric: pulumi.Input<string>;
-        /**
-         * Sets whether the recording rule should be paused or not.
-         */
-        paused?: pulumi.Input<boolean | undefined>;
-        /**
-         * The UID of the datasource to write the metric to.
-         */
-        targetDatasourceUid: pulumi.Input<string>;
-        /**
-         * The title of the recording rule.
-         */
-        title: pulumi.Input<string>;
-        /**
-         * The trigger configuration for the recording rule.
-         */
-        trigger?: pulumi.Input<inputs.alerting.RecordingRuleV0Alpha1SpecTrigger | undefined>;
-    }
-
-    export interface RecordingRuleV0Alpha1SpecTrigger {
-        /**
-         * The interval at which the recording rule should be evaluated.
-         */
-        interval: pulumi.Input<string>;
     }
 
     export interface RuleGroupRule {
@@ -6773,103 +5954,6 @@ export namespace cloud {
         selector: pulumi.Input<string>;
     }
 
-    export interface ProductActivationAppO11yConfigV1Alpha1Metadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface ProductActivationAppO11yConfigV1Alpha1Options {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface ProductActivationAppO11yConfigV1Alpha1Spec {
-        /**
-         * Whether application observability is enabled.
-         */
-        enabled: pulumi.Input<boolean>;
-    }
-
-    export interface ProductActivationK8sO11yConfigV1Alpha1Metadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface ProductActivationK8sO11yConfigV1Alpha1Options {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface ProductActivationK8sO11yConfigV1Alpha1Spec {
-        /**
-         * Whether Kubernetes observability is enabled.
-         */
-        enabled: pulumi.Input<boolean>;
-    }
     export namespace v1alpha1 {
         export interface ProductActivationAppO11yConfigMetadata {
             /**
@@ -8060,131 +7144,6 @@ export namespace enterprise {
              */
             valueHash?: pulumi.Input<string | undefined>;
         }
-    }
-}
-
-export namespace experimental {
-    export interface AppsDashboardMetadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AppsDashboardOptions {
-        /**
-         * Set to true to allow editing the resource from the Grafana UI. By default, resources managed by Terraform cannot be edited in the UI. Enabling this option will cause divergence between the Terraform configuration and the resource in Grafana.
-         */
-        allowUiUpdates?: pulumi.Input<boolean | undefined>;
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface AppsDashboardSpec {
-        /**
-         * The JSON representation of the dashboard spec.
-         */
-        json: pulumi.Input<string>;
-        /**
-         * The tags of the dashboard. If not set, the tags will be derived from the JSON spec.
-         */
-        tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * The title of the dashboard. If not set, the title will be derived from the JSON spec.
-         */
-        title?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AppsPlaylistV0Alpha1Metadata {
-        /**
-         * Annotations of the resource.
-         */
-        annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        /**
-         * The UID of the folder to save the resource in. For example, it's supported for dashboards and folders. To know if it's supported for the specific resource you're using check the documentation.
-         */
-        folderUid?: pulumi.Input<string | undefined>;
-        /**
-         * The Grafana organization ID this resource belongs to, for self-hosted OSS or Enterprise Grafana. When set, it overrides the provider's `orgId` for this resource only, so a single provider configuration can manage App Platform resources across multiple organizations. Not supported on Grafana Cloud (configure a stack with `stackId` instead). Changing this value forces the resource to be recreated in the new organization.
-         */
-        orgId?: pulumi.Input<number | undefined>;
-        /**
-         * The unique identifier of the resource.
-         */
-        uid: pulumi.Input<string>;
-        /**
-         * The full URL of the resource.
-         */
-        url?: pulumi.Input<string | undefined>;
-        /**
-         * The globally unique identifier of a resource, used by the API for tracking.
-         */
-        uuid?: pulumi.Input<string | undefined>;
-        /**
-         * The version of the resource.
-         */
-        version?: pulumi.Input<string | undefined>;
-    }
-
-    export interface AppsPlaylistV0Alpha1Options {
-        /**
-         * Override the identity stamped on this resource's manager metadata. Defaults to "grafana-terraform-provider". Use this to distinguish resources managed by different Pulumi Stacks targeting the same Grafana instance.
-         */
-        managerIdentity?: pulumi.Input<string | undefined>;
-        /**
-         * Set to true if you want to overwrite existing resource with newer version, same resource title in folder or same resource uid.
-         */
-        overwrite?: pulumi.Input<boolean | undefined>;
-    }
-
-    export interface AppsPlaylistV0Alpha1Spec {
-        /**
-         * The interval of the playlist.
-         */
-        interval?: pulumi.Input<string | undefined>;
-        /**
-         * The items of the playlist.
-         */
-        items: pulumi.Input<pulumi.Input<inputs.experimental.AppsPlaylistV0Alpha1SpecItem>[]>;
-        /**
-         * The title of the playlist.
-         */
-        title: pulumi.Input<string>;
-    }
-
-    export interface AppsPlaylistV0Alpha1SpecItem {
-        type: pulumi.Input<string>;
-        value: pulumi.Input<string>;
     }
 }
 
@@ -9404,7 +8363,7 @@ export namespace slo {
         /**
          * Advanced alerting options.
          */
-        advancedOptions?: inputs.slo.GetSlosSloAlertingAdvancedOptions;
+        advancedOptions?: inputs.slo.GetSlosSloAlertingAdvancedOption[];
         /**
          * Annotations attached to alerts.
          */
@@ -9412,7 +8371,7 @@ export namespace slo {
         /**
          * Fast burn alert configuration.
          */
-        fastburn?: inputs.slo.GetSlosSloAlertingFastburn;
+        fastburns?: inputs.slo.GetSlosSloAlertingFastburn[];
         /**
          * Labels attached to alerts.
          */
@@ -9420,14 +8379,14 @@ export namespace slo {
         /**
          * Slow burn alert configuration.
          */
-        slowburn?: inputs.slo.GetSlosSloAlertingSlowburn;
+        slowburns?: inputs.slo.GetSlosSloAlertingSlowburn[];
     }
 
     export interface GetSlosSloAlertingArgs {
         /**
          * Advanced alerting options.
          */
-        advancedOptions?: pulumi.Input<inputs.slo.GetSlosSloAlertingAdvancedOptionsArgs | undefined>;
+        advancedOptions?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloAlertingAdvancedOptionArgs>[] | undefined>;
         /**
          * Annotations attached to alerts.
          */
@@ -9435,7 +8394,7 @@ export namespace slo {
         /**
          * Fast burn alert configuration.
          */
-        fastburn?: pulumi.Input<inputs.slo.GetSlosSloAlertingFastburnArgs | undefined>;
+        fastburns?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloAlertingFastburnArgs>[] | undefined>;
         /**
          * Labels attached to alerts.
          */
@@ -9443,17 +8402,17 @@ export namespace slo {
         /**
          * Slow burn alert configuration.
          */
-        slowburn?: pulumi.Input<inputs.slo.GetSlosSloAlertingSlowburnArgs | undefined>;
+        slowburns?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloAlertingSlowburnArgs>[] | undefined>;
     }
 
-    export interface GetSlosSloAlertingAdvancedOptions {
+    export interface GetSlosSloAlertingAdvancedOption {
         /**
          * Minimum number of failures before alerting.
          */
         minFailures?: number;
     }
 
-    export interface GetSlosSloAlertingAdvancedOptionsArgs {
+    export interface GetSlosSloAlertingAdvancedOptionArgs {
         /**
          * Minimum number of failures before alerting.
          */
@@ -9742,15 +8701,15 @@ export namespace slo {
         /**
          * Freeform query configuration.
          */
-        freeform?: inputs.slo.GetSlosSloQueryFreeform;
+        freeforms?: inputs.slo.GetSlosSloQueryFreeform[];
         /**
          * Grafana queries configuration.
          */
-        grafanaQueries?: inputs.slo.GetSlosSloQueryGrafanaQueries;
+        grafanaQueries?: inputs.slo.GetSlosSloQueryGrafanaQuery[];
         /**
          * Ratio query configuration.
          */
-        ratio?: inputs.slo.GetSlosSloQueryRatio;
+        ratios?: inputs.slo.GetSlosSloQueryRatio[];
         /**
          * Type of query (freeform, ratio, grafana_queries, etc.).
          */
@@ -9761,15 +8720,15 @@ export namespace slo {
         /**
          * Freeform query configuration.
          */
-        freeform?: pulumi.Input<inputs.slo.GetSlosSloQueryFreeformArgs | undefined>;
+        freeforms?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloQueryFreeformArgs>[] | undefined>;
         /**
          * Grafana queries configuration.
          */
-        grafanaQueries?: pulumi.Input<inputs.slo.GetSlosSloQueryGrafanaQueriesArgs | undefined>;
+        grafanaQueries?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloQueryGrafanaQueryArgs>[] | undefined>;
         /**
          * Ratio query configuration.
          */
-        ratio?: pulumi.Input<inputs.slo.GetSlosSloQueryRatioArgs | undefined>;
+        ratios?: pulumi.Input<pulumi.Input<inputs.slo.GetSlosSloQueryRatioArgs>[] | undefined>;
         /**
          * Type of query (freeform, ratio, grafana_queries, etc.).
          */
@@ -9798,14 +8757,14 @@ export namespace slo {
         sourceDatasourceUid?: pulumi.Input<string | undefined>;
     }
 
-    export interface GetSlosSloQueryGrafanaQueries {
+    export interface GetSlosSloQueryGrafanaQuery {
         /**
          * JSON string containing the Grafana queries.
          */
         grafanaQueries?: string;
     }
 
-    export interface GetSlosSloQueryGrafanaQueriesArgs {
+    export interface GetSlosSloQueryGrafanaQueryArgs {
         /**
          * JSON string containing the Grafana queries.
          */

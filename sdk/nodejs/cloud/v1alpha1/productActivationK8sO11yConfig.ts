@@ -113,7 +113,7 @@ export class ProductActivationK8sO11yConfig extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1" }] };
+        const aliasOpts = { aliases: [{ type: "grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1" }, { type: "grafana:cloud/productActivationK8sO11yConfigV1Alpha1:ProductActivationK8sO11yConfigV1Alpha1" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
         super(ProductActivationK8sO11yConfig.__pulumiType, name, resourceInputs, opts);
     }

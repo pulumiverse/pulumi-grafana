@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Recording Rules.
@@ -25,9 +25,8 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v0alpha1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 //
@@ -63,12 +62,12 @@ import (
 //			}
 //			json0 := string(tmpJSON0)
 //			_, err = alerting.NewRecordingRule(ctx, "example", &alerting.RecordingRuleArgs{
-//				Metadata: &alertingv0alpha1.RecordingRuleMetadataArgs{
+//				Metadata: &v0alpha1.RecordingRuleMetadataArgs{
 //					Uid:       pulumi.String("example-recording-rule"),
 //					FolderUid: recordingruleFolder.Uid,
 //				},
-//				Spec: &alertingv0alpha1.RecordingRuleSpecArgs{
-//					Trigger: &alertingv0alpha1.RecordingRuleSpecTriggerArgs{
+//				Spec: &v0alpha1.RecordingRuleSpecArgs{
+//					Trigger: &v0alpha1.RecordingRuleSpecTriggerArgs{
 //						Interval: pulumi.String("1m"),
 //					},
 //					Title:  pulumi.String("Example Recording Rule"),
@@ -112,6 +111,9 @@ func NewRecordingRule(ctx *pulumi.Context,
 	}
 
 	aliases := pulumi.Aliases([]pulumi.Alias{
+		{
+			Type: pulumi.String("grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1"),
+		},
 		{
 			Type: pulumi.String("grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1"),
 		},

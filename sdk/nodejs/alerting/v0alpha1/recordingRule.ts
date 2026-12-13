@@ -140,7 +140,7 @@ export class RecordingRule extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" }] };
+        const aliasOpts = { aliases: [{ type: "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" }, { type: "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
         super(RecordingRule.__pulumiType, name, resourceInputs, opts);
     }

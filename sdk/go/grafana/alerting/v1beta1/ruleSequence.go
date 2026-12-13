@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Rule Sequences.
@@ -27,9 +27,8 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
 //
 // )
 // func main() {
@@ -55,20 +54,20 @@ import (
 // }
 // json0 := string(tmpJSON0)
 // example, err := alerting.NewRecordingRule(ctx, "example", &alerting.RecordingRuleArgs{
-// Metadata: &alertingv1beta1.RecordingRuleMetadataArgs{
+// Metadata: &v1beta1.RecordingRuleMetadataArgs{
 // Uid: pulumi.String("example-seq-recording-rule"),
 // FolderUid: rulesequenceFolder.Uid,
 // },
-// Spec: &alertingv1beta1.RecordingRuleSpecArgs{
-// Trigger: &alertingv1beta1.RecordingRuleSpecTriggerArgs{
+// Spec: &v1beta1.RecordingRuleSpecArgs{
+// Trigger: &v1beta1.RecordingRuleSpecTriggerArgs{
 // Interval: pulumi.String("1m"),
 // },
 // Title: pulumi.String("Example Sequence Recording Rule"),
-// Expressions: alertingv1beta1.RecordingRuleSpecExpressionsMap{
-// "A": &alertingv1beta1.RecordingRuleSpecExpressionsArgs{
+// Expressions: v1beta1.RecordingRuleSpecExpressionsMap{
+// "A": &v1beta1.RecordingRuleSpecExpressionsArgs{
 // Model: pulumi.String(json0),
 // DatasourceUid: pulumi.String("ds_uid"),
-// RelativeTimeRange: &alertingv1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
+// RelativeTimeRange: &v1beta1.RecordingRuleSpecExpressionsRelativeTimeRangeArgs{
 // From: pulumi.String("600s"),
 // To: pulumi.String("0s"),
 // },
@@ -102,20 +101,20 @@ import (
 // }
 // json1 := string(tmpJSON1)
 // exampleAlertRule, err := alerting.NewAlertRule(ctx, "example", &alerting.AlertRuleArgs{
-// Metadata: &alertingv1beta1.AlertRuleMetadataArgs{
+// Metadata: &v1beta1.AlertRuleMetadataArgs{
 // Uid: pulumi.String("example-seq-alert-rule"),
 // FolderUid: rulesequenceFolder.Uid,
 // },
-// Spec: &alertingv1beta1.AlertRuleSpecArgs{
-// Trigger: &alertingv1beta1.AlertRuleSpecTriggerArgs{
+// Spec: &v1beta1.AlertRuleSpecArgs{
+// Trigger: &v1beta1.AlertRuleSpecTriggerArgs{
 // Interval: pulumi.String("1m"),
 // },
 // Title: pulumi.String("Example Sequence Alert Rule"),
-// Expressions: alertingv1beta1.AlertRuleSpecExpressionsMap{
-// "A": &alertingv1beta1.AlertRuleSpecExpressionsArgs{
+// Expressions: v1beta1.AlertRuleSpecExpressionsMap{
+// "A": &v1beta1.AlertRuleSpecExpressionsArgs{
 // Model: pulumi.String(json1),
 // DatasourceUid: pulumi.String("ds_uid"),
-// RelativeTimeRange: &alertingv1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
+// RelativeTimeRange: &v1beta1.AlertRuleSpecExpressionsRelativeTimeRangeArgs{
 // From: pulumi.String("600s"),
 // To: pulumi.String("0s"),
 // },
@@ -131,24 +130,24 @@ import (
 // return err
 // }
 // _, err = alerting.NewRuleSequence(ctx, "example", &alerting.RuleSequenceArgs{
-// Metadata: &alertingv1beta1.RuleSequenceMetadataArgs{
+// Metadata: &v1beta1.RuleSequenceMetadataArgs{
 // Uid: pulumi.String("example-rule-sequence"),
 // FolderUid: rulesequenceFolder.Uid,
 // },
-// Spec: &alertingv1beta1.RuleSequenceSpecArgs{
-// Trigger: &alertingv1beta1.RuleSequenceSpecTriggerArgs{
+// Spec: &v1beta1.RuleSequenceSpecArgs{
+// Trigger: &v1beta1.RuleSequenceSpecTriggerArgs{
 // Interval: pulumi.String("1m"),
 // },
-// RecordingRules: alertingv1beta1.RuleSequenceSpecRecordingRuleArray{
-// &alertingv1beta1.RuleSequenceSpecRecordingRuleArgs{
-// Name: pulumi.String(example.Metadata.ApplyT(func(metadata *alertingv1beta1.RecordingRuleMetadata) (*interface{}, error) {
+// RecordingRules: v1beta1.RuleSequenceSpecRecordingRuleArray{
+// &v1beta1.RuleSequenceSpecRecordingRuleArgs{
+// Name: pulumi.String(example.Metadata.ApplyT(func(metadata *v1beta1.RecordingRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },
 // },
-// AlertRules: alertingv1beta1.RuleSequenceSpecAlertRuleArray{
-// &alertingv1beta1.RuleSequenceSpecAlertRuleArgs{
-// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata *alertingv1beta1.AlertRuleMetadata) (*interface{}, error) {
+// AlertRules: v1beta1.RuleSequenceSpecAlertRuleArray{
+// &v1beta1.RuleSequenceSpecAlertRuleArgs{
+// Name: pulumi.String(exampleAlertRule.Metadata.ApplyT(func(metadata *v1beta1.AlertRuleMetadata) (*interface{}, error) {
 // return &metadata[0].Uid, nil
 // }).(pulumi.Interface{}PtrOutput)),
 // },

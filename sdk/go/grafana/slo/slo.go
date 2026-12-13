@@ -9,7 +9,7 @@ import (
 
 	"errors"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Resource manages Grafana SLOs (Service Level Objectives).
@@ -28,7 +28,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //
@@ -109,7 +109,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //
@@ -197,8 +197,8 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/oss"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/oss"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //
@@ -261,7 +261,7 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //
@@ -372,7 +372,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //
@@ -427,7 +427,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/slo"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/slo"
 //
 // )
 //

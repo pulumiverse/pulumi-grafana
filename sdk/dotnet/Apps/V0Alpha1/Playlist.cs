@@ -98,6 +98,7 @@ namespace Pulumiverse.Grafana.Apps.V0Alpha1
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" },
+                    new global::Pulumi.Alias { Type = "grafana:experimental/appsPlaylistV0Alpha1:AppsPlaylistV0Alpha1" },
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);

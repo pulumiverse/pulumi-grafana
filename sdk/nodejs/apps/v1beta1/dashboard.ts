@@ -109,7 +109,7 @@ export class Dashboard extends pulumi.CustomResource {
             resourceInputs["spec"] = args?.spec;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const aliasOpts = { aliases: [{ type: "grafana:experimental/appsDashboard:AppsDashboard" }] };
+        const aliasOpts = { aliases: [{ type: "grafana:experimental/appsDashboard:AppsDashboard" }, { type: "grafana:experimental/appsDashboard:AppsDashboard" }] };
         opts = pulumi.mergeOptions(opts, aliasOpts);
         super(Dashboard.__pulumiType, name, resourceInputs, opts);
     }

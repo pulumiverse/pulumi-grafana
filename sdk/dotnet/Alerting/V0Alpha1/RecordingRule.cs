@@ -132,6 +132,7 @@ namespace Pulumiverse.Grafana.Alerting.V0Alpha1
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" },
+                    new global::Pulumi.Alias { Type = "grafana:alerting/recordingRuleV0Alpha1:RecordingRuleV0Alpha1" },
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);

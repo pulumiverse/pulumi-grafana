@@ -99,6 +99,7 @@ namespace Pulumiverse.Grafana.Apps.V1Beta1
                 Aliases =
                 {
                     new global::Pulumi.Alias { Type = "grafana:experimental/appsDashboard:AppsDashboard" },
+                    new global::Pulumi.Alias { Type = "grafana:experimental/appsDashboard:AppsDashboard" },
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);

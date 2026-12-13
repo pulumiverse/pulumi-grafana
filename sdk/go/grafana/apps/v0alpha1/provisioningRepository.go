@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages Grafana Git Sync repositories for provisioning dashboards and related resources.
@@ -49,29 +49,28 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v0alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := apps.NewProvisioningRepository(ctx, "example", &apps.ProvisioningRepositoryArgs{
-//				Metadata: &appsv0alpha1.ProvisioningRepositoryMetadataArgs{
+//				Metadata: &v0alpha1.ProvisioningRepositoryMetadataArgs{
 //					Uid: pulumi.String("my-github-folder-repo"),
 //				},
-//				Spec: &appsv0alpha1.ProvisioningRepositorySpecArgs{
-//					Sync: &appsv0alpha1.ProvisioningRepositorySpecSyncArgs{
+//				Spec: &v0alpha1.ProvisioningRepositorySpecArgs{
+//					Sync: &v0alpha1.ProvisioningRepositorySpecSyncArgs{
 //						Enabled:         pulumi.Bool(true),
 //						Target:          pulumi.String("folder"),
 //						IntervalSeconds: pulumi.Int(60),
 //					},
-//					Github: &appsv0alpha1.ProvisioningRepositorySpecGithubArgs{
+//					Github: &v0alpha1.ProvisioningRepositorySpecGithubArgs{
 //						Url:    pulumi.String("https://github.com/example/grafana-dashboards"),
 //						Branch: pulumi.String("main"),
 //						Path:   pulumi.String("grafanatftest"),
 //					},
-//					Webhook: &appsv0alpha1.ProvisioningRepositorySpecWebhookArgs{
+//					Webhook: &v0alpha1.ProvisioningRepositorySpecWebhookArgs{
 //						BaseUrl: pulumi.String("https://grafana.example.com"),
 //					},
 //					Title:       pulumi.String("My GitHub Folder Repository"),
@@ -82,7 +81,7 @@ import (
 //						pulumi.String("branch"),
 //					},
 //				},
-//				Secure: &appsv0alpha1.ProvisioningRepositorySecureArgs{
+//				Secure: &v0alpha1.ProvisioningRepositorySecureArgs{
 //					Token: pulumi.StringMap{
 //						"create": pulumi.String("replace-me"),
 //					},
@@ -106,24 +105,23 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v0alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := apps.NewProvisioningRepository(ctx, "bitbucket_token", &apps.ProvisioningRepositoryArgs{
-//				Metadata: &appsv0alpha1.ProvisioningRepositoryMetadataArgs{
+//				Metadata: &v0alpha1.ProvisioningRepositoryMetadataArgs{
 //					Uid: pulumi.String("my-bitbucket-folder-repo"),
 //				},
-//				Spec: &appsv0alpha1.ProvisioningRepositorySpecArgs{
-//					Sync: &appsv0alpha1.ProvisioningRepositorySpecSyncArgs{
+//				Spec: &v0alpha1.ProvisioningRepositorySpecArgs{
+//					Sync: &v0alpha1.ProvisioningRepositorySpecSyncArgs{
 //						Enabled:         pulumi.Bool(true),
 //						Target:          pulumi.String("folder"),
 //						IntervalSeconds: pulumi.Int(60),
 //					},
-//					Bitbucket: &appsv0alpha1.ProvisioningRepositorySpecBitbucketArgs{
+//					Bitbucket: &v0alpha1.ProvisioningRepositorySpecBitbucketArgs{
 //						Url:       pulumi.String("https://bitbucket.org/example/grafana-dashboards"),
 //						Branch:    pulumi.String("main"),
 //						Path:      pulumi.String("grafanatftest"),
@@ -137,7 +135,7 @@ import (
 //						pulumi.String("branch"),
 //					},
 //				},
-//				Secure: &appsv0alpha1.ProvisioningRepositorySecureArgs{
+//				Secure: &v0alpha1.ProvisioningRepositorySecureArgs{
 //					Token: pulumi.StringMap{
 //						"create": pulumi.String("replace-me"),
 //					},
@@ -161,24 +159,23 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v0alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := apps.NewProvisioningRepository(ctx, "gitlab_token", &apps.ProvisioningRepositoryArgs{
-//				Metadata: &appsv0alpha1.ProvisioningRepositoryMetadataArgs{
+//				Metadata: &v0alpha1.ProvisioningRepositoryMetadataArgs{
 //					Uid: pulumi.String("my-gitlab-folder-repo"),
 //				},
-//				Spec: &appsv0alpha1.ProvisioningRepositorySpecArgs{
-//					Sync: &appsv0alpha1.ProvisioningRepositorySpecSyncArgs{
+//				Spec: &v0alpha1.ProvisioningRepositorySpecArgs{
+//					Sync: &v0alpha1.ProvisioningRepositorySpecSyncArgs{
 //						Enabled:         pulumi.Bool(true),
 //						Target:          pulumi.String("folder"),
 //						IntervalSeconds: pulumi.Int(60),
 //					},
-//					Gitlab: &appsv0alpha1.ProvisioningRepositorySpecGitlabArgs{
+//					Gitlab: &v0alpha1.ProvisioningRepositorySpecGitlabArgs{
 //						Url:    pulumi.String("https://gitlab.com/example/grafana-dashboards"),
 //						Branch: pulumi.String("main"),
 //						Path:   pulumi.String("grafanatftest"),
@@ -191,7 +188,7 @@ import (
 //						pulumi.String("branch"),
 //					},
 //				},
-//				Secure: &appsv0alpha1.ProvisioningRepositorySecureArgs{
+//				Secure: &v0alpha1.ProvisioningRepositorySecureArgs{
 //					Token: pulumi.StringMap{
 //						"create": pulumi.String("replace-me"),
 //					},
@@ -215,24 +212,23 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v0alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := apps.NewProvisioningRepository(ctx, "pure_git", &apps.ProvisioningRepositoryArgs{
-//				Metadata: &appsv0alpha1.ProvisioningRepositoryMetadataArgs{
+//				Metadata: &v0alpha1.ProvisioningRepositoryMetadataArgs{
 //					Uid: pulumi.String("my-pure-git-folder-repo"),
 //				},
-//				Spec: &appsv0alpha1.ProvisioningRepositorySpecArgs{
-//					Sync: &appsv0alpha1.ProvisioningRepositorySpecSyncArgs{
+//				Spec: &v0alpha1.ProvisioningRepositorySpecArgs{
+//					Sync: &v0alpha1.ProvisioningRepositorySpecSyncArgs{
 //						Enabled:         pulumi.Bool(true),
 //						Target:          pulumi.String("folder"),
 //						IntervalSeconds: pulumi.Int(60),
 //					},
-//					Git: &appsv0alpha1.ProvisioningRepositorySpecGitArgs{
+//					Git: &v0alpha1.ProvisioningRepositorySpecGitArgs{
 //						Url:       pulumi.String("https://git.example.com/platform/dashboards.git"),
 //						Branch:    pulumi.String("main"),
 //						Path:      pulumi.String("grafanatftest"),
@@ -245,7 +241,7 @@ import (
 //						pulumi.String("write"),
 //					},
 //				},
-//				Secure: &appsv0alpha1.ProvisioningRepositorySecureArgs{
+//				Secure: &v0alpha1.ProvisioningRepositorySecureArgs{
 //					Token: pulumi.StringMap{
 //						"create": pulumi.String("replace-me"),
 //					},
@@ -269,24 +265,23 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps"
-//	appsv0alpha1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/apps/v0alpha1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/apps"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := apps.NewProvisioningRepository(ctx, "local_repo", &apps.ProvisioningRepositoryArgs{
-//				Metadata: &appsv0alpha1.ProvisioningRepositoryMetadataArgs{
+//				Metadata: &v0alpha1.ProvisioningRepositoryMetadataArgs{
 //					Uid: pulumi.String("my-local-folder-repo"),
 //				},
-//				Spec: &appsv0alpha1.ProvisioningRepositorySpecArgs{
-//					Sync: &appsv0alpha1.ProvisioningRepositorySpecSyncArgs{
+//				Spec: &v0alpha1.ProvisioningRepositorySpecArgs{
+//					Sync: &v0alpha1.ProvisioningRepositorySpecSyncArgs{
 //						Enabled:         pulumi.Bool(true),
 //						Target:          pulumi.String("folder"),
 //						IntervalSeconds: pulumi.Int(60),
 //					},
-//					Local: &appsv0alpha1.ProvisioningRepositorySpecLocalArgs{
+//					Local: &v0alpha1.ProvisioningRepositorySpecLocalArgs{
 //						Path: pulumi.String("/usr/share/grafana/conf/provisioning/my-local-repo"),
 //					},
 //					Title:       pulumi.String("My Local Folder Repository"),

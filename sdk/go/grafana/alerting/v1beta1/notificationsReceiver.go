@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/internal"
+	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/internal"
 )
 
 // Manages a Grafana Alerting receiver (contact point) and its integrations.
@@ -31,42 +31,41 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewNotificationsReceiver(ctx, "operations", &alerting.NotificationsReceiverArgs{
-//				Metadata: &alertingv1beta1.NotificationsReceiverMetadataArgs{
+//				Metadata: &v1beta1.NotificationsReceiverMetadataArgs{
 //					Uid: pulumi.String("operations"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsReceiverSpecArgs{
-//					EmailV1s: alertingv1beta1.NotificationsReceiverSpecEmailV1Array{
-//						&alertingv1beta1.NotificationsReceiverSpecEmailV1Args{
+//				Spec: &v1beta1.NotificationsReceiverSpecArgs{
+//					EmailV1s: v1beta1.NotificationsReceiverSpecEmailV1Array{
+//						&v1beta1.NotificationsReceiverSpecEmailV1Args{
 //							Uid: pulumi.String("operations-email"),
 //							Addresses: pulumi.StringArray{
 //								pulumi.String("operations@example.com"),
 //							},
 //						},
 //					},
-//					SlackV1s: alertingv1beta1.NotificationsReceiverSpecSlackV1Array{
-//						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
+//					SlackV1s: v1beta1.NotificationsReceiverSpecSlackV1Array{
+//						&v1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:   pulumi.String("operations-slack-primary"),
 //							Url:   pulumi.String("https://example.com/slack-primary-webhook"),
 //							Title: pulumi.String("Primary notifications"),
 //						},
-//						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
+//						&v1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:                   pulumi.String("operations-slack-secondary"),
 //							Url:                   pulumi.String("https://example.com/slack-secondary-webhook"),
 //							DisableResolveMessage: pulumi.Bool(true),
 //						},
 //					},
-//					WebhookV1s: alertingv1beta1.NotificationsReceiverSpecWebhookV1Array{
-//						&alertingv1beta1.NotificationsReceiverSpecWebhookV1Args{
-//							HttpConfig: &alertingv1beta1.NotificationsReceiverSpecWebhookV1HttpConfigArgs{
-//								Oauth2: &alertingv1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{
+//					WebhookV1s: v1beta1.NotificationsReceiverSpecWebhookV1Array{
+//						&v1beta1.NotificationsReceiverSpecWebhookV1Args{
+//							HttpConfig: &v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigArgs{
+//								Oauth2: &v1beta1.NotificationsReceiverSpecWebhookV1HttpConfigOauth2Args{
 //									ClientId:     pulumi.String("grafana"),
 //									ClientSecret: pulumi.String("replace-me"),
 //									TokenUrl:     pulumi.String("https://example.com/oauth/token"),
@@ -150,25 +149,24 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting"
-//	alertingv1beta1 "github.com/pulumiverse/pulumi-grafana/sdk/v2/go/grafana/alerting/v1beta1"
+//	"github.com/pulumiverse/pulumi-grafana/sdk/v3/go/grafana/alerting"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := alerting.NewNotificationsReceiver(ctx, "operations", &alerting.NotificationsReceiverArgs{
-//				Metadata: &alertingv1beta1.NotificationsReceiverMetadataArgs{
+//				Metadata: &v1beta1.NotificationsReceiverMetadataArgs{
 //					Uid: pulumi.String("existing-receiver-uid"),
 //				},
-//				Spec: &alertingv1beta1.NotificationsReceiverSpecArgs{
-//					SlackV1s: alertingv1beta1.NotificationsReceiverSpecSlackV1Array{
-//						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
+//				Spec: &v1beta1.NotificationsReceiverSpecArgs{
+//					SlackV1s: v1beta1.NotificationsReceiverSpecSlackV1Array{
+//						&v1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:   pulumi.String("existing-primary-slack-uid"),
 //							Url:   pulumi.Any(primarySlackWebhook),
 //							Title: pulumi.String("Primary notifications"),
 //						},
-//						&alertingv1beta1.NotificationsReceiverSpecSlackV1Args{
+//						&v1beta1.NotificationsReceiverSpecSlackV1Args{
 //							Uid:                   pulumi.String("existing-secondary-slack-uid"),
 //							Url:                   pulumi.Any(secondarySlackWebhook),
 //							DisableResolveMessage: pulumi.Bool(true),
