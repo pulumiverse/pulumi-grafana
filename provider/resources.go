@@ -30,7 +30,7 @@ const (
 	// registries for nodejs and python:
 	grafanaPkg = providerName
 	// modules:
-	grafanaMod = "index" // the toplevel module
+	// grafanaMod = "index" // the toplevel module
 	// further modules follow the grouping of the upstream TF provider
 	// https://registry.terraform.io/providers/grafana/grafana/latest/docs
 	agento11yMod             = "agento11y"
@@ -53,7 +53,7 @@ const (
 	sloMod                   = "slo"
 	syntheticMonitoringMod   = "syntheticMonitoring"
 	// Experimental resources
-	experimentalMod = "experimental"
+	// experimentalMod = "experimental"
 )
 
 // grafanaMember manufactures a type token for the grafana package and the given module and type.
@@ -88,15 +88,15 @@ func grafanaVersionedResource(mod string, version string, res string) tokens.Typ
 	return grafanaResource(mod+"/"+version, res)
 }
 
-func grafanaVersionedResourceAlias(mod string, version string, res string) *string {
-	alias := grafanaVersionedResource(mod, version, res).String()
-	return &alias
-}
+// func grafanaVersionedResourceAlias(mod string, version string, res string) *string {
+// 	alias := grafanaVersionedResource(mod, version, res).String()
+// 	return &alias
+// }
 
-func grafanaResourceAlias(mod string, res string) *string {
-	alias := grafanaResource(mod, res).String()
-	return &alias
-}
+// func grafanaResourceAlias(mod string, res string) *string {
+// 	alias := grafanaResource(mod, res).String()
+// 	return &alias
+// }
 
 func preConfigureCallback(_ resource.PropertyMap, _ shim.ResourceConfig) error {
 	return nil
