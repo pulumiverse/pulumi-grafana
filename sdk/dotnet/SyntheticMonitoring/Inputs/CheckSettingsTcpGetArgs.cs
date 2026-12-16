@@ -23,7 +23,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Inputs
         private InputList<Inputs.CheckSettingsTcpQueryResponseGetArgs>? _queryResponses;
 
         /// <summary>
-        /// The query sent in the TCP probe and the expected associated response.
+        /// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         /// </summary>
         public InputList<Inputs.CheckSettingsTcpQueryResponseGetArgs> QueryResponses
         {

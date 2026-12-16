@@ -23,10 +23,15 @@ class ScheduleArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
                  enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
                  ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
+                 mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+                 notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
                  shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: pulumi.Input[Optional['ScheduleSlackArgs']] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,10 +41,15 @@ class ScheduleArgs:
 
         :param pulumi.Input[_builtins.str] type: The schedule's type. Valid values are `ical`, `calendar`, `web`.
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] enabled_reports: The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[_builtins.bool] mention_oncall_next: Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        :param pulumi.Input[_builtins.bool] mention_oncall_start: Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
+        :param pulumi.Input[_builtins.int] notify_empty_oncall: What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        :param pulumi.Input[_builtins.int] notify_oncall_shift_freq: How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input['ScheduleSlackArgs'] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
@@ -48,14 +58,24 @@ class ScheduleArgs:
         pulumi.set(__self__, "type", type)
         if enable_web_overrides is not None:
             pulumi.set(__self__, "enable_web_overrides", enable_web_overrides)
+        if enabled_reports is not None:
+            pulumi.set(__self__, "enabled_reports", enabled_reports)
         if ical_url_overrides is not None:
             pulumi.set(__self__, "ical_url_overrides", ical_url_overrides)
         if ical_url_primary is not None:
             pulumi.set(__self__, "ical_url_primary", ical_url_primary)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
+        if mention_oncall_next is not None:
+            pulumi.set(__self__, "mention_oncall_next", mention_oncall_next)
+        if mention_oncall_start is not None:
+            pulumi.set(__self__, "mention_oncall_start", mention_oncall_start)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if notify_empty_oncall is not None:
+            pulumi.set(__self__, "notify_empty_oncall", notify_empty_oncall)
+        if notify_oncall_shift_freq is not None:
+            pulumi.set(__self__, "notify_oncall_shift_freq", notify_oncall_shift_freq)
         if shifts is not None:
             pulumi.set(__self__, "shifts", shifts)
         if slack is not None:
@@ -88,6 +108,18 @@ class ScheduleArgs:
     @enable_web_overrides.setter
     def enable_web_overrides(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_web_overrides", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enabledReports")
+    def enabled_reports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        """
+        return pulumi.get(self, "enabled_reports")
+
+    @enabled_reports.setter
+    def enabled_reports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "enabled_reports", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlOverrides")
@@ -126,6 +158,30 @@ class ScheduleArgs:
         pulumi.set(self, "labels", value)
 
     @_builtins.property
+    @pulumi.getter(name="mentionOncallNext")
+    def mention_oncall_next(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        """
+        return pulumi.get(self, "mention_oncall_next")
+
+    @mention_oncall_next.setter
+    def mention_oncall_next(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mention_oncall_next", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mentionOncallStart")
+    def mention_oncall_start(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+        """
+        return pulumi.get(self, "mention_oncall_start")
+
+    @mention_oncall_start.setter
+    def mention_oncall_start(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mention_oncall_start", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -136,6 +192,30 @@ class ScheduleArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyEmptyOncall")
+    def notify_empty_oncall(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        """
+        return pulumi.get(self, "notify_empty_oncall")
+
+    @notify_empty_oncall.setter
+    def notify_empty_oncall(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "notify_empty_oncall", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyOncallShiftFreq")
+    def notify_oncall_shift_freq(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        """
+        return pulumi.get(self, "notify_oncall_shift_freq")
+
+    @notify_oncall_shift_freq.setter
+    def notify_oncall_shift_freq(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "notify_oncall_shift_freq", value)
 
     @_builtins.property
     @pulumi.getter
@@ -190,10 +270,15 @@ class ScheduleArgs:
 class _ScheduleState:
     def __init__(__self__, *,
                  enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
                  ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input['ScheduleLabelArgs']]]] = None,
+                 mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+                 notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
                  shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: pulumi.Input[Optional['ScheduleSlackArgs']] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -203,10 +288,15 @@ class _ScheduleState:
         Input properties used for looking up and filtering Schedule resources.
 
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] enabled_reports: The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input['ScheduleLabelArgs']]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[_builtins.bool] mention_oncall_next: Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        :param pulumi.Input[_builtins.bool] mention_oncall_start: Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
+        :param pulumi.Input[_builtins.int] notify_empty_oncall: What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        :param pulumi.Input[_builtins.int] notify_oncall_shift_freq: How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input['ScheduleSlackArgs'] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
@@ -215,14 +305,24 @@ class _ScheduleState:
         """
         if enable_web_overrides is not None:
             pulumi.set(__self__, "enable_web_overrides", enable_web_overrides)
+        if enabled_reports is not None:
+            pulumi.set(__self__, "enabled_reports", enabled_reports)
         if ical_url_overrides is not None:
             pulumi.set(__self__, "ical_url_overrides", ical_url_overrides)
         if ical_url_primary is not None:
             pulumi.set(__self__, "ical_url_primary", ical_url_primary)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
+        if mention_oncall_next is not None:
+            pulumi.set(__self__, "mention_oncall_next", mention_oncall_next)
+        if mention_oncall_start is not None:
+            pulumi.set(__self__, "mention_oncall_start", mention_oncall_start)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if notify_empty_oncall is not None:
+            pulumi.set(__self__, "notify_empty_oncall", notify_empty_oncall)
+        if notify_oncall_shift_freq is not None:
+            pulumi.set(__self__, "notify_oncall_shift_freq", notify_oncall_shift_freq)
         if shifts is not None:
             pulumi.set(__self__, "shifts", shifts)
         if slack is not None:
@@ -245,6 +345,18 @@ class _ScheduleState:
     @enable_web_overrides.setter
     def enable_web_overrides(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_web_overrides", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enabledReports")
+    def enabled_reports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        """
+        return pulumi.get(self, "enabled_reports")
+
+    @enabled_reports.setter
+    def enabled_reports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "enabled_reports", value)
 
     @_builtins.property
     @pulumi.getter(name="icalUrlOverrides")
@@ -283,6 +395,30 @@ class _ScheduleState:
         pulumi.set(self, "labels", value)
 
     @_builtins.property
+    @pulumi.getter(name="mentionOncallNext")
+    def mention_oncall_next(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        """
+        return pulumi.get(self, "mention_oncall_next")
+
+    @mention_oncall_next.setter
+    def mention_oncall_next(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mention_oncall_next", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mentionOncallStart")
+    def mention_oncall_start(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+        """
+        return pulumi.get(self, "mention_oncall_start")
+
+    @mention_oncall_start.setter
+    def mention_oncall_start(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mention_oncall_start", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -293,6 +429,30 @@ class _ScheduleState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyEmptyOncall")
+    def notify_empty_oncall(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        """
+        return pulumi.get(self, "notify_empty_oncall")
+
+    @notify_empty_oncall.setter
+    def notify_empty_oncall(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "notify_empty_oncall", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notifyOncallShiftFreq")
+    def notify_oncall_shift_freq(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        """
+        return pulumi.get(self, "notify_oncall_shift_freq")
+
+    @notify_oncall_shift_freq.setter
+    def notify_oncall_shift_freq(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "notify_oncall_shift_freq", value)
 
     @_builtins.property
     @pulumi.getter
@@ -362,10 +522,15 @@ class Schedule(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
                  ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+                 mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+                 notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
                  shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -385,10 +550,15 @@ class Schedule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] enabled_reports: The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[_builtins.bool] mention_oncall_next: Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        :param pulumi.Input[_builtins.bool] mention_oncall_start: Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
+        :param pulumi.Input[_builtins.int] notify_empty_oncall: What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        :param pulumi.Input[_builtins.int] notify_oncall_shift_freq: How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
@@ -427,10 +597,15 @@ class Schedule(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
                  ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+                 mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+                 notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
                  shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
                  team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -446,10 +621,15 @@ class Schedule(pulumi.CustomResource):
             __props__ = ScheduleArgs.__new__(ScheduleArgs)
 
             __props__.__dict__["enable_web_overrides"] = enable_web_overrides
+            __props__.__dict__["enabled_reports"] = enabled_reports
             __props__.__dict__["ical_url_overrides"] = ical_url_overrides
             __props__.__dict__["ical_url_primary"] = ical_url_primary
             __props__.__dict__["labels"] = labels
+            __props__.__dict__["mention_oncall_next"] = mention_oncall_next
+            __props__.__dict__["mention_oncall_start"] = mention_oncall_start
             __props__.__dict__["name"] = name
+            __props__.__dict__["notify_empty_oncall"] = notify_empty_oncall
+            __props__.__dict__["notify_oncall_shift_freq"] = notify_oncall_shift_freq
             __props__.__dict__["shifts"] = shifts
             __props__.__dict__["slack"] = slack
             __props__.__dict__["team_id"] = team_id
@@ -468,10 +648,15 @@ class Schedule(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+            enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
             ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+            mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+            mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+            notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
             shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -485,10 +670,15 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] enable_web_overrides: Enable overrides via web UI (it will ignore ical*url*overrides).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] enabled_reports: The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
         :param pulumi.Input[_builtins.str] ical_url_overrides: The URL of external iCal calendar which override primary events.
         :param pulumi.Input[_builtins.str] ical_url_primary: The URL of the external calendar iCal file.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]] labels: Key and value names of labels assigned to this schedule. Omit labels to preserve existing labels, or set `labels = []` to clear them.
+        :param pulumi.Input[_builtins.bool] mention_oncall_next: Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        :param pulumi.Input[_builtins.bool] mention_oncall_start: Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
         :param pulumi.Input[_builtins.str] name: The schedule's name.
+        :param pulumi.Input[_builtins.int] notify_empty_oncall: What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        :param pulumi.Input[_builtins.int] notify_oncall_shift_freq: How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] shifts: The list of ID's of on-call shifts.
         :param pulumi.Input[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']] slack: The Slack-specific settings for a schedule.
         :param pulumi.Input[_builtins.str] team_id: The ID of the OnCall team (using the `on_call_get_team` datasource).
@@ -500,10 +690,15 @@ class Schedule(pulumi.CustomResource):
         __props__ = _ScheduleState.__new__(_ScheduleState)
 
         __props__.__dict__["enable_web_overrides"] = enable_web_overrides
+        __props__.__dict__["enabled_reports"] = enabled_reports
         __props__.__dict__["ical_url_overrides"] = ical_url_overrides
         __props__.__dict__["ical_url_primary"] = ical_url_primary
         __props__.__dict__["labels"] = labels
+        __props__.__dict__["mention_oncall_next"] = mention_oncall_next
+        __props__.__dict__["mention_oncall_start"] = mention_oncall_start
         __props__.__dict__["name"] = name
+        __props__.__dict__["notify_empty_oncall"] = notify_empty_oncall
+        __props__.__dict__["notify_oncall_shift_freq"] = notify_oncall_shift_freq
         __props__.__dict__["shifts"] = shifts
         __props__.__dict__["slack"] = slack
         __props__.__dict__["team_id"] = team_id
@@ -515,10 +710,15 @@ class Schedule(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             enable_web_overrides: pulumi.Input[Optional[_builtins.bool]] = None,
+            enabled_reports: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             ical_url_overrides: pulumi.Input[Optional[_builtins.str]] = None,
             ical_url_primary: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ScheduleLabelArgs', 'ScheduleLabelArgsDict', 'outputs.ScheduleLabel']]]]] = None,
+            mention_oncall_next: pulumi.Input[Optional[_builtins.bool]] = None,
+            mention_oncall_start: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            notify_empty_oncall: pulumi.Input[Optional[_builtins.int]] = None,
+            notify_oncall_shift_freq: pulumi.Input[Optional[_builtins.int]] = None,
             shifts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             slack: pulumi.Input[Optional[Union['ScheduleSlackArgs', 'ScheduleSlackArgsDict', 'outputs.ScheduleSlack']]] = None,
             team_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -526,10 +726,15 @@ class Schedule(pulumi.CustomResource):
             type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["enableWebOverrides"] = enable_web_overrides
+        __props__["enabledReports"] = enabled_reports
         __props__["icalUrlOverrides"] = ical_url_overrides
         __props__["icalUrlPrimary"] = ical_url_primary
         __props__["labels"] = labels
+        __props__["mentionOncallNext"] = mention_oncall_next
+        __props__["mentionOncallStart"] = mention_oncall_start
         __props__["name"] = name
+        __props__["notifyEmptyOncall"] = notify_empty_oncall
+        __props__["notifyOncallShiftFreq"] = notify_oncall_shift_freq
         __props__["shifts"] = shifts
         __props__["slack"] = slack
         __props__["teamId"] = team_id
@@ -544,6 +749,14 @@ class Schedule(pulumi.CustomResource):
         Enable overrides via web UI (it will ignore ical*url*overrides).
         """
         return pulumi.get(self, "enable_web_overrides")
+
+    @_builtins.property
+    @pulumi.getter(name="enabledReports")
+    def enabled_reports(self) -> pulumi.Output[Sequence[_builtins.int]]:
+        """
+        The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        """
+        return pulumi.get(self, "enabled_reports")
 
     @_builtins.property
     @pulumi.getter(name="icalUrlOverrides")
@@ -570,12 +783,44 @@ class Schedule(pulumi.CustomResource):
         return pulumi.get(self, "labels")
 
     @_builtins.property
+    @pulumi.getter(name="mentionOncallNext")
+    def mention_oncall_next(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+        """
+        return pulumi.get(self, "mention_oncall_next")
+
+    @_builtins.property
+    @pulumi.getter(name="mentionOncallStart")
+    def mention_oncall_start(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+        """
+        return pulumi.get(self, "mention_oncall_start")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         The schedule's name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyEmptyOncall")
+    def notify_empty_oncall(self) -> pulumi.Output[_builtins.int]:
+        """
+        What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        """
+        return pulumi.get(self, "notify_empty_oncall")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyOncallShiftFreq")
+    def notify_oncall_shift_freq(self) -> pulumi.Output[_builtins.int]:
+        """
+        How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        """
+        return pulumi.get(self, "notify_oncall_shift_freq")
 
     @_builtins.property
     @pulumi.getter

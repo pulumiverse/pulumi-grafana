@@ -4473,7 +4473,7 @@ func (o CheckSettingsScriptedPtrOutput) Script() pulumi.StringPtrOutput {
 type CheckSettingsTcp struct {
 	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion *string `pulumi:"ipVersion"`
-	// The query sent in the TCP probe and the expected associated response.
+	// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 	QueryResponses []CheckSettingsTcpQueryResponse `pulumi:"queryResponses"`
 	// Source IP address.
 	SourceIpAddress *string `pulumi:"sourceIpAddress"`
@@ -4497,7 +4497,7 @@ type CheckSettingsTcpInput interface {
 type CheckSettingsTcpArgs struct {
 	// Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
-	// The query sent in the TCP probe and the expected associated response.
+	// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 	QueryResponses CheckSettingsTcpQueryResponseArrayInput `pulumi:"queryResponses"`
 	// Source IP address.
 	SourceIpAddress pulumi.StringPtrInput `pulumi:"sourceIpAddress"`
@@ -4589,7 +4589,7 @@ func (o CheckSettingsTcpOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CheckSettingsTcp) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
 
-// The query sent in the TCP probe and the expected associated response.
+// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 func (o CheckSettingsTcpOutput) QueryResponses() CheckSettingsTcpQueryResponseArrayOutput {
 	return o.ApplyT(func(v CheckSettingsTcp) []CheckSettingsTcpQueryResponse { return v.QueryResponses }).(CheckSettingsTcpQueryResponseArrayOutput)
 }
@@ -4643,7 +4643,7 @@ func (o CheckSettingsTcpPtrOutput) IpVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The query sent in the TCP probe and the expected associated response.
+// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
 func (o CheckSettingsTcpPtrOutput) QueryResponses() CheckSettingsTcpQueryResponseArrayOutput {
 	return o.ApplyT(func(v *CheckSettingsTcp) []CheckSettingsTcpQueryResponse {
 		if v == nil {

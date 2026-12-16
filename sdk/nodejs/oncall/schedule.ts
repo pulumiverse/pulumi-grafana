@@ -59,6 +59,10 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly enableWebOverrides: pulumi.Output<boolean | undefined>;
     /**
+     * The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+     */
+    declare public readonly enabledReports: pulumi.Output<number[]>;
+    /**
      * The URL of external iCal calendar which override primary events.
      */
     declare public readonly icalUrlOverrides: pulumi.Output<string | undefined>;
@@ -71,9 +75,25 @@ export class Schedule extends pulumi.CustomResource {
      */
     declare public readonly labels: pulumi.Output<outputs.onCall.ScheduleLabel[]>;
     /**
+     * Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+     */
+    declare public readonly mentionOncallNext: pulumi.Output<boolean>;
+    /**
+     * Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+     */
+    declare public readonly mentionOncallStart: pulumi.Output<boolean>;
+    /**
      * The schedule's name.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+     */
+    declare public readonly notifyEmptyOncall: pulumi.Output<number>;
+    /**
+     * How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+     */
+    declare public readonly notifyOncallShiftFreq: pulumi.Output<number>;
     /**
      * The list of ID's of on-call shifts.
      */
@@ -109,10 +129,15 @@ export class Schedule extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ScheduleState | undefined;
             resourceInputs["enableWebOverrides"] = state?.enableWebOverrides;
+            resourceInputs["enabledReports"] = state?.enabledReports;
             resourceInputs["icalUrlOverrides"] = state?.icalUrlOverrides;
             resourceInputs["icalUrlPrimary"] = state?.icalUrlPrimary;
             resourceInputs["labels"] = state?.labels;
+            resourceInputs["mentionOncallNext"] = state?.mentionOncallNext;
+            resourceInputs["mentionOncallStart"] = state?.mentionOncallStart;
             resourceInputs["name"] = state?.name;
+            resourceInputs["notifyEmptyOncall"] = state?.notifyEmptyOncall;
+            resourceInputs["notifyOncallShiftFreq"] = state?.notifyOncallShiftFreq;
             resourceInputs["shifts"] = state?.shifts;
             resourceInputs["slack"] = state?.slack;
             resourceInputs["teamId"] = state?.teamId;
@@ -124,10 +149,15 @@ export class Schedule extends pulumi.CustomResource {
                 throw new Error("Missing required property 'type'");
             }
             resourceInputs["enableWebOverrides"] = args?.enableWebOverrides;
+            resourceInputs["enabledReports"] = args?.enabledReports;
             resourceInputs["icalUrlOverrides"] = args?.icalUrlOverrides;
             resourceInputs["icalUrlPrimary"] = args?.icalUrlPrimary;
             resourceInputs["labels"] = args?.labels;
+            resourceInputs["mentionOncallNext"] = args?.mentionOncallNext;
+            resourceInputs["mentionOncallStart"] = args?.mentionOncallStart;
             resourceInputs["name"] = args?.name;
+            resourceInputs["notifyEmptyOncall"] = args?.notifyEmptyOncall;
+            resourceInputs["notifyOncallShiftFreq"] = args?.notifyOncallShiftFreq;
             resourceInputs["shifts"] = args?.shifts;
             resourceInputs["slack"] = args?.slack;
             resourceInputs["teamId"] = args?.teamId;
@@ -148,6 +178,10 @@ export interface ScheduleState {
      */
     enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**
+     * The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+     */
+    enabledReports?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
      * The URL of external iCal calendar which override primary events.
      */
     icalUrlOverrides?: pulumi.Input<string | undefined>;
@@ -160,9 +194,25 @@ export interface ScheduleState {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[] | undefined>;
     /**
+     * Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+     */
+    mentionOncallNext?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+     */
+    mentionOncallStart?: pulumi.Input<boolean | undefined>;
+    /**
      * The schedule's name.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+     */
+    notifyEmptyOncall?: pulumi.Input<number | undefined>;
+    /**
+     * How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+     */
+    notifyOncallShiftFreq?: pulumi.Input<number | undefined>;
     /**
      * The list of ID's of on-call shifts.
      */
@@ -194,6 +244,10 @@ export interface ScheduleArgs {
      */
     enableWebOverrides?: pulumi.Input<boolean | undefined>;
     /**
+     * The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+     */
+    enabledReports?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
      * The URL of external iCal calendar which override primary events.
      */
     icalUrlOverrides?: pulumi.Input<string | undefined>;
@@ -206,9 +260,25 @@ export interface ScheduleArgs {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.onCall.ScheduleLabel>[] | undefined>;
     /**
+     * Whether shift notifications mention the users on-call for the next shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `false`.
+     */
+    mentionOncallNext?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether shift notifications mention the users on-call for the current shift (`true`) or list them without a mention (`false`). Only takes effect when the schedule has a Slack channel. The API default is `true`.
+     */
+    mentionOncallStart?: pulumi.Input<boolean | undefined>;
+    /**
      * The schedule's name.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+     */
+    notifyEmptyOncall?: pulumi.Input<number | undefined>;
+    /**
+     * How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+     */
+    notifyOncallShiftFreq?: pulumi.Input<number | undefined>;
     /**
      * The list of ID's of on-call shifts.
      */

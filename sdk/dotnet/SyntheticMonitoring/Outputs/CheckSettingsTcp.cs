@@ -19,7 +19,7 @@ namespace Pulumiverse.Grafana.SyntheticMonitoring.Outputs
         /// </summary>
         public readonly string? IpVersion;
         /// <summary>
-        /// The query sent in the TCP probe and the expected associated response.
+        /// The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         /// </summary>
         public readonly ImmutableArray<Outputs.CheckSettingsTcpQueryResponse> QueryResponses;
         /// <summary>

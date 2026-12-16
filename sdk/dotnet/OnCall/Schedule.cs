@@ -29,6 +29,12 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<bool?> EnableWebOverrides { get; private set; } = null!;
 
         /// <summary>
+        /// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        /// </summary>
+        [Output("enabledReports")]
+        public Output<ImmutableArray<int>> EnabledReports { get; private set; } = null!;
+
+        /// <summary>
         /// The URL of external iCal calendar which override primary events.
         /// </summary>
         [Output("icalUrlOverrides")]
@@ -47,10 +53,34 @@ namespace Pulumiverse.Grafana.OnCall
         public Output<ImmutableArray<Outputs.ScheduleLabel>> Labels { get; private set; } = null!;
 
         /// <summary>
+        /// Whether shift notifications mention the users on-call for the next shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `False`.
+        /// </summary>
+        [Output("mentionOncallNext")]
+        public Output<bool> MentionOncallNext { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether shift notifications mention the users on-call for the current shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `True`.
+        /// </summary>
+        [Output("mentionOncallStart")]
+        public Output<bool> MentionOncallStart { get; private set; } = null!;
+
+        /// <summary>
         /// The schedule's name.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        /// </summary>
+        [Output("notifyEmptyOncall")]
+        public Output<int> NotifyEmptyOncall { get; private set; } = null!;
+
+        /// <summary>
+        /// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        /// </summary>
+        [Output("notifyOncallShiftFreq")]
+        public Output<int> NotifyOncallShiftFreq { get; private set; } = null!;
 
         /// <summary>
         /// The list of ID's of on-call shifts.
@@ -135,6 +165,18 @@ namespace Pulumiverse.Grafana.OnCall
         [Input("enableWebOverrides")]
         public Input<bool>? EnableWebOverrides { get; set; }
 
+        [Input("enabledReports")]
+        private InputList<int>? _enabledReports;
+
+        /// <summary>
+        /// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        /// </summary>
+        public InputList<int> EnabledReports
+        {
+            get => _enabledReports ?? (_enabledReports = new InputList<int>());
+            set => _enabledReports = value;
+        }
+
         /// <summary>
         /// The URL of external iCal calendar which override primary events.
         /// </summary>
@@ -160,10 +202,34 @@ namespace Pulumiverse.Grafana.OnCall
         }
 
         /// <summary>
+        /// Whether shift notifications mention the users on-call for the next shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `False`.
+        /// </summary>
+        [Input("mentionOncallNext")]
+        public Input<bool>? MentionOncallNext { get; set; }
+
+        /// <summary>
+        /// Whether shift notifications mention the users on-call for the current shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `True`.
+        /// </summary>
+        [Input("mentionOncallStart")]
+        public Input<bool>? MentionOncallStart { get; set; }
+
+        /// <summary>
         /// The schedule's name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        /// </summary>
+        [Input("notifyEmptyOncall")]
+        public Input<int>? NotifyEmptyOncall { get; set; }
+
+        /// <summary>
+        /// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        /// </summary>
+        [Input("notifyOncallShiftFreq")]
+        public Input<int>? NotifyOncallShiftFreq { get; set; }
 
         [Input("shifts")]
         private InputList<string>? _shifts;
@@ -215,6 +281,18 @@ namespace Pulumiverse.Grafana.OnCall
         [Input("enableWebOverrides")]
         public Input<bool>? EnableWebOverrides { get; set; }
 
+        [Input("enabledReports")]
+        private InputList<int>? _enabledReports;
+
+        /// <summary>
+        /// The Slack reports to post to the schedule's Slack channel. `1` is the gaps report (periods with no one on-call) and `2` is the empty shifts report (shifts without valid users). Set to `[]` to disable both. Only takes effect when the schedule has a Slack channel. The API default is `[1, 2]`.
+        /// </summary>
+        public InputList<int> EnabledReports
+        {
+            get => _enabledReports ?? (_enabledReports = new InputList<int>());
+            set => _enabledReports = value;
+        }
+
         /// <summary>
         /// The URL of external iCal calendar which override primary events.
         /// </summary>
@@ -240,10 +318,34 @@ namespace Pulumiverse.Grafana.OnCall
         }
 
         /// <summary>
+        /// Whether shift notifications mention the users on-call for the next shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `False`.
+        /// </summary>
+        [Input("mentionOncallNext")]
+        public Input<bool>? MentionOncallNext { get; set; }
+
+        /// <summary>
+        /// Whether shift notifications mention the users on-call for the current shift (`True`) or list them without a mention (`False`). Only takes effect when the schedule has a Slack channel. The API default is `True`.
+        /// </summary>
+        [Input("mentionOncallStart")]
+        public Input<bool>? MentionOncallStart { get; set; }
+
+        /// <summary>
         /// The schedule's name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// What to post to the schedule's Slack channel when no one is on-call. `0` notifies everyone in the channel, `1` mentions the person from the previous shift, `2` posts a message about the empty shift without mentions and `3` does nothing. `2` and `3` also turn off the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `0`.
+        /// </summary>
+        [Input("notifyEmptyOncall")]
+        public Input<int>? NotifyEmptyOncall { get; set; }
+
+        /// <summary>
+        /// How often to post on-call shift notifications to the schedule's Slack channel. `0` is never and `1` is each shift. `0` also turns off the empty-shift message and the upcoming-shift missing-users warning. Only takes effect when the schedule has a Slack channel. The API default is `1`.
+        /// </summary>
+        [Input("notifyOncallShiftFreq")]
+        public Input<int>? NotifyOncallShiftFreq { get; set; }
 
         [Input("shifts")]
         private InputList<string>? _shifts;
