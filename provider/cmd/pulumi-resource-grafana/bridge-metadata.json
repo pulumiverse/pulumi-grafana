@@ -1799,6 +1799,9 @@
                 "current": "grafana:onCall/schedule:Schedule",
                 "majorVersion": 3,
                 "fields": {
+                    "enabled_reports": {
+                        "maxItemsOne": false
+                    },
                     "labels": {
                         "maxItemsOne": false
                     },
@@ -3353,6 +3356,7 @@
             "grafana:fleetManagement/getCollector:getCollector": 1,
             "grafana:fleetManagement/getCollectors:getCollectors": 1,
             "grafana:frontendObservability/getApp:getApp": 1,
+            "grafana:index/adaptiveTracesDefaultPolicies:adaptiveTracesDefaultPolicies": 1,
             "grafana:k6/getBundle:getBundle": 1,
             "grafana:k6/getLoadTest:getLoadTest": 1,
             "grafana:k6/getLoadTests:getLoadTests": 1,
