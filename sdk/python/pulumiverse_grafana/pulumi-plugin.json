@@ -1,6 +1,0 @@
-{
-  "resource": true,
-  "name": "grafana",
-  "version": "3.0.0-alpha.0+dev",
-  "server": "github://api.github.com/pulumiverse"
-}
