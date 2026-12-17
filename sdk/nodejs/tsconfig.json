@@ -19,6 +19,7 @@
         "skipLibCheck": true
     },
     "files": [
+        "adaptiveTracesDefaultPolicies.ts",
         "adaptivetraces/index.ts",
         "adaptivetraces/policy.ts",
         "agento11y/collection.ts",

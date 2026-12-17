@@ -1802,7 +1802,7 @@ class CheckSettingsTcp(dict):
                  tls_config: Optional['outputs.CheckSettingsTcpTlsConfig'] = None):
         """
         :param _builtins.str ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
-        :param Sequence['CheckSettingsTcpQueryResponseArgs'] query_responses: The query sent in the TCP probe and the expected associated response.
+        :param Sequence['CheckSettingsTcpQueryResponseArgs'] query_responses: The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         :param _builtins.str source_ip_address: Source IP address.
         :param _builtins.bool tls: Whether or not TLS is used when the connection is initiated. Defaults to `false`.
         :param 'CheckSettingsTcpTlsConfigArgs' tls_config: TLS config.
@@ -1830,7 +1830,7 @@ class CheckSettingsTcp(dict):
     @pulumi.getter(name="queryResponses")
     def query_responses(self) -> Optional[Sequence['outputs.CheckSettingsTcpQueryResponse']]:
         """
-        The query sent in the TCP probe and the expected associated response.
+        The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         """
         return pulumi.get(self, "query_responses")
 

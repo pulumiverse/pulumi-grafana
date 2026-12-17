@@ -5,6 +5,10 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export const adaptiveTracesDefaultPolicies: typeof import("./adaptiveTracesDefaultPolicies").adaptiveTracesDefaultPolicies = null as any;
+export const adaptiveTracesDefaultPoliciesOutput: typeof import("./adaptiveTracesDefaultPolicies").adaptiveTracesDefaultPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["adaptiveTracesDefaultPolicies","adaptiveTracesDefaultPoliciesOutput"], () => require("./adaptiveTracesDefaultPolicies"));
+
 export * from "./provider";
 import { Provider } from "./provider";
 

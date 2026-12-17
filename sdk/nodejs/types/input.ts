@@ -9581,7 +9581,7 @@ export namespace syntheticMonitoring {
          */
         ipVersion?: pulumi.Input<string | undefined>;
         /**
-         * The query sent in the TCP probe and the expected associated response.
+         * The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
          */
         queryResponses?: pulumi.Input<pulumi.Input<inputs.syntheticMonitoring.CheckSettingsTcpQueryResponse>[] | undefined>;
         /**

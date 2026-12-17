@@ -5,6 +5,12 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface AdaptiveTracesDefaultPoliciesResult {
+    body: string;
+    name: string;
+    type: string;
+}
+
 export namespace agento11y {
     export interface HookRuleRedact {
         /**
@@ -9177,7 +9183,7 @@ export namespace syntheticMonitoring {
          */
         ipVersion?: string;
         /**
-         * The query sent in the TCP probe and the expected associated response.
+         * The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
          */
         queryResponses?: outputs.syntheticMonitoring.CheckSettingsTcpQueryResponse[];
         /**

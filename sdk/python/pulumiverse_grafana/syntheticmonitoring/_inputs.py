@@ -2377,7 +2377,7 @@ class CheckSettingsTcpArgsDict(TypedDict):
     """
     query_responses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgsDict']]]]]
     """
-    The query sent in the TCP probe and the expected associated response.
+    The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
     """
     source_ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2402,7 +2402,7 @@ class CheckSettingsTcpArgs:
                  tls_config: pulumi.Input[Optional['CheckSettingsTcpTlsConfigArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] ip_version: Options are `V4`, `V6`, `Any`. Specifies whether the corresponding check will be performed using IPv4 or IPv6. The `Any` value indicates that IPv6 should be used, falling back to IPv4 if that's not available. Defaults to `V4`.
-        :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgs']]] query_responses: The query sent in the TCP probe and the expected associated response.
+        :param pulumi.Input[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgs']]] query_responses: The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         :param pulumi.Input[_builtins.str] source_ip_address: Source IP address.
         :param pulumi.Input[_builtins.bool] tls: Whether or not TLS is used when the connection is initiated. Defaults to `false`.
         :param pulumi.Input['CheckSettingsTcpTlsConfigArgs'] tls_config: TLS config.
@@ -2434,7 +2434,7 @@ class CheckSettingsTcpArgs:
     @pulumi.getter(name="queryResponses")
     def query_responses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CheckSettingsTcpQueryResponseArgs']]]]:
         """
-        The query sent in the TCP probe and the expected associated response.
+        The query sent in the TCP probe and the expected associated response. Steps run in the order they are defined.
         """
         return pulumi.get(self, "query_responses")
 
